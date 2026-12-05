@@ -12,7 +12,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 ## 2. Ultima build
 | Versione | Build | Stato | Provata da William | Note |
 |---|---|---|---|---|
-| 1.3 | 1.204.1 (manca T-033) | in lavorazione; uscita dopo Natale, tema Befana (William, 5/12); su TestFlight dal 19/11/2026 (voce di NEAT: Piccante e Senza pietà, 10 lingue) | no |
+| 1.3 | 1.212.1 | su TestFlight dal 5/12/2026 (con T-033; prima 1.204.1 del 19/11); uscita dopo Natale, tema Befana (William, 5/12) (voce di NEAT: Piccante e Senza pietà, 10 lingue) | no |
 
 > **1.3, fermi prima dell'invio (William, 19/11).** Pronto: build 1.204.1 su TestFlight, testi e Novità in 10 lingue,
 > screenshot, età 13+ e note per il revisore negli script. Mancano: prova di William sul telefono; 1.2 pubblicata

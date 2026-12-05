@@ -29,6 +29,13 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-048 Correzione urgente 1.2.1 (05/12/2026, William).** «Se l'app nello store ha lo stesso difetto bisogna
+  correggerla subito.» Il difetto è T-033 (promemoria serale «mancano 10.000» a obiettivo raggiunto), presente nella
+  1.2 pubblicata. Eccezione a `RILASCIO.md` §6 («una sola versione aperta alla volta»): la 1.3 resta aperta su `main`
+  (uscita dopo Natale, tema Befana) e la **1.2.1** esce da un ramo di uscita `uscita/1.2.1`, tagliato dal codice della
+  build 1.162.1 (`448ea50`), con la sola correzione T-033. Novità: testo fisso `novita.correzioni`, già in 10 lingue.
+  Età e scheda dello store: quelle della 1.2 (13+ e testi della voce restano della 1.3). Invio ad Apple solo con il sì
+  di William per quell'invio. → T-034
 - **D-047 Nome e livello di serie (19/11/2026, William).** «NASTY non lo userei in italiano, troviamo un'altra parola»:
   in italiano il terzo livello si chiama **«Senza pietà»** (scelta sua tra quattro proposte); i livelli sono Normale ·
   Piccante · Senza pietà. «NASTY» resta il nome interno del progetto e dei file; nelle altre lingue il nome lo

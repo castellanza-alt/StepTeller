@@ -3,6 +3,10 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **05/12/2026**, 1.2 sullo store con lo stesso difetto del promemoria: «Se l'app nello store ha lo stesso difetto
+  bisogna correggerla subito.» Alla domanda se inviare dopo la sua prova o subito: «2» (invia subito). → D-048, T-034,
+  1.2.1 build 1.216.1 inviata il 5/12
+- **05/12/2026**, correzione T-033: «Fai subito la build» → 1.212.1
 - **05/12/2026**, build 1.204.1 (1.3): alle 20:30, con 12.957 passi su 10.000, promemoria «mancano 10.000». «Oggi ho
   terminato i passi, ma poco fa mi è uscito il pop-up che vedi, che chiaramente è sbagliato. Correggi.» → T-033 (#62)
 - **05/12/2026**, 1.3: provata sul telefono. «Prima di uscire dobbiamo ancora lavorare un po'. Uscirei dopo il Natale.

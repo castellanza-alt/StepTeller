@@ -3,6 +3,11 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **05/12/2026**, build 1.204.1 (1.3): alle 20:30, con 12.957 passi su 10.000, promemoria «mancano 10.000». «Oggi ho
+  terminato i passi, ma poco fa mi è uscito il pop-up che vedi, che chiaramente è sbagliato. Correggi.» → T-033 (#62)
+- **05/12/2026**, 1.3: provata sul telefono. «Prima di uscire dobbiamo ancora lavorare un po'. Uscirei dopo il Natale.
+  A tema Befana.» Cosa cambiare e cosa vuol dire il tema: ancora da dire.
+- **05/12/2026**, progetti di Claude Code: «finiamo la 1.3 e poi ne riparliamo».
 - **19/11/2026**, NASTY, pagina delle animazioni del cuore e testi (nessuna build): prima «Ma io, dove le vedo le
   animazioni? Continui a chiedermi cose che non so dove devo andare a cercare» (da allora: le cose da giudicare
   vanno messe in chat o in una pagina diretta); poi, vista la pagina: «Ok, mi piace tutto procediamo. Finisci il

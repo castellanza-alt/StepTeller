@@ -43,7 +43,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   salvata oggi, la più alta); senza, il promemoria di oggi resta com'è (`ReminderPlanner.plan`, `keep`) e i giorni
   dopo si programmano come sempre. Il difetto c'era anche nella 1.2.
 
-## 1.2 — inviata ad Apple il 19 novembre 2026, build 1.162.1
+## 1.2 — pubblicata il 19 novembre 2026, build 1.162.1
 - Notifiche e pop-up di obiettivo e Jolly (T-006, D-038). Una notifica quando chiudi l'obiettivo (una al giorno, mai
   tra le 22 e le 8, toglie il promemoria serale di quel giorno), una quando guadagni un Jolly e una quando un Jolly
   salva la serie (di notte aspetta le 8; tolta se i passi del giorno arrivano tardi e il Jolly non serviva più). Alla prima apertura dopo un evento Jolly un pop-up, mai ripetuto (più

@@ -6,7 +6,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 1.2.1 — in lavorazione
+## 1.2.1 — su TestFlight, build 1.216.1
 - Correzione urgente del promemoria serale (T-034, D-048; stessa regola di T-033 della 1.3): con l'obiettivo raggiunto
   arrivava «mancano 10.000». Una lettura di Salute fallita o vuota con i dati protetti ancora «disponibili» (pochi
   secondi dopo il blocco del telefono) metteva lo stato in «nessun dato», la copia salvata di oggi veniva ignorata

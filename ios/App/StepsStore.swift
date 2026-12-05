@@ -321,7 +321,9 @@ final class StepsStore {
         await EventNotifier.withdrawStale(keeping: Set(events.map(\.id)))
         let active = UIApplication.shared.applicationState == .active
         let due = StreakEvents.toNotify(events, ledger: EventNotifier.ledger(now: now, calendar: calendar), now: now, calendar: calendar)
-        await EventNotifier.notify(due, steps: steps, goal: goal, appActive: active, now: now, calendar: calendar)
+        // the known count (T-033): not the 0 of a failed read
+        await EventNotifier.notify(due, steps: knownStepsToday() ?? steps, goal: goal, appActive: active, now: now,
+                                   calendar: calendar)
         guard active else { return }
         // after a real Health read, with the app on screen, together with the Jolly events of this same check (one
         // reading of «active»: the gift is never left for a later check while the events go in the queue now)
@@ -460,17 +462,15 @@ final class StepsStore {
     /// interleave and the last plan computed is also the last one written.
     func updateReminders() async {
         let enabled = reminderEnabled
-        // Steps from Health only grow during the day: the reminder never uses fewer than the last count read
-        // today, so a failed read cannot bring back a reminder already cancelled because the goal was reached.
-        var reminderPlan = plan
-        if origin == .health, let cached = SharedStore.cachedStepsToday(now: Date(), calendar: controller.calendar),
-           cached > steps {
-            reminderPlan = Plan(goal: goal, steps: cached, speed: speed, model: model)
-        }
-        let requests = enabled
-            ? ReminderPlanner.schedule(now: Date(), minutesFromMidnight: reminderMinutes,
-                                       plan: reminderPlan, streak: history.streak, calendar: controller.calendar)
-            : []
+        // T-033 (1.2.1): tonight's numbers only from a count of today really known (a read of today with steps, or
+        // the copy saved today by the app or the widget, the larger). A read that failed or found nothing (Health
+        // locked a few seconds after the phone) is not «0 steps»: then today's reminder is left as it is.
+        let known = knownStepsToday()
+        let today = known.map { Plan(goal: goal, steps: $0, speed: speed, model: model) }
+        let reminders = enabled
+            ? ReminderPlanner.plan(now: Date(), minutesFromMidnight: reminderMinutes, today: today,
+                                   streak: history.streak, calendar: controller.calendar)
+            : (requests: [], keep: nil)
         // tonight's streak warning for the widget, which rewrites the numbers but not this
         SharedStore.reminderWarning = ReminderPlanner.warning(for: history.streak)
         scheduleReminderRefresh()
@@ -479,10 +479,24 @@ final class StepsStore {
         let unit = unit
         let task = Task {
             await previous?.value
-            if enabled { await scheduler.apply(requests, unit: unit) } else { await scheduler.cancelAll() }
+            if enabled { await scheduler.apply(reminders.requests, unit: unit, keeping: reminders.keep) }
+            else { await scheduler.cancelAll() }
         }
         reminderQueue = task
         await task.value
+    }
+
+    /// Today's steps really known (T-033, `ReminderPlanner.knownSteps`): this launch's read of today if it found
+    /// steps, and the copy saved today by a real read (app or widget), the larger. With the fake steps of the
+    /// screenshots (Debug) only those: the saved copy may come from a real phone count.
+    func knownStepsToday(now: Date = Date()) -> Int? {
+        let readToday = lastUpdate.map { controller.calendar.isDate($0, inSameDayAs: now) } ?? false
+        let read = readToday && origin == .health && !showsNoDataWarning ? steps : nil
+        var saved = SharedStore.cachedStepsToday(now: now, calendar: controller.calendar)
+        #if DEBUG
+        if defaults.object(forKey: "stepteller.debugSteps") != nil { saved = nil }
+        #endif
+        return ReminderPlanner.knownSteps(read: read, savedToday: saved)
     }
 
     /// Background wake-up before the next reminder (see `ReminderRefreshTask`); none if the reminder is off.

@@ -18,9 +18,22 @@ struct ReminderScheduler {
         }
     }
 
-    /// Replaces all reminder notifications with the computed ones.
-    func apply(_ requests: [ReminderRequest], unit: DistanceUnit) async {
-        await removePending()
+    /// Replaces all reminder notifications with the computed ones. `keeping`: today's notification left with its
+    /// text when today's count is not known (T-033, 1.2.1): at tonight's time, removed if that has passed.
+    func apply(_ requests: [ReminderRequest], unit: DistanceUnit, keeping: ReminderPlanner.Keep? = nil) async {
+        await removePending(keeping: keeping?.id)
+        if let keeping, let kept = await center.pendingNotificationRequests().first(where: { $0.identifier == keeping.id }) {
+            let at = (kept.trigger as? UNCalendarNotificationTrigger)?.dateComponents
+            if let fire = keeping.fire {
+                if at.map({ $0.hour != fire.hour || $0.minute != fire.minute }) ?? true {
+                    // the time changed in Settings: same text, new time
+                    try? await center.add(UNNotificationRequest(identifier: kept.identifier, content: kept.content,
+                                                                trigger: UNCalendarNotificationTrigger(dateMatching: fire, repeats: false)))
+                }
+            } else {
+                center.removePendingNotificationRequests(withIdentifiers: [kept.identifier])
+            }
+        }
         let settings = await center.notificationSettings()
         guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
         for r in requests {
@@ -37,8 +50,9 @@ struct ReminderScheduler {
     func cancelAll() async { await removePending() }
 
     /// Removes only the reminder notifications (prefix `stepteller.reminder.`), not any other.
-    private func removePending() async {
+    private func removePending(keeping: String? = nil) async {
         let pending = await center.pendingNotificationRequests()
-        center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(Self.prefix) })
+        center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier)
+            .filter { $0.hasPrefix(Self.prefix) && $0 != keeping })
     }
 }

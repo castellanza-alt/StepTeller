@@ -4,11 +4,21 @@
 #   [store]        applica testi (anche le «Novità» della versione), screenshot, categorie, età, prezzo, paesi e note, poi rilegge tutto
 #   [store-invio]  collega la build della versione di project.yml e invia in revisione: SOLO dopo l'ok esplicito di Will.
 #                  Si rifiuta senza le «Novità» tradotte o se ios/CHANGELOG.md dice ancora «in lavorazione» (ios/RILASCIO.md).
+# Oppure a mano (workflow_dispatch) con il passo scelto, anche da un ramo di uscita (D-048, `uscita/1.2.1`):
+#   gh workflow run "iOS App Store" --ref uscita/1.2.1 -f passo=store-prova
+# Il ramo usa i propri strumenti e i propri testi (scripts/asc_store.py, store/), la versione è quella del suo project.yml.
 # Il riepilogo è nella pagina dell'esecuzione (Summary). Nessun segreto viene stampato.
 name: iOS App Store
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      passo:
+        description: 'Passo: store-prova (sola lettura), store (applica), store-invio (solo dopo il sì di William)'
+        required: true
+        type: choice
+        options: [store-prova, store, store-invio]
 permissions:
   contents: read
 concurrency:
@@ -17,7 +27,7 @@ concurrency:
 jobs:
   scheda:
     name: Scheda App Store
-    if: contains(github.event.head_commit.message, '[store-prova]') || contains(github.event.head_commit.message, '[store]') || contains(github.event.head_commit.message, '[store-invio]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[store-prova]') || contains(github.event.head_commit.message, '[store]') || contains(github.event.head_commit.message, '[store-invio]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -26,6 +36,7 @@ jobs:
       - name: Scheda App Store
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          PASSO: ${{ inputs.passo }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
@@ -38,6 +49,9 @@ jobs:
           # only the first line counts: a tag quoted in the body must not start anything.
           # One command per push; [store-invio] wins and refuses by itself if the listing is not aligned.
           subject=$(printf '%s\n' "$MESSAGE" | head -n 1)
+          # a mano: il passo scelto (solo i tre ammessi)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then subject="[$PASSO]"; fi
+          echo "Ramo: $GITHUB_REF_NAME"
           case "$subject" in
             *"[store-invio]"*) command=store-invio ;;
             *"[store]"*)       command=store ;;

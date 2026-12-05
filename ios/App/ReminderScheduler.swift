@@ -19,9 +19,10 @@ struct ReminderScheduler {
     }
 
     /// Replaces all reminder notifications with the computed ones.
-    /// `voiced`: with NEAT's voice (only with steps really read from Health).
-    func apply(_ requests: [ReminderRequest], unit: DistanceUnit, voiced: Bool = true) async {
-        await removePending()
+    /// `voiced`: with NEAT's voice (only with steps really read from Health). `keeping`: a notification left as it is
+    /// (today's, when today's count is not known: T-033).
+    func apply(_ requests: [ReminderRequest], unit: DistanceUnit, voiced: Bool = true, keeping: String? = nil) async {
+        await removePending(keeping: keeping)
         let settings = await center.notificationSettings()
         guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
         for r in requests {
@@ -40,8 +41,9 @@ struct ReminderScheduler {
     func cancelAll() async { await removePending() }
 
     /// Removes only the reminder notifications (prefix `stepteller.reminder.`), not any other.
-    private func removePending() async {
+    private func removePending(keeping: String? = nil) async {
         let pending = await center.pendingNotificationRequests()
-        center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(Self.prefix) })
+        center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier)
+            .filter { $0.hasPrefix(Self.prefix) && $0 != keeping })
     }
 }

@@ -63,4 +63,45 @@ final class ReminderTests: XCTestCase {
         XCTAssertEqual(ReminderPlanner.message(for: plan, warning: nil),
                        .precise(minutes: plan.minutes, speed: 4, goal: 10_000, remaining: 1_000, warning: nil))
     }
+
+    // MARK: T-033, count not known
+
+    /// The case of William (5/12): 12.957 steps saved today, the read of this launch failed or found nothing.
+    func testKnownStepsNeverFromAFailedRead() {
+        XCTAssertEqual(ReminderPlanner.knownSteps(read: nil, savedToday: 12_957), 12_957)
+        XCTAssertEqual(ReminderPlanner.knownSteps(read: 0, savedToday: 12_957), 12_957)     // «no data» is not 0 steps
+        XCTAssertEqual(ReminderPlanner.knownSteps(read: 12_100, savedToday: 12_957), 12_957)
+        XCTAssertEqual(ReminderPlanner.knownSteps(read: 13_000, savedToday: 12_957), 13_000)
+        XCTAssertEqual(ReminderPlanner.knownSteps(read: 3_400, savedToday: nil), 3_400)
+        XCTAssertNil(ReminderPlanner.knownSteps(read: nil, savedToday: nil))
+        XCTAssertNil(ReminderPlanner.knownSteps(read: 0, savedToday: nil))
+    }
+
+    /// Known and reached: no reminder tonight (and the pending one goes, nothing kept).
+    func testReachedFromTheSavedCountNoReminder() {
+        let known = ReminderPlanner.knownSteps(read: nil, savedToday: 12_957)!
+        let plan = ReminderPlanner.plan(now: date(8, 20, 5), minutesFromMidnight: 20 * 60 + 30,
+                                        today: Plan(goal: 10_000, steps: known, speed: 4), calendar: cal)
+        XCTAssertNil(plan.keep)
+        XCTAssertFalse(plan.requests.contains { $0.id == "stepteller.reminder.2026-10-08" })
+        XCTAssertEqual(plan.requests.count, 6)          // the next days, generic
+        XCTAssertTrue(plan.requests.allSatisfy { $0.message == .generic })
+    }
+
+    /// Not known: today's notification is neither rewritten nor removed; the following days as always.
+    func testUnknownLeavesTodayAsItIs() {
+        let plan = ReminderPlanner.plan(now: date(8, 20, 5), minutesFromMidnight: 20 * 60 + 30, today: nil, calendar: cal)
+        XCTAssertEqual(plan.keep, "stepteller.reminder.2026-10-08")
+        XCTAssertFalse(plan.requests.contains { $0.id == plan.keep })
+        XCTAssertFalse(plan.requests.contains { if case .precise = $0.message { return true } else { return false } })
+        XCTAssertEqual(plan.requests.count, 6)
+        // known: as `schedule`, today's precise message with the numbers
+        let open = Plan(goal: 10_000, steps: 7_200, speed: 4)
+        let known = ReminderPlanner.plan(now: date(8, 20, 5), minutesFromMidnight: 20 * 60 + 30, today: open, calendar: cal)
+        XCTAssertNil(known.keep)
+        XCTAssertEqual(known.requests, ReminderPlanner.schedule(now: date(8, 20, 5), minutesFromMidnight: 20 * 60 + 30,
+                                                                plan: open, calendar: cal))
+        XCTAssertEqual(known.requests.first?.message,
+                       .precise(minutes: open.minutes, speed: 4, goal: 10_000, remaining: 2_800, warning: nil))
+    }
 }

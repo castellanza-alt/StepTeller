@@ -18,12 +18,8 @@ extension StepsStore {
         return NastyVoice.levels
     }
 
-    /// Steps really read from Health (not «no data»): only then do the notifications speak about them.
-    /// Before the first read of this launch, the count saved today by a real read counts (T-031: not the empty state).
-    var hasReadSteps: Bool {
-        guard origin == .health, !showsNoDataWarning else { return false }
-        return lastUpdate != nil || SharedStore.cachedStepsToday(now: Date()) != nil
-    }
+    /// Today's steps really known (T-031, T-033): only then do the notifications speak about them.
+    var hasReadSteps: Bool { knownStepsToday() != nil }
 
     /// Today as the voice sees it (`AppClock`: `-stepteller.debugNow` moves the voice's hours too).
     func voiceDay(now: Date = AppClock.now(), steps: Int? = nil, goal: Int? = nil) -> NastyMoment.Day {

@@ -515,32 +515,46 @@ final class StepsStore {
     /// interleave and the last plan computed is also the last one written.
     func updateReminders() async {
         let enabled = reminderEnabled
-        // Steps from Health only grow during the day: the reminder never uses fewer than the last count read
-        // today, so a failed read cannot bring back a reminder already cancelled because the goal was reached.
-        var reminderPlan = plan
-        if origin == .health, let cached = SharedStore.cachedStepsToday(now: Date(), calendar: controller.calendar),
-           cached > steps {
-            reminderPlan = Plan(goal: goal, steps: cached, speed: speed, model: model)
-        }
-        let requests = enabled
-            ? ReminderPlanner.schedule(now: Date(), minutesFromMidnight: reminderMinutes,
-                                       plan: reminderPlan, streak: history.streak, calendar: controller.calendar)
-            : []
+        // T-033: tonight's numbers only from a count of today really known (a read of today with steps, or the copy
+        // saved today by the app or the widget, the larger). A read that failed or found nothing (Health locked a few
+        // seconds after the phone, background launch) is not «0 steps»: then today's reminder is left as it is.
+        let known = knownStepsToday()
+        let today = known.map { Plan(goal: goal, steps: $0, speed: speed, model: model) }
+        let reminders = enabled
+            ? ReminderPlanner.plan(now: Date(), minutesFromMidnight: reminderMinutes, today: today,
+                                   streak: history.streak, calendar: controller.calendar)
+            : (requests: [], keep: nil)
         // tonight's streak warning for the widget, which rewrites the numbers but not this
         SharedStore.reminderWarning = ReminderPlanner.warning(for: history.streak)
         scheduleReminderRefresh()
         let previous = reminderQueue
         let scheduler = scheduler
         let unit = unit
-        let roast = roastInput(steps: reminderPlan.steps)
-        let voiced = hasReadSteps          // without a Health count the reminder keeps its usual text (T-031)
+        let roast = roastInput(steps: known ?? 0)       // without a known count the roasts are not planned again
         let task = Task {
             await previous?.value
-            if enabled { await scheduler.apply(requests, unit: unit, voiced: voiced) } else { await scheduler.cancelAll() }
+            if enabled {
+                await scheduler.apply(reminders.requests, unit: unit, voiced: known != nil, keeping: reminders.keep)
+            } else {
+                await scheduler.cancelAll()
+            }
             await RoastScheduler.update(roast)
         }
         reminderQueue = task
         await task.value
+    }
+
+    /// Today's steps really known (T-033, `ReminderPlanner.knownSteps`): this launch's read of today if it found
+    /// steps, and the copy saved today by a real read (app or widget), the larger. With the fake steps of the
+    /// screenshots (Debug) only those: the saved copy may come from a real phone count.
+    func knownStepsToday(now: Date = Date()) -> Int? {
+        let readToday = lastUpdate.map { controller.calendar.isDate($0, inSameDayAs: now) } ?? false
+        let read = readToday && origin == .health && !showsNoDataWarning ? steps : nil
+        var saved = SharedStore.cachedStepsToday(now: now, calendar: controller.calendar)
+        #if DEBUG
+        if defaults.object(forKey: "stepteller.debugSteps") != nil { saved = nil }
+        #endif
+        return ReminderPlanner.knownSteps(read: read, savedToday: saved)
     }
 
     /// Background wake-up before the next reminder (see `ReminderRefreshTask`); none if the reminder is off.

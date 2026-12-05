@@ -91,8 +91,14 @@ final class ReminderTests: XCTestCase {
     /// Not known: today's notification is neither rewritten nor removed; the following days as always.
     func testUnknownLeavesTodayAsItIs() {
         let plan = ReminderPlanner.plan(now: date(8, 20, 5), minutesFromMidnight: 20 * 60 + 30, today: nil, calendar: cal)
-        XCTAssertEqual(plan.keep, "stepteller.reminder.2026-10-08")
-        XCTAssertFalse(plan.requests.contains { $0.id == plan.keep })
+        XCTAssertEqual(plan.keep?.id, "stepteller.reminder.2026-10-08")
+        XCTAssertEqual(plan.keep?.fire, DateComponents(year: 2026, month: 10, day: 8, hour: 20, minute: 30))
+        XCTAssertFalse(plan.requests.contains { $0.id == plan.keep?.id })
+        // time moved to 21:15: the kept one follows; moved to a time already past: it goes
+        XCTAssertEqual(ReminderPlanner.plan(now: date(8, 20, 5), minutesFromMidnight: 21 * 60 + 15, today: nil,
+                                            calendar: cal).keep?.fire?.hour, 21)
+        XCTAssertNil(ReminderPlanner.plan(now: date(8, 20, 5), minutesFromMidnight: 19 * 60, today: nil,
+                                          calendar: cal).keep?.fire)
         XCTAssertFalse(plan.requests.contains { if case .precise = $0.message { return true } else { return false } })
         XCTAssertEqual(plan.requests.count, 6)
         // known: as `schedule`, today's precise message with the numbers

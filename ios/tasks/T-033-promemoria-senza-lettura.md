@@ -48,3 +48,66 @@ Non cambiare i testi né gli orari. Niente build TestFlight: la chiede il Direct
 acceso (`CLAUDE.md`).
 
 ## Esito
+**Developer, 05/12/2026.** Ramo `task/T-033-promemoria`, PR verso `main` (non unita). Nessuna build TestFlight.
+
+**Causa vera (l'ipotesi del Director va corretta).** All'avvio lo stato dei passi è già `.health`
+(`StepsState.origin`) e viene riempito con la copia di oggi (`StepsStore.init`, `seed`). Quindi un avvio in sottofondo
+senza lettura, da solo, non dà «mancano 10.000»: la protezione «mai meno della copia di oggi» scatta. I due indizi (0
+passi **e** niente voce) richiedono che lo stato sia «nessun dato», cioè una lettura di Salute tornata vuota
+(`applyHealth(nil)`).
+- **Come succede:** la lettura torna vuota mentre `UIApplication.isProtectedDataAvailable` è ancora vero. Salute si
+  chiude subito al blocco del telefono, il flag cade una decina di secondi dopo. Lo stesso vale per un errore qualsiasi
+  di `HKStatisticsQuery`, che `stepSum` trasforma in nil.
+- **Perché il promemoria si riscrive a 0:** con `refresh()` l'app non esce (esce solo con i dati protetti non
+  disponibili), mette lo stato in `.unavailable` con 0 passi e chiama `updateReminders()`. Lì la protezione
+  richiedeva `origin == .health` e `hasReadSteps` pure: la copia salvata dal widget (12.957) veniva ignorata e il
+  promemoria di oggi tornava «mancano 10.000», senza battuta.
+- **Perché il widget non l'ha corretto:** riscrive o cancella il promemoria solo dopo una propria lettura riuscita,
+  che a telefono bloccato non c'è. Se il telefono è rimasto bloccato fino alle 20:30, il testo sbagliato è partito.
+- **Lo stesso stato «nessun dato» rimasto in memoria** (anche oltre la mezzanotte) faceva lo stesso con le altre
+  chiamate a `updateReminders()` senza lettura: `start`, `flushSync`, `refreshCalibration`, ripristino da iCloud.
+- Riproduzione: con test nel nucleo; sul Simulatore il caso «Salute bloccata» non si riproduce.
+
+**Correzione**
+1. **Regola nel nucleo (`ReminderPlanner`):**
+   - `knownSteps(read:savedToday:)` dà il conteggio di oggi conosciuto: una lettura di oggi con passi, o la copia
+     salvata oggi da una lettura vera dell'app o del widget (`SharedStore.cachedStepsToday`); la più alta, perché i
+     passi crescono.
+   - Una lettura fallita o vuota non è «0 passi».
+   - `plan(...)`: con il conteggio conosciuto si comporta come sempre. Senza, il promemoria di oggi resta com'è,
+     né tolto né riscritto (`keep`); i giorni successivi si programmano come sempre.
+   - Test: il caso di William; obiettivo raggiunto dalla copia, quindi nessun promemoria e niente tenuto; conteggio
+     sconosciuto.
+2. **App:**
+   - `updateReminders` usa `knownStepsToday()`.
+   - `ReminderScheduler.apply` tiene il promemoria di oggi se il conteggio non è noto. Se intanto è cambiato l'orario
+     lo sposta, con lo stesso testo; se l'ora è passata lo toglie.
+   - Le roast usano lo stesso conteggio e senza non si ripianificano.
+   - La voce del promemoria compare solo con il conteggio noto.
+   - L'avviso di obiettivo usa il conteggio noto invece dello 0 di una lettura fallita.
+3. **Copia di oggi come minimo, sempre:** non più solo con `origin == .health`. Unica eccezione decisa: i passi finti
+   degli screenshot (`-stepteller.debugSteps`, solo Debug). Lì la copia viene ignorata, perché può venire dal conteggio
+   vero del telefono; è l'unico caso di «passi inseriti a mano» nell'app.
+4. **Obiettivo raggiunto:** con il conteggio noto sopra l'obiettivo non si programma niente e il promemoria in attesa si
+   toglie. Niente lo ricrea:
+   - il conteggio noto è il massimo tra lettura e copia, quindi non scende;
+   - con il conteggio sconosciuto non c'è niente da tenere;
+   - il widget non crea mai notifiche.
+5. **Roast:** stessa regola (`RoastScheduler.Input.known`).
+6. **La 1.2 pubblicata ha lo stesso difetto.** Build 1.162.1, commit `448ea50`, `ios/App/StepsStore.swift`:
+   - righe 296–297: una lettura vuota con i dati protetti «disponibili» chiama `applyHealth(nil)`;
+   - righe 465–469: la protezione della copia di oggi richiede `origin == .health`, quindi viene saltata e
+     `updateReminders` programma «mancano 10.000».
+   Nella 1.2 non c'è la voce, quindi il testo è identico a quello visto da William. Non corretto lì.
+
+**Da sapere** (conseguenze della regola, segnalate dalla revisione indipendente):
+- se cambia l'obiettivo mentre il conteggio non è noto, il promemoria tenuto mostra ancora il vecchio obiettivo
+  finché una lettura o il widget non lo riscrivono;
+- con il promemoria riacceso, o dopo un'installazione nuova, senza nessuna lettura né copia di oggi, stasera non
+  c'è promemoria (non c'è niente da tenere);
+- la Home, dopo una lettura vuota, mostra ancora «nessun dato» anche se il widget ha la copia: non toccato, è fuori
+  da questo compito.
+
+**Verifiche:** `swift test` 158 test verdi (3 nuovi), build Debug e Release, `registro.py` (1.3 riportata «in
+lavorazione»). Revisione indipendente: ha confermato la causa e il difetto nella 1.2; corretto l'orario del promemoria
+tenuto e i passi dell'avviso di obiettivo.

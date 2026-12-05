@@ -370,7 +370,9 @@ final class StepsStore {
         await EventNotifier.withdrawStale(keeping: Set(events.map(\.id)))
         let active = UIApplication.shared.applicationState == .active
         let due = StreakEvents.toNotify(events, ledger: EventNotifier.ledger(now: now, calendar: calendar), now: now, calendar: calendar)
-        await EventNotifier.notify(due, steps: steps, goal: goal, appActive: active, now: now, calendar: calendar)
+        // the known count (T-033): not the 0 of a failed read
+        await EventNotifier.notify(due, steps: knownStepsToday() ?? steps, goal: goal, appActive: active, now: now,
+                                   calendar: calendar)
         guard active else { return }
         // after a real Health read, with the app on screen, together with the Jolly events of this same check (one
         // reading of «active»: the gift is never left for a later check while the events go in the queue now)

@@ -114,14 +114,25 @@ public enum ReminderPlanner {
         return values.max()
     }
 
+    /// Today's notification left as it is when today's count is not known (T-033).
+    public struct Keep: Equatable, Sendable {
+        public let id: String
+        /// Tonight's time now (the time may have changed in Settings: the text stays, the time follows); nil when it
+        /// has passed: then the kept one goes too.
+        public let fire: DateComponents?
+    }
+
     /// What to do with the reminders (T-033). With today's count known (`today`, the plan with that count), as
-    /// `schedule`. Without it, today's notification is left as it is, neither removed nor rewritten (`keep`: its
-    /// identifier), and only the following days are planned: never «mancano 10.000» from a count nobody read.
+    /// `schedule`. Without it, today's text is left as it is, neither removed nor rewritten (`keep`), and only the
+    /// following days are planned: never «mancano 10.000» from a count nobody read.
     public static func plan(now: Date, minutesFromMidnight: Int, today: Plan?, streak: StreakState? = nil,
-                            calendar: Calendar, days: Int = 7) -> (requests: [ReminderRequest], keep: String?) {
-        (requests(now: now, minutesFromMidnight: minutesFromMidnight, today: today, streak: streak, calendar: calendar,
-                  days: days),
-         today == nil ? identifier(for: now, calendar: calendar) : nil)
+                            calendar: Calendar, days: Int = 7) -> (requests: [ReminderRequest], keep: Keep?) {
+        let list = requests(now: now, minutesFromMidnight: minutesFromMidnight, today: today, streak: streak,
+                            calendar: calendar, days: days)
+        guard today == nil else { return (list, nil) }
+        let fire = calendar.date(bySettingHour: minutesFromMidnight / 60, minute: minutesFromMidnight % 60, second: 0, of: now)
+            .flatMap { $0 > now ? calendar.dateComponents([.year, .month, .day, .hour, .minute], from: $0) : nil }
+        return (list, Keep(id: identifier(for: now, calendar: calendar), fire: fire))
     }
 
     private static func requests(now: Date, minutesFromMidnight: Int, today: Plan?, streak: StreakState?,

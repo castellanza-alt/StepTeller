@@ -440,6 +440,12 @@ def ensure_version(report, app_id):
     editable = [v for v in versions if state(v) in EDITABLE_VERSION]
     if same and state(same[0]) not in EDITABLE_VERSION:
         raise Stop(f'La versione {VERSION} è nello stato {state(same[0])}: non modificabile ora')
+    # never rename a draft of a later version into this one (T-034: a 1.3 draft must not become 1.2.1, nor the reverse)
+    later = [v for v in editable if registro.version_tuple(v['attributes'].get('versionString') or '0')
+             > registro.version_tuple(VERSION)]
+    if not same and later:
+        raise Stop(f"Su App Store Connect c'è già la bozza della {later[0]['attributes'].get('versionString')}, più alta "
+                   f'della {VERSION}: non la rinomino. Decidere prima quale versione preparare')
     version = same[0] if same else (editable[0] if editable else None)
     if version is None:
         report.change(area, 'App Store', 'versionString', None, VERSION)

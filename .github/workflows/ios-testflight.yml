@@ -2,7 +2,7 @@
 # Si avvia con un push su `main` il cui messaggio di commit contiene:
 #   [apple]       solo preparazione Apple (chiave, Bundle ID, HealthKit, record app)
 #   [testflight]  preparazione + build + upload + assegnazione a «Personale»
-# oppure a mano (workflow_dispatch, disponibile dopo il merge su main).
+# oppure a mano (workflow_dispatch), anche da un ramo di uscita: gh workflow run "iOS TestFlight" --ref uscita/1.2.1
 # I segreti sono usati solo qui; mai su pull request. Il repository è pubblico: nessun
 # segreto, profilo o chiave deve entrare nel codice.
 # Prima di tutto si controlla il registro (ios/CHANGELOG.md, regole in ios/RILASCIO.md): la versione in cima deve essere

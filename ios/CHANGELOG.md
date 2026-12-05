@@ -6,7 +6,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 1.3 — su TestFlight, build 1.204.1
+## 1.3 — in lavorazione
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),
   generato da `docs/design/T-021-nasty/catalogo/` (catalogo approvato per lingua e `vincoli.json` con ore ed evento per
   id) con `scripts/battute.py`, che scrive anche `neat/nasty/<lingua>/battute.json` per il sito; controllo di ogni
@@ -35,6 +35,13 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   tutte le lingue); le battute di un evento vengono prima delle generiche, il più raro per primo (record, doppio,
   ultimo Jolly), anche se l'evento arriva dopo nella stessa situazione; la battuta del tocco resta 6 s e non diventa quella della Home; senza passi letti da Salute
   promemoria con il testo di sempre e le roast non si ripianificano.
+- Promemoria serale sbagliato a obiettivo raggiunto (T-033, William 5/12, build 1.204.1: «mancano 10.000» con
+  12.957 passi). Una lettura di Salute fallita o vuota con i dati protetti ancora «disponibili» (pochi secondi dopo il
+  blocco, risveglio in sottofondo) metteva lo stato in «nessun dato»: la copia salvata di oggi veniva ignorata
+  (`origin == .health`) e il promemoria di oggi si riscriveva con 0 passi. Ora i numeri del promemoria e le roast
+  vengono solo da un conteggio di oggi conosciuto (`ReminderPlanner.knownSteps`: lettura di oggi con passi o copia
+  salvata oggi, la più alta); senza, il promemoria di oggi resta com'è (`ReminderPlanner.plan`, `keep`) e i giorni
+  dopo si programmano come sempre. Il difetto c'era anche nella 1.2.
 
 ## 1.2 — inviata ad Apple il 19 novembre 2026, build 1.162.1
 - Notifiche e pop-up di obiettivo e Jolly (T-006, D-038). Una notifica quando chiudi l'obiettivo (una al giorno, mai

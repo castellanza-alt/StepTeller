@@ -29,6 +29,12 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-054 La mascotte è una tartaruga (11/12/2026, William).** «Cambio di idea. Facciamo che è una tartaruga.» Il
+  riferimento è l'immagine fatta da lui: `docs/design/riferimenti/slo-tartaruga-william.jpg` (testa bianca enorme,
+  occhi neri lucidi e bassi, guance rosse, guscio rosso a esagoni, quattro zampette, contorno nero, volume morbido).
+  Supera la lumaca di D-050 e D-051; restano rosso e nero, aspetto 3D super deformed e tenero, Rive, crescita in
+  cinque stadi, la strada che scorre (D-053). **Nota del Director:** il nome Slo non è stato ridiscusso; per una
+  tartaruga funziona uguale, lo tengo finché William non dice altro.
 - **D-053 La Home è una strada che scorre verso destra (11/12/2026, William).** Dei tre concetti di T-036 vince la
   strada (A), ma non in una schermata sola: «possiamo farlo camminare verso destra e mano a mano che procede
   scopriamo nuovi elementi. Poi magari l'utente con il dito può andare a destra a vedere cosa lo aspetta e durante la

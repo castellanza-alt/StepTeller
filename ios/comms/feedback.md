@@ -3,6 +3,12 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **12/12/2026**, animazione di Slo: William propone un altro metodo, da un video («I Made an Animated Mascot Using
+  Only Claude and FREE Tools», canale Flyke, 24/10/2026). «Designer mi pare bloccato, possiamo usare un metodo
+  diverso, come questo?» Il video: immagine del personaggio, convertita in SVG a livelli con VectorCraft, animata
+  dall'agente con la Rive CLI (file di testo, senza editor nel browser). Verificato dal Director sulla documentazione
+  Rive: la CLI esiste, crea e anteprima in locale senza accesso; l'accesso serve solo per il file firmato. Il Designer
+  non era bloccato ma fermo in attesa dell'accesso a Rive. → in attesa del sì di William a installare i due strumenti
 - **11/12/2026**, mascotte (immagine fatta da William con un generatore, mandata in chat): una tartarughina super
   deformed, testa bianca enorme, occhi neri lucidi, guance rosse, guscio rosso a esagoni, contorno nero. «Cambio di
   idea. Facciamo che è una tartaruga.» → D-054, T-036 terzo giro

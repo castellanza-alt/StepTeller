@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, T-035, mascotte: scelta la lumaca del secondo giro. «Facciamo la lumaca dai. Però non la farei come
+  immagine ma proprio come animazione. Stessa tecnologia che usa Duolingo.» → D-050, T-035
 - **11/12/2026**, T-035, secondo giro: sei mascotte cucciolo (Pio, Momo, Fiocco, Tizzo, Castagna, Lemme), viste in
   chat: nessuna scelta. «Altre. Vorrei passare da cucciolo a adulto, trasformazione fisica e magari qualcosa di
   attinente al camminare.» → T-035, terzo giro

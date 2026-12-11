@@ -89,6 +89,33 @@ più grande: non basta. Cosa cambia:
 - Spesa: solo crediti rimasti (ne avevi 32), nessun acquisto (D-035). Se non bastano per tutte le tavole, fermati e
   dimmi quante ne riesci a fare prima di tagliare.
 
+## Quarto giro: Lemme, la lumaca (11/12/2026)
+William ha scelto senza aspettare il terzo giro: «Facciamo la lumaca dai. Però non la farei come immagine ma proprio
+come animazione. Stessa tecnologia che usa Duolingo.» (D-050). **Il terzo giro si ferma**: tieni quello che hai già
+prodotto in fondo alla pagina, non generare altro per le altre specie.
+- **Lemme da cucciolo ad adulta, con il corpo che cambia** (desiderio di William dal terzo giro, vale anche qui):
+  cinque stadi in cui a ogni passaggio cambia qualcosa di visibile, non la stessa figura ingrandita. Spunti: guscio
+  che nasce molle e trasparente e poi fa un giro di spirale in più a ogni stadio; antenne che spuntano e si
+  allungano; disegno del guscio che si arricchisce. Tenera a ogni stadio.
+- **Legame con il camminare:** è la lumaca che fa strada. Proponi come si vede (la scia, il passo, la strada fatta
+  nella giornata) senza appesantire la schermata.
+- **Quando decresce:** una riga su come si racconta (per esempio si ritira nel guscio, il guscio perde un giro),
+  senza che sembri una punizione.
+- **Disegno per l'animazione, non tavola illustrata.** Vettoriale, pulito, in **pezzi separati** con nomi chiari
+  (guscio, corpo, testa, antenna sinistra e destra, occhi, palpebre, bocca, scia), uguali tra uno stadio e l'altro
+  dove possibile, così lo stesso scheletro anima tutti gli stadi. Consegna in SVG a livelli; va bene sia per Rive
+  sia per un'animazione scritta nell'app: la scelta tra le due è ancora aperta, non dipende da te.
+- **Elenco degli stati e dei passaggi** (è la «macchina a stati» che userà il Developer): riposo con respiro e
+  battito di ciglia, contenta, giù di morale, festa a obiettivo raggiunto, dorme di notte, saluto all'apertura,
+  cammina (quando i passi salgono), passaggio di stadio in su e in giù. Per ognuno: cosa si muove, quanto dura, da
+  cosa parte. Niente lacrime, mai senso di colpa.
+- **Stile:** ancora da scegliere. Lo stadio 3 in manga rosso e nero e in pastello, stessa posa, due immagini da
+  mostrare a William in chat.
+- **Rive:** non creare account e non spendere (D-035, serve il sì di William). Di' solo, se lo sai, se riusciresti a
+  lavorare nell'editor di Rive con gli strumenti che hai, e cosa ti servirebbe.
+- Consegna: immagini singole per la chat (percorsi nel ramo), SVG nel ramo, pagina aggiornata. Crediti: solo quelli
+  rimasti; il vettoriale definitivo non dovrebbe averne bisogno.
+
 ## Esito
 **Consegnato l'11/12/2026.** Pagina unica, leggibile dal telefono: https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE
 (privata, la vede solo l'account di William). La stessa pagina è in `ios/docs/design/T-035-mascotte/index.html`, con le

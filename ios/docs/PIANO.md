@@ -82,7 +82,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-032 Scheda dello store pronta per la 1.3 (età 13+, note per il revisore), senza inviare | Developer | `task/T-032-store` | fatto 19/11 (#61): niente scritto su App Store Connect |
 | T-033 Promemoria serale sbagliato a obiettivo raggiunto («mancano 10.000») | Developer | `task/T-033-promemoria` | fatto 5/12 (#62): solo con un conteggio di oggi conosciuto; il difetto c'è anche nella 1.2 pubblicata |
 | T-034 Correzione urgente 1.2.1 dal codice della 1.2, store avviabile a mano dal ramo | Developer | `uscita/1.2.1` (non si unisce) | fatto 5/12 (#63): build 1.216.1, inviata ad Apple il 5/12 |
-| T-035 NEAT 2.0: tre mascotte e la giornata tipo, in manga e in pastello | Designer | `design/T-035-mascotte` | assegnato 11/12 |
+| T-035 NEAT 2.0: mascotte e giornata tipo; scelta la lumaca Lemme (D-050), ora in pezzi animabili | Designer | `design/T-035-mascotte` | in corso, quarto giro 11/12 |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

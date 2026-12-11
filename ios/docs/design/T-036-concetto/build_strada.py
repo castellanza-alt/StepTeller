@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""T-036 secondo giro (D-053): la strada che scorre verso destra, con tappe.
-Genera in ./schermate: r2-*.html (schermate 393x852), r2-striscia.html (la giornata intera, 2000x852)
-e, con l'argomento «video», i fotogrammi del trascinamento (r2-f-NNN.html). Bozzetti, non codice dell'app."""
+"""T-036 secondo e terzo giro (D-053, D-054): la strada che scorre verso destra, con tappe; Slo è una tartaruga.
+Genera in ./schermate: r3-*.html (schermate 393x852), r3-striscia.html (la giornata intera, 2000x852)
+e, con l'argomento «video», i fotogrammi del trascinamento (r3-f-NNN.html). Bozzetti, non codice dell'app."""
 import math, os, sys
 from build_schermate import CSS, OUT, SLO, SLO_N, top, bub, spark, zzz
 
@@ -41,7 +41,14 @@ def el(kind, x, fatto=False):
 SCENA = [(230, 'albero'), (330, 'fiori'), (430, 'cespuglio'), (680, 'fungo'), (790, 'albero'), (880, 'cartello'), (1100, 'fiori'),
          (1210, 'mulino'), (1310, 'cespuglio'), (1560, 'albero'), (1660, 'fiori'), (1740, 'fungo')]
 
-def mondo(p, tutto=False):
+def orme(a, b):
+    o = ''
+    for i, x in enumerate(range(int(a), int(b), 13)):
+        y = yr(x) + (6 if i % 2 else -6)
+        o += '<ellipse cx="%d" cy="%.1f" rx="4.6" ry="3.2" fill="%s"/>' % (x, y, R) + ''.join('<circle cx="%.1f" cy="%.1f" r="1.3" fill="%s"/>' % (x + 6.2, y + d, R) for d in (-2.6, 0, 2.6))
+    return o
+
+def mondo(p, tutto=False, notte=False):
     """Ritorna (lontano, vicino): due SVG larghi W. Oltre la prossima tappa gli elementi sono sagome."""
     pp = min(p, 1.0); xs = xp(pp)
     nxt = next((f for f, _, _ in TAPPE if f > pp + 1e-6), 1.0)
@@ -54,10 +61,10 @@ def mondo(p, tutto=False):
     sagome = ''.join(el(k, x, f) for x, k, f in els if x > limite)
     near = ('<svg width="%d" height="852" viewBox="0 0 %d 852" style="position:absolute;top:0"><defs><pattern id="rt" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="%s"/></pattern></defs>' % (W, W, I)
             + '<path d="M0,%.0f ' % yr(0) + ' '.join('L%d,%.1f' % (x, yr(x)) for x in range(0, W + 1, 16)) + ' V852 H0Z" fill="var(--soft)"/>'
-            + chiari + '<g style="filter:brightness(0) opacity(.16)">' + sagome + '</g>'
+            + chiari + '<g style="filter:%s">' % ('brightness(0) invert(1) opacity(.3)' if notte else 'brightness(0) opacity(.16)') + sagome + '</g>'
             + '<path d="%s" fill="none" stroke="%s" stroke-width="40" stroke-linecap="round"/><path d="%s" fill="none" stroke="%s" stroke-width="33" stroke-linecap="round"/>' % (road(-30, W + 30), I, road(-30, W + 30), P)
             + '<path d="%s" fill="none" stroke="%s" stroke-width="2.5" stroke-dasharray="3 13" stroke-linecap="round" opacity=".5"/>' % (road(max(0, xs - 60), W + 30), I)
-            + ('<path d="%s" fill="none" stroke="%s" stroke-width="11" stroke-linecap="round"/>' % (road(X0 - 40, xs - 100), R) if xs - 100 > X0 - 30 else '')
+            + (orme(X0 - 30, xs - 96) if xs - 96 > X0 - 30 else '')
             + '</svg>')
     return far, near
 
@@ -79,14 +86,14 @@ def pagina(nome, corpo, notte=False, w=393, extra=''):
 
 def chips(*t): return '<div style="position:absolute;left:0;right:0;bottom:78px;display:flex;gap:8px;justify-content:center;z-index:15">' + ''.join('<span class="chip" style="padding:8px 13px;font-size:13.5px">%s</span>' % c for c in t) + '</div>'
 
-def scena(nome, p, testo='', ora='giorno', notte=False, dx=0, festa=False, dorme=False, sotto='', etichetta='', dito=None, risposte=('Quanto manca?', 'Guarda avanti →'), bw=290):
+def scena(nome, p, testo='', ora='giorno', notte=False, dx=0, festa=False, dorme=False, posa='cammina-1', sotto='', etichetta='', dito=None, risposte=('Quanto manca?', 'Guarda avanti →'), bw=290):
     xs = xp(min(p, 1.0)); cam0 = max(0, min(W - 393, xs - 230)); cam = max(0, min(W - 393, cam0 + dx))
-    far, near = mondo(p)
+    far, near = mondo(p, notte=notte)
     c = cielo(ora, notte) + '<div style="position:absolute;inset:0;overflow:hidden"><div style="position:absolute;top:0;left:%.0fpx">%s</div><div style="position:absolute;top:0;left:%.0fpx">%s</div>' % (-cam * 0.5, far, -cam, near)
     sx = xs - cam - 150; sy = yr(xs - 86) + 10 - 119
-    c += '<img class="slo" src="%s" style="left:%.0fpx;top:%.0fpx;width:120px">' % (SLO_N if notte else SLO, sx, sy)
+    c += '<img class="slo" src="../asset/tarta-%s%s.png" style="left:%.0fpx;top:%.0fpx;width:%dpx;transform:translateY(-100%%)">' % (posa, '-notte' if notte else '', sx, yr(xs - 86) + 14, 124 if posa != 'festa' else 104)
     if festa: c += spark(sx - 22, sy - 4, 24) + spark(sx + 112, sy - 22, 18, I) + spark(sx + 128, sy + 40, 14) + spark(sx + 24, sy - 34, 13)
-    if dorme: c += zzz(int(sx + 104), int(sy - 28))
+    
     c += '</div><div class="st"><span>9:41</span><i></i></div>' + top()
     if etichetta: c += '<div class="lbl" style="position:absolute;top:116px;left:22px;z-index:15">' + etichetta + '</div>'
     guarda = abs(dx) > 100
@@ -100,12 +107,12 @@ def scena(nome, p, testo='', ora='giorno', notte=False, dx=0, festa=False, dorme
 def striscia():
     far, near = mondo(0.5, tutto=True)
     c = '<div style="position:absolute;top:0;left:-140px">%s</div><div style="position:absolute;top:0;left:0">%s</div>' % (far, near)
-    xs = xp(0.5); c += '<img class="slo" src="%s" style="left:%.0fpx;top:%.0fpx;width:120px">' % (SLO, xs - 150, yr(xs - 86) + 10 - 119)
+    xs = xp(0.5); c += '<img class="slo" src="../asset/tarta-cammina-1.png" style="left:%.0fpx;top:%.0fpx;width:124px;transform:translateY(-100%%)">' % (xs - 150, yr(xs - 86) + 14)
     for x, t, s2 in [(X0 - 70, 'Casa', 'mattina, 0 passi')] + [(xp(f), n, '%s passi' % ('{:,}'.format(int(10000 * f)).replace(',', '.'))) for f, _, n in TAPPE] + [(X1 + 40, 'Bandierina', '10.000 passi')]:
         c += '<div style="position:absolute;left:%.0fpx;top:700px;width:200px;margin-left:-100px;text-align:center"><div class="a" style="font-size:26px">%s</div><div style="font-weight:700;color:var(--mute);font-size:15px">%s</div></div>' % (x, t, s2)
     for cx, cy in ((150, 300), (1000, 170), (1850, 280)): c += '<svg style="position:absolute;left:%dpx;top:%dpx" width="100" height="100" viewBox="-50 -50 100 100"><circle r="24" fill="none" stroke="%s" stroke-width="3"/>%s</svg>' % (cx - 50, cy - 50, R, ''.join('<path d="M%.0f,%.0f L%.0f,%.0f" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (32 * math.cos(a * .524), 32 * math.sin(a * .524), 41 * math.cos(a * .524), 41 * math.sin(a * .524), R) for a in range(12)))
-    c += '<div class="a" style="position:absolute;left:40px;top:40px;font-size:40px">Una giornata di Slo: la strada intera</div><div style="position:absolute;left:40px;top:96px;font-weight:700;color:var(--mute);font-size:18px">Sul telefono se ne vede un quinto alla volta. Qui Slo è a metà: scia rossa dietro, strada da fare davanti.</div>'
-    pagina('r2-striscia', c, w=W)
+    c += '<div class="a" style="position:absolute;left:40px;top:40px;font-size:40px">Una giornata di Slo: la strada intera</div><div style="position:absolute;left:40px;top:96px;font-weight:700;color:var(--mute);font-size:18px">Sul telefono se ne vede un quinto alla volta. Qui Slo è a metà: orme rosse dietro, strada da fare davanti.</div>'
+    pagina('r3-striscia', c, w=W)
 
 def storico():
     """A sinistra della casa: i giorni passati, uno per tratto corto, sulla stessa strada."""
@@ -126,13 +133,13 @@ def storico():
     pagina('r2-07-storico', c)
 
 def tutte():
-    scena('r2-01-mattina', 0.09, dx=-63, testo= 'Buongiorno! Prima tappa: una <b>panchina</b>, a 2.500 passi. Il resto si scopre.', ora='mattina', etichetta='Mattina', sotto='900 su 10.000 · prossima tappa a 2.500')
-    scena('r2-02-vicino-tappa', 0.44, 'Siamo a <b>4.400</b>. La fontana è lì: ancora <b>600 passi</b>, sei minuti.', etichetta='Vicino a una tappa', sotto='4.400 su 10.000 · fontana a 5.000')
-    scena('r2-03-arrivo-tappa', 0.50, '<b>Fontana!</b> Metà strada: 5.000 passi. Bevo un sorso e si riparte.', etichetta='Arrivo a una tappa', festa=True, sotto='5.000 su 10.000 · prossima: a 7.500', risposte=('Cosa c\'è dopo?', 'Guarda avanti →'))
-    scena('r2-04-dito-avanti', 0.50, dx=330, etichetta='', dito=(150, 430), sotto='Più avanti si vede solo la sagoma: la sorpresa resta.')
-    scena('r2-05-bandierina', 1.0, '<b>10.000!</b> Bandierina presa, giorno 23 di fila. Oggi il guscio ha messo un giro.', ora='pomeriggio', etichetta='Bandierina', festa=True, sotto='10.240 su 10.000 · tre tappe su tre', risposte=('E la settimana?', '← Guarda la strada'), bw=280)
-    scena('r2-06-sera', 0.73, 'Oggi <b>7.300</b>: fino a un passo dal ponte. Dormo qui, domani strada nuova.', notte=True, etichetta='Sera', dorme=True, sotto='7.300 su 10.000 · due tappe su tre', risposte=('Buonanotte', '← I giorni fatti'))
-    storico(); striscia()
+    scena('r3-01-mattina', 0.09, dx=-63, testo= 'Buongiorno! Prima tappa: una <b>panchina</b>, a 2.500 passi. Il resto si scopre.', ora='mattina', etichetta='Mattina', sotto='900 su 10.000 · prossima tappa a 2.500')
+    scena('r3-02-vicino-tappa', 0.44, 'Siamo a <b>4.400</b>. La fontana è lì: ancora <b>600 passi</b>, sei minuti.', etichetta='Vicino a una tappa', sotto='4.400 su 10.000 · fontana a 5.000')
+    scena('r3-03-arrivo-tappa', 0.50, '<b>Fontana!</b> Metà strada: 5.000 passi. Bevo un sorso e si riparte.', etichetta='Arrivo a una tappa', festa=True, posa='festa', sotto='5.000 su 10.000 · prossima: a 7.500', risposte=('Cosa c\'è dopo?', 'Guarda avanti →'))
+    scena('r3-04-dito-avanti', 0.44, dx=290, etichetta='', dito=(150, 430), sotto='Più avanti si vede solo la sagoma: la sorpresa resta.')
+    scena('r3-05-bandierina', 1.0, '<b>10.000!</b> Bandierina presa, giorno 23 di fila. Oggi il guscio ha messo un giro.', ora='pomeriggio', etichetta='Bandierina', festa=True, posa='festa', sotto='10.240 su 10.000 · tre tappe su tre', risposte=('E la settimana?', '← Guarda la strada'), bw=280)
+    scena('r3-06-sera', 0.73, 'Oggi <b>7.300</b>: fino a un passo dal ponte. Dormo qui, domani strada nuova.', notte=True, etichetta='Sera', dorme=True, posa='sonno', sotto='7.300 su 10.000 · due tappe su tre', risposte=('Buonanotte', '← I giorni fatti'))
+    striscia()
 
 def video(n=66):
     for i in range(n):
@@ -142,7 +149,7 @@ def video(n=66):
         elif t < .68: k = 1
         else: u = (t - .68) / .32; k = 1 - u * u * (3 - 2 * u)
         dito = (int(280 - 190 * k), 430) if .08 < t < .66 else None
-        scena('r2-f-%03d' % i, 0.44, 'Siamo a <b>4.400</b>. La fontana è lì: ancora <b>600 passi</b>, sei minuti.', dx=int(470 * k), dito=dito, sotto='4.400 su 10.000 · fontana a 5.000')
+        scena('r3-f-%03d' % i, 0.44, 'Siamo a <b>4.400</b>. La fontana è lì: ancora <b>600 passi</b>, sei minuti.', dx=int(470 * k), dito=dito, sotto='4.400 su 10.000 · fontana a 5.000')
 
 if __name__ == '__main__':
     tutte()

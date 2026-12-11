@@ -193,3 +193,46 @@ devono calcolare la stessa strada dalla data.
 
 **Spesa:** nessuna. 0 crediti, restano 8 (non riletti). File temporanei cancellati.
 
+### Esito del terzo giro: Slo è una tartaruga (11/12/2026, Designer)
+Scheda del personaggio fatta sempre con l'immagine di William allegata al generatore, e strada rifatta con la
+tartaruga. Pagina aggiornata allo stesso indirizzo (https://claude.ai/artifact/YA6xkoxPSijxJGcNrZEQFo): il terzo
+giro è in cima, lumaca e primi giri sotto come storia.
+
+**Scheda del personaggio** (in `ios/docs/design/T-036-concetto/img/`)
+- `r3-stadi.jpg`: i cinque stadi. Uovo a pois rossi che si schiude; appena nata, guscio molle rosa senza piastre;
+  cucciola (il riferimento); ragazza, guscio più grande e scuro con bordo chiaro; adulta, guscio a cupola con bordo
+  nero. Testa grande a ogni stadio, nessun collo lungo.
+- `r3-lato-cammina.jpg`: di profilo verso destra, tre pose del passo a quattro zampe.
+- `r3-umori.jpg`: contenta, fiera, assonnata, un po' giù, festa, saluto, ritirata nel guscio.
+- `r3-lato-in-piedi-scartata.jpg`: primo tentativo della vista di lato, venuto su due zampe. Scartato, tenuto solo
+  per confronto (non è in pagina).
+
+**Sulla strada**
+- `r3-striscia-giornata.jpg`, `r3-02-vicino-tappa.jpg`, `r3-03-arrivo-tappa.jpg`, `r3-06-sera.jpg` (i tre chiesti),
+  più `r3-01-mattina.jpg`, `r3-04-dito-avanti.jpg`, `r3-05-bandierina.jpg` e il video `r3-trascinamento.mp4`.
+- **Al posto della scia: orme rosse** sulla strada già fatta. Alternativa: strada colorata di rosso come prima, più
+  leggibile da lontano ma meno da tartaruga. Lo storico (`r2-07-storico.jpg`) non è rifatto: lì non c'è Slo, ma la
+  linea rossa andrebbe cambiata in orme.
+- **Sistemato:** di notte le sagome sono chiare e si vedono; lo sguardo in avanti parte dallo stesso momento del
+  video (4.400 passi) e mostra la fontana a colori e tutto il resto in sagoma.
+- Pose ritagliate per le schermate in `asset/tarta-*.png` (giorno e `-notte`), da `cut.py` non conservato: sono
+  ritagli delle tavole, non pezzi per Rive.
+
+**Limiti**
+- La tartaruga ha ombre morbide e volume; il mondo attorno è a linea piatta. Insieme reggono, ma lo stile del
+  paesaggio andrà avvicinato a lei (o viceversa): da decidere.
+- «Un po' giù» è venuta triste, con le sopracciglia in giù: per il tono (D-049) la rifarei più neutra.
+- L'adulta ha il bordo nero del guscio, la ragazza quello chiaro: sono scelte del generatore su mia indicazione,
+  non di William.
+- Le tre pose del passo non sono un ciclo vero: bastano per capire la vista, non per animare.
+- La versione notte è la stessa immagine tinta d'azzurro con un bordo chiaro, non un disegno notturno.
+- Video finto come nel secondo giro; non rivisto in movimento (un fotogramma guardato). Pagina non riaperta sul
+  telefono.
+- Impostazioni, notifiche, widget e primo avvio sono ancora quelli del primo giro, con la lumaca.
+
+**Spesa del terzo giro:** saldo riletto prima di generare: 8 crediti. Spesi 8 (4 immagini: stadi, lato in piedi,
+umori, lato a quattro zampe). **Restano 0** (calcolati). Nessun acquisto. Per altre pose serve che generi William
+con lo stesso riferimento.
+
+**Rive:** non ho controllato se l'accesso è stato fatto; la prova viene dopo questo giro.
+

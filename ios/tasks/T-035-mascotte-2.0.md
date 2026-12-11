@@ -331,3 +331,42 @@ giro, i suoi file e la scheda del secondo giro: li rinomino quando arriva il nom
 
 **Spesa del quinto giro:** saldo riletto prima di generare: 20 crediti. Spesi 8 (4 immagini), restano 12
 (calcolati). Nessun acquisto. File temporanei cancellati.
+
+### Prova di Rive: ferma all'accesso (11/12/2026)
+Non riuscita, non per Rive ma per l'accesso: nessun browser che posso guidare ha la sessione di William. Nel browser
+dentro l'app Claude `editor.rive.app` porta alla pagina di accesso; l'unico Chrome collegato a Claude è un PC Windows,
+non il Mac, e anche lì c'è la pagina di accesso (scheda richiusa); sul Mac l'app Rive non è installata. Non ho scritto
+password né rifatto accessi. Niente importato, niente esportato: le domande sul file `.riv` restano aperte. Per
+ripartire serve l'accesso di William nel pannello Browser della sessione del Designer, oppure l'estensione Claude
+collegata al Chrome del Mac.
+
+### Esito del sesto giro: la lumaca come verrebbe nell'app (11/12/2026)
+La lumaca nello stile dell'app (rosso, nero, bianco carta, contorno a inchiostro, retini), più super deformed, e
+montata sulla Home vera di giorno e di notte. Pagina aggiornata allo stesso indirizzo
+(https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE): queste immagini sono in cima, i giri precedenti sotto.
+
+Immagini singole per la chat, in `ios/docs/design/T-035-mascotte/img/`:
+- `r6-lumaca-manga.jpg` — la lumaca da sola, stadio 3: guscio rosso con spirale nera, testa bianca enorme, occhi
+  grandi e bassi, quattro piedini.
+- `r6-home-giorno.jpg` — sulla Home di giorno, al posto del cuore, con fumetto e scia. **È quella che conta.**
+- `r6-home-notte.jpg` — sulla Home di notte, con il bordo chiaro attorno.
+- `r6-lumaca-manga-nera.jpg` — variante a corpo nero, occhi bianchi, antenne rosse (solo da sola, non sulla Home).
+
+**Come sono fatte le due Home:** la schermata è uno screenshot vero dell'app (simulatore, voce normale, 3.465 passi
+su 10.000, tema natalizio spento). Lumaca, fumetto e scia sono montati sopra senza generatore: la lumaca è larga
+circa un terzo dello schermo, appoggiata sulla strada a sinistra; il fumetto usa il font dell'app (Anton).
+
+**Cosa consiglio:** la versione a corpo bianco. Si stacca da sola sia sul bianco sia sul blu della notte, e il
+guscio rosso resta il segno che si riconosce. La nera ha più carattere ma di notte dipende dal bordo chiaro.
+
+**Limiti da sapere:**
+- La lumaca è un'immagine intera del generatore: pezzi separati e cinque stadi in questo stile non ci sono ancora.
+- Il fumetto è rifatto a mano: dritto e non inclinato come quello vero, e la frase («3.465 passi. Piano piano si
+  arriva.») è un esempio di tono, non un testo approvato.
+- La scia è solo accennata (tre tratti rossi dietro): la scia come barra della giornata non è disegnata.
+- Grandezza e posizione sulla Home sono una mia proposta; copre un pezzo di colline e, di notte, sta sotto la luna.
+- Rispetto al 3D del quinto giro il volume è più da disegno che da modello: ombre a retino, non luce vera.
+- Non ho riguardato la pagina sul telefono dopo questo aggiornamento.
+
+**Spesa del sesto giro:** saldo riletto prima di generare: 12 crediti. Spesi 4 (2 immagini), restano 8 (calcolati).
+Nessun acquisto. Simulatore temporaneo creato e cancellato; build e file temporanei cancellati.

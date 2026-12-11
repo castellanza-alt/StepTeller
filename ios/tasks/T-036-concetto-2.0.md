@@ -297,3 +297,56 @@ lui: peso del pacchetto, e come si comporta la schermata con il marchio dentro u
   22.208, corretto). Per il lavoro vero serve una persona su Rive, o il suo agente.
 - File di prova lasciato com'è, non rinominato e non condiviso.
 
+### Esito del quarto giro: Slo animata con la Rive CLI (12/12/2026, Designer)
+**Riuscito: tutti e quattro i passi reggono**, senza account Rive e senza crediti. Slo respira, batte le ciglia,
+saluta e cammina; il file `.riv` pesa 20 kB. Tempo: circa un quarto d'ora di lavoro di macchina (00:15–00:27),
+quasi tutto per leggere `rive docs` e scrivere il generatore.
+
+**Cosa c'è** (in `ios/docs/design/T-036-concetto/rive/`)
+- `slo/`: progetto Rive tutto vettoriale. Due tavole da 600×600 in un file: **`Slo`** (tre quarti: `respiro` in
+  ciclo di 3 s, `ciglia` ogni 4 s, `saluto`) e **`SloCammina`** (di lato: `passo` in ciclo di 1,2 s più le ciglia).
+  Il saluto parte dal dato `saluta` (vero/falso) del view model `Slo`: è l'ingresso che userà il Developer.
+- `slo-foto/`: variante «pezzi come immagini». La testa ritagliata dal riferimento di William sopra il corpo, con
+  palpebre vettoriali: solo respiro e ciglia.
+- `build_slo.py` scrive insieme `scene.rml` e i due SVG a livelli (`slo-tre-quarti.svg`, `slo-lato.svg`: testa,
+  occhi, guance, guscio, quattro zampe, coda, con le sovrapposizioni); `taglia_foto.py` e `build_foto.py` fanno la
+  variante a immagini; `scatta.sh` monta i video dai fermi immagine di `rive --screenshot --advance`.
+
+**Il punto da giudicare: quanto resta del look** (`img/r4-confronto-riferimento-rive.jpg`, `img/r4-confronto-lato.jpg`)
+- **Vettoriale:** restano la testa enorme, gli occhi lucidi, le guance, i colori e il contorno nero; il volume c'è
+  con sfumature radiali e un lucido sfumato. **Si perdono** l'ombreggiatura morbida, il retino, il rilievo delle
+  piastre e le pieghe del corpo: è più «adesivo» che «3D». Le forme sono a occhio dal riferimento, non identiche
+  (guscio più liscio, piastre semplificate).
+- **Pezzi ritagliati:** il look è quello di William, identico, e respiro e ciglia funzionano. Ma si muove solo la
+  testa: per zampe e passo ogni pezzo va ritagliato e va ridipinto quello che sta dietro (lì servono crediti o mano).
+- **Quale regge meglio:** per l'aspetto i ritagli; per il movimento il vettoriale. Proposta: vettoriale rifinito da
+  una mano sul riferimento, oppure ritagli per le pose ferme e vettoriale solo per il passo. Decide William.
+
+**Cosa ha retto**
+- La CLI da sola: `rive create`, `--verify`, `inspect`, `--screenshot`, `--once`. Nessun `login`, `push`, `--publish`.
+- I pezzi con le sovrapposizioni: in nessuna delle quattro animazioni si stacca qualcosa.
+- L'ingresso `saluta`: provato con `--data=saluta=true`, torna al respiro a fine saluto.
+- Peso: `slo.riv` **19.774 byte** (due tavole, cinque animazioni); `slo-foto.riv` **122.137 byte** (due immagini).
+
+**Cosa non ha retto, o non è come nel video**
+- **VectorCraft non fa i livelli per pezzo.** Il ricalco automatico del riferimento dà 533 tracciati raggruppati
+  per colore (635 kB), fedele da fermo ma non animabile. L'ho usato per quello e per controllare l'SVG.
+- **La Rive CLI non importa SVG:** la scena si scrive in RML. Per questo SVG e RML escono dallo stesso generatore.
+- Il `.rev` da aprire nell'editor di Rive chiede l'accesso (`--rev`): non fatto. Chi rifinisce lavora sui sorgenti.
+
+**Limiti**
+- Video montati da fermi immagine a 30 al secondo: ho guardato i fotogrammi, non i video in movimento.
+- Il passo è sul posto, con zampe rigide che ruotano dall'anca (niente ginocchio); non c'è il terreno che scorre.
+- Nel saluto la zampa lontana esce da dietro il petto: funziona, ma è una zampa, non un braccio.
+- Variante a immagini: lo sfondo bianco è dentro l'immagine del corpo; nel battito resta visibile la piega dell'occhio.
+- Solo cucciola, solo giorno; nessuno stadio, umore o notte.
+- **Da verificare con il Developer:** che il runtime iOS carichi il `.riv` non firmato di `--once` (non ha script),
+  la versione minima per view model e sfumati, e la schermata con il marchio del piano gratuito. Non provati.
+
+**Consegna** (in `/Volumes/SSD/Temp/NEAT/t036-rive/`, da cancellare dopo l'invio)
+- `respiro.mp4` (12 s), `saluto.mp4` (4 s), `passo.mp4` (4 s): vettoriale;
+- `respiro-foto.mp4` (12 s): pezzi ritagliati;
+- `confronto-riferimento-rive.jpg`, `confronto-lato.jpg` (anche in `img/` come `r4-…`).
+
+**Spesa:** nessuna. 0 crediti, nessun accesso, nessuna pubblicazione. Nessun processo acceso.
+

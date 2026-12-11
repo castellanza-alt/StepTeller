@@ -1,0 +1,145 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:118" styleId="0:125" width="600" height="600" name="SloFoto" id="0:126">
+        <LayoutComponentStyle name="Stile" id="0:125"/>
+        <Fill name="Sfondo"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+        <Node x="0.00" y="0.00" scaleX="0.5" scaleY="0.5" name="radice" id="0:115">
+            <Node x="720.00" y="770.00" name="testa" id="0:113">
+                <Node x="0.00" y="0.00" opacity="0" name="palpebra-sinistra" id="0:105">
+                    <Shape x="0.00" y="0.00" name="palpebra-sinistra-arco" id="0:103">
+                        <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                            <CubicDetachedVertex x="-124.0" y="-170.0" inRotation="0.0000" inDistance="0.0" outRotation="0.6107" outDistance="19.5"/>
+                            <CubicDetachedVertex x="-84.0" y="-142.0" inRotation="-2.7187" inDistance="19.1" outRotation="0.4229" outDistance="16.0"/>
+                            <CubicDetachedVertex x="-44.0" y="-134.0" inRotation="-3.1416" inDistance="16.0" outRotation="0.0000" outDistance="16.0"/>
+                            <CubicDetachedVertex x="-4.0" y="-142.0" inRotation="2.7187" inDistance="16.0" outRotation="-0.4229" outDistance="19.1"/>
+                            <CubicDetachedVertex x="36.0" y="-170.0" inRotation="2.5309" inDistance="19.5" outRotation="0.0000" outDistance="0.0"/>
+                        </PointsPath>
+                        <Stroke thickness="8" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="-34.00" y="-186.00" name="palpebra-sinistra-pelle" id="0:104">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="186" height="220" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFF6F1E5" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node x="0.00" y="0.00" opacity="0" name="palpebra-destra" id="0:108">
+                    <Shape x="0.00" y="0.00" name="palpebra-destra-arco" id="0:106">
+                        <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                            <CubicDetachedVertex x="178.0" y="-182.0" inRotation="0.0000" inDistance="0.0" outRotation="0.7854" outDistance="11.3"/>
+                            <CubicDetachedVertex x="198.0" y="-162.0" inRotation="-2.5415" inDistance="11.0" outRotation="0.6001" outDistance="7.4"/>
+                            <CubicDetachedVertex x="216.0" y="-156.0" inRotation="-3.1416" inDistance="7.2" outRotation="0.0000" outDistance="7.2"/>
+                            <CubicDetachedVertex x="234.0" y="-162.0" inRotation="2.5415" inDistance="7.4" outRotation="-0.6001" outDistance="11.0"/>
+                            <CubicDetachedVertex x="254.0" y="-182.0" inRotation="2.3562" inDistance="11.3" outRotation="0.0000" outDistance="0.0"/>
+                        </PointsPath>
+                        <Stroke thickness="8" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="210.00" y="-190.00" name="palpebra-destra-pelle" id="0:107">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="92" height="180" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFF6F1E5" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node x="0.00" y="0.00" name="occhio-sinistro-finto" id="0:101">
+                </Node>
+                <Node x="0.00" y="0.00" name="occhio-destro-finto" id="0:102">
+                </Node>
+                <Image x="-1.5" y="-209.0" assetId="0:111" name="testa-immagine" id="0:109"/>
+            </Node>
+            <Node x="600.00" y="1050.00" name="corpo" id="0:114">
+                <Image x="0" y="-450" assetId="0:112" name="corpo-immagine" id="0:110"/>
+            </Node>
+        </Node>
+        <StateMachine name="Slo" id="0:118">
+            <StateMachineLayer name="corpo" id="0:121">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:119"/></EntryState>
+                <AnimationState x="200" animationId="0:116" id="0:119"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="ciglia" id="0:124">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:122"/></EntryState>
+                <AnimationState x="200" animationId="0:117" id="0:122"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="180" name="respiro" id="0:116">
+            <KeyedObject objectId="0:114">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.01400" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:113">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="770.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="761.00000" frame="95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="770.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.02000" frame="95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="240" name="ciglia" id="0:117">
+            <KeyedObject objectId="0:101">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="166" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:105">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:102">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="166" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:108">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ImageAsset file="testa.webp" name="testa" id="0:111"/>
+    <ImageAsset file="corpo.jpg" name="corpo" id="0:112"/>
+</Rive>

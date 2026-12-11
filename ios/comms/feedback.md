@@ -3,6 +3,14 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, NEAT dopo Natale (nessuna build), prima al Designer poi al Director: app con gamification e mascotte
+  alla Duolingo, in circa tre settimane, «come se volessi essere la prima app gratuita dell'App Store e vincere tutti
+  i premi di design». Risposte: «1. 1.3 non esce. Uscirà la 2 con questa evoluzione. 2. Mascotte: nuovo. Capiamo
+  cosa. Io voglio grande empatia e deve crescere o decrescere in base a quello che succede. Così utente entra e
+  cammina per far crescere la mascotte. 3. Tono: no, restiamo su una cosa più morbida. 4. Stile: non sono convinto. Di
+  solito i toni del pastello funzionano meglio. Se si riuscisse a tenerlo però sarei più felice. Manga rosso e nero e
+  prospettive iperboliche tipo obiettivo macro super distorsione. 5. Confermo.» → D-049, T-035
+- **06/12/2026**, 1.2.1 (build 1.216.1): pubblicata sull'App Store.
 - **05/12/2026**, 1.2 sullo store con lo stesso difetto del promemoria: «Se l'app nello store ha lo stesso difetto
   bisogna correggerla subito.» Alla domanda se inviare dopo la sua prova o subito: «2» (invia subito). → D-048, T-034,
   1.2.1 build 1.216.1 inviata il 5/12

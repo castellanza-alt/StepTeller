@@ -29,6 +29,15 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-049 NEAT 2.0 (11/12/2026, William).** La 1.3 con la voce cattiva **non esce**: «1.3 non esce. Uscirà la 2 con
+  questa evoluzione.» La 2.0 è un'app che spinge a controllare i passi più volte al giorno (gamification, idea
+  centrale: il ritmo della giornata), con una **mascotte nuova** al posto del cuore: «grande empatia e deve crescere o
+  decrescere in base a quello che succede. Così l'utente entra e cammina per far crescere la mascotte.» **Tono
+  morbido**: niente insulti né parolacce (D-044, D-045, D-047 superate; il catalogo delle battute resta in archivio in
+  `docs/design/T-021-nasty/`, non si cancella). **Stile:** William non è convinto («di solito i toni del pastello
+  funzionano meglio»), ma sarebbe più contento di tenere il manga rosso e nero con le prospettive iperboliche: si
+  decide vedendo le due versioni. **Privacy** confermata: niente account, classifiche, sfide tra amici. Sullo store
+  resta la 1.2.1. La PR #57 (privacy 1.3) non si unisce. → T-035
 - **D-048 Correzione urgente 1.2.1 (05/12/2026, William).** «Se l'app nello store ha lo stesso difetto bisogna
   correggerla subito.» Il difetto è T-033 (promemoria serale «mancano 10.000» a obiettivo raggiunto), presente nella
   1.2 pubblicata. Eccezione a `RILASCIO.md` §6 («una sola versione aperta alla volta»): la 1.3 resta aperta su `main`

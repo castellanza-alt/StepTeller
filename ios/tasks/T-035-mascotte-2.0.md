@@ -1,0 +1,49 @@
+# T-035 NEAT 2.0: tre mascotte tra cui scegliere e la giornata tipo
+**Assegnato a:** Designer **Base:** `main` **Stato:** assegnato 11/12/2026
+
+## Perché
+D-049 (leggila, con le parole di William in `comms/feedback.md`, 11/12). La 1.3 con la voce cattiva non esce. La 2.0
+è un'app che fa controllare i passi più volte al giorno, con una mascotte nuova. La tua nota di passaggio vale come
+punto di partenza; l'idea centrale (il ritmo della giornata) è confermata dal Director.
+
+Cosa ha deciso William:
+- **Mascotte nuova.** «Io voglio grande empatia e deve crescere o decrescere in base a quello che succede. Così
+  l'utente entra e cammina per far crescere la mascotte.»
+- **Tono morbido.** Niente insulti, niente parolacce, niente sarcasmo che umilia. Il cuore con le corna è archiviato.
+- **Stile, ancora aperto.** «Non sono convinto. Di solito i toni del pastello funzionano meglio. Se si riuscisse a
+  tenerlo però sarei più felice. Manga rosso e nero e prospettive iperboliche, tipo obiettivo macro, super
+  distorsione.» Va fatto vedere, non discusso.
+- **Privacy intoccabile:** niente account, classifiche, sfide tra amici. Solo i dati che l'app ha: passi, obiettivo,
+  ora, giornate passate in Salute, serie, Jolly.
+- Livello richiesto: «come se volessi essere la prima app gratuita dell'App Store e vincere tutti i premi di design».
+
+## Cosa fare (ramo `design/T-035-mascotte`, worktree `/Volumes/SSD/Developer/neat-design`)
+1. **Tre mascotte davvero diverse** (non tre varianti della stessa). Per ognuna:
+   - cos'è, come si chiama (proposta), perché suscita empatia;
+   - **come cresce e decresce**: 4–5 stadi disegnati, e la regola che li muove (che cosa la fa crescere, che cosa la
+     fa calare, in quanto tempo). La regola deve reggere con i dati veri: un giorno storto non deve distruggere
+     settimane; decidi se può regredire fino a uno stadio minimo, mai «morire». Dimmi i rischi (la gente disinstalla
+     le app che la fanno sentire in colpa);
+   - 4–5 stati d'animo legati al ritmo della giornata (avanti, in linea, indietro, obiettivo fatto, giorno saltato);
+   - tre frasi d'esempio nel tono morbido, corte (massimo 12 parole), senza genere di chi legge.
+2. **Lo stile, a confronto.** La stessa schermata Home con la mascotte che consigli, in due versioni: manga rosso e
+   nero con prospettiva iperbolica (grandangolo spinto, soggetto che esce dallo schermo), e pastello. Stessa
+   composizione, così William confronta lo stile e non il disegno. Di' quale consigli e perché, in due righe.
+3. **La giornata tipo** con la mascotte che consigli, schermata per schermata: mattina (si parte), metà giornata
+   indietro sul ritmo, pomeriggio avanti, obiettivo raggiunto, sera con obiettivo mancato. Per ognuna: Home, più la
+   notifica o il widget che ha portato lì. Massimo sei schermate.
+4. **Cosa ci sta in tre settimane, con Natale in mezzo:** dividi in «primo tempo» (uscita) e «secondo tempo» (dopo),
+   con il costo di animazione di ogni mascotte: una mascotte che cambia stadio e umore va animata, non solo disegnata.
+
+## Come consegnare (regola di William, memoria del Director)
+Una pagina sola che si apre direttamente sulle cose, leggibile dal telefono, senza menu né tavole da cercare: prima le
+tre mascotte una sotto l'altra, poi il confronto di stile, poi la giornata. Oppure immagini singole che metto in chat.
+Mai «apri la tela e vai alla tavola N». Per ogni scelta che William deve fare, la cosa da giudicare sta sopra la
+domanda.
+
+## Non fare
+Niente codice e niente modifiche all'app. Nessuna spesa nuova (D-035): i crediti rimasti si possono usare, non se ne
+comprano. Non riusare il cuore con le corna. Disco: solo SSD, file pesanti in `/Volumes/SSD/Temp/NEAT/`, cancellati
+a fine compito.
+
+## Esito

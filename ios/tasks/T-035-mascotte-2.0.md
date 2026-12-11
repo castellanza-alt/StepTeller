@@ -62,6 +62,33 @@ La parola è **tenere**: Vampa, Ciuffo e Zampa sono simpatiche, non tenere. Cosa
 - Stessa consegna: immagini singole per la chat e la pagina aggiornata. Di' quale consigli e perché in due righe.
 - Spesa: solo crediti rimasti, nessun acquisto (D-035). Se non bastano, fermati e dimmelo prima di tagliare.
 
+## Terzo giro (11/12/2026)
+William ha visto le sei del secondo giro e non ha scelto: «Altre. Vorrei passare da cucciolo a adulto, trasformazione
+fisica e magari qualcosa di attinente al camminare.» Nel secondo giro la mascotte cresceva restando la stessa, solo
+più grande: non basta. Cosa cambia:
+- **Da cucciolo ad adulto, con il corpo che cambia davvero.** A ogni stadio si deve vedere una cosa nuova nel corpo
+  (spuntano le zampe, cambia il piumaggio, crescono le corna, cambia la forma), non la stessa figura ingrandita. Il
+  quinto stadio è un adulto riconoscibile; il primo è un neonato fragile. Resta valida la regola del secondo giro:
+  **tenera** a ogni stadio, adulto compreso (fiero e sereno, mai grintoso, niente muscoli, niente pose da eroe).
+- **Legata al camminare.** La trasformazione dovrebbe passare dalle zampe o dal passo: è camminando che cresce.
+  Spunti del Director, liberi: un **girino che diventa rana** (le zampe spuntano stadio dopo stadio: prima non può
+  camminare, poi sì); un **puledro** che al primo stadio non sta in piedi e all'ultimo è un cavallo; un **cerbiatto**
+  dalle zampe tremanti che diventa cervo con il palco; un **pulcino di pinguino** grigio e spelacchiato che diventa
+  pinguino imperatore (la marcia dei pinguini); un **cucciolo di cane** che diventa cane adulto (il cane è l'animale
+  che ti chiede di uscire a camminare); un **pulcino di struzzo** o di uccello corridore, tutto zampe; un
+  **bruco** che diventa farfalla (trasformazione fortissima, ma l'adulto vola: dimmi tu se regge). Scegline o
+  inventane, anche una creatura senza specie purché la trasformazione sia chiara.
+- **Quando decresce:** la mascotte torna indietro di stadio. Per ogni idea di' in una riga come si racconta senza
+  sembrare una punizione (un adulto che torna cucciolo): è il punto debole di questa direzione e William vuole che
+  cresca **o decresca**.
+- **Quante:** quattro o cinque idee, una tavola per idea: i cinque stadi in fila, e sotto felice e giù di morale
+  (triste, mai in colpa, niente lacrime). In manga rosso e nero; la tua preferita anche in pastello.
+- Tieni in fondo alla pagina i due giri precedenti come confronto.
+- Stessa consegna: immagini singole per la chat e la pagina aggiornata. Di' quale consigli, perché, e quanti giorni
+  di animazione stimi per ciascuna (le trasformazioni vere costano di più: dillo chiaro).
+- Spesa: solo crediti rimasti (ne avevi 32), nessun acquisto (D-035). Se non bastano per tutte le tavole, fermati e
+  dimmi quante ne riesci a fare prima di tagliare.
+
 ## Esito
 **Consegnato l'11/12/2026.** Pagina unica, leggibile dal telefono: https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE
 (privata, la vede solo l'account di William). La stessa pagina è in `ios/docs/design/T-035-mascotte/index.html`, con le

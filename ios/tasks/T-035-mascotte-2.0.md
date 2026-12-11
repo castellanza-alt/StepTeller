@@ -274,3 +274,43 @@ SVG si importano in Rive così come sono; se la prova fallisce, la stessa animaz
 
 **Spesa:** quarto giro 0 crediti. Nel terzo giro, prima dello stop, ne avevo già spesi 12 (6 immagini): restano 20
 (calcolati, non riletti). Nessun acquisto. File temporanei cancellati.
+
+### Esito del quinto giro: la lumaca in 3D (11/12/2026)
+Tre versioni della lumaca allo stadio 3 con l'aspetto di un giocattolo in tre dimensioni, in rosso, nero e bianco,
+tutte in vista fissa di tre quarti; della preferita anche la fila dei cinque stadi. Pagina aggiornata allo stesso
+indirizzo (https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE): le tre versioni in cima, la domanda, i cinque stadi;
+il disegno piatto del quarto giro e i giri precedenti restano sotto.
+
+Immagini singole per la chat, in `ios/docs/design/T-035-mascotte/img/`:
+- `r5-lumaca-a-vinile.jpg` — **A**, vinile lucido: guscio rosso con spirale nera incisa, corpo bianco, antenne con
+  pallina nera, quattro piedini.
+- `r5-lumaca-b-argilla.jpg` — **B**, argilla opaca fatta a mano: guscio a rotolo, corpo lungo che striscia, antenne
+  con pallina rossa.
+- `r5-lumaca-c-nera.jpg` — **C**, corpo nero opaco e guscio rosso lucido grande come uno zaino, occhi bianchi enormi.
+- `r5-lumaca-a-stadi.jpg` — la **A** nei cinque stadi, in fila.
+
+**Cosa consiglio:** la A. Ha tutti e tre i colori dell'app, si legge su fondo chiaro e su fondo scuro, e le
+superfici lisce si dividono in pezzi puliti per Rive. La C è la più «rosso e nero» ma il corpo nero rischia di
+sparire sulla Home di notte (blu scuro). La B è la più calda ma di nero ha solo gli occhi.
+
+**Trasformazione, più marcata del quarto giro (versione A):** 1 guscio a bolla rosa e trasparente, niente antenne,
+occhi socchiusi, sdraiata; 2 guscio rosso a cupola liscia senza spirale, antenne corte, striscia; 3 compare la
+spirale nera e spuntano i piedini: cammina; 4 il guscio cambia forma e sale a punta, spunta la coda; 5 guscio grande
+con bordo nero e puntini bianchi, collo lungo, antenne alte.
+
+**Limiti da sapere:**
+- Sono immagini del generatore, intere: i pezzi separati per Rive non ci sono ancora e vanno rifatti dopo la scelta.
+- Tra l'immagine singola della A e la fila degli stadi il personaggio cambia un po' (proporzioni, pallina delle
+  antenne allo stadio 5 più allungata).
+- La A ha quattro piedini e la C due braccine: una lumaca vera non li ha. Nella A li terrei, perché legano al
+  camminare; è una scelta da confermare.
+- Allo stadio 5 il collo lungo la rende un po' meno «testa enorme» degli altri stadi: da accorciare nel definitivo.
+- Non ho riguardato la pagina sul telefono dopo questo aggiornamento.
+
+**Nome:** nella pagina e nei file nuovi è «la lumaca». Restano con il vecchio nome la cartella `lemme/` del quarto
+giro, i suoi file e la scheda del secondo giro: li rinomino quando arriva il nome nuovo.
+
+**Rive:** nessun account, nessuna spesa.
+
+**Spesa del quinto giro:** saldo riletto prima di generare: 20 crediti. Spesi 8 (4 immagini), restano 12
+(calcolati). Nessun acquisto. File temporanei cancellati.

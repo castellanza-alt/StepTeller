@@ -135,4 +135,21 @@ traducibile nelle mille lingue. Forma: no 2D: 3D super deformed ma cute. Fatto c
   versioni e per la fila degli stadi, fai prima le versioni dello stadio 3 e dimmelo.
 - Rive: ancora nessun account e nessuna spesa; l'account lo crea William.
 
+## Sesto giro: la lumaca come verrebbe nell'app (11/12/2026)
+William ha visto le tre versioni 3D e non ha scelto: «Ok ma posso vederlo in rosso e nero come verrebbe? Super
+deformed e cute?» Lettura del Director (mia, non sue parole): un giocattolo bianco su fondo bianco non gli fa vedere
+il risultato; vuole la lumaca **dentro lo stile dell'app** e più spinta nelle proporzioni.
+- **Rosso e nero davvero:** la palette dell'app (rosso, nero, bianco carta), con il trattamento manga che l'app ha
+  già: contorno a inchiostro, retini, ombre nette. Il volume 3D resta (forme piene, luce e ombra), ma reso come
+  un'illustrazione manga a tre toni, non come plastica fotografata. Il bianco non deve dominare.
+- **Più super deformed:** testa grande quanto tutto il resto o di più, occhi enormi e bassi, corpo minuscolo,
+  guance. Deve far dire «che tenera» al primo sguardo.
+- **Come verrebbe:** mettila sulla Home vera dell'app (di giorno e di notte), al posto del cuore, alla grandezza
+  giusta, con passi e scia. È questa l'immagine che conta.
+- **Cosa consegnare:** 1) la lumaca da sola, stadio 3, in questo trattamento; 2) la stessa sulla Home di giorno;
+  3) sulla Home di notte. Se avanzano crediti, una seconda variante della 1 (per esempio a corpo nero). Immagini
+  singole per la chat, percorsi nel ramo, pagina aggiornata.
+- **Spesa:** restano 12 crediti: rileggi il saldo, nessun acquisto (D-035). Dove puoi, componi la Home senza
+  generatore (hai già le schermate): i crediti servono per la lumaca.
+
 ## Esito

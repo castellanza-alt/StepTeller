@@ -29,6 +29,16 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-050 La mascotte è la lumaca (11/12/2026, William).** «Facciamo la lumaca dai. Però non la farei come immagine
+  ma proprio come animazione. Stessa tecnologia che usa Duolingo.» La mascotte della 2.0 è **Lemme**, la lumaca del
+  secondo giro di T-035; il terzo giro (altre specie) si ferma. Restano i desideri detti poco prima: da cucciolo ad
+  adulto con una trasformazione del corpo, e un legame con il camminare. Non è un'immagine ferma: è un personaggio
+  **animato e reattivo**. La tecnologia di Duolingo è **Rive** (verificato l'11/12 sul blog di Duolingo e sul sito di
+  Rive): motore per iOS libero e gratuito (licenza MIT), ma i file esportati con il piano gratuito mostrano il
+  marchio Rive all'avvio; toglierlo richiede un piano a pagamento (circa 9–17 dollari al mese). **Aperto:** la
+  spesa e l'account Rive vogliono il sì di William (D-035); va provato se il team riesce a produrre un file Rive, e
+  l'alternativa senza spesa è la stessa animazione scritta nell'app (SwiftUI). Lo stile (manga o pastello) è ancora
+  da scegliere.
 - **D-049 NEAT 2.0 (11/12/2026, William).** La 1.3 con la voce cattiva **non esce**: «1.3 non esce. Uscirà la 2 con
   questa evoluzione.» La 2.0 è un'app che spinge a controllare i passi più volte al giorno (gamification, idea
   centrale: il ritmo della giornata), con una **mascotte nuova** al posto del cuore: «grande empatia e deve crescere o

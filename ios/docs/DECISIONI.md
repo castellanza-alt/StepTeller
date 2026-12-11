@@ -29,6 +29,15 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-051 La lumaca: rosso e nero, aspetto 3D, Rive, nome nuovo (11/12/2026, William).** «Nome: Lemme magari poi in
+  inglese suona male. Pensiamo a un nome più traducibile nelle mille lingue. Forma: no 2D: 3D super deformed ma
+  cute. Fatto con Rive. Stile rosso e nero.» Quindi: **stile rosso e nero** deciso (il pastello è scartato); la
+  lumaca ha un **aspetto 3D «super deformed»** (testa grande, corpo piccolo, volumi morbidi), non il disegno piatto
+  del quarto giro di T-035; l'animazione si fa con **Rive**; il nome «Lemme» è provvisorio, se ne cerca uno che
+  funzioni nelle dieci lingue. **Nota del Director:** Rive anima disegni e immagini in due dimensioni, non modelli
+  3D veri (anche Duolingo è 2D): l'aspetto 3D si ottiene con immagini dall'aspetto tridimensionale tagliate in pezzi
+  e mosse con ossa e deformazioni; un 3D vero che ruota chiederebbe un'altra tecnologia. **Aperto:** account Rive
+  (lo crea William; piano gratuito per la prova, il piano a pagamento solo con il suo sì alla cifra, D-035) e nome.
 - **D-050 La mascotte è la lumaca (11/12/2026, William).** «Facciamo la lumaca dai. Però non la farei come immagine
   ma proprio come animazione. Stessa tecnologia che usa Duolingo.» La mascotte della 2.0 è **Lemme**, la lumaca del
   secondo giro di T-035; il terzo giro (altre specie) si ferma. Restano i desideri detti poco prima: da cucciolo ad

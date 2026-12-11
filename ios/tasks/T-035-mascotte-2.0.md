@@ -116,4 +116,23 @@ prodotto in fondo alla pagina, non generare altro per le altre specie.
 - Consegna: immagini singole per la chat (percorsi nel ramo), SVG nel ramo, pagina aggiornata. Crediti: solo quelli
   rimasti; il vettoriale definitivo non dovrebbe averne bisogno.
 
+## Quinto giro: la lumaca in 3D, rosso e nero (11/12/2026)
+William ha visto il vettoriale piatto: «Nome: Lemme magari poi in inglese suona male. Pensiamo a un nome più
+traducibile nelle mille lingue. Forma: no 2D: 3D super deformed ma cute. Fatto con Rive. Stile rosso e nero.» (D-051)
+- **Stile deciso: rosso e nero.** Il pastello non si fa più.
+- **Aspetto 3D «super deformed», tenero:** testa enorme rispetto al corpo, volumi tondi e morbidi, luce e ombra
+  vere, materiale da giocattolo (vinile o argilla), occhi grandi e lucidi. Palette: rosso, nero, bianco, grigi. Non
+  il disegno piatto del quarto giro: quello resta in pagina come confronto, non svilupparlo.
+- **Vincolo tecnico:** si anima con Rive, che muove immagini in due dimensioni. Quindi serve una figura dall'aspetto
+  3D ma in **vista fissa** (tre quarti), con pezzi che si possano separare e muovere: guscio, corpo, testa, antenne,
+  occhi, palpebre, bocca. Niente pose che chiedono di ruotare il modello.
+- **Cosa consegnare ora (solo per far scegliere William, non ancora i pezzi):** due o tre versioni della lumaca
+  allo stadio 3 in questo aspetto, diverse tra loro per materiale e proporzioni; della tua preferita anche la fila
+  dei cinque stadi, con la trasformazione **più marcata** del quarto giro (dallo stadio 3 in poi cambiava quasi solo
+  la spirale: troppo poco). Immagini singole per la chat, percorsi nel ramo, pagina aggiornata.
+- **Nome:** nei file chiamala «la lumaca», non Lemme; il nome nuovo arriva dal Director.
+- **Spesa:** hai 20 crediti, nessun acquisto (D-035). Prima di generare rileggi il saldo; se non bastano per le
+  versioni e per la fila degli stadi, fai prima le versioni dello stadio 3 e dimmelo.
+- Rive: ancora nessun account e nessuna spesa; l'account lo crea William.
+
 ## Esito

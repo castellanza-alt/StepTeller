@@ -3,6 +3,13 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, T-035, quinto giro: lumaca 3D in tre versioni (vinile, argilla, corpo nero) e cinque stadi, viste in
+  chat: nessuna scelta. «Ok ma posso vederlo in rosso e nero come verrebbe? Super deformed e cute?» Lettura del
+  Director: i giocattoli su fondo bianco non mostrano come verrebbe nell'app; vuole vederla nello stile rosso e nero
+  dell'app, più deformata e più tenera. → T-035, sesto giro
+- **11/12/2026**, Rive e nome della mascotte (nessuna build): account Rive creato da William, piano gratuito,
+  accesso sul Mac con l'account Google. Sul nome, dopo i candidati del Director (Nori consigliato): «Se la
+  chiamassimo SLO?» → T-035, nome ancora aperto
 - **11/12/2026**, T-035, quarto giro: Lemme in vettoriale 2D, cinque stadi, manga e pastello, vista in chat. «Nome:
   Lemme magari poi in inglese suona male. Pensiamo a un nome più traducibile nelle mille lingue. Forma: no 2D: 3D
   super deformed ma cute. Fatto con Rive. Stile rosso e nero.» → D-051, T-035

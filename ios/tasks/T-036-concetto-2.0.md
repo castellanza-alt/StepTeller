@@ -125,3 +125,48 @@ finestra), `build_pagina.py` (pagina), `asset/slo.png` e `asset/slo-notte.png` (
 
 **Spesa:** nessuna. 0 crediti usati, restano 8 (non riletti: non ho generato nulla). File temporanei cancellati.
 
+### Esito del secondo giro: la strada che scorre (11/12/2026, Designer)
+La strada come mondo orizzontale, lungo cinque schermi per giornata. Pagina aggiornata allo stesso indirizzo
+(https://claude.ai/artifact/YA6xkoxPSijxJGcNrZEQFo): il secondo giro è in cima, il primo sotto.
+
+**Cosa propongo**
+- **Mondo:** Slo cammina verso destra e la schermata la segue (Slo sta a sinistra, così davanti si vede più strada).
+  Dietro la scia rossa, davanti la strada tratteggiata. Colline lontane che scorrono a metà velocità.
+- **Tappe:** tre, a 25, 50 e 75% dell'obiettivo (con 10.000: 2.500, 5.000, 7.500). All'arrivo: festa piccola, una
+  frase di Slo, il gagliardetto della tappa diventa rosso. Nessuna notifica in più: le tre della giornata nominano
+  la prossima tappa. Sotto i 4.000 passi di obiettivo, due tappe.
+- **Obiettivo che cambia:** le tappe si ricalcolano sulle stesse frazioni; quelle già prese restano prese.
+- **Guardare avanti:** fino alla prossima tappa tutto chiaro; oltre, solo sagome grigie (la sorpresa resta). In basso
+  una riga piccola mostra sempre tutta la giornata con le tappe. Si torna con «Torna da Slo» o da sola dopo qualche
+  secondo senza toccare.
+- **Ogni giorno diverso:** cielo secondo l'ora vera; paesaggio per stagione; le tre tappe pescate da un catalogo
+  (una dozzina) con ordine deciso dalla data, così app e widget mostrano la stessa strada; piccoli incontri a caso;
+  lo stadio di Slo. Il primo giorno è fisso: panchina, fontana, ponte.
+- **Storico a sinistra della casa (proposta del Director):** regge, ma in forma corta. Un tratto breve per giorno
+  con la sua bandierina (rossa presa, bianca no, sasso per il Jolly); si tocca un giorno e Slo lo racconta. La strada
+  intera di ogni giorno passato no: sarebbero cinque schermi a giorno. Mese e numeri restano una schermata a parte.
+- **Risposte da toccare (da B):** le ho messe, due sole sotto la scena («Quanto manca?», «Guarda avanti →»).
+
+**Immagini singole** in `ios/docs/design/T-036-concetto/img/`:
+- `r2-striscia-giornata.jpg` (3000×1278): la giornata intera, casa → panchina → fontana → ponte → bandierina;
+- `r2-01-mattina.jpg`, `r2-02-vicino-tappa.jpg`, `r2-03-arrivo-tappa.jpg`, `r2-04-dito-avanti.jpg`,
+  `r2-05-bandierina.jpg`, `r2-06-sera.jpg`, `r2-07-storico.jpg` (786×1704);
+- `r2-trascinamento.mp4` (4 secondi, 99 kB): il dito trascina avanti e si torna da Slo.
+Sorgente: `build_strada.py` (`python3 build_strada.py video` rigenera anche i fotogrammi).
+
+**Cosa costa di più:** il disegno (catalogo di tappe ed elementi, per quattro stagioni), poi Slo che cammina in
+Rive. La camera che segue, la parallasse e le sagome sono lavoro normale. Da chiedere al Developer: widget e app
+devono calcolare la stessa strada dalla data.
+
+**Limiti**
+- Video finto: fotogrammi fermi montati, 15 al secondo. Mostra lo scorrimento, non l'inerzia del dito né Slo che
+  cammina. Montato e non rivisto in movimento: ho guardato tre fotogrammi.
+- Slo è sempre la stessa immagine, anche di sera (occhi aperti) e in festa.
+- Un solo paesaggio disegnato: stagioni, catalogo delle tappe e incontri sono descritti, non mostrati.
+- Di notte le sagome quasi non si vedono sul blu: da ridisegnare.
+- Lo storico è una schermata sola; la vista del mese non è rifatta.
+- Impostazioni, notifiche, widget e primo avvio sono ancora quelli del primo giro (strada in una schermata).
+- La pagina aggiornata non l'ho riaperta sul telefono; il video nella pagina non l'ho provato.
+
+**Spesa:** nessuna. 0 crediti, restano 8 (non riletti). File temporanei cancellati.
+

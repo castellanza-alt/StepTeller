@@ -46,4 +46,20 @@ Niente codice e niente modifiche all'app. Nessuna spesa nuova (D-035): i crediti
 comprano. Non riusare il cuore con le corna. Disco: solo SSD, file pesanti in `/Volumes/SSD/Temp/NEAT/`, cancellati
 a fine compito.
 
+## Secondo giro (11/12/2026)
+William ha visto le tre mascotte e i due stili e non ha scelto: «Altre mascotte? Altre idee? Devono essere tenere.»
+La parola è **tenere**: Vampa, Ciuffo e Zampa sono simpatiche, non tenere. Cosa cambia:
+- **Cuccioli, non oggetti.** Proporzioni da neonato: testa grande, occhi grandi e bassi sul viso, corpo piccolo e
+  tondo, zampe corte, forme morbide senza punte. Al primo stadio deve sembrare fragile: viene voglia di prendersene
+  cura. Crescendo resta tenera (più grande, non più «grintosa»: niente pose da eroe, niente muscoli).
+- **Cinque o sei idee nuove e diverse tra loro**, una tavola per idea con i cinque stadi e accanto due umori (felice,
+  giù di morale: triste ma mai in colpa). Spunti del Director, liberi: un pulcino che nasce dall'uovo; un draghetto
+  appena nato; un riccio; un panda rosso; un pinguino piccolo; una nuvoletta; una lumaca (l'ironia della lentezza);
+  un piccolo yeti; una creatura inventata, senza specie. Scegline o inventane tu, ma nessuna variante delle prime tre.
+- **Stile:** ogni tavola in manga rosso e nero come le prime, così si confrontano; poi la più tenera secondo te anche
+  in pastello, stessa tavola.
+- Tieni Vampa, Ciuffo e Zampa in fondo alla pagina come confronto.
+- Stessa consegna: immagini singole per la chat e la pagina aggiornata. Di' quale consigli e perché in due righe.
+- Spesa: solo crediti rimasti, nessun acquisto (D-035). Se non bastano, fermati e dimmelo prima di tagliare.
+
 ## Esito

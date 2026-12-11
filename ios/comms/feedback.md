@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, T-035, tre mascotte (Vampa, Ciuffo, Zampa) e stile manga contro pastello, viste in chat: nessuna
+  scelta. «Altre mascotte? Altre idee? Devono essere tenere.» → T-035, secondo giro
 - **11/12/2026**, NEAT dopo Natale (nessuna build), prima al Designer poi al Director: app con gamification e mascotte
   alla Duolingo, in circa tre settimane, «come se volessi essere la prima app gratuita dell'App Store e vincere tutti
   i premi di design». Risposte: «1. 1.3 non esce. Uscirà la 2 con questa evoluzione. 2. Mascotte: nuovo. Capiamo

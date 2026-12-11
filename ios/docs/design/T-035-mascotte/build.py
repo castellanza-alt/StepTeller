@@ -78,8 +78,8 @@ day=''.join([
  moment('4 · Obiettivo raggiunto','Ci arrivi da una notifica nel momento in cui passi i diecimila.',notif('19:45','Diecimila! Vieni a vedere che fiamma.'),home('home-fatto','manga','19:45','10.012','Obiettivo fatto','Ce l’abbiamo fatta. Stanotte cresco.',foot('Domattina: Fiamma · stadio 4 di 5',100))),
  moment('5 · Sera, obiettivo mancato (un altro giorno)','Ci arrivi da una notifica alle 21:30. È l’ultima della giornata e non chiede niente.',notif('21:30','Oggi è andata così. Mi tengo al caldo, a domani.'),home('home-sera','manga','21:40','6.480','Oggi 6.480 su 10.000','Sono comunque 6.480 passi di strada. Domani ripartiamo.',foot('Resta Fiammella · nessun calo stasera',58),night=True)),
 ])
-html=f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEAT 2.0 · mascotte che crescono e giornata tipo</title>
-<meta name="claude:search" content="Proposta di design per un contapassi con mascotte: cinque animali che si trasformano da neonato ad adulto in cinque stadi (girino che diventa rana, pinguino, cerbiatto, puledro, cane), ognuno con due umori, il modo di raccontare il calo e la stima di animazione. Sotto, per confronto, i sei cuccioli del secondo giro e le tre mascotte del primo, lo stile manga rosso e nero accanto al pastello e cinque schermate di una giornata tipo. Pagina verticale da leggere sul telefono.">
+html=f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEAT 2.0 · Lemme, la lumaca</title>
+<meta name="claude:search" content="Proposta di design per la mascotte di un contapassi: Lemme, una lumaca che cresce in cinque stadi, disegnata in vettoriale a pezzi per essere animata. In cima lo stadio 3 che si muove, in manga rosso e nero e in pastello, poi i cinque stadi, la scia come strada della giornata e la tabella degli stati che avrà da animata. Sotto, per confronto, i giri precedenti con altre mascotte, lo stile e cinque schermate di una giornata tipo. Pagina verticale da leggere sul telefono.">
 <style>
 :root{{color-scheme:light;--ink:#141414;--red:#E5231B;--mute:#6b6b6b;--line:#e6e3de;--bg:#f6f3ee}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}}
@@ -116,12 +116,37 @@ table{{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}}th,
 .cap{{font-size:12.5px;color:var(--mute);text-align:center;margin:4px 0 12px}}.sheet.plain{{border-radius:16px;border:2px solid #ead9cc}}.note{{font-size:13.5px;color:var(--mute)}}.big{{font-size:22px;font-weight:900;margin:34px 0 0;letter-spacing:-.01em}}
 </style></head><body><main>
 <p class="eyebrow">NEAT 2.0 · T-035 · proposta del Designer</p>
-<h1>Cinque mascotte che crescono davvero</h1>
-<p class="lead">Terzo giro: da neonato ad adulto, con il corpo che cambia a ogni stadio, e sempre passando dalle zampe. Per ognuna c’è scritto come si racconta quando cala. Io consiglio <b>Guizzo</b>, il girino che diventa rana; subito dopo <b>Pinco</b>, il pinguino.</p>
-<p class="note">Sono bozze fatte con il generatore di immagini, per scegliere il personaggio: quello scelto andrà ridisegnato pulito. Una trasformazione vera costa più animazione di una mascotte che cresce e basta, perché ogni stadio è un corpo diverso: le stime sono sotto ogni tavola. La regola di crescita è la stessa del primo giro (la trovi in fondo).</p>
+<h1>Lemme, la lumaca che fa strada</h1>
+<p class="lead">William ha scelto la lumaca e la vuole animata. Qui sotto Lemme è già disegnata in pezzi separati, pronti per essere animati, e si muove: respira, batte le ciglia, muove le antenne.</p>
+<div class="pair"><div><img class="sheet plain" src="lemme/svg/lemme-s3-manga-anteprima.svg" alt="Lemme allo stadio 3 in manga rosso e nero, in movimento"><p>Manga rosso e nero</p></div><div><img class="sheet plain" src="lemme/svg/lemme-s3-pastello-anteprima.svg" alt="Lemme allo stadio 3 in pastello, in movimento"><p>Pastello</p></div></div>
+<p class="cap">Lo stesso stadio, la stessa posa, nei due stili. È solo lo stato di riposo: gli altri sono descritti sotto.</p>
+<div class="ask"><b class="q">Quale stile per Lemme: manga o pastello?</b><p>Consiglio il <b>manga</b>: il guscio rosso si riconosce da lontano, anche piccolo nel widget, ed è lo stile che l’app ha già. Il pastello è più dolce, ma somiglia a molte altre app.</p></div>
+<section class="card"><p class="eyebrow">Da neonata ad adulta</p><h2>I cinque stadi</h2><img class="sheet" src="img/r4-lemme-stadi-manga.jpg" alt="Lemme nei cinque stadi, manga"><p class="cap">Sopra: neonata, piccola, ragazzina. Sotto: giovane, adulta.</p>
+<table><tr><th>Stadio</th><th>Che cosa cambia nel corpo</th></tr>
+<tr><td>1</td><td>Guscio piccolo e ancora molle, antenne non spuntate, niente coda. La testa è più grande del guscio.</td></tr>
+<tr><td>2</td><td>Il guscio si indurisce e fa il primo giro. Spuntano le antenne e la coda.</td></tr>
+<tr><td>3</td><td>Quasi due giri di guscio, antenne più lunghe, corpo più lungo.</td></tr>
+<tr><td>4</td><td>Due giri e mezzo, puntini chiari sul guscio, orlo ondulato al piede.</td></tr>
+<tr><td>5</td><td>Più di tre giri, guscio con il bordo spesso, antenne lunghe. È adulta, ma resta tonda e con gli occhi grandi.</td></tr></table>
+<img class="sheet plain" src="img/r4-lemme-stadi-pastello.jpg" alt="Lemme nei cinque stadi, pastello"><p class="cap">Gli stessi cinque stadi in pastello.</p></section>
+<section class="card"><p class="eyebrow">Il legame con il camminare</p><h2>La scia è la strada di oggi</h2><p>Sotto Lemme c’è una linea, dal bordo sinistro a una bandierina a destra. Lemme sta nel punto in cui sei arrivato con i passi: dietro di lei la scia è piena, davanti è tratteggiata. Quando arrivano passi nuovi, fa strada davvero. All’obiettivo tocca la bandierina e fa festa.</p><p class="note">La scia prende il posto della barra di avanzamento: sulla schermata non si aggiunge niente.</p><p><b>Quando cala:</b> «Lemme ha posato un giro di guscio per viaggiare leggera: lo rifà camminando.» Rientra nel guscio e ne esce più piccola e serena. Le lumache si ritirano davvero quando riposano: è un gesto loro, non una punizione.</p></section>
+<section class="card"><p class="eyebrow">Per l’animazione</p><h2>Che cosa farà Lemme</h2>
+<table><tr><th>Stato</th><th>Che cosa si vede</th><th>Quando</th></tr>
+<tr><td>Riposo</td><td>Respira, batte le ciglia, muove le antenne</td><td>Sempre, di base</td></tr>
+<tr><td>Contenta</td><td>Antenne dritte, sorriso largo, piccoli rimbalzi</td><td>Sei avanti</td></tr>
+<tr><td>Giù di morale</td><td>Antenne piegate, sospiro. Niente lacrime, ti guarda</td><td>Sei indietro</td></tr>
+<tr><td>Saluto</td><td>Esce dal guscio e fa un cenno con l’antenna</td><td>Apri l’app</td></tr>
+<tr><td>Cammina</td><td>Avanza sulla scia con l’onda del corpo</td><td>Arrivano passi nuovi</td></tr>
+<tr><td>Festa</td><td>Salta, il guscio fa un giro, scintille</td><td>Obiettivo raggiunto</td></tr>
+<tr><td>Dorme</td><td>Mezza dentro il guscio, respiro lento</td><td>Di notte</td></tr>
+<tr><td>Cresce</td><td>Rientra, il guscio fa un giro in più, esce cambiata</td><td>La mattina, se sale di stadio</td></tr>
+<tr><td>Cala</td><td>Sbadiglia, rientra piano, esce più piccola</td><td>La mattina, se scende</td></tr></table>
+<p class="note">Durate, pezzi che si muovono e passaggi sono scritti per il Developer nel file <code>lemme/ANIMAZIONE.md</code> del ramo. I disegni sono in <code>lemme/svg/</code>: un file per stadio e per stile, con gli stessi pezzi e gli stessi nomi.</p></section>
+<p class="big">Il terzo giro, fermato</p>
+<p>Cinque animali che si trasformano da neonato ad adulto. Restano qui per confronto: non si va avanti con queste.</p>
 {R3}
 {PAST3}
-<div class="ask"><b class="q">Quale trasformazione ti convince?</b><p>Consiglio <b>Guizzo</b>: è l’unica in cui crescere vuol dire mettere le gambe, ogni stadio si riconosce a colpo d’occhio, e quando cala ha una storia gentile (torna nello stagno). <b>Pinco</b> è la seconda scelta perché costa meno di tutte. <b>Ramo</b> ha la storia più bella per quando cala (le corna cadono e ricrescono), ma costa quasi il doppio. Trotto e Giro costano tanto e non hanno una buona storia per quando calano.</p></div>
+
 <p class="big">Il secondo giro, per confronto</p><p>Sei cuccioli che crescono restando uguali, solo più grandi.</p>
 {R2}
 {PAST}

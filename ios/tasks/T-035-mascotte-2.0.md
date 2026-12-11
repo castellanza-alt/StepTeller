@@ -211,3 +211,47 @@ solo da ingrandire. Le mascotte del secondo giro stavano tra 3 e 8 giorni; qui s
 
 **Spesa del terzo giro:** 12 crediti (6 immagini), restano 20 (calcolati: 32 letti prima di cominciare, meno 12).
 Nessun acquisto. File temporanei cancellati.
+
+### Esito del quarto giro: Lemme (11/12/2026)
+Lemme è disegnata in vettoriale, in pezzi separati con gli stessi nomi in tutti gli stadi, nei due stili. Pagina
+aggiornata allo stesso indirizzo (https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE): in cima lo stadio 3 che si
+muove (riposo: respiro, ciglia, antenne) in manga e in pastello, con la domanda sullo stile; poi i cinque stadi, la
+scia, la tabella degli stati; i giri precedenti restano sotto.
+
+**Immagini singole per la chat**, in `ios/docs/design/T-035-mascotte/img/`:
+- `r4-lemme-s3-manga.jpg` e `r4-lemme-s3-pastello.jpg`: lo stadio 3, stessa posa, nei due stili (le due da mostrare).
+- `r4-lemme-stadi-manga.jpg` e `r4-lemme-stadi-pastello.jpg`: i cinque stadi insieme (tre sopra, due sotto).
+
+**SVG a livelli**, in `ios/docs/design/T-035-mascotte/lemme/svg/`: `lemme-s1…s5-manga.svg` e `…-pastello.svg` (un
+file per stadio e stile), più `lemme-s3-<stile>-anteprima.svg` (lo stadio 3 che si muove, per il browser). Gruppi:
+`scia`, `ombra`, `corpo`, `guscio`, `testa` con `antenna-sx`, `antenna-dx`, `guance`, `occhi`, `palpebre`, `bocca`.
+Li genera `lemme/build_lemme.py`; ho controllato che i 38 nomi siano identici nei cinque stadi.
+
+**Stati e passaggi** per il Developer: `ios/docs/design/T-035-mascotte/lemme/ANIMAZIONE.md` (pezzi e perni, cosa
+cambia a ogni stadio, ingressi, nove stati con cosa si muove, durata e scatto, regole dei passaggi).
+
+- **Cosa cambia a ogni stadio:** 1 guscio molle, niente antenne né coda; 2 il guscio si indurisce e fa il primo
+  giro, spuntano antenne e coda; 3 quasi due giri; 4 due giri e mezzo, puntini sul guscio, orlo al piede; 5 più di
+  tre giri, bordo spesso del guscio, antenne lunghe.
+- **Camminare:** la scia è la strada di oggi e prende il posto della barra. Lemme sta nel punto passi ÷ obiettivo,
+  avanza quando arrivano passi nuovi, a destra c'è la bandierina.
+- **Quando decresce:** «Lemme ha posato un giro di guscio per viaggiare leggera: lo rifà camminando.»
+- **Stile, cosa consiglio:** manga. Il guscio rosso si riconosce anche piccolo nel widget ed è lo stile che l'app ha.
+
+**Rive:** non ho creato account né speso. Non ho mai provato il suo editor. È un'app nel browser fatta di una tela
+con una linea del tempo da trascinare: con il browser che ho potrei provarci a forza di schermate e clic, ma è lento
+e non so se ci riesco; non conosco un modo di scrivere un file Rive senza l'editor. Per provarlo servirebbero: il sì
+di William, un account creato da lui e già aperto nel browser dell'app, e mezza giornata di prova sullo stadio 3. Gli
+SVG si importano in Rive così come sono; se la prova fallisce, la stessa animazione si scrive nell'app.
+
+**Limiti da sapere:**
+- È un disegno geometrico pulito, fatto per essere animato: non ha ancora il tratto a pennello né i retini del manga
+  delle tavole precedenti. Quelli si aggiungono quando lo stile è scelto.
+- Disegnate solo le pose di riposo. Contenta, giù di morale, festa e le altre sono descritte, non disegnate.
+- L'anteprima che si muove mostra solo il riposo. Ho visto la pagina a 375 punti di larghezza (nessuna fuoriuscita,
+  immagini caricate), ma il movimento non l'ho potuto guardare: il mio browser mostra un fermo immagine.
+- Tempi e misure dell'animazione sono una proposta, non provati su un telefono.
+- La scia al posto della barra cambia la Home: è un'idea, non una schermata disegnata.
+
+**Spesa:** quarto giro 0 crediti. Nel terzo giro, prima dello stop, ne avevo già spesi 12 (6 immagini): restano 20
+(calcolati, non riletti). Nessun acquisto. File temporanei cancellati.

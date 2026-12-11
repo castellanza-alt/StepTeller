@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, mascotte (immagine fatta da William con un generatore, mandata in chat): una tartarughina super
+  deformed, testa bianca enorme, occhi neri lucidi, guance rosse, guscio rosso a esagoni, contorno nero. «Cambio di
+  idea. Facciamo che è una tartaruga.» → D-054, T-036 terzo giro
 - **11/12/2026**, T-036, secondo giro: la strada che scorre con tre tappe, video e schermate visti in chat: approvata
   come direzione. «Il concetto è questo.» Sulla grafica: «vorrei sviluppare un po' di più la parte grafica […] non
   trovo più il look super deformato e cute»; farà lui dei tentativi con un generatore di immagini (chiesto un prompt

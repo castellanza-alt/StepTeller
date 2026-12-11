@@ -75,4 +75,27 @@ possiamo mettere degli obiettivi intermedi.»
 - **Spesa:** 8 crediti, nessun acquisto; componi senza generatore e chiedimi prima di usarne. Video e file pesanti
   in `/Volumes/SSD/Temp/NEAT/`, cancellati alla fine; nel ramo solo un video corto e leggero se serve alla pagina.
 
+## Terzo giro: Slo è una tartaruga (11/12/2026)
+William ha approvato la strada che scorre («Il concetto è questo») ma non ritrovava «il look super deformato e
+cute». Ha fatto dei tentativi suoi con un generatore e ha mandato un'immagine: «Cambio di idea. Facciamo che è una
+tartaruga.» (D-054). **Il riferimento è quell'immagine**, su main:
+`ios/docs/design/riferimenti/slo-tartaruga-william.jpg`. È il personaggio, non uno spunto: non reinterpretarlo.
+- **Cosa tenere identico:** testa bianca enorme e liscia, più grande del guscio; occhi neri lucidi, grandi e bassi,
+  con due riflessi; sorriso piccolo; guance rosse; guscio rosso a esagoni; quattro zampette tozze con le unghiette;
+  codina; contorno nero pulito; ombra morbida e retino leggero. Rosso, nero, bianco caldo.
+- **Scheda del personaggio**, sempre con l'immagine di William allegata come riferimento al generatore:
+  1. **cinque stadi** da cucciolo ad adulta, con il corpo che cambia: uovo che si schiude, appena nata con il
+     guscio molle e chiaro, cucciola (il riferimento è questo stadio, il 3), ragazza, adulta. Tenera a ogni stadio:
+     la testa resta grande, mai collo lungo.
+  2. **umori** dello stadio 3: contenta, fiera, assonnata, un po' giù (mai in colpa, niente lacrime), festa, saluto,
+     e ritirata nel guscio.
+  3. **di lato mentre cammina verso destra**, due o tre pose del passo: è la vista che serve sulla strada.
+- **Sulla strada:** rifai la striscia della giornata e tre schermate (vicino a una tappa, arrivo a una tappa, sera)
+  con la tartaruga al posto della lumaca. La scia rossa della lumaca non ha più senso così com'è: proponi cosa lascia
+  dietro (impronte, strada colorata, altro). Sistema anche le sagome di notte e la schermata dello sguardo in avanti
+  (il mulino era a colori, nel video in sagoma).
+- **Spesa:** 8 crediti, nessun acquisto (D-035): bastano per circa quattro immagini. Ordine: stadi, vista di lato,
+  umori. Se non bastano, fermati e dimmi cosa manca: William può generare lui le altre con lo stesso riferimento.
+- La lumaca resta in pagina in fondo, come storia. Nome: ancora Slo.
+
 ## Esito

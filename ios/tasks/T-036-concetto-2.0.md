@@ -236,3 +236,38 @@ con lo stesso riferimento.
 
 **Rive:** non ho controllato se l'accesso è stato fatto; la prova viene dopo questo giro.
 
+### Prova di Rive con la tartaruga (11/12/2026, Designer)
+William ha fatto l'accesso nel pannello Browser della mia sessione. Fatta in circa dieci minuti, piano gratuito,
+senza acquisti né modifiche all'account. **Riuscita fino all'esportazione; il file `.riv` non è arrivato su disco.**
+
+**Cosa ho fatto** (file «Untitled» nei file personali dello spazio NEAT, `editor.rive.app/file/untitled/2791534`)
+- **Importazione:** un SVG a pezzi della tartaruga disegnato a mano per la prova (testa con occhi, guancia e bocca,
+  guscio, corpo, due zampe, coda: è una versione semplificata, non il personaggio di William). Rive lo importa
+  tenendo i gruppi con i loro nomi: `testa`, `guscio`, `corpo`, `zampa-davanti`, `zampa-dietro`, `coda`.
+- **Riposo:** una linea del tempo di un secondo in ciclo, la testa sale di 12 punti e torna (tre chiavi).
+- **Macchina a stati:** creata da Rive in automatico (Entry → Timeline 1); aggiunto un ingresso numerico `stadio`.
+  L'ingresso esiste ma non pilota ancora nulla.
+- **Esportazione:** menu → Export → For Runtime (.riv) è disponibile nel piano gratuito. Ho premuto «Export your
+  Rive file», ma dal browser interno il download non è arrivato in nessuna cartella. Per avere il file: William
+  apre quel file in Rive e fa lo stesso menu dal suo browser.
+
+**Cosa dice Rive sul piano gratuito** (testo della finestra di esportazione e voci del menu)
+- Il `.riv` funziona ovunque gratis con i runtime open source; **con il piano gratuito resta la schermata iniziale
+  con il marchio Rive**, che si toglie solo passando a un piano a pagamento.
+- Con «Upgrade» accanto: cronologia delle revisioni, esportazione di backup, URL da incorporare, pubblicazione di
+  librerie e sul Marketplace, creare un progetto.
+- Alla creazione del file Rive offre anche una costruzione fatta dal suo agente («A free kickstart is available»):
+  non l'ho usata.
+
+**Cosa serve al Developer:** il runtime Rive per iOS (pacchetto Swift open source), il file `.riv` nel progetto, il
+nome della macchina a stati e degli ingressi (`stadio`, più umore e notte quando ci saranno). Da verificare con
+lui: peso del pacchetto, e come si comporta la schermata con il marchio dentro un'app.
+
+**Limiti**
+- Non ho visto l'animazione girare: non ho premuto Play. Le tre chiavi ci sono, il ciclo è impostato.
+- Niente ossa né deformazioni: ho mosso un gruppo intero. Legare davvero i pezzi resta da provare.
+- La tartaruga vera è un'immagine: per Rive va ridisegnata a pezzi vettoriali (o importata come immagini separate).
+- L'editor è tutto disegnato su tela: lo guido con clic a coordinate, lento e impreciso (un valore sbagliato a
+  22.208, corretto). Per il lavoro vero serve una persona su Rive, o il suo agente.
+- File di prova lasciato com'è, non rinominato e non condiviso.
+

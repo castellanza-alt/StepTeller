@@ -3,6 +3,10 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, T-035, sesto giro: la lumaca in stile manga montata sulla Home attuale, vista in chat. «No aspetta.
+  L'interfaccia della app deve cambiare RADICALMENTE. Ora deve cambiare proprio TUTTO. Niente piedi in primo piano.
+  Lo slider dei passi via, sarà SLO a comunicare all'utente queste info quando entra o tramite notifica. Devi
+  proprio riconcettualizzare tutto.» → D-052, T-036
 - **11/12/2026**, T-035, quinto giro: lumaca 3D in tre versioni (vinile, argilla, corpo nero) e cinque stadi, viste in
   chat: nessuna scelta. «Ok ma posso vederlo in rosso e nero come verrebbe? Super deformed e cute?» Lettura del
   Director: i giocattoli su fondo bianco non mostrano come verrebbe nell'app; vuole vederla nello stile rosso e nero

@@ -29,6 +29,16 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-052 La 2.0 si riconcettualizza da zero attorno a Slo (11/12/2026, William).** «L'interfaccia della app deve
+  cambiare RADICALMENTE. Ora deve cambiare proprio TUTTO. Niente piedi in primo piano. Lo slider dei passi via, sarà
+  SLO a comunicare all'utente queste info quando entra o tramite notifica. Devi proprio riconcettualizzare tutto.»
+  Quindi: la mascotte si chiama **Slo** (scritto così, non SLO; controllo del Traduttore l'11/12); la gamba con la
+  scarpa in primo piano, la parallasse e la regolazione della velocità sulla Home **escono**; i numeri (passi,
+  minuti, cosa manca) li **dice Slo** quando si apre l'app e nelle notifiche, non più cifre giganti in pagina. Si
+  ripensano tutte le schermate (apertura, Home, storico, impostazioni, primo avvio, widget, notifiche, icona). Restano
+  validi: rosso e nero (D-051), tono morbido (D-049), Salute in sola lettura e niente rete, calcolo di passi, minuti,
+  streak e Jolly in `StepTellerCore`. **Aperto:** cosa resta dei minuti al tapis roulant (velocità fissa da
+  impostazioni o tolta), che si decide vedendo i concetti di T-036.
 - **D-051 La lumaca: rosso e nero, aspetto 3D, Rive, nome nuovo (11/12/2026, William).** «Nome: Lemme magari poi in
   inglese suona male. Pensiamo a un nome più traducibile nelle mille lingue. Forma: no 2D: 3D super deformed ma
   cute. Fatto con Rive. Stile rosso e nero.» Quindi: **stile rosso e nero** deciso (il pastello è scartato); la

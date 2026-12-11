@@ -147,3 +147,40 @@ più (6–7 giorni).
 - Stime di animazione mie, da confermare con lo Sviluppatore.
 
 **Spesa del secondo giro:** 14 crediti (7 immagini), restano 32. Nessun acquisto. File temporanei cancellati.
+
+### Esito del terzo giro (11/12/2026)
+Cinque mascotte che si trasformano da neonato ad adulto, con il corpo che cambia a ogni stadio e sempre passando dalle
+zampe. Una tavola ciascuna (cinque stadi sopra, felice e giù di morale sotto, senza lacrime), in manga rosso e nero.
+Pagina aggiornata allo stesso indirizzo (https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE): le cinque nuove in cima,
+Guizzo in pastello, la domanda, poi il secondo e il primo giro per confronto.
+
+Immagini singole per la chat, in `ios/docs/design/T-035-mascotte/img/`:
+
+| File | Mascotte | Quando cala | Animazione (stima mia) |
+|---|---|---|---|
+| `r3-girino.jpg` | **Guizzo**, girino che diventa rana: le zampe spuntano stadio dopo stadio | Torna a nuotare nello stagno: la coda ricresce, le zampe si ritirano. È un riposo. | 7–8 giorni |
+| `r3-girino-pastello.jpg` | Guizzo in pastello, stessa tavola | | |
+| `r3-pinguino.jpg` | **Pinco**, pulcino di pinguino che fa la muta e diventa imperatore | Si rimette il piumino, come un cappotto. Regge per uno o due stadi. | 6–7 giorni |
+| `r3-cerbiatto.jpg` | **Ramo**, cerbiatto che diventa cervo con il palco | Perde le corna come i cervi veri, e ricrescono. Sotto lo stadio 3 la storia non c'è. | 10–12 giorni |
+| `r3-puledro.jpg` | **Trotto**, puledro che non sta in piedi e diventa cavallo | Debole: un cavallo che torna puledro è una perdita. | 11–13 giorni |
+| `r3-cane.jpg` | **Giro**, cucciolo con gli occhi chiusi che diventa cane con il guinzaglio | Debole: è il cucciolo da accudire, quello che fa sentire in colpa. | 10–12 giorni |
+
+**Cosa consiglio:** Guizzo. È l'unica in cui crescere vuol dire, alla lettera, mettere le gambe; ogni stadio si
+riconosce a colpo d'occhio; quando cala ha una storia gentile. Seconda scelta Pinco, perché costa meno di tutte.
+Ramo ha la storia più bella per il calo ma costa quasi il doppio.
+
+**Il costo, detto chiaro:** una trasformazione vera vuol dire cinque corpi diversi da disegnare e animare, non uno
+solo da ingrandire. Le mascotte del secondo giro stavano tra 3 e 8 giorni; qui si parte da 6–7 e i quadrupedi
+(Ramo, Trotto, Giro) arrivano a 10–13, cioè più di metà delle tre settimane.
+
+**Limiti da sapere:**
+- Bozze del generatore, da ridisegnare. Le stime di animazione sono mie, da confermare con lo Sviluppatore.
+- Guizzo ha poco rosso (guance, macchie, fazzoletto): nel manga è quasi tutto bianco e nero.
+- Pinco da adulto ha l'occhio piccolo ed è il meno tenero dei cinque: nel disegno definitivo va addolcito.
+- La regola «mai sotto lo stadio 1» resta. Per Ramo e Pinco converrebbe non scendere sotto lo stadio 3 una volta
+  raggiunto: è una modifica alla regola, da decidere, non l'ho applicata.
+- Ho controllato le tavole una per una; la pagina rifatta non l'ho riguardata sul telefono dopo l'aggiornamento.
+- Giornata tipo e confronto di stile sulla Home restano quelli con Vampa.
+
+**Spesa del terzo giro:** 12 crediti (6 immagini), restano 20 (calcolati: 32 letti prima di cominciare, meno 12).
+Nessun acquisto. File temporanei cancellati.

@@ -57,6 +57,16 @@ R2=''.join([
  idea('lumaca','Lemme','Una lumaca','L’ironia gentile della lentezza in un contapassi: va piano, ma va. Quando è giù rientra a metà nel guscio.','Animazione: bassa, scivola senza zampe. Limite: la lentezza può sembrare una presa in giro a chi cammina poco.'),
 ])
 PAST='''<p class="big">Pio, anche in pastello</p><p>La stessa tavola di Pio, ridisegnata in pastello.</p><img class="sheet plain" src="img/r2-pulcino-pastello.jpg" alt="Pio in pastello">'''
+def idea3(n,name,what,why,back,cost):
+    return f"""<section class="card"><p class="eyebrow">{what}</p><h2>{name}</h2><img class="sheet" src="img/r3-{n}.jpg" alt="{name}: cinque stadi, poi felice e giù di morale"><p class="cap">Sopra i cinque stadi. Sotto: felice, e giù di morale.</p><p>{why}</p><p><b>Quando cala:</b> {back}</p><p class="note">{cost}</p></section>"""
+R3=''.join([
+ idea3('girino','Guizzo','Un girino che diventa rana','All’inizio non ha zampe e non può camminare. Poi spuntano le due dietro, poi le due davanti, poi la coda si accorcia, e alla fine cammina in piedi con il fazzoletto. È l’unica in cui crescere vuol dire, alla lettera, mettere le gambe.','torna a nuotare nello stagno. La coda ricresce e le zampe si ritirano: sta a mollo finché non riparti. È un riposo, non una perdita.','Animazione: media. Sono cinque corpi diversi, ma tutti tondi e semplici. Stima mia 7–8 giorni.'),
+ idea3('pinguino','Pinco','Un pulcino di pinguino che diventa imperatore','Nasce come una palla grigia di piumino. Poi fa la muta: il piumino cade a ciuffi e sotto esce il pinguino lucido. Il legame con il camminare è la marcia dei pinguini.','si rimette il piumino, come un cappotto per il freddo. Funziona bene per uno o due stadi; tornare fino alla palla grigia è meno credibile.','Animazione: medio-bassa, la forma resta quasi la stessa e cambia il rivestimento. Stima mia 6–7 giorni. Limite: da adulto ha l’occhio piccolo ed è il meno tenero dei cinque.'),
+ idea3('cerbiatto','Ramo','Un cerbiatto che diventa cervo','Prima è accucciato con le macchie sulla schiena, poi si alza su zampe che tremano, poi cammina e gli spuntano due bottoni di corna, che diventano il palco. Il rosso sta tutto nelle corna.','perde le corna, come fanno i cervi veri ogni anno: cadono e ricrescono. Dallo stadio 5 al 3 è la storia più naturale di tutte. Sotto lo stadio 3 tornerebbe cucciolo, e lì la storia non c’è.','Animazione: alta. Quattro zampe, e a ogni stadio cambiano corpo e corna. Stima mia 10–12 giorni.'),
+ idea3('puledro','Trotto','Un puledro che diventa cavallo','Appena nato non sta in piedi. Poi ci prova su zampe lunghissime che tremano, poi fa i primi passi, poi trotta, e da adulto ha criniera e coda lunghe. È la storia più vicina al «primo passo».','qui la storia è debole: un cavallo che torna puledro è una perdita. Si può solo dire che «si sdraia a riposare», ma il corpo che rimpicciolisce resta.','Animazione: la più alta. Quattro zampe lunghe, criniera e coda che si muovono per conto loro. Stima mia 11–13 giorni.'),
+ idea3('cane','Giro','Un cucciolo di cane che diventa cane','Nasce con gli occhi chiusi, poi li apre e striscia, poi fa i primi passi goffi, poi è un ragazzino con un orecchio su e uno giù, e da adulto ti porta lui il guinzaglio. Il cane è l’animale che ti chiede di uscire.','è il punto debole. Un cane adulto che torna cucciolo non ha una storia gentile, ed è il meccanismo del cucciolo da accudire che fa sentire in colpa.','Animazione: alta, per le quattro zampe e per orecchie e coda che cambiano. Stima mia 10–12 giorni.'),
+])
+PAST3="""<p class="big">Guizzo, anche in pastello</p><p>La stessa tavola di Guizzo, ridisegnata in pastello.</p><img class="sheet plain" src="img/r3-girino-pastello.jpg" alt="Guizzo in pastello">"""
 foot=lambda s,e:f'<span>{s}</span><i><b style="width:{e}%"></b></i>'
 styleM=home('home-manga','manga','17:30','7.950','Avanti di 1.050 sul ritmo','Che passo oggi! Guarda come brucio.',foot('Fiammella · stadio 3 di 5',62))
 styleP=home('home-pastello','pastel','17:30','7.950','Avanti di 1.050 sul ritmo','Che passo oggi! Guarda come brucio.',foot('Fiammella · stadio 3 di 5',62))
@@ -68,8 +78,8 @@ day=''.join([
  moment('4 · Obiettivo raggiunto','Ci arrivi da una notifica nel momento in cui passi i diecimila.',notif('19:45','Diecimila! Vieni a vedere che fiamma.'),home('home-fatto','manga','19:45','10.012','Obiettivo fatto','Ce l’abbiamo fatta. Stanotte cresco.',foot('Domattina: Fiamma · stadio 4 di 5',100))),
  moment('5 · Sera, obiettivo mancato (un altro giorno)','Ci arrivi da una notifica alle 21:30. È l’ultima della giornata e non chiede niente.',notif('21:30','Oggi è andata così. Mi tengo al caldo, a domani.'),home('home-sera','manga','21:40','6.480','Oggi 6.480 su 10.000','Sono comunque 6.480 passi di strada. Domani ripartiamo.',foot('Resta Fiammella · nessun calo stasera',58),night=True)),
 ])
-html=f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEAT 2.0 · mascotte tenere e giornata tipo</title>
-<meta name="claude:search" content="Proposta di design per un contapassi con mascotte: sei cuccioli teneri a confronto (pulcino, panda rosso, batuffolo, draghetto, riccio, lumaca), ognuno con cinque stadi di crescita e due umori, e sotto le tre mascotte del primo giro. Segue il confronto della stessa schermata in stile manga rosso e nero e in stile pastello, poi cinque schermate di una giornata tipo. Pagina verticale da leggere sul telefono.">
+html=f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEAT 2.0 · mascotte che crescono e giornata tipo</title>
+<meta name="claude:search" content="Proposta di design per un contapassi con mascotte: cinque animali che si trasformano da neonato ad adulto in cinque stadi (girino che diventa rana, pinguino, cerbiatto, puledro, cane), ognuno con due umori, il modo di raccontare il calo e la stima di animazione. Sotto, per confronto, i sei cuccioli del secondo giro e le tre mascotte del primo, lo stile manga rosso e nero accanto al pastello e cinque schermate di una giornata tipo. Pagina verticale da leggere sul telefono.">
 <style>
 :root{{color-scheme:light;--ink:#141414;--red:#E5231B;--mute:#6b6b6b;--line:#e6e3de;--bg:#f6f3ee}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}}
@@ -106,12 +116,16 @@ table{{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}}th,
 .cap{{font-size:12.5px;color:var(--mute);text-align:center;margin:4px 0 12px}}.sheet.plain{{border-radius:16px;border:2px solid #ead9cc}}.note{{font-size:13.5px;color:var(--mute)}}.big{{font-size:22px;font-weight:900;margin:34px 0 0;letter-spacing:-.01em}}
 </style></head><body><main>
 <p class="eyebrow">NEAT 2.0 · T-035 · proposta del Designer</p>
-<h1>Sei mascotte tenere, tra cui scegliere</h1>
-<p class="lead">Secondo giro: sei cuccioli nuovi, con proporzioni da neonato e forme morbide. Ogni tavola ha i cinque stadi e due umori. Io consiglio <b>Pio</b>, il pulcino; subito dopo <b>Momo</b>, il panda rosso.</p>
-<p class="note">Sono bozze fatte con il generatore di immagini, per scegliere il personaggio: quello scelto andrà ridisegnato pulito. La regola di crescita è la stessa del primo giro (la trovi più sotto).</p>
+<h1>Cinque mascotte che crescono davvero</h1>
+<p class="lead">Terzo giro: da neonato ad adulto, con il corpo che cambia a ogni stadio, e sempre passando dalle zampe. Per ognuna c’è scritto come si racconta quando cala. Io consiglio <b>Guizzo</b>, il girino che diventa rana; subito dopo <b>Pinco</b>, il pinguino.</p>
+<p class="note">Sono bozze fatte con il generatore di immagini, per scegliere il personaggio: quello scelto andrà ridisegnato pulito. Una trasformazione vera costa più animazione di una mascotte che cresce e basta, perché ogni stadio è un corpo diverso: le stime sono sotto ogni tavola. La regola di crescita è la stessa del primo giro (la trovi in fondo).</p>
+{R3}
+{PAST3}
+<div class="ask"><b class="q">Quale trasformazione ti convince?</b><p>Consiglio <b>Guizzo</b>: è l’unica in cui crescere vuol dire mettere le gambe, ogni stadio si riconosce a colpo d’occhio, e quando cala ha una storia gentile (torna nello stagno). <b>Pinco</b> è la seconda scelta perché costa meno di tutte. <b>Ramo</b> ha la storia più bella per quando cala (le corna cadono e ricrescono), ma costa quasi il doppio. Trotto e Giro costano tanto e non hanno una buona storia per quando calano.</p></div>
+<p class="big">Il secondo giro, per confronto</p><p>Sei cuccioli che crescono restando uguali, solo più grandi.</p>
 {R2}
 {PAST}
-<div class="ask"><b class="q">Quale ti sembra la più tenera?</b><p>Consiglio <b>Pio</b>: l’uovo che si schiude è l’inizio più fragile, i «primi passi» sono già la storia dell’app, e costa poco da animare. <b>Momo</b> è la seconda scelta: è quella che regge meglio il manga rosso e nero, ma costa di più.</p></div>
+
 <p class="big">Il primo giro, per confronto</p><p>Vampa, Ciuffo e Zampa, con la regola di crescita, lo stile a confronto e la giornata tipo (disegnata con Vampa: la struttura vale per qualsiasi mascotte).</p>
 {A}{B}{C}
 <section class="rule"><p class="eyebrow" style="color:#ff8a84">Vale per tutte e tre</p><h2>La regola che la fa crescere</h2>

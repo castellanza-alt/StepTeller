@@ -92,3 +92,31 @@ immagini in `img/` e lo script che la genera (`build.py`).
 
 **Spesa:** 24 crediti Higgsfield tra quelli rimasti (12 immagini da 2 crediti), nessun acquisto. Nessun codice, nessuna
 modifica all'app. File temporanei in `/Volumes/SSD/Temp/NEAT/t035` cancellati.
+
+### Esito del secondo giro (11/12/2026)
+Sei mascotte nuove, tutte cuccioli con proporzioni da neonato, una tavola ciascuna (cinque stadi sopra, felice e giù
+di morale sotto), in manga rosso e nero. Pagina aggiornata allo stesso indirizzo
+(https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE): le sei nuove in cima, Pio in pastello, la domanda, poi il primo
+giro in fondo per confronto.
+
+Immagini singole per la chat, in `ios/docs/design/T-035-mascotte/img/`:
+- `r2-pulcino.jpg` — **Pio**, pulcino che nasce dall'uovo
+- `r2-pulcino-pastello.jpg` — Pio in pastello, stessa tavola
+- `r2-pandarosso.jpg` — **Momo**, cucciolo di panda rosso
+- `r2-batuffolo.jpg` — **Fiocco**, creatura inventata
+- `r2-draghetto.jpg` — **Tizzo**, draghetto appena nato
+- `r2-riccio.jpg` — **Castagna**, riccio
+- `r2-lumaca.jpg` — **Lemme**, lumaca
+
+**Cosa consiglio:** Pio. L'uovo che si schiude è l'inizio più fragile, i «primi passi» sono già la storia dell'app, e
+costa poco da animare (stima mia 4–5 giorni). Seconda scelta Momo: è rosso di suo e regge meglio il manga, ma costa di
+più (6–7 giorni).
+
+**Limiti da sapere:**
+- Nella tavola in pastello il generatore ha messo due lacrime a Pio giù di morale: nel disegno definitivo non ci vanno.
+- Riccio e lumaca hanno poco rosso: nel manga risultano quasi in bianco e nero.
+- Giornata tipo e confronto di stile sulla Home restano quelli del primo giro, disegnati con Vampa: vanno rifatti con
+  la mascotte scelta.
+- Stime di animazione mie, da confermare con lo Sviluppatore.
+
+**Spesa del secondo giro:** 14 crediti (7 immagini), restano 32. Nessun acquisto. File temporanei cancellati.

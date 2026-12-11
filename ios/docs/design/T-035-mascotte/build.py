@@ -45,6 +45,18 @@ C=mascot('C','bestiola','Zampa','Un cucciolo tondo e peloso, metà cane e metà 
  '<b>Alto.</b> Un animale che rimpicciolisce perché non è stato portato fuori è il meccanismo del cucciolo virtuale da accudire: funziona, ma è quello che fa disinstallare. Con Zampa il calo andrebbe quasi nascosto, e allora la regola di William («cresce o decresce») si vede meno.',
  '<b>Il più alto.</b> Ha pelo, quattro zampe, coda e orecchie che si muovono ognuna per conto suo, e dallo stadio 4 cambia corporatura. Va disegnata posa per posa oppure montata su uno scheletro. Stima mia: almeno 10 giorni, cioè metà del tempo che abbiamo.',
  'Vale la regola comune qui sotto. Per Zampa crescere vuol dire diventare più grande e mettere la criniera; calare vuol dire tornare più piccola. Sotto il batuffolo non scende.')
+
+def idea(n,name,what,why,cost):
+    return f'''<section class="card"><p class="eyebrow">{what}</p><h2>{name}</h2><img class="sheet" src="img/r2-{n}.jpg" alt="{name}: cinque stadi, poi felice e giù di morale"><p class="cap">Sopra i cinque stadi. Sotto: felice, e giù di morale.</p><p>{why}</p><p class="note">{cost}</p></section>'''
+R2=''.join([
+ idea('pulcino','Pio','Un pulcino che nasce dall’uovo','Parte da un uovo con due occhi: è lo stadio più fragile di tutti, e viene voglia di covarlo. Poi fa i primi passi, come chi apre l’app. Quando cala non soffre: torna al caldo nel guscio.','Animazione: bassa, è una palla sola con ali e zampe piccole. Stima mia 4–5 giorni.'),
+ idea('pandarosso','Momo','Un cucciolo di panda rosso','È rosso di suo, quindi nel manga rosso e nero sta meglio di tutti. Quando è giù abbraccia la coda come una coperta: è triste senza dare colpe.','Animazione: media, la coda a strisce si muove per conto suo. Stima mia 6–7 giorni.'),
+ idea('batuffolo','Fiocco','Una creatura inventata, senza specie','Un batuffolo con il ricciolo e il fazzoletto rosso. Non somiglia a nessun’altra app e nessuno può dire «è il solito animaletto». Quando è giù si sgonfia un po’.','Animazione: la più bassa, è una forma sola che si gonfia e si sgonfia. Stima mia 3–4 giorni.'),
+ idea('draghetto','Tizzo','Un draghetto appena nato','Nasce dall’uovo anche lui, con ali troppo piccole per volare e la pancia rossa. È il più «personaggio», adatto anche a storie e premi più avanti.','Animazione: medio-alta, ha ali, coda e corna. Stima mia 7–8 giorni.'),
+ idea('riccio','Castagna','Un riccio','Timido: si arrotola quando è giù e si apre quando cammini. Crescendo porta in giro una foglia e poi una mela.','Animazione: media. Limite: ha poco rosso, nel manga è quasi tutto bianco e nero.'),
+ idea('lumaca','Lemme','Una lumaca','L’ironia gentile della lentezza in un contapassi: va piano, ma va. Quando è giù rientra a metà nel guscio.','Animazione: bassa, scivola senza zampe. Limite: la lentezza può sembrare una presa in giro a chi cammina poco.'),
+])
+PAST='''<p class="big">Pio, anche in pastello</p><p>La stessa tavola di Pio, ridisegnata in pastello.</p><img class="sheet plain" src="img/r2-pulcino-pastello.jpg" alt="Pio in pastello">'''
 foot=lambda s,e:f'<span>{s}</span><i><b style="width:{e}%"></b></i>'
 styleM=home('home-manga','manga','17:30','7.950','Avanti di 1.050 sul ritmo','Che passo oggi! Guarda come brucio.',foot('Fiammella · stadio 3 di 5',62))
 styleP=home('home-pastello','pastel','17:30','7.950','Avanti di 1.050 sul ritmo','Che passo oggi! Guarda come brucio.',foot('Fiammella · stadio 3 di 5',62))
@@ -56,8 +68,8 @@ day=''.join([
  moment('4 · Obiettivo raggiunto','Ci arrivi da una notifica nel momento in cui passi i diecimila.',notif('19:45','Diecimila! Vieni a vedere che fiamma.'),home('home-fatto','manga','19:45','10.012','Obiettivo fatto','Ce l’abbiamo fatta. Stanotte cresco.',foot('Domattina: Fiamma · stadio 4 di 5',100))),
  moment('5 · Sera, obiettivo mancato (un altro giorno)','Ci arrivi da una notifica alle 21:30. È l’ultima della giornata e non chiede niente.',notif('21:30','Oggi è andata così. Mi tengo al caldo, a domani.'),home('home-sera','manga','21:40','6.480','Oggi 6.480 su 10.000','Sono comunque 6.480 passi di strada. Domani ripartiamo.',foot('Resta Fiammella · nessun calo stasera',58),night=True)),
 ])
-html=f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEAT 2.0 · tre mascotte e la giornata tipo</title>
-<meta name="claude:search" content="Proposta di design per un contapassi con mascotte: tre personaggi a confronto (una fiamma, un germoglio, un cucciolo), ciascuno con cinque stadi di crescita e cinque stati d'animo. Segue il confronto della stessa schermata in stile manga rosso e nero e in stile pastello, poi cinque schermate di una giornata tipo. Pagina verticale da leggere sul telefono.">
+html=f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEAT 2.0 · mascotte tenere e giornata tipo</title>
+<meta name="claude:search" content="Proposta di design per un contapassi con mascotte: sei cuccioli teneri a confronto (pulcino, panda rosso, batuffolo, draghetto, riccio, lumaca), ognuno con cinque stadi di crescita e due umori, e sotto le tre mascotte del primo giro. Segue il confronto della stessa schermata in stile manga rosso e nero e in stile pastello, poi cinque schermate di una giornata tipo. Pagina verticale da leggere sul telefono.">
 <style>
 :root{{color-scheme:light;--ink:#141414;--red:#E5231B;--mute:#6b6b6b;--line:#e6e3de;--bg:#f6f3ee}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}}
@@ -91,12 +103,16 @@ p{{margin:0 0 10px}}.eyebrow{{font-size:12px;font-weight:800;letter-spacing:.1em
 .widget{{width:150px;height:150px;margin:0 auto;background:#fff;border-radius:26px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}}.widget img{{width:86px;height:86px;object-fit:contain}}.widget b{{font-size:22px;font-weight:900;font-style:italic;display:block;line-height:1;text-align:center}}.widget span{{font-size:11px;font-weight:800;color:var(--red)}}
 table{{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}}th,td{{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}}th{{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}}
 .two{{display:grid;gap:12px}}.two>div{{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px}}.two h3{{margin-top:0}}.two ul{{margin:0;padding-left:19px}}.two li{{margin-bottom:5px}}
-.note{{font-size:13.5px;color:var(--mute)}}.big{{font-size:22px;font-weight:900;margin:34px 0 0;letter-spacing:-.01em}}
+.cap{{font-size:12.5px;color:var(--mute);text-align:center;margin:4px 0 12px}}.sheet.plain{{border-radius:16px;border:2px solid #ead9cc}}.note{{font-size:13.5px;color:var(--mute)}}.big{{font-size:22px;font-weight:900;margin:34px 0 0;letter-spacing:-.01em}}
 </style></head><body><main>
 <p class="eyebrow">NEAT 2.0 · T-035 · proposta del Designer</p>
-<h1>Tre mascotte, uno stile da scegliere, una giornata tipo</h1>
-<p class="lead">Ci sono tre scelte da fare, e ognuna ha la sua domanda subito sotto la cosa da guardare: quale mascotte, quale stile, e se la giornata tipo va bene così. Io consiglio <b>Vampa</b>, in <b>manga rosso e nero</b>.</p>
-<p class="note">I disegni sono bozze fatte con il generatore di immagini, per scegliere il personaggio: quello scelto andrà ridisegnato pulito. Le frasi sono esempi di tono, non testi definitivi.</p>
+<h1>Sei mascotte tenere, tra cui scegliere</h1>
+<p class="lead">Secondo giro: sei cuccioli nuovi, con proporzioni da neonato e forme morbide. Ogni tavola ha i cinque stadi e due umori. Io consiglio <b>Pio</b>, il pulcino; subito dopo <b>Momo</b>, il panda rosso.</p>
+<p class="note">Sono bozze fatte con il generatore di immagini, per scegliere il personaggio: quello scelto andrà ridisegnato pulito. La regola di crescita è la stessa del primo giro (la trovi più sotto).</p>
+{R2}
+{PAST}
+<div class="ask"><b class="q">Quale ti sembra la più tenera?</b><p>Consiglio <b>Pio</b>: l’uovo che si schiude è l’inizio più fragile, i «primi passi» sono già la storia dell’app, e costa poco da animare. <b>Momo</b> è la seconda scelta: è quella che regge meglio il manga rosso e nero, ma costa di più.</p></div>
+<p class="big">Il primo giro, per confronto</p><p>Vampa, Ciuffo e Zampa, con la regola di crescita, lo stile a confronto e la giornata tipo (disegnata con Vampa: la struttura vale per qualsiasi mascotte).</p>
 {A}{B}{C}
 <section class="rule"><p class="eyebrow" style="color:#ff8a84">Vale per tutte e tre</p><h2>La regola che la fa crescere</h2>
 <p>La mascotte guarda <b>le ultime due settimane</b>, non la giornata di oggi.</p>

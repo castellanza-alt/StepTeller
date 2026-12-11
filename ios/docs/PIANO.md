@@ -18,7 +18,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 > screenshot, età 13+ e note per il revisore negli script. Mancano: prova di William sul telefono; 1.2 pubblicata
 > (D-046); poi, con il suo ok esplicito: `[store-prova]` → `[store]` → unire la #57 (privacy) → `[store-invio]`.
 
-| 1.2.1 | 1.216.1 | inviata ad Apple il 5/12/2026 dal ramo `uscita/1.2.1` (solo T-033 sul codice della 1.2, D-048); «Invia subito» di William, senza prova sul telefono | no |
+| 1.2.1 | 1.216.1 | pubblicata il 6/12/2026 (inviata il 5/12) dal ramo `uscita/1.2.1` (solo T-033 sul codice della 1.2, D-048); «Invia subito» di William, senza prova sul telefono | no |
 | 1.2 | 1.162.1 | pubblicata il 19/11/2026 (10 lingue, Novità 1.2, testi nei riquadri) | no (invio subito per scelta di William) |
 | 1.2 | 1.155.2 | su TestFlight dal 18/11/2026 (icona di Natale nuova, Home fino ai bordi, T-019) | no |
 | 1.2 | 1.147.2 | su TestFlight dal 18/11/2026 (Natale rifatto, notifiche e pop-up; testi nuovi solo in italiano) | **sì, 18/11** («si va»; icona da rifare, striscia bianca in alto → T-019) |

@@ -43,7 +43,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   salvata oggi, la più alta); senza, il promemoria di oggi resta com'è (`ReminderPlanner.plan`, `keep`) e i giorni
   dopo si programmano come sempre. Il difetto c'era anche nella 1.2.
 
-## 1.2.1 — inviata ad Apple il 5 dicembre 2026, build 1.216.1
+## 1.2.1 — pubblicata il 6 dicembre 2026, build 1.216.1
 - Correzione urgente dal ramo `uscita/1.2.1` (D-048, T-034), fuori da `main`: sul codice della 1.2 la sola regola di
   T-033. Il promemoria serale usa un conteggio di oggi conosciuto e non riscrive più «mancano 10.000» dopo una lettura
   di Salute fallita a obiettivo raggiunto.

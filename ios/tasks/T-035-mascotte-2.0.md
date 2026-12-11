@@ -1,5 +1,5 @@
 # T-035 NEAT 2.0: tre mascotte tra cui scegliere e la giornata tipo
-**Assegnato a:** Designer **Base:** `main` **Stato:** assegnato 11/12/2026
+**Assegnato a:** Designer **Base:** `main` **Stato:** consegnato 11/12/2026
 
 ## Perché
 D-049 (leggila, con le parole di William in `comms/feedback.md`, 11/12). La 1.3 con la voce cattiva non esce. La 2.0
@@ -47,3 +47,32 @@ comprano. Non riusare il cuore con le corna. Disco: solo SSD, file pesanti in `/
 a fine compito.
 
 ## Esito
+**Consegnato l'11/12/2026.** Pagina unica, leggibile dal telefono: https://claude.ai/artifact/65Kb13SM5tYSt1f1Am3ECE
+(privata, la vede solo l'account di William). La stessa pagina è in `ios/docs/design/T-035-mascotte/index.html`, con le
+immagini in `img/` e lo script che la genera (`build.py`).
+
+- **Tre mascotte:** A «Vampa» (fiammella con le scarpe), B «Ciuffo» (bulbo che cammina e fiorisce), C «Zampa»
+  (cucciolo peloso). Per ognuna: cinque stadi disegnati, cinque stati d'animo, tre frasi, rischio di colpa, costo di
+  animazione.
+- **Regola di crescita, uguale per tutte:** somma degli ultimi 14 giorni, ogni giorno vale da 0 a 1 (passi ÷
+  obiettivo, massimo 1); soglie 3, 6, 9, 12 per gli stadi da 2 a 5; cambio una volta al giorno, la mattina; il Jolly
+  vale un giorno pieno; mai sotto lo stadio 1. Un giorno storto toglie al massimo 1 punto su 14. Le soglie sono una
+  proposta, non provate su dati veri.
+- **Stile a confronto:** la stessa Home con Vampa in manga rosso e nero e in pastello, stessa composizione.
+- **Giornata tipo con Vampa:** cinque Home (mattina, indietro, avanti, obiettivo fatto, sera mancata), ognuna con la
+  notifica o il widget che ci porta. Al massimo tre notifiche al giorno, tutte locali.
+- **Tre settimane:** primo tempo e secondo tempo in fondo alla pagina. Animazione stimata: Vampa 3–4 giorni, Ciuffo
+  5–6, Zampa 10 o più. Sono stime mie, da confermare con lo Sviluppatore.
+
+**Cosa consiglio:** Vampa, in manga. **Cosa deve decidere William:** la mascotte, lo stile, e se la giornata va bene
+(le tre domande sono nella pagina, ognuna sotto la cosa da guardare).
+
+**Limiti da sapere:**
+- I disegni sono bozze fatte con il generatore di immagini: il personaggio scelto va ridisegnato pulito e in pezzi
+  animabili. Tra un'immagine e l'altra Vampa cambia un po' (mani, proporzioni).
+- Nella Home «indietro» Vampa ha ancora un piede in corsa: l'idea è la mano che invita, la posa va rifatta.
+- Le frasi sono esempi di tono, non testi definitivi; vanno scritte e tradotte in dieci lingue.
+- Non ho dati su quale stile faccia scaricare di più: il consiglio sul manga è un giudizio di design.
+
+**Spesa:** 24 crediti Higgsfield tra quelli rimasti (12 immagini da 2 crediti), nessun acquisto. Nessun codice, nessuna
+modifica all'app. File temporanei in `/Volumes/SSD/Temp/NEAT/t035` cancellati.

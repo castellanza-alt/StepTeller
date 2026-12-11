@@ -3,6 +3,10 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, T-036, tre concetti (strada, chiacchiere, giardino), visti in chat: scelta la strada. «La strada è
+  un bel concetto, però eviterei di farla tutta in un'unica schermata. Noi possiamo farlo camminare verso destra e
+  mano a mano che procede scopriamo nuovi elementi. Poi magari l'utente con il dito può andare a destra a vedere cosa
+  lo aspetta e durante la giornata possiamo mettere degli obiettivi intermedi.» → D-053, T-036 secondo giro
 - **11/12/2026**, T-035, sesto giro: la lumaca in stile manga montata sulla Home attuale, vista in chat. «No aspetta.
   L'interfaccia della app deve cambiare RADICALMENTE. Ora deve cambiare proprio TUTTO. Niente piedi in primo piano.
   Lo slider dei passi via, sarà SLO a comunicare all'utente queste info quando entra o tramite notifica. Devi

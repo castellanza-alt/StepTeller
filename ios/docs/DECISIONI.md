@@ -29,6 +29,13 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-053 La Home è una strada che scorre verso destra (11/12/2026, William).** Dei tre concetti di T-036 vince la
+  strada (A), ma non in una schermata sola: «possiamo farlo camminare verso destra e mano a mano che procede
+  scopriamo nuovi elementi. Poi magari l'utente con il dito può andare a destra a vedere cosa lo aspetta e durante la
+  giornata possiamo mettere degli obiettivi intermedi.» Quindi: mondo orizzontale che scorre, Slo cammina verso
+  destra con i passi, il paesaggio si scopre strada facendo, col dito si guarda avanti, **tappe intermedie** nella
+  giornata prima della bandierina. Chiacchiere (B) e giardino (C) non si sviluppano; le risposte da toccare di B
+  restano una proposta del Designer, non decise.
 - **D-052 La 2.0 si riconcettualizza da zero attorno a Slo (11/12/2026, William).** «L'interfaccia della app deve
   cambiare RADICALMENTE. Ora deve cambiare proprio TUTTO. Niente piedi in primo piano. Lo slider dei passi via, sarà
   SLO a comunicare all'utente queste info quando entra o tramite notifica. Devi proprio riconcettualizzare tutto.»

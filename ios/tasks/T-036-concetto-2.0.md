@@ -49,6 +49,32 @@ direttamente sul confronto. Niente «apri la tela, vai alla tavola 2».
   SwiftUI di prova, con l'immagine di Slo del sesto giro); i crediti solo se servono pose nuove di Slo, e dimmelo prima.
 - File pesanti in `/Volumes/SSD/Temp/NEAT/`, cancellati alla fine; nessun simulatore lasciato acceso.
 
+## Secondo giro: la strada che scorre (11/12/2026)
+William sceglie la strada, ma non tutta in una schermata (D-053): «La strada è un bel concetto, però eviterei di
+farla tutta in un'unica schermata. Noi possiamo farlo camminare verso destra e mano a mano che procede scopriamo
+nuovi elementi. Poi magari l'utente con il dito può andare a destra a vedere cosa lo aspetta e durante la giornata
+possiamo mettere degli obiettivi intermedi.»
+- **Mondo orizzontale.** Slo cammina verso destra; la schermata lo segue. Dietro resta la scia rossa (la strada già
+  fatta oggi), davanti il paesaggio ancora da scoprire.
+- **Si scopre strada facendo.** Proponi cosa si incontra e come cambia: elementi del paesaggio, incontri, il cielo
+  che va dalla mattina alla sera. Il primo giorno e il centesimo non devono essere uguali: dimmi come varia (per
+  stagione, per giorno della settimana, per stadio di Slo, a caso da un catalogo).
+- **Guardare avanti col dito.** Trascinando verso destra si vede cosa aspetta, poi si torna da Slo (con un gesto o
+  da sola). Decidi quanto si vede: tutto chiaro, oppure in nebbia o in sagoma per tenere la sorpresa.
+- **Tappe intermedie.** Due, tre o quattro tappe prima della bandierina (per esempio una panchina, una fontana, un
+  ponte), legate a una parte dell'obiettivo. Cosa succede quando Slo arriva a una tappa: festa piccola, frase,
+  notifica. Di' come si calcolano (frazioni fisse dell'obiettivo o altro) e cosa succede quando l'obiettivo cambia.
+- **Verso sinistra, i giorni passati?** Proposta mia da valutare: trascinando a sinistra oltre la casa si vedono le
+  strade dei giorni prima, e lo storico diventa la stessa strada. Dimmi se regge o se lo storico resta a parte.
+- **Cosa consegnare:** una striscia lunga della giornata intera (casa → tappe → bandierina) come immagine unica;
+  poi le schermate a grandezza iPhone: mattina, a metà strada vicino a una tappa, arrivo a una tappa, il dito che
+  guarda avanti, bandierina raggiunta, sera; e storico come lo proponi. Se fai un breve video del trascinamento
+  (anche finto, da HTML), meglio: William deve sentire lo scorrimento.
+- **Restano:** Slo del sesto giro come base (rosso e nero, tenera), frasi solo d'esempio, numeri detti da Slo,
+  piccoli in basso solo come controllo. Le risposte da toccare di B: mettile se ti convincono, non sono decise.
+- **Spesa:** 8 crediti, nessun acquisto; componi senza generatore e chiedimi prima di usarne. Video e file pesanti
+  in `/Volumes/SSD/Temp/NEAT/`, cancellati alla fine; nel ramo solo un video corto e leggero se serve alla pagina.
+
 ## Esito
 
 ### Esito (11/12/2026, Designer)

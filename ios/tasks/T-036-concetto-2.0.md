@@ -50,3 +50,52 @@ direttamente sul confronto. Niente «apri la tela, vai alla tavola 2».
 - File pesanti in `/Volumes/SSD/Temp/NEAT/`, cancellati alla fine; nessun simulatore lasciato acceso.
 
 ## Esito
+
+### Esito (11/12/2026, Designer)
+Tre concetti, ognuno con le otto schermate chieste a grandezza iPhone (393×852), più il primo avvio nel preferito.
+Pagina unica che si apre sul confronto: https://claude.ai/artifact/YA6xkoxPSijxJGcNrZEQFo (privata, del proprietario).
+
+**I tre concetti**
+- **A · La strada di Slo (consigliato).** La giornata è una strada: casa in basso, bandierina in cima. Slo la percorre
+  con i passi e lascia dietro la scia rossa. Si apre e si vede dove si è, senza leggere un numero; il resto lo dice
+  Slo nel fumetto. Rapporto: si cammina insieme verso un posto.
+- **B · Due chiacchiere con Slo.** Slo a tutto schermo e sotto quello che dice, come in una chat, con tre risposte
+  pronte da toccare. Lo storico è il diario di Slo, una riga al giorno. Rapporto: una compagnia che ti scrive.
+- **C · Il giardino di Slo.** Ogni giorno un seme nel vaso: con i passi diventa germoglio e poi fiore, che va in
+  giardino. Il giardino è lo storico. Rapporto: si coltiva qualcosa che resta.
+
+**Consiglio:** A. È l'unico in cui l'immagine è già il camminare e il progresso si capisce senza numeri; scia,
+widget e notifiche ne discendono da soli. Da B porterei dentro le risposte pronte da toccare.
+
+**Cosa costa di più (da far stimare al Developer)**
+- A: Slo che si muove lungo la curva con la scia; la strada che cambia con l'obiettivo. Medio.
+- B: poco disegno ma moltissime frasi, ogni situazione per dieci lingue, più le risposte alle domande. Rischio: sembra
+  un assistente che non è.
+- C: il più caro. Tante piante, il giardino che si riempie e si conserva, crescite animate; e due crescite insieme
+  (Slo e giardino) si fanno concorrenza.
+- In comune: Slo in Rive con cinque stadi e gli umori; i due widget; le notifiche con i passi veri del momento
+  (**da chiedere al Developer** se si possono leggere i passi senza aprire l'app, altrimenti le frasi delle notifiche
+  non possono contenere numeri aggiornati).
+
+**Velocità del tapis roulant:** via dalla Home; proposta: una riga nelle impostazioni («Passo per contare i minuti»,
+4 km/h), che serve a Slo per dire i minuti.
+
+**Immagini singole** in `ios/docs/design/T-036-concetto/img/` (JPG 786×1704):
+- confronto: `confronto-tre-concetti.jpg` (metà giornata nei tre concetti);
+- per ogni concetto `a-`, `b-`, `c-`: `01-mattina`, `02-indietro`, `03-fatto`, `04-sera`, `05-storico`,
+  `06-impostazioni`, `07-notifiche`, `08-widget`;
+- primo avvio (solo A): `a-09-avvio-1-uovo`, `a-10-avvio-2-slo`, `a-11-avvio-3-salute`, `a-12-avvio-4-obiettivo`.
+Sorgenti: `build_schermate.py` (un HTML per schermata in `schermate/`), `scatta.sh` (immagini con Chrome senza
+finestra), `build_pagina.py` (pagina), `asset/slo.png` e `asset/slo-notte.png` (Slo del sesto giro ritagliata).
+
+**Limiti**
+- Slo è sempre la stessa immagine: gli umori sono accennati con stelline, nuvoletta e «zzz»; di sera ha gli occhi
+  aperti. Pose e stadi veri sono da disegnare (lì servirebbero i crediti, o Rive).
+- Frasi di esempio, non approvate. Controllate a occhio per il genere, non dal Traduttore.
+- Schermate ferme: nessun movimento. Blocco schermo e widget ricostruiti a mano.
+- Lo storico mostra la crescita di Slo con una scheda uguale nei tre concetti (cinque gusci): è la parte meno pensata.
+- Solo iPhone, solo tema chiaro tranne la sera; niente Dynamic Type né accessibilità.
+- Ho guardato tutte le 28 schermate in fogli di controllo; la pagina pubblicata non l'ho riaperta sul telefono.
+
+**Spesa:** nessuna. 0 crediti usati, restano 8 (non riletti: non ho generato nulla). File temporanei cancellati.
+

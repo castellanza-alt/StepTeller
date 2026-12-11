@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **11/12/2026**, T-035, quarto giro: Lemme in vettoriale 2D, cinque stadi, manga e pastello, vista in chat. «Nome:
+  Lemme magari poi in inglese suona male. Pensiamo a un nome più traducibile nelle mille lingue. Forma: no 2D: 3D
+  super deformed ma cute. Fatto con Rive. Stile rosso e nero.» → D-051, T-035
 - **11/12/2026**, T-035, mascotte: scelta la lumaca del secondo giro. «Facciamo la lumaca dai. Però non la farei come
   immagine ma proprio come animazione. Stessa tecnologia che usa Duolingo.» → D-050, T-035
 - **11/12/2026**, T-035, secondo giro: sei mascotte cucciolo (Pio, Momo, Fiocco, Tizzo, Castagna, Lemme), viste in

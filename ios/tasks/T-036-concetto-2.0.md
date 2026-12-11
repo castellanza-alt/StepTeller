@@ -98,4 +98,30 @@ tartaruga.» (D-054). **Il riferimento è quell'immagine**, su main:
   umori. Se non bastano, fermati e dimmi cosa manca: William può generare lui le altre con lo stesso riferimento.
 - La lumaca resta in pagina in fondo, come storia. Nome: ancora Slo.
 
+## Quarto giro: prova di animazione con la Rive CLI (12/12/2026)
+William: «Designer mi pare bloccato, possiamo usare un metodo diverso, come questo?» (video «I Made an Animated
+Mascot Using Only Claude and FREE Tools», canale Flyke). Poi «Sì» a installare gli strumenti e far partire la prova.
+L'accesso a Rive nel browser **non serve più** per la prova: non aspettarlo.
+- **Metodo:** immagine → SVG a livelli con VectorCraft → animazione scritta dall'agente con la Rive CLI (`scene.rml`).
+- **Strumenti, installati e verificati dal Director:** `rive` 1.8.0 (già sul Mac, `rive doctor` a posto; non
+  aggiornarlo senza chiedere), VectorCraft 0.25.3 in `/Volumes/SSD/Strumenti/VectorCraft/` (app firmata e
+  `cli/vectorcraft-cli`). Leggi `rive docs`, `rive samples` e l'`AGENTS.md` che `rive create` scrive.
+- **Dove:** progetto Rive nel ramo, `ios/docs/design/T-036-concetto/rive/slo/` (solo sorgenti: `rive.yaml`,
+  `scene.rml`, SVG; `build/` fuori dal repo). VectorCraft sempre senza finestra e confinato all'SSD
+  (`--automation-read-root` / `--automation-write-root`): niente in `~/Documents`.
+- **Cosa fare, in ordine, fermandoti al primo che non regge:**
+  1. la cucciola (stadio 3, riferimento di William) di tre quarti in SVG a livelli con nomi (testa, occhi, guance,
+     guscio, quattro zampe, coda) e sovrapposizioni, così nulla si stacca muovendosi;
+  2. **respiro da ferma** in ciclo, con battito di ciglia;
+  3. **passo verso destra** in ciclo, dalla vista di lato (`r3-lato-cammina.jpg`);
+  4. se c'è tempo: saluto.
+- **Il punto da giudicare:** quanto resta del look «3D super deformed e cute» (D-051) una volta in vettoriale. Prova
+  con colori piatti più poche ombre e luci nette; se si perde troppo, prova i pezzi come immagini ritagliate dentro
+  Rive e dì quale regge meglio. Metti a confronto fermo immagine Rive e riferimento.
+- **Vietato:** `rive login`, `--publish`, `--rev`, `push` (serve l'account di William), piani a pagamento, crediti
+  del generatore (sono 0, D-035). Per il file basta `rive <dir> --once` (non firmato).
+- **Consegna:** un video corto per animazione (registrazione dell'anteprima o resa senza finestra), in
+  `/Volumes/SSD/Temp/NEAT/`, più il confronto; dimmi i percorsi, li mando io a William in chat. Nell'Esito: tempo
+  speso, cosa ha retto, cosa no, peso del `.riv`. A fine turno nessuna anteprima o processo acceso.
+
 ## Esito

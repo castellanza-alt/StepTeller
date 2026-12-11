@@ -8,7 +8,7 @@ parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogn
   diverso, come questo?» Il video: immagine del personaggio, convertita in SVG a livelli con VectorCraft, animata
   dall'agente con la Rive CLI (file di testo, senza editor nel browser). Verificato dal Director sulla documentazione
   Rive: la CLI esiste, crea e anteprima in locale senza accesso; l'accesso serve solo per il file firmato. Il Designer
-  non era bloccato ma fermo in attesa dell'accesso a Rive. → in attesa del sì di William a installare i due strumenti
+  non era bloccato ma fermo in attesa dell'accesso a Rive. Alla domanda se installare e far partire la prova: «Sì». → T-036 quarto giro
 - **11/12/2026**, mascotte (immagine fatta da William con un generatore, mandata in chat): una tartarughina super
   deformed, testa bianca enorme, occhi neri lucidi, guance rosse, guscio rosso a esagoni, contorno nero. «Cambio di
   idea. Facciamo che è una tartaruga.» → D-054, T-036 terzo giro

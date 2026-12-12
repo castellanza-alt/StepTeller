@@ -145,8 +145,10 @@ def spessore_robusto(R, ink, nonink, finestra=121, perc=30):
 # (pezzo, riquadro, spessore[, prendi]): None = spessore misurato lungo il contorno; prendi = dentro il riquadro il
 # pezzo prende anche l'inchiostro dei pezzi dietro che sta entro lo spessore (contorno di spessore costante).
 RIFILI = [
-    ("testa", (348, 1226, 378, 1254), None), ("testa", (403, 1268, 432, 1292), None),
-    ("testa", (801, 1296, 830, 1318), None), ("testa", (765, 1309, 792, 1327), None),
+    # (testa: lo spessore e' quello del suo contorno ai due lati del nodo, misurato; con la stima automatica restava
+    # sul contorno una gobba di 1-2 px, che a testa inclinata sporgeva come uno sperone)
+    ("testa", (348, 1226, 378, 1254), 11.5), ("testa", (403, 1268, 432, 1292), 12.2),
+    ("testa", (801, 1296, 830, 1318), 11.75), ("testa", (765, 1309, 792, 1327), 11.9),
     ("braccio_v", (418, 1336, 468, 1388), None), ("braccio_v", (384, 1532, 434, 1606), None),
     ("braccio_v", (530, 1424, 562, 1482), None),
     # contorno dietro della gamba vicina, che per un tratto corre fuso con l'orlo della fascia: 11,5 px, quanto e'

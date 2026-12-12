@@ -56,7 +56,12 @@ def armonico(img, dominio, fonte):
 
 
 def maschera_tratto(punti, spess, k=4, morbido=1.25):
-    """Maschera 0..1 di un tratto lungo `punti` (coordinate immagine, fitti) con spessore `spess` (numero o serie)."""
+    """Maschera 0..1 di un tratto lungo `punti` (coordinate immagine, fitti) con spessore `spess` (numero o serie).
+
+    Le coordinate sono quelle dei centri dei pixel (come nelle misure fatte sull'immagine): nella tela ingrandita
+    k volte il centro del pixel x sta a (x + 0,5) k. Senza quel mezzo pixel ogni riga ridisegnata finiva spostata
+    di 0,5 px in alto a sinistra, e all'attacco con la riga vera restava uno scalino di 0,7 px sulle diagonali.
+    Il tratto esce largo `spess` + 0,2."""
     P = np.asarray(punti, np.float64)
     S = np.broadcast_to(np.asarray(spess, np.float64), (len(P),))
     x0 = int(max(0, P[:, 0].min() - OX - S.max() - 4)); x1 = int(min(LARG, P[:, 0].max() - OX + S.max() + 4))
@@ -67,7 +72,7 @@ def maschera_tratto(punti, spess, k=4, morbido=1.25):
         if s <= 0:
             continue
         r = s * k / 2.0
-        cx, cy = (x - OX - x0) * k, (y - OY - y0) * k
+        cx, cy = (x - OX - x0 + MEZZO) * k, (y - OY - y0 + MEZZO) * k
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
     m = np.asarray(im.resize((x1 - x0, y1 - y0), Image.BOX)).astype(np.float32) / 255.0
     m = ndi.gaussian_filter(m, morbido)

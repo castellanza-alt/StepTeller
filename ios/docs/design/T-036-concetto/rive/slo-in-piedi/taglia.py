@@ -44,6 +44,11 @@ def copertura(O, U, K=CHINA):
     return np.clip((yu - yo) / np.maximum(den, 1.0), 0, 1), den
 
 
+# Nodi dove una riga del corpo si attacca al contorno della testa: li' il bordo della testa e' nero su nero e vale la
+# sola forma, anche nel pixel d'angolo col fondo (misurato, restava una tacca che a testa alzata lasciava un puntino)
+NODI_FORMA = {"testa": [(348, 1226, 378, 1254), (403, 1268, 432, 1292), (801, 1296, 830, 1318), (765, 1309, 792, 1327)]}
+
+
 def matta(a, U, Uc, rgb, sfum, nome, et, ink, grado, zona=None, china=None, fondo=None):
     """Bordi a contorno nero del pezzo: colore china, alfa = inchiostro misurato nel pixel.
 
@@ -85,7 +90,13 @@ def matta(a, U, Uc, rgb, sfum, nome, et, ink, grado, zona=None, china=None, fond
     # dove il contorno si fonde con una riga nera del pezzo sotto non c'e' un bordo da misurare: vale la forma
     fus = ndi.binary_dilation(sotto & ink, iterations=3) & ndi.binary_dilation(ink_k, iterations=3)
     wf = np.clip(G(ndi.binary_dilation(fus, iterations=2).astype(f), 1.5) * 1.6, 0, 1)
-    al = wf * np.minimum(geom, al_pulito) + (1 - wf) * al      # mai piu' scuro di quanto e' scuro il pixel
+    nodo = np.zeros(et.shape, f)
+    if nome in NODI_FORMA:
+        yy, xx = np.indices(et.shape); yy = yy + OY; xx = xx + OX
+        for x0, y0, x1, y1 in NODI_FORMA[nome]:
+            nodo = np.maximum(nodo, G(((xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1)).astype(f), 3.0))
+    forma = nodo * geom + (1 - nodo) * np.minimum(geom, al_pulito)      # mai piu' scuro di quanto e' scuro il pixel
+    al = wf * forma + (1 - wf) * al
     segni = inz & (M | sotto) & ~dentro & ~sopra_ink & (al > 0.06)        # segni scuri nella zona sfumata
     banda = dentro | fuori | segni
     c = np.where(banda, al, 0.0).astype(f)

@@ -15,6 +15,7 @@ RIT = (120, 640, 1100, 2000)          # x0, y0, x1, y1 del ritaglio di lavoro
 OX, OY = RIT[0], RIT[1]
 LARG, ALT = RIT[2] - RIT[0], RIT[3] - RIT[1]
 SOGLIA = 120                          # valore (max RGB) sotto cui un pixel e' inchiostro
+MEZZO = 0.5                           # il centro del pixel x sta a x + 0,5: serve a chi disegna su una tela ingrandita
 
 
 def carica():
@@ -32,9 +33,10 @@ def loc(p):
 
 
 def poligono(punti, larg=LARG, alt=ALT, k=4):
-    """Maschera 0..1 con bordo morbido di un poligono dato in coordinate immagine."""
+    """Maschera 0..1 con bordo morbido di un poligono dato in coordinate immagine (centri dei pixel: vedi
+    pittura.maschera_tratto per il mezzo pixel)."""
     im = Image.new("L", (larg * k, alt * k), 0)
-    ImageDraw.Draw(im).polygon([((x - OX) * k, (y - OY) * k) for x, y in punti], fill=255)
+    ImageDraw.Draw(im).polygon([((x - OX + MEZZO) * k, (y - OY + MEZZO) * k) for x, y in punti], fill=255)
     return np.asarray(im.resize((larg, alt), Image.BOX)).astype(np.float32) / 255.0
 
 

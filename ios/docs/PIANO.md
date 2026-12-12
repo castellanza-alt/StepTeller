@@ -83,7 +83,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-033 Promemoria serale sbagliato a obiettivo raggiunto («mancano 10.000») | Developer | `task/T-033-promemoria` | fatto 5/12 (#62): solo con un conteggio di oggi conosciuto; il difetto c'è anche nella 1.2 pubblicata |
 | T-034 Correzione urgente 1.2.1 dal codice della 1.2, store avviabile a mano dal ramo | Developer | `uscita/1.2.1` (non si unisce) | fatto 5/12 (#63): build 1.216.1, inviata ad Apple il 5/12 |
 | T-035 NEAT 2.0: mascotte e giornata tipo; scelta la lumaca Lemme (D-050), ora in pezzi animabili | Designer | `design/T-035-mascotte` | in corso, quarto giro 11/12 |
-| T-036 NEAT 2.0: l'app ripensata attorno a Slo, tartaruga; strada che scorre (D-052, D-053, D-054) | Designer | `design/T-036-concetto` | quarto giro 12/12 bocciato da William (si vedono i pezzi); Slo femmina con ciglia (D-055); quinto giro: Slo ridisegnata piatta come Duo, ferma, da far vedere a William |
+| T-036 NEAT 2.0: l'app ripensata attorno a Slo, tartaruga; strada che scorre (D-052, D-053, D-054) | Designer | `design/T-036-concetto` | quarto giro 12/12 bocciato da William (si vedono i pezzi); Slo femmina con ciglia (D-055); sesto giro: Slo in stile manga (proposta di William), ferma |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

@@ -167,4 +167,27 @@ Dandadan?» È lo stile dell'app di oggi (handoff «Dan Dan Dan», token in `App
 quinto giro, le due manga), una immagine per variante con le tre pose, una sulla Home giorno e notte. Sorgenti in
 `docs/design/T-036-concetto/manga/`. Esito in questo file. Divieti invariati.
 
+## Settimo giro: Slo da fumetto, in piedi (12/12/2026)
+
+William sul sesto giro: «Troppo piatto. Deve sembrare un fumetto. E forse la farei che sta in piedi.»
+
+**Cosa fare.** Solo disegno fermo, nessuna animazione.
+- Deve sembrare una vignetta di un manga stampato, non un'icona vettoriale: linea a china viva, con spessore che
+  cambia e attacchi a punta; volume dato da ombre nere piene, tratteggio incrociato e retino che seguono la forma
+  (sotto la testa, sotto il guscio, lato in ombra); riflessi grandi negli occhi; guscio con rilievo disegnato, non
+  esagoni piatti. Tenera e super deformed come il riferimento di William; rosso unico colore.
+- In piedi su due zampe: corpo eretto, guscio sulla schiena come uno zaino, due braccia libere (saluto, esultanza),
+  due gambe corte per camminare. Testa enorme, ciglia (D-055).
+- Da mostrare a confronto: Slo in piedi e Slo a quattro zampe, tutte e due nel nuovo tratto da fumetto, perché William
+  scelga la postura. Per quella in piedi: fronte tre quarti, di lato che cammina, saluto, più una vignetta vera
+  (riquadro, sfondo a retino o linee cinetiche, eventuale onomatopea) e la strada della Home in giorno e notte.
+- Correggere dal sesto giro: occhi più grandi e lucidi; testa bianca anche di notte; zampa del saluto che stacca dal
+  guscio.
+- Resta il vincolo per animare: ogni parte mobile è una forma intera con il suo contorno e le sue ombre dentro, che si
+  sovrappone alle vicine senza giunture. Se il tratto da fumetto lo rende difficile, dirlo nell'Esito.
+
+**Consegna.** In `/Volumes/SSD/Temp/NEAT/t036-fumetto/`: confronto (riferimento di William, manga pulita del sesto
+giro, fumetto a quattro zampe, fumetto in piedi), le pose di quella in piedi, la vignetta, la Home giorno e notte.
+Sorgenti in `docs/design/T-036-concetto/fumetto/`. Esito in questo file. Divieti invariati.
+
 ## Esito

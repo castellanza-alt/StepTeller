@@ -3,6 +3,11 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **12/12/2026**, T-036, settimo giro: Slo da fumetto in piedi e a quattro zampe, vignetta e Home, viste in chat.
+  William rimanda la sua immagine di riferimento (la tartaruga 3D super deformed dell'11/12): «A me piace questa ma in
+  piedi.» Lo stile manga e quello piatto non lo convincono: l'aspetto resta quello del riferimento (D-051, D-054),
+  femmina con le ciglia (D-055), e la postura diventa in piedi. → aspetto: riferimento di William, in piedi; come
+  ottenerla e animarla ancora aperto
 - **12/12/2026**, T-036, sesto giro: Slo in stile manga, versione pulita e carica, più la Home giorno e notte, viste
   in chat. «Troppo piatto. Deve sembrare un fumetto. E forse la farei che sta in piedi.» Lo stile manga resta, ma
   disegnato davvero come una vignetta, con volume; da provare in piedi su due zampe. → T-036 settimo giro

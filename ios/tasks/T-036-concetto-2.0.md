@@ -372,3 +372,46 @@ quasi tutto per leggere `rive docs` e scrivere il generatore.
 
 **Spesa:** nessuna. 0 crediti, nessun accesso, nessuna pubblicazione. Nessun processo acceso.
 
+
+### Esito del quinto giro: Slo piatta, ferma (12/12/2026, Designer)
+Slo ridisegnata da zero a forme piatte: tre varianti, ognuna in tre pose. Nessuna animazione, nessuna spesa.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t036-piatta/`, copie in `ios/docs/design/T-036-concetto/img/r5-*.jpg`)
+- `confronto-riferimento-piatta.jpg`: da sinistra il riferimento di William, poi **1** con contorno nero, **2** senza
+  contorno, **3** senza contorno con rilievo morbido. Le immagini non hanno scritte: l'ordine è questo.
+- `slo-piatta-contorno.jpg`, `slo-piatta-senza.jpg`, `slo-piatta-rilievo.jpg`: tre quarti, di lato che cammina, saluto.
+
+**Com'è costruita**
+- Testa: una forma sola. Guscio: una forma rossa più le piastre a esagono ritagliate dentro. Zampe: quattro capsule
+  uguali, perno in alto, infilate dietro il guscio; le due lontane di un tono più scuro. Pancia e coda: una forma
+  ciascuna. Occhi neri con una luce, tre ciglia per occhio, guance rosa, bocca.
+- Le tre pose usano **gli stessi pezzi**, solo spostati e ruotati sul loro perno: il saluto è la zampa davanti ruotata
+  di 166°, il passo sono le quattro zampe a ±24°. È la prova che ruotando non si aprono giunture.
+- Sei colori: rosso, rosso scuro (fughe del guscio), crema, crema scura, rosa, nero. Bianco solo nella luce
+  dell'occhio.
+- Rilievo (variante 3): la sfumatura vettoriale di Rive (feathering) **funziona dalla CLI**. Ogni macchia è ritagliata
+  dentro il suo pezzo e si muove con lui, quindi non crea tagli tra un pezzo e l'altro.
+
+**Il mio parere**
+- La 2 (senza contorno) è la più vicina a Duolingo e la più pulita da animare. Sul bianco della pagina regge solo
+  perché la testa è crema e non bianca: è il prezzo di togliere il contorno.
+- La 1 tiene il nero del riferimento e dell'app; costa che dove due pezzi si sovrappongono si vede una riga nera
+  (zampa sul guscio, pancia). Ferma va bene, in movimento le righe si incrociano.
+- La 3 recupera un po' di volume, ma è la meno «Duolingo» e la più pesante da rendere.
+
+**Cosa si perde rispetto al riferimento:** il volume 3D, le dita delle zampe, il piastrone disegnato, il bordo del
+guscio, i riflessi negli occhi. La testa non è più bianca. Resta lei per sagoma: testa enorme, occhi bassi, guance,
+guscio rosso a esagoni.
+
+**Limiti**
+- La guida di illustrazione di Duolingo (design.duolingo.com/illustration) oggi rimanda all'indice del blog: non
+  l'ho potuta leggere. Ho letto solo l'articolo sullo «shape language» (poche forme, meno dettagli possibili, sagoma
+  leggibile, forme tonde). Regole su contorni, ombre e costruzione dei personaggi: non verificate sulla fonte.
+- Il saluto è la zampa alzata sopra il guscio: davanti alla testa, senza contorno, crema su crema non si vedrebbe.
+- Solo cucciola, solo giorno, solo sfondo bianco. Niente palpebre chiuse né altri umori.
+- Controllo: `rive --verify` 0 errori, `rive inspect` senza problemi; guardate tutte e nove le tavole. Non provato
+  in movimento (non era chiesto) né sul runtime iOS.
+
+**Sorgenti** in `ios/docs/design/T-036-concetto/piatta/`: `build_piatta.py` (scrive `slo-piatta/scene.rml`, 9 tavole,
+e i 9 SVG a livelli in `svg/`), `scatta.sh` (rende e monta le immagini). Il `.riv` non è nel ramo: `rive slo-piatta
+--once`, 50 kB con le nove tavole. Tempo: circa dieci minuti. Nessun processo acceso; file temporanei cancellati.

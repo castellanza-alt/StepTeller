@@ -29,6 +29,9 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-055 Slo è femmina, con le ciglia (12/12/2026, William).** «Volevo chiederti di farla femminile con delle
+  ciglia.» Vale per il disegno (ciglia in tutti gli stadi) e per i testi che parlano di lei («Slo è stanca», non
+  «stanco»). Resta la regola sui testi rivolti a chi legge: nessun genere. Nome invariato.
 - **D-054 La mascotte è una tartaruga (11/12/2026, William).** «Cambio di idea. Facciamo che è una tartaruga.» Il
   riferimento è l'immagine fatta da lui: `docs/design/riferimenti/slo-tartaruga-william.jpg` (testa bianca enorme,
   occhi neri lucidi e bassi, guance rosse, guscio rosso a esagoni, quattro zampette, contorno nero, volume morbido).

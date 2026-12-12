@@ -3,6 +3,17 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **12/12/2026**, proposta del Director di deformare l'immagine intera in Rive (ossa e maglie): rifiutata senza
+  prova. «No, la versione in cui è di gomma e si deforma secondo me farà altamente schifo. Vai su internet e cerca le
+  best practices. Io comunque ribadisco che vorrei fare la stessa cosa che fa Duolingo con la sua mascotte.» Ricerca
+  del Director (guida di illustrazione e blog di Duolingo, pagine Rive): i personaggi di Duolingo sono disegnati
+  piatti fin dall'inizio, poche forme arrotondate a tinta unita, animati a mano in Rive con una macchina a stati; i
+  pezzi non si vedono perché non c'è ombreggiatura dipinta da spezzare. Alla proposta di vedere Slo ridisegnata piatta come Duo, ferma, prima di animarla: «Sì». → T-036 quinto giro
+- **12/12/2026**, T-036, quarto giro: Slo animata con la Rive CLI (respiro, passo, saluto, versione a ritagli), video
+  visti in chat: bocciata. «Finché è statica sono belle, ma quando si muove fa schifo perché si vedono i pezzi ed è
+  veramente orrendo. Non mi piace per nulla e dobbiamo trovare altre strade. Peraltro volevo chiederti di farla
+  femminile con delle ciglia.» L'animazione a pezzi separati è scartata, sia ridisegnata sia a ritagli; il metodo del
+  video non basta per l'aspetto che vuole. → D-055 (femmina, ciglia); strada per l'animazione ancora aperta
 - **12/12/2026**, animazione di Slo: William propone un altro metodo, da un video («I Made an Animated Mascot Using
   Only Claude and FREE Tools», canale Flyke, 24/10/2026). «Designer mi pare bloccato, possiamo usare un metodo
   diverso, come questo?» Il video: immagine del personaggio, convertita in SVG a livelli con VectorCraft, animata

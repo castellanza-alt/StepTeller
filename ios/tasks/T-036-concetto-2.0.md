@@ -190,4 +190,40 @@ William sul sesto giro: «Troppo piatto. Deve sembrare un fumetto. E forse la fa
 giro, fumetto a quattro zampe, fumetto in piedi), le pose di quella in piedi, la vignetta, la Home giorno e notte.
 Sorgenti in `docs/design/T-036-concetto/fumetto/`. Esito in questo file. Divieti invariati.
 
+## Ottavo giro: Slo in piedi animata in Rive, massimo sforzo (12/12/2026)
+
+Aspetto deciso (D-056): `docs/design/riferimenti/slo-tartaruga-in-piedi-william.jpg`. Alla proposta di animarla con
+filmati generati William risponde: «Riprova con Rive. Massimo sforzo. Agente Fable che lo fa.»
+
+**Il metro di giudizio è uno solo:** in movimento non si deve vedere nessun pezzo, taglio, buco o bordo, e l'aspetto
+deve restare quello dell'immagine di William. Il quarto giro è stato bocciato così: «quando si muove fa schifo perché
+si vedono i pezzi». Ha rifiutato a priori anche l'immagine intera deformata «di gomma». Meglio pochi movimenti
+perfetti che molti con difetti.
+
+**Indicazioni del Director (da superare se trovi di meglio).**
+- Questa immagine ha un contorno nero attorno a ogni parte (testa, braccia, gambe, pancia, guscio, coda): i tagli
+  vanno fatti lungo i contorni, tenendo il contorno nel pezzo che sta sopra, così la giuntura coincide con una linea
+  che c'è già. Mai un taglio in mezzo a una superficie ombreggiata.
+- Ogni pezzo va completato sotto: le zone nascoste (spalla sotto la testa, attacco della gamba sotto la pancia, guscio
+  dietro il corpo) vanno ridipinte in Python continuando colore e ombra, così quando il pezzo ruota non compare un
+  buco. Attacchi arrotondati e sovrapposti, perno dentro la zona coperta.
+- Dentro ogni pezzo, ossa e maglia con pesi solo dove serve una piega morbida (gomito, ginocchio, collo, coda), con
+  deformazioni piccole: niente effetto gomma.
+- Occhi: palpebre e ciglia vettoriali sopra l'immagine, riflessi che restano; bocca in due o tre forme.
+- Animazione da animatore, non da codice: anticipazione, curve di accelerazione, sovrapposizione (testa e coda in
+  ritardo sul corpo), peso sul passo, ombra a terra che reagisce. Niente rotazioni lineari da marionetta.
+- Controllo severo prima di consegnare: esporta i fotogrammi di ogni animazione, ingrandisci le giunture, cerca
+  buchi, doppi contorni, salti. Correggi e ripeti finché non ne trovi più. Guarda anche il video in movimento.
+
+**Animazioni.** `respiro` (ciclo, con ciglia che battono), `passo` verso destra (ciclo, sul posto, con terreno che
+scorre per giudicarlo), `saluto`, `esulta`. Macchina a stati con ingressi per passare dall'una all'altra senza scatti.
+
+**Consegna.** In `/Volumes/SSD/Temp/NEAT/t036-rive2/`: un video per animazione, almeno 720 px, su fondo bianco e su
+fondo scuro; un foglio con le giunture ingrandite nei fotogrammi peggiori; il peso del `.riv`. Sorgenti in
+`docs/design/T-036-concetto/rive/slo-in-piedi/`. Nell'Esito: cosa regge, cosa no, senza abbellire. Se dopo ogni
+tentativo un difetto resta, dillo e mostra dov'è.
+
+**Divieti invariati:** niente `rive login`, `--publish`, `--rev`, `push`, `rive update`; nessuna spesa né crediti;
+niente sul disco interno; nessun processo lasciato acceso.
+
 ## Esito

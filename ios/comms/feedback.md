@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **12/12/2026**, proposta del Director di animare Slo con filmati generati: non accolta. «Riprova con Rive. Massimo
+  sforzo. Agente Fable che lo fa.» → T-036 ottavo giro, Designer su Fable a sforzo massimo
 - **12/12/2026**, mascotte: William manda in chat, senza commento, Slo in piedi fatta da lui con il generatore (dal
   prompt del Director): stessa tartaruga 3D super deformed, in piedi, con le ciglia. → D-056
 - **12/12/2026**, T-036, settimo giro: Slo da fumetto in piedi e a quattro zampe, vignetta e Home, viste in chat.

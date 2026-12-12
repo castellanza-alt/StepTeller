@@ -503,3 +503,56 @@ viso da piccola; a grandezza di Home, invece, la carica regge bene.
 **Sorgenti** in `ios/docs/design/T-036-concetto/manga/`: `build_manga.py` (scrive `slo-manga/scene.rml` e i sei SVG
 a livelli in `svg/`), `scatta.sh`. Il `.riv` non è nel ramo: `rive slo-manga --once`. Nessun processo acceso; file
 temporanei cancellati.
+
+### Esito del settimo giro: Slo da fumetto, in piedi (12/12/2026, Designer)
+Slo ridisegnata con un tratto da fumetto stampato, in piedi e a quattro zampe a confronto, più una vignetta e la
+strada della Home in giorno e notte. Nessuna animazione, nessuna spesa.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t036-fumetto/`, copie in `ios/docs/design/T-036-concetto/img/r7-*.jpg`)
+- `confronto-riferimento-manga-fumetto.jpg`: da sinistra il riferimento di William, la manga pulita del sesto giro,
+  il fumetto **a quattro zampe**, il fumetto **in piedi**. Le immagini non hanno scritte: l'ordine è questo.
+- `slo-fumetto-in-piedi.jpg`: tre quarti, di lato che cammina, saluto.
+- `slo-fumetto-vignetta.jpg`: riquadro, linee cinetiche, Slo che esulta a occhi chiusi, onomatopea.
+- `slo-fumetto-home.jpg`: sopra giorno, sotto notte, con Slo in piedi che cammina. Solo la scena, senza testi.
+
+**Cosa cambia nel tratto**
+- **Pennellate:** ogni segno a china parte a punta, ingrossa e torna a punta (piastre del guscio, ciglia, bocca,
+  tratteggi, linee di movimento). Il contorno dei pezzi resta fine in alto a sinistra e grosso in basso a destra.
+- **Neri pieni:** falce nera sul lato in ombra del guscio, ombra nera del mento sul busto e sotto il guscio sulla
+  pancia.
+- **Tratteggio che segue la forma:** un ventaglio di pennellate dal bordo verso dentro, su testa, busto, zampe; a
+  terra un'ombra tutta a tratteggio.
+- **Guscio in rilievo:** ogni piastra ha il suo colpo di luce bianco e tre graffi d'ombra; retino solo nel passaggio
+  tra rosso e nero; bordo tutto intorno.
+- **Occhi:** più grandi, con tre luci, un filo di luce in basso, palpebra spessa, ciglia curve e sopracciglio.
+- **Corretti dal sesto giro:** testa bianca anche di notte; nel saluto il braccio esce di fianco alla testa, sulla
+  carta bianca, lontano dal guscio; di lato la bocca è dentro il muso.
+
+**Postura in piedi:** testa enorme, busto piccolo con il piastrone disegnato, guscio sulla schiena, due braccia e
+due gambe corte. Le braccia libere danno saluto ed esultanza senza trucchi; a quattro zampe il saluto resta
+forzato. In piedi però il guscio si vede poco (un terzo, dietro la schiena) e Slo sembra meno tartaruga.
+
+**Vincolo per animare: regge, con due avvertenze**
+- Ogni pezzo ha forma, contorno e ombre ritagliate dentro di sé: nessuna ombra sta a cavallo di due pezzi, e le pose
+  sono gli stessi pezzi ruotati sul perno.
+- Le ombre sono disegnate per una luce fissa in alto a destra: se un pezzo ruota molto (il braccio del saluto fa
+  128°), il suo lato grosso e il suo tratteggio ruotano con lui e la luce non torna. Per i gesti ampi servirà una
+  seconda versione del pezzo, o tratteggio solo sui pezzi che ruotano poco.
+- L'ombra del mento sta sul busto: se la testa si sposta molto, l'ombra non la segue.
+
+**Cosa non va ancora**
+- Il tratteggio incrociato vero (archi più trattini) sul viso sembrava una cucitura: l'ho tolto e ho lasciato il
+  ventaglio. Incrociato non c'è da nessuna parte.
+- Il tratto è «vivo» per regola, non per mano: tutte le pennellate hanno lo stesso profilo. Da vicino si vede che è
+  costruito. Per un fumetto vero servirebbe il disegno a mano (o il generatore, che oggi è a 0 crediti).
+- L'onomatopea «ドン!!» è un segnaposto disegnato a pennellate: parola e lingua sono da decidere (e da far vedere al
+  Traduttore).
+- Nella Home le colline e il cielo sono ancora quelli del sesto giro, più piatti di Slo.
+- Peso: 700 kB con le sette tavole, quasi tutto per retino e pennellate. Da ridurre con il Developer prima di
+  animare.
+- Solo cucciola. Non provata in movimento né sul runtime iOS. Controllo: `rive --verify` 0 errori, `rive inspect`
+  senza problemi; guardate tutte e sette le tavole.
+
+**Sorgenti** in `ios/docs/design/T-036-concetto/fumetto/`: `build_fumetto.py` (usa i pezzi comuni di
+`../manga/build_manga.py`; scrive `slo-fumetto/scene.rml` e quattro SVG a livelli in `svg/`), `scatta.sh`. Il `.riv`
+non è nel ramo: `rive slo-fumetto --once`. Nessun processo acceso; file temporanei cancellati.

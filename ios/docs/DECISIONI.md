@@ -29,6 +29,11 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-056 Slo sta in piedi; nuovo riferimento (12/12/2026, William).** «A me piace questa ma in piedi», poi
+  l'immagine fatta da lui: `docs/design/riferimenti/slo-tartaruga-in-piedi-william.jpg` (in piedi su due zampe, guscio
+  rosso sulla schiena, pancia a placche color crema, braccine, codina, ciglia, stesso aspetto 3D super deformed).
+  È il riferimento dell'aspetto di Slo; supera per la postura quello di D-054. Scartati gli stili piatto, manga e
+  fumetto dei giri 5, 6 e 7 di T-036.
 - **D-055 Slo è femmina, con le ciglia (12/12/2026, William).** «Volevo chiederti di farla femminile con delle
   ciglia.» Vale per il disegno (ciglia in tutti gli stadi) e per i testi che parlano di lei («Slo è stanca», non
   «stanco»). Resta la regola sui testi rivolti a chi legge: nessun genere. Nome invariato.

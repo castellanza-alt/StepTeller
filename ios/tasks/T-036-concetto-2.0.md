@@ -592,3 +592,48 @@ forzato. In piedi però il guscio si vede poco (un terzo, dietro la schiena) e S
 **Sorgenti** in `ios/docs/design/T-036-concetto/fumetto/`: `build_fumetto.py` (usa i pezzi comuni di
 `../manga/build_manga.py`; scrive `slo-fumetto/scene.rml` e quattro SVG a livelli in `svg/`), `scatta.sh`. Il `.riv`
 non è nel ramo: `rive slo-fumetto --once`. Nessun processo acceso; file temporanei cancellati.
+
+### Esito dell'ottavo giro: Slo in piedi animata in Rive (13/12/2026, Designer)
+L'immagine di William è montata in Rive senza ridisegnarla: dieci pezzi tagliati lungo i contorni neri, ogni zona
+nascosta ridipinta sotto, quattro animazioni e una macchina a stati. Nessuna spesa, nessun comando Rive vietato.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t036-rive2/`)
+- `slo-respiro-*.mp4`, `slo-passo-*.mp4`, `slo-saluto-*.mp4`, `slo-esulta-*.mp4`: un video per animazione, 900 × 1170,
+  60 fotogrammi al secondo, `-bianco` su fondo bianco e `-scuro` sul blu notte dell'app (0E1430).
+- `slo-passaggi-*.mp4`: la macchina a stati vera, da fermo → passo → saluto mentre cammina → fermo → esulta.
+- `giunture-ingrandite.png`: collo, spalle, gambe e coda ingranditi nei fotogrammi più tirati, poi i tre difetti
+  rimasti (sotto, con il numero di fotogramma).
+- `slo-in-piedi.riv`: **526.507 byte (514 kB)**, immagini comprese (dodici WebP, 464 kB).
+
+**Come comandarla:** tavola `Slo` 1200 × 1560, macchina a stati `Slo`, ingressi `cammina` (interruttore: passo o
+respiro), `saluta` e `esulta` (scatti: una volta, poi si torna allo stato di prima). I passaggi sfumano in 120-320 ms.
+
+**Cosa regge**
+- **Nessun buco né taglio nei pezzi.** Controllo automatico su tutti i 1.770 fotogrammi ripresi, su bianco e su scuro
+  (dove i due differiscono si vede il fondo): `respiro` e `passo` puliti; le sole trasparenze sotto la figura sono i
+  segni del terreno che scorre, semitrasparenti per disegno.
+- **Giunture:** collo, spalle, anche e coda restano chiuse in tutte le pose usate; i perni stanno sotto la parte che
+  copre, i contorni dei pezzi coincidono con le linee dell'immagine. Si vede nel foglio delle giunture.
+- **Movimento:** anticipazione, curve morbide, testa e coda in ritardo sul corpo, ombra a terra che si stringe quando
+  Slo salta. Il salto di `esulta` segue la fisica del baricentro: nessuno scatto allo stacco né all'atterraggio
+  (differenza tra fotogrammi che sale e scende liscia).
+- **Battito di ciglia:** l'occhio si chiude in una riga nera piena (un velo scuro copre i riflessi), riapre pulito.
+
+**Cosa non regge (difetti rimasti, visibili nel foglio delle giunture)**
+- **Fessura tra braccio lontano e guancia.** Quando il braccio destro (lontano) sale o scende, per **un fotogramma** il
+  suo contorno passa accanto a quello della guancia e tra i due si vede uno spicchio di fondo lungo 15-50 px e largo
+  1-3 px: `esulta` fotogrammi 45 e 115, `saluto` 49 e 136. Con il braccio fermo in alto resta una punta di 2-7 px
+  nell'angolo tra braccio e guancia (`saluto` 56-131). Non è un buco nei pezzi ma fondo vero tra due parti separate;
+  a velocità normale non l'ho visto, ingrandito sì.
+- **Ciglia a occhio chiuso.** Con l'occhio destro chiuso, la ciglia che sporge dalla testa diventa un filo sottile che
+  supera il contorno di circa 20 px (`respiro` 105-107, e in ogni battito). Su scuro si vede appena.
+- **Battito a schiacciamento:** la palpebra non scende come una tendina, l'occhio si appiattisce in una riga dritta.
+- **Bocca:** non ha forme diverse, resta quella dell'immagine. **Ossa e maglia** non usate: solo pezzi rigidi che si
+  sovrappongono (meno pieghe, ma nessun effetto gomma).
+- **Escursioni limitate:** braccio lontano non oltre l'orizzontale, braccio vicino solo all'indietro (in avanti
+  comparirebbe un doppio contorno sul bordo del guscio), gambe di pochi gradi. I limiti sono in `anima.py` e il
+  montaggio rifiuta animazioni che li superano.
+- I video non li ho visti scorrere: li ho controllati fotogramma per fotogramma (sono fatti con gli stessi fotogrammi).
+
+**Sorgenti** in `ios/docs/design/T-036-concetto/rive/slo-in-piedi/` (`LEGGIMI.md` spiega file e comandi; la scena Rive
+è `scena/scene.rml` in formato testo). Il `.riv` non è nel ramo: `rive scena --once`. Nessun processo acceso.

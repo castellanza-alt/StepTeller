@@ -1,6 +1,6 @@
 # Slo in piedi, animata in Rive (T-036, ottavo giro)
 
-L'immagine di William (`ios/docs/design/riferimenti/slo-tartaruga-in-piedi-william.jpg`, D-056) tagliata in dieci pezzi,
+L'immagine di William (`ios/docs/design/riferimenti/slo-tartaruga-in-piedi-william.jpg`, D-056) tagliata in dieci pezzi (più due veli scuri per gli occhi),
 completata sotto ogni pezzo e montata in Rive con quattro animazioni e una macchina a stati. Tutto è generato dagli
 script di questa cartella: niente è ritoccato a mano, né nei pezzi né nel file Rive.
 
@@ -12,7 +12,7 @@ script di questa cartella: niente è ritoccato a mano, né nei pezzi né nel fil
 | `regioni.py`, `maschere.py` | a quale pezzo appartiene ogni pixel; i contorni neri sono i confini |
 | `corpo.py`, `dietro.py`, `ombra.py` | ciò che l'immagine non mostra: il corpo sotto testa, braccio e gamba vicini; coda, braccio e gamba lontani sotto il corpo; l'ombra a terra sotto la figura |
 | `taglia.py` | taglia i pezzi; i bordi prendono la trasparenza dall'inchiostro misurato pixel per pixel |
-| `occhi.py` | stacca i due occhi dalla testa (per il battito di ciglia) e ridipinge la pelle sotto |
+| `occhi.py` | stacca i due occhi dalla testa (per il battito di ciglia), ridipinge la pelle sotto e fa i veli `buio_s`/`buio_d`, che scuriscono l'occhio mentre si chiude (riga nera piena, senza riflessi schiacciati) |
 | `esporta.py` | scrive i pezzi in `scena/` (WebP senza perdita) e `scena/pezzi.json` (posizioni e perni) |
 | `anima.py` | le quattro animazioni, i limiti di ogni giuntura, la macchina a stati |
 | `monta.py`, `rml.py` | scrive `scena/scene.rml`, il progetto Rive in formato testo |

@@ -3,6 +3,11 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **12/12/2026**, T-036, quarto giro: Slo animata con la Rive CLI (respiro, passo, saluto, versione a ritagli), video
+  visti in chat: bocciata. «Finché è statica sono belle, ma quando si muove fa schifo perché si vedono i pezzi ed è
+  veramente orrendo. Non mi piace per nulla e dobbiamo trovare altre strade. Peraltro volevo chiederti di farla
+  femminile con delle ciglia.» L'animazione a pezzi separati è scartata, sia ridisegnata sia a ritagli; il metodo del
+  video non basta per l'aspetto che vuole. → D-055 (femmina, ciglia); strada per l'animazione ancora aperta
 - **12/12/2026**, animazione di Slo: William propone un altro metodo, da un video («I Made an Animated Mascot Using
   Only Claude and FREE Tools», canale Flyke, 24/10/2026). «Designer mi pare bloccato, possiamo usare un metodo
   diverso, come questo?» Il video: immagine del personaggio, convertita in SVG a livelli con VectorCraft, animata

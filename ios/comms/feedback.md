@@ -8,7 +8,7 @@ parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogn
   best practices. Io comunque ribadisco che vorrei fare la stessa cosa che fa Duolingo con la sua mascotte.» Ricerca
   del Director (guida di illustrazione e blog di Duolingo, pagine Rive): i personaggi di Duolingo sono disegnati
   piatti fin dall'inizio, poche forme arrotondate a tinta unita, animati a mano in Rive con una macchina a stati; i
-  pezzi non si vedono perché non c'è ombreggiatura dipinta da spezzare. → scelta dell'aspetto ancora aperta
+  pezzi non si vedono perché non c'è ombreggiatura dipinta da spezzare. Alla proposta di vedere Slo ridisegnata piatta come Duo, ferma, prima di animarla: «Sì». → T-036 quinto giro
 - **12/12/2026**, T-036, quarto giro: Slo animata con la Rive CLI (respiro, passo, saluto, versione a ritagli), video
   visti in chat: bocciata. «Finché è statica sono belle, ma quando si muove fa schifo perché si vedono i pezzi ed è
   veramente orrendo. Non mi piace per nulla e dobbiamo trovare altre strade. Peraltro volevo chiederti di farla

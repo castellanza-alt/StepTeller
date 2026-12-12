@@ -124,4 +124,26 @@ L'accesso a Rive nel browser **non serve più** per la prova: non aspettarlo.
   `/Volumes/SSD/Temp/NEAT/`, più il confronto; dimmi i percorsi, li mando io a William in chat. Nell'Esito: tempo
   speso, cosa ha retto, cosa no, peso del `.riv`. A fine turno nessuna anteprima o processo acceso.
 
+## Quinto giro: Slo ridisegnata piatta, ferma (12/12/2026)
+
+William ha bocciato il quarto giro («quando si muove fa schifo perché si vedono i pezzi») e rifiutato l'immagine
+deformata; vuole «la stessa cosa che fa Duolingo con la sua mascotte». Alla proposta di vederla ridisegnata piatta,
+ferma, prima di animarla: «Sì». Decisioni: D-054 (tartaruga), D-055 (femmina, con le ciglia).
+
+**Cosa fare.** Solo disegno fermo, nessuna animazione in questo giro.
+- Slo cucciola ridisegnata come un personaggio di Duolingo: prospettiva piatta, poche forme arrotondate (testa e corpo
+  una o due forme ciascuno), tinta unita, nessuna ombra dipinta né sfumatura, pochi colori (rosso, nero, bianco, il
+  rosa delle guance). Deve restare lei: testa enorme, occhi neri lucidi e bassi, guance, guscio rosso a esagoni,
+  quattro zampette. Femmina: ciglia.
+- Disegnata per essere animata: ogni parte che si muoverà (testa, guscio, zampe, palpebre, ciglia, bocca) è una forma
+  intera a tinta unita che si sovrappone alle vicine senza giunture visibili quando ruota. Zampe dello stesso colore
+  piatto della parte a cui si attaccano, o attaccate dietro il guscio.
+- Due o tre varianti a confronto, perché William scelga: almeno una con contorno nero e una senza; facoltativa una con
+  il rilievo leggero della sfumatura vettoriale di Rive (feathering), se la CLI la permette.
+- Ogni variante in tre pose ferme (tre quarti, di lato che cammina, saluto) per far vedere che regge il movimento.
+
+**Consegna.** Una sola immagine di confronto (riferimento di William a sinistra, varianti a destra) e una per variante
+con le tre pose, in `/Volumes/SSD/Temp/NEAT/t036-piatta/`; sorgenti in `docs/design/T-036-concetto/piatta/`. Esito in
+questo file. Valgono i divieti del quarto giro (niente accesso, pubblicazione, spese).
+
 ## Esito

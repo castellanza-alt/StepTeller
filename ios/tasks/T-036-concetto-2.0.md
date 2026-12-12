@@ -436,3 +436,47 @@ guscio rosso a esagoni.
 **Sorgenti** in `ios/docs/design/T-036-concetto/piatta/`: `build_piatta.py` (scrive `slo-piatta/scene.rml`, 9 tavole,
 e i 9 SVG a livelli in `svg/`), `scatta.sh` (rende e monta le immagini). Il `.riv` non è nel ramo: `rive slo-piatta
 --once`, 50 kB con le nove tavole. Tempo: circa dieci minuti. Nessun processo acceso; file temporanei cancellati.
+
+### Esito del sesto giro: Slo in stile manga, ferma (12/12/2026, Designer)
+Slo ridisegnata a china con il rosso come unico colore: due varianti, tre pose ciascuna, più la strada della Home in
+giorno e notte con i colori dei token. Nessuna animazione, nessuna spesa.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t036-manga/`, copie in `ios/docs/design/T-036-concetto/img/r6-*.jpg`)
+- `confronto-riferimento-piatta-manga.jpg`: da sinistra il riferimento di William, la piatta con contorno del quinto
+  giro, la manga **pulita**, la manga **carica**. Le immagini non hanno scritte: l'ordine è questo.
+- `slo-manga-pulita.jpg`, `slo-manga-carica.jpg`: tre quarti, di lato che cammina, saluto.
+- `slo-manga-home.jpg`: sopra giorno, sotto notte. È solo la scena (strada, colline, sole o luna, bandierina, orme
+  rosse), senza testi né comandi della Home.
+
+**Com'è fatta**
+- **Linea di spessore variabile:** ogni pezzo è la sua forma con un contorno sottile, sopra la stessa forma in nero
+  spostata in basso a destra. La linea viene fine in alto a sinistra e grossa in basso a destra, e ogni pezzo resta
+  una forma intera con il suo contorno.
+- **Retino:** punti a 45° ritagliati dentro il loro pezzo, più grossi verso l'ombra. Nella pulita solo sul guscio e
+  negli occhi; nella carica anche su testa, bordo del guscio e zampe lontane, con i trattini sulle guance, l'ombra a
+  tratteggio a terra e le linee di movimento.
+- **Occhi da manga:** neri, due luci, retino chiaro in basso, palpebra spessa e tre ciglia a punta.
+- **Rilievi del Director corretti:** testa bianca; zampe più larghe al piede con due dita accennate; bordo del guscio
+  come pezzo a sé; di lato la bocca sta dentro il muso.
+- **Notte:** Slo resta chiara (il suo bianco è la china della notte, E2EAFF) e le sue linee prendono il blu della
+  carta; il rosso è quello della notte (FF3B30). È una mia scelta: l'alternativa è Slo blu con le linee chiare.
+- Le tre pose usano gli stessi pezzi ruotati sul perno, come nel quinto giro.
+
+**Il mio parere:** la pulita per Slo, la carica solo per i momenti (festa, corsa). Il retino sulla testa sporca il
+viso da piccola; a grandezza di Home, invece, la carica regge bene.
+
+**Cosa non va ancora**
+- Le ciglia sono tre punte rigide: da vicino sembrano spine più che ciglia.
+- Il bordo del guscio di tre quarti si legge poco: sembra una seconda gobba rossa più che un orlo.
+- Niente piastrone disegnato e niente riflessi morbidi: del riferimento restano sagoma, occhi, guance e guscio.
+- «Dandadan» lo interpreto dai token e dalla descrizione del compito (china, retino, linee di movimento): non ho
+  confrontato le illustrazioni vere della Home dell'app.
+- **Peso:** ogni punto del retino è un oggetto. Il file con le otto tavole pesa 588 kB (quello piatto 50 kB). Per
+  l'app il retino va fatto in un altro modo (una trama sola ripetuta, o molti meno punti): da vedere con il
+  Developer prima di animare.
+- Solo cucciola. Non provata in movimento né sul runtime iOS. Controllo: `rive --verify` 0 errori, `rive inspect`
+  senza problemi; guardate tutte e otto le tavole.
+
+**Sorgenti** in `ios/docs/design/T-036-concetto/manga/`: `build_manga.py` (scrive `slo-manga/scene.rml` e i sei SVG
+a livelli in `svg/`), `scatta.sh`. Il `.riv` non è nel ramo: `rive slo-manga --once`. Nessun processo acceso; file
+temporanei cancellati.

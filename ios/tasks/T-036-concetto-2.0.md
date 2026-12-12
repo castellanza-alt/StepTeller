@@ -146,4 +146,25 @@ ferma, prima di animarla: «Sì». Decisioni: D-054 (tartaruga), D-055 (femmina,
 con le tre pose, in `/Volumes/SSD/Temp/NEAT/t036-piatta/`; sorgenti in `docs/design/T-036-concetto/piatta/`. Esito in
 questo file. Valgono i divieti del quarto giro (niente accesso, pubblicazione, spese).
 
+## Sesto giro: Slo in stile manga, ferma (12/12/2026)
+
+William ha visto le tre varianti piatte e non ne ha scelta nessuna: «E se proviamo a tenere lo stile manga tipo
+Dandadan?» È lo stile dell'app di oggi (handoff «Dan Dan Dan», token in `App/Design/MangaTokens.swift`).
+
+**Cosa fare.** Solo disegno fermo, nessuna animazione.
+- Slo cucciola, femmina con le ciglia (D-055), disegnata come un personaggio di manga: linea a china nera di spessore
+  variabile, bianco e nero con il rosso come unico colore (guscio, guance), ombre a retino o a tratteggio invece di
+  sfumature, occhi grandi lucidi da manga. Super deformed e tenera: deve restare la tartaruga del riferimento di
+  William, non diventare cupa o spigolosa.
+- Colori dai token dell'app, giorno e notte.
+- Resta la regola del quinto giro: ogni parte mobile è una forma intera con il suo contorno, che si sovrappone alle
+  vicine senza giunture quando ruota. Il retino è una trama ferma dentro la forma, non un'ombra dipinta a cavallo di
+  due pezzi.
+- Due varianti: una pulita (linea e tinte piatte, retino minimo) e una più carica (retino, tratteggi, linee di
+  movimento). Tre pose ciascuna come nel quinto giro, più una prova sulla strada della Home in giorno e in notte.
+
+**Consegna.** In `/Volumes/SSD/Temp/NEAT/t036-manga/`: un confronto (riferimento di William, piatta con contorno del
+quinto giro, le due manga), una immagine per variante con le tre pose, una sulla Home giorno e notte. Sorgenti in
+`docs/design/T-036-concetto/manga/`. Esito in questo file. Divieti invariati.
+
 ## Esito

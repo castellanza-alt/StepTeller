@@ -121,4 +121,35 @@ cosa manca e prepara il testo preciso con cui William può farsi generare l'imma
 **Divieti invariati:** nessuna spesa né crediti; niente `rive login`, `--publish`, `--rev`, `push`, `rive update`;
 niente sul disco interno; nessun processo lasciato acceso; nessun codice dell'app.
 
+## Terzo giro: l'apertura per chi usa già NEAT (22/12/2026)
+
+William, dopo aver visto la scena dal vivo sul suo iPhone: «Sì, è molto fluida.» E chiede l'apertura per chi usa già
+l'app: parole sue in D-059. Aspetto, recitazione e resto della scena sono approvati: non si toccano.
+
+**1. Schermata 0, solo per chi ha già NEAT.** Una scena continua in due tempi, senza tagli, che finisce dove comincia la 1:
+- **Annuncio.** «Dalla versione 2.0 NEAT cambia faccia.» poi «La nuova faccia si chiama Slo.» Slo non si vede ancora.
+- **Esce Slo.** È il momento della sorpresa: esce davvero da qualcosa (da dietro la scritta NEAT, dalla casa, dal
+  guscio: scegli tu l'idea più tenera), saluta e parla: «Ciao, sono Slo! Ti guido io, solo per questa prima volta: poche
+  schermate per conoscerci.» Riga piccola: «Obiettivo, serie e storico restano come sono.» Bottone «Conosciamoci»,
+  più «Salta» discreto.
+- Niente genere di chi legge: non lo sappiamo ancora. Testi in bozza, da approvare da William: tieni facile cambiarli.
+
+**2. Il percorso di chi ha già NEAT:** 0, 1, 2, 3, 7. Niente Salute, obiettivo e promemoria. La 1 cambia testo, perché Slo
+si è già presentata («E tu, come ti chiami?»), i trattini in alto sono cinque, dalla 3 si passa alla 7 senza salti di
+luce o posizione. Il percorso di chi installa NEAT per la prima volta resta quello di oggi, identico.
+Serve un ingresso nuovo nella scena (proposta: `gia_utente`, sì o no); i nomi esistenti non cambiano.
+
+**3. Da correggere nella scena** (trovati in T-038):
+- un «avanti» dato nei 0,3 secondi dopo la fine di una schermata si perde: nessun tocco va perso, mai, neanche a metà
+  animazione o con due tocchi veloci;
+- memoria: sull'iPhone di William l'app passa da 75 a 241 MB con la scena aperta. Guarda misure e numero delle
+  immagini (mondo e Slo in tre luci) e riducile senza perdita visibile sullo schermo; scrivi prima e dopo quanto
+  occupano le immagini aperte (larghezza × altezza × 4). La misura vera la rifà il Developer;
+- un puntino nero sotto la nuvola piccola a destra, visibile nella 3 di giorno.
+
+**Consegna**, in `/Volumes/SSD/Temp/NEAT/t037-animato/`: un video a 60 fps della schermata 0 fino all'inizio della 1, di
+giorno; un video breve o due fermi del passaggio dalla 3 alla 7; il nuovo `.riv`. Le riprese sono lente: niente
+video completi da capo. Guarda i fotogrammi in sequenza e ingranditi prima di consegnare. Push del ramo, Esito qui sotto.
+Divieti dei giri precedenti invariati.
+
 ## Esito

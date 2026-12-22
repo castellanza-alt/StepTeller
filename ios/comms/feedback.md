@@ -3,6 +3,10 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **22/12/2026**, build di prova 1.3.99 (1.249.1), T-038, scena di Slo dal vivo sul suo iPhone: «Sì, è molto fluida.»
+  Poi: «Ovviamente dovremo mettere una schermata per chi già usa la app dicendo: dalla versione 2.0 NEAT cambia
+  faccia, ora la nuova faccia si chiama Slo. Ed esce Slo che si presenta e dice: ti guido, solo per questa prima
+  volta, in poche schermate per conoscerci.» → D-059, T-037 terzo giro
 - **22/12/2026**, build di prova 1.3.99 (1.249.1), T-038: William fa il «Giro di prova» sul suo iPhone (iPhone19,7,
   iOS 27.3) e manda il riassunto, senza commento: 60,0 fotogrammi al secondo arrivati allo schermo, 1 perso su 5347,
   peggiore 33 ms, memoria massima 248 MB. Il giudizio a occhio non l'ha ancora dato. → T-038

@@ -29,6 +29,13 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-059 Chi usa già NEAT incontra Slo con un'apertura sua (22/12/2026, William).** «Ovviamente dovremo mettere una
+  schermata per chi già usa la app dicendo: dalla versione 2.0 NEAT cambia faccia, ora la nuova faccia si chiama Slo.
+  Ed esce Slo che si presenta e dice: ti guido, solo per questa prima volta, in poche schermate per conoscerci.»
+  Confermati così anche il nome Slo per la tartaruga (era aperto da D-054) e il numero 2.0. **Scelte del Director,
+  ribaltabili:** si vede una volta sola, al primo avvio della 2.0, e si può saltare; poi solo nome, genere, strada e
+  «si parte»: Salute, obiettivo e promemoria non si richiedono, restano come sono; si dice subito che obiettivo,
+  serie e storico non si perdono. Chi installa NEAT per la prima volta non la vede. → T-037 terzo giro
 - **D-058 Tutto nello stile di Slo, tutto animato, 60 fotogrammi al secondo (22/12/2026, William).** Visto il primo
   avvio in schermate ferme: «Mi piace moltissimo. Ma sia chiaro: tutto da fare con lo stile di Slo e tutto animato.
   Deve essere come un cartone animato fluidissimo (60 fps).» Vale per tutta la 2.0, non solo per il primo avvio:

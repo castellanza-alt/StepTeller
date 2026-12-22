@@ -7,7 +7,8 @@ extension StepsStore {
     var roadPosition: Double { lacksData ? 0 : road.position(steps: steps) }
     /// Health answers «nothing» both without permission and before the first steps of the day: with steps in the last
     /// week it is only early.
-    var lacksData: Bool { showsNoDataWarning && history.refreshedAt != nil && !walkedThisWeek }
+    /// And with a count known today, Health is only slow to open after the phone was unlocked.
+    var lacksData: Bool { showsNoDataWarning && history.refreshedAt != nil && !walkedThisWeek && (knownStepsToday() ?? 0) == 0 }
     private var walkedThisWeek: Bool {
         let calendar = Calendar.current, today = calendar.startOfDay(for: Date())
         return (1...7).contains { back in
@@ -78,12 +79,18 @@ extension StepsStore {
     }
 
     /// The Home comes on screen: what she had walked at the last opening is «before».
-    func openedHome() { stepsBefore = walkedSteps }
+    func openedHome() {
+        dropYesterday()
+        stepsBefore = walkedSteps
+    }
 }
 
 extension StepsStore {
     /// The question on how to be spoken to has an answer.
     var hasAddress: Bool { defaults.object(forKey: Keys.address) != nil }
+
+    /// A goal was already chosen, here or in iCloud.
+    var hasGoal: Bool { defaults.object(forKey: Keys.goal) != nil }
 
     /// Daily average of the last 30 days, for the first launch; nil without data.
     func usualSteps() async -> Int? {

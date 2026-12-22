@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import UIKit
+import UserNotifications
 import WidgetKit
 import StepTellerCore
 
@@ -208,7 +209,8 @@ final class StepsStore {
     /// Start (once the introduction is done, once only): Health permission (already asked by the introduction:
     /// iOS does not show it again), read, observation, calibration, reminders.
     func start() async {
-        guard !started else { return }
+        // back from a replay of the introduction: what was put off while it was on screen
+        guard !started else { await becameActive(); return }
         started = true
         await controller.provider.requestAccess()
         await activate()
@@ -222,6 +224,17 @@ final class StepsStore {
         #endif
         if askNotifications { _ = await scheduler.requestIfNeeded() }
         await updateReminders()
+    }
+
+    /// The app wakes up on another day: yesterday's count goes away before anyone looks at it, and until the read there
+    /// is today's known one, if any.
+    func dropYesterday(now: Date = Date()) {
+        guard let read = lastUpdate, !controller.calendar.isDate(read, inSameDayAs: now) else { return }
+        var fresh = StepsState()
+        fresh.setHealthAvailable(state.healthAvailable)
+        if let known = SharedStore.cachedStepsToday(now: now, calendar: controller.calendar) { fresh.seed(cachedSteps: known) }
+        state = fresh
+        sloLine = nil
     }
 
     /// App in the foreground (also back from the background).
@@ -457,6 +470,12 @@ final class StepsStore {
     /// System prompt for notifications, only if never asked.
     func requestReminderPermission() async {
         _ = await scheduler.requestIfNeeded()
+    }
+
+    /// «No, grazie»: iOS was never asked, so no notification can come and Settings must not show them on.
+    func declineNotifications() async {
+        guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined else { return }
+        if eventNotificationsOn { eventNotificationsOn = false }
     }
 
     // MARK: evening reminder

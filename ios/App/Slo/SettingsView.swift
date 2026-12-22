@@ -49,7 +49,7 @@ struct SettingsView: View {
 
             SectionTitle(L10n.text("set.goal.section"))
             SloStepper(minus: L10n.text("goal.minus.vo"), plus: L10n.text("goal.plus.vo"),
-                       step: { store.goal = max(500, store.goal + $0 * 500) }) {
+                       step: { store.goal = min(max(100_000, store.goal), max(500, store.goal + $0 * 500)) }) {
                 VStack(spacing: 0) {
                     NumberField(value: store.goal, alignment: .center, onEdit: { store.goal = $0 }, isFocused: $goalFocused)
                         .slo(36, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.ink).tint(c.redText)

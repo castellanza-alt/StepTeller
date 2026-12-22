@@ -68,6 +68,7 @@ struct StepsTimelineProvider: TimelineProvider {
     /// Steps from Health; with the phone locked Health does not answer and the last value saved by the app is used.
     private func entry() async -> StepsEntry {
         let now = Date()
+        await WidgetEvents.retireRoasts()
         var steps = await WidgetHealth.todaySteps(now: now)
         if let s = steps {
             SharedStore.saveSteps(s, now: now)

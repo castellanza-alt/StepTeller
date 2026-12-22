@@ -234,8 +234,10 @@ private struct DaysRoad: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.slo) private var c
     @State private var chosen: Date?
-    @State private var shift: CGFloat = 0
-    @State private var bubbleWidth: CGFloat = 0
+    @State private var scroll = Scroll()
+
+    /// Where the road is under the finger: only the bubble reads it, the days are not drawn again at each frame.
+    @Observable final class Scroll { var shift: CGFloat = 0 }
 
     private struct Day: Identifiable {
         let date: Date, x: CGFloat, steps: Int?, status: DayStatus?, today: Bool
@@ -283,13 +285,15 @@ private struct DaysRoad: View {
                         Color.clear.frame(width: 1, height: 1).padding(.leading, max(end, geo.size.width) - 1).id("today")
                     }
                     .frame(width: max(end, geo.size.width), height: 280, alignment: .topLeading)
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("days")).minX } action: { shift = $0 }
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("days")).minX } action: { scroll.shift = $0 }
                 }
                 .coordinateSpace(name: "days")
                 .onAppear { reader.scrollTo("today", anchor: .trailing) }
                 .onChange(of: days.count) { _, _ in reader.scrollTo("today", anchor: .trailing) }
                 }
-                bubble(days, width: geo.size.width)
+                if let day = days.first(where: { $0.date == chosen }) ?? days.last {
+                    DayBubble(line: line(day), day: day.x, scroll: scroll, width: geo.size.width)
+                }
             }
         }
         .frame(height: 280)
@@ -310,7 +314,7 @@ private struct DaysRoad: View {
                 Color.clear
                 if day.today {
                     SloStill(scale: 0.5).offset(x: 26 - 70, y: Self.feet - 128)
-                } else if day.steps != nil {
+                } else if day.steps != nil || day.status == .saved {
                     switch day.status {
                     case .reached?: ScenePiece(name: "gagliardetto_rosso", x: 14, feet: Self.feet - 4, z: Self.z)
                     case .saved?: ScenePiece(name: "sasso", x: 25, feet: Self.feet - 2, z: Self.z)
@@ -341,12 +345,14 @@ private struct DaysRoad: View {
                                    goal: store.history.goals.goal(on: day.date), status: day.status, isToday: day.today)
     }
 
-    @ViewBuilder private func bubble(_ days: [Day], width: CGFloat) -> some View {
-        if let day = days.first(where: { $0.date == chosen }) ?? days.last {
-            let x = day.x + shift
+    private struct DayBubble: View {
+        let line: SloLine, day: CGFloat, scroll: Scroll, width: CGFloat
+        @State private var bubbleWidth: CGFloat = 0
+        var body: some View {
+            let x = day + scroll.shift
             let left = min(max(16, x - bubbleWidth / 2), max(16, width - 16 - bubbleWidth))
             Bubble(tail: min(max(14, x - left - 8), max(14, bubbleWidth - 46))) {
-                SloWords(line(day)).slo(18, .bold).lineLimit(3).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
+                SloWords(line).slo(18, .bold).lineLimit(3).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
             }
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { bubbleWidth = $0 }

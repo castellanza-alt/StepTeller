@@ -101,6 +101,8 @@ final class SloTests: XCTestCase {
                        "Sabato: 8.120 passi, fino al ponte.")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 900, goal: 10_000, status: .missed, isToday: false).plain,
                        "Sabato: 900 passi, fino a casa.")
+        XCTAssertEqual(SloVoice.historyDay(name: "Lunedì", steps: nil, goal: 10_000, status: .saved, isToday: false).plain,
+                       "Lunedì: ci ha pensato un Jolly.")
         XCTAssertEqual(SloVoice.historyDay(name: "Lunedì", steps: nil, goal: 10_000, status: nil, isToday: false).plain,
                        "Lunedì: di quel giorno non so niente.")
         XCTAssertEqual(SloVoice.event(StreakEvent(kind: .jollyUsed, day: "2026-12-21", streak: 22, jolly: 2), steps: 0).body,

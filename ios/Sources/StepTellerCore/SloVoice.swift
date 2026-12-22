@@ -198,6 +198,7 @@ public enum SloVoice {
             case .missed, .inProgress:
                 text = "\(day): \(red(n)) \(steps(n)), fino \(Road(goal: goal).lastPlace(steps: n).italianTo)."
             }
+        } else if status == .saved { text = "\(day): ci ha pensato un Jolly."      // the phone stayed home
         } else { text = "\(day): di quel giorno non so niente." }
         return SloLine(id: "history", marked: text)
     }

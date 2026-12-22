@@ -14,6 +14,7 @@ struct RootView: View {
     /// Day (yyyy-MM-dd) of the last «Goal reached» celebration: one per day.
     @AppStorage("stepteller.celebratedDay") private var celebratedDay = ""
     @State private var goalParty: PartyItem?
+    @State private var goalPartyDay = Date.distantPast
     /// 0.3 s between one celebration and the next (T-005 §1.1).
     @State private var popupPause = false
     /// Last launch (or return to the foreground): the celebration waits for a history reread since then,
@@ -128,7 +129,13 @@ struct RootView: View {
                 if phase == .active { if !showsIntro { await store.becameActive() } }
                 else if phase == .background { await store.becameInactive() }
             }
-            if phase == .active { activeSince = Date(); celebrateIfNeeded() }
+            if phase == .active {
+                activeSince = Date()
+                store.dropYesterday()
+                // a card left open yesterday is not today's
+                if goalParty != nil, !Calendar.current.isDateInToday(goalPartyDay) { goalParty = nil }
+                celebrateIfNeeded()
+            }
         }
         .onChange(of: store.plan.isDone) { _, _ in celebrateIfNeeded() }
         .onChange(of: store.lastUpdate) { _, _ in celebrateIfNeeded() }
@@ -197,6 +204,7 @@ extension RootView {
         #if DEBUG
         if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, goalParty == nil, store.steps > 0, page == nil {
             goalParty = item
+            goalPartyDay = Date()
             return
         }
         #endif
@@ -221,6 +229,7 @@ extension RootView {
         Task {
             try? await Task.sleep(for: .seconds(still ? 0.3 : 1.2))
             while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
+            goalPartyDay = Date()
             withAnimation(.easeOut(duration: 0.25)) {
                 goalParty = .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)
             }

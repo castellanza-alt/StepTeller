@@ -369,18 +369,25 @@ struct HoldButton: View {
     let action: () -> Void
     @State private var held = false
     @State private var repeating: Task<Void, Never>?
+    /// Falls by itself also when the touch is taken away (the page scrolls, a call, Control Centre): `onEnded` does not come.
+    @GestureState private var pressed = false
+    @Environment(\.scenePhase) private var phase
     var body: some View {
         RoundButton(symbol: symbol, label: label, size: 48) { if !held { action() }; held = false }
             .simultaneousGesture(LongPressGesture(minimumDuration: 0.4).sequenced(before: DragGesture(minimumDistance: 0))
-                .onChanged { value in
-                    guard case .second(true, _) = value, repeating == nil else { return }
-                    held = true
-                    repeating = Task {
-                        while !Task.isCancelled { action(); Haptic.light(); try? await Task.sleep(for: .seconds(0.15)) }
-                    }
-                }
-                .onEnded { _ in stop() })
+                .updating($pressed) { value, on, _ in
+                    if case .second(true, _) = value { on = true }
+                })
+            .onChange(of: pressed) { _, now in if now { start() } else { stop() } }
+            .onChange(of: phase) { _, now in if now != .active { stop() } }
             .onDisappear { stop() }
+    }
+    private func start() {
+        guard repeating == nil else { return }
+        held = true
+        repeating = Task {
+            while !Task.isCancelled { action(); Haptic.light(); try? await Task.sleep(for: .seconds(0.15)) }
+        }
     }
     private func stop() {
         repeating?.cancel(); repeating = nil

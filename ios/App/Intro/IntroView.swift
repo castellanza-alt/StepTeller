@@ -61,6 +61,9 @@ struct IntroView: View {
             await scene.start(from: screen)
             play()
         }
+        // iCloud may answer while the introduction is on screen
+        .onChange(of: store.reminderMinutes) { _, now in minutes = now }
+        .onChange(of: store.goal) { _, now in if screen <= 5, goal != now { restoredGoal() } }
         .onChange(of: c.isNight) { _, night in scene.set(night: night) }
         .onChange(of: still) { _, now in scene.calm = now; Task { await scene.start(from: screen) } }
         .onDisappear { beats?.cancel() }
@@ -136,6 +139,7 @@ struct IntroView: View {
                     .slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.onSkyMuted)
                     .padding(.vertical, 12).padding(.leading, 20).contentShape(Rectangle()).padding(.vertical, -12)
                     .buttonStyle(.plain)
+                    .disabled(scene.rive == nil && !scene.failed)      // too early: the scene would stay a screen behind
             }
         }
         .padding(.horizontal, 22)
@@ -478,10 +482,17 @@ struct IntroView: View {
             let found = await store.usualSteps()
             average = found
             goal = found.map(suggested) ?? 7_000
+            if store.hasGoal { restoredGoal() }
             scene.set(noData: found == nil)
             busy = false
             next()
         }
+    }
+
+    /// The goal came back from iCloud (reinstalled, new phone): it is the one to start from, not a suggestion.
+    private func restoredGoal() {
+        average = nil
+        goal = store.goal
     }
 
     private func answerReminder(_ yes: Bool) {
@@ -490,7 +501,7 @@ struct IntroView: View {
         Task {
             UserDefaults.standard.set(!yes, forKey: Onboarding.declinedKey)
             if store.reminderMinutes != minutes { store.reminderMinutes = minutes }
-            if yes { await store.requestReminderPermission(); scene.cheer() }
+            if yes { await store.requestReminderPermission(); scene.cheer() } else { await store.declineNotifications() }
             if store.reminderEnabled != yes { store.reminderEnabled = yes }
             busy = false
             next()

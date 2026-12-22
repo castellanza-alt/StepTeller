@@ -16,7 +16,9 @@ enum OldVoice {
         let pending = await center.pendingNotificationRequests()
         let roast = RoastPlan.notificationPrefix
         center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(roast) })
-        let delivered = await center.deliveredNotifications().map(\.request.identifier).filter { $0.hasPrefix(roast) }
+        let delivered = await center.deliveredNotifications().map(\.request.identifier).filter {
+            $0.hasPrefix(roast) || $0.hasPrefix("stepteller.reminder.") || $0.hasPrefix(StreakEvents.notificationPrefix)
+        }
         center.removeDeliveredNotifications(withIdentifiers: delivered)
         for request in pending {
             guard let text = words(for: request.identifier) else { continue }

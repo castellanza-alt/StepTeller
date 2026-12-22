@@ -4,7 +4,7 @@ Designer. Confronto tra gli screenshot in `/Volumes/SSD/Temp/NEAT/t039/app/` e i
 402, fermi 393). Dalla differenza più visibile alla meno visibile.
 
 ## Giro 1 · 22/12, screenshot delle 22:43–22:45
-Guardati: `home-giorno`, `storico`, `storico2`, `imp`, `widget`, `intro0`–`intro5`. **Lo stile è quello giusto**: caratteri, carte, rosso
+Guardati: `home-giorno`, `storico`, `storico2`, `imp`, `widget`, `intro0`–`intro7`. **Lo stile è quello giusto**: caratteri, carte, rosso
 lucido, schede, interlinee e Slo tornano. Gli screenshot usano ancora il mondo vecchio.
 
 **Da correggere**
@@ -26,11 +26,13 @@ lucido, schede, interlinee e Slo tornano. Gli screenshot usano ancora il mondo v
 8. **Storico che scorre:** il titolo «I tuoi passi» si vede sfocato dietro l'ora. Togliere l'effetto di sistema in alto; il contenuto
    sfuma nel colore del cielo in 12, sotto la barra di stato.
 9. **Widget del blocco schermo:** testo nero e barra bianca. Tutto bianco. Se è solo l'anteprima, basta verificarlo sul blocco vero.
+10. **Notifica d'esempio nella presentazione** (`intro6`): il quadratino con la «N» diventa l'icona nuova (`icona-chiara-1024.png`), stessa
+    misura 38, senza contorno nero.
 
 **Va bene così, non toccare:** carta della Home alta 125 (nel fermo 136): respira lo stesso e lascia più prato.
 
 **Non ancora visti:** sera e notte in Home, feste, avvio, «Guarda avanti», senza dati, bandierina presa, resto di Impostazioni, icona, iPhone SE,
-testo molto grande. `intro6` e `intro7` sono arrivati ma non li ho guardati in questo giro.
+testo molto grande.
 
 **Decisioni del Director**
 - Con «Sistema» legato all'ora, la riga in Impostazioni («giorno con l'aspetto chiaro del telefono…») non è più vera. Proposta: «Sistema: il

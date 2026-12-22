@@ -11,7 +11,7 @@ final class ReminderTests: XCTestCase {
         let r = ReminderPlanner.schedule(now: date(8, 18), minutesFromMidnight: 20 * 60 + 30, plan: plan, calendar: cal)
         XCTAssertEqual(r.count, 7)
         XCTAssertEqual(r[0].id, "stepteller.reminder.2026-10-08")
-        XCTAssertEqual(r[0].content.body, "Ti servono 19 min a 8,3 km/h per chiudere i 10.000 passi (mancano 2.800).")
+        XCTAssertEqual(r[0].content.body, "Mancano 2.800 passi: circa 19 minuti. Io ti aspetto.")
         XCTAssertEqual(r[0].fire.hour, 20); XCTAssertEqual(r[0].fire.minute, 30)
         XCTAssertEqual(r[1].content, ReminderPlanner.genericContent())
     }
@@ -28,9 +28,9 @@ final class ReminderTests: XCTestCase {
     func testStreakWarningsInText() {
         let plan = Plan(goal: 10_000, steps: 7_200, speed: 6)
         var st = StreakState(); st.streak = 22; st.jolly = 3; st.todayWouldUseJolly = true
-        XCTAssertTrue(ReminderPlanner.content(for: plan, streak: st)!.body.hasSuffix("stasera usi un Jolly (ne restano 2)."))
+        XCTAssertTrue(ReminderPlanner.content(for: plan, streak: st)!.body.hasSuffix("Se oggi riposi, ci pensa un Jolly: ne hai 3."))
         st.todayWouldUseJolly = false; st.jolly = 0; st.todayWouldBreak = true
-        XCTAssertTrue(ReminderPlanner.content(for: plan, streak: st)!.body.hasSuffix("la streak di 22 giorni si interrompe."))
+        XCTAssertTrue(ReminderPlanner.content(for: plan, streak: st)!.body.hasSuffix("la serie di 22 giorni continua."))
     }
 
     /// The core gives case and numbers: the app composes the text in the phone's language.
@@ -41,7 +41,7 @@ final class ReminderTests: XCTestCase {
                        .precise(minutes: 19, speed: 8.3, goal: 10_000, remaining: 2_800, warning: .wouldUseJolly(jollyLeft: 2)))
         st.todayWouldUseJolly = false; st.jolly = 0; st.todayWouldBreak = true
         XCTAssertEqual(ReminderPlanner.message(for: plan, streak: st)?.italian.body,
-                       "Ti servono 19 min a 8,3 km/h per chiudere i 10.000 passi (mancano 2.800). Senza Jolly, la streak di 22 giorni si interrompe.")
+                       "Mancano 2.800 passi: circa 19 minuti. Io ti aspetto. Con 2.800 passi la serie di 22 giorni continua.")
         XCTAssertNil(ReminderPlanner.message(for: Plan(goal: 10_000, steps: 10_500, speed: 6)))
     }
 

@@ -1,0 +1,108 @@
+import XCTest
+@testable import StepTellerCore
+
+final class SloTests: XCTestCase {
+    private func day(_ steps: Int, at hour: Int, goal: Int = 10_000, streak: Int = 0, jolly: Bool = false, breaks: Bool = false,
+                     data: Bool = true, before: Int? = nil) -> SloDay {
+        SloDay(steps: steps, goal: goal, stepsPerMinute: 100, minuteOfDay: hour * 60, streak: streak, willUseJolly: jolly,
+               willBreak: breaks, hasData: data, stepsBefore: before)
+    }
+
+    func testStops() {
+        XCTAssertEqual(Road(goal: 10_000).stops.map(\.steps), [2_500, 5_000, 7_500])
+        XCTAssertEqual(Road(goal: 4_000).stops.map(\.place), [.bench, .fountain, .bridge])
+        XCTAssertEqual(Road(goal: 3_999).stops.map(\.steps), [1_333, 2_666])
+        XCTAssertEqual(Road(goal: 3_500).stops.map(\.steps), [1_167, 2_334])
+        XCTAssertTrue(Road(goal: 0).stops.isEmpty)
+    }
+
+    func testPosition() {
+        let r = Road(goal: 8_000)
+        XCTAssertEqual(r.position(steps: 0), 0)
+        XCTAssertEqual(r.position(steps: 2_000), 0.25)
+        XCTAssertEqual(r.position(steps: 20_000), 1)
+        XCTAssertEqual(Road(goal: 0).position(steps: 0), 1)
+        XCTAssertEqual(r.next(steps: 2_000)?.place, .fountain)
+        XCTAssertNil(r.next(steps: 6_000))
+        XCTAssertEqual(r.lastPlace(steps: 1_999), .house)
+        XCTAssertEqual(r.lastPlace(steps: 6_500), .bridge)
+        XCTAssertEqual(r.lastPlace(steps: 8_000), .flag)
+    }
+
+    func testSituations() {
+        XCTAssertEqual(day(0, at: 8, data: false).situation, .noData)
+        XCTAssertEqual(day(50, at: 8).situation, .morning)
+        XCTAssertEqual(day(1_500, at: 10).situation, .towards)
+        XCTAssertEqual(day(2_100, at: 10).situation, .near)
+        XCTAssertEqual(day(2_600, at: 10).situation, .stopTaken)
+        XCTAssertEqual(day(3_500, at: 10).situation, .towards)
+        XCTAssertEqual(day(3_500, at: 10, before: 2_000).situation, .stopTaken)
+        XCTAssertEqual(day(8_000, at: 15).situation, .lastStretch)
+        XCTAssertEqual(day(1_500, at: 16).situation, .behind)
+        XCTAssertEqual(day(20, at: 13).situation, .behind)
+        XCTAssertEqual(day(8_000, at: 19).situation, .eveningNear)
+        XCTAssertEqual(day(3_000, at: 19).situation, .eveningFar)
+        XCTAssertEqual(day(3_000, at: 23).situation, .night)
+        XCTAssertEqual(day(12_000, at: 3).situation, .night)
+        XCTAssertEqual(day(10_000, at: 15).situation, .done)
+        XCTAssertEqual(day(10_600, at: 15).situation, .beyond)
+        XCTAssertEqual(day(8_000, at: 21, streak: 5, jolly: true).situation, .riskWithJolly)
+        XCTAssertEqual(day(8_000, at: 21, streak: 5, breaks: true).situation, .riskWithoutJolly)
+        XCTAssertEqual(day(8_000, at: 19, streak: 5, breaks: true).situation, .eveningNear)
+        XCTAssertEqual(day(0, at: 9, goal: 0).situation, .done)
+    }
+
+    func testLines() {
+        func line(_ d: SloDay, _ n: Int, name: String? = "Marta", _ a: Address = .feminine) -> String {
+            SloVoice.lines(d, name: name, address: a)[n].replacingOccurrences(of: "*", with: "")
+        }
+        XCTAssertEqual(line(day(0, at: 8), 0), "Buongiorno, Marta! La prima tappa è la panchina, a 2.500 passi.")
+        XCTAssertEqual(line(day(0, at: 8), 0, name: " "), "Buongiorno! La prima tappa è la panchina, a 2.500 passi.")
+        XCTAssertEqual(line(day(3_800, at: 11), 0), "La fontana: mancano 1.200 passi.")
+        XCTAssertEqual(line(day(6_000, at: 15), 1), "Si cammina bene, oggi. Ancora 1.500 passi e siamo al ponte.")
+        XCTAssertEqual(line(day(3_800, at: 11), 2), "Circa 12 minuti e arriviamo alla fontana.")
+        XCTAssertEqual(line(day(7_499, at: 15), 0), "Lo vedo! 1 passo e ci siamo.")
+        XCTAssertEqual(line(day(5_000, at: 15), 0), "La fontana! Siamo a metà strada.")
+        XCTAssertEqual(line(day(2_700, at: 15, goal: 3_900), 0), "La fontana! Due terzi: manca solo la bandierina.")
+        XCTAssertEqual(line(day(10_000, at: 15), 0), "Bandierina presa! Sei stata brava, Marta.")
+        XCTAssertEqual(line(day(10_000, at: 15), 0, .masculine), "Bandierina presa! Sei stato bravo, Marta.")
+        XCTAssertEqual(line(day(10_000, at: 15), 0, name: nil, .neutral), "Bandierina presa! Che giornata.")
+        XCTAssertEqual(line(day(3_000, at: 19), 0, .masculine), "Oggi siamo arrivati fin qui, e va bene così.")
+        XCTAssertEqual(line(day(8_000, at: 21, streak: 5, breaks: true), 0), "Ancora 2.000 passi e la serie arriva a 6 giorni.")
+        XCTAssertEqual(line(day(9_950, at: 19), 0), "Un giretto prima di cena? Basta 1 minuto.")
+        XCTAssertEqual(SloVoice.ready(name: "Marta", address: .feminine), "Pronta, *Marta*?\nSi parte!")
+        XCTAssertEqual(SloVoice.ready(name: nil, address: .neutral), "Si parte!")
+    }
+
+    /// Never the same twice in a row, never «zero steps», no placeholder left, no broken red marks.
+    func testEveryLineIsClean() {
+        var last: String?
+        for d in 0..<40 {
+            for hour in [6, 9, 13, 16, 19, 21, 23] {
+                for steps in [0, 90, 2_200, 2_550, 4_000, 7_600, 9_990, 10_000, 12_000] {
+                    for name in [nil, "Marta"] {
+                        let line = SloVoice.home(day(steps, at: hour), name: name, address: .neutral, day: d, avoiding: last)
+                        if SloVoice.lines(day(steps, at: hour), name: nil, address: .neutral).count > 1 { XCTAssertNotEqual(line.id, last) }
+                        XCTAssertFalse(line.marked.contains("{"))
+                        XCTAssertFalse(line.plain.contains(" 0 "), line.plain)
+                        XCTAssertEqual(line.marked.filter { $0 == "*" }.count % 2, 0)
+                        XCTAssertEqual(SloVoice.refreshed(line.id, day(steps, at: hour), name: name, address: .neutral), line)
+                        last = line.id
+                    }
+                }
+            }
+        }
+    }
+
+    func testHistoryAndNotifications() {
+        XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 8_120, goal: 10_000, status: .missed, isToday: false).plain,
+                       "Sabato: 8.120 passi, fino al ponte.")
+        XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 900, goal: 10_000, status: .missed, isToday: false).plain,
+                       "Sabato: 900 passi, fino a casa.")
+        XCTAssertEqual(SloVoice.historyDay(name: "Lunedì", steps: nil, goal: 10_000, status: nil, isToday: false).plain,
+                       "Lunedì: di quel giorno non so niente.")
+        XCTAssertEqual(SloVoice.event(StreakEvent(kind: .jollyUsed, day: "2026-12-21", streak: 22, jolly: 2), steps: 0).body,
+                       "La serie di 22 giorni è salva. Te ne restano 2.")
+        XCTAssertEqual(SloVoice.cleanName("  Ma*rta\n "), "Marta")
+    }
+}

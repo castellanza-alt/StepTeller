@@ -23,22 +23,8 @@ public enum ReminderMessage: Sendable, Equatable {
     /// Future days, when the steps are not known yet.
     case generic
 
-    /// Italian text (the same the app shows in Italian).
-    public var italian: ReminderContent {
-        switch self {
-        case let .precise(minutes, speed, goal, remaining, warning):
-            var body = "Ti servono \(minutes) min a \(ItalianFormat.number(speed, decimals: 1)) km/h "
-                + "per chiudere i \(ItalianFormat.integer(goal)) passi (mancano \(ItalianFormat.integer(remaining)))."
-            switch warning {
-            case let .wouldUseJolly(left)?: body += " Se non chiudi, stasera usi un Jolly (ne restano \(left))."
-            case let .wouldBreak(streak)?: body += " Senza Jolly, la streak di \(streak) giorni si interrompe."
-            case nil: break
-            }
-            return ReminderContent(title: "Minuti sul tappeto", body: body)
-        case .generic:
-            return ReminderContent(title: "È ora del tappeto?", body: "Apri NEAT per vedere quanti minuti ti servono stasera.")
-        }
-    }
+    /// Italian text, Slo's (T-039): the one the app shows, for now in every language.
+    public var italian: ReminderContent { SloVoice.reminder(self) }
 }
 
 /// A notification to schedule.

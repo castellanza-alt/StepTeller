@@ -6,6 +6,13 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
+## 2.0 — in lavorazione
+- L'app intera nello stile di Slo (T-039, D-060): primo avvio e apertura per chi usa già NEAT, Home come strada
+  (casa, tappe, bandierina), Storico, Impostazioni, feste, avvio, widget e notifiche; motore Rive 6.32.1 per le
+  animazioni di Slo. Nome e modo di rivolgersi salvati solo sul telefono. Via la voce NASTY (anche dalle notifiche già
+  programmate), il tema e l'icona di Natale; il Jolly in regalo del 25 dicembre resta. Obiettivo, serie, Jolly,
+  storico, iCloud e Backup invariati. Testi nuovi solo in italiano, per ora.
+
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),
   generato da `docs/design/T-021-nasty/catalogo/` (catalogo approvato per lingua e `vincoli.json` con ore ed evento per

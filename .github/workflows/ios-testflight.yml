@@ -92,7 +92,7 @@ jobs:
           set -o pipefail
           xcodebuild -project StepTeller.xcodeproj -scheme StepTeller -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/StepTeller.xcarchive \
-            -derivedDataPath build/DerivedData \
+            -derivedDataPath build/DerivedData -packageAuthorizationProvider netrc \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \

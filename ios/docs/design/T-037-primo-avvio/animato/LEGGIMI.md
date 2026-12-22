@@ -8,8 +8,8 @@ secondo). Niente è disegnato a mano: tutto esce da questi script. I file pesant
 | File | A cosa serve |
 | --- | --- |
 | `mondo.py` | il mondo modellato in Blender (strada, prato, casa, casetta, alberi, cespugli, fiori, panchina, bandierine, colline, nuvole, luna), reso a strati trasparenti in tre luci: giorno, sera (oro e rosa), notte (luna e finestre accese) |
-| `volto.py` | le parti nuove del volto: testa senza bocca, quattro bocche, palpebre che scendono (tre passi), occhi chiusi e chiusi felici |
-| `luci_slo.py` | i pezzi di Slo nelle tre luci (la parte in luce prende il colore del momento, le ombre il colore del cielo, filo di luce calda sui bordi), a metà misura |
+| `volto.py` | le parti nuove del volto: testa senza bocca, quattro bocche, occhi chiusi e chiusi felici (il battito passa da aperto a chiuso: ogni posa a metà sembra uno sguardo cattivo) |
+| `luci_slo.py` | i pezzi di Slo nelle tre luci (sera: tinta calda; notte: i colori restano i suoi, ombra fredda dal lato opposto alla luna, filo chiaro sul bordo verso la luna e caldo verso la casa), a metà misura |
 | `camminata.py` | la camminata di tre quarti, separata: si sostituisce da sola se arriva Slo di profilo |
 | `regia_b.py` | cosa succede in ogni fotogramma delle sette schermate: Slo, strada, tastiera, sera, interfaccia; le reazioni comandate dall'app |
 | `ui.py` | l'interfaccia a strati (fumetti, campo, scelte, scheda, stepper, notifica, bottoni, note con l'alone crema), scattata da Chrome |
@@ -26,12 +26,12 @@ Tavola `PrimoAvvio` 786 × 1704. Macchina a stati `PrimoAvvio`, ingressi nel mod
 | --- | --- | --- |
 | `schermata` | numero 1-7 | da quale schermata partire |
 | `avanti` | scatto | passa alla schermata dopo |
-| `notte` | sì/no | luce di notte (luna, stelle, finestre accese, Slo in luce di luna) |
+| `notte` | sì/no | luce di notte (luna, stelle, finestre accese, Slo con la luna sui bordi) |
 | `senza_dati` | sì/no | la 5 senza i dati di Salute |
 | `esulta`, `annuisce` | scatti | reazioni di Slo (nel video: al più e al meno della 5) |
 | `interfaccia` | sì/no | testi e bottoni disegnati nella scena (nell'app sono nativi: no) |
 
-Ogni schermata è un'animazione che parte dove finisce la precedente, poi un ciclo d'attesa (respiro, palpebre).
+Ogni schermata è un'animazione che parte dove finisce la precedente, poi un ciclo d'attesa (respiro, battito d'occhi).
 Livelli sempre accesi: fiori, stoffa delle bandiere (rete di vertici), stelle, finestre, tre nuvole.
 
 ## Rifare tutto

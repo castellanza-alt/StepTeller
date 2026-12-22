@@ -291,3 +291,32 @@ insieme senza problemi.
 **Sorgenti** in `docs/design/T-037-primo-avvio/animato/` (vedi `LEGGIMI.md`): `rive_avvio.py` (scena), `riprendi_b.py`
 (riprese), `regia_b.py`, `camminata.py`, `luci_slo.py`, più `mondo.py`, `volto.py`, `ui.py` aggiornati. Nessun file
 pesante nel repo.
+
+### Esito delle correzioni alla consegna B (22/12/2026, Designer)
+Le quattro correzioni sono fatte, nella stessa scena Rive e riprese da Rive. Nomi della tavola, della macchina a stati e
+degli ingressi invariati. Nessuna spesa. **Il `.riv` in uso per T-038 va sostituito con quello nuovo.**
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t037-animato/`)
+- `confronto-slo-william-giorno-notte.png`: l'immagine di William, Slo di giorno, Slo di notte.
+- `battito-normale-e-rallentato.mp4`: lo stesso battito (giorno, secondo 20) due volte normale, poi rallentato 8 volte.
+- `primo-avvio-notte-1.mp4`, `primo-avvio-notte-7.mp4`: rifatte.
+- `fermo-3-freccia.png`, `fermo-5-bottone.png`.
+- `primo-avvio.riv`: 1,63 MB, `rive --verify` 0 errori e 0 avvisi.
+
+**Cosa è cambiato**
+- **Battito d'occhi:** niente più posa a metà. Ho provato la palpebra ad arco, più alta al centro e senza pendenza verso
+  il naso: tagliando la pupilla nera lo sguardo restava cattivo, quindi l'ho scartata. Ora si passa da aperto a chiuso
+  (6 fotogrammi, un decimo di secondo; due battiti del saluto durano 9 e 11) e di nuovo ad aperto, in tutte le schermate e nell'attesa. Guardati ingranditi,
+  uno per uno, il battito del secondo 20 di giorno e quello della notte 1: solo occhi aperti o chiusi.
+- **Notte:** Slo tiene i suoi colori (pelle chiara, pancia crema, guance e guscio rossi). La luce è calcolata sulla
+  figura intera: ombra fredda dal lato opposto alla luna, filo chiaro sul bordo verso la luna, filo caldo più debole
+  verso la casa.
+- **Schermata 5:** il bottone segue il numero (7.000 / 7.500). Senza dati resta «Va bene così».
+- **Schermata 3:** la freccia della tappa punta alla panchina.
+
+**Da sapere**
+- `primo-avvio-giorno.mp4`, `primo-avvio-notte-3.mp4` e `primo-avvio-5-senza-dati.mp4` sono ancora quelli di prima: non
+  li ho rifatti, come chiesto, e mostrano il vecchio battito.
+- Nella scena il bottone della 5 conosce solo 7.000 e 7.500, i due numeri dell'animazione. Nell'app testo e bottone sono
+  nativi: lì il testo deve seguire il numero vero.
+- Restano aperti, come nella consegna B, il braccio sopra la testa e la vista di profilo. Prova su iPhone in T-038.

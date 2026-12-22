@@ -163,7 +163,7 @@ def regia():
     # carica la partenza: si abbassa
     c["busto", "y"] = np.clip(c["busto", "y"] + 9.0 * curva(f, [(s(36.75), 0), (s(37.05), 1, "io"), (s(37.25), 0, "out")]),
                               -0.3, 12.5)
-    # --- occhi: battiti veloci (palpebra che scende), chiusi felici nei momenti di gioia
+    # --- occhi: battiti veloci (aperto, chiuso, aperto: niente posa a meta'), chiusi felici nei momenti di gioia
     for b in (1.5, 5.9, 10.0, 14.1, 18.8, 19.9, 23.9, 26.0, 29.0, 31.8, 34.6, 39.3):
         occhi = np.minimum(occhi, battito(f, s(b), 3, 2, 5))
     felice = np.zeros(N)
@@ -329,6 +329,7 @@ def interfaccia(N):
     rimb = 1 + 0.08 * gobba(f, s(T["piu"] + 0.1), 6) + 0.06 * gobba(f, s(T["meno"] + 0.1), 6)
     metti("numero", op, sc * rimb)
     U["numero"]["indice"] = numero
+    U["btn_7000"]["indice"] = numero                        # il bottone dice sempre il numero scelto
     metti("chip_si", op * (1 - numero), sc)
     # 6: ora e notifica che scende dall'alto
     op, sc = presente(f, T["s6"] + 0.15, T["s7"], 0.3)

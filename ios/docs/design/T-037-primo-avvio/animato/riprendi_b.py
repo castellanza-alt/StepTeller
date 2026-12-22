@@ -52,7 +52,7 @@ def scatta(scena, out, arg):
     return out
 
 
-def fotogrammi(scena, cart, nome, quali=None, lavoratori=8):
+def fotogrammi(scena, cart, nome, quali=None, lavoratori=os.cpu_count()):
     partenza, eventi, a, b = ripresa(nome)
     quali = list(range(a, b + 1)) if quali is None else quali
     os.makedirs(cart, exist_ok=True)

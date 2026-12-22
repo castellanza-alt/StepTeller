@@ -126,7 +126,7 @@ STRATI = {
     "btn_capito": '<div class="lucido btn">Ho capito</div>',
     "pallino": '<div class="lucido pallino" style="left:41px;top:%dpx"></div>',
     "nota1": '<div class="nota" style="left:206px;top:402px;transform:rotate(-4deg)">una tappa<br>a 2.500 passi</div>',
-    "freccia1": '<svg style="position:absolute;left:236px;top:446px" width="60" height="100" viewBox="0 0 60 100"><path d="M10,2 C2,34 16,62 34,90 M34,90 l-14,-4 M34,90 l2,-14" fill="none" stroke="#E5231B" stroke-width="2.8" stroke-linecap="round"/></svg>',
+    "freccia1": '<svg style="position:absolute;left:206px;top:446px" width="60" height="100" viewBox="0 0 60 100"><path d="M42,2 C46,34 36,60 20,86 M20,86 l0,-15 M20,86 l14,-6" fill="none" stroke="#E5231B" stroke-width="2.8" stroke-linecap="round"/></svg>',
     "nota2": '<div class="nota" style="left:218px;top:676px;transform:rotate(3deg)">la bandierina:<br>il tuo obiettivo</div>',
     "freccia2": '<svg style="position:absolute;left:316px;top:612px" width="40" height="58" viewBox="0 0 40 58"><path d="M10,56 C22,40 26,22 24,4 M24,4 l-9,9 M24,4 l9,8" fill="none" stroke="#E5231B" stroke-width="2.8" stroke-linecap="round"/></svg>',
     "tastiera": ('<div class="kb"><div class="sug"><span>Marta</span><span>Martina</span><span>Marco</span></div>'
@@ -163,6 +163,7 @@ STRATI.update({
     "n7000": '<div class="num" style="top:278px">7.000<small>passi al giorno</small></div>',
     "n7500": '<div class="num" style="top:278px">7.500<small>passi al giorno</small></div>',
     "btn_7000": bottone("Partiamo da 7.000"),
+    "btn_7500": bottone("Partiamo da 7.500"),
     "btn_cosi": bottone("Va bene così"),
     "bolla6": bolla('La sera ti dico<br>quanto manca?', 'Una notifica sola, all\'ora che vuoi tu. Se hai già fatto, festeggiamo. '
                     'Se no, ti dico quanto manca.', 130),

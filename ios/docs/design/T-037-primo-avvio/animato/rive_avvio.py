@@ -269,7 +269,7 @@ def rete(w, h, nx, ny):
 # ---------------------------------------------------------------- Slo
 
 def figura(sc, tmp):
-    """Slo con le giunture dell'ottavo giro, gli occhi a palpebre e le bocche; ogni pezzo nelle tre luci."""
+    """Slo con le giunture dell'ottavo giro, gli occhi (aperto, chiuso, felice) e le bocche; ogni pezzo nelle tre luci."""
     pz = json.load(open(os.path.join(tmp, "slo", "pezzi.json")))
     riposo = {}
     solo = {}
@@ -312,7 +312,7 @@ def figura(sc, tmp):
     occhi = []
     for o in ("d", "s"):
         perno = pz["occhio_" + o]["perno"]
-        var = ["occhio_" + o, "palpebra1_" + o, "palpebra2_" + o, "palpebra3_" + o, "chiuso_" + o, "felice_" + o]
+        var = ["occhio_" + o, "chiuso_" + o, "felice_" + o]
         occhi.append(nodo("occhio_" + o, perno, pt, scelta("vista_" + o, perno, var)))
     bocca = scelta("bocca", pt, ["bocca_chiusa", "bocca_parla", "bocca_aperta", "bocca_felice"])
     testa = nodo("testa", pt, ANCHE, *occhi, bocca, *tre("testa", pt))
@@ -407,7 +407,21 @@ def interfaccia(sc, tmp):
     out.append(semplice("scelte"))
     for n in ("btn_avanti", "btn_capito", "btn_vabene", "btn_avvisami", "btn_andiamo"):
         out.append(semplice(n))
-    out.append(semplice("btn_7000", varianti=[("btn_cosi", da_dati)]))
+    # 5: il bottone segue il numero (Solo 7.000 / 7.500); senza dati c'e' «Va bene cosi'» davanti e il Solo si spegne
+    aid, (bx, by, w, h) = img("btn_cosi")
+    cosi = sc.immagine("btn_cosi", aid, 0.0, 0.0, opacity=0.0)
+    figli, ids_ = [], []
+    for nm in ("btn_7000", "btn_7500"):
+        aid, (cx, cy, w, h) = img(nm)
+        el = sc.immagine(nm, aid, cx - bx, cy - by)
+        figli.append(el)
+        ids_.append(el.attr["id"])
+    sid = sc.ids.nuovo("btn5_solo")
+    solo["btn_7000"] = (sid, ids_)
+    segue = sc.nodo("btn5_segue", 0, 0, El("Solo", activeComponentId=ids_[0], name="btn5", id=sid).add(*figli))
+    da_dati.append((cosi.attr["id"], segue.attr["id"]))
+    nodi["btn_7000"] = sc.nodo("ui_btn_7000", bx, by, cosi, segue)
+    out.append(nodi["btn_7000"])
     out.append(semplice("no_grazie"))
     out.append(semplice("card4"))
     out.append(semplice("notifica"))
@@ -448,10 +462,11 @@ def schermate(sc, rg, mondo_info, riposo, solo_slo, ui):
     anim = []
     tagli = [R.s(t) for t in R.TAGLI]
     tagli[-1] = N - 1
-    # vista degli occhi: 0 aperto, 1-3 palpebra che scende, 4 chiuso, 5 felice
+    # vista degli occhi: 0 aperto, 1 chiuso, 2 felice. Niente posa a meta': la palpebra che taglia la pupilla nera
+    # sembra uno sguardo cattivo, comunque sia curva
     ap = c["occhi", "ap"]
-    vista = np.select([ap > 0.85, ap > 0.6, ap > 0.35, ap > 0.12], [0, 1, 2, 3], 4)
-    vista = np.where(c["occhi", "felice"] > 0.5, 5, vista)
+    vista = np.where(ap > 0.8, 0, 1)
+    vista = np.where(c["occhi", "felice"] > 0.5, 2, vista)
     bocca = c["bocca", "forma"].astype(int)
     chiavi_tot = 0
     for i in range(7):
@@ -520,7 +535,7 @@ def attesa(sc, riposo, solo_slo):
         chiavi(sc, la, nodo, prop, v)
     f = np.arange(D + 1)
     ap = np.minimum.reduce([anima.battito(f, 100, 3, 2, 5), anima.battito(f, 316, 3, 2, 5), anima.battito(f, 334, 3, 2, 5)])
-    vista = np.select([ap > 0.85, ap > 0.6, ap > 0.35, ap > 0.12], [0, 1, 2, 3], 4)
+    vista = np.where(ap > 0.8, 0, 1)
     for o in ("s", "d"):
         chiavi_solo(sc, la, solo_slo["vista_" + o][0], solo_slo["vista_" + o][1], vista)
         chiavi(sc, la, "occhio_" + o, "x", np.full(D + 1, riposo["occhio_" + o][0]))

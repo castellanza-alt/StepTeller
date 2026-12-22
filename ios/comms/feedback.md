@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **22/12/2026**, sera, dopo il video dell'apertura per chi usa già NEAT (T-037, terzo giro): nessuna correzione chiesta.
+  «Ora voglio che tu lavori anche per ore, ma fai fare un completo restyling della app con la grafica che ci siamo detti.
+  Domani mattina, tra sette ore, al mio risveglio voglio poter testare questa nuova versione.» → D-060, T-039
 - **22/12/2026**, testi dell'apertura per chi usa già NEAT (schermata 0 di T-037), letti in chat: «Sì, vanno bene.»
   → approvati, da tradurre quando si sviluppa la 2.0
 - **22/12/2026**, build di prova 1.3.99 (1.249.1), T-038, scena di Slo dal vivo sul suo iPhone: «Sì, è molto fluida.»

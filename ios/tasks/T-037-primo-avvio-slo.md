@@ -129,3 +129,76 @@ nessun codice dell'app, nessuna spesa.
 **Sorgenti** in `docs/design/T-037-primo-avvio/`: `build_avvio.py` (scrive `schermate/*.html`; usa la strada di
 `../T-036-concetto/build_strada.py`), `scatta.sh` (Chrome senza finestra), `asset/slo-*.png` (le tre pose). I
 fotogrammi di Gentler Streak li ho solo guardati: non sono nel repo. Nessun processo acceso.
+
+### Esito del secondo giro, consegna A (22/12/2026, Designer)
+Schermate 1, 2 e 3 in un solo video continuo, nel mondo nuovo. Mi fermo qui in attesa del via per la consegna B.
+Nessuna spesa né crediti, niente codice dell'app, niente Rive caricato da nessuna parte.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t037-animato/`)
+- `primo-avvio-123.mp4`: 21,4 s, 786 × 1704 (iPhone a 2x), H.264, 3,6 MB. **1284 fotogrammi, tutti diversi dal
+  precedente** (contati a piena risoluzione con `controlla.py`): 60 veri al secondo, non 30 raddoppiati.
+- `fermo-mondo-accanto-a-william.png`: l'immagine di William accanto a due fermi del video (schermata 1 e 3).
+
+**Cosa succede.** 1: Slo entra camminando da sinistra parlando, si ferma, saluta sporgendosi verso la mano e sorride
+a bocca aperta; si tocca il campo, sale la tastiera e il mondo sale con lei, Slo guarda in su verso il campo e segue le
+lettere di «Marta», poi esclama. 2: il fumetto cambia, Slo fa due salti di gioia con gli occhi chiusi felici e passa
+davanti al riquadro delle scelte; alla scelta «Al femminile» il pallino rosso entra con un rimbalzo e Slo fa un
+saltello e un inchino. 3: la strada scorre (colline e nuvole più lente, parallasse), Slo passa dal passo alla corsetta a
+saltelli e torna al passo, si ferma davanti alla panchina e guarda la bandierina; le note si scrivono da sinistra a
+destra e le frecce si disegnano. Nuvole, fiori e bandiere non stanno mai fermi. Il testo compare subito: nessuna
+animazione fa aspettare.
+
+**Come è fatto** (sorgenti in `docs/design/T-037-primo-avvio/animato/`, vedi il suo `LEGGIMI.md`)
+- **Il mondo** è modellato in Blender (`mondo.py`): luce dall'alto a sinistra come su Slo, colore morbido a poche
+  tinte che scurisce verso i bordi, rossi lucidi come il guscio, contorno nero Freestyle dello stesso peso del suo.
+  Reso in strati trasparenti con la loro posizione: sono già i pezzi da mettere in Rive.
+- **Slo** usa i pezzi e i perni dell'ottavo giro, montati in Python con le stesse trasformazioni di Rive (`slo.py`).
+  Nuovo nel volto (`volto.py`): la bocca chiusa di William staccata dalla testa (pelle ridipinta sotto), tre bocche
+  aperte (parla, aperta, felice), occhi chiusi e chiusi felici disegnati con lo stesso inchiostro. **Il battito
+  d'occhi non svuota più la faccia**: a metà chiusura l'occhio diventa un arco nero pieno con le ciglia.
+- **Movimenti più ampi** dove le giunture non soffrono: tutta la figura si sporge (fino a 6 gradi) nel saluto, nella
+  corsa e nell'inchino; i salti di gioia sono 2,4 volte più alti dell'ottavo giro; la corsetta ha saltelli veri.
+  Testa, coda e braccia arrivano in ritardo (molla smorzata). **I piedi a terra vanno alla velocità del terreno**:
+  la fase del passo avanza della strada fatta, quindi niente pattinare anche quando la strada scorre.
+- **Interfaccia** (`ui.py`): fumetto crema col contorno nero e la punta verso Slo, campo e scelte della stessa carta,
+  bottoni rossi lucidi come il guscio con la base nera. Scattata da Chrome a strati trasparenti.
+- **Difetti della 3 corretti**: la freccia della tappa arriva alla panchina; il tratteggio non c'è più, la nota
+  della bandierina sta sotto la strada senza toccare nulla.
+
+**Cosa regge.** Nei fogli di fotogrammi in sequenza (entrata, saluto, salto, scelta, corsa) non ho visto pezzi, tagli
+o buchi; le schegge tra braccio lontano e guancia dell'ottavo giro, ingrandite nei fotogrammi del video in cui
+cadevano, non si vedono a questa scala. Gli unici salti tra fotogrammi vicini sono quelli voluti (una lettera che
+compare, il cursore, occhi che si riaprono, cambio di bocca).
+
+**Cosa non regge o manca** (nessun ripiego messo al suo posto)
+- **Braccio sopra la testa.** Il braccio che saluta arriva all'orizzontale e non oltre: più su la mano finisce dietro
+  la guancia; messo davanti alla faccia sembra attaccato alla guancia (provato, scartato). Il saluto sembra più ampio
+  perché si sporge tutta la figura, ma il braccio è quello. Serve un disegno nuovo (testo sotto, 1).
+- **Bocche e occhi chiusi** sono disegnati da me a tinte piene con l'inchiostro di Slo: si leggono bene e stanno sul
+  volto, ma non hanno la pittura morbida del resto della faccia. Testo per un foglio di espressioni sotto (2).
+- **Slo è sempre di tre quarti**: cammina e corre di fronte, non di profilo. In un cartone la camminata lunga si fa di
+  lato (testo sotto, 3).
+- **Il mondo** ha lo stesso contorno e la stessa luce, ma è fatto di forme semplici (scatole smussate, sfere fuse):
+  accanto a Slo resta un po' più «modellato» e meno dipinto di lei. Lo giudica William dal fermo.
+- **Non è ancora in Rive.** Il video è composto in Python dagli stessi pezzi; la scena Rive del primo avvio e il peso
+  del `.riv` vengono con la consegna B. La prova su iPhone resta al Developer.
+- La tastiera è disegnata piatta come quella di sistema (è di iOS, non del mondo).
+
+**Testi per generare le immagini che mancano** (da usare con l'immagine di Slo di William come riferimento; in
+inglese perché i generatori lo seguono meglio):
+1. *«Same character as the reference image: cute chibi white turtle with a red shell, cream plastron, big glossy
+   black eyes with lashes, pink cheeks, thick black outline, soft painted shading, light from the upper left. Same
+   three-quarter view, standing, waving happily with the far arm raised high above the head, hand open, mouth open
+   in a smile. Plain white background, full body, nothing cut off, same proportions and line weight.»*
+2. *«Expression sheet of the same character, same three-quarter view and lighting: six heads in a row on a plain
+   white background — mouth closed smiling, mouth slightly open talking, mouth wide open laughing, eyes closed
+   blinking, eyes closed happy (upside-down arcs), surprised. Same eyes, cheeks, outline and painted shading as the
+   reference, only the face changes.»*
+3. *«Walk cycle of the same character seen exactly from the side, facing right: eight frames in a row on a plain
+   white background, same height and line weight as the reference, small steps, shell visible on the back, tail
+   behind, soft painted shading, light from the upper left.»*
+
+**Sorgenti** in `docs/design/T-037-primo-avvio/animato/` (`mondo.py`, `volto.py`, `slo.py`, `regia.py`, `ui.py`,
+`film.py`, `controlla.py`, `LEGGIMI.md`); nessun file pesante nel repo. Strati, volto, interfaccia e l'ambiente
+Python restano in `/Volumes/SSD/Temp/NEAT/t037-animato/` per la consegna B; prove e file di lavoro cancellati.
+Nessun processo acceso.

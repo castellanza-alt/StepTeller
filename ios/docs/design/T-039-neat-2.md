@@ -155,6 +155,7 @@ A tutto schermo sopra la Home: stesso mondo e stessa luce, spariscono barra e ca
 0,45 s, stessa linea dei piedi. In `festa-1` la strada scorre intanto di −84, così la bandierina resta visibile accanto a lei. Carta da y `S + 33`, margini 20, raggio 28, interni 22 / 20 / 24, testi al centro; entra da scala 0,9 con
 molla 0,35 s. Bottone a 24 dai lati, 24 sopra l'area sicura. Coriandoli (60 obiettivo, 34 Jolly guadagnato e in regalo, nessuno
 Jolly usato): rettangolini 9 × 14 e tondi 10, contorno 1,8, colori D8262B, FFF8EA, A8CC6C, F2B53C; cadono in 2,5 s.
+La nuvola 3 non si disegna: starebbe sulla testa di Slo.
 Su SE Slo a scala 1 e Jolly 56. Slo: `esulta`, `esulta`, `saluta`, `esulta`. Più feste insieme: una dopo l'altra, come oggi.
 
 ## 9. Widget (`widget`, `widget-notte`)
@@ -185,5 +186,36 @@ Orme rosse e non strada rossa · carta crema anche di notte · SF Rounded · Imp
 cursore · Slo dorme dalle 22 · con due tappe restano panchina e fontana · splash con le tessere.
 
 ## 13. Slo e mondo, numeri di D2
-Posizioni, misure e ordine degli strati: `mondo.json` di D2 (oggi in `/Volumes/SSD/Temp/NEAT/t039/mondo/`); un esempio che lo
-legge è `fermi/mondo_d2.py`. Slo (`slo.riv`): in arrivo.
+**`slo.riv`** (263 KB, 4,7 MB di immagini aperte). Tavola `Slo`, macchina `Slo`, modello `Slo` (istanza `Base`), fondo trasparente.
+- Tavola 560 × 560 unità = **280 × 280 punti** a scala 1. Piedi a **(140, 256)**: il riquadro va messo con l'angolo a
+  `x piedi − 140·scala, y piedi − 256·scala`. Slo è alta circa 177; il salto di `esulta` resta dentro la tavola.
+- L'ombra a terra è dentro `slo.riv`. Le zeta del sonno pure.
+
+| Ingresso | Tipo | Che cosa fa |
+|---|---|---|
+| `luce` | numero 0 / 1 / 2 | giorno, sera, notte; sfuma in 0,6 s |
+| `cammina` | sì/no | passo sul posto: **20,87 punti** di strada per ciclo di 0,6 s = **34,8 punti/s** |
+| `corre` | sì/no | vale solo con `cammina`: 42,68 punti per ciclo di 0,433 s = **98,5 punti/s**, per i tratti lunghi all'apertura |
+| `dorme` | sì/no | vince su `cammina`; testa bassa, respiro lento, zeta |
+| `parla` | sì/no | muove la bocca sopra qualunque posa |
+| `saluta` `esulta` `tocco` | scatti | 2,6 s, 2,1 s, 1,3 s; poi torna da sola allo stato degli interruttori |
+| `annuisce` | scatto | si somma a quello che sta facendo |
+
+- Le velocità valgono a scala 1 e si moltiplicano per la scala di Slo. La strada scorre a quella velocità finché l'interruttore è
+  acceso; all'accensione e allo spegnimento sfuma in 0,24 s: accelerare e frenare la strada nello stesso tempo.
+- Tratto corto (sotto 120 punti): `cammina`. Più lungo: `cammina` + `corre`. Oltre 400 punti: partire già a 400 dalla meta.
+- Ogni comando può arrivare in qualunque momento, anche a metà di un'altra animazione. Uno scatto nuovo interrompe quello in corso.
+
+**Mondo:** `mondo.json` ha tutte le posizioni in punti (x 0 = bordo sinistro dello schermo con Slo a casa, y 0 = linea dei piedi, negativo
+in su); un esempio che lo legge è `fermi/mondo_d2.py`. Una luce tiene in memoria 17,8 MB; le tre luci pesano 995 KB su disco.
+- **Pale:** girano attorno a `mulino` (x, y), un giro in 14 s. **Fiori:** ±2,2° attorno al loro perno in `perni`, periodo 3,4 s, sfasati.
+- **Bandiera grande:** ferma va bene. Se la si fa ondeggiare: strisce verticali da 2 punti, x dall'asta, u = x / larghezza,
+  dy = 5 · u^1,2 · sin(2π·x/70 − 2π·0,8·t).
+- **Slo ferma** (widget, avvio, movimento ridotto): `slo/slo_<posa>_<luce>.png`, stessa tavola e stessi piedi di `slo.riv`; pose
+  `ferma cammina saluta esulta felice dorme`.
+- **Coriandoli:** `coriandoli/coriandolo_{rett,tondo}_{rosso,crema,verde,giallo}.png`, 3x, tela 18 × 18 punti col pezzo al centro.
+- **Icona:** `icona/AppIcon.icon` prende il posto di `ios/App/AppIcon.icon`: un livello con Slo, fondo verde prato (chiara), cielo di
+  notte (scura); colorata e trasparente le fa iOS. In più tre PNG 1024 senza trasparenza (`chiara`, `scura`, `colorata`).
+
+Tutti i file di questo capitolo sono in `docs/design/T-039-neat-2/consegna/` (uguali a quelli in `/Volumes/SSD/Temp/NEAT/t039/`); si
+rifanno con `sorgenti/`: `mondo_home.py` → `taglia_mondo.py`, `slo_sola.py` → `prova_slo.py` e `slo_ferme.py`, `icona.py`, `coriandoli.py`.

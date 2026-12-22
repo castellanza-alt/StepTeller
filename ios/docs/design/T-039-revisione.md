@@ -37,5 +37,10 @@ testo molto grande.
 **Decisioni del Director**
 - Con «Sistema» legato all'ora, la riga in Impostazioni («giorno con l'aspetto chiaro del telefono…») non è più vera. Proposta: «Sistema: il
   cielo segue l'ora del giorno.» E la scelta «Orario» (giorno dalle 7 alle 19) diventa quasi un doppione.
-- Le schermate di presentazione usano `primo-avvio.riv` di T-037: lì la bandiera è ancora piatta, l'asta ha la base a osso e accanto c'è
-  un triangolo chiaro nel prato. Posso rifare quei pezzi con quelli nuovi, senza toccare i movimenti.
+
+## Primo avvio · corretto il 22/12
+`consegna/primo-avvio-app.riv` (uguale a `t039/primo-avvio-app.riv`), stessi nomi e ingressi.
+- **Schermata 7:** Slo esulta e aspetta a sinistra, a x 131. Corre via solo con `avanti` dalla 7; lo schermo è libero da 1,45 s dopo il tocco.
+  La 7 ora dura **4,4 s** (era 5,7).
+- **Prato, bandierine e finestra tonda** come nella Home, nelle tre luci.
+- Provato nella scena Rive: 102 prove di tocco, nessuno perso. Non provato dentro l'app.

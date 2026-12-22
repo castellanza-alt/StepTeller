@@ -190,11 +190,57 @@ CHIOMA, TRONCO = "A8CC6C", "C99B66"
 SCURO = "3A2A24"
 
 # ---------------------------------------------------------------- oggetti
+# le stesse forme della Home (T-039, mondo_home.py): colline senza macchia, stoffa ondulata, finestra tonda pulita
+def mat_colle(h, ombra, bordo, z0, z1):
+    """Come mat(), ma tra le quote z1 e z0 la forma si spiana (normale verso l'alto, bordo a zero): il piede della collina
+    prende lo stesso colore del prato e le pieghe tra una collina e l'altra svaniscono scendendo. Le ombre restano."""
+    m = mat(h, bordo=bordo, ombra=ombra).copy()
+    N, Lk = m.node_tree.nodes, m.node_tree.links.new
+    g = N.new("ShaderNodeNewGeometry")
+    sx = N.new("ShaderNodeSeparateXYZ"); Lk(g.outputs["Position"], sx.inputs[0])
+    mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = z0, z1
+    Lk(sx.outputs[2], mr.inputs["Value"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "VECTOR"
+    mx.inputs[4].default_value = (0, 0, 1)
+    Lk(mr.outputs[0], mx.inputs[0]); Lk(g.outputs["Normal"], mx.inputs[5])
+    nn = N.new("ShaderNodeVectorMath"); nn.operation = "NORMALIZE"; Lk(mx.outputs[1], nn.inputs[0])
+    for q in list(N):
+        if q.type == "BSDF_DIFFUSE":
+            Lk(nn.outputs[0], q.inputs["Normal"])
+        if q.type == "MATH" and q.operation == "MULTIPLY" and q.inputs[0].is_linked and q.inputs[0].links[0].from_node.type == "LAYER_WEIGHT":
+            k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.inputs[1].default_value = bordo
+            Lk(mr.outputs[0], k.inputs[0]); Lk(k.outputs[0], q.inputs[1])
+    return m
+
+
+def stoffa(c, m, x, z, w, h, y=86, onda=0.0):
+    """Stoffa con una piega morbida."""
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=24, y_subdivisions=2, size=1)
+    o = bpy.context.object
+    for v in o.data.vertices:
+        u = v.co.x + 0.5
+        v.co = (u * w, onda * 6 * math.sin(u * 6.0), v.co.y * h + onda * 2.6 * math.sin(u * 6.0) * u)
+    so = o.modifiers.new("sp", "SOLIDIFY"); so.thickness = 1.8
+    o.location = (x, y, z)
+    return metti(o, c, m)
+
+
+NERO = mat("141414", bordo=0.0, ombra="FFFFFF")
+NL = coll("senza_linea")
+
+
+def nl(o):
+    NL.objects.link(o)
+    return o
+
+
 PP = coll("primo_piano")
+COLLINA = mat_colle(PRATO2, "A9B98A", 0.26, 16, 60)
 # terreno davanti alla strada e prato dietro
 scatola(PP, mat(PRATO, bordo=0.0), (420, -700, -10), (1600, 1400, 20), smusso=0)
 scatola(PP, mat(STRADA, bordo=0.0, ombra="D4C3A4"), (420, 36, -3), (1500, 72, 8), smusso=3, seg=3)
-scatola(PP, mat(PRATO2, bordo=0.0), (420, 200, -10), (1400, 256, 20), smusso=0)
+scatola(PP, mat(PRATO2, bordo=0.0), (420, 240, -10), (1400, 336, 20), smusso=0)
 # sassolini sul bordo della strada (danno il passo quando scorre)
 import random
 random.seed(7)
@@ -223,7 +269,7 @@ for i in range(60):
 
 # collinette del prato (il bordo dietro del prato non si vede mai)
 for (x, r, h) in ((-90, 240, 52), (200, 260, 40), (470, 250, 58), (760, 280, 44), (1010, 240, 54)):
-    sfera(PP, mat(PRATO2, bordo=0.26, ombra="A9B98A", lucido=0.12), (x, 330, -40), (r, 60, 40 + h))
+    sfera(PP, COLLINA, (x, 330, -40), (r, 60, 40 + h))
 
 # casa
 cx = 58
@@ -239,14 +285,19 @@ VETRO = mat("FFD27A", bordo=0.0, ombra="FFE8B0", acceso=True) if not GIORNO else
 scatola(PP, VETRO, (cx + 20, 115.5, 40), (19, 2, 17), smusso=2)
 
 
+def oblo(c, x, y, z, r):
+    """Finestra tonda: contorno nero, cornice crema, vetro (la linea automatica qui viene a pezzi)."""
+    for k, (rr, m) in enumerate(((r + 3.7, NERO), (r + 2.5, mat(CREMA2, bordo=0.0)), (r + 0.9, NERO), (r, VETRO))):
+        nl(cilindro(c, m, (x, y - 0.6 * k, z), rr, 1.2, rot=(math.radians(90), 0, 0)))
+
+
 def casetta(c, cx, y):
     """La casetta vicino alla panchina: tetto rosso, finestra tonda che di sera si accende."""
     scatola(c, mat(CREMA), (cx, y, 26), (56, 44, 52), smusso=6)
     for s_ in (-1, 1):
         scatola(c, mat(ROSSO, lucido=0.35, ombra="9C8A88"), (cx + s_ * 17, y, 70), (44, 56, 11), smusso=5,
                 rot=(0, math.radians(s_ * 40), 0))
-    cilindro(c, mat(CREMA2), (cx + 8, y - 22, 32), 9.5, 4, rot=(math.radians(90), 0, 0), smusso=1.5)
-    cilindro(c, VETRO, (cx + 8, y - 24, 32), 7, 2, rot=(math.radians(90), 0, 0), smusso=1)
+    oblo(c, cx + 8, y - 22.5, 32, 7)
     scatola(c, mat(SCURO, ombra="808080"), (cx - 12, y - 22, 16), (14, 3, 30), smusso=4)
 
 
@@ -287,7 +338,7 @@ sfera(PP, mat(ROSSO, lucido=0.4, ombra="9C8A88"), (bx - 48, 92, 65), 4.5, 24)
 fx = 650
 cilindro(PP, mat(CREMA), (fx, 88, 62), 3.2, 124, smusso=1.5)
 sfera(PP, mat(ROSSO, lucido=0.4, ombra="9C8A88"), (fx, 88, 126), 6.5, 24)
-palle(PP, mat(CREMA2, bordo=0.1), [(fx - 8, 88, 2, 9), (fx + 8, 88, 2, 8), (fx, 88, 5, 10)])            # base
+cilindro(PP, mat(ROSSO, lucido=0.35, ombra="9C8A88"), (fx, 88, 4), 13, 9, smusso=3.5)             # base
 
 # fiori (strati a parte, per farli dondolare)
 FIORI = []
@@ -313,34 +364,18 @@ fiori("fiori_3", 470, 76, 3, 3)
 fiori("fiori_4", 705, 64, 4, 4)
 
 # bandierine (stoffa): strati a parte, ondeggiano in 2D attaccate all'asta
-BAND = coll("bandiera")
-bpy.ops.mesh.primitive_plane_add(size=1)
-o = bpy.context.object
-o.scale = (54, 34, 1)
-o.rotation_euler = (math.radians(90), 0, 0)
-o.location = (fx + 3 + 27, 86, 104)
-bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-sol = o.modifiers.new("sp", "SOLIDIFY"); sol.thickness = 2.0
-b = o.modifiers.new("sm", "BEVEL"); b.width, b.segments, b.limit_method = 0.8, 2, "NONE"
-metti(o, BAND, mat(ROSSO, lucido=0.35, ombra="9C8A88", bordo=0.05), liscio=False)
-TAPPA = coll("bandierina")
-bpy.ops.mesh.primitive_plane_add(size=1)
-o = bpy.context.object
-o.scale = (22, 15, 1)
-o.rotation_euler = (math.radians(90), 0, 0)
-o.location = (bx - 48 + 2 + 11, 90, 54)
-bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-sol = o.modifiers.new("sp", "SOLIDIFY"); sol.thickness = 1.5
-metti(o, TAPPA, mat(ROSSO, lucido=0.3, ombra="9C8A88", bordo=0.05), liscio=False)
+stoffa(coll("bandiera"), mat(ROSSO, lucido=0.35, ombra="9C8A88", bordo=0.05), fx + 3, 104, 58, 36, onda=1.25)
+stoffa(coll("bandierina"), mat(ROSSO, lucido=0.35, ombra="9C8A88", bordo=0.05), bx - 48 + 2, 54, 28, 19, y=90, onda=0.7)
 
 # colline
+M_V, M_L = mat_colle(COLL_V, "93A877", 0.32, 55, 150), mat_colle(COLL_L, "AFBC9A", 0.24, 110, 225)
 CV = coll("colline_vicine")
 for (x, r, h) in ((-60, 230, 150), (240, 260, 190), (520, 240, 160), (760, 260, 200)):
-    sfera(CV, mat(COLL_V, bordo=0.32, ombra="93A877", lucido=0.18), (x, 0, -20), (r, 120, h))
-    sfera(CV, mat(COLL_V, bordo=0.32, ombra="93A877", lucido=0.18), (x + r * 0.45, -30, -40), (r * 0.5, 90, h * 0.72))
+    sfera(CV, M_V, (x, 0, -20), (r, 120, h))
+    sfera(CV, M_V, (x + r * 0.45, -30, -40), (r * 0.5, 90, h * 0.72))
 CL = coll("colline_lontane")
 for (x, r, h) in ((40, 220, 230), (330, 260, 270), (600, 230, 240)):
-    sfera(CL, mat(COLL_L, bordo=0.24, ombra="AFBC9A", lucido=0.1), (x, 0, -20), (r, 120, h))
+    sfera(CL, M_L, (x, 0, -20), (r, 120, h))
 
 # nuvole
 NUV = []
@@ -421,9 +456,8 @@ fs = sc.view_layers[0].freestyle_settings
 fs.crease_angle = math.radians(120)
 ls = fs.linesets[0]
 ls.select_by_visibility = True
-if TESSERE:
-    ls.select_by_collection = True
-    ls.collection, ls.collection_negation = coll("senza_linea"), "EXCLUSIVE"
+ls.select_by_collection = True
+ls.collection, ls.collection_negation = coll("senza_linea"), "EXCLUSIVE"
 ls.select_silhouette = ls.select_border = ls.select_crease = True
 st = ls.linestyle
 st.color = lin("141414")[:3]

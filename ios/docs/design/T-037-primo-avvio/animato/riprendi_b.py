@@ -21,8 +21,8 @@ SALTA = 18                                       # le riprese di una schermata s
 def ripresa(nome):
     """(dati di partenza, eventi [(fotogramma, dato)], primo fotogramma, ultimo)."""
     if nome == "giorno":
-        ev = [(TAGLI[i], "avanti=1") for i in range(1, 7)] + [(R.s(t), n + "=1") for t, n in R.REAZIONI]
-        return ["schermata=1"], sorted(ev), 0, TAGLI[-1]
+        ev = [(TAGLI[i], "avanti=1") for i in range(1, 8)] + [(R.s(t), n + "=1") for t, n in R.REAZIONI]
+        return ["schermata=1"], sorted(ev), 0, TAGLI[-1] + 115                   # in fondo la corsa
     if nome.startswith("notte-"):
         k = int(nome[-1])
         return ["schermata=%d" % k, "notte=true"], [], SALTA if k > 1 else 0, TAGLI[k] - TAGLI[k - 1] - (1 if k < 7 else 0)
@@ -36,7 +36,8 @@ def ripresa(nome):
         return ["gia_utente=true", "schermata=0"] + notte, [(fine, "avanti=1")], 0, fine + 75
     if base == "tre-sette":                      # dalla fine della 3 alla partenza
         fine = TAGLI[3] - TAGLI[2]
-        return (["gia_utente=true", "schermata=3"] + notte, [(fine, "avanti=1")], fine - 100, fine + TAGLI[7] - TAGLI[6] - 1)
+        return (["gia_utente=true", "schermata=3"] + notte, [(fine, "avanti=1"), (fine + TAGLI[7] - TAGLI[6], "avanti=1")],
+                fine - 100, fine + TAGLI[7] - TAGLI[6] + 115)
     raise ValueError(nome)
 
 

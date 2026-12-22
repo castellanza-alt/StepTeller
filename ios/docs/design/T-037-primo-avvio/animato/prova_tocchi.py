@@ -7,6 +7,7 @@ import os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 import regia_b as R
 from riprendi_b import scatta, argomenti, TAGLI
 
@@ -15,6 +16,26 @@ def accesi(p):
     a = np.asarray(Image.open(p).convert("RGB")).astype(int)[132:146, 40:400]
     r = ((a[..., 0] > 170) & (a[..., 1] < 110)).any(0)
     return int((np.diff(np.concatenate([[0], r.astype(int)])) == 1).sum())
+
+
+def slo_c_e(p):
+    """Si vedono gli occhi neri di Slo: una macchia nera piena di almeno 7 punti (contorni e porte non bastano)."""
+    a = np.asarray(Image.open(p).convert("RGB")).astype(int)[960:1260].max(-1) < 34
+    return bool(ndimage.binary_erosion(a, np.ones((14, 14))).any())
+
+
+def corse():
+    """(nome, partenza, tocchi): dopo l'ultimo tocco Slo deve correre via, da qualunque punto della 7 arrivi."""
+    n = TAGLI[7] - TAGLI[6]
+    for k in list(range(-4, 24)) + [60, 200]:
+        yield "7 avanti a fine%+d" % k, ["schermata=7"], [n + k]
+    for k in (1, 40, 95, 110, 125, 140, 170):
+        yield "7 avanti a %d" % k, ["schermata=7"], [k]
+        yield "7 corta avanti a %d" % k, ["gia_utente=true", "schermata=7"], [k]
+    for k in (n - 1, n, n + 5, n + 18, n + 60):
+        yield "7 corta avanti a %d" % k, ["gia_utente=true", "schermata=7"], [k]
+    yield "6 due tocchi di fila", ["schermata=6"], [50, 51]
+    yield "7 tre tocchi", ["schermata=7"], [n + 30, n + 40, n + 60]
 
 
 def casi():
@@ -50,3 +71,15 @@ if __name__ == "__main__":
             persi += 1
             print("PERSO", nome, "- trattini accesi", n, "attesi", atteso)
     print(len(L), "prove,", persi, "tocchi persi")
+    if len(sys.argv) > 3:
+        sys.exit()
+    V = R.via(R.regia())["N"]
+    n = TAGLI[7] - TAGLI[6]
+    C = list(corse())
+    fuori = lambda nome, part, tocchi, F: scatta(scena, os.path.join(cart, nome + ".png"), argomenti(part, [(k, "avanti=1") for k in tocchi], F))
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        G = list(ex.map(lambda q: fuori("v%03d" % q[0], q[1][1], q[1][2], q[1][2][-1] + V + 2), enumerate(C)))
+        fermi = list(ex.map(lambda F: fuori("w%04d" % F, ["schermata=7"], [], F), (n, n + 100, n + 1200)))
+    male = [c[0] for c, g in zip(C, G) if slo_c_e(g)]
+    print(len(C), "corse,", len(male), "non partite", male)
+    print("senza tocco resta:", [slo_c_e(g) for g in fermi])

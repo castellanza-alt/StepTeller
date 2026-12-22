@@ -32,13 +32,14 @@ T = dict(
     s5=24.9, piu=26.6, meno=28.2, btn5=29.8,
     # 6: cala la sera, la finestra si accende
     s6=30.1, notifica=31.0, sera=(30.6, 33.8), finestra=33.1, avvisami=35.0,
-    # 7: si parte
-    s7=35.3, andiamo=37.0, parte=(37.25, 40.6),
-    fine=41.0,
+    # 7: torna sulla strada, esulta e aspetta a sinistra, dov'e' anche nella Home (la corsa e' via(): parte con «avanti»)
+    s7=35.3, torna=(35.4, 37.0), gioia=36.95,
+    fine=39.7,
 )
 TAGLI = [0.0, T["s2"], T["s3"], T["s4"], T["s5"], T["s6"], T["s7"], T["fine"]]
 REAZIONI = [(T["piu"] + 0.05, "esulta"), (T["meno"] + 0.05, "annuisce")]
 D_SCORRE = 320.0
+X_CASA = 131.0                                              # dove aspetta alla fine della 7: la stessa x della Home
 
 
 def piano(N):
@@ -54,15 +55,11 @@ def piano(N):
     xs += (178.0 - 96.0) * k4
     yp = Y_PIEDI + 24.0 * k4
     scala = 1.0 + 0.14 * k4
-    a7, b7 = T["parte"]
-    k7 = curva(t, [(a7, 0), (b7, 1, "in")])                  # parte piano e accelera
-    xs += 300.0 * k7
-    rientra = curva(t, [(a7, 0), (a7 + 1.2, 1, "io")])      # torna sulla strada mentre va
-    yp -= 24.0 * rientra
-    scala -= 0.14 * rientra
-    sc7 = 70.0 * curva(t, [(a7 + 0.8, 0), (b7, 1, "io")])  # la strada la segue un poco
-    sc = sc + sc7
-    xs -= sc7
+    k7 = curva(t, [(T["torna"][0], 0), (T["torna"][1], 1, "io")])     # va avanti, ma la strada scorre di piu'
+    xs += (X_CASA - 178.0) * k7
+    yp -= 24.0 * k7
+    scala -= 0.14 * k7
+    sc = sc + 70.0 * k7
     # strada fatta dai piedi rispetto al terreno (punti -> px dell'immagine): avanti + terreno che arretra; quando
     # viene verso di noi conta anche lo spostamento in giu' (sulla strada in prospettiva vale circa il doppio)
     dx = np.gradient(xs) + np.gradient(sc)
@@ -71,11 +68,10 @@ def piano(N):
     return t, sc, xs, yp, scala, rel
 
 
-def locomozione(rel):
-    """Passo (camminata.py) che diventa corsa a saltelli quando si va forte."""
+def locomozione(rel, G_CORSA=300.0):
+    """Passo (camminata.py) che diventa corsa a saltelli quando si va forte (G_CORSA: strada di un ciclo di corsa, px)."""
     N = len(rel)
     v = np.clip(rel, 0, None)
-    G_CORSA = 300.0
     r = ease((v - 6.5) / 2.4, "io")                         # 0 = passo, 1 = corsa (oltre ~ 7,6 px/fot)
     m = ease(v / 0.6, "io")
     Gc = camminata.G + (G_CORSA - camminata.G) * r
@@ -143,6 +139,7 @@ def regia():
     es = anima.esulta()
     es.c["figura", "y"] = es.c["figura", "y"] * 1.5          # piu' alto della ottava, ma la testa resta sotto le scelte
     occhi = np.minimum(occhi, sovrapponi(c, es, s(T["esulta"]), 10, 16))
+    occhi = np.minimum(occhi, sovrapponi(c, es, s(T["gioia"]), 10, 16))                    # 7: si parte!
     # saluto: il braccio resta all'orizzontale (oltre si taglia), la vita la danno il corpo e la mano che fa ciao
     ciao = s(T["ciao"])
     onda = np.sin(2 * np.pi * (f - ciao - 30) / 16.0) * curva(f, [(ciao + 26, 0), (ciao + 36, 1, "io"), (ciao + 92, 1),
@@ -156,26 +153,20 @@ def regia():
     sporge += curva(f, [(s(22.7), 0), (s(23.0), -1.5, "io"), (s(23.35), 3.5, "out3"), (s(24.2), 3.5), (s(24.6), 0, "io5")])
     # 6: si gira a guardare la finestra che si accende, poi torna
     sporge += curva(f, [(s(33.0), 0), (s(33.3), -3.0, "io"), (s(34.4), -3.0), (s(34.8), 0, "io")])
-    # 7: carica la partenza (giu' e indietro) e parte
-    sporge += curva(f, [(s(36.7), 0), (s(37.0), -3.5, "io"), (s(37.3), 3.0, "out3"), (s(38.0), 0, "io")])
     c["figura", "rot"] = c.get(("figura", "rot"), np.zeros(N)) + segue(sporge, 2.2, 0.55)
     inclina = curva(f, [(s(22.8), 0), (s(23.2), 3.6, "io"), (s(24.3), 3.6), (s(24.7), 0, "io")])
     c["testa", "rot"] = np.clip(c["testa", "rot"] + segue(inclina, 2.6, 0.7), -2.1, 4.1)
-    # saltelli: alla scelta (2), all'invito a partire (7)
-    hop = gobba(f, s(11.52), 10) * 40.0 + gobba(f, s(36.05), 11) * 46.0 + gobba(f, s(36.45), 10) * 34.0
+    # saltello alla scelta (2)
+    hop = gobba(f, s(11.52), 10) * 40.0
     c["figura", "y"] = c.get(("figura", "y"), np.zeros(N)) - hop
-    sq = (gobba(f, s(11.35), 5) * 0.03 - gobba(f, s(11.68), 5) * 0.025 + gobba(f, s(35.88), 5) * 0.03
-          - gobba(f, s(36.25), 4) * 0.02 - gobba(f, s(36.63), 5) * 0.025)
+    sq = (gobba(f, s(11.35), 5) * 0.03 - gobba(f, s(11.68), 5) * 0.025)
     c["figura", "sy"] = c.get(("figura", "sy"), np.ones(N)) - sq
     c["figura", "sx"] = c.get(("figura", "sx"), np.ones(N)) + sq * 0.6
-    # carica la partenza: si abbassa
-    c["busto", "y"] = np.clip(c["busto", "y"] + 9.0 * curva(f, [(s(36.75), 0), (s(37.05), 1, "io"), (s(37.25), 0, "out")]),
-                              -0.3, 12.5)
     # --- occhi: battiti veloci (aperto, chiuso, aperto: niente posa a meta'), chiusi felici nei momenti di gioia
-    for b in (1.5, 5.9, 10.0, 14.1, 18.8, 19.9, 23.9, 26.0, 29.0, 31.8, 34.6, 39.3):
+    for b in (1.5, 5.9, 10.0, 14.1, 18.8, 19.9, 23.9, 26.0, 29.0, 31.8, 34.6, 36.3):
         occhi = np.minimum(occhi, battito(f, s(b), 3, 2, 5))
     felice = np.zeros(N)
-    for a, b in ((9.18, 9.75), (11.42, 11.9), (33.6, 34.3), (35.85, 36.8)):
+    for a, b in ((9.18, 9.75), (11.42, 11.9), (33.6, 34.3), (T["gioia"] + 0.38, T["gioia"] + 0.95)):
         k = (f >= s(a)) & (f < s(b))
         felice[k] = 1
         occhi[k] = 0.0
@@ -188,7 +179,7 @@ def regia():
                    (s(20.6), 0), (s(20.9), 6, "io"), (s(22.6), 6), (s(22.9), 2, "io"),
                    (s(26.1), 2), (s(26.4), 8, "io"), (s(27.6), 8), (s(27.9), -7, "io"), (s(29.2), -7), (s(29.5), 0, "io"),
                    (s(30.9), 0), (s(31.2), 3, "io"), (s(32.9), 3), (s(33.2), -9, "io"), (s(34.4), -9), (s(34.8), 0, "io"),
-                   (s(36.9), 0), (s(37.2), 9, "io"), (s(41.0), 9)])
+                   (s(35.3), 0), (s(35.6), 6, "io"), (s(36.7), 6), (s(37.0), 0, "io")])
     gy = curva(f, [(0, 0), (s(6.4), 0), (s(6.6), -8, "io"), (s(8.2), -8), (s(8.5), 0, "io"), (s(10.8), 0),
                    (s(11.0), -9, "io"), (s(11.3), 0, "io"), (s(17.2), 0), (s(17.6), -4, "io"), (s(19.2), -4), (s(19.6), 0, "io"),
                    (s(22.7), 0), (s(23.0), -10, "io"), (s(24.4), -10), (s(24.8), -3, "io"),
@@ -226,8 +217,7 @@ def regia():
     parla(31.2, [(2, .3), (3, .5)])                         # la notifica: «eccola!»
     bocca[s(33.5):s(34.5)] = 3
     parla(35.35, PARLA[:11])
-    bocca[s(35.85):s(36.9)] = 3
-    bocca[s(37.3):s(40.6)] = np.where(bocca[s(37.3):s(40.6)] == 0, 3, bocca[s(37.3):s(40.6)])
+    bocca[s(T["gioia"] + 0.35):s(T["gioia"] + 1.6)] = 3
     c["bocca", "forma"] = bocca
     # --- mondo: tastiera, sera, finestra
     kb = np.clip(curva(t, [(T["tocca_campo"], 0), (T["tocca_campo"] + 0.38, 1, "out3"), (T["invio"] + 0.1, 1),
@@ -249,7 +239,7 @@ def pop(f, t0, d=0.28):
     return op, 0.9 + 0.1 * ease(u, "back")
 
 
-def via(f, t0, d=0.1):
+def sparisce(f, t0, d=0.1):
     u = np.clip((f - s(t0)) / max(1, s(d)), 0, 1)
     return 1 - ease(u, "io"), 1 - 0.04 * ease(u, "in")
 
@@ -262,7 +252,7 @@ def presente(f, t0, t1, d=0.28):
     """Opacita' e scala di un pezzo che c'e' da t0 a t1 (None = fino alla fine)."""
     op, sc = pop(f, t0, d)
     if t1 is not None:
-        o2, s2 = via(f, t1)
+        o2, s2 = sparisce(f, t1)
         op, sc = np.minimum(op, o2), sc * np.where(f >= s(t1), s2, 1)
     return op, sc
 
@@ -311,9 +301,9 @@ def interfaccia(N):
     for nome, t0, t1, tp in (("btn_avanti", T["s2"] + 0.2, T["s3"], T["avanti"]), ("btn_capito", T["s3"] + 0.05, T["s4"], T["capito"]),
                              ("btn_vabene", T["s4"] + 0.05, T["s5"], T["vabene"]), ("btn_7000", T["s5"] + 0.05, T["s6"], T["btn5"]),
                              ("btn_avvisami", T["s6"] + 0.05, T["s7"], T["avvisami"]),
-                             ("btn_andiamo", T["s7"] + 0.05, None, T["andiamo"])):
+                             ("btn_andiamo", T["s7"] + 0.05, None, None)):
         op, sc = presente(f, t0, t1, 0.3)
-        metti(nome, op, sc * premi(f, tp))
+        metti(nome, op, sc * premi(f, tp) if tp else sc)
     op, sc = presente(f, T["s6"] + 0.1, T["s7"], 0.3)
     metti("no_grazie", op, sc)
     # 3: note che si scrivono, frecce che si disegnano (rivela: 0..1 da sinistra / dall'alto)
@@ -343,7 +333,7 @@ def interfaccia(N):
     op, sc = presente(f, T["s6"] + 0.15, T["s7"], 0.3)
     metti("card6", op, sc)
     u = np.clip((f - s(T["notifica"])) / s(0.45), 0, 1)
-    o2, _ = via(f, T["s7"])
+    o2, _ = sparisce(f, T["s7"])
     metti("notifica", np.clip(u * 4, 0, 1) * o2, None, -120 * (1 - ease(u, "back")))
     return U
 
@@ -558,18 +548,17 @@ def nome_corto(R):
 
 
 def parte_corto(R):
-    """7b: dalla tappa della 3, senza la sera e senza avvicinarsi: Slo invita e corre via lungo la strada."""
+    """7b: dalla tappa della 3, senza la sera e senza avvicinarsi: Slo fa due passi, esulta e aspetta."""
     a, b = s(T["s7"]), R["N"] - 1
     r = _fetta(R, a, b)
     N = r["N"]
     t = np.arange(N) / FPS
     fine3 = s(T["s4"])
-    t0, t1 = T["parte"][0] - T["s7"], T["parte"][1] - T["s7"]
-    sc7 = 70.0 * curva(t, [(t0 + 0.8, 0), (t1, 1, "io")])
-    xs = R["xs"][fine3] + 382.0 * curva(t, [(t0, 0), (t1, 1, "in")]) - sc7
-    r["scroll"], r["xs"] = R["scroll"][fine3] + sc7, xs
+    k7 = curva(t, [(T["torna"][0] - T["s7"], 0), (T["torna"][1] - T["s7"], 1, "io")])
+    xs = R["xs"][fine3] + (X_CASA - R["xs"][fine3]) * k7
+    r["scroll"], r["xs"] = np.full(N, R["scroll"][fine3]), xs
     r["yp"], r["scala"] = np.full(N, Y_PIEDI), np.ones(N)
-    loc, m, _ = locomozione(np.hypot(np.gradient(xs) + np.gradient(sc7), 0) / PT)
+    loc, m, _ = locomozione(np.abs(np.gradient(xs)) / PT)
     nuovo = fermo_e_passo(_respiro_da(fine3, N), loc, m)
     for k in set(nuovo) | set(R["sotto"]):
         z = 0.0 if k == ("figura", "rot") else anima.base(k)
@@ -583,6 +572,37 @@ def parte_corto(R):
     for n in ("passi3", "bolla3", "btn_capito", "nota1", "freccia1", "nota2", "freccia2"):
         U[n] = prima[n]
     return r
+
+
+VIA = dict(carica=0.22, accelera=0.5, v=330.0, fino=505.0)   # secondi, secondi, punti al secondo, x a cui e' del tutto fuori
+
+
+def via(R):
+    """La corsa: parte con «avanti» dalla 7 (o dalla 7b), da ferma in X_CASA, ed esce tutta a destra. Muove solo Slo e
+    l'interfaccia: strada e luce restano come le ha lasciate la 7."""
+    c0, ac, v = VIA["carica"], VIA["accelera"], VIA["v"]
+    N = s(c0 + ac + (VIA["fino"] - X_CASA - v * ac / 2) / v) + 1
+    f = np.arange(N, dtype=float)
+    t = f / FPS
+    u = np.clip(t - c0, 0, None)
+    xs = X_CASA + np.where(u < ac, v * u ** 2 / (2 * ac), v * (u - ac / 2))
+    loc, m, _ = locomozione(np.gradient(xs) / PT, 780.0)
+    c = fermo_e_passo(_respiro_da(0, N), loc, m)
+    giu = curva(f, [(0, 0), (s(c0 * 0.7), 1, "io"), (s(c0 + 0.12), 0, "out")])       # si carica: giu' e indietro
+    c["busto", "y"] = np.clip(c["busto", "y"] + 9.0 * giu, -0.3, 12.5)
+    c["figura", "rot"] = c["figura", "rot"] - 3.5 * giu
+    for o in ("s", "d"):
+        c["occhio_" + o, "x"], c["occhio_" + o, "y"] = curva(f, [(0, 0), (8, 9, "io")]), np.zeros(N)
+    c["occhi", "ap"], c["occhi", "felice"] = np.ones(N), np.zeros(N)
+    c["bocca", "forma"] = np.full(N, 3.0)
+    sp = 1 - np.clip((f - 5) / 10.0, 0, 1)
+    uno = np.ones(N)
+    U = {n: dict(op=np.zeros(N), sc=uno, dy=0 * uno) for n in R["interfaccia"]}
+    U["cornice"]["op"] = uno
+    for n in ("passi7", "bolla7", "btn_andiamo"):
+        U[n]["op"] = sp
+    U["btn_andiamo"]["sc"] = premi(f, 0.0)
+    return dict(N=N, xs=xs, yp=np.full(N, Y_PIEDI), scala=uno, canali=c, kb=0 * uno, interfaccia=U, solo_slo=True)
 
 
 # ---------------------------------------------------------------- reazioni (ingressi della macchina a stati)

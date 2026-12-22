@@ -11,7 +11,7 @@ stelle, cielo. Ogni immagine del mondo e di Slo c'e' in tre luci (giorno sotto, 
 
 Macchina a stati «PrimoAvvio», ingressi nel modello di dati:
   gia_utente (si/no: chi usa gia' NEAT fa 0, 1b, 2, 3, 7b; si da' insieme a schermata = 0),
-  schermata (numero 0..7, da dove partire), avanti (scatto: schermata dopo), notte (si/no), senza_dati (si/no),
+  schermata (numero 0..7, da dove partire), avanti (scatto: schermata dopo; dalla 7 Slo corre via), notte (si/no), senza_dati (si/no),
   esulta e annuisce (scatti: reazioni di Slo), interfaccia (si/no: nell'app i testi e i bottoni sono nativi).
 Livelli: schermate (una animazione per schermata, poi l'attesa), reazioni, luce, dati, interfaccia, ambiente
 (fiori, bandiere, stelle, finestre), una nuvola per livello.
@@ -544,7 +544,7 @@ def schermate(sc, rg, riposo, solo_slo, ui):
     tagli = [R.s(t) for t in R.TAGLI]
     tagli[-1] = rg["N"] - 1
     pezzi = [("schermata_%d" % (i + 1), R._fetta(rg, tagli[i], tagli[i + 1])) for i in range(7)]
-    pezzi += [("schermata_0", R.zero(rg)), ("schermata_1b", R.nome_corto(rg)), ("schermata_7b", R.parte_corto(rg))]
+    pezzi += [("schermata_0", R.zero(rg)), ("schermata_1b", R.nome_corto(rg)), ("schermata_7b", R.parte_corto(rg)), ("via", R.via(rg))]
     canali = set().union(*(p["canali"] for _, p in pezzi))
     anim, tot = [], 0
     for nome_s, p in pezzi:
@@ -577,13 +577,15 @@ def schermate(sc, rg, riposo, solo_slo, ui):
             n += chiavi_solo(sc, la, solo_slo["vista_" + o][0], solo_slo["vista_" + o][1], vista)
         n += chiavi_solo(sc, la, solo_slo["bocca"][0], solo_slo["bocca"][1], c["bocca", "forma"].astype(int))
         # mondo: scorrimento con la parallasse, tastiera, sera
-        for nome, fx, fy in (("pp", 1.0, 1.0), ("vicine", 0.55, 0.7), ("lontane", 0.25, 0.45), ("nuvole", 0.06, 0.2),
+        mondo_fermo = p.get("solo_slo")                   # la corsa finale: strada e luce restano dove le ha lasciate la 7
+        for nome, fx, fy in () if mondo_fermo else (("pp", 1.0, 1.0), ("vicine", 0.55, 0.7), ("lontane", 0.25, 0.45), ("nuvole", 0.06, 0.2),
                              ("finestre_pp", 1.0, 1.0)):
             n += chiavi(sc, la, nome, "x", -p["scroll"] * fx * PX)
             n += chiavi(sc, la, nome, "y", dy * fy * PX)
-        for oid in sc.luce["sera"]:
-            n += chiavi(sc, la, None, "op", p["sera"], ogg_id=oid)
-        n += chiavi(sc, la, "finestre", "op", np.maximum(p["luce_finestra"] * (p["sera"] > 0.3), 0))
+        if not mondo_fermo:
+            for oid in sc.luce["sera"]:
+                n += chiavi(sc, la, None, "op", p["sera"], ogg_id=oid)
+            n += chiavi(sc, la, "finestre", "op", np.maximum(p["luce_finestra"] * (p["sera"] > 0.3), 0))
         # tessere N E A T: solo nella 0; davanti a Slo finche' e' nascosta, dietro da quando e' in cima al salto
         for g in ("davanti", "dietro"):
             if "tessere" not in p:
@@ -757,11 +759,13 @@ def macchina(sc, anim):
     for k in nomi:
         st[k] = ids.nuovo("st_s" + k)
         st["a" + k] = ids.nuovo("st_a" + k)
+    st["via"] = ids.nuovo("st_via")
     dopo = {"0": [("1b", ())], "1b": [("2", ())], "1": [("2", ())], "2": [("3", ())], "3": [("7b", (gia,)), ("4", ())],
-            "4": [("5", ())], "5": [("6", ())], "6": [("7", ())]}
+            "4": [("5", ())], "5": [("6", ())], "6": [("7", ())], "7": [("via", ())], "7b": [("via", ())]}
 
     def avanti(k):
-        return [_tr(st[v], se=scatto()).add(*[x() for x in cond]) for v, cond in dopo.get(k, [])]
+        # verso la corsa si sfuma in 0,2 s: la 7 puo' essere ancora a meta' del salto
+        return [_tr(st[v], 200 if v == "via" else 0, se=scatto()).add(*[x() for x in cond]) for v, cond in dopo.get(k, [])]
 
     lv = El("StateMachineLayer", name="schermate", id=ids.nuovo())
     entry = El("EntryState", x=-200.0, y=0.0)
@@ -775,6 +779,8 @@ def macchina(sc, anim):
         sfuma.attr["enableEarlyExit"] = True
         lv.add(El("AnimationState", x=float(j * 120), y=0.0, animationId=A["schermata_" + k], id=st[k]).add(*avanti(k), sfuma))
         lv.add(El("AnimationState", x=float(j * 120), y=140.0, animationId=A["attesa"], id=st["a" + k]).add(*avanti(k)))
+    # la corsa non torna in attesa: Slo resta fuori, e altri «avanti» non fanno niente
+    lv.add(El("AnimationState", x=float(len(nomi) * 120), y=0.0, animationId=A["via"], id=st["via"]))
     m.add(lv)
     # reazioni
     r_rip, r_es, r_an = ids.nuovo(), ids.nuovo(), ids.nuovo()

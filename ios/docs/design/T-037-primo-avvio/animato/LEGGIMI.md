@@ -28,13 +28,17 @@ Tavola `PrimoAvvio` 786 × 1704. Macchina a stati `PrimoAvvio`, ingressi nel mod
 | --- | --- | --- |
 | `gia_utente` | sì/no | chi usa già NEAT: percorso 0, 1 (solo il nome), 2, 3, 7, con cinque trattini. Va dato insieme a `schermata` = 0 |
 | `schermata` | numero 0-7 | da quale schermata partire (di suo 1) |
-| `avanti` | scatto | passa alla schermata dopo |
+| `avanti` | scatto | passa alla schermata dopo; **dalla 7 fa correre via Slo** |
 | `notte` | sì/no | luce di notte (luna, stelle, finestre accese, Slo con la luna sui bordi) |
 | `senza_dati` | sì/no | la 5 senza i dati di Salute |
 | `esulta`, `annuisce` | scatti | reazioni di Slo (nel video: al più e al meno della 5) |
 | `interfaccia` | sì/no | testi e bottoni disegnati nella scena (nell'app sono nativi: no) |
 
 Ogni schermata è un'animazione che parte dove finisce la precedente, poi un ciclo d'attesa (respiro, battito d'occhi).
+**La 7 e la corsa (T-039).** La 7 dura 4,4 s: Slo torna sulla strada, esulta e aspetta a x 131, la stessa della Home. Corre solo
+con un altro `avanti`: 0,2 s per caricarsi, poi via verso destra. La corsa dura 1,6 s e **lo schermo è libero da 1,45 s dopo il
+tocco**. Poi Slo resta fuori e altri `avanti` non fanno niente. Vale anche per la 7 corta di chi usa già NEAT.
+
 Livelli sempre accesi: fiori, stoffa delle bandiere (rete di vertici), stelle, finestre, tre nuvole.
 
 **Testi della schermata 0:** sono tutti in `TESTI_0`, in cima a `ui.py`. Per cambiarli: modificare lì, poi

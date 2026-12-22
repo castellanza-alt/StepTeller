@@ -1,0 +1,25 @@
+# T-038: the app with the Rive test page (Slo's animated first launch). **Never for the store.**
+#   xcodegen generate --spec project-prova.yml      (the normal app: `xcodegen generate`, unchanged)
+# Only this file knows the Rive engine, the folder `ProvaRive/` and the flag PROVA_RIVE: a build made from project.yml
+# has none of them inside. To remove the test: delete this file, `ProvaRive/`, the `#if PROVA_RIVE` blocks and the
+# `prova` input of the workflows.
+include:
+  - project.yml
+packages:
+  RiveRuntime:
+    url: https://github.com/rive-app/rive-ios      # MIT, prebuilt binary; pinned: a test must not change by itself
+    exactVersion: 6.32.1
+settings:
+  base:
+    # A version of its own: `[store-invio]` looks for builds of the version in project.yml and never finds this one.
+    MARKETING_VERSION: "1.3.99"
+targets:
+  StepTeller:
+    sources:
+      - path: ProvaRive
+    dependencies:
+      - package: RiveRuntime
+        product: RiveRuntime
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PROVA_RIVE"

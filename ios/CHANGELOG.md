@@ -6,7 +6,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 1.3 — su TestFlight, build 1.212.1
+## 1.3 — in lavorazione
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),
   generato da `docs/design/T-021-nasty/catalogo/` (catalogo approvato per lingua e `vincoli.json` con ore ed evento per
   id) con `scripts/battute.py`, che scrive anche `neat/nasty/<lingua>/battute.json` per il sito; controllo di ogni
@@ -42,6 +42,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   vengono solo da un conteggio di oggi conosciuto (`ReminderPlanner.knownSteps`: lettura di oggi con passi o copia
   salvata oggi, la più alta); senza, il promemoria di oggi resta com'è (`ReminderPlanner.plan`, `keep`) e i giorni
   dopo si programmano come sempre. Il difetto c'era anche nella 1.2.
+- Pagina di prova della scena animata di Slo in Rive (T-038, D-058), **solo nelle build fatte con `project-prova.yml`**
+  (versione 1.3.99, `rive-ios` 6.32.1): si apre da Impostazioni, gira a tutto schermo e misura i fotogrammi arrivati
+  allo schermo, i persi, il peggiore e la memoria, con un riassunto da fotografare. L'app normale non contiene né il
+  motore né il file, controllato dalla CI. Niente di nuovo per chi usa l'app.
 
 ## 1.2.1 — pubblicata il 6 dicembre 2026, build 1.216.1
 - Correzione urgente dal ramo `uscita/1.2.1` (D-048, T-034), fuori da `main`: sul codice della 1.2 la sola regola di

@@ -80,3 +80,35 @@ jobs:
           name: screenshot-simulatore
           path: ios/build/screenshots/*.png
           retention-days: 7
+
+  # T-038: la build con la pagina di prova Rive (project-prova.yml), come la farebbe TestFlight ma senza firma. Controlla
+  # anche che l'app normale non contenga niente della prova. Si toglie insieme alla prova.
+  prova-rive:
+    name: Prova Rive (T-038, senza firma)
+    needs: [registro, nucleo]
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seleziona Xcode
+        run: bash ios/scripts/select_xcode.sh
+      - name: Installa XcodeGen
+        run: brew install xcodegen
+      - name: Compila per iPhone, normale e con la prova
+        working-directory: ios
+        run: |
+          set -o pipefail
+          for caso in normale prova; do
+            if [ "$caso" = prova ]; then spec=project-prova.yml; else spec=project.yml; fi
+            xcodegen generate --spec "$spec"
+            xcodebuild -project StepTeller.xcodeproj -scheme StepTeller -configuration Release \
+              -destination 'generic/platform=iOS' -derivedDataPath "build/$caso" \
+              -packageAuthorizationProvider netrc CODE_SIGNING_ALLOWED=NO build > "build-$caso.log" 2>&1 \
+              || { echo "::error::Build $caso fallita; errori:"; grep -E "error:" "build-$caso.log" | sort -u | head -30; exit 1; }
+            du -sk "build/$caso/Build/Products/Release-iphoneos/StepTeller.app"
+          done
+          app=build/normale/Build/Products/Release-iphoneos/StepTeller.app
+          if [ -e "$app/primo-avvio.riv" ] || [ -e "$app/Frameworks/RiveRuntime.framework" ] \
+             || [ "$(strings -a "$app/StepTeller" | grep -c "ProvaRive" || true)" != 0 ]; then
+            echo "::error::L'app normale contiene la prova Rive"; exit 1
+          fi

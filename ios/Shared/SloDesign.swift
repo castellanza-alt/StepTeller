@@ -4,20 +4,13 @@ import StepTellerCore
 // Slo's style (T-039, `docs/design/T-039-neat-2.md` §2–§4), shared by app and widget: the colours of the three lights,
 // the rounded type, the paper, the red gloss. No colour is written by hand in the views.
 
-/// Light of the world: the evening is the day theme between 18 and 20.
+/// Light of the world, by the real hour: day from 6:30, evening from 18:00, night from 20:30.
 enum SloLight: String, CaseIterable {
     case day = "giorno", evening = "sera", night = "notte"
 
-    static let eveningHours = 18..<20
-
-    static func of(_ theme: AppTheme, now: Date, calendar: Calendar = .current) -> SloLight {
-        theme == .night ? .night : eveningHours.contains(calendar.component(.hour, from: now)) ? .evening : .day
-    }
     /// Value of the Rive input `luce`.
     var number: Int { self == .day ? 0 : self == .evening ? 1 : 2 }
 }
-
-enum AppTheme { case day, night }
 
 /// Choice in Settings.
 enum ThemeMode: String, CaseIterable, Identifiable {
@@ -25,8 +18,6 @@ enum ThemeMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     static let storageKey = "stepteller.themeMode"
-    /// With «Clock»: day from 7:00 to 18:59.
-    static let dayHours = 7..<19
 
     var label: String {
         switch self {
@@ -37,12 +28,15 @@ enum ThemeMode: String, CaseIterable, Identifiable {
         }
     }
 
-    func resolve(systemScheme: ColorScheme, now: Date, calendar: Calendar = .current) -> AppTheme {
+    /// «System» follows the hour outside; «Day» is never night, «Night» always; «Clock» is day from 7 to 19.
+    func light(now: Date, calendar: Calendar = .current) -> SloLight {
+        let t = calendar.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
+        let evening = m >= 18 * 60 && m < 20 * 60 + 30
         switch self {
-        case .system: systemScheme == .dark ? .night : .day
-        case .clock: Self.dayHours.contains(calendar.component(.hour, from: now)) ? .day : .night
-        case .day: .day
-        case .night: .night
+        case .system: return evening ? .evening : m >= 6 * 60 + 30 && m < 18 * 60 ? .day : .night
+        case .day: return evening ? .evening : .day
+        case .night: return .night
+        case .clock: return m < 7 * 60 || m >= 19 * 60 ? .night : evening ? .evening : .day
         }
     }
 }
@@ -154,33 +148,3 @@ extension ShapeStyle where Self == EllipticalGradient {
 
 // MARK: drawings
 
-/// The little flag of plates, bars and widget: red when taken.
-struct FlagIcon: View {
-    let height: CGFloat
-    var red = true
-    @Environment(\.slo) private var c
-    var body: some View {
-        Canvas { ctx, size in
-            let k = size.height / 60
-            ctx.scaleBy(x: k, y: k)
-            var cloth = Path()
-            cloth.move(to: CGPoint(x: 9, y: 8))
-            cloth.addCurve(to: CGPoint(x: 38, y: 8), control1: CGPoint(x: 18, y: 3), control2: CGPoint(x: 26, y: 12))
-            cloth.addLine(to: CGPoint(x: 38, y: 28))
-            cloth.addCurve(to: CGPoint(x: 9, y: 28), control1: CGPoint(x: 26, y: 32), control2: CGPoint(x: 18, y: 23))
-            cloth.closeSubpath()
-            if red {
-                ctx.fill(cloth, with: .linearGradient(Gradient(colors: [SloPalette.barTop, SloPalette.glossLow]),
-                                                      startPoint: CGPoint(x: 9, y: 5), endPoint: CGPoint(x: 38, y: 30)))
-            } else {
-                ctx.fill(cloth, with: .color(SloPalette.day.paper))
-            }
-            ctx.stroke(cloth, with: .color(c.ink), style: StrokeStyle(lineWidth: 2.6, lineJoin: .round))
-            let pole = Path(roundedRect: CGRect(x: 5, y: 4, width: 5, height: 54), cornerRadius: 2.5)
-            ctx.fill(pole, with: .color(SloPalette.day.paperLight))
-            ctx.stroke(pole, with: .color(c.ink), lineWidth: 2.2)
-        }
-        .frame(width: height * 40 / 60, height: height)
-        .accessibilityHidden(true)
-    }
-}

@@ -37,8 +37,7 @@ struct WidgetRoadView: View {
             let done = data.plan?.isDone ?? false
             ZStack(alignment: .topLeading) {
                 c.meadow.frame(width: W, height: 18).offset(y: H - 18)
-                ScenePiece(name: "colline_vicine", x: -60, feet: feet, z: 0.5)
-                ForEach(0..<Int(W / 112) + 1, id: \.self) { i in ScenePiece(name: "strada_giorni", x: CGFloat(i) * 112, feet: feet, z: 0.5) }
+                ForEach(0..<Int(W / 94) + 1, id: \.self) { i in ScenePiece(name: "strada_giorni", x: CGFloat(i) * 94, feet: feet, z: 0.42) }
                 Canvas { ctx, _ in
                     for i in 0..<max(0, Int((x - 16) / 9)) {
                         ctx.fill(Path(ellipseIn: CGRect(x: 1 + CGFloat(i) * 9, y: feet + (i % 2 == 1 ? -3 : 2) - 1.7, width: 6, height: 3.4)),
@@ -60,9 +59,9 @@ struct WidgetRoadView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Text(LocalFormat.integer(p.steps)).font(.system(size: medium ? 32 : 27, weight: .heavy, design: .rounded)).monospacedDigit()
-                        Text("passi").font(.system(size: 15, weight: .heavy, design: .rounded))
+                        if !medium || p.steps < 10_000 { Text("passi").font(.system(size: 15, weight: .heavy, design: .rounded)) }
                     }
-                    .foregroundStyle(c.onSky).lineLimit(1).minimumScaleFactor(0.6)
+                    .foregroundStyle(c.onSky).lineLimit(1).minimumScaleFactor(medium ? 1 : 0.6)
                     Text(!medium && p.isDone ? "Bandierina presa!" : "su \(LocalFormat.integer(p.goal))")
                         .font(.system(size: medium ? 15 : 13, weight: .semibold, design: .rounded)).foregroundStyle(c.onSkyMuted).lineLimit(1)
                 }
@@ -91,6 +90,7 @@ struct LockCircular: View {
             Text(WidgetText.compactSteps(plan)).font(.system(size: 19, weight: .heavy, design: .rounded)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 9)
         }
+        .foregroundStyle(.white)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(plan.map { L10n.format("w.vo.steps", table: L10n.widget, LocalFormat.integer($0.steps), LocalFormat.integer($0.goal)) }
                             ?? L10n.text("w.vo.none.short", table: L10n.widget))
@@ -115,6 +115,7 @@ struct LockRectangular: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(.white)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(WidgetText.summary(data))
     }

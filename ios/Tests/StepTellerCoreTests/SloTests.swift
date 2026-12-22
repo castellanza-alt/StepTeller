@@ -44,6 +44,8 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(3_000, at: 19).situation, .eveningFar)
         XCTAssertEqual(day(3_000, at: 23).situation, .night)
         XCTAssertEqual(day(12_000, at: 3).situation, .night)
+        XCTAssertTrue(SloDay.isNight(minuteOfDay: 6 * 60 + 29)); XCTAssertFalse(SloDay.isNight(minuteOfDay: 6 * 60 + 30))
+        XCTAssertFalse(SloDay.isNight(minuteOfDay: 22 * 60 - 1)); XCTAssertTrue(SloDay.isNight(minuteOfDay: 22 * 60))
         XCTAssertEqual(day(10_000, at: 15).situation, .done)
         XCTAssertEqual(day(10_600, at: 15).situation, .beyond)
         XCTAssertEqual(day(8_000, at: 21, streak: 5, jolly: true).situation, .riskWithJolly)

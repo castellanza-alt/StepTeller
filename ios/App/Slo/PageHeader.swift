@@ -22,6 +22,14 @@ struct SloPage<Content: View>: View {
             .padding(.horizontal, 16).padding(.bottom, 32)
         }
         .scrollIndicators(.hidden)
+        .plainTopEdge()
+        // under the status bar the page fades into the sky
+        .mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: 12)
+                Color.black.ignoresSafeArea(edges: .bottom)
+            }
+        }
         .scrollDismissesKeyboard(.interactively)
         .background(c.sky.ignoresSafeArea())
         .accessibilityAction(.escape) { onBack() }
@@ -37,5 +45,12 @@ struct SectionTitle: View {
         Text(text).slo(20, .heavy, relativeTo: .title3).foregroundStyle(c.onSky)
             .accessibilityAddTraits(.isHeader)
             .padding(.top, 26).padding(.bottom, 10).padding(.leading, 4)
+    }
+}
+
+private extension View {
+    /// Without the blur iOS 26 puts under the status bar.
+    @ViewBuilder func plainTopEdge() -> some View {
+        if #available(iOS 26.0, *) { scrollEdgeEffectHidden(true, for: .top) } else { self }
     }
 }

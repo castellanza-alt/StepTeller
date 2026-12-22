@@ -22,6 +22,7 @@ struct HomeView: View {
     @State private var greeted = false
     @State private var walkedTo: Double?
     @State private var minute = 0
+    @State private var jumping = false
 
     private var ready: Bool { phase == .active && !covered }
 
@@ -33,7 +34,7 @@ struct HomeView: View {
             let feet = min(H - G - 178 * k, H - G - cardHeight - 42 * k)
             let head = feet - 176 * k
             ZStack(alignment: .topLeading) {
-                RoadWorldView(scene: world(feet: feet, short: H < 700), active: phase == .active && (!covered || party != nil), remote: remote,
+                RoadWorldView(scene: world(feet: feet, top: S + 62 * k, short: H < 700), active: phase == .active && (!covered || party != nil), remote: remote,
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)
@@ -44,7 +45,7 @@ struct HomeView: View {
                             bubble(line, k: k)
                                 .frame(maxWidth: W - 32, maxHeight: max(80, head - 20 - (S + 60)), alignment: .bottomLeading)
                                 .frame(height: max(80, head - 20 - (S + 60)), alignment: .bottomLeading)
-                                .offset(x: 16, y: S + 60)
+                                .offset(x: 16, y: S + 60 - (jumping || store.isSloAsleep() ? 16 * k : 0))
                                 .allowsHitTesting(false)
                                 .accessibilitySortPriority(10)
                                 .transition(.opacity)
@@ -87,11 +88,12 @@ struct HomeView: View {
         }
     }
 
-    private func world(feet: CGFloat, short: Bool) -> RoadWorld.Scene {
+    private func world(feet: CGFloat, top: CGFloat, short: Bool) -> RoadWorld.Scene {
         var s = RoadWorld.Scene()
         s.light = c.light
         s.stops = store.road.stops.map(\.fraction)
         s.feet = feet
+        s.top = top
         s.asleep = store.isSloAsleep() && party == nil
         s.party = party != nil
         s.partyAtFlag = party?.isGoal == true
@@ -127,16 +129,24 @@ struct HomeView: View {
     }
 
     private func arrived() {
-        guard ready else { return }
         let before = store.walkedSteps
         if store.steps != before { store.walkedSteps = store.steps }
-        guard before < store.steps else { return }
+        guard ready, before < store.steps else { return }
         let road = store.road
         if road.isDone(steps: store.steps), !road.isDone(steps: before) {
-            remote.gesture(.cheers)
-            // the confetti fall with the celebration, right after
+            cheer()          // the confetti fall with the celebration, right after
         } else if road.stops.contains(where: { $0.steps > before && $0.steps <= store.steps }) {
-            remote.gesture(.cheers)
+            cheer()
+        }
+    }
+
+    /// The bubble makes room for the jump.
+    private func cheer() {
+        remote.gesture(.cheers)
+        withAnimation(.easeOut(duration: 0.2)) { jumping = true }
+        Task {
+            try? await Task.sleep(for: .seconds(2.1))
+            withAnimation(.easeInOut(duration: 0.2)) { jumping = false }
         }
     }
 
@@ -174,21 +184,21 @@ struct HomeView: View {
     private var topBar: some View {
         let s = store.history.streak
         return HStack(spacing: 8) {
-            Plate(text: type.isAccessibilitySize ? "\(s.streak)" : SloVoice.days(s.streak)) { FlagIcon(height: 22) }
+            Plate(text: type.isAccessibilitySize ? "\(s.streak)" : SloVoice.days(s.streak)) { WorldObject(name: "gagliardetto_rosso", height: 22) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Serie: \(SloVoice.days(s.streak)) di fila").accessibilitySortPriority(6)
             Plate(text: type.isAccessibilitySize ? "\(s.jolly)" : "Jolly \(s.jolly)") { WorldObject(name: "jolly", height: 22) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Jolly pronti: \(s.jolly)").accessibilitySortPriority(5)
             Spacer(minLength: 0)
-            RoundButton(symbol: "chart.bar.fill", label: "Storico", action: onHistory).accessibilitySortPriority(4)
-            RoundButton(symbol: "slider.horizontal.3", label: "Impostazioni", action: onSettings).accessibilitySortPriority(3)
+            RoundButton(drawing: .bars, label: "Storico", action: onHistory).accessibilitySortPriority(4)
+            RoundButton(drawing: .sliders, label: "Impostazioni", action: onSettings).accessibilitySortPriority(3)
         }
         .frame(minHeight: 44)
     }
 
     @ViewBuilder private var card: some View {
-        if store.showsNoDataWarning {
+        if store.lacksData {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Salute → Condivisione → App → NEAT").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
                     .fixedSize(horizontal: false, vertical: true)

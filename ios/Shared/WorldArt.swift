@@ -10,6 +10,10 @@ struct WorldMap: Decodable {
         let pezzi: [Piece]
     }
     struct Point: Decodable { let x, y: CGFloat }
+    /// Sun, moon and clouds: `q` is the height in the free sky, `f` the parallax, `deriva` points a second.
+    struct InSky: Decodable { let nome: String; let x, q: CGFloat; let f, deriva: CGFloat? }
+    struct Sky: Decodable { let nuvole: [InSky]; let sole_giorno, sole_sera, luna_notte: InSky }
+    let cielo: Sky
     let luci: [String: [String: Layer]]
     let tappe: [String: [CGFloat]]
     let oggetti_tappe: [String: [String]]

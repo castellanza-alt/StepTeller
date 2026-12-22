@@ -322,9 +322,8 @@ struct IntroView: View {
     private var preview: some View {
         let who = SloVoice.cleanName(name).map { ", \($0)" } ?? ""
         return HStack(alignment: .top, spacing: 12) {
-            Text("N").slo(20, .heavy).foregroundStyle(SloPalette.onRed).frame(width: 38, height: 38)
-                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(.sloGloss)
-                    .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(c.ink, lineWidth: 2)))
+            Image(uiImage: WorldArt.image("icona.webp") ?? UIImage()).resizable().frame(width: 38, height: 38)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous)).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text("NEAT").slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.ink)

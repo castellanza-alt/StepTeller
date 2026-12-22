@@ -8,7 +8,6 @@ enum AppPage { case history, settings }
 struct RootView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.colorScheme) private var systemScheme
     @Environment(\.accessibilityReduceMotion) private var still
     @AppStorage(ThemeMode.storageKey) private var themeModeRaw = ThemeMode.system.rawValue
     @State private var page: AppPage?
@@ -74,8 +73,8 @@ struct RootView: View {
     }
 
     var body: some View {
-        TimelineView(.everyMinute) { timeline in
-            let light = Self.debugLight ?? SloLight.of(themeMode.resolve(systemScheme: systemScheme, now: timeline.date), now: timeline.date)
+        TimelineView(.everyMinute) { _ in
+            let light = Self.debugLight ?? themeMode.light(now: AppClock.now())
             let palette = SloPalette.of(light)
             ZStack {
                 palette.sky.ignoresSafeArea()
@@ -111,7 +110,8 @@ struct RootView: View {
                 }
             }
             .environment(\.slo, palette)
-            .preferredColorScheme(themeMode == .system ? nil : palette.colorScheme)
+            .animation(.easeInOut(duration: 0.8), value: light)
+            .preferredColorScheme(palette.colorScheme)
         }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
@@ -195,7 +195,10 @@ extension RootView {
     private func celebrateIfNeeded(afterPopups: Bool = false) {
         let item = PartyItem.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)
         #if DEBUG
-        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, goalParty == nil { goalParty = item; return }
+        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, goalParty == nil, store.steps > 0, page == nil {
+            goalParty = item
+            return
+        }
         #endif
         // only with a read of today: on wake-up the number may still be yesterday's
         // live state, not `scenePhase`: this also runs from a task started 0.3 s earlier (`closeParty`)

@@ -188,7 +188,7 @@ struct HistoryView: View {
         return VStack(spacing: 16) {
             SloTabs(items: [(BestTab.day, "Giorno"), (.week, "Settim."), (.month, "Mese"), (.year, "Anno"), (.streak, "Serie")], selection: $best)
             HStack(spacing: 16) {
-                FlagIcon(height: 74)
+                WorldObject(name: "gagliardetto_rosso", height: 74)
                 VStack(spacing: 0) {
                     Text(b.value).slo(52, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.redText).lineLimit(1).minimumScaleFactor(0.4)
                     (Text(b.unit).foregroundColor(c.ink) + Text(b.when.isEmpty ? "" : " · \(b.when)").foregroundColor(c.muted)).slo(17, .bold)
@@ -258,10 +258,10 @@ private struct DaysRoad: View {
         return (0...count).compactMap { i in
             guard let date = cal.date(byAdding: .day, value: i - count, to: today).map(cal.startOfDay) else { return nil }
             let isToday = i == count
-            let steps = isToday ? (store.showsNoDataWarning ? nil : store.steps) : h.stats.byDay[date]?.steps
+            let steps = isToday ? (store.lacksData ? nil : store.steps) : h.stats.byDay[date]?.steps
             // days before the count of the streak: only the goal of then
             let status = h.streak.statuses[date] ?? steps.map { $0 >= h.goals.goal(on: date) ? .reached : .missed }
-            return Day(date: date, x: 28 + CGFloat(i) * Self.step + (isToday ? 15 : 0), steps: steps, status: status, today: isToday)
+            return Day(date: date, x: 28 + CGFloat(i) * Self.step + (isToday ? 20 : 0), steps: steps, status: status, today: isToday)
         }
     }
 
@@ -270,8 +270,6 @@ private struct DaysRoad: View {
         let end = (days.last?.x ?? 355) + 38
         GeometryReader { geo in
             ZStack(alignment: .topLeading) {
-                piece("colline_lontane", x: -150)
-                piece("colline_vicine", x: -60)
                 c.meadow.frame(height: 33).offset(y: 248)
                 ScrollViewReader { reader in
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -304,8 +302,6 @@ private struct DaysRoad: View {
                 .offset(y: Self.feet + l.y * Self.z).frame(maxHeight: .infinity, alignment: .top).accessibilityHidden(true)
         }
     }
-
-    private func piece(_ name: String, x: CGFloat) -> some View { ScenePiece(name: name, x: x, feet: Self.feet, z: Self.z) }
 
     @ViewBuilder private func cell(_ day: Day) -> some View {
         let on = day.date == (chosen ?? days.last?.date)

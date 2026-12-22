@@ -61,15 +61,19 @@ public struct SloDay: Sendable, Equatable {
         return stepsBefore.map { $0 < stop.steps } == true ? stop : nil
     }
 
+    /// Slo sleeps from 22:00 to 6:30.
+    public static func isNight(minuteOfDay m: Int) -> Bool { m >= 22 * 60 || m < 6 * 60 + 30 }
+    public var isNight: Bool { Self.isNight(minuteOfDay: minuteOfDay) }
+
     /// First match wins.
     public var situation: SloSituation {
         let hour = minuteOfDay / 60
         guard hasData else { return .noData }
         if steps >= goal {
-            if hour >= 22 || hour < 5 { return .night }
+            if isNight { return .night }
             return steps - goal >= Self.beyondSteps ? .beyond : .done
         }
-        if hour >= 22 || hour < 5 { return .night }
+        if isNight { return .night }
         if justTaken != nil { return .stopTaken }
         let left = goal - steps
         if hour >= 20, streak > 0 {

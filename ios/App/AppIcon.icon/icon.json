@@ -1,56 +1,57 @@
 {
-  "fill": {
-    "solid": "srgb:0.04706,0.04706,0.04706,1.00000"
-  },
-  "groups": [
+  "fill-specializations": [
     {
-      "name": "Suola",
-      "layers": [
-        {
-          "name": "rosso",
-          "image-name": "rosso.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "tinted",
-              "value": {
-                "solid": "extended-gray:1.00000,1.00000"
-              }
-            }
-          ]
+      "value": {
+        "linear-gradient": [
+          "srgb:0.82745,0.90980,0.63529,1.00000",
+          "srgb:0.52549,0.70980,0.32157,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
         }
-      ],
-      "lighting": "combined",
-      "specular": true,
-      "shadow": {
-        "kind": "layer-color",
-        "opacity": 0.4
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
       }
     },
     {
-      "name": "Scarpa",
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.24314,0.28235,0.51765,1.00000",
+          "srgb:0.07843,0.10196,0.26667,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Slo",
       "layers": [
         {
-          "name": "bianco",
-          "image-name": "bianco.svg",
-          "glass": false,
-          "opacity-specializations": [
-            {
-              "appearance": "tinted",
-              "value": 0.6
-            }
-          ]
+          "name": "slo",
+          "image-name": "slo.png",
+          "glass": false
         }
       ],
-      "lighting": "combined",
-      "specular": true,
+      "specular": false,
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.35
       },
       "translucency": {
         "enabled": false,

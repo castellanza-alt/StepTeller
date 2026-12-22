@@ -4,21 +4,31 @@ import StepTellerCore
 /// Slo's day (T-039): what she says and how far she had walked. The choices are the core's (`Road`, `SloVoice`).
 extension StepsStore {
     var road: Road { Road(goal: goal) }
-    var roadPosition: Double { showsNoDataWarning ? 0 : road.position(steps: steps) }
+    var roadPosition: Double { lacksData ? 0 : road.position(steps: steps) }
+    /// Health answers «nothing» both without permission and before the first steps of the day: with steps in the last
+    /// week it is only early.
+    var lacksData: Bool { showsNoDataWarning && history.refreshedAt != nil && !walkedThisWeek }
+    private var walkedThisWeek: Bool {
+        let calendar = Calendar.current, today = calendar.startOfDay(for: Date())
+        return (1...7).contains { back in
+            calendar.date(byAdding: .day, value: -back, to: today).flatMap { history.stats.byDay[$0]?.steps } ?? 0 > 0
+        }
+    }
     /// Something is known about today: before that Slo waits, without words.
-    var knowsToday: Bool { lastUpdate != nil || steps > 0 || showsNoDataWarning }
+    var knowsToday: Bool { steps > 0 || (lastUpdate != nil && (!showsNoDataWarning || history.refreshedAt != nil)) }
 
     func sloDay(now: Date = AppClock.now()) -> SloDay {
         let t = Calendar.current.dateComponents([.hour, .minute], from: now)
         let streak = history.streak
         return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: (t.hour ?? 0) * 60 + (t.minute ?? 0),
                       streak: streak.streak, willUseJolly: streak.todayWouldUseJolly, willBreak: streak.todayWouldBreak,
-                      hasData: !showsNoDataWarning, stepsBefore: stepsBefore)
+                      hasData: !lacksData, stepsBefore: stepsBefore)
     }
 
     func isSloAsleep(now: Date = AppClock.now()) -> Bool {
-        let hour = Calendar.current.component(.hour, from: now)
-        return hour >= 22 || hour < 5
+        let t = Calendar.current.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
+        // with the flag taken she goes to bed as it gets dark
+        return SloDay.isNight(minuteOfDay: m) || (plan.isDone && m >= 20 * 60 + 30)
     }
 
     private func dayNumber(_ now: Date) -> Int { Int(Calendar.current.startOfDay(for: now).timeIntervalSinceReferenceDate / 86_400) }

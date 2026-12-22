@@ -12,6 +12,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         var stops: [Double] = []
         /// Line of the feet, from the top.
         var feet: CGFloat = 640
+        /// Lower edge of the top bar: sun, moon and clouds stay between it and Slo's bubble.
+        var top: CGFloat = 120
         var asleep = false
         /// A celebration is on: Slo at the centre and larger.
         var party = false
@@ -39,8 +41,11 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private let map = WorldMap.shared
 
     private(set) var scene = Scene()
-    private var built: (light: SloLight, stops: [Double], size: CGSize)?
+    private var built: (light: SloLight, stops: [Double], size: CGSize, sky: CGFloat)?
     private var k: CGFloat { max(bounds.width, 1) / 393 }
+    /// In a celebration Slo stands at the centre: the road moves under her, so the footprints end at her feet; for the
+    /// goal the flag stays beside her.
+    private var partyShift: CGFloat { !scene.party ? 0 : scene.partyAtFlag ? -84 : -65.5 }
     private var road: CGFloat { map?.strada_lunga ?? 1572 }
     private var rest: CGFloat { map?.slo_schermo_x ?? 131 }
     private var maxCamera: CGFloat { road + rest }
@@ -121,9 +126,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
         if old.party != new.party {
             comeBack?.cancel()
-            moveCamera(to: new.party && new.partyAtFlag ? at - 84 : at, time: 0.45)
+            moveCamera(to: at + partyShift, time: 0.45)
             scroll.isUserInteractionEnabled = !new.party
-            clouds.sublayers?.last?.isHidden = new.party
         }
     }
 
@@ -153,7 +157,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             slo.walking = false
             slo.asleep = scene.asleep
             at = end
-            if !away { camera = end }
+            if scene.party { camera = end + partyShift; glide = nil } else if !away { camera = end }
             settle()
             onArrive()
             return
@@ -225,11 +229,10 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         let now = link?.targetTimestamp ?? CACurrentMediaTime()
         var arrived = false
         if let walk {
-            let follows = !away && glide == nil && !scene.party
             let (x, done) = walk.value(now)
             at = x
             slo.walking = walk.steps(now)
-            if follows { camera = x }
+            if scene.party { camera = x + partyShift; glide = nil } else if !away, glide == nil { camera = x }
             if done { self.walk = nil; arrived = true }
         }
         if let glide {
@@ -248,8 +251,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     private func finishMoves() {
         link?.invalidate(); link = nil
-        if let walk { at = walk.to; self.walk = nil; camera = at; slo.walking = false; onArrive() }
-        glide = nil
+        if let walk { at = walk.to; self.walk = nil; camera = scene.party ? at + partyShift : at; slo.walking = false; onArrive() }
+        if let glide { camera = glide.to; self.glide = nil }
         settle()
     }
 
@@ -262,7 +265,10 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         far.position = CGPoint(x: -c * 0.25 * k, y: y)
         near.position = CGPoint(x: -c * 0.55 * k, y: y)
         front.position = CGPoint(x: -c * k, y: y)
-        clouds.position = CGPoint(x: scene.still ? 0 : -c * 0.06 * k, y: y)
+        for (i, group) in (clouds.sublayers ?? []).enumerated() where map?.cielo.nuvole.indices.contains(i) == true {
+            let f = scene.still ? 0 : map?.cielo.nuvole[i].f ?? 0
+            group.position = CGPoint(x: -(c * f).truncatingRemainder(dividingBy: Self.skyTurn) * k, y: 0)
+        }
         updatePrints()
         updatePennants()
         CATransaction.commit()
@@ -328,13 +334,12 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
         scroll.contentSize = CGSize(width: bounds.width + maxCamera * k, height: 1)
-        if let built, built.light == scene.light, built.stops == scene.stops, built.size == bounds.size {
+        if let built, built.light == scene.light, built.stops == scene.stops, built.size == bounds.size, built.sky == skyKey {
             meadow.frame = CGRect(x: 0, y: scene.feet + 80 * k, width: bounds.width, height: max(0, bounds.height - scene.feet - 80 * k))
-            placeSky()
             settle()
             return
         }
-        built = (scene.light, scene.stops, bounds.size)
+        built = (scene.light, scene.stops, bounds.size, skyKey)
         let light = scene.light, c = SloPalette.of(light)
         sky.frame = bounds
         sky.colors = [UIColor(c.skyTop).cgColor, UIColor(c.skyBottom).cgColor]
@@ -343,9 +348,6 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         meadow.frame = CGRect(x: 0, y: scene.feet + 80 * k, width: bounds.width, height: max(0, bounds.height - scene.feet - 80 * k))
         for l in [stars, clouds, far, near, front] { l.sublayers?.forEach { $0.removeFromSuperlayer() } }
         placeSky()
-        for (i, p) in [(60.0, -276.0), (300, -358), (215, -234)].enumerated() {
-            pieces("nuvola_\(i + 1)", x: p.0, y: p.1).forEach(clouds.addSublayer)
-        }
         pieces("colline_lontane").forEach(far.addSublayer)
         pieces("colline_vicine").forEach(near.addSublayer)
         pieces("primo_piano").forEach(front.addSublayer)
@@ -396,9 +398,27 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         settle()
     }
 
+    private var skyKey: CGFloat { scene.feet - scene.top }
+
     private func placeSky() {
         stars.sublayers?.forEach { $0.removeFromSuperlayer() }
-        moon.isHidden = scene.light != .night
+        moon.sublayers?.forEach { $0.removeFromSuperlayer() }
+        clouds.sublayers?.forEach { $0.removeFromSuperlayer() }
+        if let sky = map?.cielo {
+            // free sky, from 290 above the feet to the top bar
+            let free = max(40, (scene.feet - scene.top) / k - 290)
+            func height(_ p: WorldMap.InSky) -> CGFloat { scene.feet / k - 290 - p.q * free }
+            let light = scene.light == .day ? sky.sole_giorno : scene.light == .evening ? sky.sole_sera : sky.luna_notte
+            pieces(light.nome, x: light.x, y: height(light)).forEach(moon.addSublayer)
+            for cloud in sky.nuvole {
+                // the group follows the road, the drift inside it turns for ever: three copies always fill the screen
+                let group = CALayer(), drift = CALayer()
+                drift.name = "drift"
+                for turn in -1...1 { pieces(cloud.nome, x: cloud.x + CGFloat(turn) * Self.skyTurn, y: height(cloud)).forEach(drift.addSublayer) }
+                group.addSublayer(drift)
+                clouds.addSublayer(group)
+            }
+        }
         guard scene.light == .night else { return }
         var random = SeededRandom(seed: 4)
         for _ in 0..<26 {
@@ -408,10 +428,6 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             star.backgroundColor = SloPalette.star.cgColor
             star.opacity = .random(in: 0.4...1, using: &random)
             stars.addSublayer(star)
-        }
-        if let image = WorldArt.object("luna", .night) {
-            moon.contents = image.cgImage
-            moon.frame = CGRect(x: (342 - 24) * k, y: scene.feet - (381 + 24) * k, width: 48 * k, height: 48 * k)
         }
     }
 
@@ -464,6 +480,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
     }
 
+    /// Clouds that leave on one side come back from the other after this many points.
+    private static let skyTurn: CGFloat = 573
+
     private static let footprint: UIImage = UIGraphicsImageRenderer(size: CGSize(width: 18, height: 8)).image { r in
         let ctx = r.cgContext
         ctx.setFillColor(SloPalette.print.cgColor)
@@ -479,29 +498,28 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     private func stopLoops() {
         blades.removeAllAnimations()
-        (clouds.sublayers ?? []).forEach { $0.removeAllAnimations() }
+        (clouds.sublayers ?? []).forEach { $0.sublayers?.first?.removeAllAnimations() }
         (front.sublayers ?? []).forEach { $0.removeAnimation(forKey: "loop") }
     }
 
     /// iOS takes animations away in the background: they start again here.
     @objc private func refreshLoops() {
         stopLoops()
-        clouds.sublayers?.last?.isHidden = scene.party        // it would sit on Slo's head
         guard active, !scene.still, built != nil else { return }
         let spin = CABasicAnimation(keyPath: "transform.rotation.z")
         spin.byValue = 2 * Double.pi
         spin.duration = 14
         spin.repeatCount = .infinity
         blades.add(spin, forKey: "loop")
-        for (i, cloud) in (clouds.sublayers ?? []).enumerated() {
-            let w = cloud.bounds.width, start = -w, end = bounds.width * 1.3 + w
-            let drift = CABasicAnimation(keyPath: "position.x")
-            drift.fromValue = start
-            drift.toValue = end
-            drift.duration = (end - start) / ([11, 15, 8][i % 3] * k)
-            drift.timeOffset = drift.duration * (cloud.position.x - start) / (end - start)
+        for (i, group) in (clouds.sublayers ?? []).enumerated() {
+            guard let layer = group.sublayers?.first, let speed = map?.cielo.nuvole[i].deriva, speed > 0 else { continue }
+            let drift = CABasicAnimation(keyPath: "transform.translation.x")
+            drift.fromValue = 0
+            drift.toValue = Self.skyTurn * k
+            drift.duration = Self.skyTurn / speed
+            drift.timeOffset = CACurrentMediaTime().truncatingRemainder(dividingBy: drift.duration)     // goes on from where it was
             drift.repeatCount = .infinity
-            cloud.add(drift, forKey: "loop")
+            layer.add(drift, forKey: "loop")
         }
         for (i, l) in (front.sublayers ?? []).enumerated() where l.name != nil {
             let flag = l.name == "flag"

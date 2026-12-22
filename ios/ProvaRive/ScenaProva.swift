@@ -43,6 +43,8 @@ final class ScenaProva {
     private var ingressi: ViewModelInstance?
     private var ferma: Task<Void, Never>?
     private var inizioSchermata = 0.0
+    /// Restarts in order: one overtaken by a later one gives up.
+    private var turno = 0
 
     func carica() async {
         guard file == nil, errore == nil else { return }
@@ -67,6 +69,8 @@ final class ScenaProva {
     /// Starts the scene again from `schermata` (the state machine reads it only at the start). The file stays open.
     func parti(da schermata: Int) async {
         guard let file else { return }
+        turno += 1
+        let mio = turno
         do {
             let tavola = try await file.createArtboard(Self.macchina)
             let ingressi = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(tavola)))
@@ -74,10 +78,11 @@ final class ScenaProva {
             ingressi.setValue(of: BoolProperty(path: "notte"), to: notte)
             ingressi.setValue(of: BoolProperty(path: "interfaccia"), to: true)      // texts and buttons drawn in the file
             let macchina = try await tavola.createStateMachine(Self.macchina, binding: ingressi)
+            let nuova = try await Rive(file: file, artboard: tavola, stateMachine: macchina, fit: .cover(alignment: .center))
+            guard mio == turno, !Task.isCancelled else { return }
             self.ingressi = ingressi
             self.schermata = schermata
             inizioSchermata = CACurrentMediaTime()
-            let nuova = try await Rive(file: file, artboard: tavola, stateMachine: macchina, fit: .cover(alignment: .center))
             rive = nuova
             assesta()
         } catch {

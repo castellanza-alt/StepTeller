@@ -32,16 +32,17 @@ struct RiassuntoView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(t.alSecondo, specifier: "%.1f") fotogrammi al secondo").font(.system(size: 24, weight: .heavy))
                     .lineLimit(1).minimumScaleFactor(0.7)
-                Text("persi \(t.persi) su \(t.fotogrammi - 1 + t.persi) (\(t.percentualePersi, specifier: "%.1f")%) · peggiore \(t.peggiore, specifier: "%.0f") ms")
+                Text("persi \(t.persi) su \(t.dovuti) (\(t.percentualePersi, specifier: "%.1f")%) · peggiore \(t.peggiore, specifier: "%.0f") ms")
                     .font(.system(size: 15))
             }
             Grid(alignment: .trailing, horizontalSpacing: 12, verticalSpacing: 3) {
-                GridRow { Text("schermata").gridColumnAlignment(.leading); Text("al sec."); Text("persi"); Text("peggiore") }.bold()
+                GridRow { Text("scherm.").gridColumnAlignment(.leading); Text("al sec."); Text("persi"); Text("tardi"); Text("peggiore") }.bold()
                 ForEach(riassunto.righe) { r in
                     GridRow {
                         Text("\(r.schermata) \(r.notte ? "notte" : "giorno")")
                         Text("\(r.dati.alSecondo, specifier: "%.1f")")
                         Text("\(r.dati.persi)")
+                        Text("\(r.dati.tardi)")
                         Text("\(r.dati.peggiore, specifier: "%.0f") ms")
                     }
                 }

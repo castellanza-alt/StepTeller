@@ -10,9 +10,11 @@ struct ProvaRiveView: View {
     @State private var misura = Misuratore()
     @State private var letture = Letture()
     @State private var giro: Giro?
+    @State private var partenza = Date.distantPast
     @State private var riassunto: Riassunto?
     @State private var comandi = true
-    @State private var passa = false
+    /// What a tap started (next screen, restart): only one at a time, and none during a lap.
+    @State private var manuale: Task<Void, Never>?
     @State private var lavoro: Task<Void, Never>?
     @Environment(\.accessibilityReduceMotion) private var riduci
     @Environment(\.scenePhase) private var fase
@@ -63,15 +65,17 @@ struct ProvaRiveView: View {
             }
         }
         .onChange(of: riduci) { _, ora in
+            fermaGiro()             // a lap over a still scene would look perfect
             scena.ridotta = ora
             riprova(da: scena.schermata)
         }
         .onChange(of: fase) { _, ora in
             // in the background nothing is drawn: a measure across it would be false
-            if ora != .active { if giro != nil { fermaGiro() }; misura.ferma() } else if giro == nil, !riduci { misura.nuovoTratto() }
+            if ora != .active { fermaGiro(); misura.ferma() } else if giro == nil, !riduci { misura.nuovoTratto() }
         }
         .onDisappear {
             lavoro?.cancel()
+            manuale?.cancel()
             UIApplication.shared.isIdleTimerDisabled = false
         }
     }
@@ -118,7 +122,8 @@ struct ProvaRiveView: View {
 
     @ViewBuilder private var barra: some View {
         if giro != nil {
-            tasto("Ferma il giro") { fermaGiro() }
+            // it comes up under the finger: a double tap on «Giro di prova» must not stop what it started
+            tasto("Ferma il giro") { if Date().timeIntervalSince(partenza) > 2 { fermaGiro() } }
         } else if !comandi {
             tasto("Comandi") { comandi = true }
         } else {
@@ -156,22 +161,28 @@ struct ProvaRiveView: View {
             .background(forte ? Color.red : Color.white.opacity(0.22), in: RoundedRectangle(cornerRadius: 10))
     }
 
-    private func riprova(da schermata: Int) { Task { await riparti(da: schermata) } }
+    private func riprova(da schermata: Int) {
+        manuale?.cancel()
+        manuale = Task { await riparti(da: schermata) }
+    }
 
-    /// Starts from a screen; the restart itself is not measured.
-    private func riparti(da schermata: Int) async {
+    /// Starts from a screen. The restart itself is not measured: the last frames of the scene before and the first of the
+    /// new one are left out (0.3 s). False if meanwhile something else took over.
+    @discardableResult
+    private func riparti(da schermata: Int) async -> Bool {
         misura.ferma()
         await scena.parti(da: schermata)
+        try? await Task.sleep(for: .milliseconds(300))
+        guard !Task.isCancelled else { return false }
         if !riduci { misura.nuovoTratto() }
+        return true
     }
 
     private func passaAvanti() {
-        guard !passa else { return }
-        passa = true
-        Task {
+        manuale?.cancel()
+        manuale = Task {
             await scena.avanti()
-            if !riduci { misura.nuovoTratto() }
-            passa = false
+            if !riduci, !Task.isCancelled { misura.nuovoTratto() }
         }
     }
 
@@ -181,35 +192,37 @@ struct ProvaRiveView: View {
     /// reactions on the fifth: about 90 seconds, then the summary.
     private func avviaGiro() {
         guard giro == nil, !riduci else { return }
+        partenza = Date()
+        giro = Giro()               // at once: a second tap must not start another
+        manuale?.cancel()
         riassunto = nil
         letture.massima = 0
         let caldoPrima = Telefono.calore
         lavoro = Task {
             var righe: [Riassunto.Riga] = []
             for notte in [false, true] {
+                giro = Giro(notte: notte, schermata: 1)
                 misura.ferma()
                 scena.notte = notte
-                await scena.parti(da: 1)
-                misura.nuovoTratto()
+                guard await riparti(da: 1) else { return }
                 for n in 1...7 {
-                    giro = Giro(notte: notte, schermata: n)
-                    if n > 1 { await scena.avanti() }
-                    let durata = ScenaProva.durate[n - 1]
-                    if n == 5 {
-                        // at the moments of the video: cheers after 1.75 s, nods after 3.35 s
-                        try? await Task.sleep(for: .seconds(1.75))
-                        if !Task.isCancelled { scena.esulta() }
-                        try? await Task.sleep(for: .seconds(1.6))
-                        if !Task.isCancelled { scena.annuisce() }
-                        try? await Task.sleep(for: .seconds(durata - 3.35))
-                    } else {
-                        try? await Task.sleep(for: .seconds(durata))
+                    if n > 1 {
+                        await scena.avanti()
+                        if Task.isCancelled { return }
+                        righe.append(.init(schermata: n - 1, notte: notte, dati: misura.nuovoTratto()))
                     }
-                    if Task.isCancelled { return }
-                    righe.append(.init(schermata: n, notte: notte, dati: misura.nuovoTratto()))
+                    giro = Giro(notte: notte, schermata: n)
+                    // at the moments of the video: on the fifth she cheers after 1.75 s and nods after 3.35 s
+                    let pause = n == 5 ? [1.75, 1.6, ScenaProva.durate[4] - 3.35] : [ScenaProva.durate[n - 1]]
+                    for (i, pausa) in pause.enumerated() {
+                        try? await Task.sleep(for: .seconds(pausa))
+                        if Task.isCancelled { return }
+                        if n == 5, i == 0 { scena.esulta() }
+                        if n == 5, i == 1 { scena.annuisce() }
+                    }
                 }
+                righe.append(.init(schermata: 7, notte: notte, dati: misura.ferma()))
             }
-            misura.ferma()
             giro = nil
             riassunto = Riassunto(righe: righe, memoriaPrima: scena.memoriaPrima, memoria: Telefono.memoria,
                                   massima: max(letture.massima, Telefono.memoria), apertura: scena.apertura,
@@ -219,9 +232,11 @@ struct ProvaRiveView: View {
     }
 
     private func fermaGiro() {
+        guard giro != nil else { return }
         lavoro?.cancel()
         giro = nil
-        misura.nuovoTratto()
+        misura.ferma()
+        if !riduci { misura.nuovoTratto() }
     }
 }
 

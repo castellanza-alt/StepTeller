@@ -107,6 +107,10 @@ jobs:
               || { echo "::error::Build $caso fallita; errori:"; grep -E "error:" "build-$caso.log" | sort -u | head -30; exit 1; }
             du -sk "build/$caso/Build/Products/Release-iphoneos/StepTeller.app"
           done
+          prova=build/prova/Build/Products/Release-iphoneos/StepTeller.app
+          if [ ! -e "$prova/primo-avvio.riv" ] || [ ! -e "$prova/Frameworks/RiveRuntime.framework" ]; then
+            echo "::error::La build di prova non contiene la prova Rive"; exit 1
+          fi
           app=build/normale/Build/Products/Release-iphoneos/StepTeller.app
           if [ -e "$app/primo-avvio.riv" ] || [ -e "$app/Frameworks/RiveRuntime.framework" ] \
              || [ "$(strings -a "$app/StepTeller" | grep -c "ProvaRive" || true)" != 0 ]; then

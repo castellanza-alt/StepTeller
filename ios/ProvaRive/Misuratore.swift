@@ -17,12 +17,13 @@ final class Misuratore: @unchecked Sendable {
 
     // MARK: reading (main thread)
 
-    /// Starts a new stretch and gives back the one just ended.
+    /// Starts a new stretch and gives back the one just ended. If it was already counting, there is no hole between the
+    /// two: a stutter while the screen changes is counted (in the new one).
     @discardableResult
     func nuovoTratto() -> Statistiche {
         lucchetto.withLock {
             let finito = tratto
-            tratto = Statistiche()
+            tratto = inCorso ? Statistiche(dopo: finito) : Statistiche()
             inCorso = true
             return finito
         }
@@ -32,7 +33,8 @@ final class Misuratore: @unchecked Sendable {
     @discardableResult
     func ferma() -> Statistiche {
         lucchetto.withLock {
-            let finito = tratto
+            var finito = tratto
+            if inCorso { finito.chiudi(CACurrentMediaTime()) }
             tratto = Statistiche()
             recenti = []
             inCorso = false

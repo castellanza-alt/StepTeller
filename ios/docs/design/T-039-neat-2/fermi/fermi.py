@@ -1,7 +1,7 @@
 """Fermi della 2.0 (T-039): un'immagine per schermata, con le misure e i colori di ../../T-039-neat-2.md.
 Uso: python fermi.py [nome ...]     PNG a 2x in /Volumes/SSD/Temp/NEAT/t039/fermi/
 Il mondo viene dalle strisce di D2 (t039/mondo); Slo da slo_ferma.py."""
-import os, shutil, subprocess, sys, tempfile
+import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
@@ -178,6 +178,7 @@ def coriandoli(t, n=60, seme=3, y1=.62):
 def festa(luce, posa, titolo, righe, bott, sopra="", cori=True):
     t = BASE
     h = mondo(t, luce, 1 if cori == 1 else .5, (.25, .5, .75), guarda=-84 if cori == 1 else 0)
+    h = re.sub(r'<img class="a" src="[^"]*nuvola_3[^>]*>', '', h)      # dietro la testa di Slo sembrava un cappello
     if cori:
         h += coriandoli(t, 60 if cori == 1 else 34)
     h += slo(t, posa, luce, 196.5, sc=1.25) + sopra

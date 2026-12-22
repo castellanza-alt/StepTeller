@@ -20,7 +20,7 @@ SCURA = {"giorno": (96, 104, 62), "sera": (92, 66, 66), "notte": (10, 14, 40)}
 PIENI = ("primo_piano", "strada_giorni")
 
 
-def pulisci(a, soglia=42):
+def pulisci(a, soglia=75):
     """Via i trattini neri sperduti (Freestyle ne lascia qualcuno dentro le chiome)."""
     nero = (a[..., 3] > 60) & (a[..., :3].max(-1) < 90)
     lab, n = label(nero, np.ones((3, 3)))
@@ -50,7 +50,8 @@ def uno(q):
     l, n, s = q
     a = np.asarray(Image.open(os.path.join(G, l, s["file"])).convert("RGBA")).copy()
     if n not in ("jolly", "regalo"):
-        a = pulisci(a, 10 ** 6 if False else 42)
+        alto = int((560 - s["y"]) * PX) if n == "primo_piano" else a.shape[0]      # dalle chiome in su; i sassi no
+        a[:alto] = pulisci(a[:alto].copy(), 75 if n == "primo_piano" else 20)
     im = Image.fromarray(a)
     if n in OMBRA:
         rx, ry, prof = OMBRA[n]
@@ -88,6 +89,33 @@ def uno(q):
     return l, n, dict(y=round(s["y"] + y0 / PX - Y_P, 2), h=im.height / PX, parallasse=s["f"], pezzi=pezzi), fondo, im.width * im.height * 4
 
 
+PASSO_ORME = 41.8                     # punti: due cicli di passo di Slo (20,9 l'uno): quattro orme per pezzo
+
+
+def orme(l):
+    """Pezzo di strada con le orme rosse, che si ripete ogni PASSO_ORME punti: una zampa di qua, una di la'."""
+    K = 8
+    w, h = int(round(PASSO_ORME * PX * K)), 26 * PX * K
+    t = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(t)
+    u = PX * K
+    def ell(cx, cy, rx, ry):
+        for dx in (-w, 0, w):
+            d.ellipse((cx * u - rx * u + dx, (cy - ry) * u, cx * u + rx * u + dx, (cy + ry) * u), fill=255)
+    for i in range(4):
+        cx, cy = PASSO_ORME * (i + 0.5) / 4, 8.2 if i % 2 else 17.8
+        ell(cx - 0.8, cy, 2.7, 1.75)
+        for dx, dy in ((2.7, -1.75), (3.5, 0), (2.7, 1.75)):
+            ell(cx + dx, cy + dy, 0.95, 0.66)
+    t = t.resize((w // K, h // K), Image.LANCZOS)
+    c = {"giorno": (214, 52, 44), "sera": (196, 44, 40), "notte": (150, 30, 44)}[l]
+    im = Image.new("RGBA", t.size, c + (0,))
+    im.putalpha(t.point(lambda v: int(v * 0.8)))
+    f = "%s/orme.webp" % l
+    im.save(os.path.join(OUT, f), "WEBP", quality=95, method=6, exact=True)
+    return dict(y=-14.0, h=t.height / PX, parallasse=1.0, passo=t.width / PX, pezzi=[dict(file=f, x=0, w=t.width / PX)])
+
+
 if __name__ == "__main__":
     grezzi = {l: json.load(open(os.path.join(G, l, "grezzi.json"))) for l in LUCI}
     L = [(l, n, s) for l in LUCI for n, s in grezzi[l]["strati"].items()]
@@ -111,7 +139,15 @@ if __name__ == "__main__":
                 J["prato_sotto"][l] = fondo
             if n not in ("jolly", "regalo", "casa", "sasso", "strada_giorni"):
                 mem[l] += m
+    for l in LUCI:
+        J["luci"][l]["orme"] = orme(l)
     mx, my = grezzi[LUCI[0]]["mulino"]
+    for l in LUCI:                                # le pale gia' al loro posto, come tutto il resto
+        d = J["luci"][l]["pale"]
+        d["y"] = round(d["y"] + my - Y_P - 14, 2)
+        for q in d["pezzi"]:
+            q["x"] += mx
+    J["oggetti_da_spostare"] = "panchina, fontana, ponte, gagliardetti, asta, bandiera: x misurata dal loro centro o asta, sommare la posizione (oggetto_dx, gagliardetto_dx, bandierina_x). Tutto il resto e' gia' in coordinate del mondo."
     J["mulino"] = {"x": mx, "y": round(my - Y_P, 1), "nota": "le pale girano attorno a questo punto: 1 giro in 14 s"}
     for n in grezzi[LUCI[0]]["strati"]:
         if n.startswith("fiori"):

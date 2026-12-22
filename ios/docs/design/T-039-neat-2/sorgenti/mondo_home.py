@@ -9,7 +9,7 @@ import os, random
 QUI = os.path.dirname(os.path.abspath(__file__))
 SRC = open(os.path.join(QUI, "../../T-037-primo-avvio/animato/mondo.py")).read()
 _a, _r = SRC.split("# ---------------------------------------------------------------- oggetti\n")
-exec(_a)
+exec(_a.replace("vertices=40)", "vertices=40 if smusso else 96)"))   # tondi lisci: con 40 lati e lo smusso la linea resta pulita
 TESSERE = []
 SOLO = ARGS[2].split(",") if len(ARGS) > 2 else None
 X0, X1 = -140, 2166                                  # quanto e' lungo il primo piano
@@ -165,10 +165,10 @@ fy = 135
 cilindro(FON, mat(CREMA), (0, fy, 9), 46, 20, smusso=5)
 cilindro(FON, rosso(), (0, fy, 21), 48, 7, smusso=3)
 cilindro(FON, ACQUA, (0, fy, 23.5), 40, 4, smusso=1)
-cilindro(FON, mat(CREMA2), (0, fy, 40), 7, 40, smusso=2)
+cilindro(FON, mat(CREMA2), (0, fy, 40), 7, 40)
 cilindro(FON, rosso(), (0, fy, 60), 24, 8, smusso=3.5)
 cilindro(FON, ACQUA, (0, fy, 63.5), 19, 3, smusso=1)
-cilindro(FON, mat(CREMA2), (0, fy, 70), 4.5, 16, smusso=1.5)
+cilindro(FON, mat(CREMA2), (0, fy, 70), 4.5, 16)
 sfera(FON, rosso(), (0, fy, 82), 7, 32)
 GETTO = mat("D9EEF6", bordo=0.12, ombra="B4C8D4")
 for a in (-1, -0.45, 0.45, 1):

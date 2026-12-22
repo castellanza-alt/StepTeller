@@ -18,7 +18,7 @@ def strati(t, luce, p, prese, guarda=0.0):
     h = '<div class="a" style="left:0;right:0;top:%.1fpx;bottom:0;background:%s"></div>' % (y + 80 * k, J["prato_sotto"][luce])
     for i, (x, dy) in enumerate(((60, -276), (300, -358), (215, -234))):
         h += pezzo(luce, "nuvola_%d" % (i + 1), x * k, y + dy * k, k)
-    h += P("colline_lontane", f=.25) + P("colline_vicine", f=.55) + P("primo_piano") + P("pale", J["mulino"]["x"], dy=J["mulino"]["y"])
+    h += P("colline_lontane", f=.25) + P("colline_vicine", f=.55) + P("primo_piano") + P("pale")
     for q, x, n in zip((.25, .5, .75), J["tappe"]["3"], J["oggetti_tappe"]["3"]):
         h += P(n, x + J["oggetto_dx"]) + P("gagliardetto_rosso" if q in prese else "gagliardetto_bianco", x + J["gagliardetto_dx"])
     h += P("asta", J["bandierina_x"]) + P("bandiera", J["bandierina_x"])

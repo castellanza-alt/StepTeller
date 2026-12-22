@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **22/12/2026**, T-037, primo giro: sette schermate ferme del primo avvio con Slo, viste in chat. «Mi piace
+  moltissimo. Ma sia chiaro: tutto da fare con lo stile di Slo e tutto animato. Deve essere come un cartone animato
+  fluidissimo (60 fps). Ok?» Sui singoli testi, chiesti a parte, non ha detto nulla. → D-058, T-037 secondo giro
 - **22/12/2026**, primo avvio: William manda dieci fotogrammi di un video sul primo avvio di Gentler Streak. «Molto
   bello e da replicare.» All'analisi del Director (struttura sì, grafica no, sette schermate): «Noi abbiamo il nostro
   di personaggio, quindi direi di usare Slo. E poi chiaramente prima di questo deve chiedere nome e genere, così sa se

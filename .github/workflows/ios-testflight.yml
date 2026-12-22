@@ -123,10 +123,16 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive -archivePath build/StepTeller.xcarchive -exportPath build/TestFlight \
-            -exportOptionsPlist build/ExportOptions.plist -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          # Apple a volte risponde male alla richiesta dei profili (23/12/2026): tre tentativi, il Mac è già occupato.
+          for giro in 1 2 3; do
+            rm -rf build/TestFlight
+            xcodebuild -exportArchive -archivePath build/StepTeller.xcarchive -exportPath build/TestFlight \
+              -exportOptionsPlist build/ExportOptions.plist -allowProvisioningUpdates \
+              -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+              -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" && exit 0
+            echo "::warning::Esportazione non riuscita, tentativo $giro di 3"; sleep 60
+          done
+          echo "::error::Esportazione non riuscita dopo tre tentativi"; exit 1
       - name: Carica su App Store Connect
         working-directory: ${{ runner.temp }}
         env:

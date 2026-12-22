@@ -128,6 +128,7 @@ struct SloWords: View {
         SloLine(id: "", marked: marked).runs.reduce(Text("")) { text, run in
             text + Text(run.text).foregroundColor(run.red ? c.redText : c.ink)
         }
+        .accessibilityLabel(SloLine(id: "", marked: marked).plain.replacingOccurrences(of: "\n", with: " "))
     }
 }
 

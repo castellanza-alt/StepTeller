@@ -25,7 +25,7 @@ struct SplashView: View {
                     Image(uiImage: tile).resizable().scaledToFit().frame(width: 100 * k)
                         .rotationEffect(.degrees(gone ? 24 : 0))
                         .position(x: [66, 152.5, 239, 325.5][i] * k + (gone && !still ? geo.size.width * 1.3 : 0),
-                                  y: y - (gone && !still ? 60 : 0) - (fallen[i] || still ? 0 : H * 0.75))
+                                  y: y - (gone && !still ? 60 : 0) - (fallen[i] || still ? 0 : y + geo.safeAreaInsets.top + 110 * k))
                         .opacity(still ? (fallen[i] && !gone ? 1 : 0) : 1)
                 }
             }

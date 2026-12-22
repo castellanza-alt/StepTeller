@@ -38,7 +38,7 @@ enum Onboarding {
             case .replay: [1, 2, 3, 7]
             }
         }
-        var dashes: Int { self == .new ? 7 : 5 }
-        func dash(_ screen: Int) -> Int { (self == .new ? [1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 7]).firstIndex(of: screen).map { $0 + 1 } ?? 1 }
+        var dashes: Int { screens.count }
+        func dash(_ screen: Int) -> Int { (screens.firstIndex(of: screen) ?? 0) + 1 }
     }
 }

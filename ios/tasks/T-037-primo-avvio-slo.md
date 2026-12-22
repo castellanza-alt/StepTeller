@@ -47,3 +47,39 @@ Commit e push del ramo, PR in bozza, Esito onesto qui sotto.
 disco interno; nessun processo lasciato acceso.
 
 ## Esito
+### Esito (22/12/2026, Designer)
+Sette schermate ferme del primo avvio, con Slo che parla e la strada della Home ferma sotto. Nessuna animazione,
+nessun codice dell'app, nessuna spesa.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t037/`)
+- `primo-avvio-tutte.png`: tutte in fila. Sopra le sette di giorno; sotto 1, 3 e 7 di notte, la 5 senza dati di
+  Salute e una prova con nome e testi lunghi.
+- Un PNG per schermata (1179 × 2556, iPhone): `1-nome`, `2-genere`, `3-strada`, `4-salute`, `5-obiettivo`,
+  `5-obiettivo-senza-dati`, `6-promemoria`, `7-si-parte`, le tre `-notte` e `2-genere-prova-lunghi`.
+
+**Come è fatto**
+- Struttura di Gentler Streak: Slo parla in prima persona in alto, un'idea per schermata, un bottone rosso grande in
+  basso. Sotto c'è sempre la stessa scena: la strada della Home con la casa, Slo davanti. Cambiano il testo e la posa.
+- La 3 spiega la strada con due note scritte a mano: la tappa e la bandierina, cioè l'obiettivo.
+- **Salute (4):** un bottone solo, «Va bene», e una nota scritta a mano: poi te lo chiede l'iPhone. Nessuna imitazione
+  della schermata di sistema.
+- **Obiettivo (5):** con i dati c'è la media vera e la proposta un po' più alta. Senza dati si sceglie e basta, con
+  tre scelte rapide, e non si dice che il permesso manca.
+- **Promemoria (6):** ora modificabile, una notifica d'esempio firmata Slo, «No, grazie» sotto.
+- **Testi:** neutri fino alla scelta del genere. Dopo, nell'esempio con Marta al femminile, «Pronta, Marta?» (7); per
+  «senza genere» la 7 direbbe «Si parte, Marta?». La pagina «Voce» non c'è. I testi sono da approvare da William.
+- **Prova testi lunghi:** con «Maria Vittoria» e frasi più lunghe del 40% nella 2, tutto sta in pagina, senza tagli.
+
+**Cosa non regge o manca**
+- **Espressioni:** Slo ha tre pose (ferma, saluta, braccio alzato), prese dalla scena Rive dell'ottavo giro di T-036
+  senza ridisegnarla. **La bocca è sempre la stessa**, il sorriso chiuso dell'immagine di William: bocca aperta e
+  «felice» non le ho fatte, perché andrebbero dipinte sopra l'immagine e non verrebbero all'altezza. Le pose «saluta» e
+  «braccio alzato» si somigliano.
+- Slo è sempre di tre quarti, ferma: non c'è una posa di lato che cammina (il passo di Rive, ripreso fermo, porta con
+  sé i segni del terreno).
+- Di notte Slo è solo un po' più scura: non c'è una versione dipinta per la notte.
+- La tastiera della 1 e la notifica della 6 sono disegnate da me, simili a quelle di iOS ma non uguali.
+
+**Sorgenti** in `docs/design/T-037-primo-avvio/`: `build_avvio.py` (scrive `schermate/*.html`; usa la strada di
+`../T-036-concetto/build_strada.py`), `scatta.sh` (Chrome senza finestra), `asset/slo-*.png` (le tre pose). I
+fotogrammi di Gentler Streak li ho solo guardati: non sono nel repo. Nessun processo acceso.

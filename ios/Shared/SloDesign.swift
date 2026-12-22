@@ -4,14 +4,6 @@ import StepTellerCore
 // Slo's style (T-039, `docs/design/T-039-neat-2.md` §2–§4), shared by app and widget: the colours of the three lights,
 // the rounded type, the paper, the red gloss. No colour is written by hand in the views.
 
-/// Light of the world, by the real hour: day from 6:30, evening from 18:00, night from 20:30.
-enum SloLight: String, CaseIterable {
-    case day = "giorno", evening = "sera", night = "notte"
-
-    /// Value of the Rive input `luce`.
-    var number: Int { self == .day ? 0 : self == .evening ? 1 : 2 }
-}
-
 /// Choice in Settings.
 enum ThemeMode: String, CaseIterable, Identifiable {
     case system, day, night, clock
@@ -28,16 +20,11 @@ enum ThemeMode: String, CaseIterable, Identifiable {
         }
     }
 
-    /// «System» follows the hour outside; «Day» is never night, «Night» always; «Clock» is day from 7 to 19.
-    func light(now: Date, calendar: Calendar = .current) -> SloLight {
-        let t = calendar.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
-        let evening = m >= 18 * 60 && m < 20 * 60 + 30
-        switch self {
-        case .system: return evening ? .evening : m >= 6 * 60 + 30 && m < 18 * 60 ? .day : .night
-        case .day: return evening ? .evening : .day
-        case .night: return .night
-        case .clock: return m < 7 * 60 || m >= 19 * 60 ? .night : evening ? .evening : .day
-        }
+    /// The rule is the core's (`SloLight.of`).
+    func light(now: Date, phoneIsDark: Bool, calendar: Calendar = .current) -> SloLight {
+        let t = calendar.dateComponents([.hour, .minute], from: now)
+        let theme: SloTheme = switch self { case .system: .system; case .day: .day; case .night: .night; case .clock: .clock }
+        return .of(theme, minuteOfDay: (t.hour ?? 0) * 60 + (t.minute ?? 0), phoneIsDark: phoneIsDark)
     }
 }
 

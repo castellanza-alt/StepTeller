@@ -259,6 +259,14 @@ final class StepsStore {
         await flushSync()
         dayTask?.cancel()
         dayTask = nil
+        #if DEBUG
+        // `-stepteller.debugNextDay 1`: leaving the app, what it knows becomes yesterday's (the app wakes up tomorrow)
+        if defaults.bool(forKey: "stepteller.debugNextDay"), lastUpdate != nil {
+            let yesterday = Date().addingTimeInterval(-86_400)
+            state.applyHealth(steps, at: yesterday)
+            defaults.set(DayKey.of(yesterday, calendar: .current) + ":\(steps)", forKey: Keys.walked)
+        }
+        #endif
     }
 
     // MARK: coalesced updates
@@ -313,7 +321,8 @@ final class StepsStore {
         // Phone locked (background delivery): Health is encrypted and the read fails. That is not «0 steps»:
         // nothing changes, otherwise tonight's reminder would come back with the whole goal still to walk.
         if value == nil, !UIApplication.shared.isProtectedDataAvailable { return }
-        state.applyHealth(value, at: Date())
+        // Health silent with a count already read today: that count stays on screen
+        state.applyHealth(value ?? knownStepsToday().flatMap { $0 > 0 ? $0 : nil }, at: Date())
         if let value {
             // copy for the widget with the phone locked; the widget reloads only if the number changed
             if SharedStore.cachedStepsToday(now: now) != value {

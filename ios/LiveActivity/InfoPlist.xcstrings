@@ -32,7 +32,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il widget legge i tuoi passi di oggi da Salute per mostrarli e per stimare i minuti a piedi che mancano. Non scrive nulla e non invia dati fuori dal telefono."
+            "value" : "NEAT legge i tuoi passi e i tuoi allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano. Non scrive nulla e non invia dati fuori dal telefono."
           }
         },
         "ja" : {

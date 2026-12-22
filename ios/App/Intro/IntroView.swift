@@ -41,9 +41,12 @@ struct IntroView: View {
             let k = max(full.width / 393, full.height / 852)
             ZStack(alignment: .topLeading) {
                 c.sky
-                // under the scene when it rises for the keyboard
-                c.meadow.frame(height: 80 * k).frame(maxHeight: .infinity, alignment: .bottom)
                 stage(k: k, full: full)
+                // asking the name, the scene is drawn higher (room for the keyboard) and shows its own sky under the
+                // meadow; the scene has day and night only, in the evening its meadow is the day's
+                (c.isNight ? SloPalette.night : .day).meadow
+                    .frame(height: max(0, full.height / 2 - 256 * k)).frame(maxHeight: .infinity, alignment: .bottom)
+                    .opacity(screen <= 1 && !scene.failed ? 1 : 0).allowsHitTesting(false).accessibilityHidden(true)
                 ui(Frame(k: k, size: full, top: geo.safeAreaInsets.top, bottom: geo.safeAreaInsets.bottom))
             }
             .frame(width: full.width, height: full.height)

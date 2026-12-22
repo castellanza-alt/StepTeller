@@ -184,12 +184,15 @@ struct HomeView: View {
     private var topBar: some View {
         let s = store.history.streak
         return HStack(spacing: 8) {
+            // without Health the streak is not known: no «0 days»
+            if !store.lacksData {
             Plate(text: type.isAccessibilitySize ? "\(s.streak)" : SloVoice.days(s.streak)) { WorldObject(name: "gagliardetto_rosso", height: 22) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Serie: \(SloVoice.days(s.streak)) di fila").accessibilitySortPriority(6)
-            Plate(text: type.isAccessibilitySize ? "\(s.jolly)" : "Jolly \(s.jolly)") { WorldObject(name: "jolly", height: 22) }
+            Plate(text: type.isAccessibilitySize ? "\(s.jolly)" : "Jolly \(s.jolly)") { WorldObject(name: "jolly", height: 22, light: c.isNight ? .day : nil) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Jolly pronti: \(s.jolly)").accessibilitySortPriority(5)
+            }
             Spacer(minLength: 0)
             RoundButton(drawing: .bars, label: "Storico", action: onHistory).accessibilitySortPriority(4)
             RoundButton(drawing: .sliders, label: "Impostazioni", action: onSettings).accessibilitySortPriority(3)

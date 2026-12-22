@@ -24,6 +24,8 @@ struct RootView: View {
     @AppStorage(Onboarding.doneKey) private var onboardingDone = false
     @AppStorage(Onboarding.sloKey) private var sloMet = false
     @State private var replaying = false
+    /// The introduction is over: the Home is already under it, drawn, while it fades.
+    @State private var leavingIntro = false
     @State private var splash = SplashView.atLaunch()
     @State private var splashCovers = true
     @State private var remote = WorldRemote()
@@ -75,14 +77,15 @@ struct RootView: View {
 
     var body: some View {
         TimelineView(.everyMinute) { _ in
-            let light = Self.debugLight ?? themeMode.light(now: AppClock.now())
+            let light = Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark)
             let palette = SloPalette.of(light)
             ZStack {
                 palette.sky.ignoresSafeArea()
                 if let introPath {
-                    IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity)
-                } else {
-                    HomeView(covered: page != nil || party != nil || splash, party: party, splash: splash && splashCovers, remote: remote,
+                    IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity).zIndex(4)
+                }
+                if introPath == nil || leavingIntro {
+                    HomeView(covered: page != nil || party != nil || splash || leavingIntro, party: party, splash: splash && splashCovers, remote: remote,
                              onHistory: { show(.history) }, onSettings: { show(.settings) })
                         .accessibilityHidden(page != nil || party != nil || splash)
                     if let party {
@@ -145,6 +148,9 @@ struct RootView: View {
         .onChange(of: page) { _, now in if now == nil { celebrateIfNeeded() } }
     }
 
+    /// The phone's own appearance: the app's window follows Slo's light instead.
+    private static var phoneIsDark: Bool { UIScreen.main.traitCollection.userInterfaceStyle == .dark }
+
     /// Debug only: `-stepteller.debugLight giorno|sera|notte`.
     private static var debugLight: SloLight? {
         #if DEBUG
@@ -165,13 +171,20 @@ struct RootView: View {
     }
 
     private func introDone() {
-        withAnimation(.easeInOut(duration: 0.35)) {
-            onboardingDone = true
-            sloMet = true
-            replaying = false
+        guard !leavingIntro else { return }
+        leavingIntro = true
+        Task {
+            // time to draw the first frame of the road: the two scenes blend, no empty sky in between
+            try? await Task.sleep(for: .seconds(0.25))
+            withAnimation(.easeInOut(duration: 0.45)) {
+                onboardingDone = true
+                sloMet = true
+                replaying = false
+            }
+            activeSince = Date()
+            leavingIntro = false
+            OldVoice.retireIcon()
         }
-        activeSince = Date()
-        OldVoice.retireIcon()
     }
 }
 
@@ -217,7 +230,7 @@ extension RootView {
         else { return }
         if !afterPopups {
             // a history reread since the app came up, and the Jolly pop-ups of this reading come first
-            guard let history = store.history.refreshedAt, history >= activeSince,
+            guard store.history.eventsReady, let history = store.history.refreshedAt, history >= activeSince,
                   let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
             else { return }
         }

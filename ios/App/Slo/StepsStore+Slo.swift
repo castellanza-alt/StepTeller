@@ -27,6 +27,7 @@ extension StepsStore {
     }
 
     func isSloAsleep(now: Date = AppClock.now()) -> Bool {
+        guard !lacksData else { return false }          // she is asking for something: awake at any hour
         let t = Calendar.current.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
         // with the flag taken she goes to bed as it gets dark
         return SloDay.isNight(minuteOfDay: m) || (plan.isDone && m >= 20 * 60 + 30)

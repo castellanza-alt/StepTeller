@@ -92,9 +92,16 @@ final class HistoryStore {
         if minInterval > 0, let last = lastRefresh, Date().timeIntervalSince(last) < minInterval { return }
         lastRefresh = Date()
         let result = await provider.dailyRecords(until: Date())
-        records = result
         eventsReady = !result.isEmpty
-        showsCachedStreak = false
+        if result.isEmpty {
+            // no answer is not «no steps»: the streak known stays as it is, on screen and in the widget, not counted again
+            // on old days (a false Jolly spent); and the next read does not wait
+            showsCachedStreak = true
+            lastRefresh = nil
+        } else {
+            records = result
+            showsCachedStreak = false
+        }
         recompute()
         refreshedAt = Date()
     }

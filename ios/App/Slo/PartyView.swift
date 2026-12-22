@@ -61,7 +61,8 @@ struct PartyView: View {
     private func card(_ short: Bool) -> some View {
         VStack(spacing: 10) {
             if case .jolly(let j) = item {
-                WorldObject(name: j.kind == .gift ? "regalo" : "jolly", height: short ? 56 : 76)
+                WorldObject(name: j.kind == .gift ? "regalo" : "jolly", height: short ? 56 : 76,
+                            light: c.isNight && j.kind != .gift ? .day : nil)
             }
             Text(title).slo(32, .heavy, relativeTo: .largeTitle).foregroundStyle(c.ink)
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($reading)

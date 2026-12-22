@@ -354,7 +354,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
         blades.sublayers?.forEach { $0.removeFromSuperlayer() }
         blades.position = CGPoint(x: map.mulino.x * k, y: map.mulino.y * k)
-        pieces("pale").forEach(blades.addSublayer)
+        // the blades turn round the hub: their pieces are placed from there, not from the start of the road
+        pieces("pale", x: -map.mulino.x, y: -map.mulino.y).forEach(blades.addSublayer)
         front.addSublayer(blades)
 
         pennants = []

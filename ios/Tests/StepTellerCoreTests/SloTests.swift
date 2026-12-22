@@ -109,4 +109,14 @@ final class SloTests: XCTestCase {
                        "La serie di 22 giorni è salva. Te ne restano 2.")
         XCTAssertEqual(SloVoice.cleanName("  Ma*rta\n "), "Marta")
     }
+
+    func testLight() {
+        func light(_ t: SloTheme, _ h: Int, _ m: Int = 0, dark: Bool = false) -> SloLight { .of(t, minuteOfDay: h * 60 + m, phoneIsDark: dark) }
+        XCTAssertEqual([light(.system, 6, 29), light(.system, 6, 30), light(.system, 17, 59)], [.night, .day, .day])
+        XCTAssertEqual([light(.system, 18), light(.system, 20, 29), light(.system, 20, 30)], [.evening, .evening, .night])
+        XCTAssertEqual([light(.system, 12, dark: true), light(.day, 12, dark: true), light(.clock, 12, dark: true)], [.night, .day, .day])
+        XCTAssertEqual([light(.clock, 6, 59), light(.clock, 7), light(.clock, 18), light(.clock, 18, 59), light(.clock, 19)],
+                       [.night, .day, .evening, .evening, .night])
+        XCTAssertEqual([light(.day, 19), light(.day, 23), light(.night, 12)], [.day, .day, .night])
+    }
 }

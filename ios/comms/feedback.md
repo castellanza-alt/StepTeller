@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **22/12/2026**, T-037, secondo giro, consegna A: video delle schermate 1-3 a 60 fps nel mondo nuovo, visto in chat
+  con i difetti elencati dal Director. Alla domanda se la direzione è giusta: «Sì, avanti». L'immagine di Slo di
+  profilo, chiesta insieme, non è ancora arrivata. → T-037 consegna B
 - **22/12/2026**, T-037, primo giro: sette schermate ferme del primo avvio con Slo, viste in chat. «Mi piace
   moltissimo. Ma sia chiaro: tutto da fare con lo stile di Slo e tutto animato. Deve essere come un cartone animato
   fluidissimo (60 fps). Ok?» Sui singoli testi, chiesti a parte, non ha detto nulla. → D-058, T-037 secondo giro

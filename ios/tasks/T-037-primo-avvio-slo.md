@@ -86,6 +86,21 @@ In `/Volumes/SSD/Temp/NEAT/t037-animato/`, video verticali formato iPhone a 60 f
 chat (sotto i 25 MB). Sorgenti in `docs/design/T-037-primo-avvio/animato/`, senza file pesanti nel repo.
 Prima di consegnare guarda i fotogrammi in sequenza e ingranditi: tagli, buchi, scatti, salti nel ciclo.
 
+**Via alla consegna B (22/12/2026).** William sul video della A: «Sì, avanti». Il mondo e la recitazione restano così;
+da correggere, visti dal Director nei fotogrammi:
+- **Camminata:** è il punto più debole. Le gambe si spostano di poco e Slo dondola invece di camminare: passo più
+  ampio, piede che si alza e si appoggia, peso che passa da una gamba all'altra. Lavora di tre quarti; l'immagine di
+  profilo è stata chiesta a William e può arrivare: tieni la camminata separata, così si sostituisce senza rifare il resto.
+- **Battito d'occhi:** a metà chiusura gli occhi si schiacciano e sembra arrabbiata. Palpebra che scende, non occhio
+  schiacciato; chiusura in pochissimi fotogrammi.
+- **Saluto:** il braccio arriva all'orizzontale; se più su non viene pulito, dagli vita con polso e corpo.
+- **Salto della 2:** la testa copre «Ce l'hai fatta!». Slo non copre mai testo o bottoni, in nessuna schermata.
+- **Scheda della 2:** mentre compare, le nuvole si vedono attraverso le scritte.
+- **Nota «una tappa» della 3:** la linea della collina passa dentro la scritta.
+- **Colline e prato:** più spenti e semplici di Slo; più volume e un colore meno smorto.
+- **Rive:** la A era composta in Python. La B deve girare davvero in Rive (macchina a stati, ingressi per le
+  reazioni) e i video si riprendono da lì. Se qualcosa in Rive non regge, dillo e mostra la differenza.
+
 **Se non arrivi all'altezza** (bocche, posa di lato, oggetti dipinti), non consegnare un ripiego: scrivi nell'Esito
 cosa manca e prepara il testo preciso con cui William può farsi generare l'immagine, come ha fatto con Slo.
 

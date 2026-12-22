@@ -29,6 +29,13 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-060 La 2.0 si costruisce intera, prova la mattina del 23/12 (22/12/2026, William).** «Fai fare un completo restyling
+  della app con la grafica che ci siamo detti. Domani mattina, tra sette ore, al mio risveglio voglio poter testare questa
+  nuova versione.» Vale come sì alla build TestFlight della 2.0 dal ramo di lavoro (eccezione a D-003 per questa prova);
+  non vale per l'unione in `main` né per lo store. **Scelte del Director, ribaltabili:** strada nativa e Slo in Rive;
+  la velocità del tappeto passa in Impostazioni; voce cattiva spenta per tutti; via i disegni di Natale del vecchio
+  stile, resta il Jolly in regalo; nome e genere solo sul telefono, non in iCloud; niente stadi di crescita per ora
+  (mancano i disegni); testi italiani scritti dal Director, da approvare; altre lingue dopo l'approvazione. → T-039
 - **D-059 Chi usa già NEAT incontra Slo con un'apertura sua (22/12/2026, William).** «Ovviamente dovremo mettere una
   schermata per chi già usa la app dicendo: dalla versione 2.0 NEAT cambia faccia, ora la nuova faccia si chiama Slo.
   Ed esce Slo che si presenta e dice: ti guido, solo per questa prima volta, in poche schermate per conoscerci.»

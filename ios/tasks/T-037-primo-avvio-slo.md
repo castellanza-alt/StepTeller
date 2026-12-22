@@ -132,7 +132,7 @@ l'app: parole sue in D-059. Aspetto, recitazione e resto della scena sono approv
   guscio: scegli tu l'idea più tenera), saluta e parla: «Ciao, sono Slo! Ti guido io, solo per questa prima volta: poche
   schermate per conoscerci.» Riga piccola: «Obiettivo, serie e storico restano come sono.» Bottone «Conosciamoci»,
   più «Salta» discreto.
-- Niente genere di chi legge: non lo sappiamo ancora. Testi in bozza, da approvare da William: tieni facile cambiarli.
+- Niente genere di chi legge: non lo sappiamo ancora. **Testi della schermata 0 approvati da William il 22/12/2026** («Sì, vanno bene»): si usano così, parola per parola.
 
 **2. Il percorso di chi ha già NEAT:** 0, 1, 2, 3, 7. Niente Salute, obiettivo e promemoria. La 1 cambia testo, perché Slo
 si è già presentata («E tu, come ti chiami?»), i trattini in alto sono cinque, dalla 3 si passa alla 7 senza salti di

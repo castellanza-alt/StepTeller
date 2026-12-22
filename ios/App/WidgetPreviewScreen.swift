@@ -13,21 +13,21 @@ struct WidgetPreviewScreen: View {
                    model: CalibrationResult.empty.model)
             : nil
         let data = WidgetSnapshot(plan: plan, streak: 14, jolly: 2, unit: Units.current)
-        let palette: MangaPalette = d.string(forKey: ThemeMode.storageKey) == "night" ? .night : .day
+        let palette: SloPalette = d.string(forKey: ThemeMode.storageKey) == "night" ? .night : .day
         ZStack {
-            LinearGradient(colors: palette.theme == .night ? [Color(hex: 0x1B2350), Color(hex: 0x0A0D1E)]
+            LinearGradient(colors: palette.isNight ? [Color(hex: 0x1B2350), Color(hex: 0x0A0D1E)]
                                                           : [Color(hex: 0xC9D6E8), Color(hex: 0xE8D9C8)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
             VStack(spacing: 28) {
-                WidgetSmallView(data: data)
-                    .frame(width: 170, height: 170)
-                    .background(palette.paper)
+                WidgetRoadView(data: data, medium: false)
+                    .frame(width: 158, height: 158)
+                    .background(palette.sky)
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .shadow(color: .black.opacity(0.22), radius: 17, y: 14)
-                WidgetMediumView(data: data)
-                    .frame(width: 364, height: 170)
-                    .background(palette.paper)
+                WidgetRoadView(data: data, medium: true)
+                    .frame(width: 338, height: 158)
+                    .background(palette.sky)
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .shadow(color: .black.opacity(0.22), radius: 17, y: 14)
                 HStack(spacing: 14) {
@@ -37,7 +37,7 @@ struct WidgetPreviewScreen: View {
                 .padding(18)
                 .background(RoundedRectangle(cornerRadius: 22).fill(Color.black.opacity(0.28)))
             }
-            .environment(\.manga, palette)
+            .environment(\.slo, palette)
         }
     }
 }

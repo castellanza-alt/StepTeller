@@ -19,10 +19,9 @@ struct ReminderScheduler {
     }
 
     /// Replaces all reminder notifications with the computed ones.
-    /// `voiced`: with NEAT's voice (only with steps really read from Health). `keeping`: today's notification left
+    /// `keeping`: today's notification left
     /// with its text when today's count is not known (T-033): at tonight's time, removed if that has passed.
-    func apply(_ requests: [ReminderRequest], unit: DistanceUnit, voiced: Bool = true,
-               keeping: ReminderPlanner.Keep? = nil) async {
+    func apply(_ requests: [ReminderRequest], keeping: ReminderPlanner.Keep? = nil) async {
         await removePending(keeping: keeping?.id)
         if let keeping, let kept = await center.pendingNotificationRequests().first(where: { $0.identifier == keeping.id }) {
             let at = (kept.trigger as? UNCalendarNotificationTrigger)?.dateComponents
@@ -39,9 +38,7 @@ struct ReminderScheduler {
         let settings = await center.notificationSettings()
         guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
         for r in requests {
-            // with NEAT's voice (Piccante, Senza pietà): a line before the numbers
-            let base = ReminderText.content(r.message, unit: unit)
-            let text = voiced ? NastyVoice.reminder(base, message: r.message, fire: r.fire) : base
+            let text = SloVoice.reminder(r.message)
             let content = UNMutableNotificationContent()
             content.title = text.title
             content.body = text.body

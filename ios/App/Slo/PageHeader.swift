@@ -1,0 +1,41 @@
+import SwiftUI
+
+/// Full-screen page under a round back button (History, Settings): fixed sky, scrolling content.
+struct SloPage<Content: View>: View {
+    let title: String
+    let onBack: () -> Void
+    @ViewBuilder var content: () -> Content
+    @Environment(\.slo) private var c
+    @AccessibilityFocusState private var reading: Bool
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 12) {
+                    RoundButton(symbol: "chevron.left", label: "Indietro", action: onBack)
+                    Text(title).slo(30, .heavy, relativeTo: .largeTitle).foregroundStyle(c.onSky)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
+                }
+                .padding(.top, 8)
+                content()
+            }
+            .padding(.horizontal, 16).padding(.bottom, 32)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .background(c.sky.ignoresSafeArea())
+        .accessibilityAction(.escape) { onBack() }
+        .onAppear { reading = true }
+    }
+}
+
+struct SectionTitle: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    @Environment(\.slo) private var c
+    var body: some View {
+        Text(text).slo(20, .heavy, relativeTo: .title3).foregroundStyle(c.onSky)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.top, 26).padding(.bottom, 10).padding(.leading, 4)
+    }
+}

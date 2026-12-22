@@ -5,9 +5,6 @@ import StepTellerCore
 @main
 struct StepTellerApp: App {
     @State private var store = StepTellerApp.makeStore()
-    /// Opening animation: the scene is created once per process, so only at a cold launch.
-    @State private var splash = Splash.prepareAtLaunch()
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -23,14 +20,7 @@ struct StepTellerApp: App {
         }
     }
 
-    // The splash lies above the app, which starts Health and the history underneath meanwhile.
-    private var root: some View {
-        RootView().environment(store)
-            .overlay { if splash { SplashView { splash = false } } }
-            // seasonal icon: after the splash, at every return to the foreground (iOS shows its alert)
-            .onChange(of: splash) { _, showing in if !showing { store.requestIcon(since: store.launchedAt) } }
-            .onChange(of: scenePhase) { _, phase in if phase == .active, !splash { store.requestIcon(since: Date()) } }
-    }
+    private var root: some View { RootView().environment(store) }
 
     @MainActor
     private static func makeStore() -> StepsStore {
@@ -47,7 +37,6 @@ struct StepTellerApp: App {
     private static func createStore() -> StepsStore {
         // Before creating the store: recognizes who already had the app from the saved keys.
         Onboarding.resolveAtLaunch()
-        StepsStore.resolveFirstLine()          // who updates from 1.2 gets NEAT's first line once (T-023 §4)
         #if DEBUG
         // Debug only (simulator screenshots/tests): `-stepteller.debugSteps 7200`.
         if UserDefaults.standard.object(forKey: "stepteller.debugSteps") != nil {

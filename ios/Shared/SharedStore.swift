@@ -23,11 +23,7 @@ enum SharedStore {
         static let eventsOn = "eventsOn"
         static let eventLedger = "eventLedger"
         static let goalReach = "goalReach"
-        static let seasonal = "stepteller.seasonal"
         static let jollyGifts = "jollyGifts"
-        static let forcedSeason = "debugSeason"
-        static let voiceLevel = "voiceLevel"
-        static let nastyMemory = "nastyMemory"
     }
 
     /// Speed of the Home slider (km/h): the widget computes its minutes with the same one. On the slider's step of
@@ -127,43 +123,12 @@ enum SharedStore {
         set { defaults.set(newValue?.encoded, forKey: Keys.goalReach) }
     }
 
-    // MARK: seasonal themes (see SeasonalTheme)
-
-    /// «Seasonal themes» switch, as in Settings (default yes).
-    static var seasonalOn: Bool {
-        get { defaults.object(forKey: Keys.seasonal) != nil ? defaults.bool(forKey: Keys.seasonal) : true }
-        set { defaults.set(newValue, forKey: Keys.seasonal) }
-    }
-
     /// Christmas gifts received (`JollyGift.Ledger`), copy in the App Group: the main copy is in the app's
     /// UserDefaults (iCloud, Backup), see `HistoryStore`.
     static var jollyGifts: JollyGift.Ledger {
         get { JollyGift.Ledger(days: defaults.dictionary(forKey: Keys.jollyGifts) as? [String: String] ?? [:]) }
         set { defaults.set(newValue.days, forKey: Keys.jollyGifts) }
     }
-
-    // MARK: NEAT's voice (see NastyVoice)
-
-    /// Level chosen in Settings, copy for the widget (the main one is in the app's UserDefaults, iCloud, Backup).
-    /// Without a value, the level of whoever has none (D-047).
-    static var voiceLevel: NastyLevel {
-        get { NastyLevel.saved(defaults.string(forKey: Keys.voiceLevel)) ?? .standard }
-        set { defaults.set(newValue.rawValue, forKey: Keys.voiceLevel) }
-    }
-
-    /// Lines already seen, per level (T-022 §2): on the phone only, never in iCloud or the Backup.
-    static var nastyMemory: NastyMemory {
-        get { NastyMemory.decoded(defaults.data(forKey: Keys.nastyMemory)) ?? NastyMemory() }
-        set { defaults.set(newValue.encoded(), forKey: Keys.nastyMemory) }
-    }
-
-    #if DEBUG
-    /// Season forced by the launch argument `-stepteller.season` (Debug only), for the widget too.
-    static var forcedSeason: String? {
-        get { defaults.string(forKey: Keys.forcedSeason) }
-        set { defaults.set(newValue, forKey: Keys.forcedSeason) }
-    }
-    #endif
 
     /// Last count read from Health, with the day it refers to.
     static func saveSteps(_ steps: Int, now: Date = Date(), calendar: Calendar = .current) {

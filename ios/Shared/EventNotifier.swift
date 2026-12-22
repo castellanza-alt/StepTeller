@@ -63,9 +63,7 @@ enum EventNotifier {
             if let morning = StreakEvents.morningDelivery(after: now, calendar: calendar) {
                 trigger = UNCalendarNotificationTrigger(dateMatching: morning, repeats: false)
             }
-            // with NEAT's voice (Piccante, Senza pietà): the line as the text
-            let text = NastyVoice.event(EventText.notification(event, steps: steps, goal: goal), event: event,
-                                        steps: steps, goal: goal, now: now, calendar: calendar)
+            let text = SloVoice.event(event, steps: steps)
             let content = UNMutableNotificationContent()
             content.title = text.title
             content.body = text.body
@@ -106,36 +104,5 @@ enum EventNotifier {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: ids)
         center.removeDeliveredNotifications(withIdentifiers: ids)
-    }
-}
-
-/// Texts of the goal and Jolly notifications in the phone's language («Widget» table: app and widget), from the
-/// design (T-005 §2).
-enum EventText {
-    static func notification(_ event: StreakEvent, steps: Int, goal: Int) -> ReminderContent {
-        let t = L10n.widget
-        let s = LocalFormat.integer(event.streak), j = LocalFormat.integer(event.jolly)
-        switch event.kind {
-        case .goalReached:
-            // «10.240 passi su 10.000.» + «Streak: 15 giorni di fila.» (plural on the streak)
-            let first = L10n.format("notif.goal.body", table: t, LocalFormat.integer(steps), LocalFormat.integer(goal))
-            // streak unknown (widget without the app's numbers for today): the first sentence only
-            guard event.streak > 0 else { return ReminderContent(title: L10n.text("notif.goal.title", table: t), body: first) }
-            let second = L10n.format("notif.goal.streak", table: t, event.streak)
-            return ReminderContent(title: L10n.text("notif.goal.title", table: t), body: first + gap + second)
-        case .jollyEarned:
-            return ReminderContent(title: L10n.text("notif.jollyEarned.title", table: t),
-                                   body: L10n.format("notif.jollyEarned.body", table: t, s, j))
-        case .jollyUsed:
-            let body = event.jolly > 0 ? L10n.format("notif.jollyUsed.body", table: t, s, j)
-                                       : L10n.format("notif.jollyUsed.body.none", table: t, s)
-            return ReminderContent(title: L10n.text("notif.jollyUsed.title", table: t), body: body)
-        }
-    }
-
-    /// Between two sentences: a space, none in Japanese and Chinese.
-    private static var gap: String {
-        let code = Locale.current.language.languageCode
-        return code == .japanese || code == .chinese ? "" : " "
     }
 }

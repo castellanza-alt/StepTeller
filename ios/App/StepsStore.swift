@@ -51,68 +51,29 @@ final class StepsStore {
             else { Task { await EventNotifier.withdrawAllPending() } }
         }
     }
-    /// Seasonal themes (Christmas: Home with the boot, the snow and the sleigh, icon), default yes (D-037, D-040).
-    var seasonalThemesOn: Bool {
+    /// What the reader is called and how Slo speaks to them (T-039): on this phone only, never in iCloud or the Backup.
+    var userName: String? {          // already clean (`SloVoice.cleanName`)
         didSet {
-            // iCloud and Backup reassign it at every restore: only a real change touches widget and icon
-            guard seasonalThemesOn != oldValue else { return }
-            defaults.set(seasonalThemesOn, forKey: Keys.seasonal)
-            SharedStore.seasonalOn = seasonalThemesOn
-            WidgetCenter.shared.reloadAllTimelines()
-            SeasonIcon.update()                  // switched off: the normal icon right away (iOS shows its alert)
+            defaults.set(userName, forKey: Keys.name)
+            updateSloLine()
         }
     }
-    /// NEAT's voice (D-044, D-047): Normale, Piccante, Senza pietà (`nasty`, the default for everybody). Saved also in
-    /// iCloud and the Backup; the widget reads its App Group copy. `voice` is the one the language allows.
-    var voiceLevel: NastyLevel {
+    var address: Address {
         didSet {
-            defaults.set(voiceLevel.rawValue, forKey: Keys.voiceLevel)
-            SharedStore.voiceLevel = voiceLevel
-            // iCloud and Backup reassign it at every restore: only a real change touches notifications and catalog
-            guard voiceLevel != oldValue else { return }
-            deferSync(reloadWidget: false)
-            if voiceLevel != .normale {
-                Task { _ = await scheduler.requestIfNeeded(); await refreshCatalog() }
-            }
+            defaults.set(address.rawValue, forKey: Keys.address)
+            updateSloLine()
         }
     }
-    /// Roast notifications a day (Poche · Normali · Tante), default Normali; saved like the voice.
-    var roastFrequency: RoastFrequency {
-        didSet {
-            defaults.set(roastFrequency.rawValue, forKey: Keys.roastFrequency)
-            if roastFrequency != oldValue { deferSync(reloadWidget: false) }
-        }
-    }
-    /// The line in the Home bubble now (nil: no bubble), set by `updateHomeLine` and `tapHeart`.
-    var homeQuote: NastyQuote?
-    /// The first line after the update from 1.2 is in the bubble (T-023 §4).
-    var showsFirstLine = false
-    /// Grows when a downloaded catalog replaces the one in use.
-    var catalogEdition = 0
-    /// The heart's clock: speaking, taps, anger (T-023 §3).
-    @ObservationIgnored let heart = HeartMotion()
-    /// A tap's line is in the bubble until then (`tapHeart`).
-    @ObservationIgnored var heartLineUntil: Date?
-    @ObservationIgnored var heartLineLevel: NastyLevel?
-    /// Grows when the Home bubble should be asked again (a tap's line is over): `HomeView` does it if on screen.
-    var homeLineRequests = 0
-    @ObservationIgnored var heartLineTask: Task<Void, Never>?
+    /// What Slo says in the Home now (`updateSloLine`); nil until the day is known.
+    var sloLine: SloLine?
+    /// Today's steps at the previous opening: a stop passed since then is «just taken».
+    @ObservationIgnored var stepsBefore: Int?
+    @ObservationIgnored var touchLineUntil: Date?
     /// End of the last check of the events (`announceEvents`): the goal celebration waits for it, so the Jolly
     /// pop-ups of the same reading come first (T-005 §1.1).
     private(set) var eventsCheckedAt: Date?
     /// A notification was tapped: the Home opens (see `NotificationRouter`).
     var homeRequests = 0
-    /// The seasonal icon should be checked (splash ended, back in the foreground): `RootView` does it when the
-    /// screen is free of celebrations and pop-ups, after the events checked since `iconCheckAfter`.
-    private(set) var iconRequests = 0
-    @ObservationIgnored private(set) var iconCheckAfter = Date()
-    @ObservationIgnored let launchedAt = Date()
-
-    /// `since`: the activation the request belongs to (the launch, for the end of the splash).
-    func requestIcon(since: Date) {
-        iconCheckAfter = since
-        iconRequests += 1
-    }
     /// Jolly pop-ups waiting to be shown (first opening after the event, never repeated), oldest first.
     private(set) var popups: [JollyPopupItem] = []
     var reminderMinutes: Int {
@@ -150,14 +111,16 @@ final class StepsStore {
         static let reminderTime = "stepteller.reminder.minutes"
         static let calibration = "stepteller.calibration.v1"
         static let eventsOn = "stepteller.events.on"
+        /// Choices of 1.3 that 2.0 no longer has: kept as they are and passed on to iCloud and the Backup, so an older
+        /// version on another phone does not lose them.
         static let seasonal = "stepteller.seasonal"
         static let voiceLevel = "stepteller.voice.level"
         static let roastFrequency = "stepteller.roast.frequency"
-        /// Phone only (not iCloud nor Backup): the bubble, the first line, the last download, the roast seed.
-        static let bubble = "stepteller.voice.bubble"
-        static let firstLine = "stepteller.voice.firstLine"
-        static let catalogCheck = "stepteller.voice.catalogCheck"
-        static let roastSalt = "stepteller.roast.salt"
+        /// Phone only (not iCloud nor Backup).
+        static let name = "stepteller.slo.name"
+        static let address = "stepteller.slo.address"
+        static let line = "stepteller.slo.line"
+        static let walked = "stepteller.slo.walked"
     }
 
 
@@ -189,10 +152,8 @@ final class StepsStore {
         reminderEnabled = defaults.object(forKey: Keys.reminderOn) != nil ? defaults.bool(forKey: Keys.reminderOn) : true
         reminderMinutes = defaults.object(forKey: Keys.reminderTime) != nil ? defaults.integer(forKey: Keys.reminderTime) : 20 * 60 + 30
         eventNotificationsOn = defaults.object(forKey: Keys.eventsOn) != nil ? defaults.bool(forKey: Keys.eventsOn) : true
-        seasonalThemesOn = defaults.object(forKey: Keys.seasonal) != nil ? defaults.bool(forKey: Keys.seasonal) : true
-        // D-047: whoever has none saved (new install, update from 1.2) starts at Senza pietà
-        voiceLevel = NastyLevel.saved(defaults.string(forKey: Keys.voiceLevel)) ?? .standard
-        roastFrequency = RoastFrequency.saved(defaults.string(forKey: Keys.roastFrequency)) ?? .normali
+        userName = SloVoice.cleanName(defaults.string(forKey: Keys.name))
+        address = Address.saved(defaults.string(forKey: Keys.address))
         #if DEBUG
         // Simulator screenshots: no notification permission prompt over the UI.
         if defaults.object(forKey: "stepteller.debugSteps") != nil { reminderEnabled = false }
@@ -214,11 +175,7 @@ final class StepsStore {
         SharedStore.reminderOn = reminderEnabled      // the widget refreshes tonight's reminder (WidgetReminder)
         SharedStore.reminderMinutes = reminderMinutes
         SharedStore.eventsOn = eventNotificationsOn
-        SharedStore.seasonalOn = seasonalThemesOn
-        SharedStore.voiceLevel = voiceLevel
         #if DEBUG
-        // `-stepteller.season christmas` / `none`: forces the seasonal theme (screenshots, QA), widget included.
-        SharedStore.forcedSeason = defaults.string(forKey: "stepteller.season")
         // Simulator checks of the pop-ups: `-stepteller.debugEventsSince 7` starts the ledger 7 days ago and
         // forgets what was told, so the Jolly events of the fake history (`-stepteller.debugMissedDay`) show.
         if defaults.object(forKey: "stepteller.debugEventsSince") != nil {
@@ -257,7 +214,8 @@ final class StepsStore {
         await activate()
         await startObserving()
         await refreshCalibration(force: true)
-        var askNotifications = reminderEnabled || eventNotificationsOn || voice != .normale
+        // «No, grazie» in the introduction is an answer: Settings ask again when something is switched on
+        var askNotifications = (reminderEnabled || eventNotificationsOn) && !defaults.bool(forKey: Onboarding.declinedKey)
         #if DEBUG
         // Simulator screenshots: no notification permission prompt over the UI.
         if defaults.object(forKey: "stepteller.debugSteps") != nil { askNotifications = false }
@@ -270,7 +228,6 @@ final class StepsStore {
     func becameActive() async {
         await activate()
         await refreshCalibration(force: false)
-        await refreshCatalog()
     }
 
     /// Whole history reread first (the celebration waits for a history read after activation), then
@@ -284,7 +241,7 @@ final class StepsStore {
     /// App in the background: the deferred work runs now (whoever drags the slider and closes the app must
     /// find widget and reminders up to date), then one widget reload with the final state.
     func becameInactive() async {
-        heartLineUntil = nil                    // back in the app: the line of the situation, not the tap's
+        touchLineUntil = nil                    // back in the app: the line of the situation, not the tap's
         pendingWidgetReload = true
         await flushSync()
         dayTask?.cancel()
@@ -397,7 +354,7 @@ final class StepsStore {
     }
 
     /// Christmas gift (D-040): at the first opening from 25/12 to 6/1, one Jolly more, with its pop-up first in
-    /// the queue (gift → used → earned → celebration, T-015 §4.1). Does not depend on the seasonal switch.
+    /// the queue (gift → used → earned → celebration, T-015 §4.1).
     /// After a reinstall it waits for iCloud (`CloudBackup.settled`), which may already know this season's gift.
     /// Returns its pop-up, which `announceEvents` puts in the queue with the events of the same check.
     private func claimGift() -> JollyPopupItem? {
@@ -420,9 +377,6 @@ final class StepsStore {
         if defaults.object(forKey: Keys.reminderOn) != nil { reminderEnabled = defaults.bool(forKey: Keys.reminderOn) }
         if defaults.object(forKey: Keys.reminderTime) != nil { reminderMinutes = defaults.integer(forKey: Keys.reminderTime) }
         if defaults.object(forKey: Keys.eventsOn) != nil { eventNotificationsOn = defaults.bool(forKey: Keys.eventsOn) }
-        if defaults.object(forKey: Keys.seasonal) != nil { seasonalThemesOn = defaults.bool(forKey: Keys.seasonal) }
-        if let value = NastyLevel.saved(defaults.string(forKey: Keys.voiceLevel)) { voiceLevel = value }
-        if let value = RoastFrequency.saved(defaults.string(forKey: Keys.roastFrequency)) { roastFrequency = value }
         if let saved = defaults.data(forKey: Keys.calibration).flatMap({ try? JSONDecoder().decode(CalibrationResult.self, from: $0) }) {
             calibration = saved
             SharedStore.calibration = saved
@@ -441,9 +395,9 @@ final class StepsStore {
         file.reminderOn = reminderEnabled
         file.reminderMinutes = reminderMinutes
         file.eventNotificationsOn = eventNotificationsOn
-        file.seasonalThemes = seasonalThemesOn
-        file.voiceLevel = voiceLevel.rawValue
-        file.roastFrequency = roastFrequency.rawValue
+        file.seasonalThemes = defaults.object(forKey: Keys.seasonal) as? Bool
+        file.voiceLevel = defaults.string(forKey: Keys.voiceLevel)
+        file.roastFrequency = defaults.string(forKey: Keys.roastFrequency)
         file.theme = defaults.string(forKey: ThemeMode.storageKey)
         file.streakStart = history.streakStart
         file.goalHistory = history.goals
@@ -462,9 +416,9 @@ final class StepsStore {
         if let value = file.reminderOn { reminderEnabled = value }
         if let value = file.reminderMinutes, (0..<24 * 60).contains(value) { reminderMinutes = value }
         if let value = file.eventNotificationsOn { eventNotificationsOn = value }
-        if let value = file.seasonalThemes { seasonalThemesOn = value }
-        if let value = NastyLevel.saved(file.voiceLevel) { voiceLevel = value }
-        if let value = RoastFrequency.saved(file.roastFrequency) { roastFrequency = value }
+        if let value = file.seasonalThemes { defaults.set(value, forKey: Keys.seasonal) }
+        if let value = NastyLevel.saved(file.voiceLevel) { defaults.set(value.rawValue, forKey: Keys.voiceLevel) }
+        if let value = RoastFrequency.saved(file.roastFrequency) { defaults.set(value.rawValue, forKey: Keys.roastFrequency) }
         if let raw = file.theme, ThemeMode(rawValue: raw) != nil { defaults.set(raw, forKey: ThemeMode.storageKey) }
         if let saved = file.calibration {
             calibration = saved
@@ -531,16 +485,13 @@ final class StepsStore {
         scheduleReminderRefresh()
         let previous = reminderQueue
         let scheduler = scheduler
-        let unit = unit
-        let roast = roastInput(steps: known ?? 0)       // without a known count the roasts are not planned again
         let task = Task {
             await previous?.value
             if enabled {
-                await scheduler.apply(reminders.requests, unit: unit, voiced: known != nil, keeping: reminders.keep)
+                await scheduler.apply(reminders.requests, keeping: reminders.keep)
             } else {
                 await scheduler.cancelAll()
             }
-            await RoastScheduler.update(roast)
         }
         reminderQueue = task
         await task.value

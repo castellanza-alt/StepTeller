@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 import StepTellerCore
 
-/// «Today's steps» widget in the «Dan Dan Dan» style: small and medium on the Home Screen (day/night theme
+/// «Today's steps» widget with Slo on her road (T-039): small and medium on the Home Screen (day or night
 /// following the system appearance) and, on the lock screen, circular, rectangular and inline. A tap opens Home.
 struct StepsWidget: Widget {
     var body: some WidgetConfiguration {
@@ -31,12 +31,12 @@ struct StepsWidgetEntryView: View {
             LockRectangular(data: data).containerBackground(for: .widget) { Color.clear }
         case .accessoryInline:
             Label(data.plan.map { L10n.format("w.inline", table: L10n.widget, LocalFormat.integer($0.steps)) }
-                  ?? L10n.text("w.inline.none", table: L10n.widget), systemImage: "flame.fill")
+                  ?? L10n.text("w.inline.none", table: L10n.widget), systemImage: "flag.fill")
                 .containerBackground(for: .widget) { Color.clear }
         case .systemMedium:
-            WidgetThemed { WidgetMediumView(data: data) }.containerBackground(for: .widget) { WidgetPaper() }
+            WidgetThemed { WidgetRoadView(data: data, medium: true) }.containerBackground(for: .widget) { WidgetPaper() }
         default:
-            WidgetThemed { WidgetSmallView(data: data) }.containerBackground(for: .widget) { WidgetPaper() }
+            WidgetThemed { WidgetRoadView(data: data, medium: false) }.containerBackground(for: .widget) { WidgetPaper() }
         }
     }
 }

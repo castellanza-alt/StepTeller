@@ -1,0 +1,44 @@
+import Foundation
+
+/// State of the introduction (UserDefaults, on this phone only).
+enum Onboarding {
+    static let doneKey = "stepteller.onboarding.done"
+    /// Health permission already asked (by the introduction or, for existing users, by the old launch).
+    static let healthAskedKey = "stepteller.onboarding.healthAsked"
+    /// Slo already met (2.0, D-059): who used NEAT before sees her opening once.
+    static let sloKey = "stepteller.slo.met"
+    /// «No, grazie» to the evening reminder: the app does not ask for the notifications by itself.
+    static let declinedKey = "stepteller.slo.notificationsDeclined"
+
+    /// Keys the app has always saved: if at least one exists, the app was already installed.
+    private static let existingUserKeys = [
+        "stepteller.goal", "stepteller.goalHistory", "stepteller.streak.start", "stepteller.speed",
+        "stepteller.reminder.on", "stepteller.reminder.minutes", "stepteller.calibration.v1",
+        ThemeMode.storageKey, "stepteller.celebratedDay",
+    ]
+
+    /// Call at launch **before** creating `StepsStore` (which saves the streak start right away).
+    /// The first time it decides once and for all: existing user → first launch already done.
+    /// Looks at saved values only, not at launch arguments.
+    static func resolveAtLaunch(_ defaults: UserDefaults = .standard) {
+        guard defaults.object(forKey: doneKey) == nil else { return }
+        let saved = Bundle.main.bundleIdentifier.flatMap { defaults.persistentDomain(forName: $0) } ?? [:]
+        let existing = existingUserKeys.contains { saved[$0] != nil }
+        defaults.set(existing, forKey: doneKey)
+        if existing { defaults.set(true, forKey: healthAskedKey) }
+    }
+
+    /// The screens of each path (numbers of the scene).
+    enum Path: Equatable {
+        case new, existing, replay
+        var screens: [Int] {
+            switch self {
+            case .new: [1, 2, 3, 4, 5, 6, 7]
+            case .existing: [0, 1, 2, 3, 7]
+            case .replay: [1, 2, 3, 7]
+            }
+        }
+        var dashes: Int { self == .new ? 7 : 5 }
+        func dash(_ screen: Int) -> Int { (self == .new ? [1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 7]).firstIndex(of: screen).map { $0 + 1 } ?? 1 }
+    }
+}

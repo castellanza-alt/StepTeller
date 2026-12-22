@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **22/12/2026**, T-037, secondo giro, consegna B: le sette schermate animate in Rive, giorno e notte, viste in chat
+  con i difetti elencati dal Director. Alla proposta di correggerli e poi provare la scena su un iPhone: «Sì, procedi».
+  Slo di profilo non è arrivata: resta di tre quarti. → T-037 correzioni, T-038
 - **22/12/2026**, T-037, secondo giro, consegna A: video delle schermate 1-3 a 60 fps nel mondo nuovo, visto in chat
   con i difetti elencati dal Director. Alla domanda se la direzione è giusta: «Sì, avanti». L'immagine di Slo di
   profilo, chiesta insieme, non è ancora arrivata. → T-037 consegna B

@@ -29,6 +29,14 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-057 Il primo avvio lo fa Slo, e chiede subito nome e genere (22/12/2026, William).** Riferimento: il primo avvio
+  di Gentler Streak, «molto bello e da replicare», ma «noi abbiamo il nostro di personaggio, quindi direi di usare
+  Slo. E poi chiaramente prima di questo deve chiedere nome e genere, così sa se usare il maschile o il femminile».
+  Quindi i testi della 2.0 possono accordarsi con chi legge: cambia la regola «nessun genere» ripetuta in D-055, che
+  resta per tutti i testi di oggi e per chi non sceglie. **Scelte del Director, ribaltabili:** nome e genere sono
+  facoltativi; c'è una terza scelta «senza genere»; nelle lingue dove i testi non cambiano la domanda sul genere non
+  compare; i due dati non vanno mai in rete. **Aperto:** se entrano nella copia iCloud delle impostazioni (deciderlo
+  prima dello sviluppo). Costo da tenere a mente: ogni frase accordata va scritta e tradotta in tre forme. → T-037
 - **D-056 Slo sta in piedi; nuovo riferimento (12/12/2026, William).** «A me piace questa ma in piedi», poi
   l'immagine fatta da lui: `docs/design/riferimenti/slo-tartaruga-in-piedi-william.jpg` (in piedi su due zampe, guscio
   rosso sulla schiena, pancia a placche color crema, braccine, codina, ciglia, stesso aspetto 3D super deformed).

@@ -217,3 +217,63 @@ inglese perché i generatori lo seguono meglio):
 `film.py`, `controlla.py`, `LEGGIMI.md`); nessun file pesante nel repo. Strati, volto, interfaccia e l'ambiente
 Python restano in `/Volumes/SSD/Temp/NEAT/t037-animato/` per la consegna B; prove e file di lavoro cancellati.
 Nessun processo acceso.
+
+### Esito del secondo giro, consegna B (22/12/2026, Designer)
+Tutte e sette le schermate girano in **una scena Rive vera**, con la macchina a stati; i video sono **ripresi da Rive**
+(uno scatto della riga di comando di Rive per fotogramma), non composti in Python. Nessuna spesa né crediti, niente
+codice dell'app, niente caricato su Rive.
+
+**Da guardare** (in `/Volumes/SSD/Temp/NEAT/t037-animato/`)
+- `primo-avvio-giorno.mp4`: le sette schermate di fila, 41 s, 786 × 1704, H.264, 60 fps, 7,8 MB. **2461 fotogrammi
+  ripresi da Rive, tutti diversi dal precedente** a piena risoluzione.
+- `primo-avvio-notte-1.mp4`, `-notte-3.mp4`, `-notte-7.mp4`: le stesse schermate di notte (luna, stelle, finestre accese
+  col bagliore, Slo in luce di luna: le parti in luce prendono il colore della luna, le ombre il blu del cielo, filo di
+  luce calda sui bordi). Non è la scena di giorno scurita: il mondo è reso di nuovo in Blender con la luce di notte.
+- `primo-avvio-5-senza-dati.mp4`: la 5 senza dati di Salute («Quanti passi al giorno proviamo a fare?», scelte
+  5.000 / 7.000 / 10.000, «Va bene così»), con le reazioni di Slo al più e al meno.
+- `primo-avvio.riv`: **1,65 MB** (1,15 MB sono immagini WebP: mondo in tre luci, Slo in tre luci, interfaccia).
+
+**La scena Rive** (tavola `PrimoAvvio`, macchina a stati `PrimoAvvio`). Ingressi nel modello di dati: `schermata`
+(1-7, da dove partire), `avanti` (scatto), `notte`, `senza_dati`, `esulta` e `annuisce` (scatti per le reazioni),
+`interfaccia` (no nell'app, dove testi e bottoni sono nativi). Ogni schermata è un'animazione che parte dove finisce
+la precedente e poi un ciclo d'attesa (respiro, palpebre); a parte girano sempre fiori, stoffa delle bandiere (rete di
+vertici), stelle, finestre e tre nuvole. Verificata con `rive --verify`: 0 errori, 0 avvisi.
+
+**Le correzioni chieste**
+- **Camminata** (`camminata.py`, separata: se arriva Slo di profilo si cambia solo quella): passo più ampio,
+  il piede si stacca di punta, si alza e si appoggia di tacco; il corpo scende sull'appoggio e sale a metà passo, il
+  peso passa da una gamba all'altra (busto e figura si spostano e si inclinano sulla gamba che regge), braccia
+  opposte alle gambe. Piedi fermi sul terreno anche quando la strada scorre.
+- **Battito d'occhi:** ora è una **palpebra che scende** (tre passi più l'occhio chiuso), con la riga d'inchiostro e le
+  ciglia sul bordo; l'occhio non si schiaccia più. Si chiude in 3 fotogrammi, resta chiuso 2, si riapre in 5.
+- **Saluto:** il braccio arriva all'orizzontale e lì oscilla; la vita gliela danno il corpo che ondeggia col braccio e
+  la figura che si sporge. Più su non viene pulito (vedi sotto).
+- **Slo non copre mai testo o bottoni:** nella scena l'interfaccia sta sempre davanti a Slo, quindi non può succedere in
+  nessuna schermata; il salto della 2 resta sotto il riquadro delle scelte.
+- **Scheda della 2:** diventa opaca in 3 fotogrammi mentre si ingrandisce; le nuvole non si vedono più attraverso.
+- **Note scritte a mano:** hanno un alone crema; la linea della collina non passa più dentro «una tappa».
+- **Colline e prato:** più volume (bordo in luce, ombra verde, un lucido leggero, un rigonfiamento in più) e verdi
+  più vivi; anche chiome e cespugli.
+- Nella 4 Slo si avvicina e si fa più grande, nella 5 esulta al più e annuisce al meno, nella 6 cala la sera, si
+  accende la finestra e Slo la guarda, nella 7 parte di corsa verso destra.
+
+**Cosa regge.** Controllati ingranditi e in sequenza: camminata, battito, saluto, salto e scheda della 2, note della 3,
+schermate 4-7 di giorno, di notte e senza dati. Non ho visto pezzi, tagli o buchi. Rive regge mondo, Slo e interfaccia
+insieme senza problemi.
+
+**Cosa non regge o manca** (nessun ripiego)
+- **Braccio sopra la testa:** come nella A, con questi pezzi il braccio non sale oltre l'orizzontale senza finire
+  dietro la guancia. Serve il disegno nuovo (testo 1 della consegna A, qui sopra).
+- **Palpebre, bocche e occhi chiusi** sono disegnati da me con l'inchiostro di Slo: si leggono bene, ma non hanno la
+  pittura morbida del resto del volto (testo 2 della consegna A).
+- **Slo cammina di tre quarti.** La camminata ora è vera, ma una camminata lunga da cartone si fa di lato (testo 3 della
+  consegna A); quando arriva l'immagine di profilo si sostituisce `camminata.py`.
+- **Le riprese da Rive sono lente:** ogni fotogramma riparte dall'inizio, circa 20 minuti per il video di giorno. Non
+  riguarda l'app, dove Rive gira dal vivo.
+- **Peso:** 1,65 MB è sopra un'animazione normale, perché il mondo e Slo ci sono in tre luci. Se pesa troppo, la sera si
+  può fare con un velo di colore invece che con un terzo giro di immagini.
+- **Non provato su iPhone:** la prova del `.riv` nell'app resta al Developer.
+
+**Sorgenti** in `docs/design/T-037-primo-avvio/animato/` (vedi `LEGGIMI.md`): `rive_avvio.py` (scena), `riprendi_b.py`
+(riprese), `regia_b.py`, `camminata.py`, `luci_slo.py`, più `mondo.py`, `volto.py`, `ui.py` aggiornati. Nessun file
+pesante nel repo.

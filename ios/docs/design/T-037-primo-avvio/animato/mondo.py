@@ -33,10 +33,20 @@ def lin(h):
 MATS = {}
 
 
-def mat(h, lucido=0.0, ombra="CDBFB2", bordo=0.22):
+def mescola(a, b, t):
+    ca = [int(a[i:i + 2], 16) for i in (0, 2, 4)]
+    cb = [int(b[i:i + 2], 16) for i in (0, 2, 4)]
+    return "".join("%02X" % round(x + (y - x) * t) for x, y in zip(ca, cb))
+
+
+# la luce di ogni momento: (ombra verso cui scurire, quanto, colore della parte in luce)
+LUCI = {"giorno": (None, 0.0, "FFFFFF"), "sera": ("A86A86", 0.38, "FFE7CC"), "notte": ("27305E", 0.78, "9DB0E8")}
+
+
+def mat(h, lucido=0.0, ombra="CDBFB2", bordo=0.22, acceso=False):
     """Colore pieno `h` schiarito dalla luce e scurito (verso `ombra`) dove la luce non arriva; i bordi rivolti
     altrove scuriscono un poco (`bordo`), come le forme di Slo; `lucido` aggiunge il riflesso bianco morbido."""
-    k = (h, lucido, ombra, bordo)
+    k = (h, lucido, ombra, bordo, acceso)
     if k in MATS:
         return MATS[k]
     m = bpy.data.materials.new("m" + h)
@@ -51,8 +61,11 @@ def mat(h, lucido=0.0, ombra="CDBFB2", bordo=0.22):
     k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.inputs[1].default_value = 0.5   # la luce va da 0,66
     Lk(s.outputs[0], k.inputs[0]); Lk(k.outputs[0], r.inputs[0])                           # (ombra) a 1,45 (pieno sole)
     e0, e1 = r.color_ramp.elements
-    e0.position, e0.color = 0.34, lin(ombra)
-    e1.position, e1.color = 0.70, (1, 1, 1, 1)
+    t_o, q, chiaro = LUCI[MODO]
+    if acceso:                                # luce propria (finestre accese): non la tocca la luce del momento
+        t_o, q, chiaro = None, 0.0, "FFFFFF"
+    e0.position, e0.color = 0.34, lin(mescola(ombra, t_o, q) if t_o else ombra)
+    e1.position, e1.color = 0.70, lin(chiaro)
     r.color_ramp.interpolation = "EASE"
     mul = N.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"
     mul.inputs["Factor"].default_value = 1
@@ -71,6 +84,8 @@ def mat(h, lucido=0.0, ombra="CDBFB2", bordo=0.22):
         Lk(inv.outputs[0], cm.inputs[i])
     Lk(cm.outputs[0], sc2.inputs[7])
     col = sc2.outputs[2]
+    if lucido and MODO == "notte":
+        lucido *= 0.45
     if lucido:
         g = N.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value = 0.32
         g2 = N.new("ShaderNodeShaderToRGB")
@@ -167,10 +182,10 @@ def palle(c, m, centri, soglia=0.6):
 GIORNO = MODO == "giorno"
 CREMA, CREMA2 = "FBF4E4", "F6EBD3"
 ROSSO = "D8262B"
-PRATO, PRATO2 = "F6F0DC", "EEEDD2"
-COLL_V, COLL_L = "E1E6C4", "ECEBD9"
+PRATO, PRATO2 = "EEF0CF", "DCE8B4"
+COLL_V, COLL_L = "C6DC94", "DCE7BC"
 STRADA, BORDO_S = "F3E3BB", "D9BF8E"
-CHIOMA, TRONCO = "C3D69C", "C99B66"
+CHIOMA, TRONCO = "A8CC6C", "C99B66"
 SCURO = "3A2A24"
 
 # ---------------------------------------------------------------- oggetti
@@ -188,7 +203,7 @@ for i in range(46):
         if random.random() < 0.55:
             sfera(PP, mat(BORDO_S, bordo=0.1), (x, yy + random.uniform(-3, 3), 0.5), (random.uniform(4, 7), random.uniform(3, 5), 2.6), 24)
 # ciuffi d'erba: tre foglie gonfie, sul bordo della strada e sparsi sul prato
-ERBA = mat("BFD293", bordo=0.12)
+ERBA = mat("A6C866", bordo=0.12, ombra="8C9E74")
 
 
 def ciuffo(c, x, y, h):
@@ -207,7 +222,7 @@ for i in range(60):
 
 # collinette del prato (il bordo dietro del prato non si vede mai)
 for (x, r, h) in ((-90, 240, 52), (200, 260, 40), (470, 250, 58), (760, 280, 44), (1010, 240, 54)):
-    sfera(PP, mat(PRATO2, bordo=0.16), (x, 330, -40), (r, 60, 40 + h))
+    sfera(PP, mat(PRATO2, bordo=0.26, ombra="A9B98A", lucido=0.12), (x, 330, -40), (r, 60, 40 + h))
 
 # casa
 cx = 58
@@ -219,24 +234,37 @@ scatola(PP, mat(ROSSO, lucido=0.3, ombra="9C8A88"), (cx + 22, 150, 112), (14, 14
 scatola(PP, mat(SCURO, ombra="808080"), (cx - 14, 116, 22), (20, 4, 42), smusso=5)                   # porta
 sfera(PP, mat("E8C35A" if not GIORNO else "D9B25B", bordo=0.0), (cx - 9, 113, 22), 2.2, 16)          # maniglia
 scatola(PP, mat(CREMA2), (cx + 20, 117, 40), (26, 4, 24), smusso=3)                                  # cornice
-VETRO = mat("FFD27A" if not GIORNO else "56607E", bordo=0.0, ombra="FFFFFF" if not GIORNO else "9AA0B4")
+VETRO = mat("FFD27A", bordo=0.0, ombra="FFE8B0", acceso=True) if not GIORNO else mat("56607E", bordo=0.0, ombra="9AA0B4")
 scatola(PP, VETRO, (cx + 20, 115.5, 40), (19, 2, 17), smusso=2)
+
+
+def casetta(c, cx, y):
+    """La casetta vicino alla panchina: tetto rosso, finestra tonda che di sera si accende."""
+    scatola(c, mat(CREMA), (cx, y, 26), (56, 44, 52), smusso=6)
+    for s_ in (-1, 1):
+        scatola(c, mat(ROSSO, lucido=0.35, ombra="9C8A88"), (cx + s_ * 17, y, 70), (44, 56, 11), smusso=5,
+                rot=(0, math.radians(s_ * 40), 0))
+    cilindro(c, mat(CREMA2), (cx + 8, y - 22, 32), 9.5, 4, rot=(math.radians(90), 0, 0), smusso=1.5)
+    cilindro(c, VETRO, (cx + 8, y - 24, 32), 7, 2, rot=(math.radians(90), 0, 0), smusso=1)
+    scatola(c, mat(SCURO, ombra="808080"), (cx - 12, y - 22, 16), (14, 3, 30), smusso=4)
+
+
+casetta(PP, 392, 230)
 
 # alberi e cespugli
 def albero(x, y, h, r):
     cilindro(PP, mat(TRONCO), (x, y, h / 2), 6, h, smusso=3)
-    palle(PP, mat(CHIOMA, bordo=0.16), [(x - r * .45, y, h + r * .2, r * .62), (x + r * .45, y, h + r * .15, r * .6),
+    palle(PP, mat(CHIOMA, bordo=0.26, ombra="8FA06E", lucido=0.15), [(x - r * .45, y, h + r * .2, r * .62), (x + r * .45, y, h + r * .15, r * .6),
                                         (x, y, h + r * .7, r * .7), (x, y - r * .3, h + r * .1, r * .5)])
 
 
 albero(-20, 230, 46, 58)
-albero(366, 250, 52, 54)
-albero(450, 240, 44, 50)
+albero(336, 262, 52, 54)
 albero(930, 240, 50, 56)
 
 
 def cespuglio(x, y, r):
-    palle(PP, mat(CHIOMA, bordo=0.16), [(x - r * .5, y, r * .35, r * .55), (x + r * .5, y, r * .3, r * .5), (x, y, r * .55, r * .62)])
+    palle(PP, mat(CHIOMA, bordo=0.26, ombra="8FA06E", lucido=0.15), [(x - r * .5, y, r * .35, r * .55), (x + r * .5, y, r * .3, r * .5), (x, y, r * .55, r * .62)])
 
 
 cespuglio(300, 110, 30)
@@ -307,10 +335,11 @@ metti(o, TAPPA, mat(ROSSO, lucido=0.3, ombra="9C8A88", bordo=0.05), liscio=False
 # colline
 CV = coll("colline_vicine")
 for (x, r, h) in ((-60, 230, 150), (240, 260, 190), (520, 240, 160), (760, 260, 200)):
-    sfera(CV, mat(COLL_V, bordo=0.2), (x, 0, -20), (r, 120, h))
+    sfera(CV, mat(COLL_V, bordo=0.32, ombra="93A877", lucido=0.18), (x, 0, -20), (r, 120, h))
+    sfera(CV, mat(COLL_V, bordo=0.32, ombra="93A877", lucido=0.18), (x + r * 0.45, -30, -40), (r * 0.5, 90, h * 0.72))
 CL = coll("colline_lontane")
 for (x, r, h) in ((40, 220, 230), (330, 260, 270), (600, 230, 240)):
-    sfera(CL, mat(COLL_L, bordo=0.14, ombra="D9D4C6"), (x, 0, -20), (r, 120, h))
+    sfera(CL, mat(COLL_L, bordo=0.24, ombra="AFBC9A", lucido=0.1), (x, 0, -20), (r, 120, h))
 
 # nuvole
 NUV = []
@@ -321,20 +350,21 @@ for i, (x, z, r) in enumerate(((0, 0, 24), (0, 0, 19), (0, 0, 15))):
            (r * .5, 0, r * .3, r * .72), (r * 1.15, 0, -r * .05, r * .55)], soglia=0.5)
     NUV.append(c.name)
 
+LUNA = coll("luna")
+sfera(LUNA, mat("FFF6D8", bordo=0.18, ombra="E9D9A8", acceso=True), (0, 0, 0), 22, 48)
+
 # ---------------------------------------------------------------- luce, camera, resa
 bpy.ops.object.light_add(type="SUN")
 L = bpy.context.object
-L.data.energy = 3.2 if GIORNO else 1.2
+L.data.energy = 3.2
 L.data.angle = math.radians(18)
 L.rotation_euler = Vector((0.75, 0.9, -1.0)).normalized().to_track_quat("-Z", "Y").to_euler()   # da sinistra, davanti, in alto
-if not GIORNO:
-    L.data.color = lin("AFC0FF")[:3]
 w = bpy.data.worlds.new("w")
 sc.world = w
 w.use_nodes = True
 bg = w.node_tree.nodes["Background"]
-bg.inputs[0].default_value = lin("FFF4E2") if GIORNO else lin("5A6AA8")
-bg.inputs[1].default_value = 0.9 if GIORNO else 0.5
+bg.inputs[0].default_value = lin("FFF4E2")
+bg.inputs[1].default_value = 0.9
 
 bpy.ops.object.camera_add()
 cam = bpy.context.object
@@ -386,5 +416,7 @@ for n in FIORI + ["bandiera", "bandierina"]:
     strati[n] = rendi(n, [n] + ["primo_piano"] * 0, -60, 1000, -20, 200, 1.0)
 for i, n in enumerate(NUV):
     strati[n] = rendi(n, [n], -70, 70, -45, 45, 0.0)
+if MODO == "notte":
+    strati["luna"] = rendi("luna", ["luna"], -30, 30, -30, 30, 0.0)
 json.dump({"px": PX, "y0": Y0, "incl": math.degrees(INCL), "strati": strati}, open(os.path.join(OUT, "strati.json"), "w"), indent=1)
 print("FATTO", len(strati))

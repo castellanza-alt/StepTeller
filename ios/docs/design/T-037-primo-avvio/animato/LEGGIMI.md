@@ -1,34 +1,54 @@
 # Primo avvio animato (T-037, secondo giro, D-058)
 
-Schermate 1-3 in un solo video continuo a 60 fotogrammi al secondo (consegna A). Niente è disegnato a mano: tutto
-esce da questi script. I file pesanti vanno in `/Volumes/SSD/Temp/NEAT/t037-animato/`, mai nel repo.
+Le sette schermate del primo avvio in una scena Rive (consegna B): mondo, Slo e interfaccia nella stessa tavola,
+con la macchina a stati. **I video si riprendono da Rive** (uno scatto della riga di comando per fotogramma, a 60 al
+secondo). Niente è disegnato a mano: tutto esce da questi script. I file pesanti vanno in
+`/Volumes/SSD/Temp/NEAT/t037-animato/`, mai nel repo.
 
 | File | A cosa serve |
 | --- | --- |
-| `mondo.py` | il mondo modellato in Blender (strada, prato, casa, alberi, cespugli, fiori, panchina, bandierine, colline, nuvole), reso a strati trasparenti: luce dall'alto a sinistra come su Slo, colore morbido a poche tinte, contorno nero Freestyle dello stesso peso del suo |
-| `volto.py` | le parti nuove del volto: testa senza bocca, bocca chiusa (quella di William, staccata), bocca che parla, aperta e felice, occhi chiusi e chiusi felici |
-| `slo.py` | Slo montato dai pezzi dell'ottavo giro di T-036 (`../../T-036-concetto/rive/slo-in-piedi/scena`) con gli stessi perni e le stesse trasformazioni di Rive, più sguardo, bocca e occhi chiusi |
-| `regia.py` | cosa succede in ogni fotogramma: Slo (camminata e corsetta coi piedi fermi sul terreno, saluto, salto, sguardo, bocca, battiti), scorrimento della strada, tastiera |
-| `ui.py` | l'interfaccia a strati (fumetti, campo, scelte, bottoni, note scritte a mano, tastiera), scattata da Chrome senza finestra |
-| `film.py` | compone ogni fotogramma (cielo, nuvole, colline con parallasse, primo piano, fiori che dondolano, bandiere che ondeggiano, Slo, interfaccia) e lo passa a ffmpeg |
+| `mondo.py` | il mondo modellato in Blender (strada, prato, casa, casetta, alberi, cespugli, fiori, panchina, bandierine, colline, nuvole, luna), reso a strati trasparenti in tre luci: giorno, sera (oro e rosa), notte (luna e finestre accese) |
+| `volto.py` | le parti nuove del volto: testa senza bocca, quattro bocche, palpebre che scendono (tre passi), occhi chiusi e chiusi felici |
+| `luci_slo.py` | i pezzi di Slo nelle tre luci (la parte in luce prende il colore del momento, le ombre il colore del cielo, filo di luce calda sui bordi), a metà misura |
+| `camminata.py` | la camminata di tre quarti, separata: si sostituisce da sola se arriva Slo di profilo |
+| `regia_b.py` | cosa succede in ogni fotogramma delle sette schermate: Slo, strada, tastiera, sera, interfaccia; le reazioni comandate dall'app |
+| `ui.py` | l'interfaccia a strati (fumetti, campo, scelte, scheda, stepper, notifica, bottoni, note con l'alone crema), scattata da Chrome |
+| `rive_avvio.py` | scrive la scena Rive (`scene.rml` e immagini WebP) |
+| `riprendi_b.py` | riprende i video dalla scena Rive con gli ingressi della macchina a stati |
 | `controlla.py` | fotogrammi distinti, salti tra fotogrammi vicini, fogli di fotogrammi in sequenza |
+| `regia.py`, `slo.py`, `film.py`, `prova_rive.py` | la consegna A (composta in Python) e la prima prova di Rive con mondo e Slo |
+
+## La scena Rive
+
+Tavola `PrimoAvvio` 786 × 1704. Macchina a stati `PrimoAvvio`, ingressi nel modello di dati:
+
+| Ingresso | Tipo | A cosa serve |
+| --- | --- | --- |
+| `schermata` | numero 1-7 | da quale schermata partire |
+| `avanti` | scatto | passa alla schermata dopo |
+| `notte` | sì/no | luce di notte (luna, stelle, finestre accese, Slo in luce di luna) |
+| `senza_dati` | sì/no | la 5 senza i dati di Salute |
+| `esulta`, `annuisce` | scatti | reazioni di Slo (nel video: al più e al meno della 5) |
+| `interfaccia` | sì/no | testi e bottoni disegnati nella scena (nell'app sono nativi: no) |
+
+Ogni schermata è un'animazione che parte dove finisce la precedente, poi un ciclo d'attesa (respiro, palpebre).
+Livelli sempre accesi: fiori, stoffa delle bandiere (rete di vertici), stelle, finestre, tre nuvole.
 
 ## Rifare tutto
 
-Serve Python con numpy, pillow, scipy, opencv; Blender (provato con 5.2), ffmpeg, Google Chrome.
+Serve Python con numpy, pillow, scipy, opencv; Blender (provato con 5.2), ffmpeg, Google Chrome, `rive`.
 
 ```
 T=/Volumes/SSD/Temp/NEAT/t037-animato
-blender -b --factory-startup --python mondo.py -- $T/strati giorno
+export PYTHONPATH=../../T-036-concetto/rive/slo-in-piedi
+blender -b --factory-startup --python mondo.py -- $T/strati2 giorno
+blender -b --factory-startup --python mondo.py -- $T/strati_sera sera
+blender -b --factory-startup --python mondo.py -- $T/strati_notte notte
 python volto.py $T/volto
-python ui.py $T/ui
-python film.py $T/strati $T/volto $T/ui $T/primo-avvio-123.mp4
-python controlla.py distinti $T/primo-avvio-123.mp4
+python luci_slo.py $T/volto $T/slo
+python ui.py $T/ui2
+python rive_avvio.py $T $T/rive/avvio
+rive $T/rive/avvio --verify && rive $T/rive/avvio --once
+python riprendi_b.py $T/rive/avvio $T/primo-avvio-giorno.mp4 giorno      # anche notte-1, notte-3, notte-7, senza-dati-5
+python controlla.py distinti $T/primo-avvio-giorno.mp4
 ```
-
-## Verso Rive
-
-Gli strati del mondo (`strati/*.png` con `strati.json`: posizione a scorrimento zero e quanto scorre) e le parti
-del volto (`volto/*.png` con `volto.json`: centri in coordinate del ritaglio di Slo) sono già pezzi da mettere in
-Rive; i canali di `regia.py` sono quelli di `anima.py` più `occhi.ap`, `bocca.forma` e lo sguardo. Il video di
-questa consegna non passa da Rive: la scena Rive del primo avvio non è ancora montata.

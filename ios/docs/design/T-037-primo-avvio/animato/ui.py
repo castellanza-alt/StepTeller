@@ -55,6 +55,30 @@ body{--ink:#141414;--red:#E5231B;--mute:#6f675c;--carta:#FFFBF1;position:relativ
 .pallino:before{left:18%;top:12%;width:42%;height:38%}
 .nota{position:absolute;font-family:"Bradley Hand","Chalkboard SE",cursive;font-weight:700;color:var(--red);font-size:20px;
  line-height:1.05;white-space:nowrap}
+.nota{text-shadow:0 0 2px #FFF8EA,0 0 4px #FFF8EA,0 0 6px #FFF8EA,0 0 9px #FFF8EA,0 0 12px #FFF8EA,0 0 14px rgba(255,248,234,.9)}
+.card{position:absolute;left:18px;right:18px;border-radius:24px}
+.riga{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.riga .t{font-size:17px;font-weight:800}.riga .e{font-size:14.5px;color:var(--mute);margin-top:2px}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+.pm{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;position:absolute}
+.pm.chiaro{background:radial-gradient(circle at 35% 30%,#fff,#F1E6D0);border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);color:var(--ink)}
+.num{position:absolute;left:0;right:0;text-align:center;font-size:40px;font-weight:800;letter-spacing:-.01em}
+.num small{display:block;font-size:14px;color:var(--mute);font-weight:700;letter-spacing:0;margin-top:-2px}
+.media{position:absolute;left:0;right:0;text-align:center;font-size:14.5px;color:var(--mute)}
+.chips{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.chip{padding:7px 14px;border-radius:16px;border:2px solid var(--ink);font-size:15px;font-weight:800;background:#FFF8EA}
+.chip.si{background:linear-gradient(#F2564E,#C81B14);color:#FFF8EC}
+.ora{font-size:30px;font-weight:800;color:var(--red);border-bottom:3px dashed var(--red);padding-bottom:2px}
+.notif{position:absolute;left:18px;right:18px;border-radius:20px;padding:11px 13px;display:flex;gap:11px;
+ background:rgba(255,252,245,.97);border:2px solid var(--ink);box-shadow:0 8px 20px rgba(60,40,20,.16)}
+.notif .ic{width:38px;height:38px;border-radius:9px;background:linear-gradient(#F2564E,#C81B14);color:#FFF8EC;display:grid;
+ place-items:center;font-weight:800;font-size:20px;border:2px solid var(--ink);flex:none}
+.notif .h{font-size:13px;font-weight:800;display:flex;justify-content:space-between;color:#3a342c}
+.notif .h span{font-weight:600;color:var(--mute)}
+.notif .b{font-size:14.5px;line-height:1.3;margin-top:2px}
+.btn2{position:absolute;left:0;right:0;top:798px;text-align:center;font-size:16px;font-weight:800;color:var(--mute)}
+.notte .st,.notte .salta{color:#F3ECDD}.notte .st i{border-color:#F3ECDD}.notte .st i:after{background:#F3ECDD}
+.notte .home{background:#F3ECDD}
 .kb{position:absolute;left:0;right:0;bottom:0;height:336px;background:#d3d5db;padding:8px 3px 0}
 .kb .r{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
 .kb .k{height:42px;width:33px;border-radius:5px;background:#fff;color:#141414;display:grid;place-items:center;
@@ -71,7 +95,10 @@ FRECCIA = ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M4,12 H19 M
 
 
 def pagina(corpo):
-    return '<!doctype html><meta charset="utf-8"><style>%s</style><body>%s</body>' % (CSS, corpo)
+    classe = ""
+    if corpo.startswith("<!--notte-->"):
+        classe = ' class="notte"'
+    return '<!doctype html><meta charset="utf-8"><style>%s</style><body%s>%s</body>' % (CSS, classe, corpo)
 
 
 def passi(n):
@@ -80,6 +107,10 @@ def passi(n):
 
 def bolla(titolo, sotto, coda_x=96):
     return '<div class="bolla carta"><h1>%s</h1><p>%s</p>%s</div>' % (titolo, sotto, CODA % coda_x)
+
+
+def bottone(t):
+    return '<div class="lucido btn">%s</div>' % t
 
 
 STRATI = {
@@ -104,6 +135,46 @@ STRATI = {
                  + '<div class="k g">⌫</div></div><div class="r"><div class="k g">123</div><div class="k g">☺</div>'
                  '<div class="k sp">spazio</div><div class="k inv">invio</div></div></div>'),
 }
+STRATI.update({
+    "cornice_notte": '<!--notte--><div class="st"><span>9:41</span><i></i></div><div class="home"></div>',
+    "passi1_notte": '<!--notte-->' + passi(1) + '<div class="salta">Salta</div>',
+    "passi3_notte": '<!--notte-->' + passi(3),
+    "passi4": passi(4), "passi5": passi(5), "passi6": passi(6), "passi7": passi(7),
+    "passi7_notte": '<!--notte-->' + passi(7),
+    "bolla4": bolla('Mi fai vedere<br>i tuoi passi?', 'Li leggo da Salute per sapere quanta strada fare. <b>Leggo e basta</b>: '
+                    'non scrivo niente e i dati restano nel tuo account Apple.', 130),
+    "card4": ('<div class="card carta riga" style="top:318px"><svg width="44" height="44" viewBox="0 0 44 44">'
+              '<rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="#FFF8EA" stroke="#141414" stroke-width="3"/>'
+              '<path d="M22 33s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z" fill="#E5231B"/></svg>'
+              '<div><div class="t">Passi</div><div class="e">solo lettura · niente in rete</div></div></div>'),
+    "nota4": '<div class="nota" style="left:250px;top:404px;font-size:19px;transform:rotate(-4deg)">poi te lo<br>chiede l\'iPhone</div>',
+    "btn_vabene": bottone("Va bene"),
+    "bolla5": bolla('Di solito fai <b>6.200</b> passi.<br>Partiamo da <b>7.000</b>?',
+                    'Un po\' più di adesso: la strada si allunga piano piano.', 130),
+    "bolla5_senza": bolla('Quanti passi al giorno<br>proviamo a fare?', 'Scegli tu da dove partire. Lo cambi quando vuoi.', 130),
+    "card5": '<div class="card carta" style="top:262px;height:150px"><div class="media" style="top:112px">la tua media degli ultimi 30 giorni: 6.200</div></div>',
+    "card5_senza": ('<div class="card carta" style="top:262px;height:150px"><div class="chips" style="top:104px">'
+                    '<span class="chip">5.000</span><span class="chip">7.000</span><span class="chip">10.000</span></div></div>'),
+    "chip_si": ('<div class="card" style="top:262px;height:150px;border:2.5px solid transparent"><div class="chips" style="top:104px">'
+                '<span class="chip" style="visibility:hidden">5.000</span><span class="chip si">7.000</span>'
+                '<span class="chip" style="visibility:hidden">10.000</span></div></div>'),
+    "meno": '<div class="pm chiaro" style="left:38px;top:282px">−</div>',
+    "piu": '<div class="pm chiaro" style="left:307px;top:282px">+</div>',
+    "n7000": '<div class="num" style="top:278px">7.000<small>passi al giorno</small></div>',
+    "n7500": '<div class="num" style="top:278px">7.500<small>passi al giorno</small></div>',
+    "btn_7000": bottone("Partiamo da 7.000"),
+    "btn_cosi": bottone("Va bene così"),
+    "bolla6": bolla('La sera ti dico<br>quanto manca?', 'Una notifica sola, all\'ora che vuoi tu. Se hai già fatto, festeggiamo. '
+                    'Se no, ti dico quanto manca.', 130),
+    "card6": ('<div class="card carta" style="top:282px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">'
+              '<span style="font-size:17px;font-weight:800">Ogni sera alle</span><span class="ora">20:30</span></div>'),
+    "notifica": ('<div class="notif" style="top:356px"><div class="ic">N</div><div style="flex:1"><div class="h">NEAT<span>20:30</span></div>'
+                 '<div class="b"><b>Slo:</b> mancano 1.800 passi, Marta. Un giretto dopo cena e ci siamo!</div></div></div>'),
+    "btn_avvisami": '<div class="lucido btn" style="top:722px">Sì, avvisami</div>',
+    "no_grazie": '<div class="btn2">No, grazie</div>',
+    "bolla7": bolla('Pronta, <b>Marta</b>?<br>Si parte!', 'La prima tappa è a 2.500 passi. Io sono già sulla strada.', 130),
+    "btn_andiamo": bottone("Andiamo!"),
+})
 OPZ = (('Al maschile', 'Slo: «Sei arrivato!»'), ('Al femminile', 'Slo: «Sei arrivata!»'), ('Senza genere', 'Slo: «Ce l\'hai fatta!»'))
 STRATI["scelte"] = '<div class="scelte carta">' + ''.join(
     '<div class="opz"><span class="o"></span><div><div class="t">%s</div><div class="e">%s</div></div></div>' % o for o in OPZ) + '</div>'
@@ -117,7 +188,9 @@ PALLINO_Y = 262 + 2.5 + 4 + 56 + 2 + 28 - 8
 STRATI["pallino"] = STRATI["pallino"] % PALLINO_Y
 CENTRI = {"vai": (339, 280), "btn_avanti": (196.5, 763), "btn_capito": (196.5, 763), "pallino": (49, PALLINO_Y + 8),
           "scelte": (196.5, 352), "bolla": (196.5, 150),
-          "opz_femminile": (196.5, 262 + 2.5 + 4 + 56 + 2 + 28)}
+          "opz_femminile": (196.5, 262 + 2.5 + 4 + 56 + 2 + 28),
+          "meno": (62, 306), "piu": (331, 306), "btn_avvisami": (196.5, 751), "no_grazie": (196.5, 808), "card4": (196.5, 355),
+          "notifica": (196.5, 400), "card5": (196.5, 337), "card6": (196.5, 311), "num": (196.5, 305)}
 
 
 def scatta(cart, nome, html, tmp):

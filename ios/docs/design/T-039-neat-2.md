@@ -10,8 +10,9 @@ Testi: `T-039-testi.md`.
 - `k = larghezza schermo / 393`. **k scala solo il mondo e Slo**; testi, carte e bottoni restano in punti.
 - Le carte restano crema anche di notte, solo più spente («carta al lume»): così contorno nero, testi e bottoni sono gli
   stessi in tutte le luci e cambia solo la tabella dei colori.
-- Luce: **notte** se il tema è notte; **sera** se il tema è giorno e l'ora è tra le 18 e le 20; se no **giorno**. Il cambio
-  a schermo aperto è una dissolvenza di 0,8 s.
+- Luce, col tema **Sistema**, segue l'ora vera (deciso dal Director il 22/12, non più l'aspetto chiaro o scuro del telefono):
+  **giorno** 6:30–18, **sera** 18–20:30, **notte** 20:30–6:30. Tema Notte: sempre notte. Tema Giorno: giorno, e sera tra le 18 e le
+  20:30. Carte, testi e barra di stato seguono la luce, non il telefono. Il cambio a schermo aperto è una dissolvenza di 0,8 s.
 
 ## 2. Colori
 | Nome | Giorno | Sera | Notte | Uso |
@@ -128,7 +129,7 @@ stringe fino a 0,8.
 | `home-3-tappa-presa` | `esulta` | gagliardetto da bianco a rosso con uno scatto (scala 1 → 1,25 → 1, 0,35 s) |
 | `home-4-bandierina` | `esulta` | coriandoli dietro Slo e fumetto, 2,5 s; «Obiettivo raggiunto» al posto dei minuti |
 | `home-5-sera` | ferma | `luce` 1, finestre accese |
-| `home-6-notte` | `dorme` dalle 22, o a obiettivo fatto | `luce` 2, luna 48k al posto di `luna_notte` in `cielo`, 26 stelle |
+| `home-6-notte` | `dorme` dalle 22 alle 6:30 con qualunque tema, o a obiettivo fatto | `luce` 2, luna 48k al posto di `luna_notte` in `cielo`, 26 stelle |
 | `home-7-guarda-avanti` | fuori scena | fumetto nascosto (0,15 s), bottone «Torna da Slo» con freccia a sinistra |
 | `home-8-senza-dati` | ferma | carta con la strada in Salute e il bottone rosso; Slo a casa, niente barra |
 
@@ -137,7 +138,7 @@ soli dopo 6 s senza tocchi, in 0,7 s.
 
 ## 6. Storico (`storico`, `storico-notte`)
 Pagina che scorre, fondo cielo fisso, margini 16. Testata: bottone tondo indietro + `titolo`, da `S + 8`.
-1. **Strada dei giorni**, alta 280, da bordo a bordo, scorre in orizzontale e parte da oggi. Un giorno ogni **52**, l'ultimo (oggi) 20 più in là con Slo a scala 0,5 e piedi a 214. Strada: `strada_giorni` di D2 ripetuta, a 0,8. Gagliardetti di D2 a 0,8: rosso preso,
+1. **Strada dei giorni**, alta 280, da bordo a bordo, scorre in orizzontale e parte da oggi. Un giorno ogni **52**; tra ieri e oggi **72** (52 + 20), con Slo a scala 0,5 e piedi a 214. Strada: `strada_giorni` di D2 ripetuta, a 0,8. Gagliardetti di D2 a 0,8: rosso preso,
    bianco no; `sasso` a 0,8 per il Jolly; niente se mancano i dati. Nome del giorno a y 250 (`piccolo`). Area toccabile 52 × 110.
    Scelto: ovale tratteggiato 54 × 84, linea 3 (`rossoTesto`, notte FFD9C8) e fumetto a 18 con la coda sul giorno, fondo a y 104;
    vicino ai bordi si sposta il fumetto, non la coda. Di suo è scelto oggi.
@@ -171,6 +172,7 @@ Piccolo 158 × 158 e medio 338 × 158 (si adattano). Fondo sfumatura del cielo; 
 
 ## 10. Avvio (`splash`, `splash-notte`)
 1. Schermata di lancio di iOS: colore pieno `cieloAlto` (chiaro FFFBF2, scuro 141A44). Nessuna immagine.
+   iOS la sceglie dall'aspetto del telefono: se la luce dell'app è un'altra, il primo fotogramma parte da quel colore e sfuma in 0,25 s.
 2. Il primo fotogramma dell'app è già la Home, col suo cielo e il suo mondo: nessun salto di colore. In 0,2 s compare il mondo; le
    quattro tessere cadono (0,08 s una dall'altra, 0,35 s ognuna, un rimbalzo di 20) a x 66, 152,5, 239 e 325,5, tutto per `k`.
    Immagini `consegna/tessere/tessera_{N,E,A,T}_{giorno,sera,notte}.png` (2x, 100 × 190 punti): x è il centro, il lato alto sta 164 sopra i piedi.

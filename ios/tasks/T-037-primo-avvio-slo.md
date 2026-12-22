@@ -101,6 +101,20 @@ da correggere, visti dal Director nei fotogrammi:
 - **Rive:** la A era composta in Python. La B deve girare davvero in Rive (macchina a stati, ingressi per le
   reazioni) e i video si riprendono da lì. Se qualcosa in Rive non regge, dillo e mostra la differenza.
 
+**Correzioni alla consegna B (22/12/2026).** William: «Sì, procedi». Visti dal Director nei fotogrammi:
+- **Battito d'occhi, non risolto:** a palpebra a metà Slo ha uno sguardo cattivo (giorno, secondo 20; notte 1, verso il
+  secondo 5,7). Il bordo della palpebra è dritto e scende verso il naso. Deve essere un arco che segue l'occhio, più
+  alto al centro, oppure si passa da aperto a chiuso senza la posa a metà. Nessun fotogramma deve sembrare arrabbiato.
+- **Notte:** Slo è tutta azzurra, pancia compresa, e sembra un altro personaggio. Deve restare chiara, con pancia
+  crema, guance e guscio rosso riconoscibili: luna sui bordi e ombre fredde, non una tinta uniforme.
+- **Schermata 5:** a 7.500 il bottone dice ancora «Partiamo da 7.000». Il bottone segue il numero.
+- **Schermata 3:** la freccia della tappa finisce a destra della panchina, nel prato; deve indicarla.
+- Slo resta di tre quarti: l'immagine di profilo non c'è.
+
+Consegna leggera: niente video intero da capo. Un confronto fermo di Slo di giorno e di notte accanto all'immagine di
+William, un clip corto del battito a velocità normale e rallentato, le clip di notte 1 e 7, un fermo della 3 e della 5, il
+nuovo `.riv`. Non toccare nomi della tavola, della macchina a stati e degli ingressi: li usa T-038.
+
 **Se non arrivi all'altezza** (bocche, posa di lato, oggetti dipinti), non consegnare un ripiego: scrivi nell'Esito
 cosa manca e prepara il testo preciso con cui William può farsi generare l'immagine, come ha fatto con Slo.
 

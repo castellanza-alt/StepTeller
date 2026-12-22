@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **22/12/2026**, build di prova 1.3.99 (1.249.1), T-038: William fa il «Giro di prova» sul suo iPhone (iPhone19,7,
+  iOS 27.3) e manda il riassunto, senza commento: 60,0 fotogrammi al secondo arrivati allo schermo, 1 perso su 5347,
+  peggiore 33 ms, memoria massima 248 MB. Il giudizio a occhio non l'ha ancora dato. → T-038
 - **22/12/2026**, T-037, secondo giro, consegna B: le sette schermate animate in Rive, giorno e notte, viste in chat
   con i difetti elencati dal Director. Alla proposta di correggerli e poi provare la scena su un iPhone: «Sì, procedi».
   Slo di profilo non è arrivata: resta di tre quarti. → T-037 correzioni, T-038

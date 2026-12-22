@@ -81,7 +81,7 @@ le frasi nuove possono restare in italiano ovunque.
 
 ### Designer (22/12/2026)
 **D1, D2 e D3 consegnate** sul ramo `design/T-039-neat-2`. Specifica: `docs/design/T-039-neat-2.md` (numeri di Slo e mondo al §13).
-File pronti: `docs/design/T-039-neat-2/consegna/` (`slo.riv`, `slo/`, `mondo/`, `coriandoli/`, `icona/`). Fermi: `/Volumes/SSD/Temp/NEAT/t039/fermi/`.
+File pronti: `docs/design/T-039-neat-2/consegna/` (`slo.riv`, `slo/`, `mondo/`, `coriandoli/`, `icona/`, `tessere/`). Fermi: `/Volumes/SSD/Temp/NEAT/t039/fermi/`.
 - **Provato** con il comando `rive`: 48 sequenze di comandi ravvicinati finiscono nello stato giusto, 52 scatti e nessuno perso; Slo non
   tocca mai i bordi della tavola. Icona provata con lo strumento di Icon Composer nelle sei versioni di iOS.
 - **Non provato:** `slo.riv` e le strisce dentro l'app e su telefono; testo molto grande, movimento ridotto, VoiceOver, due tappe e feste

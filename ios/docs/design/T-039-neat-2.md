@@ -169,6 +169,7 @@ Piccolo 158 × 158 e medio 338 × 158 (si adattano). Fondo sfumatura del cielo; 
 1. Schermata di lancio di iOS: colore pieno `cieloAlto` (chiaro FFFBF2, scuro 141A44). Nessuna immagine.
 2. Il primo fotogramma dell'app è già la Home, col suo cielo e il suo mondo: nessun salto di colore. In 0,2 s compare il mondo; le
    quattro tessere cadono (0,08 s una dall'altra, 0,35 s ognuna, un rimbalzo di 20) a x 66, 152,5, 239 e 325,5, tutto per `k`.
+   Immagini `consegna/tessere/tessera_{N,E,A,T}_{giorno,sera,notte}.png` (2x, 100 × 190 punti): x è il centro, il lato alto sta 164 sopra i piedi.
 3. A 1,1 s saltano via verso destra in 0,45 s mentre arrivano Slo, barra e carta. In tutto **1,6 s**; un tocco salta.
 
 ## 11. Movimento ridotto e VoiceOver

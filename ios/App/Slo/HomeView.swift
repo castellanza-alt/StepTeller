@@ -3,10 +3,9 @@ import SwiftUI
 
 /// Home (T-039 §5): Slo on today's road, what she says, the day's card.
 struct HomeView: View {
-    /// Settings, History, splash or a celebration over it.
+    /// Settings, History or a celebration over it.
     let covered: Bool
     let party: PartyItem?
-    let splash: Bool
     let remote: WorldRemote
     let onHistory: () -> Void
     let onSettings: () -> Void
@@ -20,6 +19,10 @@ struct HomeView: View {
     @State private var away = false
     @State private var cardHeight: CGFloat = 136
     @State private var greeted = false
+    /// Said hello at this opening: only once today's number is known.
+    @State private var welcomed = false
+    /// A stop reached under a Jolly card: Slo cheers when it closes.
+    @State private var owesCheer = false
     @State private var walkedTo: Double?
     @State private var minute = 0
     @State private var jumping = false
@@ -38,7 +41,7 @@ struct HomeView: View {
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)
-                if party == nil, !splash {
+                if party == nil {
                     Group {
                         // bubble, its bottom 20 above her head
                         if !away, let line = store.sloLine {
@@ -73,6 +76,7 @@ struct HomeView: View {
         .onAppear { if ready { opened() } }
         .onChange(of: ready) { _, now in if now { opened() } else { leave() } }
         .onChange(of: store.roadPosition) { _, _ in if ready { walk() } }
+        .onChange(of: store.knowsToday) { _, now in if now, ready { walk(); welcome() } }
         .onChange(of: store.steps) { _, _ in store.updateSloLine() }
         .onChange(of: store.goal) { _, _ in store.updateSloLine() }
         .onChange(of: store.lastUpdate) { _, _ in store.updateSloLine() }
@@ -98,8 +102,10 @@ struct HomeView: View {
         s.party = party != nil
         s.partyAtFlag = party?.isGoal == true
         s.partyScale = short ? 1 : 1.25
-        s.hidesSlo = splash
         s.still = still
+        let left = store.road.position(steps: store.walkedSteps)
+        s.end = store.knowsToday ? store.roadPosition : left
+        s.start = min(left, s.end)
         return s
     }
 
@@ -110,6 +116,17 @@ struct HomeView: View {
         store.updateSloLine()
         walkedTo = nil
         walk()
+        welcomed = false
+        welcome()
+        if owesCheer {
+            owesCheer = false
+            Task { try? await Task.sleep(for: .seconds(0.5)); if ready { cheer() } }
+        }
+    }
+
+    private func welcome() {
+        guard store.knowsToday, !welcomed else { return }
+        welcomed = true
         if !greeted, store.roadPosition < 0.01, !store.isSloAsleep() {
             greeted = true
             Task { try? await Task.sleep(for: .seconds(0.5)); remote.gesture(.waves) }
@@ -122,7 +139,7 @@ struct HomeView: View {
     /// From where she was left (0 on a new day) to now.
     private func walk() {
         let to = store.roadPosition
-        guard walkedTo != to else { return }
+        guard store.knowsToday, walkedTo != to else { return }
         let from = walkedTo ?? store.road.position(steps: store.walkedSteps)
         walkedTo = to
         remote.go(from: min(from, to), to: to)
@@ -131,8 +148,12 @@ struct HomeView: View {
     private func arrived() {
         let before = store.walkedSteps
         if store.steps != before { store.walkedSteps = store.steps }
-        guard ready, before < store.steps else { return }
+        guard before < store.steps else { return }
         let road = store.road
+        guard ready else {
+            owesCheer = party != nil && !road.isDone(steps: store.steps) && road.stops.contains { $0.steps > before && $0.steps <= store.steps }
+            return
+        }
         if road.isDone(steps: store.steps), !road.isDone(steps: before) {
             cheer()          // the confetti fall with the celebration, right after
         } else if road.stops.contains(where: { $0.steps > before && $0.steps <= store.steps }) {
@@ -184,8 +205,8 @@ struct HomeView: View {
     private var topBar: some View {
         let s = store.history.streak
         return HStack(spacing: 8) {
-            // without Health the streak is not known: no «0 days»
-            if !store.lacksData {
+            // without Health, or before it is read for the first time, the streak is not known: no «0 days»
+            if store.knowsStreak {
             Plate(text: type.isAccessibilitySize ? "\(s.streak)" : SloVoice.days(s.streak)) { WorldObject(name: "gagliardetto_rosso", height: 22) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Serie: \(SloVoice.days(s.streak)) di fila").accessibilitySortPriority(6)
@@ -213,7 +234,7 @@ struct HomeView: View {
             .paperCard(24)
             .accessibilitySortPriority(9)
         } else {
-            let plan = store.plan, road = store.road
+            let plan = store.plan, road = store.road, known = store.knowsToday
             VStack(alignment: .leading, spacing: 0) {
                 let line = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
                 line {
@@ -223,6 +244,7 @@ struct HomeView: View {
                         Text(plan.steps == 1 ? "passo" : "passi").slo(17, .semibold)
                     }
                     .foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.6)
+                    .opacity(known ? 1 : 0).id(known)          // its place stays empty: never a 0 that is not true, nor a count from it
                     .accessibilityHidden(true)
                     if !type.isAccessibilitySize { Spacer(minLength: 4) }
                     lookButton.accessibilitySortPriority(7)
@@ -231,8 +253,8 @@ struct HomeView: View {
                 DayBar(progress: plan.progress, stops: road.stops.map { ($0.fraction, plan.steps >= $0.steps) }, done: plan.isDone)
                     .padding(.top, 4)
                 ViewThatFits(in: .horizontal) {
-                    HStack { goalText(plan); Spacer(); leftText(plan) }
-                    VStack(alignment: .leading, spacing: 2) { goalText(plan); leftText(plan) }
+                    HStack { goalText(plan); Spacer(); leftText(plan).opacity(known ? 1 : 0).id(known) }
+                    VStack(alignment: .leading, spacing: 2) { goalText(plan); leftText(plan).opacity(known ? 1 : 0).id(known) }
                 }
                 .padding(.top, 9)
                 .accessibilityHidden(true)
@@ -241,9 +263,9 @@ struct HomeView: View {
             .paperCard(24)
             .overlay {
                 Color.clear.allowsHitTesting(false).accessibilityElement()
-                    .accessibilityLabel(summary(plan)).accessibilitySortPriority(9)
+                    .accessibilityLabel(summary(plan)).accessibilitySortPriority(9).accessibilityHidden(!known)
             }
-            .animation(still ? nil : .snappy, value: plan.steps)
+            .animation(still || !known ? nil : .snappy, value: plan.steps)
         }
     }
 

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="vc1-00-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!-- The world as the Home draws it, without Slo: sky, road where her feet will be, meadow down to the edge. -->
+        <scene sceneID="sc1-00-001">
+            <objects>
+                <viewController id="vc1-00-001" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vw1-00-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="LaunchSky" translatesAutoresizingMaskIntoConstraints="NO" id="sky-00-001">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mea-00-001">
+                                <rect key="frame" x="0.0" y="816" width="393" height="36"/>
+                                <color key="backgroundColor" name="LaunchMeadow"/>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="LaunchWorld" translatesAutoresizingMaskIntoConstraints="NO" id="wor-00-001">
+                                <rect key="frame" x="0.0" y="410" width="393" height="408"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="wor-00-001" secondAttribute="height" multiplier="393:408" id="c01-00-001"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="saf-00-001"/>
+                        <color key="backgroundColor" name="LaunchBackground"/>
+                        <constraints>
+                            <constraint firstItem="sky-00-001" firstAttribute="top" secondItem="vw1-00-001" secondAttribute="top" id="c02-00-001"/>
+                            <constraint firstItem="sky-00-001" firstAttribute="leading" secondItem="vw1-00-001" secondAttribute="leading" id="c03-00-001"/>
+                            <constraint firstAttribute="trailing" secondItem="sky-00-001" secondAttribute="trailing" id="c04-00-001"/>
+                            <constraint firstAttribute="bottom" secondItem="sky-00-001" secondAttribute="bottom" id="c05-00-001"/>
+                            <constraint firstItem="wor-00-001" firstAttribute="leading" secondItem="vw1-00-001" secondAttribute="leading" id="c06-00-001"/>
+                            <constraint firstAttribute="trailing" secondItem="wor-00-001" secondAttribute="trailing" id="c07-00-001"/>
+                            <constraint firstItem="saf-00-001" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="wor-00-001" secondAttribute="bottom" id="c08-00-001"/>
+                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="wor-00-001" secondAttribute="bottom" constant="12" id="c09-00-001"/>
+                            <constraint firstItem="saf-00-001" firstAttribute="bottom" secondItem="wor-00-001" secondAttribute="bottom" priority="500" id="c10-00-001"/>
+                            <constraint firstItem="mea-00-001" firstAttribute="leading" secondItem="vw1-00-001" secondAttribute="leading" id="c11-00-001"/>
+                            <constraint firstAttribute="trailing" secondItem="mea-00-001" secondAttribute="trailing" id="c12-00-001"/>
+                            <constraint firstAttribute="bottom" secondItem="mea-00-001" secondAttribute="bottom" id="c13-00-001"/>
+                            <constraint firstItem="mea-00-001" firstAttribute="top" secondItem="wor-00-001" secondAttribute="bottom" constant="-2" id="c14-00-001"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr1-00-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="LaunchSky" width="4" height="852"/>
+        <image name="LaunchWorld" width="393" height="408"/>
+        <namedColor name="LaunchBackground"><color red="1" green="0.98431372549019602" blue="0.94901960784313721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></namedColor>
+        <namedColor name="LaunchMeadow"><color red="0.90196078431372551" green="0.89803921568627454" blue="0.7686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></namedColor>
+    </resources>
+</document>

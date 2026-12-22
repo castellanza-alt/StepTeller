@@ -4,7 +4,7 @@ import SwiftUI
 enum AppPage { case history, settings }
 
 /// Root of the app: the light (day, evening, night), Slo's introduction or the Home with History and Settings over it,
-/// the celebrations and the splash.
+/// the celebrations. At a cold launch the Home is there from the first frame: no letters falling over it.
 struct RootView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
@@ -26,8 +26,6 @@ struct RootView: View {
     @State private var replaying = false
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
-    @State private var splash = SplashView.atLaunch()
-    @State private var splashCovers = true
     @State private var remote = WorldRemote()
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
     private let skipIntro: Bool
@@ -69,7 +67,7 @@ struct RootView: View {
 
     /// Celebration on screen: Jolly gift, used, earned, then the goal; only when it can be seen.
     private var party: PartyItem? {
-        guard page == nil, !splash, !showsIntro else { return nil }
+        guard page == nil, !showsIntro else { return nil }
         if let goalParty { return goalParty }
         guard let item = store.popups.first, scenePhase == .active, !popupPause else { return nil }
         return .jolly(item)
@@ -85,9 +83,9 @@ struct RootView: View {
                     IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
-                    HomeView(covered: page != nil || party != nil || splash || leavingIntro, party: party, splash: splash && splashCovers, remote: remote,
+                    HomeView(covered: page != nil || party != nil || leavingIntro, party: party, remote: remote,
                              onHistory: { show(.history) }, onSettings: { show(.settings) })
-                        .accessibilityHidden(page != nil || party != nil || splash)
+                        .accessibilityHidden(page != nil || party != nil)
                     if let party {
                         PartyView(item: party, onClose: closeParty).id(party.id).transition(.opacity).zIndex(1)
                             .onAppear { cheer(party) }
@@ -107,11 +105,6 @@ struct RootView: View {
                         .zIndex(2)
                     }
                 }
-                if splash, !showsIntro {
-                    SplashView(onLeave: { withAnimation(.easeOut(duration: 0.4)) { splashCovers = false } },
-                               onEnd: { splash = false; celebrateIfNeeded() })
-                        .zIndex(3)
-                }
             }
             .environment(\.slo, palette)
             .animation(.easeInOut(duration: 0.8), value: light)
@@ -124,7 +117,7 @@ struct RootView: View {
         // Health, observation and reminders start only once the introduction is done.
         .task(id: showsIntro) {
             await OldVoice.retire()
-            if showsIntro { splash = false } else { await store.start() }
+            if !showsIntro { await store.start() }
         }
         .onAppear { celebrateIfNeeded() }
         .onChange(of: scenePhase) { _, phase in
@@ -223,7 +216,7 @@ extension RootView {
         #endif
         // only with a read of today: on wake-up the number may still be yesterday's
         // live state, not `scenePhase`: this also runs from a task started 0.3 s earlier (`closeParty`)
-        guard UIApplication.shared.applicationState == .active, goalParty == nil, !splash, page == nil, !showsIntro,
+        guard UIApplication.shared.applicationState == .active, goalParty == nil, page == nil, !showsIntro,
               store.goal > 0, store.plan.isDone, store.origin == .health,
               let read = store.lastUpdate, Calendar.current.isDateInToday(read),
               store.popups.isEmpty, !popupPause

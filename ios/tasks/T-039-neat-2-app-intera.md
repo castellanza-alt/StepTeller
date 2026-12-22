@@ -119,7 +119,24 @@ etichette); firma e pacchetto Rive su GitHub.
 - Primo avvio → Home: dissolvenza da strada a strada; tolta la striscia chiara sotto il prato nella schermata del nome.
 - Jolly di notte nei colori di giorno, su targhette e feste.
 - Cambio di giorno con l'app in memoria: provato nel Simulatore simulando i dati di ieri (`-stepteller.debugNextDay 1`), non a mezzanotte vera.
-- Video in `/Volumes/SSD/Temp/NEAT/t039/app/`: `home-apertura.mov`, `primo-avvio-gia-utente.mov`; screenshot `h-festa`, `h-nodati`, `h-usato`, `h-notte`.
+- Video in `/Volumes/SSD/Temp/NEAT/t039/app/`: `primo-avvio-gia-utente.mov` (l'apertura è rifatta: vedi terzo giro); screenshot `h-festa`, `h-nodati`, `h-usato`, `h-notte`.
 - Difetto 1 del QA (fascia nella schermata del nome): la scena è opaca, quindi il prato sta davanti e non sotto; controllato nelle tre luci su iPhone 18 Pro e SE.
 - Seconda revisione indipendente, sulle sole modifiche di questo giro: tre rilievi, corretti (serie ricontata su giorni vecchi se Salute tace, festa
   che poteva dire un giorno in meno, prato troppo alto su SE). 165 test. Da sapere: se si revoca il permesso di Salute il widget tiene l'ultima serie nota.
+
+**Terzo giro: l'apertura** (tempi dal video, Release nel Simulatore, dal primo movimento dopo il tocco)
+
+| | prima | dopo |
+|---|---|---|
+| qualcosa di disegnato | 1,84–1,98 s | 0,25–0,27 s |
+| Home con la cartella | 3,06–3,25 s | 1,8–2,2 s (una volta su 18: 4,0 s, non ripetuto, causa non trovata) |
+
+- Dove andava il tempo: circa 1,5 s prima della prima riga dell'app (carico del sistema; un'app vuota sullo stesso Mac fa lo stesso), 0,2 s per
+  costruire la Home (0,04 le immagini), 0,25 s Rive, 0,05 s Salute, più 1,1 s di lettere.
+- Schermata di lancio `App/Launch.storyboard` col mondo fermo, chiara e scura; la Home arriva intera con Slo ferma; Rive parte dopo il primo
+  fotogramma e lo scambio non si vede. Lettere solo in «già utente». Finché non c'è un numero vero il posto di passi e serie resta vuoto.
+- Provato: iPhone 18 Pro, SE, Pro Max; aggiornamento sopra la build precedente. Il Simulatore ricorda la vecchia immagine di lancio se il numero
+  di build non cambia. La schermata di lancio segue il telefono, non il tema scelto nell'app: con telefono chiaro di sera o di notte si passa dal giorno.
+- Revisione indipendente: sei rilievi, cinque corretti (saluto prima del numero, gesti durante il caricamento, esultanza sotto un Jolly, numero di
+  ieri dopo mezzanotte, zero che rotola); resta uno scarto di circa 6 punti della strada sugli schermi larghi 375. 165 test.
+- Video: `avvio-giorno.mov`, `avvio-notte.mov` in `/Volumes/SSD/Temp/NEAT/t039/app/`.

@@ -97,6 +97,8 @@ final class StepsStore {
     @ObservationIgnored private var lastCalibration: Date?
     @ObservationIgnored private var observing = false
     @ObservationIgnored private var started = false
+    /// When the known count was put on screen without a read: past midnight it is yesterday's.
+    @ObservationIgnored private var seededAt: Date?
     /// Deferred work (widget reload, reminder rescheduling) after a burst of changes.
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var pendingWidgetReload = false
@@ -168,6 +170,7 @@ final class StepsStore {
         #endif
         if seedSteps, let cached = SharedStore.cachedStepsToday(now: Date(), calendar: controller.calendar) {
             state.seed(cachedSteps: cached)
+            seededAt = Date()
         }
         SharedStore.goal = goal              // the widget reads goal, calibration, speed and units from the App Group
         SharedStore.speed = speed
@@ -229,10 +232,11 @@ final class StepsStore {
     /// The app wakes up on another day: yesterday's count goes away before anyone looks at it, and until the read there
     /// is today's known one, if any.
     func dropYesterday(now: Date = Date()) {
-        guard let read = lastUpdate, !controller.calendar.isDate(read, inSameDayAs: now) else { return }
+        guard let read = lastUpdate ?? seededAt, !controller.calendar.isDate(read, inSameDayAs: now) else { return }
         var fresh = StepsState()
         fresh.setHealthAvailable(state.healthAvailable)
         if let known = SharedStore.cachedStepsToday(now: now, calendar: controller.calendar) { fresh.seed(cachedSteps: known) }
+        seededAt = now
         state = fresh
         sloLine = nil
     }

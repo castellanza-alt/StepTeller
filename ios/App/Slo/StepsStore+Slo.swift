@@ -18,6 +18,9 @@ extension StepsStore {
     /// Something is known about today: before that Slo waits, without words.
     var knowsToday: Bool { steps > 0 || (lastUpdate != nil && (!showsNoDataWarning || history.refreshedAt != nil)) }
 
+    /// The streak on screen is the saved one or a counted one.
+    var knowsStreak: Bool { !lacksData && (history.showsCachedStreak || history.refreshedAt != nil) }
+
     func sloDay(now: Date = AppClock.now()) -> SloDay {
         let t = Calendar.current.dateComponents([.hour, .minute], from: now)
         let streak = history.streak

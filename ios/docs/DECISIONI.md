@@ -29,6 +29,13 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-058 Tutto nello stile di Slo, tutto animato, 60 fotogrammi al secondo (22/12/2026, William).** Visto il primo
+  avvio in schermate ferme: «Mi piace moltissimo. Ma sia chiaro: tutto da fare con lo stile di Slo e tutto animato.
+  Deve essere come un cartone animato fluidissimo (60 fps).» Vale per tutta la 2.0, non solo per il primo avvio:
+  paesaggio e oggetti con lo stesso volume dipinto di Slo (mai linee piatte), scena sempre viva, passaggi continui da
+  una schermata all'altra. **Scelte del Director, ribaltabili:** si anima dal vivo in Rive (D-051), non con filmati; i
+  60 fps si misurano su un iPhone vero prima di dire che ci sono; con «Riduci movimento» di iOS attivo la scena resta
+  quasi ferma. → T-037 secondo giro
 - **D-057 Il primo avvio lo fa Slo, e chiede subito nome e genere (22/12/2026, William).** Riferimento: il primo avvio
   di Gentler Streak, «molto bello e da replicare», ma «noi abbiamo il nostro di personaggio, quindi direi di usare
   Slo. E poi chiaramente prima di questo deve chiedere nome e genere, così sa se usare il maschile o il femminile».

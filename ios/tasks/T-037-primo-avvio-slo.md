@@ -46,6 +46,52 @@ Commit e push del ramo, PR in bozza, Esito onesto qui sotto.
 **Divieti:** nessuna spesa né crediti; niente `rive login`, `--publish`, `--rev`, `push`, `rive update`; niente sul
 disco interno; nessun processo lasciato acceso.
 
+## Secondo giro: tutto nello stile di Slo, tutto animato (22/12/2026)
+
+William sulle schermate ferme: «Mi piace moltissimo. Ma sia chiaro: tutto da fare con lo stile di Slo e tutto animato.
+Deve essere come un cartone animato fluidissimo (60 fps).» → D-058. Struttura, ordine e testi restano quelli.
+
+**Il metro di giudizio.** Guardando il video si deve pensare a un cartone animato, non a un'app con una figurina che si
+muove. Valgono ancora le sue bocciature: niente pezzi visibili, niente effetto gomma, niente disegno piatto.
+
+**1. Il mondo come Slo.** Casa, colline, panchina, fiori, alberi, strada, bandierina, cielo e nuvole con lo stesso
+aspetto della sua immagine: volume morbido, luce dalla stessa parte, contorno nero dello stesso peso, forme gonfie e
+tenere. Rosso, nero e crema dominanti. Strada consigliata, da superare se trovi di meglio: modellare gli oggetti in
+Blender (è installato, gratis), renderli con luce morbida e contorno, ed esportarli a strati trasparenti per Rive.
+Anche campi, bottoni e fumetti di testo devono appartenere a quel mondo, restando leggibili.
+Notte: luce sua (luna, finestra accesa), anche su Slo, non la scena di giorno scurita.
+
+**2. Slo che recita.** Parti dalla scena Rive dell'ottavo giro e correggi quello che si vede lì: quando batte gli occhi
+la faccia resta vuota; movimenti timidi (braccio solo fino all'orizzontale, gambe di pochi gradi); scheggia tra braccio
+lontano e guancia (esulta 45/115, saluto 49/136); bocca sempre uguale. Servono bocca chiusa, aperta e felice, sguardo
+che segue campo e bottoni, movimenti più ampi con anticipazione, peso e code (testa, coda, braccia in ritardo).
+
+**3. Tutto si muove, con misura.** La scena non è mai ferma: nuvole, erba, bandierina, luce, profondità quando la
+strada scorre. Niente tagli tra le schermate: è una sola scena continua. Cosa fa Slo in ciascuna:
+1 entra camminando e saluta; 2 reagisce al nome e alla scelta; 3 la strada scorre fino alla tappa e alla bandierina;
+4 si avvicina curiosa; 5 reagisce a più e meno; 6 cala la sera e la finestra si accende; 7 parte verso destra.
+Il testo resta sempre leggibile e i bottoni rispondono subito: nessuna animazione fa aspettare chi legge.
+
+**4. 60 fps veri.** Animazione e video a 60 fotogrammi distinti al secondo, non 30 raddoppiati: contali. Tieni leggeri
+file e strati e scrivi il peso del `.riv`. La prova su iPhone la farà il Developer: tu non dichiararla fatta.
+
+**Difetti da correggere:** nella 3 la freccia della tappa non arriva alla panchina e il tratteggio tocca «la bandierina».
+
+**Due consegne.**
+- **A, prima di fare il resto:** schermate 1, 2 e 3 in un solo video continuo, più un fermo immagine del mondo accanto
+  all'immagine di William. Fermati e consegna: William la vede prima che il resto venga costruito.
+- **B, dopo il via del Director:** tutte e sette in un video continuo di giorno, 1, 3 e 7 di notte, 5 senza dati.
+
+In `/Volumes/SSD/Temp/NEAT/t037-animato/`, video verticali formato iPhone a 60 fps, H.264, leggeri abbastanza per la
+chat (sotto i 25 MB). Sorgenti in `docs/design/T-037-primo-avvio/animato/`, senza file pesanti nel repo.
+Prima di consegnare guarda i fotogrammi in sequenza e ingranditi: tagli, buchi, scatti, salti nel ciclo.
+
+**Se non arrivi all'altezza** (bocche, posa di lato, oggetti dipinti), non consegnare un ripiego: scrivi nell'Esito
+cosa manca e prepara il testo preciso con cui William può farsi generare l'immagine, come ha fatto con Slo.
+
+**Divieti invariati:** nessuna spesa né crediti; niente `rive login`, `--publish`, `--rev`, `push`, `rive update`;
+niente sul disco interno; nessun processo lasciato acceso; nessun codice dell'app.
+
 ## Esito
 ### Esito (22/12/2026, Designer)
 Sette schermate ferme del primo avvio, con Slo che parla e la strada della Home ferma sotto. Nessuna animazione,

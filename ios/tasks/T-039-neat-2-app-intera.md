@@ -87,5 +87,6 @@ File pronti: `docs/design/T-039-neat-2/consegna/` (`slo.riv`, `slo/`, `mondo/`, 
 - **Non provato:** `slo.riv` e le strisce dentro l'app e su telefono; testo molto grande, movimento ridotto, VoiceOver, due tappe e feste
   su iPhone SE sono solo descritti.
 - **Scelte mie, ribaltabili:** icona col volto di Slo su verde prato (sul rosso il guscio spariva, sulla crema spariva il volto); ingresso
-  in più `corre` per i tratti lunghi; Slo dorme in piedi con le zeta; nelle feste la terza nuvola non si disegna (finiva sulla testa di Slo);
-  bandiera grande ferma, con la formula per farla ondeggiare. Le altre al §12 della specifica.
+  in più `corre` per i tratti lunghi; Slo dorme in piedi con le zeta; bandiera grande ferma, con la formula per farla ondeggiare. Le altre al §12 della specifica.
+- **Ritocchi del Director fatti:** sole di giorno e di sera, sei nuvole a quote e velocità diverse; tolta la macchia a bordo netto nel
+  prato; fontana, ponte e bandiera grande rifatti; colline dipinte anche in Storico e widget. Striscia intera: `sorgenti/striscia.py`.

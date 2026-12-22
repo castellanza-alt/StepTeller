@@ -63,12 +63,21 @@ def uno(q):
         o.putalpha(t.filter(ImageFilter.GaussianBlur(7)))
         o.alpha_composite(im)
         im = o
+    if n == "sole":                               # alone morbido attorno al sole
+        yy, xx = np.mgrid[0:im.height, 0:im.width]
+        R = (26 if l == "giorno" else 38) * PX
+        d = np.hypot(xx - (0 - s["x"]) * PX, yy - im.height / 2)
+        al = np.clip(1 - (d - R) / (im.width / 2 - R - 2), 0, 1) ** 2.2 * (110 if l == "giorno" else 120)
+        o = Image.new("RGBA", im.size, (255, 214, 120, 0) if l == "giorno" else (255, 170, 96, 0))
+        o.putalpha(Image.fromarray(al.astype(np.uint8)))
+        o.alpha_composite(im)
+        im = o
     x0 = y0 = 0
     if n not in PIENI:
         bb = im.getchannel("A").point(lambda v: 255 if v > 3 else 0).getbbox()
         bb = (max(0, bb[0] - 2), max(0, bb[1] - 2), min(im.width, bb[2] + 2), min(im.height, bb[3] + 2))
         im, x0, y0 = im.crop(bb), bb[0], bb[1]
-    elif n == "primo_piano":
+    elif n in PIENI:
         bb = im.getchannel("A").getbbox()
         y0 = max(0, bb[1] - 2)
         im = im.crop((0, y0, im.width, im.height))
@@ -129,11 +138,17 @@ if __name__ == "__main__":
         "oggetto_dx": 115, "gagliardetto_dx": 50, "bandierina_x": 1778,
         "piedi_y": 0, "bordo_strada_davanti_y": 14, "bordo_strada_dietro_y": round(14 - 72 * math.sin(math.radians(24)), 1),
         "ordine": ["colline_lontane", "colline_vicine", "primo_piano", "pale", "oggetti tappe", "gagliardetti", "asta", "bandiera", "fiori", "orme", "Slo"],
+        "cielo": {
+            "nota": "A = altezza libera del cielo, da 290 sopra i piedi al bordo basso della testata. Centro di ogni pezzo: y = -290 - q*A. "
+                    "x sullo schermo = ((x - scorrimento*f + deriva*secondi + 90) mod 573) - 90. Dietro alle colline, il sole o la luna per primi.",
+            "nuvole": [dict(nome="nuvola_%d" % (i + 1), x=x, q=q, f=f, deriva=v) for i, (x, q, f, v) in enumerate((
+                (64, .10, .10, 1.6), (212, .34, .06, 1.1), (112, .63, .04, .8), (232, .90, .03, .5), (452, .20, .08, 1.3), (6, .86, .05, .7)))],
+            "sole_giorno": {"nome": "sole", "x": 318, "q": .66}, "sole_sera": {"nome": "sole", "x": 312, "q": .17}, "luna_notte": {"nome": "luna", "x": 330, "q": .46}},
         "prato_sotto": {}, "luci": {}, "perni": {}}
     mem = {l: 0 for l in LUCI}
     with ProcessPoolExecutor(8) as ex:
         for l, n, d, fondo, m in ex.map(uno, L):
-            if n == "luna" or n not in J["luci"].get(l, {}):
+            if n in ("luna", "sole") or n not in J["luci"].get(l, {}):
                 J["luci"].setdefault(l, {})[n] = d
             if n in ("primo_piano",):
                 J["prato_sotto"][l] = fondo

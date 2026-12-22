@@ -52,6 +52,68 @@
   "orme",
   "Slo"
  ],
+ "cielo": {
+  "nota": "A = altezza libera del cielo, da 290 sopra i piedi al bordo basso della testata. Centro di ogni pezzo: y = -290 - q*A. x sullo schermo = ((x - scorrimento*f + deriva*secondi + 90) mod 573) - 90. Dietro alle colline, il sole o la luna per primi.",
+  "nuvole": [
+   {
+    "nome": "nuvola_1",
+    "x": 64,
+    "q": 0.1,
+    "f": 0.1,
+    "deriva": 1.6
+   },
+   {
+    "nome": "nuvola_2",
+    "x": 212,
+    "q": 0.34,
+    "f": 0.06,
+    "deriva": 1.1
+   },
+   {
+    "nome": "nuvola_3",
+    "x": 112,
+    "q": 0.63,
+    "f": 0.04,
+    "deriva": 0.8
+   },
+   {
+    "nome": "nuvola_4",
+    "x": 232,
+    "q": 0.9,
+    "f": 0.03,
+    "deriva": 0.5
+   },
+   {
+    "nome": "nuvola_5",
+    "x": 452,
+    "q": 0.2,
+    "f": 0.08,
+    "deriva": 1.3
+   },
+   {
+    "nome": "nuvola_6",
+    "x": 6,
+    "q": 0.86,
+    "f": 0.05,
+    "deriva": 0.7
+   }
+  ],
+  "sole_giorno": {
+   "nome": "sole",
+   "x": 318,
+   "q": 0.66
+  },
+  "sole_sera": {
+   "nome": "sole",
+   "x": 312,
+   "q": 0.17
+  },
+  "luna_notte": {
+   "nome": "luna",
+   "x": 330,
+   "q": 0.46
+  }
+ },
  "prato_sotto": {
   "giorno": "#E5E5C4",
   "sera": "#E3CD9E",
@@ -220,7 +282,7 @@
    },
    "fontana": {
     "y": -132.0,
-    "h": 112.0,
+    "h": 113.0,
     "parallasse": 1.0,
     "pezzi": [
      {
@@ -255,14 +317,14 @@
     ]
    },
    "bandiera": {
-    "y": -135.0,
-    "h": 37.5,
+    "y": -139.0,
+    "h": 47.0,
     "parallasse": 1.0,
     "pezzi": [
      {
       "file": "giorno/bandiera.webp",
-      "x": 0.5,
-      "w": 61.0
+      "x": -0.5,
+      "w": 64.0
      }
     ]
    },
@@ -305,7 +367,7 @@
    "nuvola_1": {
     "y": -7.5,
     "h": 36.5,
-    "parallasse": 0.06,
+    "parallasse": 0.1,
     "pezzi": [
      {
       "file": "giorno/nuvola_1.webp",
@@ -315,21 +377,21 @@
     ]
    },
    "nuvola_2": {
-    "y": -3.5,
-    "h": 30.0,
+    "y": -5.5,
+    "h": 31.5,
     "parallasse": 0.06,
     "pezzi": [
      {
       "file": "giorno/nuvola_2.webp",
-      "x": -30.0,
-      "w": 60.5
+      "x": -33.0,
+      "w": 64.0
      }
     ]
    },
    "nuvola_3": {
     "y": 0.0,
     "h": 24.5,
-    "parallasse": 0.06,
+    "parallasse": 0.04,
     "pezzi": [
      {
       "file": "giorno/nuvola_3.webp",
@@ -338,9 +400,57 @@
      }
     ]
    },
+   "nuvola_4": {
+    "y": 0.0,
+    "h": 23.0,
+    "parallasse": 0.03,
+    "pezzi": [
+     {
+      "file": "giorno/nuvola_4.webp",
+      "x": -23.5,
+      "w": 45.5
+     }
+    ]
+   },
+   "nuvola_5": {
+    "y": -2.0,
+    "h": 29.0,
+    "parallasse": 0.08,
+    "pezzi": [
+     {
+      "file": "giorno/nuvola_5.webp",
+      "x": -25.5,
+      "w": 55.5
+     }
+    ]
+   },
+   "nuvola_6": {
+    "y": 4.5,
+    "h": 17.0,
+    "parallasse": 0.05,
+    "pezzi": [
+     {
+      "file": "giorno/nuvola_6.webp",
+      "x": -14.5,
+      "w": 31.0
+     }
+    ]
+   },
+   "sole": {
+    "y": -77.5,
+    "h": 183.5,
+    "parallasse": 0.0,
+    "pezzi": [
+     {
+      "file": "giorno/sole.webp",
+      "x": -91.5,
+      "w": 183.5
+     }
+    ]
+   },
    "strada_giorni": {
-    "y": -66.0,
-    "h": 110.0,
+    "y": -175.0,
+    "h": 219.0,
     "parallasse": 1.0,
     "pezzi": [
      {
@@ -574,7 +684,7 @@
    },
    "fontana": {
     "y": -132.0,
-    "h": 112.0,
+    "h": 113.0,
     "parallasse": 1.0,
     "pezzi": [
      {
@@ -609,14 +719,14 @@
     ]
    },
    "bandiera": {
-    "y": -135.0,
-    "h": 37.5,
+    "y": -139.0,
+    "h": 47.0,
     "parallasse": 1.0,
     "pezzi": [
      {
       "file": "sera/bandiera.webp",
-      "x": 0.5,
-      "w": 61.0
+      "x": -0.5,
+      "w": 64.0
      }
     ]
    },
@@ -659,7 +769,7 @@
    "nuvola_1": {
     "y": -7.5,
     "h": 36.5,
-    "parallasse": 0.06,
+    "parallasse": 0.1,
     "pezzi": [
      {
       "file": "sera/nuvola_1.webp",
@@ -669,21 +779,21 @@
     ]
    },
    "nuvola_2": {
-    "y": -3.5,
-    "h": 30.0,
+    "y": -5.5,
+    "h": 31.5,
     "parallasse": 0.06,
     "pezzi": [
      {
       "file": "sera/nuvola_2.webp",
-      "x": -30.0,
-      "w": 60.5
+      "x": -33.0,
+      "w": 64.0
      }
     ]
    },
    "nuvola_3": {
     "y": 0.0,
     "h": 24.5,
-    "parallasse": 0.06,
+    "parallasse": 0.04,
     "pezzi": [
      {
       "file": "sera/nuvola_3.webp",
@@ -692,9 +802,57 @@
      }
     ]
    },
+   "nuvola_4": {
+    "y": 0.0,
+    "h": 23.0,
+    "parallasse": 0.03,
+    "pezzi": [
+     {
+      "file": "sera/nuvola_4.webp",
+      "x": -23.5,
+      "w": 45.5
+     }
+    ]
+   },
+   "nuvola_5": {
+    "y": -2.0,
+    "h": 29.0,
+    "parallasse": 0.08,
+    "pezzi": [
+     {
+      "file": "sera/nuvola_5.webp",
+      "x": -25.5,
+      "w": 55.5
+     }
+    ]
+   },
+   "nuvola_6": {
+    "y": 4.5,
+    "h": 17.0,
+    "parallasse": 0.05,
+    "pezzi": [
+     {
+      "file": "sera/nuvola_6.webp",
+      "x": -14.5,
+      "w": 31.0
+     }
+    ]
+   },
+   "sole": {
+    "y": -80.5,
+    "h": 189.5,
+    "parallasse": 0.0,
+    "pezzi": [
+     {
+      "file": "sera/sole.webp",
+      "x": -94.5,
+      "w": 189.5
+     }
+    ]
+   },
    "strada_giorni": {
-    "y": -66.0,
-    "h": 110.0,
+    "y": -175.0,
+    "h": 219.0,
     "parallasse": 1.0,
     "pezzi": [
      {
@@ -928,7 +1086,7 @@
    },
    "fontana": {
     "y": -132.0,
-    "h": 112.0,
+    "h": 113.0,
     "parallasse": 1.0,
     "pezzi": [
      {
@@ -963,14 +1121,14 @@
     ]
    },
    "bandiera": {
-    "y": -135.0,
-    "h": 37.5,
+    "y": -139.0,
+    "h": 47.0,
     "parallasse": 1.0,
     "pezzi": [
      {
       "file": "notte/bandiera.webp",
-      "x": 0.5,
-      "w": 61.0
+      "x": -0.5,
+      "w": 64.0
      }
     ]
    },
@@ -1013,7 +1171,7 @@
    "nuvola_1": {
     "y": -7.5,
     "h": 36.5,
-    "parallasse": 0.06,
+    "parallasse": 0.1,
     "pezzi": [
      {
       "file": "notte/nuvola_1.webp",
@@ -1023,26 +1181,62 @@
     ]
    },
    "nuvola_2": {
-    "y": -3.5,
-    "h": 30.0,
+    "y": -5.5,
+    "h": 31.5,
     "parallasse": 0.06,
     "pezzi": [
      {
       "file": "notte/nuvola_2.webp",
-      "x": -30.0,
-      "w": 60.5
+      "x": -33.0,
+      "w": 64.0
      }
     ]
    },
    "nuvola_3": {
     "y": 0.0,
     "h": 24.5,
-    "parallasse": 0.06,
+    "parallasse": 0.04,
     "pezzi": [
      {
       "file": "notte/nuvola_3.webp",
       "x": -24.0,
       "w": 48.5
+     }
+    ]
+   },
+   "nuvola_4": {
+    "y": 0.0,
+    "h": 23.0,
+    "parallasse": 0.03,
+    "pezzi": [
+     {
+      "file": "notte/nuvola_4.webp",
+      "x": -23.5,
+      "w": 45.5
+     }
+    ]
+   },
+   "nuvola_5": {
+    "y": -2.0,
+    "h": 29.0,
+    "parallasse": 0.08,
+    "pezzi": [
+     {
+      "file": "notte/nuvola_5.webp",
+      "x": -25.5,
+      "w": 55.5
+     }
+    ]
+   },
+   "nuvola_6": {
+    "y": 4.5,
+    "h": 17.0,
+    "parallasse": 0.05,
+    "pezzi": [
+     {
+      "file": "notte/nuvola_6.webp",
+      "x": -14.5,
+      "w": 31.0
      }
     ]
    },
@@ -1059,8 +1253,8 @@
     ]
    },
    "strada_giorni": {
-    "y": -66.0,
-    "h": 110.0,
+    "y": -175.0,
+    "h": 219.0,
     "parallasse": 1.0,
     "pezzi": [
      {
@@ -1174,8 +1368,8 @@
   "nota": "le pale girano attorno a questo punto: 1 giro in 14 s"
  },
  "memoria_MB": {
-  "giorno": 17.8,
-  "sera": 17.8,
-  "notte": 17.8
+  "giorno": 18.4,
+  "sera": 18.4,
+  "notte": 17.9
  }
 }

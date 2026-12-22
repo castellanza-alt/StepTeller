@@ -1,7 +1,7 @@
 """Fermi della 2.0 (T-039): un'immagine per schermata, con le misure e i colori di ../../T-039-neat-2.md.
 Uso: python fermi.py [nome ...]     PNG a 2x in /Volumes/SSD/Temp/NEAT/t039/fermi/
-Il mondo viene dalle strisce di D2 (t039/mondo); Slo da slo_ferma.py."""
-import os, re, shutil, subprocess, sys, tempfile
+Il mondo viene dalle strisce di D2 (t039/mondo); Slo da slo.riv (t039/slo, slo_ferme.py)."""
+import os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
@@ -9,7 +9,7 @@ import mondo_d2 as D2
 from mondo_d2 import pezzo
 
 B = "/Volumes/SSD/Temp/NEAT/t039/"
-OUT, PZ = B + "fermi/", B + "fermi/_pezzi/"
+OUT = B + "fermi/"
 OLD = "/Volumes/SSD/Temp/NEAT/t037-animato/"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 INK = "#141414"
@@ -89,7 +89,7 @@ def img(f, x, y, w, h=None, extra=""):
 
 def slo(t, posa, luce, x=131, piedi=None, sc=1.0):
     z = t.k * sc
-    return img(PZ + "slo_%s_%s.png" % (posa, luce), x * t.k - 120 * z, (piedi or t.piedi) - 236 * z, 240 * z)
+    return img(B + "slo/slo_%s_%s.png" % (posa, luce), x * t.k - 140 * z, (piedi or t.piedi) - 256 * z, 280 * z)
 
 
 def cielo(luce):
@@ -123,7 +123,7 @@ def mondo(t, luce, p, tappe=(), fatta=True, guarda=0.0, bandiera=True):
     l, k = LUCE[luce], t.k
     h = '<div class="a" style="inset:0;background:%s"></div>' % cielo(luce)
     if luce == "notte":
-        h += stelle(t) + img(D2.D + "notte/luna.webp", 318 * k, t.piedi - 395 * k, 48 * k)
+        h += stelle(t) + img(D2.D + "notte/luna.webp", 306 * k, t.piedi - (314 + D2.J["cielo"]["luna_notte"]["q"] * ((t.piedi - t.su - 62 * k) / k - 290)) * k, 48 * k)
     return h + D2.strati(t, luce, p, tappe, guarda) + (orme(t, 78, 131 + 1572 * p - 34, 1572 * p + guarda) if fatta and p > 0 and not D2.ORME else "")
 
 
@@ -178,7 +178,6 @@ def coriandoli(t, n=60, seme=3, y1=.62):
 def festa(luce, posa, titolo, righe, bott, sopra="", cori=True):
     t = BASE
     h = mondo(t, luce, 1 if cori == 1 else .5, (.25, .5, .75), guarda=-84 if cori == 1 else 0)
-    h = re.sub(r'<img class="a" src="[^"]*nuvola_3[^>]*>', '', h)      # dietro la testa di Slo sembrava un cappello
     if cori:
         h += coriandoli(t, 60 if cori == 1 else 34)
     h += slo(t, posa, luce, 196.5, sc=1.25) + sopra
@@ -292,8 +291,8 @@ def widget(luce="giorno"):
 
     def strada(W, H, x, p, sc, y):
         t = Tel(W, H, 0, 0); t.k = 1; t.piedi = y
-        z = .5
-        h = pezzo(luce, "colline_vicine", -60, y, z) + "".join(pezzo(luce, "strada_giorni", i * 224 * z, y, z) for i in range(4))
+        z = .42
+        h = "".join(pezzo(luce, "strada_giorni", i * 224 * z, y, z) for i in range(4))
         o = '<svg class="a" style="left:0;top:0" width="%d" height="%d">' % (W, H)
         for i in range(int((x - 16) / 9)):
             o += '<ellipse cx="%d" cy="%d" rx="3" ry="1.7" fill="#D8262B"/>' % (4 + i * 9, y + (-3 if i % 2 else 2))

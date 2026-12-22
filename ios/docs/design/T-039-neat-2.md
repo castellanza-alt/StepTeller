@@ -89,7 +89,12 @@ Icone dentro le righe: SF Symbols 17 semibold `inchiostro` (`chevron.right`, `ch
 **Mondo**, in punti prima di `k`:
 - Scorrimento `s = 1572 · p + dito`, con `p = passi / obiettivo` limitato a 1. Slo sta ferma a x schermo **131**; nel mondo è a
   `131 + 1572 · p`. x a schermo di un oggetto `X` = `(X − s · f) · k`.
-- Parallasse `f`: primo piano 1; colline vicine 0,55; colline lontane 0,25; nuvole 0,06 più la loro deriva (11, 15 e 8 punti/s).
+- Parallasse `f`: primo piano 1; colline vicine 0,55; colline lontane 0,25; nuvole da 0,03 a 0,10 più una deriva lenta.
+- **Cielo** (voce `cielo` di `mondo.json`): sole di giorno (alto) e di sera (basso, più grande), luna di notte, sei nuvole. `A` = altezza
+  libera tra il bordo basso della testata (`S + 62k`) e 290k sopra i piedi, in punti; il centro sta a `−290 − q · A`. Così fumetto e
+  testata restano liberi su ogni telefono. Le nuvole rientrano dall'altro lato:
+  `x = ((x0 − s · f + deriva · t + 90) mod 573) − 90`, col modulo sempre positivo. Ordine: cielo, stelle, sole o luna, nuvole, colline.
+  Sole e luna non scorrono; l'alone del sole è già nell'immagine.
 - Tappe (x di Slo quando arriva): **524, 917, 1310** (25, 50, 75%). Con obiettivo sotto 4.000, due: **655 e 1179** (33⅓ e 66⅔%):
   panchina e fontana. Bandierina: Slo a **1703**, asta a +75 (x 1778).
 - Oggetto della tappa col centro a **+115** dalla x della tappa, gagliardetto a **+50**: bianco, rosso se presa.
@@ -123,7 +128,7 @@ stringe fino a 0,8.
 | `home-3-tappa-presa` | `esulta` | gagliardetto da bianco a rosso con uno scatto (scala 1 → 1,25 → 1, 0,35 s) |
 | `home-4-bandierina` | `esulta` | coriandoli dietro Slo e fumetto, 2,5 s; «Obiettivo raggiunto» al posto dei minuti |
 | `home-5-sera` | ferma | `luce` 1, finestre accese |
-| `home-6-notte` | `dorme` dalle 22, o a obiettivo fatto | `luce` 2, luna 48k col centro a (342k, piedi − 381k), 26 stelle |
+| `home-6-notte` | `dorme` dalle 22, o a obiettivo fatto | `luce` 2, luna 48k al posto di `luna_notte` in `cielo`, 26 stelle |
 | `home-7-guarda-avanti` | fuori scena | fumetto nascosto (0,15 s), bottone «Torna da Slo» con freccia a sinistra |
 | `home-8-senza-dati` | ferma | carta con la strada in Salute e il bottone rosso; Slo a casa, niente barra |
 
@@ -155,11 +160,10 @@ A tutto schermo sopra la Home: stesso mondo e stessa luce, spariscono barra e ca
 0,45 s, stessa linea dei piedi. In `festa-1` la strada scorre intanto di −84, così la bandierina resta visibile accanto a lei. Carta da y `S + 33`, margini 20, raggio 28, interni 22 / 20 / 24, testi al centro; entra da scala 0,9 con
 molla 0,35 s. Bottone a 24 dai lati, 24 sopra l'area sicura. Coriandoli (60 obiettivo, 34 Jolly guadagnato e in regalo, nessuno
 Jolly usato): rettangolini 9 × 14 e tondi 10, contorno 1,8, colori D8262B, FFF8EA, A8CC6C, F2B53C; cadono in 2,5 s.
-La nuvola 3 non si disegna: starebbe sulla testa di Slo.
 Su SE Slo a scala 1 e Jolly 56. Slo: `esulta`, `esulta`, `saluta`, `esulta`. Più feste insieme: una dopo l'altra, come oggi.
 
 ## 9. Widget (`widget`, `widget-notte`)
-Piccolo 158 × 158 e medio 338 × 158 (si adattano). Fondo sfumatura del cielo; notte con l'aspetto scuro. Piedi a 18 dal fondo; `strada_giorni` e `colline_vicine` di D2 a 0,5.
+Piccolo 158 × 158 e medio 338 × 158 (si adattano). Fondo sfumatura del cielo; notte con l'aspetto scuro. Piedi a 18 dal fondo; `strada_giorni` di D2 ripetuta a 0,42, che ha già le sue colline dipinte.
 - **Piccolo:** passi 27 heavy, «su {obiettivo}» 13; Slo a scala 0,42. Slo da x 34 (p 0) a x 104 (p 1), gagliardetto di D2 a 0,62 a 32 dal bordo destro.
 - **Medio:** passi 32, «su» 15, minuti in alto a destra 15 bold; Slo a scala 0,46 da x 34 a x 280.
 - Orme rosse dietro Slo ogni 9. A obiettivo fatto bandierina rossa e «Bandierina presa!». Senza dati: Slo a casa e «Apri NEAT».
@@ -208,10 +212,11 @@ cursore · Slo dorme dalle 22 · con due tappe restano panchina e fontana · spl
 - Ogni comando può arrivare in qualunque momento, anche a metà di un'altra animazione. Uno scatto nuovo interrompe quello in corso.
 
 **Mondo:** `mondo.json` ha tutte le posizioni in punti (x 0 = bordo sinistro dello schermo con Slo a casa, y 0 = linea dei piedi, negativo
-in su); un esempio che lo legge è `fermi/mondo_d2.py`. Una luce tiene in memoria 17,8 MB; le tre luci pesano 995 KB su disco.
+in su); un esempio che lo legge è `fermi/mondo_d2.py`. Una luce tiene in memoria circa 18 MB; le tre luci pesano circa 1 MB su disco.
 - **Pale:** girano attorno a `mulino` (x, y), un giro in 14 s. **Fiori:** ±2,2° attorno al loro perno in `perni`, periodo 3,4 s, sfasati.
-- **Bandiera grande:** ferma va bene. Se la si fa ondeggiare: strisce verticali da 2 punti, x dall'asta, u = x / larghezza,
-  dy = 5 · u^1,2 · sin(2π·x/70 − 2π·0,8·t).
+- **Bandiera grande:** è già una stoffa ondulata, ferma va bene. Se la si fa ondeggiare: strisce verticali da 2 punti, x dall'asta,
+  u = x / larghezza, dy = 3 · u^1,2 · sin(2π·x/70 − 2π·0,8·t).
+- **Fumetto:** con `esulta` e con `dorme` sale di 16k (0,2 s) e poi torna: altrimenti copre la testa nel salto e le zeta.
 - **Slo ferma** (widget, avvio, movimento ridotto): `slo/slo_<posa>_<luce>.png`, stessa tavola e stessi piedi di `slo.riv`; pose
   `ferma cammina saluta esulta felice dorme`.
 - **Coriandoli:** `coriandoli/coriandolo_{rett,tondo}_{rosso,crema,verde,giallo}.png`, 3x, tela 18 × 18 punti col pezzo al centro.

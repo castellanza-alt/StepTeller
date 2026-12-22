@@ -34,7 +34,7 @@ shot() { # name theme(day/night) steps speed [extra arguments…]
   name=$1; theme=$2; steps=$3; speed=$4; shift 4
   xcrun simctl terminate "$UDID" $BID >/dev/null 2>&1 || true
   xcrun simctl launch --terminate-running-process "$UDID" $BID -stepteller.debugSteps "$steps" -stepteller.debugHistory 1 -stepteller.speed "$speed" \
-    -stepteller.goal 10000 -stepteller.themeMode "$theme" "$@" "${LOC[@]}" >/dev/null
+    -stepteller.goal 10000 -stepteller.themeMode "$theme" -stepteller.debugNow "$(date +%Y-%m-%d)T14:30" "$@" "${LOC[@]}" >/dev/null
   sleep 5
   xcrun simctl io "$UDID" screenshot "$OUT/$name-$theme.png"
 }
@@ -52,14 +52,14 @@ for theme in $THEMES; do
   shot storico-anno-meglio $theme 3465 4.0 -stepteller.debugTab storico -stepteller.debugPeriod year -stepteller.debugScroll 1
 done
 shot impostazioni $SHEET_THEME 3465 4.0 -stepteller.debugSheet 1
-oshot() { # introduction: page (1–5, 4 = NEAT's voice) theme
+oshot() { # Slo's introduction: screen (0–7, 0 = who already uses NEAT) theme
   xcrun simctl terminate "$UDID" $BID >/dev/null 2>&1 || true
   xcrun simctl launch --terminate-running-process "$UDID" $BID -stepteller.debugOnboarding "$1" -stepteller.themeMode "$2" \
     -stepteller.reminder.on YES "${LOC[@]}" >/dev/null
-  sleep 4
+  sleep 12       # screen 0 speaks for ten seconds
   xcrun simctl io "$UDID" screenshot "$OUT/intro-$1-$2.png"
 }
-for theme in $THEMES; do for p in 1 2 3 4 5; do oshot $p $theme; done; done
+for theme in $THEMES; do for p in 0 1 2 3 4 5 6 7; do oshot $p $theme; done; done
 wshot() { # name steps (empty = data unavailable) [night]
   xcrun simctl terminate "$UDID" $BID >/dev/null 2>&1 || true
   EXTRA=(); SUFFIX=""

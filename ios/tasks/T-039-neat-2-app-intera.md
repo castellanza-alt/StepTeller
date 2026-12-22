@@ -78,3 +78,37 @@ le frasi nuove possono restare in italiano ovunque.
 | 5:00 | su TestFlight, resoconto a William |
 
 ## Esito
+
+### Developer, 22/12/2026
+**Fatto.** App intera nello stile di Slo sul ramo `task/T-039-neat-2`: primo avvio (7 schermate) e percorso «già utente» (5, una volta),
+Home come strada nelle tre luci, Storico, Impostazioni, feste, avvio, widget, icona, notifiche. Le schermate vecchie sono state
+tolte dal codice. Grafica e file Rive del Designer: ultime consegne del 22/12 (primo avvio delle 22:56).
+
+**Provato sul Simulatore (iOS 27)**
+- Compilazione Debug e Release (Release senza firma), 164 test del nucleo, `registro.py`, `check_icon.py`, `cataloghi.py`.
+- Aggiornamento dalla 1.3 vera (compilata dal punto di partenza del ramo) con dati salvati: obiettivo 8.000, inizio serie, storico
+  obiettivi, passo, tema, orario e unità invariati; sei promemoria in attesa riscritti con le parole di Slo; percorso «già utente»
+  fino alla Home.
+- Primo avvio pulito al tocco, con i permessi di Salute e notifiche.
+- Gesti: «Guarda avanti» e ritorno, trascinamento, tocco su Slo, giorni e periodi dello Storico, + e − tenuti premuti.
+- Backup esportato, modificato e reimportato: l'obiettivo nuovo resta dopo il riavvio; nome e genere non sono nel file.
+- iPhone SE, 18 Pro, 18 Pro Max; testo massimo su SE e 18 Pro; «Riduci movimento».
+- Consumo sul Mac: Home ferma 4–5% di processore e 58 MB, in sottofondo 0%.
+
+**Revisione indipendente** (sola lettura): 13 rilievi, nessuno di perdita dati nell'aggiornamento. Corretti 12: + e − che potevano continuare
+da soli, Home che al risveglio mostrava i passi di ieri, obiettivo di iCloud sostituito dal suggerimento, notifiche vecchie ritirate
+anche da widget e sottofondo prima di aprire l'app, ritorno dalla presentazione, avviso «senza dati» fuori luogo, giorno salvato dal
+Jolly senza passi, Storico che si ridisegnava scorrendo, «Salta» troppo presto, festa di ieri, avvisi dopo «No, grazie», memoria
+delle immagini (tetto alla cache; la decodifica resta sul thread principale). Non corretto: il vecchio catalogo delle battute è
+ancora nel nucleo, non usato.
+
+**Non provato:** iPhone vero e i 60 fps misurati; roast già in attesa sul telefono (nel Simulatore non ce n'erano); cambio di giorno
+con l'app in memoria e obiettivo che torna da iCloud (corretti leggendo il codice); VoiceOver ascoltato (controllate solo le
+etichette); firma e pacchetto Rive su GitHub.
+
+**Scelte e cose da decidere**
+1. Impostazioni › Tema: frase proposta dal Designer, da approvare: «Sistema: il cielo segue l'ora del giorno. Orario: giorno dalle 7
+   alle 19.» «Orario» è ormai quasi un doppione.
+2. La descrizione del permesso di Salute dice ancora «minuti di tappeto» (testo vecchio, non toccato).
+3. Riga aggiunta da me: giorno salvato da un Jolly senza passi registrati, «{Giorno}: ci ha pensato un Jolly.»
+4. `scripts/screenshots.sh` adattato alla 2.0 (otto schermate del primo avvio, ora fissa), non ancora eseguito; `font_asia.py` non serve più.

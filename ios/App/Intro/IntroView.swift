@@ -41,6 +41,8 @@ struct IntroView: View {
             let k = max(full.width / 393, full.height / 852)
             ZStack(alignment: .topLeading) {
                 c.sky
+                // under the scene when it rises for the keyboard
+                c.meadow.frame(height: 80 * k).frame(maxHeight: .infinity, alignment: .bottom)
                 stage(k: k, full: full)
                 ui(Frame(k: k, size: full, top: geo.safeAreaInsets.top, bottom: geo.safeAreaInsets.bottom))
             }
@@ -352,7 +354,9 @@ struct IntroView: View {
                     .frame(width: 60 * f.k, height: 100 * f.k).offset(x: f.x(206), y: f.y(446)).transition(.opacity).accessibilityHidden(true)
             }
             if beat >= 3 {
-                note("la bandierina:\nil tuo obiettivo", 20, tilt: 3, x: 218, y: 676, f)
+                // on a short screen the button is right under the road: the note goes beside its arrow
+                let low = f.y(676) + 50 * f.k > f.button
+                note("la bandierina:\nil tuo obiettivo", 20, tilt: 3, x: low ? 168 : 218, y: low ? 676 - (f.y(676) + 52 * f.k - f.button) / f.k : 676, f)
                 NoteArrow(down: false).stroke(c.isNight ? c.selection : c.redText, style: StrokeStyle(lineWidth: 2.8, lineCap: .round))
                     .frame(width: 40 * f.k, height: 58 * f.k).offset(x: f.x(316), y: f.y(612)).transition(.opacity).accessibilityHidden(true)
             }
@@ -365,6 +369,7 @@ struct IntroView: View {
         Text(text).font(.custom("BradleyHandITCTT-Bold", fixedSize: size * f.k)).foregroundStyle(c.isNight ? c.selection : c.redText)
             .shadow(color: c.isNight ? c.skyBottom : c.paperLight, radius: 3).shadow(color: c.isNight ? c.skyBottom : c.paperLight, radius: 3)
             .fixedSize().rotationEffect(.degrees(tilt))
+            .accessibilityLabel(text.replacingOccurrences(of: "\n", with: " "))
             .offset(x: f.x(x), y: f.y(y))
             .transition(.opacity)
     }

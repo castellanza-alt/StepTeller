@@ -10,7 +10,7 @@ import SwiftUI
 final class IntroScene {
     static let name = "PrimoAvvio"
     /// How long each screen's animation lasts, in seconds; after that it waits.
-    static let durations: [Int: Double] = [0: 12.6, 1: 8.65, 2: 4.15, 3: 7.7, 4: 4.4, 5: 5.2, 6: 5.2, 7: 5.7]
+    static let durations: [Int: Double] = [0: 12.6, 1: 8.65, 2: 4.15, 3: 7.7, 4: 4.4, 5: 5.2, 6: 5.2, 7: 4.4]
     /// At the end of its animation a screen blends into its waiting loop for 0.3 s and an «avanti» in the blend is lost
     /// (T-038): the command waits for it to be over.
     private static let blend = -0.2...0.6
@@ -74,6 +74,15 @@ final class IntroScene {
         screen = next
         began = CACurrentMediaTime()
         inputs.fire(trigger: TriggerProperty(path: "avanti"))
+    }
+
+    /// The last screen: at the touch Slo runs off the road, and the screen is free after 1.45 s.
+    func leave() async {
+        guard let inputs, !calm else { return }
+        let elapsed = CACurrentMediaTime() - began - (Self.durations[screen] ?? 0)
+        if Self.blend.contains(elapsed) { try? await Task.sleep(for: .seconds(Self.blend.upperBound - elapsed)) }
+        inputs.fire(trigger: TriggerProperty(path: "avanti"))
+        try? await Task.sleep(for: .seconds(1.45))
     }
 
     /// Reactions are only movement: none with Reduce Motion.

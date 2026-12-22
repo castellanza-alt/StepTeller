@@ -498,8 +498,13 @@ struct IntroView: View {
     }
 
     private func finish() {
+        guard !busy else { return }
+        busy = true
         beats?.cancel()
-        onFinish()
+        Task {
+            await scene.leave()
+            onFinish()
+        }
     }
 
     private var goalInForce: Int { path == .new && screen < 5 ? 10_000 : store.goal }

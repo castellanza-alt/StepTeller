@@ -81,7 +81,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             return (from + (to - from) * f, t >= duration)
         }
         /// Her legs move from the start until the stop begins.
-        func steps(_ now: CFTimeInterval) -> Bool { now >= start && now < start + duration - SloFigure.blend }
+        @MainActor func steps(_ now: CFTimeInterval) -> Bool { now >= start && now < start + duration - SloFigure.blend }
     }
 
     override init(frame: CGRect) {

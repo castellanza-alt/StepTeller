@@ -336,7 +336,7 @@ final class StepsStore {
         let gift = started ? claimGift() : nil
         var ledger = EventNotifier.ledger(now: now, calendar: calendar)
         let show = StreakEvents.toShow(events, ledger: ledger, now: now, calendar: calendar)
-        var batch = StreakEvents.popups(show).map { JollyPopupItem(event: $0.event, count: $0.count) }
+        let batch = StreakEvents.popups(show).map { JollyPopupItem(event: $0.event, count: $0.count) }
         if !show.isEmpty {
             // marked before being seen: never shown twice, also if the app closes meanwhile
             ledger.shown.formUnion(show.map(\.id))

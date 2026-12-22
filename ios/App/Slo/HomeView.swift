@@ -212,7 +212,8 @@ struct HomeView: View {
         } else {
             let plan = store.plan, road = store.road
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 6) {
+                let line = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+                line {
                     HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Text(LocalFormat.integer(plan.steps)).slo(34, .heavy, relativeTo: .largeTitle).monospacedDigit()
                             .contentTransition(.numericText())
@@ -220,7 +221,7 @@ struct HomeView: View {
                     }
                     .foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.6)
                     .accessibilityHidden(true)
-                    Spacer(minLength: 4)
+                    if !type.isAccessibilitySize { Spacer(minLength: 4) }
                     lookButton.accessibilitySortPriority(7)
                 }
                 .frame(minHeight: 44)

@@ -169,7 +169,7 @@ struct HistoryView: View {
         if offset == 0 && period != .week { bars = bars.filter { !$0.isFuture } }
         return bars.enumerated().map { i, b in
             let target = b.goal > 0 ? b.goal : store.goal
-            return ChartBar(id: "\(b.id)", label: period != .month || i % 5 == 0 || i == bars.count - 1 ? b.label : "", name: b.label,
+            return ChartBar(id: "\(b.id)", label: period != .month || i == bars.count - 1 || (i % 5 == 0 && i < bars.count - 2) ? b.label : "", name: b.label,
                             value: metric == .steps ? Double(b.steps) : unit.value(fromKm: b.km),
                             display: metric == .steps ? LocalFormat.integer(b.steps) : distance(b.km) + " " + unitName,
                             hit: target > 0 && b.steps >= target, current: b.isCurrent, future: b.isFuture)

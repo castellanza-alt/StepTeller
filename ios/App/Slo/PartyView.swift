@@ -41,6 +41,7 @@ struct PartyView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape) { onClose() }

@@ -13,7 +13,7 @@ struct SloPage<Content: View>: View {
                 HStack(spacing: 12) {
                     RoundButton(symbol: "chevron.left", label: "Indietro", action: onBack)
                     Text(title).slo(30, .heavy, relativeTo: .largeTitle).foregroundStyle(c.onSky)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(title.contains(" ") ? 2 : 1).minimumScaleFactor(0.6)
                         .accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
                 }
                 .padding(.top, 8)

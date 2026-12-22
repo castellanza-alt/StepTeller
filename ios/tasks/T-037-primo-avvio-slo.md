@@ -351,3 +351,45 @@ degli ingressi invariati. Nessuna spesa. **Il `.riv` in uso per T-038 va sostitu
 - Nella scena il bottone della 5 conosce solo 7.000 e 7.500, i due numeri dell'animazione. Nell'app testo e bottone sono
   nativi: lì il testo deve seguire il numero vero.
 - Restano aperti, come nella consegna B, il braccio sopra la testa e la vista di profilo. Prova su iPhone in T-038.
+
+### Esito del terzo giro (22/12/2026, Designer)
+
+**Fatto: chi usa già NEAT ha la sua apertura, nessun tocco si perde, le immagini aperte passano da 78,4 a 46,6 MB, il
+puntino nero non c'è più.** Provato con la riga di comando di Rive, non su iPhone.
+
+**1. Schermata 0 (12,6 secondi, si può saltare).** Quattro tessere giocattolo rosse, N E A T, cadono sulla strada una per
+una: «Dalla versione 2.0 NEAT cambia faccia», e saltellano in fila. «La nuova faccia si chiama Slo»: le tessere tremano,
+Slo sbircia da dietro la A, si guarda intorno, si nasconde, poi salta fuori sopra la scritta e atterra davanti. Le tessere
+se ne vanno a saltelli, lei saluta e parla; arrivano «Conosciamoci» e, dall'inizio, «Salta». Finisce nella posa e nel
+punto in cui comincia la 1. Funziona anche di notte. Le tessere sono modellate in Blender come il resto del mondo.
+- Testi della 0 approvati da William («Sì, vanno bene»), usati parola per parola; stanno tutti in `TESTI_0`, in `ui.py`.
+
+**2. Percorso corto: 0, 1, 2, 3, 7.** Ingresso nuovo `gia_utente` (sì/no), **da dare insieme a `schermata` = 0**; gli altri
+nomi non cambiano. La 1 chiede solo il nome, i trattini sono cinque. La 7 dopo la 3 è un'animazione sua: parte da dove
+Slo si è fermata, con la luce di giorno. Il percorso lungo l'ho confrontato con quello di prima su 16 fotogrammi, dalla
+1 alla 7: stessi movimenti e testi; cambiano solo il puntino tolto e differenze di compressione che a occhio non si vedono.
+
+**3. Correzioni.**
+- **Tocchi:** la sfumatura di 0,3 secondi a fine schermata ora si può interrompere. `prova_tocchi.py` manda «avanti» in ogni
+  fotogramma attorno alla fine, a metà animazione e due o più volte di fila: 51 prove, 0 persi. Sulla scena di prima, 28 di
+  quelle prove ne perdono 17. **Attenzione per l'app:** se nessun tocco si perde, due tocchi veloci avanzano di due
+  schermate; un doppio tocco per sbaglio va filtrato nel bottone nativo.
+- **Memoria** (larghezza × altezza × 4):
+
+| | Prima | Dopo | Senza interfaccia disegnata |
+| --- | --- | --- | --- |
+| Mondo | 37,8 MB | 18,4 MB (con le tessere) | 18,4 MB |
+| Slo | 4,6 MB | 4,6 MB | 4,6 MB |
+| Testi e bottoni | 36,0 MB | 23,6 MB (con quelli nuovi) | 0 |
+| **Totale** | **78,4 MB** | **46,6 MB** | **23,0 MB** |
+
+  Tolte le parti vuote e quelle che non entrano mai nello schermo, rimpiccioliti solo i pezzi lisci, carta del campo e
+  bottone rosso tenuti una volta sola. **Per l'app conviene `primo-avvio-app.riv`:** stessa scena e stessi ingressi, senza
+  testi e bottoni, che lì saranno nativi. Quanto scende la memoria vera sull'iPhone lo dice solo la misura del Developer.
+- **Puntino nero:** era un segno del contorno dentro l'immagine della nuvola piccola; tolto in tutte le luci.
+- In più: prima del primo passo la scena teneva accesi tutti i testi insieme; ora partono spenti.
+
+**File** in `/Volumes/SSD/Temp/NEAT/t037-animato/`: `apertura-gia-utente.mp4` (schermata 0 e inizio della 1), `passaggio-3-7.mp4`,
+`primo-avvio.riv` (1,9 MB), `primo-avvio-app.riv` (1,2 MB). `rive --verify`: 0 errori e 0 avvisi su tutti e due.
+
+**Aperto:** la prova su iPhone (memoria, fluidità della 0). Nessuna spesa, nessun processo acceso.

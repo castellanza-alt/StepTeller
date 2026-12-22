@@ -2,10 +2,24 @@
 
 Ogni strato e' una pagina 393x852 col fondo trasparente, scattata da Chrome senza finestra a 2x. Lo stile viene
 dal mondo di Slo: carta crema col contorno nero dello stesso peso, ombra morbida sotto, rossi lucidi come il guscio.
-Uso: python ui.py <cartella>   (scrive i PNG e ui.json con i centri dei pezzi che si premono)
+Uso: python ui.py <cartella> [pezzo ...]   (solo i pezzi detti, o tutti; scrive i PNG e ui.json con i centri dei pezzi che si premono)
 """
 import json, os, subprocess, sys, tempfile, shutil
 from concurrent.futures import ThreadPoolExecutor
+
+# ---------------------------------------------------------------- testi della schermata 0 e della 1 corta (T-037, terzo
+# giro), approvati da William il 22/12/2026. Si cambiano solo qui, poi: python ui.py <cartella ui2> e rive_avvio.py.
+# <b> = rosso, <br> = a capo. Niente genere di chi legge: non lo sappiamo ancora.
+TESTI_0 = dict(
+    annuncio1="Dalla versione 2.0<br>NEAT cambia faccia.",
+    annuncio2="La nuova faccia<br>si chiama <b>Slo</b>.",
+    ciao="Ciao, sono <b>Slo</b>!",
+    guido="Ti guido io, solo per questa prima volta: poche schermate per conoscerci.",
+    resta="Obiettivo, serie e storico restano come sono.",
+    bottone="Conosciamoci",
+    nome="E tu, come ti chiami?",
+    nome_sotto="Ti chiamo così quando camminiamo insieme.",
+)
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SCALA = 2
@@ -29,6 +43,10 @@ body{--ink:#141414;--red:#E5231B;--mute:#6f675c;--carta:#FFFBF1;position:relativ
 .bolla h1{font-size:25px;line-height:1.17;font-weight:800;letter-spacing:-.01em}
 .bolla h1 b{color:var(--red)}
 .bolla p{margin-top:8px;font-size:15.5px;line-height:1.33;color:var(--mute)}
+.bolla.annuncio{text-align:center;padding:22px 18px 23px}.bolla.annuncio h1{font-size:28px}
+.bolla p.piccola{font-size:13.5px;margin-top:9px;padding-top:9px;border-top:2px dashed #E2D6BE}
+.bolla p.guido{color:var(--ink);font-size:17px;line-height:1.3;text-wrap:balance}
+.nudo{background:none!important;border-color:transparent!important;box-shadow:none!important}.nudo:before{display:none}
 .coda{position:absolute;bottom:-17px;width:30px;height:19px}
 .campo{position:absolute;left:18px;right:18px;top:250px;height:60px;border-radius:30px;display:flex;align-items:center;
  padding:0 20px;font-size:27px;font-weight:800}
@@ -101,8 +119,8 @@ def pagina(corpo):
     return '<!doctype html><meta charset="utf-8"><style>%s</style><body%s>%s</body>' % (CSS, classe, corpo)
 
 
-def passi(n):
-    return '<div class="passi">' + ''.join('<i class="si"></i>' if i < n else '<i></i>' for i in range(7)) + '</div>'
+def passi(n, quanti=7):
+    return '<div class="passi">' + ''.join('<i class="si"></i>' if i < n else '<i></i>' for i in range(quanti)) + '</div>'
 
 
 def bolla(titolo, sotto, coda_x=96):
@@ -110,20 +128,31 @@ def bolla(titolo, sotto, coda_x=96):
 
 
 def bottone(t):
-    return '<div class="lucido btn">%s</div>' % t
+    """Solo la scritta: il bottone rosso (btn_base) e' un'immagine sola per tutti."""
+    return '<div class="lucido btn nudo">%s</div>' % t
 
 
 STRATI = {
     "cornice": '<div class="st"><span>9:41</span><i></i></div><div class="home"></div>',
-    "passi1": passi(1) + '<div class="salta">Salta</div>',
-    "passi2": passi(2) + '<div class="salta">Salta</div>',
-    "passi3": passi(3),
+    "salta": '<div class="salta">Salta</div>',
+    "salta_notte": '<!--notte--><div class="salta">Salta</div>',
+    "passi1": passi(1), "passi2": passi(2), "passi3": passi(3),
+    # chi usa gia' NEAT: cinque schermate (0, 1, 2, 3, 7)
+    "corti0": passi(1, 5), "corti1": passi(2, 5), "corti2": passi(3, 5), "corti3": passi(4, 5), "corti7": passi(5, 5),
+    "annuncio1": '<div class="bolla carta annuncio"><h1>%s</h1></div>' % TESTI_0["annuncio1"],
+    "annuncio2": '<div class="bolla carta annuncio"><h1>%s</h1></div>' % TESTI_0["annuncio2"],
+    "bolla0": '<div class="bolla carta"><h1>%s</h1><p class="guido">%s</p><p class="piccola">%s</p>%s</div>' % (
+        TESTI_0["ciao"], TESTI_0["guido"], TESTI_0["resta"], CODA % 150),
+    "bolla1b": bolla(TESTI_0["nome"], TESTI_0["nome_sotto"], 150),
+    "btn_conosci": bottone(TESTI_0["bottone"]),
+    "btn_base": '<div class="lucido btn"></div>',
+    "campo_base": '<div class="campo carta"></div>',
     "bolla1": bolla('Ciao, sono <b>Slo</b>.<br>E tu come ti chiami?', 'Ti chiamo così quando camminiamo insieme.', 150),
     "bolla2": bolla('Piacere, <b>Marta</b>!<br>Come preferisci che ti parli?', 'Così so come dirti le cose.', 150),
     "bolla3": bolla('Tu cammini, io vado avanti.', 'Ogni giorno una strada nuova: con i tuoi passi arrivo alle tappe e alla bandierina.', 70),
     "vai": '<div class="lucido vai" style="left:315px;top:256px">%s</div>' % FRECCIA,
-    "btn_avanti": '<div class="lucido btn">Avanti</div>',
-    "btn_capito": '<div class="lucido btn">Ho capito</div>',
+    "btn_avanti": bottone("Avanti"),
+    "btn_capito": bottone("Ho capito"),
     "pallino": '<div class="lucido pallino" style="left:41px;top:%dpx"></div>',
     "nota1": '<div class="nota" style="left:206px;top:402px;transform:rotate(-4deg)">una tappa<br>a 2.500 passi</div>',
     "freccia1": '<svg style="position:absolute;left:206px;top:446px" width="60" height="100" viewBox="0 0 60 100"><path d="M42,2 C46,34 36,60 20,86 M20,86 l0,-15 M20,86 l14,-6" fill="none" stroke="#E5231B" stroke-width="2.8" stroke-linecap="round"/></svg>',
@@ -137,10 +166,7 @@ STRATI = {
 }
 STRATI.update({
     "cornice_notte": '<!--notte--><div class="st"><span>9:41</span><i></i></div><div class="home"></div>',
-    "passi1_notte": '<!--notte-->' + passi(1) + '<div class="salta">Salta</div>',
-    "passi3_notte": '<!--notte-->' + passi(3),
     "passi4": passi(4), "passi5": passi(5), "passi6": passi(6), "passi7": passi(7),
-    "passi7_notte": '<!--notte-->' + passi(7),
     "bolla4": bolla('Mi fai vedere<br>i tuoi passi?', 'Li leggo da Salute per sapere quanta strada fare. <b>Leggo e basta</b>: '
                     'non scrivo niente e i dati restano nel tuo account Apple.', 130),
     "card4": ('<div class="card carta riga" style="top:318px"><svg width="44" height="44" viewBox="0 0 44 44">'
@@ -171,7 +197,7 @@ STRATI.update({
               '<span style="font-size:17px;font-weight:800">Ogni sera alle</span><span class="ora">20:30</span></div>'),
     "notifica": ('<div class="notif" style="top:356px"><div class="ic">N</div><div style="flex:1"><div class="h">NEAT<span>20:30</span></div>'
                  '<div class="b"><b>Slo:</b> mancano 1.800 passi, Marta. Un giretto dopo cena e ci siamo!</div></div></div>'),
-    "btn_avvisami": '<div class="lucido btn" style="top:722px">Sì, avvisami</div>',
+    "btn_avvisami": '<div class="lucido btn nudo" style="top:722px">Sì, avvisami</div>',
     "no_grazie": '<div class="btn2">No, grazie</div>',
     "bolla7": bolla('Pronta, <b>Marta</b>?<br>Si parte!', 'La prima tappa è a 2.500 passi. Io sono già sulla strada.', 130),
     "btn_andiamo": bottone("Andiamo!"),
@@ -181,8 +207,8 @@ STRATI["scelte"] = '<div class="scelte carta">' + ''.join(
     '<div class="opz"><span class="o"></span><div><div class="t">%s</div><div class="e">%s</div></div></div>' % o for o in OPZ) + '</div>'
 for i, t in enumerate(["", "M", "Ma", "Mar", "Mart", "Marta"]):
     testo = t or '<span class="seg">Il tuo nome</span>'
-    STRATI["campo_%d" % i] = '<div class="campo carta">%s</div>' % testo
-    STRATI["campo_%d_cur" % i] = '<div class="campo carta fuoco">%s<span class="cur"></span>%s</div>' % (
+    STRATI["campo_%d" % i] = '<div class="campo carta nudo">%s</div>' % testo
+    STRATI["campo_%d_cur" % i] = '<div class="campo carta fuoco nudo">%s<span class="cur"></span>%s</div>' % (
         t, '' if t else '<span class="seg" style="margin-left:4px">Il tuo nome</span>')
 # il pallino rosso della scelta: centro del cerchio della seconda opzione (calcolato sulla misura delle righe)
 PALLINO_Y = 262 + 2.5 + 4 + 56 + 2 + 28 - 8
@@ -204,16 +230,17 @@ def scatta(cart, nome, html, tmp):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
 
-def fai(cart):
+def fai(cart, solo=None):
     os.makedirs(cart, exist_ok=True)
     tmp = tempfile.mkdtemp(dir="/Volumes/SSD/Temp/NEAT/t037-animato")
     try:
         with ThreadPoolExecutor(6) as ex:
-            list(ex.map(lambda kv: scatta(cart, kv[0], kv[1], tmp), STRATI.items()))
+            list(ex.map(lambda kv: scatta(cart, kv[0], kv[1], tmp),
+                        [kv for kv in STRATI.items() if not solo or kv[0] in solo]))
     finally:
         shutil.rmtree(tmp)
     json.dump({"centri": CENTRI, "strati": sorted(STRATI)}, open(os.path.join(cart, "ui.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":
-    fai(sys.argv[1] if len(sys.argv) > 1 else "/Volumes/SSD/Temp/NEAT/t037-animato/ui")
+    fai(sys.argv[1] if len(sys.argv) > 1 else "/Volumes/SSD/Temp/NEAT/t037-animato/ui2", sys.argv[2:])

@@ -1,6 +1,6 @@
 """Scena Rive del primo avvio (T-037, consegna B): mondo, Slo e interfaccia in una tavola, con la macchina a stati.
 
-Uso: python rive_avvio.py <tmp> <cartella-rive>
+Uso: python rive_avvio.py <tmp> <cartella-rive> [--senza-interfaccia]
   <tmp>: la cartella di lavoro sull'SSD con strati2/ strati_sera/ strati_notte/ (mondo.py), slo/ (luci_slo.py),
   ui2/ (ui.py). Scrive nella cartella Rive scene.rml, rive.yaml e le immagini WebP; poi:
   rive <cartella> --verify ; rive <cartella> --once  (-> build/primo-avvio.riv)
@@ -10,7 +10,8 @@ finestre, primo piano (strada, casa, panchina, fiori, bandiere), colline vicine,
 stelle, cielo. Ogni immagine del mondo e di Slo c'e' in tre luci (giorno sotto, sera e notte sopra, con opacita').
 
 Macchina a stati «PrimoAvvio», ingressi nel modello di dati:
-  schermata (numero 1..7, da dove partire), avanti (scatto: schermata dopo), notte (si/no), senza_dati (si/no),
+  gia_utente (si/no: chi usa gia' NEAT fa 0, 1b, 2, 3, 7b; si da' insieme a schermata = 0),
+  schermata (numero 0..7, da dove partire), avanti (scatto: schermata dopo), notte (si/no), senza_dati (si/no),
   esulta e annuisce (scatti: reazioni di Slo), interfaccia (si/no: nell'app i testi e i bottoni sono nativi).
 Livelli: schermate (una animazione per schermata, poi l'attesa), reazioni, luce, dati, interfaccia, ambiente
 (fiori, bandiere, stelle, finestre), una nuvola per livello.
@@ -21,6 +22,7 @@ from PIL import Image
 import slo as _slo                                  # percorso del rig di T-036
 import anima
 from rml import El, Ids
+import atlante
 import regia_b as R
 
 PX = 2
@@ -28,6 +30,7 @@ W, H = 393 * PX, 852 * PX
 TERRA = (480.0, 1280.0)
 ANCHE = (270.0, 1155.0)
 SCALA = 2 * R.PT
+SCORRE_MAX = 390.0                                  # punti: quanto scorre al massimo la strada (3 e poi 7)
 LUCI = ("giorno", "sera", "notte")
 FPS = 60
 # limiti delle giunture della consegna B: quelli dell'ottavo giro, con le gambe provate piu' larghe
@@ -47,6 +50,10 @@ class Scena:
         self.ids = Ids()
         self.risorse = []
         self.peso = 0
+        self.fatte = {}                              # immagini gia' scritte: nome -> dati, per usarle piu' volte
+        self.aperte = {}                             # quanto occupano aperte: nome -> larghezza x altezza x 4
+        self.cache = None                            # cartella dei fogli gia' fatti
+        self.vuota = None                            # con --senza-interfaccia: l'immagine vuota al posto dei pezzi ui_
         self.luce = {"sera": [], "notte": []}        # id delle immagini da accendere per ogni luce
 
     def asset(self, nome, im, q=88):
@@ -54,6 +61,7 @@ class Scena:
         p = os.path.join(self.dest, f)
         im.save(p, "WEBP", quality=q, method=6, exact=True) if q < 100 else im.save(p, "WEBP", lossless=True, method=6, exact=True)
         self.peso += os.path.getsize(p)
+        self.aperte[nome] = im.width * im.height * 4
         aid = self.ids.nuovo("asset_" + nome)
         self.risorse.append(El("ImageAsset", file=f, name=nome, id=aid))
         return aid
@@ -65,8 +73,51 @@ class Scena:
         attr.update(altro)
         return El("Image", **attr)
 
+    def grande(self, nome, ass, im, cx, cy, q=88, **altro):
+        """Immagine col centro in (cx, cy) dentro il suo nodo. Se conviene e' un foglio di pezzi rimessi a posto da una
+        rete di vertici (atlante.py): stesso disegno, meno memoria."""
+        if ass not in self.fatte:
+            if self.vuota is not None and ass.startswith("ui_"):
+                self.fatte[ass] = (self.vuota, None)
+            else:
+                meglio = None
+                if im.width * im.height >= 60000:
+                    for lato in (64, 48, 32):
+                        fo, ve, tr = atlante.pronto(im, lato, self.cache)
+                        costo = fo.width * fo.height * 4 + 400 * len(ve)
+                        if meglio is None or costo < meglio[0]:
+                            meglio = (costo, fo, ve, tr)
+                if meglio and meglio[0] < 0.85 * im.width * im.height * 4:
+                    self.fatte[ass] = (self.asset(ass, meglio[1], max(q, 92)), meglio[2:])
+                else:
+                    self.fatte[ass] = (self.asset(ass, im, q), None)
+        aid, rete_ = self.fatte[ass]
+        if rete_ is None:
+            return self.immagine(nome, aid, cx, cy, **altro)
+        el = self.immagine(nome, aid, cx - im.width / 2, cy - im.height / 2, **altro)
+        mesh = El("Mesh", triangleIndexBytes=indici(rete_[1]), name="pezzi", id=self.ids.nuovo())
+        for x, y, u, v in rete_[0]:
+            mesh.add(El("MeshVertex", x=float(x), y=float(y), u=float(u), v=float(v), name="v", id=self.ids.nuovo()))
+        return el.add(mesh)
+
     def nodo(self, nome, x=0.0, y=0.0, *figli, **altro):
         return El("Node", x=float(x), y=float(y), name=nome, id=self.ids.nuovo(nome), **altro).add(*figli)
+
+
+def senza_puntini(im):
+    """Toglie i tratti neri sperduti che Freestyle lascia dentro le nuvole: del nero resta solo il contorno."""
+    import cv2
+    from scipy.ndimage import label
+    a = np.asarray(im).copy()
+    nero = (a[..., 3] > 60) & (a[..., :3].max(-1) < 150)
+    lab, n = label(nero, np.ones((3, 3)))
+    if n < 2:
+        return im
+    quanti = np.bincount(lab.ravel())[1:]
+    m = nero & (lab != 1 + quanti.argmax())
+    m = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)) & ~cv2.dilate((lab == 1 + quanti.argmax()).astype(np.uint8), np.ones((3, 3), np.uint8))
+    a[..., :3] = cv2.inpaint(a[..., :3].copy(), m, 4, cv2.INPAINT_TELEA)
+    return Image.fromarray(a)
 
 
 def ritaglia(path):
@@ -133,7 +184,7 @@ def mondo(sc, tmp):
     dirs = {"giorno": "strati2", "sera": "strati_sera", "notte": "strati_notte"}
     info = {}
 
-    def tre(nome, q=86, perno=None):
+    def tre(nome, q=86, perno=None, fx=None):
         """Nodo con le tre luci di uno strato; `perno` (punti, sullo schermo a scorrimento zero) e' l'origine del
         nodo (per far dondolare i fiori attorno al gambo). Restituisce (nodo, rettangolo in pixel)."""
         s = J["giorno"][nome]
@@ -142,16 +193,23 @@ def mondo(sc, tmp):
         for l in LUCI:
             p = os.path.join(tmp, dirs[l], s["file"])
             im, x0, y0 = ritaglia(p)
+            if nome.startswith("nuvola"):
+                im = senza_puntini(im)
+            if fx is not None:                  # fuori da qui non si vede mai, neanche a strada tutta scorsa
+                sx, sy = s["x"] * PX + x0, s["y"] * PX + y0
+                a0 = int(max(0, -8 - sx))
+                a1 = int(min(im.width, (SCORRE_MAX * fx + 393 + 4) * PX - sx))
+                im = im.crop((a0, 0, a1, int(min(im.height, H + 8 - sy))))
+                x0 += a0
             if box is None:
                 box = (s["x"] * PX + x0, s["y"] * PX + y0, im.width, im.height)
-            aid = sc.asset("%s_%s" % (nome, l), im, q)
-            imgs.append((l, aid))
+            imgs.append((l, im, x0, y0))
         bx, by, bw, bh = box
         px_, py_ = (perno[0] * PX, perno[1] * PX) if perno else (bx + bw / 2, by + bh / 2)
         figli = []
-        for l, aid in reversed(imgs):           # notte davanti, giorno dietro
-            el = sc.immagine("%s_%s" % (nome, l), aid, bx + bw / 2 - px_, by + bh / 2 - py_,
-                             opacity=1.0 if l == "giorno" else 0.0)
+        for l, im, x0, y0 in reversed(imgs):    # notte davanti, giorno dietro
+            cx, cy = (s["x"] * PX + x0 + im.width / 2, s["y"] * PX + y0 + im.height / 2) if fx is not None else (bx + bw / 2, by + bh / 2)
+            el = sc.grande("%s_%s" % (nome, l), "%s_%s" % (nome, l), im, cx - px_, cy - py_, q, opacity=1.0 if l == "giorno" else 0.0)
             if l != "giorno":
                 sc.luce[l].append(el.attr["id"])
             figli.append(el)
@@ -181,10 +239,10 @@ def mondo(sc, tmp):
                 mesh.add(El("MeshVertex", x=float(x), y=float(y), u=float(u), v=float(v), name="v", id=vid))
             el.add(mesh)
             info[nome]["mesh"].append(vids)
-    n, _ = tre("primo_piano", q=84)
+    n, _ = tre("primo_piano", q=84, fx=1.0)
     pp = sc.nodo("pp", 0, 0, *pp_figli, n)
-    vic, _ = tre("colline_vicine", q=84)
-    lon, _ = tre("colline_lontane", q=84)
+    vic, _ = tre("colline_vicine", q=84, fx=0.55)
+    lon, _ = tre("colline_lontane", q=84, fx=0.25)
     vic = sc.nodo("vicine", 0, 0, vic)
     lon = sc.nodo("lontane", 0, 0, lon)
     # nuvole: ognuna nel suo nodo che si sposta; tutte in un nodo che fa la parallasse
@@ -255,6 +313,10 @@ def rete(w, h, nx, ny):
         for i in range(nx - 1):
             a = j * nx + i
             tri += [a, a + 1, a + nx + 1, a, a + nx + 1, a + nx]
+    return verts, indici(tri)
+
+
+def indici(tri):
     b = bytearray()
     for t in tri:                                # varuint
         while True:
@@ -263,7 +325,7 @@ def rete(w, h, nx, ny):
             b.append(x | (0x80 if t else 0))
             if not t:
                 break
-    return verts, base64.b64encode(bytes(b)).decode()
+    return base64.b64encode(bytes(b)).decode()
 
 
 # ---------------------------------------------------------------- Slo
@@ -328,44 +390,80 @@ def figura(sc, tmp):
     return pos, riposo, solo
 
 
+def tessere(sc, tmp):
+    """Le tessere N E A T della schermata 0, due volte con le stesse immagini: davanti a Slo (si nasconde) e dietro."""
+    J = {l: json.load(open(os.path.join(tmp, d, "strati.json")))["strati"] for l, d in (("giorno", "strati2"), ("notte", "strati_notte"))}
+    gruppi = []
+    pz = json.load(open(os.path.join(tmp, "slo", "pezzi.json")))["ombra"]
+    omb = Image.open(os.path.join(tmp, "slo", "ombra.webp")).convert("RGBA")
+    k_o = 100.0 * PX / (omb.width * pz["scala"])
+    for g in ("davanti", "dietro"):
+        figli, ombre = [], []
+        for i, lett in enumerate(R.TESSERE):
+            imgs = []
+            for l, d in (("notte", "strati_notte"), ("giorno", "strati2")):
+                s = J[l]["tessera_" + lett]
+                im, x0, y0 = ritaglia(os.path.join(tmp, d, s["file"]))
+                el = sc.grande("tessera_%s_%s_%s" % (lett, l, g), "tessera_%s_%s" % (lett, l), im, s["x"] * PX + x0 + im.width / 2,
+                               s["y"] * PX + y0 + im.height / 2 - R.Y_TESSERE * PX - 8, 88, opacity=1.0 if l == "giorno" else 0.0)
+                if l == "notte":
+                    sc.luce["notte"].append(el.attr["id"])
+                imgs.append(el)
+            figli.append(sc.nodo("tess_%s_%d" % (g, i), 0, 0, *imgs))
+            ombre.append(sc.nodo("tess_ombra_%s_%d" % (g, i), 0, (R.Y_TESSERE - 1) * PX, sc.immagine(
+                "tess_ombra_img_%s_%d" % (g, i), sc.ids["asset_slo_ombra"], 0, 0, pz["scala"] * k_o)))
+        gruppi.append(sc.nodo("tessere_" + g, 0, 0, *figli, *ombre, opacity=0.0))
+    return gruppi
+
+
 # ---------------------------------------------------------------- interfaccia
 
 BOLLE = ("bolla1", "bolla2", "bolla3", "bolla4", "bolla5", "bolla6", "bolla7")
-NOTTE_UI = ("cornice", "passi1", "passi3", "passi7")
+CORTI = {1: 1, 2: 2, 3: 3, 7: 7}         # schermate con i trattini a cinque quando chi legge usa gia' NEAT
 
 
 def interfaccia(sc, tmp):
     """Un nodo per pezzo, col perno al centro (le bolle sulla punta), le immagini ritagliate dentro."""
     d = os.path.join(tmp, "ui2")
-    U = R.interfaccia(10)
     nodi, solo, rivela = {}, {}, {}
+    letti = {}
 
-    def img(nome, perno=None, q=92):
-        im, x0, y0 = ritaglia(os.path.join(d, nome + ".png"))
-        aid = sc.asset("ui_" + nome, im, q)
-        cx, cy = x0 + im.width / 2, y0 + im.height / 2
-        return aid, (cx, cy, im.width, im.height)
+    def leggi(file):
+        if file not in letti:
+            im, x0, y0 = ritaglia(os.path.join(d, file + ".png"))
+            letti[file] = (im, x0 + im.width / 2, y0 + im.height / 2)
+        return letti[file]
 
-    def semplice(nome, file=None, perno=None, varianti=None):
-        file = file or nome
-        aid, (cx, cy, w, h) = img(file)
-        px_, py_ = perno(cx, cy, w, h) if perno else (cx, cy)
-        figli = [sc.immagine(file, aid, cx - px_, cy - py_)]
+    def img(nome, file, px_, py_, dy=0.0, **altro):
+        """L'immagine del pezzo `file` al suo posto sullo schermo, dentro un nodo col perno in (px_, py_)."""
+        im, cx, cy = leggi(file)
+        return sc.grande(nome, "ui_" + file, im, cx - px_, cy + dy - py_, 92, **altro)
+
+    def nodo(nome, px_, py_, *figli):
+        nodi[nome] = sc.nodo("ui_" + nome, px_, py_, *figli, opacity=0.0)     # si accendono con la prima animazione
+        return nodi[nome]
+
+    def semplice(nome, perno=None, varianti=None):
+        im, cx, cy = leggi(nome)
+        px_, py_ = perno(cx, cy, im.width, im.height) if perno else (cx, cy)
+        figli = [img(nome, nome, px_, py_)]
         for v, quale in (varianti or []):
-            aid2, (cx2, cy2, w2, h2) = img(v)
-            el = sc.immagine(v, aid2, cx2 - px_, cy2 - py_, opacity=0.0)
+            el = img(v, v, px_, py_, opacity=0.0)
             figli.insert(0, el)
             quale.append((el.attr["id"], figli[-1].attr["id"]))
-        n = sc.nodo("ui_" + nome, px_, py_, *figli)
-        nodi[nome] = n
-        return n
+        return nodo(nome, px_, py_, *figli)
 
-    da_notte, da_dati = [], []
-    out = []
-    out.append(semplice("tastiera"))
+    def bottone(nome, dy=0.0):
+        """La scritta sopra il bottone rosso, che e' la stessa immagine per tutti."""
+        _, bx, by = leggi("btn_base")
+        return nodo(nome, bx, by + dy, img(nome, nome, bx, by + dy), img(nome + "_base", "btn_base", bx, by + dy, dy))
+
+    da_notte, da_dati, da_percorso = [], [], []
+    out = [semplice("tastiera")]
     for nome in ("nota1", "freccia1", "nota2", "freccia2", "nota4"):
-        aid, (cx, cy, w, h) = img(nome)
-        im_el = sc.immagine(nome, aid, 0.0, 0.0)
+        im, cx, cy = leggi(nome)
+        w, h = im.width, im.height
+        im_el = img(nome, nome, cx, cy)
         verso = "y" if nome.startswith("freccia1") else ("-y" if nome == "freccia2" else "x")
         mid = sc.ids.nuovo("maschera_" + nome)
         if verso == "x":
@@ -379,147 +477,145 @@ def interfaccia(sc, tmp):
             mx, my = 0.0, h / 2 + 4
         maschera = El("Shape", x=float(mx), y=float(my), name="maschera", id=mid).add(rect)
         im_el.add(El("ClippingShape", sourceId=mid, name="clip"))
-        n = sc.nodo("ui_" + nome, cx, cy, im_el, maschera)
-        nodi[nome] = n
         rivela[nome] = (mid, verso)
-        out.append(n)
+        out.append(nodo(nome, cx, cy, im_el, maschera))
     out.append(semplice("cornice", varianti=[("cornice_notte", da_notte)]))
+    out.append(semplice("salta", varianti=[("salta_notte", da_notte)]))
+    # trattini in alto: sette, o cinque per chi usa gia' NEAT (li scambia il livello «percorso»)
+    _, cx, cy = leggi("passi1")
+    out.append(nodo("passi0", cx, cy, img("corti0", "corti0", cx, cy)))
     for i in range(1, 8):
-        v = [("passi%d_notte" % i, da_notte)] if ("passi%d" % i) in NOTTE_UI else []
-        out.append(semplice("passi%d" % i, varianti=v))
+        lunghi = sc.nodo("lunghi_%d" % i, 0, 0, img("passi%d" % i, "passi%d" % i, cx, cy))
+        figli = [lunghi]
+        if i in CORTI:
+            corti = sc.nodo("corti_%d" % i, 0, 0, img("corti%d" % i, "corti%d" % i, cx, cy), opacity=0.0)
+            da_percorso.append((corti.attr["id"], lunghi.attr["id"]))
+            figli.append(corti)
+        out.append(nodo("passi%d" % i, cx, cy, *figli))
+    punta = lambda cx, cy, w, h: (cx - w * 0.2, cy + h / 2)
+    out += [semplice("annuncio1"), semplice("annuncio2"), semplice("bolla0", punta), semplice("bolla1b", punta)]
     for b in BOLLE:
-        v = [("bolla5_senza", da_dati)] if b == "bolla5" else []
-        out.append(semplice(b, perno=lambda cx, cy, w, h: (cx - w * 0.2, cy + h / 2), varianti=v))
-    # campo: un Solo con le dodici varianti (lettere scritte, cursore)
-    figli, ids_ = [], []
-    for k in range(6):
-        for cur in ("", "_cur"):
-            aid, (cx, cy, w, h) = img("campo_%d%s" % (k, cur))
-            el = sc.immagine("campo_%d%s" % (k, cur), aid, 0.0, 0.0)
-            figli.append(el)
-            ids_.append(el.attr["id"])
+        out.append(semplice(b, punta, [("bolla5_senza", da_dati)] if b == "bolla5" else []))
+    # campo: la carta una volta sola, sopra un Solo con le dodici scritte (lettere, cursore)
+    _, cx, cy = leggi("campo_base")
+    figli = [img("campo_%d%s" % (k, cur), "campo_%d%s" % (k, cur), cx, cy)
+             for k in range(6) for cur in ("", "_cur")]
+    ids_ = [el.attr["id"] for el in figli]
     sid = sc.ids.nuovo("campo_solo")
     solo["campo"] = (sid, ids_)
-    nodi["campo"] = sc.nodo("ui_campo", cx, cy, El("Solo", activeComponentId=ids_[0], name="campo", id=sid).add(*figli))
-    out.append(nodi["campo"])
-    out.append(semplice("vai"))
-    out.append(semplice("pallino"))
-    out.append(semplice("scelte"))
-    for n in ("btn_avanti", "btn_capito", "btn_vabene", "btn_avvisami", "btn_andiamo"):
-        out.append(semplice(n))
-    # 5: il bottone segue il numero (Solo 7.000 / 7.500); senza dati c'e' «Va bene cosi'» davanti e il Solo si spegne
-    aid, (bx, by, w, h) = img("btn_cosi")
-    cosi = sc.immagine("btn_cosi", aid, 0.0, 0.0, opacity=0.0)
-    figli, ids_ = [], []
-    for nm in ("btn_7000", "btn_7500"):
-        aid, (cx, cy, w, h) = img(nm)
-        el = sc.immagine(nm, aid, cx - bx, cy - by)
-        figli.append(el)
-        ids_.append(el.attr["id"])
+    out.append(nodo("campo", cx, cy, El("Solo", activeComponentId=ids_[0], name="campo", id=sid).add(*figli),
+                    img("campo_carta", "campo_base", cx, cy)))
+    out += [semplice("vai"), semplice("pallino"), semplice("scelte"), bottone("btn_conosci"), bottone("btn_avanti"),
+            bottone("btn_capito"), bottone("btn_vabene"), bottone("btn_avvisami", -12.0 * PX), bottone("btn_andiamo")]
+    # 5: il bottone segue il numero (Solo 7.000 / 7.500); senza dati c'e' «Va bene cosi'» e il Solo si spegne
+    _, bx, by = leggi("btn_base")
+    cosi = img("btn_cosi", "btn_cosi", bx, by, opacity=0.0)
+    figli = [img(nm, nm, bx, by) for nm in ("btn_7000", "btn_7500")]
+    ids_ = [el.attr["id"] for el in figli]
     sid = sc.ids.nuovo("btn5_solo")
     solo["btn_7000"] = (sid, ids_)
     segue = sc.nodo("btn5_segue", 0, 0, El("Solo", activeComponentId=ids_[0], name="btn5", id=sid).add(*figli))
     da_dati.append((cosi.attr["id"], segue.attr["id"]))
-    nodi["btn_7000"] = sc.nodo("ui_btn_7000", bx, by, cosi, segue)
-    out.append(nodi["btn_7000"])
-    out.append(semplice("no_grazie"))
-    out.append(semplice("card4"))
-    out.append(semplice("notifica"))
-    out.append(semplice("card6"))
+    out.append(nodo("btn_7000", bx, by, cosi, segue, img("btn5_base", "btn_base", bx, by)))
+    out += [semplice("no_grazie"), semplice("card4"), semplice("notifica"), semplice("card6"), semplice("chip_si")]
     # 5: stepper
-    out.append(semplice("chip_si"))
-    figli, ids_ = [], []
-    for nm in ("n7000", "n7500"):
-        aid, (cx, cy, w, h) = img(nm)
-        el = sc.immagine(nm, aid, 0.0, 0.0)
-        figli.append(el)
-        ids_.append(el.attr["id"])
+    _, cx, cy = leggi("n7500")
+    figli = [sc.grande(nm, "ui_" + nm, leggi(nm)[0], 0.0, 0.0, 92) for nm in ("n7000", "n7500")]
+    ids_ = [el.attr["id"] for el in figli]
     sid = sc.ids.nuovo("numero_solo")
     solo["numero"] = (sid, ids_)
-    nodi["numero"] = sc.nodo("ui_numero", cx, cy, El("Solo", activeComponentId=ids_[0], name="numero", id=sid).add(*figli))
-    out.append(nodi["numero"])
-    out.append(semplice("piu"))
-    out.append(semplice("meno"))
-    out.append(semplice("card5", varianti=[("card5_senza", da_dati)]))
+    out.append(nodo("numero", cx, cy, El("Solo", activeComponentId=ids_[0], name="numero", id=sid).add(*figli)))
+    out += [semplice("piu"), semplice("meno"), semplice("card5", varianti=[("card5_senza", da_dati)])]
     # chip_si si vede solo nella variante senza dati: la sua immagine la accende il livello dei dati
     chip_img = nodi["chip_si"].figli[-1]
     chip_img.attr["opacity"] = 0.0
     da_dati.append((chip_img.attr["id"], None))
     radice = sc.nodo("interfaccia", 0, 0, *out)
-    return radice, nodi, solo, rivela, da_notte, da_dati
+    return radice, nodi, solo, rivela, da_notte, da_dati, da_percorso
 
 
 # ---------------------------------------------------------------- animazioni
 
-def schermate(sc, rg, mondo_info, riposo, solo_slo, ui):
-    nodi_ui, solo_ui, rivela, _, _ = ui
-    c = rg["canali"]
+def schermate(sc, rg, riposo, solo_slo, ui):
+    """Un'animazione per schermata: le sette di sempre, piu' la 0, la 1 corta e la 7 corta per chi usa gia' NEAT."""
+    nodi_ui, solo_ui, rivela = ui[:3]
     U = rg["interfaccia"]
-    N = rg["N"]
-    f = np.arange(N)
-    kb = R.ease(rg["kb"], "io")
-    dy = -R.KB_SU * kb
-    anim = []
+    U["salta"] = dict(op=np.maximum(U["passi1"]["op"], U["passi2"]["op"]), sc=np.ones(rg["N"]), dy=np.zeros(rg["N"]))
     tagli = [R.s(t) for t in R.TAGLI]
-    tagli[-1] = N - 1
-    # vista degli occhi: 0 aperto, 1 chiuso, 2 felice. Niente posa a meta': la palpebra che taglia la pupilla nera
-    # sembra uno sguardo cattivo, comunque sia curva
-    ap = c["occhi", "ap"]
-    vista = np.where(ap > 0.8, 0, 1)
-    vista = np.where(c["occhi", "felice"] > 0.5, 2, vista)
-    bocca = c["bocca", "forma"].astype(int)
-    chiavi_tot = 0
-    for i in range(7):
-        a, b = tagli[i], tagli[i + 1]
-        sl = slice(a, b + 1)
-        la = animazione(sc, "schermata_%d" % (i + 1), b - a)
+    tagli[-1] = rg["N"] - 1
+    pezzi = [("schermata_%d" % (i + 1), R._fetta(rg, tagli[i], tagli[i + 1])) for i in range(7)]
+    pezzi += [("schermata_0", R.zero(rg)), ("schermata_1b", R.nome_corto(rg)), ("schermata_7b", R.parte_corto(rg))]
+    canali = set().union(*(p["canali"] for _, p in pezzi))
+    anim, tot = [], 0
+    for nome_s, p in pezzi:
+        N = p["N"]
+        c = p["canali"]
+        la = animazione(sc, nome_s, N - 1)
         n = 0
+        dy = -R.KB_SU * R.ease(p["kb"], "io")
         # Slo: posizione e scala, poi le giunture
-        n += chiavi(sc, la, "slo_pos", "x", rg["xs"][sl] * PX)
-        n += chiavi(sc, la, "slo_pos", "y", (rg["yp"][sl] + dy[sl]) * PX)
-        n += chiavi(sc, la, "slo_pos", "sx", rg["scala"][sl] * SCALA, toll=2e-5)
-        n += chiavi(sc, la, "slo_pos", "sy", rg["scala"][sl] * SCALA, toll=2e-5)
-        for (nodo, prop), v in c.items():
+        n += chiavi(sc, la, "slo_pos", "x", p["xs"] * PX)
+        n += chiavi(sc, la, "slo_pos", "y", (p["yp"] + dy) * PX)
+        n += chiavi(sc, la, "slo_pos", "sx", p["scala"] * SCALA, toll=2e-5)
+        n += chiavi(sc, la, "slo_pos", "sy", p["scala"] * SCALA, toll=2e-5)
+        n += chiavi(sc, la, "slo_pos", "op", p.get("visibile", np.ones(N)), scatti=True)
+        for (nodo, prop) in canali:
             if nodo in ("occhi", "bocca", "terreno", "scorri") or nodo not in riposo and nodo != "ombra":
                 continue
-            v = np.asarray(v, float)
+            v = np.asarray(c.get((nodo, prop), np.full(N, 0.0 if (nodo, prop) == ("figura", "rot") else anima.base((nodo, prop)))), float)
             lim = LIMITI.get((nodo, prop))
             if lim:
                 v = np.clip(v, *lim)
             if prop in ("x", "y"):
                 v = v + riposo[nodo][0 if prop == "x" else 1]
-            n += chiavi(sc, la, nodo, prop, v[sl])
+            n += chiavi(sc, la, nodo, prop, v)
+        # vista degli occhi: 0 aperto, 1 chiuso, 2 felice. Niente posa a meta': la palpebra che taglia la pupilla nera
+        # sembra uno sguardo cattivo, comunque sia curva
+        vista = np.where(c["occhi", "ap"] > 0.8, 0, 1)
+        vista = np.where(c["occhi", "felice"] > 0.5, 2, vista)
         for o in ("s", "d"):
-            n += chiavi_solo(sc, la, solo_slo["vista_" + o][0], solo_slo["vista_" + o][1], vista[sl])
-        n += chiavi_solo(sc, la, solo_slo["bocca"][0], solo_slo["bocca"][1], bocca[sl])
+            n += chiavi_solo(sc, la, solo_slo["vista_" + o][0], solo_slo["vista_" + o][1], vista)
+        n += chiavi_solo(sc, la, solo_slo["bocca"][0], solo_slo["bocca"][1], c["bocca", "forma"].astype(int))
         # mondo: scorrimento con la parallasse, tastiera, sera
-        scr = rg["scroll"][sl]
         for nome, fx, fy in (("pp", 1.0, 1.0), ("vicine", 0.55, 0.7), ("lontane", 0.25, 0.45), ("nuvole", 0.06, 0.2),
                              ("finestre_pp", 1.0, 1.0)):
-            n += chiavi(sc, la, nome, "x", -scr * fx * PX)
-            n += chiavi(sc, la, nome, "y", dy[sl] * fy * PX)
+            n += chiavi(sc, la, nome, "x", -p["scroll"] * fx * PX)
+            n += chiavi(sc, la, nome, "y", dy * fy * PX)
         for oid in sc.luce["sera"]:
-            n += chiavi(sc, la, None, "op", rg["sera"][sl], ogg_id=oid)
-        n += chiavi(sc, la, "finestre", "op", np.maximum(rg["luce_finestra"][sl] * (rg["sera"][sl] > 0.3), 0))
-        # interfaccia
-        for nome, d in U.items():
-            if nome not in nodi_ui:
+            n += chiavi(sc, la, None, "op", p["sera"], ogg_id=oid)
+        n += chiavi(sc, la, "finestre", "op", np.maximum(p["luce_finestra"] * (p["sera"] > 0.3), 0))
+        # tessere N E A T: solo nella 0; davanti a Slo finche' e' nascosta, dietro da quando e' in cima al salto
+        for g in ("davanti", "dietro"):
+            if "tessere" not in p:
+                n += chiavi(sc, la, "tessere_" + g, "op", np.zeros(N))
                 continue
-            nid = nodi_ui[nome].attr["id"]
-            n += chiavi(sc, la, None, "op", d["op"][sl], ogg_id=nid)
-            n += chiavi(sc, la, None, "sx", d["sc"][sl], ogg_id=nid)
-            n += chiavi(sc, la, None, "sy", d["sc"][sl], ogg_id=nid)
-            y0 = float(nodi_ui[nome].attr["y"])
-            n += chiavi(sc, la, None, "y", y0 + d["dy"][sl] * PX, ogg_id=nid)
+            n += chiavi(sc, la, "tessere_" + g, "op", (p["davanti"] == (g == "dietro")).astype(float), scatti=True)
+            for i, t in enumerate(p["tessere"]):
+                nd, no = "tess_%s_%d" % (g, i), "tess_ombra_%s_%d" % (g, i)
+                n += chiavi(sc, la, nd, "x", t["x"] * PX) + chiavi(sc, la, nd, "y", t["y"] * PX)
+                n += chiavi(sc, la, nd, "rot", t["rot"]) + chiavi(sc, la, nd, "sx", t["sx"]) + chiavi(sc, la, nd, "sy", t["sy"])
+                n += chiavi(sc, la, nd, "op", t["op"], scatti=True) + chiavi(sc, la, no, "x", t["x"] * PX)
+                n += chiavi(sc, la, no, "op", t["op"] * np.clip(1 - t["alta"] / 260.0, 0, 1))
+        # interfaccia: quello che in questa schermata non c'e' resta spento
+        for nome, nd in nodi_ui.items():
+            d = p["interfaccia"].get(nome)
+            nid = nd.attr["id"]
+            if d is None or not np.any(d["op"]):
+                n += chiavi(sc, la, None, "op", np.zeros(N), ogg_id=nid)
+                continue
+            n += chiavi(sc, la, None, "op", d["op"], ogg_id=nid)
+            n += chiavi(sc, la, None, "sx", d["sc"], ogg_id=nid)
+            n += chiavi(sc, la, None, "sy", d["sc"], ogg_id=nid)
+            n += chiavi(sc, la, None, "y", float(nd.attr["y"]) + d["dy"] * PX, ogg_id=nid)
             if "indice" in d:
                 sid, figli = solo_ui[nome]
-                n += chiavi_solo(sc, la, sid, figli, d["indice"][sl])
+                n += chiavi_solo(sc, la, sid, figli, d["indice"])
             if "rivela" in d:
                 mid, verso = rivela[nome]
-                n += chiavi(sc, la, None, "sx" if verso == "x" else "sy", np.maximum(d["rivela"][sl], 0.001), ogg_id=mid)
+                n += chiavi(sc, la, None, "sx" if verso == "x" else "sy", np.maximum(d["rivela"], 0.001), ogg_id=mid)
         anim.append(la)
-        chiavi_tot += n
-    return anim, chiavi_tot
+        tot += n
+    return anim, tot
 
 
 def attesa(sc, riposo, solo_slo):
@@ -636,10 +732,10 @@ def _tr(a, ms=0, uscita=None, se=None):
 def macchina(sc, anim):
     ids = sc.ids
     vm, ist = ids.nuovo("modello"), ids.nuovo("istanza")
-    P = {n: ids.nuovo("p_" + n) for n in ("schermata", "avanti", "notte", "senza_dati", "esulta", "annuisce", "interfaccia")}
+    P = {n: ids.nuovo("p_" + n) for n in ("schermata", "avanti", "notte", "senza_dati", "esulta", "annuisce", "interfaccia", "gia_utente")}
     tipi = {"schermata": ("Number", 1.0), "avanti": ("Trigger", None), "notte": ("Boolean", False),
             "senza_dati": ("Boolean", False), "esulta": ("Trigger", None), "annuisce": ("Trigger", None),
-            "interfaccia": ("Boolean", True)}
+            "interfaccia": ("Boolean", True), "gia_utente": ("Boolean", False)}
     modello = El("ViewModel", defaultInstanceId=ist, name="PrimoAvvio", id=vm)
     istanza = El("ViewModelInstance", exports=True, name="Base", id=ist)
     for n, (tp, val) in tipi.items():
@@ -651,25 +747,34 @@ def macchina(sc, anim):
     modello.add(istanza)
     A = {la.attr["name"]: la.attr["id"] for la in anim}
     m = El("StateMachine", name="PrimoAvvio", id=ids.nuovo("macchina"))
-    # schermate
+    # schermate: a fine animazione si sfuma nell'attesa in 0,3 s, ma la sfumatura si puo' interrompere (enableEarlyExit):
+    # senza, un «avanti» dato in quei 0,3 s si perdeva (T-038)
+    scatto = lambda: _cond(vm, P["avanti"], "trigger")
+    gia = lambda: _cond(vm, P["gia_utente"], "bool", True)
+    dove = lambda k: _cond(vm, P["schermata"], "num", k)
+    nomi = ["0", "1b", "1", "2", "3", "4", "5", "6", "7", "7b"]
     st = {}
-    for i in range(1, 8):
-        st[i] = ids.nuovo("st_s%d" % i)
-        st["a%d" % i] = ids.nuovo("st_a%d" % i)
+    for k in nomi:
+        st[k] = ids.nuovo("st_s" + k)
+        st["a" + k] = ids.nuovo("st_a" + k)
+    dopo = {"0": [("1b", ())], "1b": [("2", ())], "1": [("2", ())], "2": [("3", ())], "3": [("7b", (gia,)), ("4", ())],
+            "4": [("5", ())], "5": [("6", ())], "6": [("7", ())]}
+
+    def avanti(k):
+        return [_tr(st[v], se=scatto()).add(*[x() for x in cond]) for v, cond in dopo.get(k, [])]
+
     lv = El("StateMachineLayer", name="schermate", id=ids.nuovo())
     entry = El("EntryState", x=-200.0, y=0.0)
+    entry.add(_tr(st["0"], se=dove(0)), _tr(st["1b"], se=dove(1)).add(gia()), _tr(st["7b"], se=dove(7)).add(gia()))
     for i in range(1, 8):
-        entry.add(_tr(st[i], se=_cond(vm, P["schermata"], "num", i)))
-    entry.add(_tr(st[1]))
+        entry.add(_tr(st[str(i)], se=dove(i)))
+    entry.add(_tr(st["1"]))
     lv.add(El("AnyState", x=0.0, y=-200.0), El("ExitState", x=900.0, y=-200.0), entry)
-    for i in range(1, 8):
-        nxt = []
-        if i < 7:
-            nxt = [_tr(st[i + 1], se=_cond(vm, P["avanti"], "trigger"))]
-        lv.add(El("AnimationState", x=float(i * 120), y=0.0, animationId=A["schermata_%d" % i], id=st[i]).add(
-            *nxt, _tr(st["a%d" % i], 300, uscita=100)))
-        nxt2 = [_tr(st[i + 1], se=_cond(vm, P["avanti"], "trigger"))] if i < 7 else []
-        lv.add(El("AnimationState", x=float(i * 120), y=140.0, animationId=A["attesa"], id=st["a%d" % i]).add(*nxt2))
+    for j, k in enumerate(nomi):
+        sfuma = _tr(st["a" + k], 300, uscita=100)
+        sfuma.attr["enableEarlyExit"] = True
+        lv.add(El("AnimationState", x=float(j * 120), y=0.0, animationId=A["schermata_" + k], id=st[k]).add(*avanti(k), sfuma))
+        lv.add(El("AnimationState", x=float(j * 120), y=140.0, animationId=A["attesa"], id=st["a" + k]).add(*avanti(k)))
     m.add(lv)
     # reazioni
     r_rip, r_es, r_an = ids.nuovo(), ids.nuovo(), ids.nuovo()
@@ -682,7 +787,8 @@ def macchina(sc, anim):
            El("AnimationState", x=200.0, y=140.0, animationId=A["reazione_annuisce"], id=r_an).add(_tr(r_rip, uscita=100)))
     m.add(lv)
     # interruttori: luce, dati, interfaccia
-    for nome, prop, def_ in (("notte", "notte", False), ("dati", "senza_dati", False), ("ui", "interfaccia", True)):
+    for nome, prop, def_ in (("notte", "notte", False), ("dati", "senza_dati", False), ("ui", "interfaccia", True),
+                             ("percorso", "gia_utente", False)):
         no, si = ids.nuovo(), ids.nuovo()
         lv = El("StateMachineLayer", name=nome, id=ids.nuovo())
         lv.add(El("AnyState", x=0.0, y=-200.0), El("ExitState", x=600.0, y=-200.0),
@@ -704,35 +810,46 @@ def macchina(sc, anim):
 
 # ---------------------------------------------------------------- tutto
 
-def scrivi(tmp, dest):
+def scrivi(tmp, dest, con_interfaccia=True):
     sc = Scena(dest)
+    sc.cache = os.path.join(tmp, "fogli")
+    if not con_interfaccia:                      # nell'app testi e bottoni sono nativi: stessi nomi, immagini vuote
+        sc.vuota = sc.asset("ui_vuota", Image.new("RGBA", (2, 2), (0, 0, 0, 0)), 100)
     ids = sc.ids
     tav, stile = ids.nuovo("tavola"), ids.nuovo("stile")
     el_mondo, info = mondo(sc, tmp)
     slo, riposo, solo_slo = figura(sc, tmp)
+    slo.attr["opacity"] = 0.0
+    tess_davanti, tess_dietro = tessere(sc, tmp)
     ui = interfaccia(sc, tmp)
     radice_ui = ui[0]
     rg = R.regia()
-    anim, n_chiavi = schermate(sc, rg, info, riposo, solo_slo, ui[1:])
+    anim, n_chiavi = schermate(sc, rg, riposo, solo_slo, ui[1:])
     anim.append(attesa(sc, riposo, solo_slo))
     anim.append(ambiente(sc, info))
     for k, (x0, v) in enumerate(((60, 11.0), (300, 15.0), (215, 8.0))):
         anim.append(nuvola(sc, k + 1, x0, v))
     anim += reazioni(sc)
-    da_notte, da_dati = ui[4], ui[5]
+    da_notte, da_dati, da_percorso = ui[4:]
     anim += interruttore(sc, "notte", sc.luce["notte"] + [a for a, _ in da_notte], [b for _, b in da_notte])
     anim += interruttore(sc, "dati", [a for a, _ in da_dati], [b for _, b in da_dati if b])
     anim += interruttore(sc, "ui", [radice_ui.attr["id"]])
+    anim += interruttore(sc, "percorso", [a for a, _ in da_percorso], [b for _, b in da_percorso])
     m, modello, vm, ist = macchina(sc, anim)
     t = El("Artboard", width=W, height=H, styleId=stile, name="PrimoAvvio", id=tav, defaultStateMachineId=m.attr["id"],
            viewModelId=vm, viewModelInstanceId=ist, clip=True)
-    t.add(El("LayoutComponentStyle", name="Stile", id=stile), radice_ui, slo, *el_mondo, m, *anim)
+    t.add(El("LayoutComponentStyle", name="Stile", id=stile), radice_ui, tess_davanti, slo, tess_dietro, *el_mondo, m, *anim)
     radice = El("Rive", version="1", kind="fragment").add(t, modello, *sc.risorse)
     open(os.path.join(dest, "scene.rml"), "w").write(radice.xml())
     open(os.path.join(dest, "rive.yaml"), "w").write("name: primo-avvio\nlogs:\n  file: build/rive.log\n  problems: build/problems.log\n")
     open(os.path.join(dest, ".gitignore"), "w").write("build/\n")
-    print("immagini %.0f KB, chiavi delle schermate %d, fotogrammi %d" % (sc.peso / 1024, n_chiavi, rg["N"]))
+    gr = {"mondo": 0, "Slo": 0, "interfaccia": 0}
+    for n, b in sc.aperte.items():
+        gr["interfaccia" if n.startswith("ui_") else "Slo" if n.startswith("slo_") else "mondo"] += b
+    print("immagini %d, su disco %.0f KB, aperte %.1f MB (%s)" % (len(sc.aperte), sc.peso / 1024, sum(gr.values()) / 1e6,
+          ", ".join("%s %.1f" % (k, v / 1e6) for k, v in gr.items())))
+    print("chiavi delle schermate %d, fotogrammi del percorso lungo %d" % (n_chiavi, rg["N"]))
 
 
 if __name__ == "__main__":
-    scrivi(sys.argv[1], sys.argv[2])
+    scrivi(sys.argv[1], sys.argv[2], "--senza-interfaccia" not in sys.argv)

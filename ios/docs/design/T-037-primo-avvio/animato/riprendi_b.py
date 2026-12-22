@@ -2,7 +2,8 @@
 Rive, che fa girare la macchina a stati vera con i suoi ingressi; poi ffmpeg monta il video H.264 a 60 fps.
 
 Uso: python riprendi_b.py <scena> <uscita.mp4 | cartella/> <ripresa> [--fotogrammi a,b,c]
-  ripresa: giorno | notte-1 | notte-3 | notte-7 | senza-dati-5
+  ripresa: giorno | notte-1 | notte-3 | notte-7 | senza-dati-5 | zero-uno | tre-sette (chi usa gia' NEAT; anche con
+  -notte in fondo)
 Gli ingressi si danno come con `--data`: un valore prima di ogni avanzamento e' quello di partenza, uno a meta' e' un
 passo (e Rive avanza di un fotogramma quando lo applica: qui e' contato).
 """
@@ -29,6 +30,13 @@ def ripresa(nome):
         a = TAGLI[4]
         ev = [(R.s(t) - a, n + "=1") for t, n in R.REAZIONI]
         return ["schermata=5", "senza_dati=true"], ev, SALTA, TAGLI[5] - a - 1
+    base, notte = (nome[:-6], ["notte=true"]) if nome.endswith("-notte") else (nome, [])
+    if base == "zero-uno":                       # la 0 intera, poi la 1 corta fino a prima del tocco sul campo
+        fine = R.s(R.Z["fine"])
+        return ["gia_utente=true", "schermata=0"] + notte, [(fine, "avanti=1")], 0, fine + 75
+    if base == "tre-sette":                      # dalla fine della 3 alla partenza
+        fine = TAGLI[3] - TAGLI[2]
+        return (["gia_utente=true", "schermata=3"] + notte, [(fine, "avanti=1")], fine - 100, fine + TAGLI[7] - TAGLI[6] - 1)
     raise ValueError(nome)
 
 

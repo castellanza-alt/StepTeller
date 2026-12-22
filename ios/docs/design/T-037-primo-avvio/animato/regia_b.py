@@ -114,6 +114,18 @@ def locomozione(rel):
     return out, m, r
 
 
+def fermo_e_passo(base, loc, m):
+    """Respiro da ferma e passo mescolati (m: 0 = ferma, 1 = in cammino)."""
+    N = len(m)
+    c = {}
+    for k in set(base) | set(loc):
+        b = 0.0 if k == ("figura", "rot") else anima.base(k)
+        vb = base.get(k, np.full(N, b))
+        vl = loc.get(k, np.full(N, b))
+        c[k] = vb + m * (vl - vb)
+    return c
+
+
 def finestra(f, t0, d):
     return np.clip((f - s(t0)) / max(1, s(d)), 0, 1)
 
@@ -123,12 +135,8 @@ def regia():
     t, sc, xs, yp, scala, rel = piano(N)
     base = respiro_lungo(N)
     loc, m, r = locomozione(rel)
-    c = {}
-    for k in set(base) | set(loc):
-        b = 0.0 if k == ("figura", "rot") else anima.base(k)
-        vb = base.get(k, np.full(N, b))
-        vl = loc.get(k, np.full(N, b))
-        c[k] = vb + m * (vl - vb)
+    c = fermo_e_passo(base, loc, m)
+    sotto = {k: v.copy() for k, v in c.items()}              # solo respiro e passo: serve al percorso corto
     f = np.arange(N, dtype=float)
     occhi = np.ones(N)
     occhi = np.minimum(occhi, sovrapponi(c, anima.saluto(), s(T["ciao"]), 14, 18))
@@ -228,7 +236,7 @@ def regia():
     luce = curva(t, [(T["finestra"], 0), (T["finestra"] + 0.12, 1, "out"), (T["finestra"] + 0.22, 0.8, "io"),
                      (T["finestra"] + 0.4, 1, "io")])
     return dict(N=N, t=t, scroll=sc, xs=xs, yp=yp, scala=scala, canali=c, kb=kb, sera=sera, luce_finestra=luce,
-                interfaccia=interfaccia(N))
+                interfaccia=interfaccia(N), sotto=sotto)
 
 
 # ---------------------------------------------------------------- interfaccia
@@ -338,6 +346,243 @@ def interfaccia(N):
     o2, _ = via(f, T["s7"])
     metti("notifica", np.clip(u * 4, 0, 1) * o2, None, -120 * (1 - ease(u, "back")))
     return U
+
+
+# ---------------------------------------------------------------- percorso corto: chi usa gia' NEAT (terzo giro)
+#
+# 0 (l'annuncio e la sorpresa), 1b (solo il nome), poi la 2 e la 3 di sempre, e 7b (si parte dalla tappa, di giorno).
+# La 1b finisce nello stesso fotogramma della 1, la 7b comincia dove finisce la 3.
+
+Z = dict(
+    annuncio=0.35, cadono=(0.55, 0.73, 0.91, 1.09),         # le tessere N E A T arrivano dall'alto, una per una
+    onda=2.35,                                              # «cambia faccia»: saltellano in fila
+    nome=4.1,                                               # «La nuova faccia si chiama Slo.»
+    trema=5.25, sbircia=5.85, giu=7.35, ridacchia=7.6,      # qualcosa si muove li' dietro... sbircia, si nasconde
+    zitto=8.0, salto=8.35, atterra=9.13,                    # e salta fuori
+    via=9.3, bolla=9.5, ciao=9.7, bottone=10.7, fine=12.6,
+)
+UB0 = 5.05                                                  # la 1b usa i tempi della 1 da qui in poi
+S_DIETRO = 0.74                                             # scala di Slo dietro le tessere
+X_TESSERE = (66.0, 152.5, 239.0, 325.5)
+Y_TESSERE = 632.0
+TESSERE = "NEAT"
+
+
+def _fetta(R, a, b):
+    """Fotogrammi a..b (compresi) di una regia, come regia a se'."""
+    sl = slice(a, b + 1)
+    U = {}
+    for n, d in R["interfaccia"].items():
+        U[n] = {k: np.asarray(v)[sl] for k, v in d.items()}
+    return dict(N=b + 1 - a, scroll=R["scroll"][sl], xs=R["xs"][sl], yp=R["yp"][sl], scala=R["scala"][sl],
+                canali={k: np.asarray(v)[sl].copy() for k, v in R["canali"].items()}, kb=R["kb"][sl], sera=R["sera"][sl],
+                luce_finestra=R["luce_finestra"][sl], interfaccia=U)
+
+
+def _spenta(R, n):
+    for d in R["interfaccia"].values():
+        d["op"] = np.zeros(n)
+
+
+def _ui(U, nome, f, t0, t1, tocco=None, d=0.28):
+    op, sc = presente(f, t0, t1, d)
+    if tocco is not None:
+        sc = sc * premi(f, tocco)
+    U[nome] = dict(op=op, sc=sc, dy=np.zeros(len(f)))
+
+
+def _respiro_da(f0, N):
+    """Il respiro come se la scena girasse dal fotogramma f0 (anche negativo), per non cambiare fase alle giunture."""
+    D = anima.respiro().D
+    b = respiro_lungo(D)
+    i = (f0 + np.arange(N)) % D
+    c = fermo_e_passo({k: v[i] for k, v in b.items()}, {}, np.zeros(N))
+    for k in (("figura", "y"), ("figura", "rot"), ("busto", "x"), ("testa", "rot"), ("figura", "sx"), ("figura", "sy")):
+        c.setdefault(k, np.full(N, 0.0 if k == ("figura", "rot") else anima.base(k)))
+    return c
+
+
+def _parla(bocca, t0, sillabe):
+    for forma, durata in sillabe:
+        bocca[s(t0):s(t0 + durata)] = forma
+        t0 += durata
+
+
+CIARLA = [(1, .09), (2, .12), (1, .08), (0, .06), (2, .1), (1, .08), (0, .1), (1, .08), (2, .12), (0, .08), (1, .1),
+          (2, .1), (1, .08)]
+
+
+def tessere(N):
+    """Le quattro tessere: y (punti, su = negativo), rotazione, schiacciata, x; e quando stanno davanti a Slo."""
+    f = np.arange(N, dtype=float)
+    out = []
+    for i in range(4):
+        t0 = Z["cadono"][i]
+        a, b = s(t0), s(t0 + 0.42)
+        y = np.where(f < a, -720.0, 0.0)
+        cade = (f >= a) & (f < b)
+        y[cade] = -720.0 * (1 - ((f[cade] - a) / (b - a)) ** 2)
+        # rimbalzo, poi le saltelli in fila, il tremito, la risatina, il colpo quando Slo atterra
+        y -= 26.0 * parabola(f, b, 17) + 7.0 * parabola(f, b + 17, 9)
+        o = s(Z["onda"] + 0.11 * i)
+        y -= 30.0 * parabola(f, o, 22) + 9.0 * parabola(f, o + 22, 11)
+        col = s(Z["atterra"])
+        v0 = s(Z["via"] + 0.10 * (3 - i))                   # se ne vanno a saltelli verso destra, la T per prima
+        passi = np.clip((f - v0) / 17.0, 0, 9)
+        x = 62.0 * np.where(passi < 9, np.floor(passi) + ease(passi % 1.0, "sin") * 1.0, 9)
+        x = x + 9.0 * passi ** 1.6
+        fuori = (f >= v0) & (passi < 9)
+        y -= np.where(fuori, 34.0 * 4 * (passi % 1) * (1 - passi % 1), 0)
+        y -= 11.0 * parabola(f, col, 10)
+        sq = 0.10 * gobba(f, b + 2, 5) + 0.05 * gobba(f, b + 18, 4) + 0.05 * gobba(f, o - 5, 6) + 0.07 * gobba(f, o + 23, 5)
+        sq += 0.06 * gobba(f, col + 11, 5)
+        sq += np.where(fuori & (passi > 0.0), 0.07 * (1 - np.minimum(passi % 1, 1 - passi % 1) / 0.18).clip(0, 1), 0)
+        rot = 2.2 * np.sin(2 * np.pi * (f - b) / 15.0 + i) * np.exp(-np.clip(f - b, 0, None) / 13.0) * (f >= b)
+        rot += 4.0 * (1 if i % 2 else -1) * parabola(f, o, 22)
+        peso = (0.25, 0.6, 1.0, 0.6)[i]                    # trema soprattutto chi ha Slo dietro
+        rot += peso * 1.7 * np.sin(2 * np.pi * f / 7.0 + i * 2) * curva(f, [(s(Z["trema"]), 0), (s(Z["trema"]) + 8, 1),
+                                                                    (s(Z["sbircia"]) - 4, 1), (s(Z["sbircia"]) + 6, 0)])
+        rot += peso * 1.5 * np.sin(2 * np.pi * f / 8.0 + i) * curva(f, [(s(Z["ridacchia"]), 0), (s(Z["ridacchia"]) + 5, 1),
+                                                                 (s(Z["zitto"]), 1), (s(Z["zitto"]) + 6, 0)])
+        # Slo si fa largo: quando sbircia la A si piega appena
+        scosta = curva(f, [(s(Z["sbircia"]) - 2, 0), (s(Z["sbircia"]) + 12, 1, "back"), (s(Z["giu"]) + 4, 1), (s(Z["giu"]) + 16, 0)])
+        rot += (0, 0, 2.4, 0)[i] * scosta
+        rot += np.where(fuori, 6.0 * np.sin(np.pi * (passi % 1)), 0)
+        out.append(dict(x=X_TESSERE[i] + x, y=Y_TESSERE + y, rot=rot, sx=1 + 0.6 * sq, sy=1 - sq,
+                        op=((f >= a - 1) & (passi < 9)).astype(float), alta=-y))
+    return out
+
+
+def parabola(f, f0, d):
+    u = np.clip((np.asarray(f, float) - f0) / float(d), 0, 1)
+    return 4 * u * (1 - u)
+
+
+def zero(R):
+    """Schermata 0: annuncio, sorpresa, saluto. Finisce ferma nella posa della 1 da ferma."""
+    N = s(Z["fine"]) + 1
+    f = np.arange(N, dtype=float)
+    f0 = s(UB0) - (N - 1)                                   # l'ultimo fotogramma e' il primo della 1b
+    c = _respiro_da(f0, N)
+    occhi = np.ones(N)
+    occhi = np.minimum(occhi, sovrapponi(c, anima.saluto(), s(Z["ciao"]), 14, 18))
+    a, b = s(Z["salto"]), s(Z["atterra"])
+    u = np.clip((f - a) / (b - a), 0, 1)
+    xs = X_TESSERE[2] + (158.0 - X_TESSERE[2]) * u          # nascosta dietro la A
+    scala = S_DIETRO + (1 - S_DIETRO) * ease(u, "io")
+    # sbircia: sale di slancio fino agli occhi sopra le tessere, poi giu' di colpo
+    alto = curva(f, [(s(Z["sbircia"]), 0), (s(Z["sbircia"]) + 20, 82, "back"), (s(Z["giu"]), 82), (s(Z["giu"]) + 12, 0, "in")])
+    salto = 232.0 * parabola(f, a, b - a)
+    c["figura", "y"] = c["figura", "y"] - (alto + salto) / (PT * scala)
+    aria = (f >= a) & (f < b)
+    # si carica, si allunga in aria, si schiaccia quando tocca terra
+    sq = 0.045 * gobba(f, a - 2, 7) * (f < a + 4) - 0.028 * gobba(f, a + 10, 12) + 0.05 * gobba(f, b + 3, 6) - 0.018 * gobba(f, b + 14, 8)
+    c["figura", "sy"] = c["figura", "sy"] - sq
+    c["figura", "sx"] = c["figura", "sx"] + 0.6 * sq
+    piega = curva(f, [(a - 4, 0), (a + 8, 1, "out"), (b - 8, 1), (b, 0, "in")])     # in aria tira su le zampe, braccia larghe
+    c["gamba_v", "y"] = c["gamba_v", "y"] - 26.0 * piega
+    c["gamba_l", "y"] = c["gamba_l", "y"] - 22.0 * piega
+    larghe = curva(f, [(a - 2, 0), (a + 12, 1, "out3"), (b - 2, 1), (b + 14, 0, "io")])
+    c["braccio_v", "rot"] = c["braccio_v", "rot"] + 48.0 * larghe
+    c["braccio_l", "rot"] = c["braccio_l", "rot"] - 44.0 * larghe * (f < s(Z["ciao"]) + 14)
+    c["busto", "y"] = np.clip(c["busto", "y"] + 10.0 * gobba(f, b + 4, 7), -0.3, 12.5)
+    # dondola la testa mentre sbircia, saluta con tutto il corpo
+    guarda = curva(f, [(s(6.3), 0), (s(6.5), -1.0, "io"), (s(6.75), -1.0), (s(6.98), 1.0, "io"), (s(7.3), 1.0), (s(7.5), 0, "io")])
+    ciao = s(Z["ciao"])
+    onda = np.sin(2 * np.pi * (f - ciao - 30) / 16.0) * curva(f, [(ciao + 26, 0), (ciao + 36, 1, "io"), (ciao + 92, 1),
+                                                                  (ciao + 104, 0, "io")])
+    sporge = curva(f, [(ciao - 6, 0), (ciao + 10, -2.5, "io"), (ciao + 30, 6.5, "out3"), (ciao + 96, 6.5),
+                       (ciao + 132, 0, "io5")]) + 1.6 * onda + 3.0 * guarda - 5.0 * np.sin(np.pi * u) * aria
+    c["figura", "rot"] = c["figura", "rot"] + segue(sporge, 2.2, 0.55)
+    c["busto", "x"] = c["busto", "x"] + 2.4 * onda
+    c["testa", "rot"] = np.clip(c["testa", "rot"] + segue(1.4 + 2.6 * guarda, 2.6, 0.7) * (np.abs(guarda) > 0), -2.1, 4.1)
+    c["ombra", "op"] = c.get(("ombra", "op"), np.ones(N)) * (1 - 0.45 * np.sin(np.pi * u))
+    c["ombra", "sx"] = c.get(("ombra", "sx"), np.ones(N)) * (1 - 0.25 * np.sin(np.pi * u))
+    for t in (6.55, 9.35, 12.2):
+        occhi = np.minimum(occhi, battito(f, s(t), 3, 2, 5))
+    felice = np.zeros(N)
+    for x0, x1 in ((Z["salto"] + 0.22, Z["atterra"] - 0.06), (10.5, 11.0)):
+        k = (f >= s(x0)) & (f < s(x1))
+        felice[k], occhi[k] = 1, 0.0
+    c["occhi", "ap"], c["occhi", "felice"] = occhi, felice
+    gx = 9.0 * guarda
+    gy = curva(f, [(s(8.0), 0), (s(8.2), -8, "io"), (s(8.7), -8), (s(9.2), 0, "io")])
+    for o in ("s", "d"):
+        c["occhio_" + o, "x"], c["occhio_" + o, "y"] = gx, gy
+    bocca = np.zeros(N)
+    bocca[s(6.95):s(7.4)] = 3
+    bocca[s(Z["salto"]):s(Z["atterra"] + 0.25)] = 3
+    _parla(bocca, Z["ciao"], [(2, .14), (3, .3), (2, .1), (1, .1)])
+    bocca[s(Z["ciao"] + 0.64):s(Z["ciao"] + 1.4)] = 3
+    _parla(bocca, Z["ciao"] + 1.4, CIARLA)
+    c["bocca", "forma"] = bocca
+    t = tessere(N)
+    U = {n: dict(op=np.zeros(N), sc=np.ones(N), dy=np.zeros(N)) for n in R["interfaccia"]}
+    U["cornice"]["op"] = np.ones(N)
+    U["passi0"] = dict(op=np.ones(N), sc=np.ones(N), dy=np.zeros(N))
+    U["salta"] = dict(op=np.ones(N), sc=np.ones(N), dy=np.zeros(N))
+    _ui(U, "annuncio1", f, Z["annuncio"], Z["nome"] - 0.12)
+    _ui(U, "annuncio2", f, Z["nome"], Z["salto"] - 0.1)
+    _ui(U, "bolla0", f, Z["bolla"], None)
+    _ui(U, "btn_conosci", f, Z["bottone"], None, None, 0.3)
+    return dict(N=N, scroll=np.zeros(N), xs=xs, yp=np.full(N, Y_PIEDI), scala=scala, canali=c, kb=np.zeros(N), sera=np.zeros(N),
+                luce_finestra=np.zeros(N), interfaccia=U, tessere=t, visibile=((f >= s(Z["sbircia"])) & (f < s(Z["giu"]) + 12) | (f >= a - 2)).astype(float),
+                davanti=(f >= (a + b) // 2).astype(int))
+
+
+def nome_corto(R):
+    """1b: Slo si e' gia' presentata, chiede solo il nome; dal tocco sul campo in poi e' la 1."""
+    a, b = s(UB0), s(T["s2"])
+    r = _fetta(R, a, b)
+    N = r["N"]
+    f = np.arange(N, dtype=float)
+    k = s(T["ciao"]) + anima.saluto().D + 1 - a             # fin qui la 1 sta ancora salutando: qui e' ferma
+    for q, v in _respiro_da(a, N).items():
+        r["canali"].setdefault(q, np.full(N, 0.0 if q == ("figura", "rot") else anima.base(q)))
+        r["canali"][q][:k] = v[:k]
+    for o in ("s", "d"):
+        for p in ("x", "y"):
+            r["canali"]["occhio_" + o, p][:k] = 0.0
+    r["canali"]["occhi", "ap"] = np.minimum(np.where(f < k, 1.0, r["canali"]["occhi", "ap"]), battito(f, s(0.95), 3, 2, 5))
+    r["canali"]["occhi", "felice"][:k] = 0
+    bocca = r["canali"]["bocca", "forma"]
+    bocca[:k] = 0
+    _parla(bocca, 0.1, CIARLA[:8])
+    U = r["interfaccia"]
+    U["bolla1"]["op"] = np.zeros(N)
+    fine = T["s2"] - UB0
+    _ui(U, "bolla1b", f, 0.05, fine)
+    op, sc = presente(f, 0.25, fine)
+    U["campo"]["op"], U["campo"]["sc"] = op, U["campo"]["sc"] * np.where(f < s(0.8), sc, 1)
+    return r
+
+
+def parte_corto(R):
+    """7b: dalla tappa della 3, senza la sera e senza avvicinarsi: Slo invita e corre via lungo la strada."""
+    a, b = s(T["s7"]), R["N"] - 1
+    r = _fetta(R, a, b)
+    N = r["N"]
+    t = np.arange(N) / FPS
+    fine3 = s(T["s4"])
+    t0, t1 = T["parte"][0] - T["s7"], T["parte"][1] - T["s7"]
+    sc7 = 70.0 * curva(t, [(t0 + 0.8, 0), (t1, 1, "io")])
+    xs = R["xs"][fine3] + 382.0 * curva(t, [(t0, 0), (t1, 1, "in")]) - sc7
+    r["scroll"], r["xs"] = R["scroll"][fine3] + sc7, xs
+    r["yp"], r["scala"] = np.full(N, Y_PIEDI), np.ones(N)
+    loc, m, _ = locomozione(np.hypot(np.gradient(xs) + np.gradient(sc7), 0) / PT)
+    nuovo = fermo_e_passo(_respiro_da(fine3, N), loc, m)
+    for k in set(nuovo) | set(R["sotto"]):
+        z = 0.0 if k == ("figura", "rot") else anima.base(k)
+        v = r["canali"].get(k, np.full(N, z))
+        r["canali"][k] = v - R["sotto"].get(k, np.full(R["N"], z))[a:b + 1] + nuovo.get(k, np.full(N, z))
+    r["sera"], r["luce_finestra"] = np.zeros(N), np.zeros(N)
+    # se ne va quello che c'era nella 3, non nella 6
+    U, prima = r["interfaccia"], _fetta(R, fine3, fine3 + N - 1)["interfaccia"]
+    for n in ("passi6", "bolla6", "card6", "notifica", "btn_avvisami", "no_grazie"):
+        U[n]["op"] = np.zeros(N)
+    for n in ("passi3", "bolla3", "btn_capito", "nota1", "freccia1", "nota2", "freccia2"):
+        U[n] = prima[n]
+    return r
 
 
 # ---------------------------------------------------------------- reazioni (ingressi della macchina a stati)

@@ -1,6 +1,7 @@
 """Il mondo del primo avvio modellato in Blender e reso a strati trasparenti (T-037, secondo giro).
 
-Uso:  blender -b --factory-startup --python mondo.py -- <cartella> [giorno|notte]
+Uso:  blender -b --factory-startup --python mondo.py -- <cartella> [giorno|sera|notte] [tessere]
+Con «tessere» rende solo le quattro tessere N E A T della schermata 0 e le aggiunge a strati.json.
 Scrive un PNG per strato e strati.json (dove sta ogni strato sullo schermo, in punti, a scorrimento zero, e quanto
 scorre: 1 = con la strada, meno = piu' lontano). Unita': 1 di Blender = 1 punto dello schermo (393 x 852).
 Camera ortogonale inclinata di INCL gradi verso il basso, 2 pixel per punto. Luce dall'alto a sinistra come su Slo,
@@ -353,6 +354,45 @@ for i, (x, z, r) in enumerate(((0, 0, 24), (0, 0, 19), (0, 0, 15))):
 LUNA = coll("luna")
 sfera(LUNA, mat("FFF6D8", bordo=0.18, ombra="E9D9A8", acceso=True), (0, 0, 0), 22, 48)
 
+# schermata 0: la scritta NEAT, quattro tessere giocattolo in piedi sulla strada (strati a parte: saltano una per una)
+TESSERE = []
+CARATTERE = "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf"
+if "tessere" in ARGS:
+    for lett in "NEAT":
+        c = coll("tessera_" + lett)
+        scatola(c, mat(ROSSO, lucido=0.35, ombra="9C8A88", bordo=0.3), (0, 0, 76), (80, 30, 152), smusso=13, seg=8)
+        bpy.ops.object.text_add(rotation=(math.radians(90), 0, 0))
+        o = bpy.context.object
+        o.data.body = lett
+        o.data.font = bpy.data.fonts.load(CARATTERE)
+        o.data.align_x = "CENTER"
+        o.data.size, o.data.extrude, o.data.bevel_depth, o.data.bevel_resolution = 78, 2.5, 2.2, 4
+        o.data.resolution_u = 24
+        bpy.ops.object.convert(target="MESH")
+        o = bpy.context.object
+        xs = [v.co.x for v in o.data.vertices]
+        ys = [v.co.y for v in o.data.vertices]
+        larg, alt = max(xs) - min(xs), max(ys) - min(ys)
+        sx, sy = 54 / larg, 84 / alt
+        for v in o.data.vertices:
+            v.co.x, v.co.y = (v.co.x - (max(xs) + min(xs)) / 2) * sx, (v.co.y - (max(ys) + min(ys)) / 2) * sy
+        o.location = (0, -17, 78)
+        metti(o, c, mat("FFF8EA", bordo=0.12, ombra="D9C9B4"), liscio=False)
+        coll("senza_linea").objects.link(o)
+        # contorno intero della lettera: la sua sagoma allargata, nera, appena dietro (Freestyle lo lascia a pezzi)
+        bpy.ops.object.text_add(rotation=(math.radians(90), 0, 0))
+        n = bpy.context.object
+        n.data.body, n.data.font, n.data.align_x = lett, bpy.data.fonts["Arial Rounded MT Bold"] if "Arial Rounded MT Bold" in bpy.data.fonts else bpy.data.fonts.load(CARATTERE), "CENTER"
+        n.data.size, n.data.extrude, n.data.offset, n.data.resolution_u = 78, 0.4, 3.0, 24
+        bpy.ops.object.convert(target="MESH")
+        n = bpy.context.object
+        for v in n.data.vertices:
+            v.co.x, v.co.y = (v.co.x - (max(xs) + min(xs)) / 2) * sx, (v.co.y - (max(ys) + min(ys)) / 2) * sy
+        n.location = (0, -15.6, 78)
+        metti(n, c, mat("141414", bordo=0.0, ombra="FFFFFF"), liscio=False)
+        coll("senza_linea").objects.link(n)
+        TESSERE.append(c.name)
+
 # ---------------------------------------------------------------- luce, camera, resa
 bpy.ops.object.light_add(type="SUN")
 L = bpy.context.object
@@ -381,6 +421,9 @@ fs = sc.view_layers[0].freestyle_settings
 fs.crease_angle = math.radians(120)
 ls = fs.linesets[0]
 ls.select_by_visibility = True
+if TESSERE:
+    ls.select_by_collection = True
+    ls.collection, ls.collection_negation = coll("senza_linea"), "EXCLUSIVE"
 ls.select_silhouette = ls.select_border = ls.select_crease = True
 st = ls.linestyle
 st.color = lin("141414")[:3]
@@ -407,6 +450,15 @@ def rendi(nome, colls, x0, x1, su0, su1, f, ombre=True):
     bpy.ops.render.render(write_still=True)
     return {"file": nome + ".png", "x": x0, "y": Y0 - su1, "w": W, "h": H, "f": f}
 
+
+if TESSERE:
+    p = os.path.join(OUT, "strati.json")
+    J = json.load(open(p))
+    for n in TESSERE:
+        J["strati"][n] = rendi(n, [n], -50, 50, -20, 170, 1.0)
+    json.dump(J, open(p, "w"), indent=1)
+    print("FATTE", len(TESSERE))
+    sys.exit(0)
 
 strati = {}
 strati["colline_lontane"] = rendi("colline_lontane", ["colline_lontane"], -60, 640, 120, 520, 0.25)

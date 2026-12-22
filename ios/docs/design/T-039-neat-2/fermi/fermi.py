@@ -1,10 +1,12 @@
 """Fermi della 2.0 (T-039): un'immagine per schermata, con le misure e i colori di ../../T-039-neat-2.md.
 Uso: python fermi.py [nome ...]     PNG a 2x in /Volumes/SSD/Temp/NEAT/t039/fermi/
-Il mondo viene dalle strisce di D2 (t039/mondo) se ci sono, se no dagli strati di T-037; Slo da slo_ferma.py."""
-import glob, json, os, shutil, subprocess, sys, tempfile
+Il mondo viene dalle strisce di D2 (t039/mondo); Slo da slo_ferma.py."""
+import os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
+import mondo_d2 as D2
+from mondo_d2 import pezzo
 
 B = "/Volumes/SSD/Temp/NEAT/t039/"
 OUT, PZ = B + "fermi/", B + "fermi/_pezzi/"
@@ -51,7 +53,7 @@ h2{font-size:20px;font-weight:800;color:var(--su);margin:26px 4px 10px}
 .pm{width:48px;height:48px;border-radius:50%;border:2.5px solid #141414;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c3));box-shadow:0 3px 0 #141414;display:grid;place-items:center;font-size:29px;font-weight:700;line-height:1}
 .schede{display:flex;height:44px;border-radius:22px;border:2.5px solid #141414;background:var(--vuota);padding:2px;gap:2px}
 .schede span{flex:1;border-radius:18px;display:grid;place-items:center;font-size:15px;font-weight:700;color:#3a342c}
-.schede .si{background:linear-gradient(#DE2A22,#B5150F);color:#FFF8EC}
+.schede .si{background:linear-gradient(#D21F18,#B5150F);color:#FFF8EC}
 .o{width:26px;height:26px;border-radius:50%;border:2.5px solid #141414;background:radial-gradient(circle at 35% 30%,#fff,#F1E6D0);display:grid;place-items:center;flex:none}
 .o.si:after{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#F2564E,#B5150F)}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -65,16 +67,10 @@ IC = dict(storico=I('<path d="M5 19V12M12 19V5M19 19V9"/>'), imp=I('<path d="M4 
 
 
 def band(h, colore="rosso"):
-    """Bandierina disegnata (icona): per l'app l'immagine arriva da D3."""
-    f = {"rosso": "url(#bg)", "bianca": "#FFF8EA"}[colore]
-    return ('<svg width="%d" height="%d" viewBox="0 0 40 60" style="display:block"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE4A40"/><stop offset="1" stop-color="#B5150F"/></linearGradient></defs>'
-            '<path d="M9 8 C18 3 26 12 38 8 V28 C26 32 18 23 9 28Z" fill="%s" stroke="#141414" stroke-width="2.6" stroke-linejoin="round"/><rect x="5" y="4" width="5" height="54" rx="2.5" fill="#FBF4E4" stroke="#141414" stroke-width="2.2"/></svg>' % (h * 40 / 60, h, f))
+    return '<img src="file://%sgiorno/gagliardetto_%s.webp" style="display:block;height:%dpx">' % (D2.D, colore if colore == "rosso" else "bianco", h)
 
 
-JOLLY = ('<svg width="%d" height="%d" viewBox="0 0 48 48" style="display:block"><defs><radialGradient id="jj" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#FF7468"/><stop offset=".45" stop-color="#D21F18"/><stop offset="1" stop-color="#9E120C"/></radialGradient></defs>'
-         '<circle cx="24" cy="24" r="21.5" fill="url(#jj)" stroke="#141414" stroke-width="3"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#FFF8EA" stroke-width="1.6" stroke-dasharray="2.6 3.4" stroke-linecap="round"/>'
-         '<path d="M24 12.5l3.5 7.2 7.9 1.1-5.7 5.5 1.4 7.9-7.1-3.8-7.1 3.8 1.4-7.9-5.7-5.5 7.9-1.1z" fill="#FFF8EA" stroke="#141414" stroke-width="2" stroke-linejoin="round"/><ellipse cx="17" cy="10.5" rx="6" ry="2.6" fill="#fff" opacity=".55" transform="rotate(-28 17 10.5)"/></svg>')
-SASSO = '<svg width="38" height="28" viewBox="0 0 38 28" style="display:block"><defs><radialGradient id="ss" cx=".35" cy=".2" r="1"><stop offset="0" stop-color="#F4EDE0"/><stop offset="1" stop-color="#B8AA95"/></radialGradient></defs><path d="M3 25C1 14 9 3 19 3S37 13 35 25C35 27 3 27 3 25Z" fill="url(#ss)" stroke="#141414" stroke-width="2.6"/></svg>'
+JOLLY = '<img src="file://' + D2.D + 'giorno/jolly.webp" style="display:block;width:%dpx;height:%dpx;object-fit:contain">'
 
 
 class Tel:
@@ -127,22 +123,8 @@ def mondo(t, luce, p, tappe=(), fatta=True, guarda=0.0, bandiera=True):
     l, k = LUCE[luce], t.k
     h = '<div class="a" style="inset:0;background:%s"></div>' % cielo(luce)
     if luce == "notte":
-        h += stelle(t) + img(OLD + "strati_notte/luna.png", 306 * k, t.piedi - 415 * k, 60 * k)
-    if os.path.exists(B + "mondo/mondo.json"):
-        import mondo_d2
-        return h + mondo_d2.strati(t, luce, p, tappe, guarda) + (orme(t, 78, 131 + 1572 * p - 34, 1572 * p + guarda) if fatta and p > 0 and not mondo_d2.ORME else "")
-    # strati di T-037 finche' non ci sono le strisce: stessa resa, strada piu' corta
-    d, J = OLD + l["strati"] + "/", json.load(open(OLD + l["strati"] + "/strati.json"))["strati"]
-    s = min(480, {0: 0, .25: 299}.get(p, 444 if p >= 1 else 40 + 330 * p)) + guarda
-    Y = lambda y: t.piedi + (y - 626) * k
-    for i, (x, y) in enumerate(((60, 350), (300, 268), (215, 392))):
-        q = J["nuvola_%d" % (i + 1)]
-        h += img(d + q["file"], (x - 70) * k, Y(y) - q["h"] / 2 * k, q["w"] * k)
-    for n in ("colline_lontane", "colline_vicine", "primo_piano", "bandiera", "bandierina", "fiori_1", "fiori_2", "fiori_3", "fiori_4"):
-        q = J[n]
-        h += img(d + q["file"], (q["x"] - s * q["f"]) * k, Y(q["y"]), q["w"] * k, extra="filter:grayscale(1) brightness(2.6);" if n == "bandierina" and .25 not in tappe else "")
-    h += '<div class="a" style="left:0;right:0;top:%.0fpx;bottom:0;background:%s"></div>' % (Y(760), l["prato"])
-    return h + (orme(t, 78, 131 + s - 34, s) if fatta and p > 0 else "")
+        h += stelle(t) + img(D2.D + "notte/luna.webp", 318 * k, t.piedi - 395 * k, 48 * k)
+    return h + D2.strati(t, luce, p, tappe, guarda) + (orme(t, 78, 131 + 1572 * p - 34, 1572 * p + guarda) if fatta and p > 0 and not D2.ORME else "")
 
 
 def alto(t, serie=22, jolly=3):
@@ -195,7 +177,7 @@ def coriandoli(t, n=60, seme=3, y1=.62):
 
 def festa(luce, posa, titolo, righe, bott, sopra="", cori=True):
     t = BASE
-    h = mondo(t, luce, 1 if cori == 1 else .5, (.25, .5, .75))
+    h = mondo(t, luce, 1 if cori == 1 else .5, (.25, .5, .75), guarda=-84 if cori == 1 else 0)
     if cori:
         h += coriandoli(t, 60 if cori == 1 else 34)
     h += slo(t, posa, luce, 196.5, sc=1.25) + sopra
@@ -255,22 +237,20 @@ def strada_giorni(luce, scelto=3):
     """Testata dello Storico: 280 punti, un giorno ogni 62, oggi a destra con Slo."""
     l, t = LUCE[luce], Tel(393, 280, 0, 0)
     t.piedi = 218
-    J, d = json.load(open(OLD + l["strati"] + "/strati.json"))["strati"], OLD + l["strati"] + "/"
     h = '<div style="position:relative;height:280px;margin:10px -16px 0;overflow:hidden">'
-    for n, f in (("colline_lontane", 40), ("colline_vicine", 190)):
-        q = J[n]
-        h += img(d + q["file"], -f, 208 - (626 - q["y"]) * .72, q["w"] * .72)
-    h += '<div class="a" style="left:0;right:0;top:142px;bottom:0;background:linear-gradient(%s,%s 60px)"></div>' % ({"giorno": "#D3DEAC", "sera": "#D8CB84", "notte": "#6F8D9B"}[luce], l["prato"])
-    h += '<div class="a" style="left:-4px;right:-4px;top:194px;height:36px;background:%s;border:2.5px solid #141414;border-width:2.5px 0"></div>' % {"giorno": "#F3E3BB", "sera": "#EBC68F", "notte": "#8D93A8"}[luce]
+    z, y = .8, 214
+    h += pezzo(luce, "colline_lontane", -150, y, z) + pezzo(luce, "colline_vicine", -60, y, z)
+    h += "".join(pezzo(luce, "strada_giorni", i * 224 * z, y, z) for i in range(3))
+    h += '<div class="a" style="left:0;right:0;top:248px;bottom:0;background:%s"></div>' % D2.J["prato_sotto"][luce]
     for i, (g, s) in enumerate(GIORNI):
         x = 12 + i * 52 if i < 6 else 344
         if s in (0, 1):
-            h += '<div class="a" style="left:%dpx;top:137px">%s</div>' % (x + 4, band(62, "rosso" if s else "bianca"))
+            h += '<div class="a" style="left:%dpx;top:0">%s</div>' % (x + 8, pezzo(luce, "gagliardetto_rosso" if s else "gagliardetto_bianco", 0, y - 4, z))
         if s == 2:
-            h += '<div class="a" style="left:%dpx;top:172px">%s</div>' % (x - 5, SASSO)
+            h += '<div class="a" style="left:%dpx;top:0">%s</div>' % (x + 15, pezzo(luce, "sasso", 0, y - 2, z))
         if i == scelto:
-            h += '<div class="a" style="left:%dpx;top:129px;width:54px;height:78px;border-radius:27px;border:3px dashed %s"></div>' % (x - 6, l["rosso"] if luce != "notte" else "#FFD9C8")
-        h += '<div class="a" style="left:%dpx;top:244px;width:56px;text-align:center;font-size:15px;font-weight:%d;color:%s">%s</div>' % (x - 12, 800 if i in (scelto, 6) else 600, "#141414", g)
+            h += '<div class="a" style="left:%dpx;top:130px;width:54px;height:84px;border-radius:27px;border:3px dashed %s"></div>' % (x - 6, l["rosso"] if luce != "notte" else "#FFD9C8")
+        h += '<div class="a" style="left:%dpx;top:250px;width:56px;text-align:center;font-size:15px;font-weight:%d;color:%s">%s</div>' % (x - 12, 800 if i in (scelto, 6) else 600, "#141414", g)
     h += slo(t, "ferma", luce, 355, 214, .5)
     h += '<div class="bolla carta" style="left:16px;bottom:176px;max-width:330px;font-size:18px">Sabato: <span class="r">8.120</span> passi, fino al ponte.%s</div>' % (CODA % (12 + scelto * 52 - 6))
     return h + "</div>"
@@ -311,14 +291,12 @@ def widget(luce="giorno"):
 
     def strada(W, H, x, p, sc, y):
         t = Tel(W, H, 0, 0); t.k = 1; t.piedi = y
-        q = json.load(open(OLD + l["strati"] + "/strati.json"))["strati"]["colline_vicine"]
-        h = img(OLD + l["strati"] + "/colline_vicine.png", -20, y - 9 - (600 - q["y"]) * .42, q["w"] * .42)
-        h += '<div class="a" style="left:-4px;right:-4px;top:%dpx;height:80px;background:%s"></div>' % (y - 36, l["prato"])
-        h += '<div class="a" style="left:-4px;right:-4px;top:%dpx;height:16px;background:%s;border:2px solid #141414"></div>' % (y - 9, {"giorno": "#F3E3BB", "sera": "#EBC68F", "notte": "#8D93A8"}[luce])
+        z = .5
+        h = pezzo(luce, "colline_vicine", -60, y, z) + "".join(pezzo(luce, "strada_giorni", i * 224 * z, y, z) for i in range(4))
         o = '<svg class="a" style="left:0;top:0" width="%d" height="%d">' % (W, H)
         for i in range(int((x - 16) / 9)):
             o += '<ellipse cx="%d" cy="%d" rx="3" ry="1.7" fill="#D8262B"/>' % (4 + i * 9, y + (-3 if i % 2 else 2))
-        return h + o + "</svg>" + '<div class="a" style="right:8px;top:%dpx">%s</div>' % (y - 50, band(48, "bianca")) + slo(t, "ferma", luce, x, y, sc)
+        return h + o + "</svg>" + '<div class="a" style="left:%dpx;top:0">%s</div>' % (W - 32, pezzo(luce, "gagliardetto_bianco", 0, y - 2, .62)) + slo(t, "ferma", luce, x, y, sc)
     box = lambda x, y, W, H, c: '<div class="a" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:24px;overflow:hidden;background:%s;box-shadow:0 10px 26px rgba(0,0,0,.25)">%s</div>' % (x, y, W, H, cielo(luce), c)
     tx = lambda s: '<div class="a" style="left:14px;top:11px;color:%s">%s</div>' % (l["su"], s)
     n = '<div class="num" style="font-size:27px;font-weight:800;line-height:1.1;white-space:nowrap">3.465 <span style="font-size:15px">passi</span></div>'
@@ -360,7 +338,7 @@ F = {
     "festa-1-obiettivo": lambda: (BASE, "giorno", festa("giorno", "esulta", "Bandierina presa!", '<div class="num r" style="font-size:60px;font-weight:800;line-height:1.1;margin-top:6px">10.240</div>' + R_("passi su 10.000", 18, 700, "t", 0) + R_("23 giorni di fila", 20), "Evviva!", cori=1)),
     "festa-2-jolly-guadagnato": lambda: (BASE, "giorno", festa("giorno", "felice", "Un Jolly per te!", GETT + R_("30 giorni di fila, e questo è il premio.") + R_("Se salti un giorno, salva la serie.", 17, 600, "t") + R_("Ora ne hai %s." % r("4"), 19), "Grazie, Slo!", cori=2)),
     "festa-3-jolly-usato": lambda: (BASE, "sera", festa("sera", "saluta", "Ci ha pensato un Jolly.", GETT + R_("Ieri la bandierina era lontana, ma la serie di %s giorni è salva." % r("22")) + R_("Te ne restano 2.", 17, 600, "t"), "Grazie, Slo!", cori=0)),
-    "festa-4-jolly-regalo": lambda: (BASE, "notte", festa("notte", "felice", "Un regalo per te!", GETT + R_("È Natale: questo Jolly te lo offro io.") + R_("Vale come gli altri.", 17, 600, "t"), "Grazie, Slo!", cori=2)),
+    "festa-4-jolly-regalo": lambda: (BASE, "notte", festa("notte", "felice", "Un regalo per te!", GETT.replace("jolly.webp", "regalo.webp") + R_("È Natale: questo Jolly te lo offro io.") + R_("Vale come gli altri.", 17, 600, "t"), "Grazie, Slo!", cori=2)),
     "widget": lambda: (Tel(393, 660), "giorno", widget()), "widget-notte": lambda: (Tel(393, 660), "notte", widget("notte")),
     "splash": lambda: (BASE, "giorno", splash()), "splash-notte": lambda: (BASE, "notte", splash("notte")),
 }

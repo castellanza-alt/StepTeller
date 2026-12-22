@@ -34,7 +34,7 @@ Testi: `T-039-testi.md`.
 
 Strada nelle scene piccole (Storico, widget): F3E3BB / EBC68F / 8D93A8.
 
-Contrasti misurati (minimo): inchiostro su carta 13,2; tenue su cartaOrlo 5,4 (notte 5,0); rossoTesto 4,9 (notte 4,9);
+Contrasti misurati (minimo): inchiostro su cartaOrlo 11,8; tenue su cartaOrlo 5,4 (notte 5,2); rossoTesto 4,9 (notte 4,9);
 suRosso su lucido 5,0; suCieloTenue 5,1 o più in tutte le luci. **E5231B non si usa per i testi** (3,9).
 
 ## 3. Caratteri
@@ -77,10 +77,10 @@ Contorno sempre `inchiostro`, dentro la forma (`strokeBorder`), angoli `.continu
 | **Campo** (nome) | in Impostazioni è una riga della carta, testo a destra; da solo: alto 60, raggio 30, margini 20. Cursore `rossoTesto`. Segnaposto `tenue` |
 | **Scelta** | righe da 54 in una carta; cerchio 26 con contorno 2,5, pallino rosso lucido 14; tutta la riga si tocca |
 | **Stepper** | carta, − e + tondi 48 (contorno 2,5, base nera 3), numero 36 heavy, unità sotto `piccolo` `tenue`. Tenuto premuto, ripete ogni 0,15 s dopo 0,4 s. Il numero si tocca per scriverlo, come oggi |
-| **Schede** | alte 44, raggio 22, contorno 2,5, fondo `vuota`, margine interno 2; scelta: capsula rossa DE2A22 → B5150F, testo `suRosso`; le altre 3A342C. La capsula scivola in 0,25 s |
+| **Schede** | alte 44, raggio 22, contorno 2,5, fondo `vuota`, margine interno 2; scelta: capsula rossa D21F18 → B5150F, testo `suRosso`; le altre 3A342C. La capsula scivola in 0,25 s |
 | **Riga** | minimo 54, margini 12 / 16, `voce` a sinistra, valore `tenue` a destra; tra le righe tratteggio 2 (6 pieno, 5 vuoto) in `tratteggio` |
 | **Barra della giornata** | alta 14, raggio 7, contorno 2,5, fondo `vuota`, pieno EE4A40 → C81B14. Tappe: cerchi 18, contorno 2,5, crema o rossi se presi. Finisce 12 prima del bordo, con la bandierina alta 32: bianca, rossa a obiettivo fatto |
-| **Jolly** | gettone rosso lucido con stella crema e cucitura tratteggiata: 22 in targhetta, 44 in scheda, 76 nelle feste (immagine in D3) |
+| **Jolly** | immagine `jolly` di D2, tessera rossa con stella crema: alta 22 in targhetta, 44 in scheda, 76 nelle feste. In `festa-4` si usa `regalo` |
 
 Icone dentro le righe: SF Symbols 17 semibold `inchiostro` (`chevron.right`, `chevron.down`, `arrow.up.right`,
 `square.and.arrow.up`, `square.and.arrow.down`). Vibrazione leggera su bottoni, schede, stepper.
@@ -91,7 +91,7 @@ Icone dentro le righe: SF Symbols 17 semibold `inchiostro` (`chevron.right`, `ch
   `131 + 1572 · p`. x a schermo di un oggetto `X` = `(X − s · f) · k`.
 - Parallasse `f`: primo piano 1; colline vicine 0,55; colline lontane 0,25; nuvole 0,06 più la loro deriva (11, 15 e 8 punti/s).
 - Tappe (x di Slo quando arriva): **524, 917, 1310** (25, 50, 75%). Con obiettivo sotto 4.000, due: **655 e 1179** (33⅓ e 66⅔%):
-  panchina e ponte. Bandierina a **1703**, asta a +75.
+  panchina e fontana. Bandierina: Slo a **1703**, asta a +75 (x 1778).
 - Oggetto della tappa col centro a **+115** dalla x della tappa, gagliardetto a **+50**: bianco, rosso se presa.
 - **Strada fatta: orme rosse**, da x 78 fino a 34 dietro Slo. Due file, a −4 e +5 dalla linea dei piedi, un'orma ogni 13 punti
   alternando. A zero passi non ce ne sono.
@@ -123,7 +123,7 @@ stringe fino a 0,8.
 | `home-3-tappa-presa` | `esulta` | gagliardetto da bianco a rosso con uno scatto (scala 1 → 1,25 → 1, 0,35 s) |
 | `home-4-bandierina` | `esulta` | coriandoli dietro Slo e fumetto, 2,5 s; «Obiettivo raggiunto» al posto dei minuti |
 | `home-5-sera` | ferma | `luce` 1, finestre accese |
-| `home-6-notte` | `dorme` dalle 22, o a obiettivo fatto | `luce` 2, luna a (336k, piedi − 385k) da 60k, 26 stelle |
+| `home-6-notte` | `dorme` dalle 22, o a obiettivo fatto | `luce` 2, luna 48k col centro a (342k, piedi − 381k), 26 stelle |
 | `home-7-guarda-avanti` | fuori scena | fumetto nascosto (0,15 s), bottone «Torna da Slo» con freccia a sinistra |
 | `home-8-senza-dati` | ferma | carta con la strada in Salute e il bottone rosso; Slo a casa, niente barra |
 
@@ -132,13 +132,12 @@ soli dopo 6 s senza tocchi, in 0,7 s.
 
 ## 6. Storico (`storico`, `storico-notte`)
 Pagina che scorre, fondo cielo fisso, margini 16. Testata: bottone tondo indietro + `titolo`, da `S + 8`.
-1. **Strada dei giorni**, alta 280, da bordo a bordo, scorre in orizzontale e parte da oggi. Strada da y 194 a 230 con due contorni
-   2,5; un giorno ogni **52**, l'ultimo (oggi) 20 più in là con Slo a scala 0,5 e piedi a 214. Bandierine alte 62: rossa presa,
-   bianca no; sasso 38 × 28 per il Jolly; niente se mancano i dati. Nome del giorno a y 244 (`piccolo`). Area toccabile 52 × 110.
-   Scelto: ovale tratteggiato 54 × 78, linea 3 (`rossoTesto`, notte FFD9C8) e fumetto a 18 con la coda sul giorno, fondo a y 104;
+1. **Strada dei giorni**, alta 280, da bordo a bordo, scorre in orizzontale e parte da oggi. Un giorno ogni **52**, l'ultimo (oggi) 20 più in là con Slo a scala 0,5 e piedi a 214. Strada: `strada_giorni` di D2 ripetuta, a 0,8. Gagliardetti di D2 a 0,8: rosso preso,
+   bianco no; `sasso` a 0,8 per il Jolly; niente se mancano i dati. Nome del giorno a y 250 (`piccolo`). Area toccabile 52 × 110.
+   Scelto: ovale tratteggiato 54 × 84, linea 3 (`rossoTesto`, notte FFD9C8) e fumetto a 18 con la coda sul giorno, fondo a y 104;
    vicino ai bordi si sposta il fumetto, non la coda. Di suo è scelto oggi.
 2. **Serie** e **Serie più lunga**: due carte affiancate, spazio 12, numero 44 heavy.
-3. **Prossimo Jolly**: gettone 44, testo 18 heavy, «Jolly pronti: n», 15 tacche alte 14, raggio 5, spazio 3.
+3. **Prossimo Jolly**: Jolly 44, testo 18 heavy, «Jolly pronti: n», 15 tacche alte 14, raggio 5, spazio 3.
 4. **I tuoi passi**: schede periodo, schede Passi/Chilometri (o Miglia), periodo con frecce da 44 (0,3 se non si può), numero 52,
    etichetta, grafico, riga con la media (o il totale). Grafico alto 196: barre con raggio 9, larghe 69% del passo, contorno 2,5;
    rosse se obiettivo preso, crema se no; oggi col nome in `inchiostro`; mese e anno: raggio 4, contorno 1,5. Linea
@@ -153,14 +152,14 @@ Temi stagionali. L'ora usa il selettore di sistema, `tint` `lucido`. Con testo g
 
 ## 8. Feste (`festa-1` … `festa-4`)
 A tutto schermo sopra la Home: stesso mondo e stessa luce, spariscono barra e carta della giornata. Slo va al centro (x 196,5k) a scala **1,25** in
-0,45 s, stessa linea dei piedi. Carta da y `S + 33`, margini 20, raggio 28, interni 22 / 20 / 24, testi al centro; entra da scala 0,9 con
+0,45 s, stessa linea dei piedi. In `festa-1` la strada scorre intanto di −84, così la bandierina resta visibile accanto a lei. Carta da y `S + 33`, margini 20, raggio 28, interni 22 / 20 / 24, testi al centro; entra da scala 0,9 con
 molla 0,35 s. Bottone a 24 dai lati, 24 sopra l'area sicura. Coriandoli (60 obiettivo, 34 Jolly guadagnato e in regalo, nessuno
 Jolly usato): rettangolini 9 × 14 e tondi 10, contorno 1,8, colori D8262B, FFF8EA, A8CC6C, F2B53C; cadono in 2,5 s.
-Su SE Slo a scala 1 e gettone 56. Slo: `esulta`, `esulta`, `saluta`, `esulta`. Più feste insieme: una dopo l'altra, come oggi.
+Su SE Slo a scala 1 e Jolly 56. Slo: `esulta`, `esulta`, `saluta`, `esulta`. Più feste insieme: una dopo l'altra, come oggi.
 
 ## 9. Widget (`widget`, `widget-notte`)
-Piccolo 158 × 158 e medio 338 × 158 (si adattano). Fondo sfumatura del cielo; notte con l'aspetto scuro. Piedi a 18 dal fondo; strada alta 16.
-- **Piccolo:** passi 27 heavy, «su {obiettivo}» 13; Slo a scala 0,42. Slo da x 34 (p 0) a x 104 (p 1), bandierina 48 a destra.
+Piccolo 158 × 158 e medio 338 × 158 (si adattano). Fondo sfumatura del cielo; notte con l'aspetto scuro. Piedi a 18 dal fondo; `strada_giorni` e `colline_vicine` di D2 a 0,5.
+- **Piccolo:** passi 27 heavy, «su {obiettivo}» 13; Slo a scala 0,42. Slo da x 34 (p 0) a x 104 (p 1), gagliardetto di D2 a 0,62 a 32 dal bordo destro.
 - **Medio:** passi 32, «su» 15, minuti in alto a destra 15 bold; Slo a scala 0,46 da x 34 a x 280.
 - Orme rosse dietro Slo ogni 9. A obiettivo fatto bandierina rossa e «Bandierina presa!». Senza dati: Slo a casa e «Apri NEAT».
 - **Blocco schermo tondo:** anello 7 con i passi 19 heavy. **Rettangolare:** passi 24, minuti 15, barra alta 9. Solo bianco e trasparenze.
@@ -183,7 +182,8 @@ coriandoli in caduta (12 fermi); splash senza caduta, 0,6 s; bottoni con sola op
 
 ## 12. Scelte del Designer (ribaltabili)
 Orme rosse e non strada rossa · carta crema anche di notte · SF Rounded · Impostazioni a tutto schermo · minuti con stepper e non
-cursore · Slo dorme dalle 22 · con due tappe restano panchina e ponte · splash con le tessere.
+cursore · Slo dorme dalle 22 · con due tappe restano panchina e fontana · splash con le tessere.
 
 ## 13. Slo e mondo, numeri di D2
-In arrivo.
+Posizioni, misure e ordine degli strati: `mondo.json` di D2 (oggi in `/Volumes/SSD/Temp/NEAT/t039/mondo/`); un esempio che lo
+legge è `fermi/mondo_d2.py`. Slo (`slo.riv`): in arrivo.

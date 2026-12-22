@@ -21,6 +21,11 @@ final class SloFigure: UIView {
     private var inputs: ViewModelInstance?
     private var poseTask: Task<Void, Never>?
     private var loading: Task<Void, Never>?
+    private var swapped = false
+    /// Asked while she was loading: done as soon as she is there.
+    private var waiting: Gesture?
+    /// Still a picture, the animated one is coming (or not: then this ends too).
+    private(set) var isLoading = true
 
     var light = SloLight.day { didSet { if light != oldValue { apply() } } }
     var walking = false { didSet { if walking != oldValue { apply() } } }
@@ -29,7 +34,7 @@ final class SloFigure: UIView {
     var asleep = false { didSet { if asleep != oldValue { apply() } } }
     var talking = false { didSet { if talking != oldValue { apply() } } }
     /// Off screen or in the background: nothing moves.
-    var paused = true { didSet { stage?.isPaused = paused } }
+    var paused = true { didSet { stage?.isPaused = paused; swapIfReady() } }
     /// Reduce Motion: she only breathes.
     var calm = false
 
@@ -47,6 +52,8 @@ final class SloFigure: UIView {
     required init?(coder: NSCoder) { fatalError() }
 
     private func load() async {
+        await FirstFrame.drawn()            // the engine's start keeps the main thread busy: the picture is on screen first
+        defer { if stage == nil { loaded() } }
         guard let url = Bundle.main.url(forResource: "slo", withExtension: "riv"), let data = try? Data(contentsOf: url) else { return }
         do {
             let worker = try await Worker()
@@ -62,21 +69,39 @@ final class SloFigure: UIView {
             view.backgroundColor = .clear
             view.frameRate = .fps(60)
             view.isPaused = paused
+            view.alpha = 0.01                  // drawn, not seen, until it is in the pose of the picture
             addSubview(view)
             stage = view
             inputs = model
-            still.isHidden = true
             apply()
+            swapIfReady()
         } catch {
             Self.log.error("slo.riv: \(error.localizedDescription)")
         }
     }
 
-    private func apply() {
-        guard let inputs else {
-            if poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light) }
-            return
+    /// The animated Slo takes the picture's place once she has been drawn in the same pose.
+    private func swapIfReady() {
+        guard let stage, !swapped, !paused else { return }
+        swapped = true
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.blend + 0.1))
+            guard let self else { return }
+            if self.paused { self.swapped = false; return }        // covered meanwhile: at the next time
+            stage.alpha = 1                    // together: one frame with both would show double outlines
+            self.still.isHidden = true
+            self.loaded()
         }
+    }
+
+    private func loaded() {
+        isLoading = false
+        if let gesture = waiting { waiting = nil; perform(gesture) }
+    }
+
+    private func apply() {
+        if !still.isHidden, poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light) }
+        guard let inputs else { return }
         inputs.setValue(of: NumberProperty(path: "luce"), to: Float(light.number))
         inputs.setValue(of: BoolProperty(path: "cammina"), to: walking)
         inputs.setValue(of: BoolProperty(path: "corre"), to: running)
@@ -86,6 +111,7 @@ final class SloFigure: UIView {
 
     func perform(_ gesture: Gesture) {
         if calm { return }
+        if isLoading { waiting = gesture; return }
         if let inputs { inputs.fire(trigger: TriggerProperty(path: gesture.rawValue)); return }
         poseTask?.cancel()
         still.image = WorldArt.slo(gesture == .waves ? .waving : gesture == .cheers ? .cheering : .happy, light)

@@ -102,13 +102,41 @@ Jolly senza passi, Storico che si ridisegnava scorrendo, «Salta» troppo presto
 delle immagini (tetto alla cache; la decodifica resta sul thread principale). Non corretto: il vecchio catalogo delle battute è
 ancora nel nucleo, non usato.
 
-**Non provato:** iPhone vero e i 60 fps misurati; roast già in attesa sul telefono (nel Simulatore non ce n'erano); cambio di giorno
-con l'app in memoria e obiettivo che torna da iCloud (corretti leggendo il codice); VoiceOver ascoltato (controllate solo le
+**Non provato:** iPhone vero e i 60 fps misurati; roast già in attesa sul telefono (nel Simulatore non ce n'erano); obiettivo
+che torna da iCloud (corretto leggendo il codice); VoiceOver ascoltato (controllate solo le
 etichette); firma e pacchetto Rive su GitHub.
 
 **Scelte e cose da decidere**
-1. Impostazioni › Tema: frase proposta dal Designer, da approvare: «Sistema: il cielo segue l'ora del giorno. Orario: giorno dalle 7
-   alle 19.» «Orario» è ormai quasi un doppione.
-2. La descrizione del permesso di Salute dice ancora «minuti di tappeto» (testo vecchio, non toccato).
+1. Impostazioni › Tema: messa la frase del Designer scelta dal Director («Sistema: il cielo segue l'ora vera…»), da approvare da William.
+2. Permesso di Salute: testo nuovo del Director in app e widget, solo in italiano; le altre lingue hanno ancora il vecchio.
 3. Riga aggiunta da me: giorno salvato da un Jolly senza passi registrati, «{Giorno}: ci ha pensato un Jolly.»
 4. `scripts/screenshots.sh` adattato alla 2.0 (otto schermate del primo avvio, ora fissa), non ancora eseguito; `font_asia.py` non serve più.
+
+**Secondo giro (dopo la build di sicurezza da 5266703)**
+- Mulino: le pale c'erano ma finivano fuori scena; ora girano al loro posto.
+- Luce: una sola regola nel nucleo, con test (`SloLight.of`): «Sistema» segue l'ora e resta notte col telefono scuro.
+- Senza risposta di Salute: Slo sveglia, targhette nascoste; se passi e serie erano noti restano, invece di tornare a zero.
+- Primo avvio → Home: dissolvenza da strada a strada; tolta la striscia chiara sotto il prato nella schermata del nome.
+- Jolly di notte nei colori di giorno, su targhette e feste.
+- Cambio di giorno con l'app in memoria: provato nel Simulatore simulando i dati di ieri (`-stepteller.debugNextDay 1`), non a mezzanotte vera.
+- Video in `/Volumes/SSD/Temp/NEAT/t039/app/`: `primo-avvio-gia-utente.mov` (l'apertura è rifatta: vedi terzo giro); screenshot `h-festa`, `h-nodati`, `h-usato`, `h-notte`.
+- Difetto 1 del QA (fascia nella schermata del nome): la scena è opaca, quindi il prato sta davanti e non sotto; controllato nelle tre luci su iPhone 18 Pro e SE.
+- Seconda revisione indipendente, sulle sole modifiche di questo giro: tre rilievi, corretti (serie ricontata su giorni vecchi se Salute tace, festa
+  che poteva dire un giorno in meno, prato troppo alto su SE). 165 test. Da sapere: se si revoca il permesso di Salute il widget tiene l'ultima serie nota.
+
+**Terzo giro: l'apertura** (tempi dal video, Release nel Simulatore, dal primo movimento dopo il tocco)
+
+| | prima | dopo |
+|---|---|---|
+| qualcosa di disegnato | 1,84–1,98 s | 0,25–0,27 s |
+| Home con la cartella | 3,06–3,25 s | 1,8–2,2 s (una volta su 18: 4,0 s, non ripetuto, causa non trovata) |
+
+- Dove andava il tempo: circa 1,5 s prima della prima riga dell'app (carico del sistema; un'app vuota sullo stesso Mac fa lo stesso), 0,2 s per
+  costruire la Home (0,04 le immagini), 0,25 s Rive, 0,05 s Salute, più 1,1 s di lettere.
+- Schermata di lancio `App/Launch.storyboard` col mondo fermo, chiara e scura; la Home arriva intera con Slo ferma; Rive parte dopo il primo
+  fotogramma e lo scambio non si vede. Lettere solo in «già utente». Finché non c'è un numero vero il posto di passi e serie resta vuoto.
+- Provato: iPhone 18 Pro, SE, Pro Max; aggiornamento sopra la build precedente. Il Simulatore ricorda la vecchia immagine di lancio se il numero
+  di build non cambia. La schermata di lancio segue il telefono, non il tema scelto nell'app: con telefono chiaro di sera o di notte si passa dal giorno.
+- Revisione indipendente: sei rilievi, cinque corretti (saluto prima del numero, gesti durante il caricamento, esultanza sotto un Jolly, numero di
+  ieri dopo mezzanotte, zero che rotola); resta uno scarto di circa 6 punti della strada sugli schermi larghi 375. 165 test.
+- Video: `avvio-giorno.mov`, `avvio-notte.mov` in `/Volumes/SSD/Temp/NEAT/t039/app/`.

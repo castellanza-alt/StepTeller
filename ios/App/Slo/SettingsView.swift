@@ -89,7 +89,7 @@ struct SettingsView: View {
 
             SectionTitle(L10n.text("set.theme.section"))
             SloTabs(items: ThemeMode.allCases.map { ($0.rawValue, $0.label) }, selection: $themeMode)
-            note("Sistema: il cielo segue l'ora del giorno. Orario: giorno dalle 7 alle 19.")
+            note("Sistema: il cielo segue l'ora vera, e resta notte se il telefono è in aspetto scuro. Orario: giorno dalle 7 alle 19. Giorno e Notte restano fissi.")
 
             SectionTitle(L10n.text("set.units.section"))
             SloTabs(items: [(UnitPreference.automatic, L10n.text("set.units.auto")), (.kilometers, L10n.text("set.units.km")),

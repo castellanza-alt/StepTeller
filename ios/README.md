@@ -110,12 +110,14 @@ Obiettivo, taratura, velocità del cursore, unità di misura, serie e Jolly arri
 i minuti usano lo stesso modello tarato dell'app. Tocco → `stepteller://oggi`. In Debug `WidgetPreviewScreen` mostra i widget
 per gli screenshot (`-stepteller.debugWidget 1`).
 
-## Animazione di apertura
+## Apertura
 
-`App/Slo/SplashView.swift`: sopra la Home già disegnata cadono le quattro tessere «NEAT», poi si spostano e arriva Slo. Solo
-all'apertura a freddo; un tocco la salta; con «Riduci movimento» c'è solo una dissolvenza. Schermata di avvio fissa:
-`LaunchBackground`, il cielo del giorno o della notte. Debug: `-stepteller.skipSplash 1` la toglie, `0` la forza; le altre
-opzioni `-stepteller.debug…` la tolgono da sole.
+Nessuna animazione sopra la Home (le lettere «NEAT» restano solo nella scena di chi incontra Slo per la prima volta).
+`App/Launch.storyboard` è la schermata di lancio di iOS: cielo, colline, strada e prato nelle stesse posizioni della Home, senza
+Slo, chiara o scura secondo l'aspetto del telefono (`LaunchSky`, `LaunchWorld`, `LaunchMeadow`, ricavate da `Shared/Mondo`).
+Il primo fotogramma della Home ha già mondo, Slo ferma e ultimo numero noto di oggi; il motore Rive parte dopo
+(`App/Slo/FirstFrame.swift`) e Slo animata prende il posto dell'immagine nella stessa posa. Senza un numero vero il posto dei
+passi resta vuoto. Nel Simulatore iOS ricorda la vecchia schermata di lancio finché non cambia il numero di build.
 
 ## Icona
 

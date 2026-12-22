@@ -19,8 +19,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         var party = false
         var partyAtFlag = false
         var partyScale: CGFloat = 1.25
-        /// The splash is on: the world without Slo.
-        var hidesSlo = false
+        /// Where she was left and where she is going (0…1): the first frame is already there.
+        var start = 0.0, end = 0.0
         var still = false            // Reduce Motion
     }
 
@@ -65,7 +65,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         /// `steps`: constant, with the start and the stop as long as the change of her pose.
         enum Pace { case eased, steps(CFTimeInterval) }
         let from, to: CGFloat
-        let start: CFTimeInterval
+        var start: CFTimeInterval
         let duration: CFTimeInterval
         let pace: Pace
         func value(_ now: CFTimeInterval) -> (CGFloat, Bool) {
@@ -111,6 +111,11 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         guard new != scene || built == nil else { return }
         let old = scene
         scene = new
+        if built == nil {
+            let end = CGFloat(new.end) * road
+            at = new.still ? end : max(CGFloat(new.start) * road, end - Self.longestWalk)
+            camera = at
+        }
         slo.light = new.light
         slo.asleep = new.asleep && walk == nil
         slo.calm = new.still
@@ -120,9 +125,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             art.layer.add(fade, forKey: "light")
         }
         build()
-        if old.feet != new.feet || old.party != new.party || old.hidesSlo != new.hidesSlo {
-            let move = { self.layoutSlo(); self.slo.alpha = new.hidesSlo ? 0 : 1 }
-            if built != nil, window != nil, !new.still { UIView.animate(withDuration: old.hidesSlo ? 0.3 : 0.45, delay: 0, options: .curveEaseInOut, animations: move) } else { move() }
+        if old.feet != new.feet || old.party != new.party {
+            let move = { self.layoutSlo() }
+            if built != nil, window != nil, !new.still { UIView.animate(withDuration: 0.45, delay: 0, options: .curveEaseInOut, animations: move) } else { move() }
         }
         if old.party != new.party {
             comeBack?.cancel()
@@ -162,7 +167,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             onArrive()
             return
         }
-        let from = max(begin, end - 330)
+        let from = max(begin, end - Self.longestWalk)
         let runs = end - from > 112
         let speed = runs ? SloFigure.runningSpeed : SloFigure.walkingSpeed
         at = from
@@ -181,6 +186,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         moveCamera(to: min(maxCamera, max(0, stop == nil ? target : max(at + 60, target))), time: stop == nil ? 1.6 : 0.9)
         returnLater()
     }
+
+    private static let longestWalk: CGFloat = 330
 
     var isWalking: Bool { walk != nil }
 
@@ -228,6 +235,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     fileprivate func tick() {
         let now = link?.targetTimestamp ?? CACurrentMediaTime()
         var arrived = false
+        // her legs first: at a cold launch the animated Slo may still be on her way
+        if let w = walk, now < w.start + SloFigure.blend, slo.isLoading { walk?.start = now + 0.1 }
         if let walk {
             let (x, done) = walk.value(now)
             at = x
@@ -354,7 +363,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
         blades.sublayers?.forEach { $0.removeFromSuperlayer() }
         blades.position = CGPoint(x: map.mulino.x * k, y: map.mulino.y * k)
-        pieces("pale").forEach(blades.addSublayer)
+        // the blades turn round the hub: their pieces are placed from there, not from the start of the road
+        pieces("pale", x: -map.mulino.x, y: -map.mulino.y).forEach(blades.addSublayer)
         front.addSublayer(blades)
 
         pennants = []

@@ -35,7 +35,7 @@ final class HistoryStore {
     @ObservationIgnored private var todayLive: (day: Date, steps: Int)?
     /// Until the first read from Health the streak shown is the one saved by the previous launch: computing
     /// it from an empty history would flash 0 (and push 0 to the widget).
-    @ObservationIgnored private var showsCachedStreak = false
+    private(set) var showsCachedStreak = false
 
     private enum Keys {
         static let goals = "stepteller.goalHistory"
@@ -92,9 +92,16 @@ final class HistoryStore {
         if minInterval > 0, let last = lastRefresh, Date().timeIntervalSince(last) < minInterval { return }
         lastRefresh = Date()
         let result = await provider.dailyRecords(until: Date())
-        records = result
         eventsReady = !result.isEmpty
-        showsCachedStreak = false
+        if result.isEmpty {
+            // no answer is not «no steps»: the streak known stays as it is, on screen and in the widget, not counted again
+            // on old days (a false Jolly spent); and the next read does not wait
+            showsCachedStreak = true
+            lastRefresh = nil
+        } else {
+            records = result
+            showsCachedStreak = false
+        }
         recompute()
         refreshedAt = Date()
     }
@@ -182,7 +189,8 @@ final class HistoryStore {
             let reach = StreakEvents.reach(streak, now: now, calendar: calendar)
             if SharedStore.goalReach != reach { SharedStore.goalReach = reach }
         }
-        if SharedStore.streak != streak.streak || SharedStore.jolly != streak.jolly {
+        // counted without a history it would be a 0 to show at the next opening as if it were true
+        if eventsReady, (SharedStore.streak != streak.streak || SharedStore.jolly != streak.jolly) {
             SharedStore.streak = streak.streak            // streak and Jollies for the widget
             SharedStore.jolly = streak.jolly
             WidgetCenter.shared.reloadAllTimelines()

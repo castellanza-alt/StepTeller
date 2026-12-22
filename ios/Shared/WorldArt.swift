@@ -1,3 +1,4 @@
+import StepTellerCore
 import SwiftUI
 import UIKit
 
@@ -61,9 +62,11 @@ enum WorldArt {
 struct WorldObject: View {
     let name: String
     var height: CGFloat
+    /// Another light than the scene's: the Jolly on the paper at night is read better in its day colours.
+    var light: SloLight?
     @Environment(\.slo) private var c
     var body: some View {
-        if let image = WorldArt.object(name, c.light) {
+        if let image = WorldArt.object(name, light ?? c.light) {
             Image(uiImage: image).resizable().scaledToFit().frame(height: height).accessibilityHidden(true)
         }
     }

@@ -12,6 +12,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   animazioni di Slo. Nome e modo di rivolgersi salvati solo sul telefono. Via la voce NASTY (anche dalle notifiche già
   programmate), il tema e l'icona di Natale; il Jolly in regalo del 25 dicembre resta. Obiettivo, serie, Jolly,
   storico, iCloud e Backup invariati. Testi nuovi solo in italiano, per ora.
+- Apertura (T-039): la schermata di lancio ha già il mondo, chiaro o scuro; la Home compare subito con Slo ferma e l'ultimo
+  numero noto, poi Slo si anima (Rive parte dopo il primo fotogramma). Via le lettere NEAT dall'apertura normale. Mai
+  «0 passi» o «0 giorni» finché non c'è un numero vero.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

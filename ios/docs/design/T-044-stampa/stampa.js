@@ -5,9 +5,9 @@ const lerp = (a, b, t) => a + (b - a) * t, lim = (x, a = 0, b = 1) => Math.max(a
 const sorte = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const mil = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "."), OB = 8500;
 const CFG = {
-  A: { ang: -3, orlo: 614, strada: 28, slo: [108, .92], posa: { S: 27, H: 15, piega: 13 }, medio: 1, tempio: .80, sk: [0, -1, -2.4, -3], sole: [262, 222, 86], monte: [-190, 216, 1], num: 98, vento: .5 },
-  B: { ang: -11, orlo: 684, strada: 32, slo: [126, 1.1], posa: { S: 36, H: 22, piega: 22, testa: -3, braccia: 60 }, medio: 1.12, tempio: .82, sk: [-2, -6, -9.5, -11], sole: [292, 226, 92], monte: [-160, 206, 1], num: 108, vento: 1 },
-  C: { ang: -17, orlo: 728, strada: 34, slo: [138, 1.34], posa: { S: 48, H: 32, piega: 31, testa: -8, braccia: 82, alto: 10 }, medio: 1.2, tempio: .8, sk: [-3, -9, -14, -17], sole: [300, 292, 104], monte: [-6, 330, .74], num: 120, vento: 1.8 },
+  A: { ang: -3, orlo: 614, strada: 28, slo: [108, .92], posa: { S: 27, H: 15, piega: 13 }, medio: 1, tempio: .80, sk: [0, -1, -2.4, -3], sole: [262, 222, 86], monte: [-190, 216, 1], num: 108, vento: .5 },
+  B: { ang: -11, orlo: 684, strada: 32, slo: [126, 1.1], posa: { S: 36, H: 22, piega: 22, testa: -3, braccia: 60 }, medio: 1.12, tempio: .82, sk: [-2, -6, -9.5, -11], sole: [292, 226, 92], monte: [-160, 206, 1], num: 120, vento: 1 },
+  C: { ang: -17, orlo: 728, strada: 34, slo: [138, 1.34], posa: { S: 48, H: 32, piega: 31, testa: -8, braccia: 82, alto: 10 }, medio: 1.2, tempio: .8, sk: [-3, -9, -14, -17], sole: [300, 292, 104], monte: [-6, 330, .74], num: 126, vento: 1.8 },
 };
 let V, C;
 // ---- pezzi disegnati ------------------------------------------------------------------------------------------------
@@ -58,25 +58,24 @@ const cv = document.createElement("canvas").getContext("2d"), largo = (t, c) => 
 const testo = (x, y, t, c, col, altro = "") => `<text x="${n1(x)}" y="${n1(y)}" font-family="AN" font-size="${c}" fill="${col}" ${altro}>${t}</text>`;
 const stella = (x, y, r, col = GIALLO, sp = 2) => `<path d="M${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * .5 : r; return n1(x + q * Math.cos(a)) + "," + n1(y + q * Math.sin(a)); }).join(" L")} Z" fill="${col}" ${sp ? `stroke="${NERO}" stroke-width="${sp}" stroke-linejoin="round"` : ""}/>`;
 function targa(x, y, w, h, col, dentro, sp = 3.4, om = [4, 5], ombra = NERO) { const d = `M${n1(x + h * .22)},${y} H${n1(x + w + h * .22)} L${n1(x + w)},${y + h} H${x} Z`; return `<path d="${d}" fill="${ombra}" stroke="${NERO}" stroke-width="${sp}" stroke-linejoin="round" transform="translate(${om})"/><path d="${d}" fill="${col}" stroke="${NERO}" stroke-width="${sp}" stroke-linejoin="round"/>` + dentro; }
-function bandierina(x, y, h, k, fase = 0, presa = false) {                       // piede in (x, y)
-  const w = h * .62 * k, a = h * .42 * k, o = u => Math.sin(u * 4.6 - fase * 6.283) * a * .11 * (u + .15); let d = "", q = "";
-  const giu = [], su = []; for (let i = 0; i <= 12; i++) { const u = i / 12; su.push([x + u * w, y - h + o(u)]); giu.push([x + u * w, y - h + a + o(u)]); }
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2 == 0) { const p = [0, 1, 2, 3].map(j => { const u = c / 4 + j / 12; return [u, r]; }), l = p.map(([u]) => [x + u * w, y - h + o(u) + a * r / 3]).concat(p.reverse().map(([u]) => [x + u * w, y - h + o(u) + a * (r + 1) / 3])); q += linea(l) + " Z "; }
-  const t = linea(su.concat(giu.reverse())) + " Z"; return `<path d="M${x},${y} V${y - h - 2}" stroke="${NERO}" stroke-width="7" stroke-linecap="round"/><path d="${t}" fill="${CREMA}" stroke="${NERO}" stroke-width="5" stroke-linejoin="round"/><path d="${t}" fill="${CREMA}"/><path d="${q}" fill="${ROSSO}"/><path d="M${x},${y - 1} V${y - h - 1}" stroke="${CREMA}" stroke-width="2.4" stroke-linecap="round"/>`;
+// partenza e arrivo: il letto e il traguardo. Piede in (0, 0). In mezzo niente figure, solo tacche ai quarti
+function letto() {
+  const p = (d, c, s = 2.8) => `<path d="${d}" fill="${c}" stroke="${NERO}" stroke-width="${s}" stroke-linejoin="round"/>`;
+  return `<path d="M-20,0 V-8 M24,0 V-8" stroke="${NERO}" stroke-width="5.5" stroke-linecap="square"/>` + p("M-24,-31 Q-20.500,-34 -17,-31 V-3 H-24 Z", ROSSO) + p("M22,-19 H27.500 V-3 H22 Z", ROSSO) + p("M-17,-13 H22 V-5 H-17 Z", CREMA) + p("M-16,-14 Q-18,-24 -11,-24 H-4 Q1,-24 0,-14 Z", PELLE, 2.6) + p("M-3,-6 V-14 Q0,-23 9,-22 Q20,-22 22,-16 V-6 Z", BLU) + `<path d="M-3,-14 Q5,-11.500 5,-6" stroke="${CREMA}" stroke-width="2.2" fill="none"/>`;
 }
-function posto(n) {                                                              // piede in (0, 0), circa 36 x 36
-  const p = (d, c, s = 2.6) => `<path d="${d}" fill="${c}" stroke="${NERO}" stroke-width="${s}" stroke-linejoin="round"/>`;
-  if (n == 0) return p("M-13,-18 H13 V0 H-13 Z", CREMA) + p("M-19,-16 L-10,-31 H10 L19,-16 Z", BLU) + p("M-8,-12 H0 V0 H-8 Z", ROSSO, 2) + p("M4,-13 H10 V-7 H4 Z", GIALLO, 1.8);
-  if (n == 1) return p("M-14,-26 Q-14,-33 -7,-33 H7 Q14,-33 14,-26 V-2 H-14 Z", CREMA) + p("M-14,-14 H14 V-2 H-14 Z", ROSSO) + p("M-10,-27 H-1.5 V-17 H-10 Z M1.5,-27 H10 V-17 H1.5 Z", MEDIO, 2) + `<circle cx="-8" cy="-8" r="2.3" fill="${GIALLO}" stroke="${NERO}" stroke-width="1.4"/><circle cx="8" cy="-8" r="2.3" fill="${GIALLO}" stroke="${NERO}" stroke-width="1.4"/><path d="M-18,0 H18" stroke="${NERO}" stroke-width="3.6"/>`;
-  if (n == 2) return p("M-19,-2 Q0,-26 19,-2 L13,2 Q0,-13 -13,2 Z", ROSSO) + `<g fill="none" stroke-linecap="round"><path d="M-17,-14 Q0,-34 17,-14 M-17,-3 V-17 M-8,-13 V-25 M0,-16 V-28 M8,-13 V-25 M17,-3 V-17" stroke="${NERO}" stroke-width="6.4"/><path d="M-17,-14 Q0,-34 17,-14 M-17,-3 V-17 M-8,-13 V-25 M0,-16 V-28 M8,-13 V-25 M17,-3 V-17" stroke="${ROSSO}" stroke-width="2.6"/></g>`;
-  return `<path d="M0,-34 V-43" stroke="${NERO}" stroke-width="4" stroke-linecap="round"/>` + p("M-11,-12 H11 V0 H-11 Z", CREMA) + p("M-4,-9 H4 V0 H-4 Z", BLU, 2) + p("M-19,-11 Q-11,-15 -9,-21 H9 Q11,-15 19,-11 Z", BLU) + p("M-7,-27 H7 V-20 H-7 Z", CREMA, 2) + p("M-15,-25 Q-6,-29 0,-36 Q6,-29 15,-25 Z", BLU);
+function traguardo(w, h, fase = 0) {
+  const f = h * .46, c = 6, n = 3, a = w / c, b = f / n, o = i => Math.sin(i * 1.05 - fase * 6.283) * h * .012; let q = "";
+  for (let i = 0; i < c; i++) for (let j = 0; j < n; j++) if ((i + j) % 2 == 0) q += `M${n1(-w / 2 + i * a)},${n1(-h + j * b + o(i))} l${n1(a)},${n1(o(i + 1) - o(i))} v${n1(b)} l${n1(-a)},${n1(o(i) - o(i + 1))} Z `;
+  const l = linea(Array.from({ length: c + 1 }, (_, i) => [-w / 2 + i * a, -h + o(i)]).concat(Array.from({ length: c + 1 }, (_, i) => [w / 2 - i * a, -h + f + o(c - i)]))) + " Z", pali = `M${-w / 2},0 V${-h - 4} M${w / 2},0 V${-h - 4}`;
+  return `<path d="${pali}" stroke="${NERO}" stroke-width="6" stroke-linecap="square"/><path d="${l}" fill="${CREMA}" stroke="${NERO}" stroke-width="5" stroke-linejoin="round"/><path d="${q}" fill="${NERO}"/>`;
 }
 function nastroStrada(p, w, f, luce = 1) {                                       // p(t) curva, w(t) larghezza, f fatta
   const pol = (a, b, d) => { const S = [], D = [], n = 60; for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n, q = p(t), e = p(Math.min(1.001, t + .002)), l = Math.hypot(e[0] - q[0], e[1] - q[1]), nx = -(e[1] - q[1]) / l, ny = (e[0] - q[0]) / l, r = w(t) / 2 + d; S.push([q[0] + nx * r, q[1] + ny * r]); D.push([q[0] - nx * r, q[1] - ny * r]); } return linea(S.concat(D.reverse())) + " Z"; };
   const tondo = (t, d, c) => { const q = p(t); return `<circle cx="${n1(q[0])}" cy="${n1(q[1])}" r="${n1(w(t) / 2 + d)}" fill="${c}"/>`; };
   let s = `<g transform="translate(3,5)" opacity="1"><path d="${pol(0, 1, 2.6)}" fill="${NERO}"/>${tondo(0, 2.6, NERO)}${tondo(1, 2.6, NERO)}</g><path d="${pol(0, 1, 2.8)}" fill="${NERO}"/>${tondo(0, 2.8, NERO)}${tondo(1, 2.8, NERO)}<path d="${pol(0, 1, 0)}" fill="${CREMA}"/>${tondo(1, 0, CREMA)}<path d="${pol(0, f, 0)}" fill="${ROSSO}"/>${tondo(0, 0, ROSSO)}`;
   let d = ""; for (let t = f + .05; t < .985; t += .032) { const a = p(t), b = p(t + .015); d += `M${n1(a[0])},${n1(a[1])}L${n1(b[0])},${n1(b[1])}`; } s += `<path d="${d}" stroke="${BLU}" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`;
-  for (let t = .03, i = 0; t < f - .03; t += .028, i++) { const q = p(t), e = p(t + .005), a = Math.atan2(e[1] - q[1], e[0] - q[0]) * 57.3, k = w(t) / 13; s += `<g transform="translate(${n1(q[0])},${n1(q[1])}) rotate(${n1(a)}) scale(${n1(k * 10) / 10})" fill="${CREMA}"><ellipse cy="${i % 2 ? 2.4 : -2.4}" rx="2.1" ry="1.5"/><circle cx="2.9" cy="${i % 2 ? 1.2 : -3.6}" r=".7"/><circle cx="3.2" cy="${i % 2 ? 2.8 : -2}" r=".7"/></g>`; }
+  s += `<path d="${linea(filo(u => { const t = u * f, q = p(t), e = p(t + .002), l = Math.hypot(e[0] - q[0], e[1] - q[1]); return [q[0] + (e[1] - q[1]) / l * w(t) * .24, q[1] - (e[0] - q[0]) / l * w(t) * .24]; }, .02, .94, 50))}" fill="none" stroke="#FF8A78" stroke-width="2" stroke-linecap="round"/>`;
+  for (const t of [.25, .5, .75]) { const q = p(t), e = p(t + .004), l = Math.hypot(e[0] - q[0], e[1] - q[1]), nx = -(e[1] - q[1]) / l * w(t) * .5, ny = (e[0] - q[0]) / l * w(t) * .5; s += `<path d="M${n1(q[0] - nx)},${n1(q[1] - ny)} L${n1(q[0] + nx)},${n1(q[1] + ny)}" stroke="${NERO}" stroke-width="3.2"/>`; }
   return s;
 }
 function fumetto(x, y, w, righe, coda, storto, forma) {                           // righe: [[testo, rosso?], ...]
@@ -95,14 +94,14 @@ function tondi(k) {
 }
 function titoli(q) {                                                             // tre targhe a scala
   const T = { A: [18, 62, -4, 1], B: [15, 70, -9, 1.04], C: [10, 84, -13, 1.14] }[V], sk = { A: -5, B: -8, C: -11 }[V], sc = q.scatto || 0;
-  const w1 = largo("22 GIORNI", 37) + 52, w2 = largo(q.riga, 21) + 38, w3 = largo("JOLLY 3", 20.5) + 56, d = V == "A" ? 8 : V == "B" ? 13 : 18;
+  const w1 = largo("22 GIORNI", 40) + 30, w2 = largo(q.riga, 21) + 38, w3 = largo("JOLLY 3", 20.5) + 56, d = V == "A" ? 8 : V == "B" ? 13 : 18;
   let s = targa(d + 4, 102, w3, 33, CREMA, `<g transform="translate(${d + 20},105.5) rotate(4)"><rect width="19" height="26" rx="3.4" fill="${ROSSO}" stroke="${NERO}" stroke-width="2.4"/>${stella(9.5, 13, 6.6, CREMA, 0)}</g>` + testo(d + 48, 126.5, "JOLLY 3", 20.5, NERO), 3, [3, 5]);
   s += `<g transform="translate(${n1(-60 * sc * sc)},0) translate(${d},80) scale(1,${n1(100 * (1 - sc * .8)) / 100}) translate(${-d},-80)">` + targa(d, 63, w2, 34, ROSSO, testo(d + 19, 87.8, q.riga, 21, PELLE, 'letter-spacing=".3"'), 3.2, [3, 5]) + `</g>`;
-  s += targa(0, 0, w1, 55, PELLE, `<g transform="translate(22,0)">${`<path d="M0,46 V10" stroke="${NERO}" stroke-width="6.4" stroke-linecap="round"/><path d="M0,10 L22,15 L15,21.5 L22,29 L0,29 Z" fill="${ROSSO}" stroke="${NERO}" stroke-width="2.6" stroke-linejoin="round"/><path d="M0,45 V10" stroke="${CREMA}" stroke-width="2" stroke-linecap="round"/>`}</g>` + testo(50, 44, "22 GIORNI", 37, NERO), 4.4, [4, 6]);
+  s += targa(0, 0, w1, 55, PELLE, testo(23, 45, "22 GIORNI", 40, NERO), 4.4, [4, 6]);
   return `<g transform="translate(${T[0]},${T[1]}) rotate(${T[2]} 120 60) skewX(${sk}) scale(${T[3]})">${s}</g>`;
 }
-// il corpo del numero dipende da quante cifre ha, non da quali: cosi' non balla mentre sale e non arriva mai alla bandierina
-const corpoNum = p => { const m = { A: 232, B: 208, C: 218 }[V]; return Math.min(C.num, C.num * m / largo(mil(p).replace(/\d/g, "8"), C.num)); };
+// il corpo del numero dipende da quante cifre ha, non da quali: cosi' non balla mentre sale e non arriva mai al traguardo
+const corpoNum = p => { const m = { A: 250, B: 234, C: 226 }[V]; return Math.min(C.num, C.num * m / largo(mil(p).replace(/\d/g, "8"), C.num)); };
 function numero(passi, colpo) {
   const t = mil(passi), c = corpoNum(passi), w = largo(t, c), al = `letter-spacing="${c * .012}"`, W2 = w + c * .012 * t.length; let s = "";
   if (V != "C") {
@@ -113,24 +112,25 @@ function numero(passi, colpo) {
   return [s, W2];
 }
 // ---- le tre composizioni ------------------------------------------------------------------------------------------------
-const STR = {                                                                    // curva della strada e larghezze
-  A: { p: t => [32 + 312 * t, 772 + 5 * Math.sin(t * 11) - 12 * t], w: t => 13, ic: 1.02 },
-  B: { p: t => [32 + 316 * t, 825 - 72 * t + 6 * Math.sin(t * 10.4)], w: t => 11 + 5 * t, ic: .98 },
-  C: { p: t => [30 + 300 * Math.pow(t, .92), 834 - 112 * Math.pow(t, 1.3) + 7 * Math.sin(t * 9.4)], w: t => 8 + 13 * t, ic: 1 },
+const STR = {                                                                    // curva della strada, larghezza, arrivo (largo, alto, rotazione), raggio di Slo
+  A: { p: t => [38 + 312 * t, 777 + 5 * Math.sin(t * 11) - 12 * t], w: t => 16, fine: [38, 34, 0], r: 17 },
+  B: { p: t => [38 + 312 * t, 828 - 64 * t + 6 * Math.sin(t * 10.4)], w: t => 13 + 9 * t, fine: [42, 36, -5], r: 20 },
+  C: { p: t => [38 + 300 * Math.pow(t, .92), 834 - 106 * Math.pow(t, 1.3) + 7 * Math.sin(t * 9.4)], w: t => 10 + 20 * t, fine: [48, 40, -9], r: 24 },
 };
 function comandi(q) {
   const f = q.passi / OB, S = STR[V], a = C.ang; let s = "";
-  const [n, w] = numero(q.passi), pn = { A: [24, 716, -3, -11, .94], B: [20, 772, -11, -12, .98], C: [14, 788, -17, -13, .92] }[V];
-  const su = `su ${mil(OB)}`, cp = { A: 32, B: 34, C: 34 }[V], wt = largo(su, 19) + 26, alto = { A: -44, B: -46, C: -52 }[V];
+  const [n, w] = numero(q.passi), pn = { A: [24, 728, -3, -11, .94], B: [20, 782, -11, -12, .98], C: [14, 792, -17, -13, .92] }[V];
+  const su = `su ${mil(OB)}`, cp = { A: 32, B: 34, C: 34 }[V], wt = largo(su, 19) + 26, alto = { A: -58, B: -60, C: -62 }[V];
   s += `<g transform="translate(${pn[0]},${pn[1]}) rotate(${pn[2]}) skewX(${pn[3]}) scale(${n1(pn[4] * 100 * (1 + .07 * (q.colpo || 0))) / 100})">${n}<g transform="translate(${n1((q.larg ? q.larg + corpoNum(q.passi) * .012 * 5 : w) + (V == "C" ? 14 : 15))},0)">${testo(4, alto + 4, "PASSI", cp, ROSSO, `stroke="${ROSSO}" stroke-width="3"`)}${testo(0, alto, "PASSI", cp, NERO, `stroke="${CREMA}" stroke-width="6" paint-order="stroke" stroke-linejoin="round"`)}${targa(-6, alto + 10, wt, 31, PELLE, testo(9, alto + 33, su, 19, NERO), 3, [4, 5], ROSSO)}</g></g>`;
   // la strada
   s += nastroStrada(S.p, S.w, f);
-  [0, .25, .5, .75].forEach((t, i) => { const m = S.p(t), k = S.ic * (V == "A" ? 1 : V == "B" ? .92 + .16 * t : .84 + .42 * t), pr = f >= t, e = q.presa && i == 2 ? q.presa : 1; s += `<g transform="translate(${n1(m[0])},${n1(m[1] - S.w(t) / 2 - 1)}) rotate(${V == "A" ? 0 : a * .55}) scale(${n1(k * 100) / 100})">${posto(i)}</g>`; s += pr ? stella(m[0], m[1] + 1, (6.6 + S.w(t) * .10) * e, GIALLO, 2) : `<circle cx="${n1(m[0])}" cy="${n1(m[1])}" r="5" fill="${PELLE}" stroke="${NERO}" stroke-width="2.4"/>`; });
-  const u = S.p(1), hb = { A: 46, B: 116, C: 96 }[V]; s += `<g transform="rotate(${{ A: 0, B: 1, C: 6 }[V]} ${u[0]} ${u[1]})">${bandierina(u[0], u[1], hb, { A: 1, B: .5, C: .94 }[V], q.t * .9)}</g>`;
-  const m = S.p(f), r = { A: 14.5, B: 16, C: 19 }[V]; s += `<g transform="translate(${n1(m[0])},${n1(m[1])})"><circle r="${r + 2}" fill="${CREMA}" stroke="${NERO}" stroke-width="2"/><g transform="scale(${n1(r / 58 * 100) / 100}) translate(-6,29) rotate(${V == "A" ? 0 : -5})">${testa({})}</g></g>`;
-  if (q.salta > 0 && q.salta < 1) { const v = q.salta, b = S.p(.5); s += stella(b[0], b[1] - 54 * Math.sin(Math.PI * Math.pow(v, .7)), 8 + 13 * Math.sin(Math.PI * v), GIALLO, 3); }     // la stella della tappa salta sopra Slo e torna al suo posto
+  const g = (t, k, d) => { const m = S.p(t); s += `<g transform="translate(${n1(m[0])},${n1(m[1] - S.w(t) / 2 + k)}) ${d}</g>`; };
+  g(0, -1, `rotate(${{ A: 0, B: -3, C: -4 }[V]}) scale(${{ A: 1.05, B: 1, C: .96 }[V]})">${letto()}`);
+  { const q = S.p(.945), e = S.p(.95), an = Math.atan2(e[1] - q[1], e[0] - q[0]) * 57.3, w = S.w(.945), z = w / 4; let d = ""; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) d += `M${n1((i - 1.5) * z)},${n1((j - 2) * z)} h${n1(z)} v${n1(z)} h${n1(-z)} Z `; s += `<g transform="translate(${n1(q[0])},${n1(q[1])}) rotate(${n1(an)})"><rect x="${n1(-1.5 * z)}" y="${n1(-w / 2)}" width="${n1(3 * z)}" height="${n1(w)}" fill="${CREMA}"/><path d="${d}" fill="${NERO}"/></g>`; }
+  g(.945, 1, `rotate(${S.fine[2]})">${traguardo(S.fine[0], S.fine[1], q.t * .8)}`);
+  const m = S.p(f), r = S.r * (q.presa || 1); s += `<g transform="translate(${n1(m[0])},${n1(m[1])})"><circle r="${n1(r + 2)}" fill="${CREMA}" stroke="${NERO}" stroke-width="2.6"/><g transform="scale(${n1(r / 58 * 100) / 100}) translate(-6,29) rotate(${V == "A" ? 0 : -5})">${testa({ chiuso: q.chiuso })}</g></g>`;
   // i minuti
-  const min = `${Math.ceil((OB - q.passi) / 100)} min alla bandierina`, wm = largo(min, 18.5) + 50, pm = { A: [20, 801, -2, 0], B: [166, 811, -5, 0], C: [168, 810, -7, 0] }[V];
+  const min = `${Math.ceil((OB - q.passi) / 100)} min all'obiettivo`, wm = largo(min, 18.5) + 50, pm = { A: [20, 801, -2, 0], B: [166, 811, -5, 0], C: [168, 810, -7, 0] }[V];
   s += `<g transform="translate(${pm[0]},${pm[1]}) rotate(${pm[2]}) skewX(-8)">${targa(0, 0, wm - 8, 31, PELLE, testo(15, 23, min, 18.5, NERO) + `<path d="M${n1(wm - 20)},3 h7 l-6,25 h-7 Z M${n1(wm - 9)},3 h7 l-6,25 h-7 Z" fill="${ROSSO}"/>`, 3.2, [3, 5])}</g>`;
   return s;
 }

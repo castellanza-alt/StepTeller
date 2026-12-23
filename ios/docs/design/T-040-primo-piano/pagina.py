@@ -1,7 +1,8 @@
 """Impaginazione delle prove di T-040 con Chrome senza finestra: html -> png."""
 import os, subprocess, tempfile, shutil
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-FONT = "@font-face{font-family:NeatSF;src:url('file:///System/Library/Fonts/SFNS.ttf');font-weight:100 1000}"
+FONT = "@font-face{font-family:NeatSF;src:url('file:///System/Library/Fonts/SFNS.ttf');font-weight:100 1000}" \
+       "@font-face{font-family:NeatTondo;src:url('file:///System/Library/Fonts/SFNSRounded.ttf');font-weight:100 1000}"
 
 
 def scatta(html, out, w, h, scala=1):

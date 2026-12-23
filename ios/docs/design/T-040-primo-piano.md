@@ -18,16 +18,82 @@ Se William vuole comunque un originale nato grande, questo è il testo da usare,
 > Eyes open, looking forward. Plain pure white background, no shadow, no text, no border. Crisp clean edges, no texture, no grain.
 > Square image, 4096 × 4096 pixels, PNG.
 
-## 2. I tre bottoni (sceglie William): `D1-a-tre-bottoni.png`
-| | Com'è | Come entra | Al tocco | Piccoli di carta, di conseguenza |
-|---|---|---|---|---|
-| 1 Il cartello | asse di legno con la punta rossa su due pali | si pianta: cade di 40 punti e affonda, 0,35 s | batte in giù di 9 punti, l'erba si apre, rimbalza | assicelle con un chiodo |
-| 2 Il guscio | la cupola rossa di Slo con l'orlo crema | sbuca dal prato, 0,4 s | si accuccia di 18 punti e si allarga di 12, poi torna su | scaglie esagonali di carta |
-| 3 La bandiera | stoffa rossa su un'asta bianca | si srotola dall'asta, 0,45 s | un colpo di vento gonfia l'onda dall'altra parte | bandierine di carta |
+## 2. Il bottone: il guscio (scelto da William il 23/12)
+La cupola rossa di Slo con l'orlo crema, piantata nel prato. Cartello e bandiera non si costruiscono (`D1-a-tre-bottoni.png` resta come storia).
+**Tutti i numeri qui sotto sono in `T-040-primo-piano/guscio.json`**, ed è da lì che nascono le immagini: se tabella e file non coincidono, vale il file.
 
-- Sono piantati nel prato appena sotto la strada. **Posto uguale per tutti e tre: larghezza schermo meno 48, alto 96 punti** (76 su iPhone SE).
-- Spento, scritta più lunga del 40% e notte: `D1-a-tenuta.png`. Spento è grigio e senza rosso. Una scritta lunga si rimpicciolisce fino a 0,7.
-- Consiglio: il **2**. È l'unico che è già Slo, resta rosso come oggi e la zona di tocco è la più grande.
+### 2.1 Disegno
+Cornice **345 × 96** (SE **327 × 76**, Pro Max 392 × 96), origine in alto a sinistra. **x si moltiplica per larghezza/345, y per altezza/96. Spessori, caratteri e ciuffi d'erba non si scalano.**
+Si disegna in quest'ordine. `C` = curva con due punti di controllo e arrivo.
+
+| # | Pezzo | Punti | Colore |
+|---|---|---|---|
+| 1 | ombra a terra | ellisse, centro (172,5, 92), raggi 170 × 6 (il 6 non si scala) | giorno e sera `#3C4A1C` 22%, notte `#141A44` 28% |
+| 2 | cupola | `M16,76 C14,32 68,3 166,2 C286,3 332,35 329,76 Z` | sfumatura ellittica, centro (0,36, 0,12), raggi 0,72 della larghezza e 0,92 dell'altezza: `#F2483E` 0, `#E5231B` 0,45, `#A50F0A` 1 |
+| 3 | scaglia in ombra a sinistra | `M10,80 L10,49 L50,51 L60,80 Z` | nero 13% |
+| 4 | scaglia in luce in alto | `M52,-2 L52,8 L64,29 L104,17.5 L111,-2 Z` | bianco 13% |
+| 5 | scaglia in ombra a destra | `M340,80 L340,49 L294,51 L283,80 Z` | nero 15% |
+| 6 | luce | ellisse, centro (108, 13), raggi 60 × 8,5, ruotata di −3° | bianco 62% al centro, 0 al bordo |
+| 7 | righe delle scaglie | `M52,8 L64,29 L50,51 L60,74` · `M50,51 L12,49` · `M64,29 L104,17.5 L111,0` · `M104,17.5 L232,17 L238,0` · `M232,17 L278,29 L293,10` · `M278,29 L294,51 L283,74` · `M294,51 L333,49` | `#141414`, 2,1, estremi e angoli tondi |
+| 8 | contorno della cupola | come 2 | `#141414`, 2,9 |
+| 9 | orlo | `M10,75 C70,69 265,70 335,75 C341,77 340,90 328,90 C255,94 80,93 18,90 C6,90 5,77 10,75 Z` | da `#FBEBC6` (alto) a `#DDBE84` (basso), contorno `#141414` 2,7 |
+| 10 | tacche dell'orlo | `M52,73 C50,78 49,84 48.5,91` · `M106,72 C104.5,78 104,85 103.5,92` · `M170,71.5 L170,92.5` · `M226,72 C227,78 227.5,85 228,92` · `M284,73 C286,78 287,84 287.5,91` | `#9A7B4B`, 1,7 |
+| 11 | scritta | § 2.3 | `#FFF8EC`, sotto la stessa scritta 1,4 punti più giù `#5A0000` 55% |
+| 12 | quattro ciuffi d'erba, davanti a tutto | base e grandezza: (24, 95) 1,1 · (36, 96) 0,85 · (245, 96) 0,9 · (313, 95,5) 1,1 | giorno e sera `#7DB04A`, notte `#597553`; contorno `#141414` 1,5 |
+
+- I pezzi 3-7 sono **ritagliati dentro la cupola**.
+- Un ciuffo, con la base in (0, 0): `M-4.6,0 Q-5.2,-4.8 -7.6,-8 Q-3.5,-3.2 -0.6,0 Z` · `M-2,0 Q-1.5,-7.2 0.6,-12 Q1.9,-4.8 2,0 Z` · `M0.6,0 Q2.2,-4.8 8.6,-8 Q7.2,-3.2 4.6,0 Z`.
+- Ombra ed erba escono di 2-4 punti dalla cornice: non ritagliarle. **Si tocca tutta la cornice**, non solo la sagoma.
+- Di notte il guscio resta dello stesso rosso: cambiano solo erba e ombra.
+- Il fondo nero spostato di 4 punti di `GlossStyle` qui non serve: lo fa l'orlo.
+
+### 2.2 Movimento
+Un valore solo, **`p`**: 0 a riposo, 1 premuto, negativo se si allunga. La terra è `y = 91`, il centro `x = 172,5`.
+`x' = 172,5 + (x − 172,5)·(1 + 0,037·p)` per tutto · `y' = 91 − (91 − y)·(1 − 0,205·p)` per cupola, scaglie, luce e centro della scritta. **L'orlo si allarga e basta**; la scritta si sposta ma non si schiaccia.
+Premuto, il guscio è 16 punti più basso e 12 più largo.
+
+| Quando | Cosa | Tempo e curva |
+|---|---|---|
+| dito giù | `p` 0 → 1, i ciuffi si aprono: punte 3 punti più in fuori e più basse | 0,08 s, easeOut |
+| dito su | `p` → 0 con rimbalzo | molla 0,35 s, bounce 0,45 |
+| entra: erba | i ciuffi crescono dalla base, da 0,3 a 1 | 0 – 0,10 s, easeOut |
+| entra: sale | tutto il guscio, scritta compresa, sale da 95 punti più giù (76 su SE), **ritagliato alla riga y = 95**: sotto quella riga non si vede. Intanto `p` = −0,2 | 0,06 – 0,30 s, curva (0,2, 0,8, 0,3, 1) |
+| entra: si posa | `p` −0,2 → 0 | da 0,30 s, molla 0,30 s, bounce 0,3 |
+| esce | riscende sotto la stessa riga, poi l'erba svanisce | 0,18 s, easeIn |
+| si accende (spento → attivo) | i colori cambiano; `p` −0,15 → 0 | colori 0,2 s; molla 0,30 s, bounce 0,3 |
+
+- Si può toccare dal primo istante, anche mentre sale. Vibrazione e attesa di 0,6 s tra due tocchi restano come oggi.
+- **Riduci movimento:** niente salita, discesa, molla o schiacciata. Entra ed esce in dissolvenza, 0,2 s; premuto, un velo nero al 16% su cupola e orlo.
+
+### 2.3 Scritte lunghe
+**Campo di testo: x 62 – 282, y 25 – 67** (220 × 42; su SE 208 × 33). Sta tutto nella scaglia centrale; la scritta è centrata lì, su (172, 46). Prima arrivava fino all'orlo: ora la scaglia centrale è più larga di 20 punti.
+SF Rounded heavy. In ordine, si prende il primo che ci sta:
+
+1. **una riga a 22**, che si stringe fino a **17** (su SE fino a **15**);
+2. **due righe a 17** (SE **14**), interlinea stretta (1,09), a capo tra le parole;
+3. solo se ancora non basta, le due righe si stringono fino a 0,8. Mai i puntini.
+
+- **Dieci lingue.** Le scritte nuove non sono ancora tradotte: ho misurato traduzioni mie, solo per la lunghezza. A 22 punti l'italiano più lungo, «Partiamo da 10.000», è 211.
+  Tedesco, francese, spagnolo, giapponese e coreano arrivano a 235-265: una riga a 18-20, su SE a 16-19. Solo il portoghese, «Vamos começar com 10.000» (305), va su due righe; su SE sta in una riga a 15.
+  Per chi traduce: **meglio non oltre 20 lettere** (10 in giapponese, coreano e cinese).
+- **Testo grande.** La scritta segue «Testo più grande» (`title3`) fino a **xxxLarge**, sempre dentro il campo; il guscio non cresce, così le misure del § 3 restano vere.
+  Oltre, tenendo premuto compare la scritta ingrandita di sistema (`accessibilityShowsLargeContentViewer`).
+
+### 2.4 Spento
+Pietra chiara con la scritta scura, invece della scritta chiara sul grigio: **contrasto da 5,0 a 6,5** (era 2,2). Non sembra attivo perché perde rosso, luce, ombra della scritta e contorno nero.
+
+| Pezzo | Colore |
+|---|---|
+| cupola | stessa sfumatura, `#D9D0C3` 0 → `#C2B7A8` 1 |
+| orlo | `#EDE6D8` → `#D6CCBA` |
+| contorni | `#6B6257` |
+| righe delle scaglie · tacche | `#A3988A` · `#A99E8E` |
+| scaglie in ombra e in luce | metà forza (6,5%, 6,5%, 7,5%) |
+| scritta | `#4A4238`, senza ombra |
+
+- Niente luce. Erba e ombra a terra come da acceso. Via l'opacità 0,5 di oggi: farebbe vedere il prato attraverso.
+- **Grigio solo quando manca una risposta** (la 2, finché non si sceglie). Mentre l'app lavora (`busy`) il guscio non risponde ma **resta rosso**, se no lampeggia.
+- Contrasto da acceso: scritta crema su rosso 3,5 nel punto più chiaro, 4,3 al centro; sopra il 3 richiesto per scritte grandi e pesanti.
 
 ## 3. Fumetto e comandi: `D1-b-iphone.png`, `D1-b-se.png`, fermi singoli in `fermi/`
 Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La scena sale di **S** quanto serve.

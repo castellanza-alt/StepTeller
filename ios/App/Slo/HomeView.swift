@@ -28,6 +28,8 @@ struct HomeView: View {
     @State private var cardHeight: CGFloat = 125
     @ScaledMetric private var textScale: CGFloat = 1
     @State private var greeted = false
+    /// The Home has been on screen: under the last panel of the introduction Slo has not walked yet, her words would come and go.
+    @State private var met = false
     /// Said hello at this opening: only once today's number is known.
     @State private var welcomed = false
     /// A stop reached under a Jolly card: Slo cheers when it closes.
@@ -216,6 +218,7 @@ struct HomeView: View {
         let left = store.road.position(steps: store.walkedSteps)
         if !store.knowsToday, let share = remote.count.share, share > left { remote.go(from: left, to: left, steps: store.walkedSteps, store.walkedSteps) }
         walk()
+        if !met { withAnimation(.easeOut(duration: 0.2)) { met = true } }
         tell()
         welcomed = false
         welcome()
@@ -358,7 +361,7 @@ struct HomeView: View {
             if shouting {
                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(SloVoice.flagShout.uppercased(), dots: halftone) }
                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
-            } else if let line = store.sloLine, !walking, party == nil, !backing, !flagWaits {
+            } else if let line = store.sloLine, met, !walking, party == nil, !backing, !flagWaits {
                 // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
                 let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
@@ -400,7 +403,7 @@ struct HomeView: View {
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
         let u = l.u, known = store.knowsToday
         if !store.lacksData {
-            DayNumber(goal: HomeTexts.goal(LocalFormat.integer(store.goal)), large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, u: u, count: remote.count)
+            DayNumber(goal: HomeTexts.goal(LocalFormat.integer(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, u: u, count: remote.count)
                 .offset(y: l.base)
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
@@ -541,6 +544,8 @@ private struct Jump: ViewModifier {
 /// The number that counts with the road, the goal and the minutes.
 private struct DayNumber: View {
     let goal: String
+    /// Today's steps: the count starts from 0 with the walk, and before it that 0 is not true.
+    let truth: Int
     let large, halftone: Bool
     let ribbonScale: CGFloat
     /// Whether the ribbon with the minutes, or «Obiettivo raggiunto!», is there.
@@ -548,12 +553,13 @@ private struct DayNumber: View {
     let u: CGFloat
     let count: DayCount
     var body: some View {
-        let steps = LocalFormat.integer(count.steps), word = HomeTexts.word(count.steps), words = count.words
+        let steps = LocalFormat.integer(count.steps), word = HomeTexts.word(count.steps), words = count.words, untrue = count.steps == 0 && truth > 0
         ZStack(alignment: .topLeading) {
             ZStack(alignment: .topLeading) {
                 ComicCanvas(area: CGRect(x: 0, y: large ? 540 : 630, width: 393, height: 140), u: u) { [large, halftone, goal, ribbonScale] cg in
                     if large { cg.largeNumber(steps, word) } else { cg.number(steps, word.uppercased(), goal: goal, dots: halftone, ribbonScale: ribbonScale) }
                 }
+                .opacity(untrue ? 0 : 1)          // here too: with Reduce Motion the old number fades away
                 .id(count.fades ? steps : "").transition(.opacity)
             }
             .animation(count.fades ? .easeInOut(duration: 0.3) : nil, value: steps)
@@ -572,6 +578,7 @@ private struct DayNumber: View {
                 .opacity(left || !words.done ? 1 : 0)
             }
         }
+        .opacity(untrue ? 0 : 1)
     }
 }
 

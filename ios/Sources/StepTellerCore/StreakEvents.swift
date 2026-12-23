@@ -30,7 +30,7 @@ public struct StreakEvent: Hashable, Sendable {
     /// Day of the event (`DayKey`): today for the goal, the 15th day for an earned Jolly, the missed day for a
     /// spent one (detected after midnight, so usually yesterday).
     public let day: String
-    /// Streak and Jollies available now (after the event), for the text; for an earned Jolly the streak of its own day.
+    /// Streak and Jollies available now (after the event), for the text; for a Jolly the streak of its own day.
     public let streak: Int
     public let jolly: Int
 
@@ -104,7 +104,7 @@ public enum StreakEvents {
             out.append(StreakEvent(kind: kind, day: DayKey.of(day, calendar: calendar), streak: streak ?? state.streak, jolly: state.jolly))
         }
         for day in state.jollyEarnedDays { add(.jollyEarned, day, streak: state.streakAtJolly[day]) }
-        for (day, status) in state.statuses where status == .saved { add(.jollyUsed, day) }
+        for (day, status) in state.statuses where status == .saved { add(.jollyUsed, day, streak: state.streakAtJolly[day]) }
         if state.todayReached { add(.goalReached, now) }
         return out.sorted { ($0.day, $0.kind.rawValue) < ($1.day, $1.kind.rawValue) }
     }

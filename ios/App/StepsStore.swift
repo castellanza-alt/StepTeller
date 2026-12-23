@@ -73,6 +73,8 @@ final class StepsStore {
     /// End of the last check of the events (`announceEvents`): the goal celebration waits for it, so the Jolly
     /// pop-ups of the same reading come first (T-005 §1.1).
     private(set) var eventsCheckedAt: Date?
+    /// The Health sheet is on screen: it takes light or dark from the app's window, which is dark over the landscapes for the clock.
+    private(set) var asksHealth = false
     /// A notification was tapped: the Home opens (see `NotificationRouter`).
     var homeRequests = 0
     /// Jolly pop-ups waiting to be shown (first opening after the event, never repeated), oldest first.
@@ -215,7 +217,7 @@ final class StepsStore {
         // back from a replay of the introduction: what was put off while it was on screen
         guard !started else { await becameActive(); return }
         started = true
-        await controller.provider.requestAccess()
+        await requestHealthAccess()
         await activate()
         await startObserving()
         await refreshCalibration(force: true)
@@ -500,7 +502,17 @@ final class StepsStore {
 
     /// System prompt for Health (read only). iOS shows it once.
     func requestHealthAccess() async {
+        if await controller.provider.wouldAsk() {
+            asksHealth = true
+            try? await Task.sleep(for: .seconds(0.1))          // the window changes before the sheet copies it
+        }
         await controller.provider.requestAccess()
+        guard asksHealth else { return }
+        // the sheet is still going down: it keeps its light until it is gone
+        Task {
+            try? await Task.sleep(for: .seconds(0.6))
+            asksHealth = false
+        }
     }
 
     /// System prompt for notifications, only if never asked.

@@ -69,6 +69,21 @@ final class StreakEventsTests: XCTestCase {
         XCTAssertEqual(e.first?.jolly, 2)
     }
 
+    /// Spent yesterday, seen today with the goal already reached: the days saved are those of yesterday.
+    func testUsedJollyTellsTheStreakItSaved() {
+        let s = state([10_000, 10_000, 2_000, 10_000], now: at(4, 19))
+        let e = StreakEvents.events(in: s, now: at(4, 19), calendar: cal)
+        XCTAssertEqual(ids(e), ["used.2026-11-03", "goal.2026-11-04"])
+        XCTAssertEqual(e.map(\.streak), [2, 3])
+    }
+
+    /// The same if the streak broke in the meantime.
+    func testUsedJollyAfterABrokenStreak() {
+        let s = state([10_000, 10_000, 0, 0, 500], now: at(5, 19), initialJolly: 1)
+        XCTAssertEqual(s.streak, 0)
+        XCTAssertEqual(StreakEvents.events(in: s, now: at(5, 19), calendar: cal).first { $0.kind == .jollyUsed }?.streak, 2)
+    }
+
     func testTwoJolliesTheSameMorningAreTwoEventsAndOnePopup() {
         // closed for two days, two Jollies spent: both notified once, one pop-up «used» counting 2
         let s = state([10_000, 10_000, 0, 0, 0], now: at(5, 9))

@@ -44,6 +44,7 @@ struct PartyView: View {
                     .animation(still ? nil : .easeOut(duration: 0.35), value: show.past(show.score.button))
                     .allowsHitTesting(ready)
                     .accessibilityHidden(!ready)
+                    .accessibilitySortPriority(-1)          // last, after the title and the words
             }
             .frame(width: l.size.width, height: l.size.height, alignment: .topLeading)
             .ignoresSafeArea()

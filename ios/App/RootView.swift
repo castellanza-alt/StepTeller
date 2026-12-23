@@ -120,8 +120,8 @@ struct RootView: View {
             .environment(\.slo, palette)
             .animation(.easeInOut(duration: page == nil ? 0.8 : 0.3), value: light)
             .onPreferenceChange(ClockOnPage.self) { clockOnPage = $0 }
-            // a dark shade is behind the clock over every landscape: white signs
-            .preferredColorScheme(page != nil && clockOnPage ? palette.colorScheme : .dark)
+            // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
+            .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
         }
         .onChange(of: themeModeRaw, initial: true) { _, _ in
             guard SharedStore.theme != themeMode else { return }

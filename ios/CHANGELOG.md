@@ -67,6 +67,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - «Obiettivo» al posto di «bandierina», e niente più «tappe» (T-045, D-067): in Home, feste, Storico, widget, notifiche, primo avvio e VoiceOver; le
   notifiche già in attesa cambiano parole quando si apre NEAT. La strada piccola va dal letto al traguardo: via treno, ponte, tempio e stelle, restano le orme,
   Slo e tre tacche sui quarti, anche nella schermata di blocco. L'ultima schermata del primo avvio ha due frasi: quanto è l'obiettivo di oggi, o che è già raggiunto.
+- Dal collaudo di M4 (T-045): la carta e la notifica del Jolly usato dicono la serie del giorno salvato, senza l'obiettivo di oggi; alla fine del primo avvio
+  la Home non mostra più «0 passi» né un fumetto che sparisce, numero e parole arrivano con Slo; nella festa VoiceOver legge il pulsante per ultimo; il foglio del
+  permesso di Salute segue la luce, chiaro di giorno.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

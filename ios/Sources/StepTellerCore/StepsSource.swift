@@ -4,6 +4,8 @@ import Foundation
 public protocol StepsProvider: Sendable {
     /// `false` if the device has no Health: 0 steps, no errors.
     var isAvailable: Bool { get }
+    /// iOS would show its permission sheet now.
+    func wouldAsk() async -> Bool
     /// Asks for read permission (idempotent).
     func requestAccess() async
     /// Steps from the start of `day` up to `now`. `nil` = no samples or error
@@ -14,6 +16,10 @@ public protocol StepsProvider: Sendable {
     /// only after `onChange` has finished.
     func observe(_ onChange: @escaping @Sendable () async -> Void) async
     func stopObserving() async
+}
+
+extension StepsProvider {
+    public func wouldAsk() async -> Bool { false }
 }
 
 /// Where the shown number comes from: Health, or nothing (no Health, no data, error: 0 steps).

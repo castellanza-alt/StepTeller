@@ -45,3 +45,26 @@ Solo la riga piccola; il titolo non cambia. Numeri veri di oggi, tappe a 1/4, 1/
 - Una o due tappe prese: «La prossima tappa è a {passi} passi. Io sono già sulla strada.»
 - Tre tappe prese: «Manca solo la bandierina, a {passi} passi. Io sono già sulla strada.»
 - Bandierina presa: «La bandierina di oggi è già presa. Ti aspetto lì.»
+
+## «Obiettivo» al posto di «bandierina» (D-067) · proposte del Director, 23/12/2026, DA APPROVARE
+| Dove | Oggi | Nuovo |
+|---|---|---|
+| Home, widget | {min} min alla bandierina | {min} min all'obiettivo |
+| Festa, notifica, widget | Bandierina presa! | Obiettivo raggiunto! |
+| Riga rossa | Bandierina presa | Obiettivo raggiunto |
+| Grido di Slo | Bandierina! | Obiettivo! |
+| Slo, a obiettivo raggiunto (f, m, n) | Bandierina presa! Sei stata brava / Sei stato bravo / Che giornata, {nome}. | Obiettivo raggiunto! Sei stata brava / Sei stato bravo / Che giornata, {nome}. |
+| Slo, passi in più | {n} passi in più della bandierina. Io ti seguo! | {n} passi oltre l'obiettivo. Io ti seguo! |
+| Slo, ultimo tratto | Ultimo tratto: {n} passi alla bandierina. | Ultimo tratto: {n} passi all'obiettivo. |
+| Slo, ultimo tratto | Laggiù c'è la bandierina. Circa {min} minuti. | Laggiù c'è il traguardo. Circa {min} minuti. |
+| Jolly usato | {quando} la bandierina era lontana, ma la serie di {n} giorni è salva. | {quando} l'obiettivo era lontano, ma la serie di {n} giorni è salva. |
+| Storico, oggi | Oggi bandierina presa: {n} passi. | Oggi obiettivo raggiunto: {n} passi. |
+| Storico, altri giorni | {giorno}: {n} passi. Bandierina presa! | {giorno}: {n} passi. Obiettivo raggiunto! |
+| Storico, quasi | quasi alla bandierina | quasi all'obiettivo |
+| Notifica della sera | Quanto manca alla bandierina? Vieni a vedere. | Quanto manca all'obiettivo? Vieni a vedere. |
+| Primo avvio, la strada | …con i tuoi passi arrivo alle tappe e alla bandierina. | …con i tuoi passi arrivo fino all'obiettivo. |
+| Primo avvio, targhe sulla strada | una tappa a {n} passi · la bandierina: il tuo obiettivo | solo: il tuo obiettivo |
+| Primo avvio, ultima schermata | La prima tappa / La prossima tappa / Manca solo la bandierina… (tre frasi) | L'obiettivo di oggi è a {n} passi. Io sono già sulla strada. |
+| Primo avvio, obiettivo già raggiunto | La bandierina di oggi è già presa. Ti aspetto lì. | L'obiettivo di oggi è già raggiunto. Ti aspetto al traguardo. |
+
+Per VoiceOver le stesse parole: «minuti all'obiettivo», e niente conto delle «tappe».

@@ -25,6 +25,11 @@ Nel riferimento il movimento è solo in Slo; il resto è fermo e diviso in fasce
 - numero e strada che partecipano al movimento, senza perdere leggibilità.
 **Il dinamismo cresce col cammino:** calma a 0 passi, slancio a metà, esplosione alla bandierina.
 
+## Correzione di William (23/12, D-067)
+«non usiamo bandierina, è Obiettivo. E anche i simboli intermdi non hanno senso (ponte, tram, ecc) Si parte dal letto e si arriva al traguardo o obiettivo. nel
+mezzo nessuna cosa così infantile.» La strada in basso va da un letto al traguardo; in mezzo solo la parte fatta e dove sta Slo, al massimo tacche sui quarti. Nei mockup «34 min
+all'obiettivo». Il traguardo può essere a scacchi, non una bandierina giocattolo. Il paesaggio grande resta. Tono energico e grafico, meno giocattolo.
+
 ## Che cosa serve
 **Primo giro, da mandare appena pronto:**
 1. **Home di giorno, tre versioni** con dinamismo crescente: **A** vicina al riferimento, **B** diagonale, **C** spinta al massimo.

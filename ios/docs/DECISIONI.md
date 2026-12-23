@@ -29,6 +29,11 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-067 «Obiettivo», mai «bandierina»; dal letto al traguardo, niente simboli in mezzo (23/12/2026, William).** «non usiamo bandierina, è Obiettivo.
+  E anche i simboli intermdi non hanno senso (ponte, tram, ecc) Si parte dal letto e si arriva al traguardo o obiettivo. nel mezzo nessuna cosa così
+  infantile.» Cambia D-064 (dove «bandierina» restava) e la strada in basso di D-063. **Letture del Director, ribaltabili:** vale per la strada piccola, il
+  paesaggio grande resta; le frasi sui quarti restano; il disegno del traguardo può restare a scacchi. Le parole si cambiano appena William approva le frasi,
+  la strada in basso si ridisegna in T-044. La build di prova già al collaudo (26aa48a) parte ancora con le parole vecchie.
 - **D-066 L'icona della 2.0: il volto di Slo (23/12/2026, William).** «Facciamo la seconda, quella con solo il volto per capirci.» Slo decisa, di tre quarti,
   occhio a fessura, guscio rosso, linee di velocità su blu notte; senza ciglia, come nel suo esempio. Ridisegnata a vettori dal Designer
   (f19f8ff, proposta B). L'espressione vale per l'icona: nell'app Slo resta quella di D-062.

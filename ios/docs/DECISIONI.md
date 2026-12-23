@@ -33,7 +33,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   Director e Designer (tre intensità: stampa crema, 05, 07), che è chiuso. Poi: «Allora, a me piace
   particolarmente il cielo con questi colori. Sì, per fare questo design dobbiamo un filo semplificare e avere meno dettagli nelle immagini. Però è bello, mi piace.» Quindi il
   cielo e i colori dello 04 sono fissi e il paesaggio si semplifica; alla domanda
-  «quale paesaggio» ha risposto «2»: vale la **P2 «Disegnato»**, a forme col contorno di Slo; la P5 è la sua notte (T-044). Valgono D-067 e D-068. Quando la
+  «quale paesaggio» ha risposto «2»: vale la **P2 «Disegnato»**, a forme col contorno di Slo; la P5 è la sua notte (T-044). **Superata la sera stessa**, visto il video:
+  «Troppo estremo. Troppi colori e pochi dettagli». P2 e P5 sono chiuse; si cerca una versione con meno colori e più dettagli, fra lo 04, la P1 e la A. Sul movimento di Slo nessun giudizio. Valgono D-067 e D-068. Quando la
   variante è scelta, l'aspetto di D-065 va rifatto in tutta l'app; strutture, testi e funzioni restano.
 - **D-068 Slo cammina in piano verso destra, dal letto al traguardo (23/12/2026, William).** Sulle tre Home in stile stampa (T-044): «A ma fammi vedere i 9
   mockup. ricordati comunque sempre che poi slow dovrà muoversi camminando verso destra dal letto al traguardo, quindi non facciamo grafiche strane in cui

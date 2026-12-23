@@ -88,3 +88,7 @@ cielo fisso: P1 ripulito, P2 disegnato a forme col contorno di Slo, P3 colline e
    meno «a lingue», monte sempre in scena, treno non coperto dal fumetto. William lo approva prima di tutto il resto.
 2. **Poi i fermi:** sera, festa, Storico, Impostazioni, primo avvio, widget e schermata di blocco, Slo di fronte e di tre quarti. Strutture e testi di oggi.
 3. **Poi il compito per il Developer** (montaggio in tutta l'app, sopra T-045). Il QA prova T-045 insieme allo stile nuovo.
+
+23/12, 20:30: visto il video, **P2 e P5 bocciate**: «Troppo estremo. Troppi colori e pochi dettagli». Il secondo giro qui sopra è sospeso. Quattro fermi nuovi in `/Volumes/SSD/Temp/NEAT/t044/sobrio/`:
+R1 cielo dello 04 e mondo della A in pochi inchiostri; R2 la A col cielo a onde, senza viola né rosa; R3 la P1 con più dettaglio e meno colori; R4 i pezzi della P2 arricchiti, tavolozza di R2.
+Al massimo sei colori, monte ben visibile, tratto pulito senza grana. Il passo di Slo si tiene.

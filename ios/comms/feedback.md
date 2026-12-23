@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, video della P2: «Troppo estremo. Troppi colori e pochi dettagli» → P2 chiusa, quattro fermi più sobri in T-044
 - **23/12/2026**, varianti del paesaggio: «2» → P2 «Disegnato», secondo giro in T-044
 - **23/12/2026**, Pop psichedelico: «a me piace particolarmente il cielo con questi colori», «un filo semplificare e avere meno dettagli nelle immagini» → D-069, cinque varianti in T-044
 - **23/12/2026**, nove stili: «Pop psichedelico.  Creiamo delle varianti?» → D-069, sei varianti in T-044

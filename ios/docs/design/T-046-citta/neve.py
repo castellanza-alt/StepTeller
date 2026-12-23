@@ -1,5 +1,5 @@
 """La neve posata (T-046): strato a parte, trasparente, sopra i pezzi. Cappucci d'inchiostro sugli appoggi, chiazze sulle chiome.
-Tutto in pixel finali; `S` pixel per punto. Senza questo strato i pezzi restano interi: dal 7 gennaio basta non mostrarlo."""
+Tutto in pixel finali; `S` pixel per punto. Senza questo strato i pezzi restano interi: la citta' senza neve serve per la primavera. All'app va gia' stesa sui piani."""
 import numpy as np
 import cv2
 BIANCO, OMBRA, INK = np.array([.99, .995, 1.0], np.float32), np.array([.70, .82, .95], np.float32), np.array([.08, .08, .08], np.float32)

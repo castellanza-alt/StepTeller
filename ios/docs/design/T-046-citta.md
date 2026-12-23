@@ -25,9 +25,15 @@ Nel video: parte da 60 passi davanti a casa, cammina, arrivano altri passi e cor
 Restano quelli di oggi: cielo, colline, città bianca con la torre, viadotto, treno, strada, muro con l'edera, siepi, Slo, interfaccia.
 Nessuna scritta sulle insegne, nessuna persona, nessun simbolo, nessun monumento.
 
+## Stagione
+L'aspetto è **invernale e vale per tutta questa versione**: niente interruttore, niente data di fine (William, riferito dal Director).
+Deve stare bene anche a febbraio: aria natalizia sì, simboli di Natale no. Le stagioni dopo arrivano con gli aggiornamenti, decise volta
+per volta: per questo la città senza neve e Slo senza sciarpa restano intere nei sorgenti. Fuori stagione adesso non si prepara niente.
+
 ## Neve
-- La neve posata è **fuori dai pezzi**: tre strati trasparenti (`citta`, `case`, `strada`), con le stesse misure e velocità dei piani che
-  coprono. Senza quei tre strati la città resta intera: dal 7 gennaio basta non mostrarli.
+- Nei sorgenti la neve posata è **fuori dai pezzi**: tre strati trasparenti (`citta`, `case`, `strada`), con le stesse misure e velocità
+  dei piani che coprono. Senza quei tre strati la città resta intera: servirà per la primavera.
+- All'app si consegnano **immagini uniche, con la neve già dentro** (si stende sul suo piano al momento di salvare; lo script di consegna si scrive dopo il sì).
 - Sta su tetti, tende, davanzali, ringhiere, viadotto, lampioni, chiome, siepi, ciglio. Il selciato resta libero, così i piedi si leggono.
 - Fiocchi: 46 su tutto lo schermo, lenti, **dietro a Slo** (sul viso sembravano macchie) e sotto l'interfaccia. Nel video sono una
   prova: quelli veri li fa T-047.
@@ -38,6 +44,9 @@ Nessuna scritta sulle insegne, nessuna persona, nessun simbolo, nessun monumento
 - Il capo è a quattro tratti; gli angoli sono canali per stato (`sciarpa.py`, `capo`): fermo pende, al passo oscilla una volta per
   appoggio, in corsa vola dietro, nella festa segue il salto. Fra uno stato e l'altro la dissolvenza è quella di Slo, 0,24 s.
 - Di notte e di sera si tinge come la testa di Slo (`TINTE`).
+- È un **pezzo sostituibile**: nei sorgenti Slo si rende uguale senza (`capo=None`). Nel file Rive andrà in un gruppo suo, con due posti
+  nell'ordine di disegno (capo: fra corpo e braccio vicino; fascia: fra braccio vicino e testa), così un altro vestito prende il suo posto
+  senza toccare i pezzi di Slo. Una maschera vorrà un terzo posto, sopra la testa. È l'unico vestito di questa versione.
 
 ## Movimento del video
 Slo ha i pezzi e i canali di `slo.riv`: passo 34,8 pt/s, corsa 98,5 pt/s, rampe di 0,24 s, camera e velocità dei piani di `mondo.json`.

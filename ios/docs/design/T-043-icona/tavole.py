@@ -1,11 +1,11 @@
-"""T-043: le due tavole per William.  python tavole.py   Scrive t043/1-proposte.png e t043/2-a-grandezza-vera.png."""
+"""T-043: le due tavole per William.  python tavole.py   Scrive t043/3-proposte-decisa.png e t043/4-decisa-a-grandezza-vera.png."""
 import base64, io, os, sys
 sys.dont_write_bytecode = True
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [QUI, os.path.join(QUI, "../T-042-interfaccia"), os.path.join(QUI, "../T-041-mondo")]
 from PIL import Image, ImageCms
 import comandi as ui
 OUT = "/Volumes/SSD/Temp/NEAT/t043/"
-NOMI = [("A", "Muso", "A-muso"), ("B", "Spunta", "B-spunta"), ("C", "Mondo", "C-mondo"), ("D", "Bandierina", "D-bandierina")]
+NOMI = [("A", "Cammina", "A-cammina"), ("B", "Muso", "B-muso"), ("C", "Insieme", "C-insieme"), ("B2", "B con le ciglia", "B-muso-ciglia")]
 
 
 def ico(n, resa="Default", px=512):
@@ -27,8 +27,8 @@ def prima():
     W, H = 393, 560; s = '<div style="position:absolute;inset:0;background:#FFF6E3"></div>' + txt("Quale icona ti piace?", 0, 16, 24, w=900, al="center", l=W)
     for i, (k, n, f) in enumerate(NOMI):
         x, y = 22 + (i % 2) * 182, 62 + (i // 2) * 246
-        s += img(f, x, y, 167) + '<div style="position:absolute;left:%gpx;top:%gpx;width:34px;height:34px;border-radius:17px;background:#C81B14;border:2.5px solid #141414;box-sizing:border-box;color:#fff;font:900 19px/29px R;text-align:center">%s</div>' % (x + 2, y + 178, k) + txt(n, x + 44, y + 182, 21, w=850)
-    ui.png(s, OUT + "1-proposte.png", 3, W, H); taglia("1-proposte.png")
+        s += img(f, x, y, 167) + '<div style="position:absolute;left:%gpx;top:%gpx;width:34px;height:34px;border-radius:17px;background:#C81B14;border:2.5px solid #141414;box-sizing:border-box;color:#fff;font:900 %dpx/29px R;text-align:center">%s</div>' % (x + 2, y + 178, 19 if len(k) < 2 else 16, k) + txt(n, x + 43, y + (182 if len(n) < 9 else 185), 21 if len(n) < 9 else 17, w=850)
+    ui.png(s, OUT + "3-proposte-decisa.png", 3, W, H); taglia("3-proposte-decisa.png")
 
 
 def segno(i, col):
@@ -60,7 +60,7 @@ def seconda():
     s += '<div style="position:absolute;left:0;top:1040px;width:393px;height:452px;background:#5F6F8A">' + txt("Colorata e trasparente", 0, 14, 17, "#fff", 800, "center", W)
     for i, (k, n, f) in enumerate(NOMI):
         s += txt(k, 14, 66 + i * 98, 20, "#fff", 900) + "".join(img(f, 44 + j * 87, 46 + i * 98, 76, r) for j, r in enumerate(("TintedLight", "TintedDark", "ClearLight", "ClearDark")))
-    ui.png(s + "</div>", OUT + "2-a-grandezza-vera.png", 3, W, 1492); taglia("2-a-grandezza-vera.png")
+    ui.png(s + "</div>", OUT + "4-decisa-a-grandezza-vera.png", 3, W, 1492); taglia("4-decisa-a-grandezza-vera.png")
 
 
 if __name__ == "__main__":

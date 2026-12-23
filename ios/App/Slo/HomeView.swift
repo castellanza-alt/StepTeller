@@ -76,7 +76,10 @@ struct HomeView: View {
     /// The flag is taken but the title still tells the day before: it changes while it is hidden.
     private var untoldFlag: Bool { flagWaits || (party?.isGoal == true && !open) || (store.plan.isDone && store.walkedSteps < store.goal) }
 
-    var body: some View {
+    // in pieces: Xcode 26.3 does not get through it as one expression
+    var body: some View { minutes(numbers(celebrations(scene))) }
+
+    private var scene: some View {
         GeometryReader { geo in
             let l = layout(geo), u = l.u
             ZStack(alignment: .topLeading) {
@@ -98,12 +101,20 @@ struct HomeView: View {
         }
         .allowsHitTesting(party == nil)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    private func celebrations(_ view: some View) -> some View {
+        view
         .onChange(of: open) { _, now in if now { closed?.cancel(); closing = true; backing = false; fromGoal = party?.isGoal == true } else if party != nil { closing = false } }
         .onChange(of: party) { _, now in if let now { fromGoal = now.isGoal } }
         .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.top < 30 } action: { short = $0 }
         .onChange(of: party) { old, now in if let old, now == nil { comeBack(from: old) } }
         .onAppear { startCount(); if ready { opened() } }
         .onChange(of: ready) { _, now in if now { opened() } else { leave() } }
+    }
+
+    private func numbers(_ view: some View) -> some View {
+        view
         .onChange(of: store.roadPosition) { _, _ in if ready { walk() } }
         .onChange(of: store.plan) { _, _ in remote.count.show(remote.count.steps, share: nil) }
         .onChange(of: store.knowsToday) { _, now in if now, ready { walk(); welcome() } }
@@ -111,6 +122,10 @@ struct HomeView: View {
         .onChange(of: store.goal) { _, _ in store.updateSloLine() }
         .onChange(of: store.lastUpdate) { _, _ in store.updateSloLine() }
         .onChange(of: store.history.refreshedAt) { _, _ in store.updateSloLine() }
+    }
+
+    private func minutes(_ view: some View) -> some View {
+        view
         .onChange(of: store.sloLine) { old, new in
             guard let new, old != nil, ready, old?.id != new.id else { return }
             if walking || flagWaits || remote.isWalking { untold = true; return }

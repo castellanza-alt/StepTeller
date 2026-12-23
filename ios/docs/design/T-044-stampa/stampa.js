@@ -9,7 +9,7 @@ const CFG = {
   B: { ang: -11, orlo: 684, strada: 32, slo: [126, 1.1], posa: { S: 36, H: 22, piega: 22, testa: -3, braccia: 60 }, medio: 1.12, tempio: .82, sk: [-2, -6, -9.5, -11], sole: [292, 226, 92], monte: [-160, 206, 1], num: 120, vento: 1 },
   C: { ang: -17, orlo: 728, strada: 34, slo: [138, 1.34], posa: { S: 48, H: 32, piega: 31, testa: -8, braccia: 82, alto: 10 }, medio: 1.2, tempio: .8, sk: [-3, -9, -14, -17], sole: [300, 292, 104], monte: [-6, 330, .74], num: 126, vento: 1.8 },
 };
-let V, C, ST = {};                                                              // ST: lo stile (stili.js). Vuoto = la stampa di sempre
+let V, C, QN = {}, ST = {};                                                              // ST: lo stile (stili.js). Vuoto = la stampa di sempre
 const BASE = { NERO, CREMA, ROSSO, ROSSO_S, BLU, MEDIO, SABBIA, PELLE, OMBRA, GIALLO, LUCE, TRAMA, CIFRE: "#C01509" }; let CIFRE = BASE.CIFRE;
 const tinta = dove => { ({ NERO, CREMA, ROSSO, ROSSO_S, BLU, MEDIO, SABBIA, PELLE, OMBRA, GIALLO, LUCE, TRAMA, CIFRE } = Object.assign({}, BASE, ST.tinte, (ST.per || {})[dove])); return ""; };
 // ---- pezzi disegnati ------------------------------------------------------------------------------------------------
@@ -85,7 +85,7 @@ function fumetto(x, y, w, righe, coda, storto, forma) {                         
   if (forma == "tondo") { const r = 21; d = `M${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${coda[0] + 26} L${coda[1]},${y + h + coda[2]} L${coda[0]},${y + h} H${x + r} Q${x},${y + h} ${x},${y + h - r} V${y + r} Q${x},${y} ${x + r},${y} Z`; }
   else { d = `M${x + 12},${y} L${x + w + 8},${y - 3} L${x + w - 6},${y + h + 1} L${coda[0] + 28},${y + h} L${coda[1]},${y + h + coda[2]} L${coda[0]},${y + h} L${x - 6},${y + h + 2} Z`; }
   let s = `<path d="${d}" fill="${NERO}" stroke="${NERO}" stroke-width="4" stroke-linejoin="round" transform="translate(4,5)"/><path d="${d}" fill="${PELLE}" stroke="${NERO}" stroke-width="4" stroke-linejoin="round"/>`;
-  righe.forEach((r, i) => s += `<text x="${x + 17}" y="${y + 32 + i * 25}" font-family="R" font-weight="800" font-size="${c}" fill="${NERO}">${r.map(([t, k]) => k ? `<tspan fill="${CIFRE}" font-weight="900">${t}</tspan>` : t).join("")}</text>`);
+  righe.forEach((r, i) => s += `<text x="${x + 17}" y="${y + 32 + i * 25}" font-family="R" font-weight="800" font-size="${c}" fill="${NERO}">${r.map(([t, k]) => k ? `<tspan fill="${CIFRE}" font-weight="900" ${QN.celle ? 'style="font-variant-numeric:tabular-nums"' : ""}>${t}</tspan>` : t).join("")}</text>`);
   if (ST.fumetto) s = ST.fumetto(d) + s; return `<g transform="rotate(${a} ${x + w / 2} ${y + h / 2})">${s}</g>`;
 }
 const barra = col => `<text x="52" y="38" font-family="T" font-weight="600" font-size="17" fill="${col}">09:41</text><g transform="translate(297,25)" fill="${col}"><rect y="8" width="3.2" height="4.6" rx="1"/><rect x="5" y="5.6" width="3.2" height="7" rx="1"/><rect x="10" y="3" width="3.2" height="9.6" rx="1"/><rect x="15" y=".2" width="3.2" height="12.4" rx="1"/><path d="M33,2.4 a13,13 0 0 1 9.2,3.8 l-1.9,1.9 a10.4,10.4 0 0 0 -14.6,0 l-1.9,-1.9 a13,13 0 0 1 9.2,-3.8 Z M33,6.7 a8.8,8.8 0 0 1 6.2,2.5 l-1.9,1.9 a6.1,6.1 0 0 0 -8.6,0 l-1.9,-1.9 a8.8,8.8 0 0 1 6.2,-2.5 Z M33,10.4 a4,4 0 0 1 2.8,1.1 l-2.8,2.4 -2.8,-2.4 a4,4 0 0 1 2.8,-1.1 Z"/><rect x="50" y=".6" width="24" height="12" rx="3.8" fill="none" stroke="${col}" stroke-opacity=".5"/><rect x="51.6" y="2.2" width="20.8" height="8.8" rx="2.4"/><path d="M75.5,4.6 v4 a2.2,2.2 0 0 0 0,-4 Z" opacity=".5"/></g><rect x="134" y="11" width="125" height="37" rx="18.5" fill="#000"/>`;
@@ -123,7 +123,7 @@ const STR = {                                                                   
   C: { p: t => [38 + 300 * Math.pow(t, .92), 834 - 106 * Math.pow(t, 1.3) + 7 * Math.sin(t * 9.4)], w: t => 10 + 20 * t, fine: [48, 40, -9], r: 24 },
 };
 function comandi(q) {
-  tinta("numero"); const f = Math.min(1, q.passi / OB), S = STR[V], a = C.ang; let s = "";
+  tinta("numero"); QN = q; const f = Math.min(1, q.passi / OB), S = STR[V], a = C.ang; let s = "";
   const [n, w] = numero(q.passi), pn = { A: [24, 728, -3, -11, .94], B: [20, 782, -11, -12, .98], C: [14, 792, -17, -13, .92] }[V];
   const su = `su ${mil(OB)}`, cp = { A: 32, B: 34, C: 34 }[V], wt = largo(su, 19) + 26, alto = { A: -58, B: -60, C: -62 }[V];
   s += `<g transform="translate(${pn[0]},${pn[1]}) rotate(${pn[2]}) skewX(${pn[3]}) scale(${n1(pn[4] * 100 * (1 + .07 * (q.colpo || 0))) / 100})">${n}<g transform="translate(${n1((q.larg ? q.larg + corpoNum(q.passi) * .012 * 5 : w) + (V == "C" ? 14 : 15))},0)">${testo(4, alto + 4, "PASSI", cp, ROSSO, `stroke="${ROSSO}" stroke-width="3"`)}${testo(0, alto, "PASSI", cp, NERO, `stroke="${CREMA}" stroke-width="6" paint-order="stroke" stroke-linejoin="round"`)}${tinta("su")}${targa(-6, alto + 10, wt, 31, PELLE, testo(9, alto + 33, su, 19, NERO), 3, [4, 5], ROSSO)}</g></g>`;
@@ -158,7 +158,7 @@ function disegna(t, q0) {
   const pos = (id, tr) => $(id).setAttribute("transform", tr), G = (id, h) => $(id).innerHTML = h;
   const nv = { A: [[250, 262, .95, 3], [292, 176, .8, 8], [-60, 300, .8, 5]], B: [[262, 300, 1.05, 3], [270, 150, .95, 8], [-50, 292, .9, 5]], C: [[-60, 300, .9, 3], [300, 168, .7, 8]] }[V];
   if (ST.vivo) { tinta("mondo"); G("cielo", ST.cielo(...C.sole, s)); }                                 // il cielo che scorre
-  tinta("nuvole"); G("nuvole", (ST.nuvole === 0 ? [] : ST.nuvole || nv).map((n, i) => nuvola(((n[0] + 120 - s * (.06 + .03 * i) - tv * 3) % 640 + 640) % 640 - 120, n[1], n[2], n[3])).join("") + (V == "A" ? "" : Array.from({ length: V == "B" ? 9 : 16 }, (_, i) => { const r = sorte(i + 40), l = 60 + 130 * r(), x = ((r() * 700 - s * (.3 + .3 * r()) - tv * 60 * C.vento) % 700 + 700) % 700 - 180; return scheggia(x, 110 + 260 * r() + x * tan(A), l, 2.4 + 3 * r(), i % 3 ? CREMA : BLU, A); }).join("")));
+  tinta("nuvole"); G("nuvole", (ST.nuvole === 0 ? [] : ST.nuvole || nv).map((n, i) => nuvola(((n[0] + 230 - s * (.06 + .03 * i) * (ST.passo ? .4 : 1) - tv * (ST.passo ? 1.2 : 3)) % 760 + 760) % 760 - 230, n[1], n[2], n[3])).join("") + (V == "A" ? "" : Array.from({ length: V == "B" ? 9 : 16 }, (_, i) => { const r = sorte(i + 40), l = 60 + 130 * r(), x = ((r() * 700 - s * (.3 + .3 * r()) - tv * 60 * C.vento) % 700 + 700) % 700 - 180; return scheggia(x, 110 + 260 * r() + x * tan(A), l, 2.4 + 3 * r(), i % 3 ? CREMA : BLU, A); }).join("")));
   pos("monte", `translate(${n1(C.monte[0] - s * .08)},${C.monte[1]}) skewY(${C.sk[0]})`);
   const hc = { A: 338, B: 372, C: 400 }[V]; pos("colline", `translate(0,${hc}) skewY(${C.sk[1]}) translate(${n1(-90 - (s * .22) % 1637)},0)`);
   const dl = -s * .42; pos("lontano", `translate(0,${y0}) skewY(${C.sk[2]})`);
@@ -166,7 +166,7 @@ function disegna(t, q0) {
   G("ombra", ""); const m = C.medio; pos("medio", `translate(0,${n1(y0 + 5 + 393 * (tan(A) - tan(C.sk[2])) * 1)}) skewY(${C.sk[2]}) translate(${n1(-s * .8)},0) scale(${m})`);
   const M = { A: [-420, 130, -1100], B: [-408, 112, -1100], C: [-420, 170, -1100] }[V]; $("ipo").setAttribute("x", M[0]); $("ipo").setAttribute("y", -MIS.ponte[1]); $("ite").setAttribute("x", M[1]); $("ite").setAttribute("y", -MIS.tempio[1] * C.tempio); $("ica").setAttribute("x", M[2]); $("ica").setAttribute("y", -MIS.casa[1]); $("ife").setAttribute("x", M[0] - 316); $("ife").setAttribute("y", -MIS.ferrovia[1]);
   if (V == "C") G("ondag", onda(60, 316, .84, -6, t * .5)); 
-  tinta("suolo"); const info = { t, tv, s, A, y0, px, piede, k, L0: C.orlo, L1: C.orlo + 403 * tan(A) }; if (ST.mondo) { G("geometria", ST.mondo(info)); (ST.via || ["monte", "colline", "lontano", "medio"]).forEach(i => $(i).setAttribute("display", "none")); }
+  tinta("suolo"); const info = { t, tv, s, q, via: Math.min(1, q.passi / OB), A, y0, px, piede, k, L0: C.orlo, L1: C.orlo + 403 * tan(A) }; if (ST.mondo) { G("geometria", ST.mondo(info)); (ST.via || ["monte", "colline", "lontano", "medio"]).forEach(i => $(i).setAttribute("display", "none")); }
   G("suolo", ST.suolo ? ST.suolo(info) : `<g transform="translate(0,${n1(y0)}) skewY(${A})">${selciato(s)}</g>`);
   const L0 = C.orlo, L1 = C.orlo + 403 * tan(A);
   tinta("pannello"); const mare = V == "A" ? (tinta("onde"), (ST.onde || flutti)(838, 13, 3, t * .8, s * .3)) : ""; tinta("pannello"); G("pannello", ST.pannello ? ST.pannello(info) + mare : `<path d="M-10,${L0 + 2} L403,${n1(L1)} V862 H-10 Z" fill="${CREMA}"/>` + puntini(-6, L0 - 80, 90, 862, 8, (x, y) => Math.max(0, 3.2 * (1 - Math.hypot(x + 10, (y - L0 - 30) * .7) / 96)) * (y > L0 + x * tan(A) + 9 ? 1 : 0), ROSSO) + puntini(290, L1, 400, 862, 8, (x, y) => Math.max(0, 2.6 * (1 - Math.hypot(x - 400, (y - 740) * .55) / 90)), BLU) + mare +
@@ -176,8 +176,8 @@ function disegna(t, q0) {
   const f = q.fase ?? .02, py = x => y0 + 9 + x * tan(A); let pv = "";
   for (let i = 0; i < 5; i++) { const z = ((f * 2 + i / 5) % 1), x = px - 40 * k - 62 * z * (1 + C.vento * .5), r = (5 + 13 * Math.sin(Math.PI * Math.min(1, z * 1.1 + .12))) * (.7 + .25 * k); pv += `<g transform="translate(${n1(x)},${n1(py(x) - 4 - r * .7 - 14 * z)})"><circle r="${n1(r + 3)}" fill="${NERO}"/><circle r="${n1(r)}" fill="${CREMA}"/><path d="M${n1(-r * .5)},${n1(r * .1)} a${n1(r * .55)},${n1(r * .55)} 0 0 1 ${n1(r * .8)},${n1(-r * .4)}" fill="none" stroke="${NERO}" stroke-width="2"/></g>`; }
   for (let i = 0; i < 6 * C.vento + 1; i++) { const r = sorte(i * 9 + 2), z = ((tv * (1.3 + r()) + r()) % 1 + 1) % 1, l = (46 + 70 * r()) * (.6 + .5 * C.vento), x = px - 30 * k - l - 60 * z, y = py(px) - k * (34 + 136 * r()); pv += scheggia(x, y, l, 3 + 2.4 * r(), CREMA, A); }
-  G("vento", (q.moto ?? 1) < .4 ? "" : pv);
-  tinta("slo"); $("slo").setAttribute("filter", `url(#${ST.filtroSlo || "alone"})`); pos("slo", `translate(${px},${n1(piede)}) rotate(${n1(A * .35)}) scale(${k})`); G("slo", slo(Object.assign({ fase: f, chiuso: q.chiuso || 0, bocca: q.bocca ?? (V == "A" ? 0 : .75), moto: q.moto ?? 1 }, C.posa)));
+  G("vento", ST.scia ? ST.scia(info) : (q.moto ?? 1) < .4 ? "" : pv);
+  tinta("slo"); if (!ST.passo) $("slo").setAttribute("filter", `url(#${ST.filtroSlo || "alone"})`); pos("slo", `translate(${px},${n1(piede)}) rotate(${n1(A * .35)}) scale(${k})`); G("slo", ST.passo ? passo({ fase: f, chiuso: q.chiuso || 0, bocca: q.bocca || 0, moto: q.moto ?? 1 }) : slo(Object.assign({ fase: f, chiuso: q.chiuso || 0, bocca: q.bocca ?? (V == "A" ? 0 : .75), moto: q.moto ?? 1 }, C.posa)));
   // davanti a tutto: ciuffi, foglie nel vento, il ramo d'acero
   tinta("davanti"); let die = "", dv = ST.ciuffi ? ST.ciuffi(info) : `<g transform="translate(0,${n1(y0)}) skewY(${A})">${V == "A" ? ciuffi(s * 1.15) : ciuffi(s * 1.25)}</g>`;
   const FG = { A: [[336, 330, 13, 30, .8], [30, 268, 11, 200, .6], [372, 470, 15, 100, .9]], B: [[372, 372, 17, 40, .8], [20, 392, 14, 200, .7], [300, 330, 11, 120, .5], [380, 584, 40, -30, .9], [12, 668, 30, 160, .8], [262, 252, 10, 80, .8]], C: [[380, 470, 26, 40, .8], [22, 330, 18, 200, .7], [120, 300, 12, 120, .5], [388, 596, 56, -30, .9], [4, 690, 46, 160, .8], [330, 520, 14, 80, .6], [352, 290, 12, 10, .8]] }[V];

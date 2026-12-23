@@ -1,6 +1,6 @@
 # T-044 · La Home in stile stampa, primo giro
 
-Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha scelto lo stile 04, Pop psichedelico, col suo cielo: ora si sceglie quanto semplificare il mondo sotto. Consiglio: P2 di giorno e P5 di notte.**
+Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). Lo stile è il Pop psichedelico (D-069): P2 di giorno, P5 di notte. Il video della P2 è fatto e aspetta il giudizio; le altre schermate vengono dopo.**
 
 In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-…png` … `stile-09-…png`, `A-home-giorno.png` (1179 × 2556), `T-044-tre-intensita.jpg`.
 `T-044-tavola.jpg` è la tavola con cui William ha scelto (oggi, A, B, C): lì la A pende ancora di 3°. I nove fatti prima sulla B stanno in `giro/composizione-B/`. Il video si fa dopo la scelta.
@@ -14,6 +14,29 @@ In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-�
 ## Correzione di William (D-067), applicata
 La strada in basso va dal letto al traguardo a scacchi. In mezzo solo la parte fatta, la testa di Slo e tre tacche ai quarti: niente casa, treno, ponte, tempio, stelle o impronte.
 La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto a «22 GIORNI».
+
+## Il video della P2
+`/Volumes/SSD/Temp/NEAT/t044/pop/video/T-044-P2-cammina.mp4`: 9 secondi, 60 fotogrammi al secondo, 1178 × 2556 (l'H.264 per telefono non accetta larghezze dispari: tagliata una colonna, niente ridimensionato). Accanto due fermi e `un-ciclo-54-quadri.png`.
+
+**Che cosa succede.** Slo cammina sempre, due passi ogni 0,9 secondi. I passi salgono da 4.180 a 5.100: a 4.250 la targa diventa «METÀ È FATTA» e il fumetto cambia. Il treno passa tra 3 e 7,5 secondi circa. Quattro battiti di ciglia.
+
+**I tre ritocchi.**
+1. Neve a zig zag, spigolosa, 14 punte in tutto.
+2. Il monte si sposta di 40 punti in tutta la giornata, dal letto al traguardo, poi riparte: non può uscire. Provato a 8.300 passi.
+3. Viadotto alzato da 339 a 286: il treno corre sopra al fumetto e si vede per tutto il giro.
+
+**Il passo (`passo.js`), da rifare in Rive così.** Radice → bacino → guscio → collo → testa, due gambe con caviglia e punta, due braccia, coda. Ogni cosa è funzione della fase (0–1).
+- **Niente giunte:** le gambe escono da sotto l'orlo del guscio, le braccia da sotto il mento, la coda da dietro. Ogni arto è una forma sola che si piega, non due pezzi.
+- **Contorno e alone** sono la stessa sagoma con un bordo più largo: nessun filtro.
+- **Piede:** tocca di tallone, si appiattisce, rotola sulla punta con le dita a terra. In aria parte e arriva con la velocità della strada.
+- **Peso:** il bacino scende di circa 6 punti subito dopo ogni appoggio e il corpo si schiaccia del 2%. Guscio, testa, avambracci e coda arrivano dopo.
+- **Puntini** attaccati all'osso, misura fissa: non sfarfallano. **Ciglia** con la radice sulla palpebra.
+
+**Controllato.** 54 quadri di un ciclo intero, più i particolari di collo, spalle, anche e piedi; trovate e chiuse una crepa nella fascia chiara del guscio, un buco nella coscia e le ciglia che si staccavano.
+Piede fermo sulla strada: 0 punti di scivolata su tallone e pianta, 0,6 mentre rotola sulla punta. Differenza quadro contro quadro (`scatti.py`): nessuno scatto in Slo, mondo, strada e viadotto; salti solo dove cambiano frase, targa e cifre.
+**Non controllato.** Rive e l'app: il passo è pensato per rifarsi lì, ma lì non è ancora stato rifatto. Il telefono. La P5 in movimento (il fermo usa già il passo e il viadotto nuovi).
+
+**Cambiato rispetto al fermo approvato:** viadotto più alto; via le strisce orizzontali dietro Slo, la polvere nasce dalla punta del piede; il cielo scorre a circa 10 punti al secondo (a 2 sembrava fermo); nuvole più lente; mentre il numero sale ogni cifra ha un posto che cambia piano, così non balla.
 
 ## Pop: stesso cielo, meno dettagli
 William: «a me piace particolarmente il cielo con questi colori… dobbiamo un filo semplificare e avere meno dettagli nelle immagini».
@@ -47,12 +70,12 @@ Riga rossa e strada stanno tra 3 e 4,5: bastano perché sono scritte e segni gra
 
 **Le onde, come le muoverei (proposta, da provare nel video):**
 - Solo in orizzontale, mai su e giù, mai un cambio di colore. Partono e si fermano con Slo.
-- Cielo quasi fermo, circa 2 punti al secondo: un giro in sei minuti e mezzo. Onde in fondo circa 6. Nella P3 le colline a onde vanno col mondo, come oggi.
+- Cielo circa 10 punti al secondo (provato nel video): un giro in un minuto e venti. Nella P3 le colline a onde vanno col mondo, come oggi.
 - Con Riduci movimento le onde stanno ferme.
 - La mattonella è di 786 punti, due schermi: il primo è il cielo dello 04, nel secondo le onde tornano piano al punto di partenza. Si disegna una volta e si sposta.
 
 **Provato** su immagini ferme, in uno, due o tre punti dello scorrimento per variante: nessuna giunta visibile, nemmeno nel cielo. Quella del cielo è vista nella P3 e nella P5.
-**Non provato:** il movimento vero, l'app, il telefono. Nella P1 il viadotto finisce dopo circa due schermi, perché nel mockup ci sono pochi pezzi; il monte è uno solo e dopo un lungo cammino esce di scena.
+**Non provato:** il movimento vero, l'app, il telefono. Nella P1 il viadotto finisce dopo circa due schermi, perché nel mockup ci sono pochi pezzi. Il monte che usciva di scena è risolto nella P2 e nella P5.
 **Regole:** nessuna onda parte dal sole o gli gira attorno a raggi; nessun simbolo in mezzo alla strada; nessun richiamo a droghe né, a mio giudizio, somiglianze riconoscibili con film, dischi o artisti.
 
 ### Le sei varianti di prima (4A–4F, chiuse)
@@ -127,7 +150,7 @@ appoggiano senza scivolare (`slo.js`): è già pensata per Rive.
 6. **Grana** sopra a tutto: da misurare sul telefono.
 
 ## Sorgenti
-`inchiostri.py` (conversione), `grana.py`, `slo.js`, `stampa.js` (la scena; vale la A), `regia.js` (video della B, da rifare), `pagina.py` e `scatta.mjs` (foto e video con Chrome), `tavola.py`;
+`inchiostri.py` (conversione), `grana.py`, `slo.js`, `stampa.js` (la scena; vale la A), `passo.js` (il passo di Slo), `regia-pop.js` (video della P2: `python pagina.py video film.mp4`), `foglio.py` (Slo sola, fase per fase, anche ingrandita), `scatti.py` (cerca gli scatti in un film), `regia.js` (video della B, chiuso), `pagina.py` e `scatta.mjs` (foto e video con Chrome), `tavola.py`;
 per i nove stili `stili.py` (paesaggio e fondi), `stili.js` (colori, numero, targhe), `nove.py` (immagini, tavole, contrasti, pesi);
 per le varianti Pop `pop.py` (paesaggio a pochi colori piatti, cielo a mattonella), `pop.js` (onde, mondi a forme, tavolozze), `varianti.py` (immagini, tavola, contrasti, pesi).
 Nessun credito usato, nessuna immagine presa dall'esempio. Niente provato nell'app o nel Simulatore.

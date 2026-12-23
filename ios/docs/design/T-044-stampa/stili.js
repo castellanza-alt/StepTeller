@@ -12,6 +12,8 @@ function piste(seme, n, x0, y0, x1, y1, passo = 11) {
 function corsa(seme, n, y0, y1, sp, col, giu = 0) { const r = sorte(seme); let s = ""; for (let i = 0; i < n; i++) { const y = y0 + (y1 - y0) * (i + .15 + .7 * r()) / n, h = sp * (.25 + r() * r()), x = r() < .45 ? 420 : 90 + 330 * r(); s += `M-12,${n1(y - h)} L${n1(x)},${n1(y)} L-12,${n1(y + h)} Z `; } return `<path d="${s}" fill="${col}"/>`; }
 const pieghe = (t, c, al, strati) => strati.map(([col, sp, dx = 0, dy = 0]) => testo(dx, dy, t, c, col, `${sp ? `stroke="${col}" stroke-width="${sp}" stroke-linejoin="round"` : ""} ${al}`)).join("");
 
+// mentre il numero sale ogni cifra sta al centro di un posto che cambia piano: niente ballo a destra e a sinistra
+const cifreFerme = (t, c, al, strati) => strati.map(([col, sp, dx = 0, dy = 0]) => `<text y="${dy}" x="${QN.celle.map(x => n1(x + dx)).join(" ")}" font-family="AN" font-size="${c}" fill="${col}" ${sp ? `stroke="${col}" stroke-width="${sp}" stroke-linejoin="round"` : ""}>${t}</text>`).join("");
 const notte = o => Object.assign({}, o, { nome: "Noir, di notte", cielo: (x, y, r) => { const g = sorte(12); let s = ""; for (let i = 0; i < 70; i++) { const q = g(); s += `<circle cx="${n1(400 * g())}" cy="${n1(60 + 300 * g())}" r="${n1(.7 + 1.5 * q * q)}"/>`; } return `<rect width="393" height="720" fill="#090707"/><g fill="#F6EBD6">${s}</g><circle cx="${x + 6}" cy="${y - 28}" r="46" fill="#F6EBD6"/><g fill="#D8C9B0"><circle cx="${x - 10}" cy="${y - 40}" r="8"/><circle cx="${x + 18}" cy="${y - 18}" r="11"/><circle cx="${x + 22}" cy="${y - 52}" r="5"/></g>`; }, velo: 0 });
 const STILI = {
   "01": {
@@ -51,7 +53,7 @@ const STILI = {
     tinte: { NERO: "#1C0F3A", CREMA: "#FFF0D2", ROSSO: "#E61B10", ROSSO_S: "#A81240", BLU: "#3F63B0", MEDIO: "#8E6BB8", SABBIA: "#F7B45A", PELLE: "#FFF8E8", OMBRA: "#F3BFA6", LUCE: "#FF9C8A" },
     per: { onde: { BLU: "#3F63B0", MEDIO: "#8E6BB8", CREMA: "#FFF0D2" }, nuvole: { BLU: "#1C0F3A", CREMA: "#FFF8E8" }, suolo: { SABBIA: "#F7B45A", BLU: "#7A2B73", MEDIO: "#E8543F" }, davanti: { MEDIO: "#3F63B0", CREMA: "#F7B45A", SABBIA: "#E98BA0" }, tondi: { ROSSO: "#8E6BB8" } },
     cielo: () => IMG("04", "cielo"), pannello: i => sotto(i, IMG("04", "pannello"), 9),
-    numero: (t, c, al) => pieghe(t, c, al, [["#1C0F3A", 29, 2, 3], ["#3F63B0", 24, 2, 3], ["#F7B45A", 17, 1, 2], ["#E8543F", 11, 0, 1], ["#FFF8E8", 5.5], ["#1C0F3A", 1]]),
+    numero: (t, c, al) => (QN.celle ? cifreFerme : pieghe)(t, c, al, [["#1C0F3A", 29, 2, 3], ["#3F63B0", 24, 2, 3], ["#F7B45A", 17, 1, 2], ["#E8543F", 11, 0, 1], ["#FFF8E8", 5.5], ["#1C0F3A", 1]]),
     targa: (x, y, w, h, col, dentro, sp, om) => { const d = forma(x, y, w, h), g = (c, k) => `<path d="${d}" fill="${c}" stroke="${NERO}" stroke-width="${sp}" stroke-linejoin="round" transform="translate(${n1(om[0] * k)},${n1(om[1] * k)})"/>`; return g("#3F63B0", 1.35) + g("#F7B45A", .7) + g(col, 0) + dentro; },
   },
   "05": {

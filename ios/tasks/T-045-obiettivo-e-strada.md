@@ -22,7 +22,7 @@ solo quando lo dice il Director. Nessuna unione, nessuna build.
 ## Esito
 
 ### Developer, 23/12/2026 (ramo task/T-045-obiettivo, da task/T-041-m4b `26aa48a`)
-**Visto nel Simulatore** (iPhone 18 Pro, iOS 27, Debug); sul telefono no. 188 test, Debug e Release riuscite, due revisioni indipendenti.
+**Visto nel Simulatore** (iPhone 18 Pro, iOS 27, Debug); sul telefono no. 189 test, Debug e Release riuscite, due revisioni indipendenti.
 Schermate in `/Volumes/SSD/Temp/NEAT/t045/`.
 - **Parole:** la tabella parola per parola. VoiceOver dice «minuti all'obiettivo», senza conto delle tappe. Un test legge i testi nel codice di app e widget e rifiuta «bandierina» e
   «tappa».
@@ -41,7 +41,7 @@ Schermate in `/Volumes/SSD/Temp/NEAT/t045/`.
 - **8, foglio di Salute:** di giorno è chiaro dall'apertura alla chiusura, provato col foglio vero. Mentre è aperto l'orologio in alto è nero sul blu; poi torna bianco. Di notte
   resta scuro, letto nel codice.
 
-**Da decidere (c'era già, trovato dalla revisione):** con un solo Jolly e due giorni saltati, chi apre il terzo giorno legge «la serie di N giorni è salva» ma la serie è a 0. Prima
-diceva «0 giorni», ora i giorni salvati dal Jolly: serve una frase, o niente carta.
+**Serie persa comunque (decisione del Director):** se dopo il giorno coperto dal Jolly c'è un giorno mancato, la carta «Ci ha pensato un Jolly.» e la sua notifica non ci sono; una
+notifica in attesa si ritira. Restano quando la serie si salva davvero. Con i test (un Jolly e due giorni saltati; due Jolly; serie nuova). Non rivisto a schermo.
 
 **Non visto:** widget e schermata di blocco veri (solo l'anteprima di prova), SE e Pro Max, notifiche.

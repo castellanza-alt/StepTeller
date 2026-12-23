@@ -104,7 +104,9 @@ public enum StreakEvents {
             out.append(StreakEvent(kind: kind, day: DayKey.of(day, calendar: calendar), streak: streak ?? state.streak, jolly: state.jolly))
         }
         for day in state.jollyEarnedDays { add(.jollyEarned, day, streak: state.streakAtJolly[day]) }
-        for (day, status) in state.statuses where status == .saved { add(.jollyUsed, day, streak: state.streakAtJolly[day]) }
+        // a missed day after it and the streak was lost all the same: that Jolly saved nothing, no card and no notification
+        let lost = state.statuses.filter { $0.value == .missed }.keys.max() ?? .distantPast
+        for (day, status) in state.statuses where status == .saved && day > lost { add(.jollyUsed, day, streak: state.streakAtJolly[day]) }
         if state.todayReached { add(.goalReached, now) }
         return out.sorted { ($0.day, $0.kind.rawValue) < ($1.day, $1.kind.rawValue) }
     }

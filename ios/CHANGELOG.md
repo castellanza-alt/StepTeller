@@ -22,11 +22,15 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Slo in primo piano, prima parte (T-040, D-061): nel primo avvio il fumetto sta appena sopra la testa di Slo, con la coda
   verso la bocca, e la segue quando cammina o salta; nome, scelte, obiettivo e ora stanno sotto la strada e la scena sale
   quanto serve, anche con la tastiera aperta; la scritta a mano della 4 non copre più la scheda. Prima che la scena sia
-  disegnata resta il mondo della schermata di lancio. In Home la frase della tappa si dice una volta sola. Pronto il posto
-  per l'entrata di Slo (spento finché non arriva la sua scena). Workflow TestFlight: scelta del Mac e tre tentativi.
+  disegnata resta il mondo della schermata di lancio. In Home la frase della tappa si dice una volta sola. Workflow TestFlight: scelta del Mac e tre tentativi.
 - Dal collaudo (T-040): in Home, e nel primo avvio, Slo ferma o il mondo della schermata di lancio restano finché Rive non ha
   disegnato davvero un fotogramma (alla prima apertura Slo poteva sparire per quasi un secondo); «Un giretto prima di
   cena?» solo fino alle 20; due tocchi vicini su «Salta» valgono uno.
+- L'entrata di Slo (T-040, D2): al primo avvio della 2.0 spunta dal basso in primo piano e indietreggia fino alla strada, una volta
+  sola, per chi installa, per chi aggiorna e per chi aveva già finito l'introduzione su una build precedente della 2.0 (percorso di chi
+  aggiorna, dati invariati); un tocco la chiude; con «Riduci movimento» non c'è. Le sue immagini si liberano alla fine. Il fumetto
+  segue la testa; bottone alla stessa altezza in tutte le schermate, tranne quella con «No, grazie». Dopo mezzanotte Slo non dice più
+  «Domani strada nuova».
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

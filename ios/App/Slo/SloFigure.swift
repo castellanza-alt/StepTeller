@@ -93,17 +93,18 @@ final class SloFigure: UIView {
     }
 
     /// The animated Slo takes the picture's place once she has really been drawn, in the same pose. Rive draws on another
-    /// thread and on a busy phone its first frame may come seconds later; if it never comes, the picture stays.
+    /// thread and on a busy phone its first frame may come seconds later; if the engine never answers, the picture stays.
     private func swapIfReady() {
         guard let stage, let inputs, !swapping, !paused else { return }
         swapping = true
         // the road does not wait for ever: she goes on as a picture
         Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
         Task { [weak self] in
-            await stage.firstFrame(inputs, asking: NumberProperty(path: "luce")) { self?.paused == false }
+            let ready = await stage.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "luce")) }) { self?.paused == false }
             try? await Task.sleep(for: .seconds(Self.blend + 0.1))
             guard let self else { return }
-            if self.paused { self.swapping = false; return }        // covered meanwhile: at the next time
+            // covered meanwhile: again, now or at the next time
+            if self.paused || !ready { self.swapping = false; self.swapIfReady(); return }
             stage.alpha = 1                    // together: one frame with both would show double outlines
             self.still.isHidden = true
             self.shown = true
@@ -144,16 +145,19 @@ final class SloFigure: UIView {
 
 extension RiveUIView {
     /// Waits until Rive has really drawn something: it draws on another thread, and on a busy phone the first frame may come
-    /// seconds later. Ends early when `going` says no.
-    func firstFrame(_ inputs: ViewModelInstance, asking property: NumberProperty, while going: () -> Bool) async {
+    /// seconds later. False if it ends early because `going` says no. `ask`: any question to the engine; after `limit` answers it is taken as drawn.
+    @discardableResult
+    func firstFrame(answers limit: Int = 75, asking ask: () async throws -> Void, while going: () -> Bool) async -> Bool {
         var answers = 0
-        while going(), !Task.isCancelled, !isDrawn {
+        while going(), !Task.isCancelled {
+            if isDrawn { return true }
             try? await Task.sleep(for: .milliseconds(40))
             // the engine has a surface and has answered for 3 s and more: it does draw, the pixels cannot be read
-            guard let surface, surface.drawableSize.width > 0, (try? await inputs.value(of: property)) != nil else { continue }
+            guard let surface, surface.drawableSize.width > 0, (try? await ask()) != nil else { continue }
             answers += 1
-            if answers > 75 { return }
+            if answers > limit { return true }
         }
+        return false
     }
 
     private var surface: MTKView? { subviews.lazy.compactMap { $0 as? MTKView }.first }

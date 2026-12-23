@@ -68,6 +68,12 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(line(day(6_000, at: 15), 1), "Si cammina bene, oggi. Ancora 1.500 passi e siamo al ponte.")
         XCTAssertEqual(line(day(3_800, at: 11), 2), "Circa 12 minuti e arriviamo alla fontana.")
         XCTAssertEqual(line(day(7_499, at: 15), 0), "Lo vedo! 1 passo e ci siamo.")
+        // after midnight the new day has begun: nothing about tomorrow
+        XCTAssertEqual(SloVoice.lines(day(0, at: 0), name: nil, address: .neutral), ["Strada nuova, oggi. Quando vuoi, io ci sono."])
+        XCTAssertEqual(SloVoice.lines(day(10_000, at: 5), name: nil, address: .neutral), ["Ci siamo! Da qui in poi è tutto regalo."])
+        XCTAssertEqual(line(day(3_000, at: 23), 0), "Io dormo qui. Domani strada nuova.")
+        XCTAssertEqual(line(day(3_000, at: 23), 1), "Buonanotte, Marta. A domani.")
+        XCTAssertNil(SloVoice.refreshed("night.1", day(0, at: 1), name: nil, address: .neutral))
         XCTAssertEqual(line(day(5_000, at: 15), 0), "La fontana! Siamo a metà strada.")
         XCTAssertEqual(line(day(2_700, at: 15, goal: 3_900), 0), "La fontana! Due terzi: manca solo la bandierina.")
         XCTAssertEqual(line(day(10_000, at: 15), 0), "Bandierina presa! Sei stata brava, Marta.")

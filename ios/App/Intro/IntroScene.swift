@@ -9,18 +9,9 @@ import SwiftUI
 @Observable
 final class IntroScene {
     static let name = "PrimoAvvio"
-    /// How long each screen's animation lasts, in seconds; after that it waits.
-    static let durations: [Int: Double] = [0: 12.6, 1: 8.65, 2: 4.15, 3: 7.7, 4: 4.4, 5: 5.2, 6: 5.2, 7: 4.4]
-    /// How long Slo's entrance in close-up lasts, at the start of the first screen, in seconds. nil: this file has none (it
-    /// comes with the Designer's scene, T-040).
-    static var entrance: Double? {
-        #if DEBUG
-        // `-stepteller.debugEntrance 3`: tries the place of the entrance on the scene of now.
-        let seconds = UserDefaults.standard.double(forKey: "stepteller.debugEntrance")
-        if seconds > 0 { return seconds }
-        #endif
-        return nil
-    }
+    /// Slo's entrance in close-up (T-040 D2), before the first screen: this scene stays empty while `slo-entrata.riv` plays over
+    /// it. From 3.77 s to the end the same Slo is in both, in the same pose: the one above can go.
+    static let entrance = 4.0, swap = 3.87
     /// At the end of its animation a screen blends into its waiting loop for 0.3 s and an «avanti» in the blend is lost
     /// (T-038): the command waits for it to be over.
     private static let blend = -0.2...0.6
@@ -30,11 +21,18 @@ final class IntroScene {
     private(set) var view: RiveUIView?
     private(set) var failed = false
     private(set) var stopped = false
+    /// Slo's entrance, on a transparent ground: its images take 40 MB and go away with it.
+    private(set) var closeUp: RiveUIView?
+    /// Both scenes are still until both are ready, so that they leave together.
+    private(set) var waiting = false
+    /// The scene has drawn: from here on it can be shown.
+    private(set) var seen = false
     @ObservationIgnored var calm = false
     @ObservationIgnored var existing = false
     @ObservationIgnored var night = false
     @ObservationIgnored private var file: File?
     @ObservationIgnored private var inputs: ViewModelInstance?
+    @ObservationIgnored private var closeInputs: ViewModelInstance?
     @ObservationIgnored private var stop: Task<Void, Never>?
     @ObservationIgnored private var screen = 1
     @ObservationIgnored private var began = 0.0
@@ -42,16 +40,33 @@ final class IntroScene {
     @ObservationIgnored private var turn = 0
     @ObservationIgnored private var noData = false
 
-    func start(from first: Int) async {
+    /// How long the animation of a screen lasts; after that it waits.
+    private var duration: Double { FaceTrack.of(screen, existing: existing)?.duration ?? 5 }
+    /// Seconds from the start of the screen.
+    var elapsed: Double { (left ?? CACurrentMediaTime()) - began }
+    /// The app is covered or away: the scene is still, and so is its time.
+    @ObservationIgnored private var left: Double?
+    func hold(_ still: Bool) {
+        let now = CACurrentMediaTime()
+        if still { left = left ?? now } else if let from = left { began += now - max(from, min(began, now)); left = nil }
+    }
+
+    /// `entrance`: the first screen waits for Slo to come in; false in return if she cannot.
+    @discardableResult
+    func start(from first: Int, entrance: Bool = false) async -> Bool {
+        var enters = false
+        turn += 1
+        let mine = turn
+        if !entrance { dropCloseUp() }
         do {
             if file == nil {
-                guard let url = Bundle.main.url(forResource: "primo-avvio", withExtension: "riv") else { failed = true; return }
+                guard let url = Bundle.main.url(forResource: "primo-avvio", withExtension: "riv") else { failed = true; return false }
                 let worker = try await Worker()
                 file = try await File(source: .data(Data(contentsOf: url)), worker: worker)
             }
-            guard let file else { return }
-            turn += 1
-            let mine = turn
+            guard let file else { return false }
+            let near = entrance ? await loadCloseUp() : nil
+            enters = near != nil
             let board = try await file.createArtboard(Self.name)
             let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
             model.setValue(of: BoolProperty(path: "gia_utente"), to: existing)
@@ -59,10 +74,16 @@ final class IntroScene {
             model.setValue(of: BoolProperty(path: "notte"), to: night)
             model.setValue(of: BoolProperty(path: "senza_dati"), to: noData)
             model.setValue(of: BoolProperty(path: "interfaccia"), to: false)
+            model.setValue(of: BoolProperty(path: "entrata"), to: enters)
             let machine = try await board.createStateMachine(Self.name, binding: model)
             let new = try await Rive(file: file, artboard: board, stateMachine: machine, fit: .cover(alignment: .center))
-            guard mine == turn, !Task.isCancelled else { return }
+            guard mine == turn, !Task.isCancelled else { return false }
+            // the light may have changed while it loaded
+            for model in [model, near?.inputs].compactMap({ $0 }) { model.setValue(of: BoolProperty(path: "notte"), to: night) }
             inputs = model
+            closeUp = near?.view
+            closeInputs = near?.inputs
+            waiting = enters
             screen = first
             began = CACurrentMediaTime()
             rive = new
@@ -75,31 +96,84 @@ final class IntroScene {
         } catch {
             Self.log.error("primo-avvio.riv: \(error.localizedDescription)")
             failed = rive == nil
+            enters = false
+        }
+        return enters
+    }
+
+    private func loadCloseUp() async -> (view: RiveUIView, inputs: ViewModelInstance)? {
+        guard let url = Bundle.main.url(forResource: "slo-entrata", withExtension: "riv") else { return nil }
+        do {
+            // everything of hers is held by her view only
+            let file = try await File(source: .data(Data(contentsOf: url)), worker: Worker())
+            let board = try await file.createArtboard("Entrata")
+            let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
+            model.setValue(of: BoolProperty(path: "notte"), to: night)
+            let machine = try await board.createStateMachine("Entrata", binding: model)
+            let view = RiveUIView(rive: try await Rive(file: file, artboard: board, stateMachine: machine, fit: .cover(alignment: .center)))
+            view.isOpaque = false
+            view.backgroundColor = .clear
+            view.frameRate = .fps(60)
+            view.isPaused = true
+            return (view, model)
+        } catch {
+            Self.log.error("slo-entrata.riv: \(error.localizedDescription)")
+            return nil
         }
     }
 
-    /// Waits for the first frame, 15 s at most: before it there is nobody to speak. Her times count from there.
+    func dropCloseUp() {
+        closeUp = nil
+        closeInputs = nil
+    }
+
+    /// Waits for the first frame, 15 s at most: before it there is nobody to speak.
     func drawn() async {
-        guard let inputs, let view else { return }
+        guard let inputs, let view else { if failed { seen = true }; return }
+        defer { seen = true }
         let end = CACurrentMediaTime() + 15
-        await view.firstFrame(inputs, asking: NumberProperty(path: "schermata")) { CACurrentMediaTime() < end }
+        await view.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "schermata")) }) { CACurrentMediaTime() < end }
+        // the close-up starts with nobody in it: no pixels to look for, the engine's answers are enough
+        if let closeUp, let closeInputs {
+            await closeUp.firstFrame(answers: 5, asking: { _ = try await closeInputs.value(of: BoolProperty(path: "notte")) }) { CACurrentMediaTime() < end }
+        }
+    }
+
+    /// Her time starts here, for both scenes together.
+    func go() {
+        waiting = false
         began = CACurrentMediaTime()
     }
 
-    /// A touch during the entrance: the scene goes straight to its end.
+    /// A touch during the entrance: Slo is in her place at once, on the same screen.
     func endEntrance() {
-        guard let entrance = Self.entrance, let machine = rive?.stateMachine else { return }
-        let left = entrance - (CACurrentMediaTime() - began)
-        guard left > 0 else { return }
-        for _ in 0..<Int((left * 30).rounded(.up)) { machine.advance(by: 1 / 30) }
-        began -= left
+        // almost over: it ends by itself, and an «avanti» now could count for the next screen
+        guard elapsed < Self.swap else { entranceEnded(); return }
+        inputs?.fire(trigger: TriggerProperty(path: "avanti"))
+        began = CACurrentMediaTime()
+        guard let going = closeUp else { return }
+        UIView.animate(withDuration: 0.15) { going.alpha = 0 } completion: { _ in
+            Task { @MainActor in if self.closeUp === going { self.dropCloseUp() } }
+        }
+    }
+
+    /// The entrance came to its end: the first screen's own time starts.
+    func entranceEnded() {
+        dropCloseUp()
+        began += Self.entrance
+    }
+
+    /// Touched in its last instants: until the scene is out of the entrance an «avanti» would only end that.
+    private func entranceOver() async {
+        if elapsed < 0 { try? await Task.sleep(for: .seconds(0.1 - elapsed)) }
     }
 
     /// To the next screen of the path.
     func advance(to next: Int) async {
         guard let inputs else { return }
         if calm { await start(from: next); return }
-        let elapsed = CACurrentMediaTime() - began - (Self.durations[screen] ?? 0)
+        await entranceOver()
+        let elapsed = self.elapsed - duration
         if Self.blend.contains(elapsed) {
             try? await Task.sleep(for: .seconds(Self.blend.upperBound - elapsed))
             guard !Task.isCancelled, self.inputs === inputs else { return }
@@ -112,7 +186,8 @@ final class IntroScene {
     /// The last screen: at the touch Slo runs off the road, and the screen is free after 1.45 s.
     func leave() async {
         guard let inputs, !calm else { return }
-        let elapsed = CACurrentMediaTime() - began - (Self.durations[screen] ?? 0)
+        await entranceOver()
+        let elapsed = self.elapsed - duration
         if Self.blend.contains(elapsed) { try? await Task.sleep(for: .seconds(Self.blend.upperBound - elapsed)) }
         inputs.fire(trigger: TriggerProperty(path: "avanti"))
         try? await Task.sleep(for: .seconds(1.45))
@@ -125,6 +200,7 @@ final class IntroScene {
     func set(night: Bool) {
         guard night != self.night else { return }
         self.night = night
+        closeInputs?.setValue(of: BoolProperty(path: "notte"), to: night)
         if calm { Task { await start(from: screen) } } else { inputs?.setValue(of: BoolProperty(path: "notte"), to: night) }
     }
     func set(noData: Bool) {
@@ -137,7 +213,7 @@ final class IntroScene {
         stop?.cancel()
         stopped = false
         guard calm, let machine = rive?.stateMachine else { return }
-        for _ in 0..<Int(((Self.durations[screen] ?? 5) + 0.4) * 10) { machine.advance(by: 0.1) }
+        for _ in 0..<Int((duration + 0.4) * 10) { machine.advance(by: 0.1) }
         stop = Task {
             try? await Task.sleep(for: .milliseconds(300))
             if !Task.isCancelled { stopped = true }

@@ -107,10 +107,51 @@ frase della tappa. Test del nucleo, Debug, Release, Release per dispositivo senz
 a metà, scena che non si carica, VoiceOver nell'entrata, bottoni vicini al bordo con lo zoom dello schermo, scena che scendeva un attimo
 tra due schermate, frase della tappa persa se interrotta, cambio di giorno con l'app aperta.
 
-**Da decidere (Director):** chi ha già finito l'introduzione sulla 1.261.1 (William compreso) non la rivede, quindi non vedrebbe
-l'entrata: la vede chi aggiorna dalla 1.3 o reinstalla.
+**Deciso dal Director il 23/12:** chi ha già finito l'introduzione sulla 1.261.1 vede l'entrata una volta (seconda parte, qui sotto).
 
 **Dopo la revisione** sono arrivate le aggiunte qui sopra: provate, non riviste da un altro agente.
 
 **Limiti:** su SE con il testo più grande le schede coprono i piedi di Slo, mai il volto. Non provato: iPhone vero, zoom dello schermo,
 aggiornamento dalla 1.3 e dalla 1.261.1 (previsto con D2). Bottoni nuovi non costruiti: li sceglie William.
+
+### Developer, 23/12/2026 — seconda parte (entrata, D2 `69373e9`), stesso ramo
+Sostituisce, della prima parte: l'entrata «spenta» e il `primo-avvio.riv` rigenerato da me.
+
+**Fatto**
+- `slo-entrata.riv` sopra `primo-avvio.riv` (il `primo-avvio-app.riv` del Designer), file identici alla consegna. Partono insieme, quando
+  hanno disegnato tutti e due e l'app è davvero davanti; a 3,87 s il primo piano si toglie. Un tocco, «Salta» o VoiceOver acceso durante
+  l'entrata: via in 0,15 s e un solo `avanti`; «Salta» chiude solo l'entrata, la schermata dopo resta da leggere.
+- Il fumetto segue la testa con `volto.json` (sale solo in 0, 2 e 7; nella 6 per la gioia dell'obiettivo). I due annunci della 0 stanno al
+  posto del fumetto, senza coda. Nota e freccia della 3 con le misure nuove. Se l'app viene coperta, si ferma anche il tempo del fumetto.
+- **Chi ha già finito l'introduzione (1.261.1):** se manca `stepteller.slo.entered` si riapre 0, 1, 2, 3, 7 con l'entrata davanti, nome e
+  genere già compilati, «Salta» disponibile; poi mai più. La chiave si scrive alla fine dell'entrata, quindi anche uscendo a metà il
+  percorso non torna; si scrive anche se la scena non si carica. Con «Riduci movimento»: chiave segnata e subito Home.
+- **Dopo mezzanotte** (fino a mezzogiorno, se la scena è notte) Slo dice «Strada nuova, oggi. Quando vuoi, io ci sono.»; a obiettivo già
+  raggiunto «Ci siamo! Da qui in poi è tutto regalo.». Frasi che esistevano già, con test.
+- **Bottone alla stessa altezza** in 0, 2, 3, 4, 5 e 7. D1 non dà un motivo funzionale per tenerlo più alto nella 0 e nella 7 (solo
+  «piantato nel prato, appena sotto la strada»). Eccezione: nella 6 sta 32 punti più su, perché sotto c'è «No, grazie». La 1 non ha bottone.
+- Bottoni nuovi non costruiti: lo stile si cambia in un punto solo, `GlossStyle` in `App/Slo/SloComponents.swift`.
+
+**Provato sul Simulatore**
+- Aggiornamento dalla 1.261.1 (iPhone, coi bottoni) e dalla 1.3 (SE, con «Salta»), fino alla Home, chiavi salvate confrontate prima e
+  dopo: obiettivo, storico, inizio serie, Jolly, ora e scelta del promemoria, velocità, unità, nome e genere identici. Nuove solo
+  `slo.entered` e, dalla 1.3, `slo.met` e `slo.oldVoiceRetired`. Nella copia per il widget `reminderOn` passa da no a sì: si allinea
+  alla scelta già salvata. Nel percorso nessun permesso chiesto. Il foglio di Salute compare in Home solo perché nel Simulatore non era mai stato concesso.
+- Installazione nuova su iPhone e Pro Max (notte); tutte le schermate su iPhone, SE e Pro Max, giorno e notte; tocco e doppio tocco su
+  «Salta» durante l'entrata; uscita e ritorno a metà entrata e a metà della camminata della 3; «Riduci movimento» (nuovo e già finito).
+- **Tastiera nella 1**, guardata a schermo su iPhone e SE: la scena la alza solo l'app; fumetto, volto e campo tutti visibili.
+- **Memoria** (processo grafico del Simulatore, installazione nuova): prima 172-183 MB; durante l'entrata 351 al massimo; circa 3 s dopo la
+  fine 222 e ferma. Senza entrata, stesso punto: 216. Le immagini si liberano. L'app da sola resta sui 41 MB.
+- 166 test, Debug, Release, Release per dispositivo senza firma, `registro.py`.
+
+**Revisione indipendente** (sola lettura, anche sulle aggiunte della prima parte): 9 rilievi, nessun blocco. Corretti: primo piano che poteva
+restare se si accendeva «Riduci movimento» durante il caricamento; in Home, scambio troppo presto se l'app veniva coperta un attimo;
+`avanti` perso negli ultimi 0,13 s dell'entrata; luce cambiata durante il caricamento; fumetto fuori tempo dopo un'interruzione; VoiceOver
+acceso durante l'entrata; percorso ripetuto se la scena non si carica. Le correzioni sono provate, non riviste da un altro agente; quelle
+che dipendono da tempi rari (le prime quattro) e VoiceOver sono verificate solo leggendo il codice.
+
+**Da sapere**
+- Con **VoiceOver** acceso all'avvio, chi ha già finito l'introduzione va in Home come con «Riduci movimento» (scelta mia: l'entrata è solo da vedere).
+- Nel Simulatore l'entrata parte 2,5-3 s dopo l'apertura (avvio di Rive); intanto si vede il mondo vuoto. Da misurare su iPhone vero.
+- Non provato: iPhone vero, Zoom schermo.
+- Video e schermate: `/Volumes/SSD/Temp/NEAT/t040/app/` (`T-040-entrata-app-*.mp4`, `T-040-schermate*.png`).

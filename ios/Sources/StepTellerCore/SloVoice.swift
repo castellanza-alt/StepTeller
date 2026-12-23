@@ -123,6 +123,8 @@ public enum SloVoice {
         return SloLine(id: "\(key).\(i)", marked: all[i])
     }
 
+    private static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono.", gift = "Ci siamo! Da qui in poi è tutto regalo."
+
     static func lines(_ d: SloDay, name: String?, address: Address) -> [String] {
         let next = d.road.next(steps: d.steps)
         let place = next?.place ?? .flag
@@ -136,7 +138,7 @@ public enum SloVoice {
             return ["Non riesco a vedere i tuoi passi."]
         case .morning:
             return [t("Buongiorno, {nome}! La prima tappa è \(place.italian), a \(n) \(steps(toNext))."),
-                    "Strada nuova, oggi. Quando vuoi, io ci sono.",
+                    newRoad,
                     "Mi sono appena stiracchiata. Andiamo a vedere \(place.italian)?"]
         case .towards:
             return ["\(place.italianCapitalized): \(missing(toNext)) \(n) \(steps(toNext)).",
@@ -170,6 +172,8 @@ public enum SloVoice {
             }
             return [here, "Io mi siedo un po'. Se ti va, facciamo ancora due passi."]
         case .night:
+            // after midnight the new day has begun: nothing about tomorrow
+            if d.minuteOfDay < 12 * 60 { return [d.steps >= d.goal ? gift : newRoad] }
             return ["Io dormo qui. Domani strada nuova.", t("Buonanotte, {nome}. A domani.")]
         case .done:
             let taken = switch address {
@@ -177,7 +181,7 @@ public enum SloVoice {
             case .masculine: "*Bandierina presa!* Sei stato bravo, {nome}."
             case .neutral: "*Bandierina presa!* Che giornata, {nome}."
             }
-            return [t(taken), "Ci siamo! Da qui in poi è tutto regalo."]
+            return [t(taken), gift]
         case .beyond:
             return ["\(red(d.steps - d.goal)) passi in più della bandierina. Io ti seguo!"]
         case .riskWithJolly:

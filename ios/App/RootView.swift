@@ -24,6 +24,8 @@ struct RootView: View {
     @AppStorage(Onboarding.doneKey) private var onboardingDone = false
     @AppStorage(Onboarding.sloKey) private var sloMet = false
     @State private var replaying = false
+    /// The introduction was done before Slo had an entrance: once more, once only. Decided at launch.
+    @State private var meetingAgain = false
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
@@ -51,6 +53,7 @@ struct RootView: View {
         #endif
         _page = State(initialValue: first)
         _replaying = State(initialValue: path != nil)
+        _meetingAgain = State(initialValue: !skip && path == nil && Onboarding.meetsAgain())
         skipIntro = skip
         debugPath = path
         debugScreen = screen
@@ -60,7 +63,7 @@ struct RootView: View {
         if replaying { return debugPath ?? .replay }
         if skipIntro { return nil }
         if !onboardingDone { return .new }
-        return sloMet ? nil : .existing
+        return sloMet && !meetingAgain ? nil : .existing
     }
     private var showsIntro: Bool { introPath != nil }
     private var themeMode: ThemeMode { ThemeMode(rawValue: themeModeRaw) ?? .system }
@@ -173,7 +176,10 @@ struct RootView: View {
                 onboardingDone = true
                 sloMet = true
                 replaying = false
+                meetingAgain = false
             }
+            // also when she could not come in: the introduction is not shown again for this
+            UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
             activeSince = Date()
             leavingIntro = false
             OldVoice.retireIcon()

@@ -78,3 +78,8 @@ tocca il monte, lanterna non coperta da Slo. Non provati: movimento su tutta la 
 14 immagini del Designer (0885708, `t041/m4/`), viste e mandate a William: pulsante unico a targa, festa e tre carte dei Jolly, Storico, Impostazioni, primo avvio,
 widget. Deciso: 30 fondali per i widget (circa 2,1 MB) vanno bene; nel widget piccolo la parola «passi» può mancare. **William, 23/12: «Va bene»** (D-065):
 stile per tutta l'app e pulsante a targa al posto del guscio. Ora la specifica, poi il Developer. Niente di tutto questo entra nella build di prova con la Home.
+
+### Director, 23/12/2026: M4, specifica completa
+Pezzi 3–6 del Designer (39296d3, `t041/m4/consegna/`) visti e buoni. Deciso: la nota a mano «poi te lo chiede l'iPhone» della schermata di Salute si toglie; ordine
+delle feste usato, regalo, camminata, bandierina, Jolly guadagnato oggi. Pezzi 1 e 2 costruiti (PR #71, 3b9860c), pezzi 3–6 al Developer. Da vedere a schermo quando
+il QA libera il simulatore. Una build con M4 chiede un altro sì di William.

@@ -1,6 +1,6 @@
 # T-044 · La Home in stile stampa, primo giro
 
-Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha visto il video della P2: «Troppo estremo. Troppi colori e pochi dettagli». Del passo di Slo non ha detto niente: resta. Ora sceglie fra i quattro fermi R1–R4, con meno colori e più dettagli.**
+Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha visto il video della P2: «Troppo estremo. Troppi colori e pochi dettagli». Il passo di Slo resta («è un ottimo lavoro»). Fra i quattro fermi R1–R4 ha scelto la R3. Ora guarda il video della R3 col mondo continuo.**
 
 In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-…png` … `stile-09-…png`, `A-home-giorno.png` (1179 × 2556), `T-044-tre-intensita.jpg`.
 `T-044-tavola.jpg` è la tavola con cui William ha scelto (oggi, A, B, C): lì la A pende ancora di 3°. I nove fatti prima sulla B stanno in `giro/composizione-B/`. Il video si fa dopo la scelta.
@@ -14,6 +14,44 @@ In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-�
 ## Correzione di William (D-067), applicata
 La strada in basso va dal letto al traguardo a scacchi. In mezzo solo la parte fatta, la testa di Slo e tre tacche ai quarti: niente casa, treno, ponte, tempio, stelle o impronte.
 La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto a «22 GIORNI».
+
+## La R3 scelta: mondo continuo, video, notte
+`/Volumes/SSD/Temp/NEAT/t044/r3/`: `1-striscia.jpg` (la strada intera e dieci punti della giornata), `2-video.mp4` (9 s, 60 fps, 1178 × 2556), `3-notte.png`, `4-giorno.png`.
+
+**Il mondo non si interrompe più.** La strada vicina è un anello di 2.400 punti, sei schermi: casa, staccionata, casetta, casa sul fiume, ponte, lanterna, tempio, bosco, muretto, giardino dell'acero, poi si richiude sulla casa. Fra un pezzo e l'altro bosco, cespugli, pietre e staccionate ritagliati dagli stessi disegni dell'app. Nella giornata si va dalla casa (0 passi) al giardino (obiettivo): 1.890 punti. Provata a 0, 950, 1.900, 2.850, 3.800, 4.700, 5.600, 6.500, 7.500 e 8.480 passi: nessun buco.
+- Il viadotto è una mattonella di 154 punti, tutta a forme: non ha capi.
+- Le colline sono una mattonella di 624 punti che si chiude su sé stessa. La copia allo specchio di prima faceva macchie simmetriche che parevano maschere.
+
+**I quattro difetti del Director**
+1. Chiome: tre toni a gruppi di foglie, luce in alto e ombra in basso, bordo frastagliato.
+2. Macchia azzurra sulla neve: tolta; sotto c'è una cresta bassa a più punte.
+3. Dietro la nuca: solo colline e bosco lungo tutto il video. Più avanti nella giornata il paese lontano passa dietro la testa, come ogni cosa che scorre.
+4. Sotto il ponte: torrente con cascatella, schiuma e massi.
+
+**Il video.** Stesso passo di Slo della P2. Cielo a metà velocità (circa 5 punti al secondo, erano 10). Monte grande e in scena per tutto il film; il treno passa e il fumetto ne copre un pezzo.
+
+**Sfarfallio: come si evita.** Ogni immagine è resa a 3 pixel per punto, non si riscala mai e si sposta solo di pixel interi: per quadro colline 1, viadotto 2, strada vicina 3. Misurato fra quadri consecutivi: strada vicina identica al 100%; nel film compresso cambia davvero lo 0,065% dei suoi pixel. **Nell'app va tenuta la stessa regola**, altrimenti i dettagli fini tremolano. Restano da decidere gli schermi a 120 Hz (3 pixel ogni 1/60 di secondo, o velocità diverse) e quelli a 2 pixel per punto (serie di immagini a parte).
+
+**Peso del paesaggio, per una luce: 0,83 MB** in WebP senza perdita (1,87 in PNG). Notte 0,72; le due insieme 1,55.
+
+| Di giorno | Immagini | WebP |
+|---|---|---|
+| Cielo | 1 | 434 KB |
+| Strada vicina | 6 tessere | 311 KB |
+| Colline | 2 tessere | 43 KB |
+| Monte | 1 | 39 KB |
+| Treno | 1 | 4 KB |
+| Viadotto | 1 | 1 KB |
+
+Aperte tutte insieme occupano 62 MB di memoria per una luce; la strada è a tessere, quindi si possono tenere aperte solo quelle in scena.
+
+**La notte.** Gli stessi disegni con un'altra lista di colori (`python mondo_r3.py notte`), sempre sei: blu notte `081420`, blu `1D4265`, luce di luna `6F8DA8`, crema, rosso, arancio. L'arancio è luce accesa (finestre, lanterne) e la pancia di Slo. Luna crema dietro al monte, ferma, senza raggi; onde del cielo in due blu con il filo chiaro.
+
+**Contrasti.** Giorno: numero 14,7, rosso su crema 4,5. Notte: numero 15,8, strada fatta 3,5, monte sul cielo da 3,0 a 5,4. Il crema di Slo sulle chiome in luce fa 2,96: la stacca il contorno scuro, in mezzo.
+
+**Non provato:** app, telefono, Simulatore, notte in movimento, sera. **Dopo il sì al video:** sera, festa, Storico, Impostazioni, primo avvio, widget, Slo di fronte e di tre quarti.
+
+**Sorgenti:** `mondo_r3.py` (tutti i piani, giorno e notte), `r3_striscia.py` (striscia e dieci punti), `sobrio.js` (stili `R3` e `R3N`), `sobrio.py cieli`. Video: `STILE=R3 python pagina.py video film.mp4 3`. Nessun generatore, nessun credito.
 
 ## Giro sobrio: R1–R4
 `/Volumes/SSD/Temp/NEAT/t044/sobrio/`: `T-044-sobrio.jpg` (2 × 3, con lo 04 e la P2 per confronto) e i quattro fermi 1179 × 2556. Stessa Home A, stessa Slo, stessi testi, di giorno.
@@ -29,7 +67,7 @@ La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto 
 
 **Consiglio: R4.** Si legge meglio sul telefono, è tutta a forme (niente immagini del mondo, tranne il cielo) e regge in ogni punto della strada. Se manca il colore, il cielo di R1 si monta su R4 senza toccare altro: sono piani separati.
 
-**Limite di R1, R2 e R3.** Il mondo sono immagini della A, preparate per questa inquadratura. Provate più avanti sulla strada, il viadotto finisce nel vuoto e resta una zona scura quasi vuota: per muoverle servono altri pezzi.
+**Limite di R1, R2 e R3** (per la R3 risolto, vedi sopra). Il mondo sono immagini della A, preparate per questa inquadratura. Provate più avanti sulla strada, il viadotto finisce nel vuoto e resta una zona scura quasi vuota: per muoverle servono altri pezzi.
 
 **Che cosa cambia rispetto alla P2.** Monte di nuovo grande, con canaloni e gole; in R4 il viadotto torna a 344 (era 286). Pannello: carta liscia, onde solo in fondo, numero con due contorni (crema e rosso). Slo ha il passo nuovo; l'ombra sotto al guscio è a retino e quella sotto al mento è sabbia, non più rosa.
 

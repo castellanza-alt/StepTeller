@@ -16,10 +16,10 @@ try {
   const foto = async f => { const r = await cmd("Page.captureScreenshot", { format: f.endsWith("jpg") ? "jpeg" : "png", quality: f.endsWith("jpg") ? 96 : undefined }); writeFileSync(f, Buffer.from(r.data, "base64")); };
   if (a5 == "--video") {
     const n = Math.round(fps * sec), t0 = Date.now(), ff = spawn("/opt/homebrew/bin/ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", fps, "-i", "-", "-vf", "crop=1178:2556:0:0,scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] }), fine = new Promise(r => ff.on("close", r));
-    for (let i = 0; i < n; i++) { await cmd("Runtime.evaluate", { expression: `disegna(${i / fps});new Promise(r=>requestAnimationFrame(()=>r(1)))`, awaitPromise: true }); const q = await cmd("Page.captureScreenshot", { format: "jpeg", quality: 96 }); if (!ff.stdin.write(Buffer.from(q.data, "base64"))) await new Promise(r => ff.stdin.once("drain", r)); if (i % 60 == 0) console.log(i, ((Date.now() - t0) / 1000).toFixed(0) + "s"); }
+    for (let i = 0; i < n; i++) { const e = await cmd("Runtime.evaluate", { expression: `disegna(${i / fps});new Promise(r=>requestAnimationFrame(()=>r(1)))`, awaitPromise: true }); if (e.exceptionDetails) { console.error("quadro " + i, e.exceptionDetails.exception?.description); ok = 0; break; } const q = await cmd("Page.captureScreenshot", { format: "jpeg", quality: 96 }); if (!ff.stdin.write(Buffer.from(q.data, "base64"))) await new Promise(r => ff.stdin.once("drain", r)); if (i % 60 == 0) console.log(i, ((Date.now() - t0) / 1000).toFixed(0) + "s"); }
     ff.stdin.end(); if (await fine) ok = 0;
   }
-  else { if (a5 !== undefined) await cmd("Runtime.evaluate", { expression: `disegna(${a5})` }); await dormi(250); await foto(out); }
+  else { if (a5 !== undefined) { const e = await cmd("Runtime.evaluate", { expression: `disegna(${a5})` }); if (e.exceptionDetails) { console.error(e.exceptionDetails.exception?.description); ok = 0; } } await dormi(250); await foto(out); }
   await cmd("Browser.close"); if (err.length) console.error(err.join("\n"));
 } finally { await dormi(200); c.kill(); }
 process.exit(ok ? 0 : 1);

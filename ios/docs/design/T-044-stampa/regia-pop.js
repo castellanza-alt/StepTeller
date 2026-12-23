@@ -17,6 +17,6 @@ function regia(t) {
   // la bocca parla quando arriva una frase, poi sorride; gli occhi: chiude in 3 quadri, resta 4, apre in 5
   const parla = b => { const v = t - b; return v < 0 || v > 1.5 ? 0 : liscio(v, 0, .12) * (1 - liscio(v, 1.15, 1.5)) * (.55 + .35 * Math.sin(v * 15)); }; q.bocca = Math.max(parla(.5), parla(META + .05), parla(DOPO + .05));
   q.chiuso = Math.max(...[105, 273, 438, 459].map(b => { const v = t * 60 - b, a = Math.floor(v), K = [0, .15, .42, 1, 1, 1, 1, .42, .26, .14, .05, 0]; return a < 0 || a > 10 ? 0 : lerp(K[a], K[a + 1], v - a); }));
-  q.treno = -236 + (t - 3.1) * 140; return q;
+  q.mondo = Math.round(t * 60) - DUR * 60 + 1; q.treno = -236 + (t - 3.1) * 140; return q;
 }
 window.regia = regia;

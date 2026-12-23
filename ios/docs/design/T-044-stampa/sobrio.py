@@ -84,17 +84,18 @@ CIELI = {
 }
 
 
-def cielo(pal, linea):
+def cielo(pal, linea, ink=NOTTE, cima=CREMA):
     """Le stesse onde dello 04 (stessa mattonella di due schermi), coi colori del giro sobrio e il contorno un po' piu' fine."""
     G = 2 * W; y, x = np.mgrid[0:1980, 0:G].astype(np.float32); b = passa(x, W, G); b = b * b * (3 - 2 * b)
     f = onde(1980, G, passo=64) * (1 - b) + onde(1980, G, x0=-G, passo=64) * b; k = np.floor(f); r = f - k; k = k.astype(int) % len(pal); e = np.minimum(r, 1 - r); o = lambda x: 26 * np.sin(x / 130 + .6) + 10 * np.sin(x / 47); u = y + o(x) * (1 - b) + o(x - G) * b
-    C = np.stack([X(q) for q in pal])[k]; C = mix(C, X(NOTTE), passa(-e, -linea - .012, -linea + .012)); C = mix(C, X(NOTTE), passa(-u, -213, -211)); return np.clip(mix(C, X(CREMA), passa(-u, -205, -203)), 0, 1)
+    C = np.stack([X(q) for q in pal])[k]; C = mix(C, X(ink), passa(-e, -linea - .012, -linea + .012)); C = mix(C, X(ink), passa(-u, -213, -211)); return np.clip(mix(C, X(cima), passa(-u, -205, -203)), 0, 1)
 
 
 if __name__ == "__main__":
     if "forme" in sys.argv: monte_forme()
     if "cieli" in sys.argv:
         os.makedirs(OUT + "sobrio", exist_ok=True)
+        n_, m_, l_ = "081420", "1D4265", "6F8DA8"; cv2.imwrite(OUT + "sobrio/cielo-R3N.png", (cielo((m_, n_, n_, m_, n_, m_, n_, n_), .036, l_, n_)[..., ::-1] * 255 + .5).astype(np.uint8))      # la R3 di notte: due blu e il filo della luna
         for q, (pal, l) in CIELI.items(): cv2.imwrite(OUT + "sobrio/cielo-%s.png" % q, (cielo(pal, l)[..., ::-1] * 255 + .5).astype(np.uint8))
     solo = [a[5:].split(",") for a in sys.argv[1:] if a.startswith("solo=")]
     for v in [a for a in sys.argv[1:] if "=" not in a and a in TAV]:

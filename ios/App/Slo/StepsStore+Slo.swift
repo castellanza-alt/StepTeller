@@ -32,8 +32,7 @@ extension StepsStore {
     func isSloAsleep(now: Date = AppClock.now()) -> Bool {
         guard !lacksData else { return false }          // she is asking for something: awake at any hour
         let t = Calendar.current.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
-        // with the flag taken she goes to bed as it gets dark
-        return SloDay.isNight(minuteOfDay: m) || (plan.isDone && m >= 20 * 60 + 30)
+        return SloDay.sleeps(minuteOfDay: m, done: plan.isDone)
     }
 
     private func dayNumber(_ now: Date) -> Int { Int(Calendar.current.startOfDay(for: now).timeIntervalSinceReferenceDate / 86_400) }
@@ -55,8 +54,9 @@ extension StepsStore {
         sloLine = line
     }
 
-    /// A tap on Slo: her line stays 6 s, then the one of the situation comes back.
+    /// A tap on Slo: her line stays 6 s, then the one of the situation comes back. Asleep she keeps to her night words.
     func touchSlo() {
+        guard !isSloAsleep() else { return }
         let until = Date().addingTimeInterval(6)
         touchLineUntil = until
         sloLine = SloVoice.touched(day: Int.random(in: 0..<600), avoiding: sloLine?.id)
@@ -83,9 +83,9 @@ extension StepsStore {
     }
 
     /// The Home comes on screen: what she had walked at the last opening is «before».
-    func openedHome() {
+    func openedHome(keepingStop: Bool = false) {
         dropYesterday()
-        stepsBefore = walkedSteps
+        if !keepingStop || stepsBefore == nil { stepsBefore = walkedSteps }
     }
 }
 

@@ -57,10 +57,12 @@ public enum ReminderPlanner {
         return nil
     }
 
+    public static let notificationPrefix = "stepteller.reminder."
+
     /// Identifier of the notification of a day: `stepteller.reminder.2026-10-08` (app and widget use the same).
     public static func identifier(for day: Date, calendar: Calendar) -> String {
         let parts = calendar.dateComponents([.year, .month, .day], from: day)
-        return String(format: "stepteller.reminder.%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+        return notificationPrefix + String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 
     /// Next time the reminder fires: today if still ahead, otherwise tomorrow.

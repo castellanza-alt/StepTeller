@@ -237,6 +237,7 @@ final class StepsStore {
         fresh.setHealthAvailable(state.healthAvailable)
         if let known = SharedStore.cachedStepsToday(now: now, calendar: controller.calendar) { fresh.seed(cachedSteps: known) }
         seededAt = now
+        stepsBefore = 0                    // a new road: no stop taken yet
         state = fresh
         sloLine = nil
     }
@@ -524,6 +525,17 @@ final class StepsStore {
             } else {
                 await scheduler.cancelAll()
             }
+        }
+        reminderQueue = task
+        await task.value
+    }
+
+    /// What is left of 1.3's notifications (`OldVoice`), in the same queue.
+    func retireOldVoice() async {
+        let previous = reminderQueue
+        let task = Task {
+            await previous?.value
+            await OldVoice.retire()
         }
         reminderQueue = task
         await task.value

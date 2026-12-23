@@ -49,6 +49,14 @@
 			</array>
 		</dict>
 	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Anton-Regular.ttf</string>
+		<string>DelaGothicOne-NEAT.ttf</string>
+		<string>BlackHanSans-NEAT.ttf</string>
+		<string>NotoSansSC-Black-NEAT.ttf</string>
+		<string>NotoSansTC-Black-NEAT.ttf</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>Launch</string>
 	<key>UISupportedInterfaceOrientations</key>

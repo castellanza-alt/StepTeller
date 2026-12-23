@@ -1,3 +1,4 @@
+import MetalKit
 import OSLog
 import RiveRuntime
 import StepTellerCore
@@ -21,7 +22,9 @@ final class SloFigure: UIView {
     private var inputs: ViewModelInstance?
     private var poseTask: Task<Void, Never>?
     private var loading: Task<Void, Never>?
-    private var swapped = false
+    private var swapping = false
+    /// The animated Slo is the one on screen.
+    private var shown = false
     /// Asked while she was loading: done as soon as she is there.
     private var waiting: Gesture?
     /// Still a picture, the animated one is coming (or not: then this ends too).
@@ -53,6 +56,8 @@ final class SloFigure: UIView {
 
     private func load() async {
         await FirstFrame.drawn()            // the engine's start keeps the main thread busy: the picture is on screen first
+        // the road does not wait for ever, whatever the engine does: she goes on as a picture
+        Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
         defer { if stage == nil { loaded() } }
         guard let url = Bundle.main.url(forResource: "slo", withExtension: "riv"), let data = try? Data(contentsOf: url) else { return }
         do {
@@ -68,6 +73,15 @@ final class SloFigure: UIView {
             view.isOpaque = false
             view.backgroundColor = .clear
             view.frameRate = .fps(60)
+            #if DEBUG
+            // `-stepteller.debugLateSlo 3`: no surface to draw on, so Rive's first frame comes that many seconds late.
+            let late = UserDefaults.standard.double(forKey: "stepteller.debugLateSlo")
+            if late > 0 {
+                view.frame = .zero
+                view.autoresizingMask = []
+                Task { [weak self, weak view] in try? await Task.sleep(for: .seconds(late)); if let self { view?.frame = self.bounds } }
+            }
+            #endif
             view.isPaused = paused
             view.alpha = 0.01                  // drawn, not seen, until it is in the pose of the picture
             addSubview(view)
@@ -80,21 +94,26 @@ final class SloFigure: UIView {
         }
     }
 
-    /// The animated Slo takes the picture's place once she has been drawn in the same pose.
+    /// The animated Slo takes the picture's place once she has really been drawn, in the same pose. Rive draws on another
+    /// thread and on a busy phone its first frame may come seconds later; if the engine never answers, the picture stays.
     private func swapIfReady() {
-        guard let stage, !swapped, !paused else { return }
-        swapped = true
+        guard let stage, let inputs, !swapping, !paused else { return }
+        swapping = true
         Task { [weak self] in
+            let ready = await stage.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "luce")) }) { self?.paused == false }
             try? await Task.sleep(for: .seconds(Self.blend + 0.1))
             guard let self else { return }
-            if self.paused { self.swapped = false; return }        // covered meanwhile: at the next time
+            // covered meanwhile: again, now or at the next time
+            if self.paused || !ready { self.swapping = false; self.swapIfReady(); return }
             stage.alpha = 1                    // together: one frame with both would show double outlines
             self.still.isHidden = true
+            self.shown = true
             self.loaded()
         }
     }
 
     private func loaded() {
+        guard isLoading else { return }
         isLoading = false
         if let gesture = waiting { waiting = nil; perform(gesture) }
     }
@@ -112,7 +131,7 @@ final class SloFigure: UIView {
     func perform(_ gesture: Gesture) {
         if calm { return }
         if isLoading { waiting = gesture; return }
-        if let inputs { inputs.fire(trigger: TriggerProperty(path: gesture.rawValue)); return }
+        if shown, let inputs { inputs.fire(trigger: TriggerProperty(path: gesture.rawValue)); return }
         poseTask?.cancel()
         still.image = WorldArt.slo(gesture == .waves ? .waving : gesture == .cheers ? .cheering : .happy, light)
         poseTask = Task { [weak self] in
@@ -120,6 +139,41 @@ final class SloFigure: UIView {
             guard !Task.isCancelled, let self else { return }
             self.poseTask = nil
             self.apply()
+        }
+    }
+}
+
+extension RiveUIView {
+    /// Waits until Rive has really drawn something: it draws on another thread, and on a busy phone the first frame may come
+    /// seconds later. False if it ends early because `going` says no. `ask`: any question to the engine; after `limit` answers it is taken as drawn.
+    @discardableResult
+    func firstFrame(answers limit: Int = 75, asking ask: () async throws -> Void, while going: () -> Bool) async -> Bool {
+        var answers = 0
+        while going(), !Task.isCancelled {
+            if isDrawn { return true }
+            try? await Task.sleep(for: .milliseconds(40))
+            // the engine has a surface and has answered for 3 s and more: it does draw, the pixels cannot be read
+            guard let surface, surface.drawableSize.width > 0, (try? await ask()) != nil else { continue }
+            answers += 1
+            if answers > limit { return true }
+        }
+        return false
+    }
+
+    private var surface: MTKView? { subviews.lazy.compactMap { $0 as? MTKView }.first }
+
+    /// Something is on the surface: its pixels, in small, are not all clear.
+    private var isDrawn: Bool {
+        guard let surface, surface.bounds.width > 0 else { return false }
+        let side = 24
+        var pixels = [UInt8](repeating: 0, count: side * side * 4)
+        return pixels.withUnsafeMutableBytes { bytes in
+            guard let context = CGContext(data: bytes.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+                                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            UIGraphicsPushContext(context)
+            surface.drawHierarchy(in: CGRect(x: 0, y: 0, width: side, height: side), afterScreenUpdates: false)
+            UIGraphicsPopContext()
+            return stride(from: 3, to: bytes.count, by: 4).contains { bytes[$0] > 100 }
         }
     }
 }

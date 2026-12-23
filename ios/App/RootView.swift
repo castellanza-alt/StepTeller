@@ -24,9 +24,17 @@ struct RootView: View {
     @AppStorage(Onboarding.doneKey) private var onboardingDone = false
     @AppStorage(Onboarding.sloKey) private var sloMet = false
     @State private var replaying = false
+    /// The introduction was done before Slo had an entrance: once more, once only. Decided at launch.
+    @State private var meetingAgain = false
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
+    /// The launch screen's blue, until the first frame is drawn: then it fades.
+    @State private var launching = true
+    /// The goal celebration waits for Slo to get to the flag.
+    @State private var partyComing = false
+    /// The blue is gone: Slo may go.
+    @State private var launched = false
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
     private let skipIntro: Bool
     private let debugPath: Onboarding.Path?
@@ -51,16 +59,18 @@ struct RootView: View {
         #endif
         _page = State(initialValue: first)
         _replaying = State(initialValue: path != nil)
+        _meetingAgain = State(initialValue: !skip && path == nil && Onboarding.meetsAgain())
         skipIntro = skip
         debugPath = path
         debugScreen = screen
+        if introPath != nil { IntroScene.prepare(entrance: path != .replay && (screen ?? 0) <= 1 && Onboarding.entranceDue) }
     }
 
     private var introPath: Onboarding.Path? {
         if replaying { return debugPath ?? .replay }
         if skipIntro { return nil }
         if !onboardingDone { return .new }
-        return sloMet ? nil : .existing
+        return sloMet && !meetingAgain ? nil : .existing
     }
     private var showsIntro: Bool { introPath != nil }
     private var themeMode: ThemeMode { ThemeMode(rawValue: themeModeRaw) ?? .system }
@@ -83,7 +93,7 @@ struct RootView: View {
                     IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
-                    HomeView(covered: page != nil || party != nil || leavingIntro, party: party, remote: remote,
+                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, remote: remote,
                              onHistory: { show(.history) }, onSettings: { show(.settings) })
                         .accessibilityHidden(page != nil || party != nil)
                     if let party {
@@ -105,10 +115,12 @@ struct RootView: View {
                         .zIndex(2)
                     }
                 }
+                if launching { Color(.launchBackground).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true).transition(.opacity).zIndex(9) }
             }
             .environment(\.slo, palette)
             .animation(.easeInOut(duration: 0.8), value: light)
-            .preferredColorScheme(palette.colorScheme)
+            // the Home has a dark shade behind the clock in every light: white signs
+            .preferredColorScheme(page == nil && introPath == nil ? .dark : palette.colorScheme)
         }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
@@ -116,15 +128,26 @@ struct RootView: View {
         }
         // Health, observation and reminders start only once the introduction is done.
         .task(id: showsIntro) {
-            await OldVoice.retire()
+            // Health does not wait for it: just switched on, iOS may take many seconds to answer
+            Task { await store.retireOldVoice() }
             if !showsIntro { await store.start() }
+            // and its first answer may be an empty list: once more, later
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { await store.retireOldVoice() }
         }
         .onAppear { celebrateIfNeeded() }
+        .task {
+            await FirstFrame.drawn()
+            withAnimation(.easeOut(duration: 0.4)) { launching = false }
+            try? await Task.sleep(for: .seconds(0.45))
+            launched = true
+        }
         .onChange(of: scenePhase) { _, phase in
             Task {
                 if phase == .active { if !showsIntro { await store.becameActive() } }
                 else if phase == .background { await store.becameInactive() }
             }
+            if phase != .inactive { Task { await store.retireOldVoice() } }
             if phase == .active {
                 activeSince = Date()
                 store.dropYesterday()
@@ -173,7 +196,10 @@ struct RootView: View {
                 onboardingDone = true
                 sloMet = true
                 replaying = false
+                meetingAgain = false
             }
+            // also when she could not come in: the introduction is not shown again for this
+            UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
             activeSince = Date()
             leavingIntro = false
             OldVoice.retireIcon()
@@ -204,6 +230,21 @@ extension RootView {
         }
     }
 
+    /// The goal is taken, not celebrated yet, and nothing is in the way.
+    private var partyDue: Bool {
+        // only with a read of today: on wake-up the number may still be yesterday's
+        // live state, not `scenePhase`: this also runs from tasks started earlier
+        guard UIApplication.shared.applicationState == .active, goalParty == nil, page == nil, !showsIntro,
+              store.goal > 0, store.plan.isDone, store.origin == .health,
+              let read = store.lastUpdate, Calendar.current.isDateInToday(read)
+        else { return false }
+        return store.popups.isEmpty && !popupPause && celebratedDay != Self.dayName(Date())
+    }
+    private static func dayName(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
     /// Celebration at the first launch after reaching the day's goal (only with Health steps).
     private func celebrateIfNeeded(afterPopups: Bool = false) {
         let item = PartyItem.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)
@@ -214,27 +255,26 @@ extension RootView {
             return
         }
         #endif
-        // only with a read of today: on wake-up the number may still be yesterday's
-        // live state, not `scenePhase`: this also runs from a task started 0.3 s earlier (`closeParty`)
-        guard UIApplication.shared.applicationState == .active, goalParty == nil, page == nil, !showsIntro,
-              store.goal > 0, store.plan.isDone, store.origin == .health,
-              let read = store.lastUpdate, Calendar.current.isDateInToday(read),
-              store.popups.isEmpty, !popupPause
-        else { return }
+        guard partyDue, !partyComing, let read = store.lastUpdate else { return }
         if !afterPopups {
             // a history reread since the app came up, and the Jolly pop-ups of this reading come first
             guard store.history.eventsReady, let history = store.history.refreshedAt, history >= activeSince,
                   let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
             else { return }
         }
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        let today = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-        guard celebratedDay != today else { return }
-        celebratedDay = today
         // Slo first gets to the flag
+        partyComing = true
         Task {
             try? await Task.sleep(for: .seconds(still ? 0.3 : 1.2))
+            let walks = remote.isWalking
             while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
+            // time for her shout
+            if walks { try? await Task.sleep(for: .seconds(1.2)) }
+            partyComing = false
+            // meanwhile the app may have left, a page or a Jolly card come up: still due, and what ends them asks again
+            guard partyDue else { return }
+            // told only now: with the app closed while she walks, it comes at the next opening
+            celebratedDay = Self.dayName(Date())
             goalPartyDay = Date()
             withAnimation(.easeOut(duration: 0.25)) {
                 goalParty = .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)

@@ -19,6 +19,32 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   di carta e il campo dell'obiettivo sale sopra la tastiera; con il testo molto grande le carte non coprono più Slo; senza
   dati, la strada per il permesso è quella di Impostazioni; schermata 4 e permesso nominano passi, distanza e
   allenamenti; Storico a obiettivo raggiunto; nomi dei giorni per VoiceOver; «No, grazie» leggibile di notte.
+- Slo in primo piano, prima parte (T-040, D-061): nel primo avvio il fumetto sta appena sopra la testa di Slo, con la coda
+  verso la bocca, e la segue quando cammina o salta; nome, scelte, obiettivo e ora stanno sotto la strada e la scena sale
+  quanto serve, anche con la tastiera aperta; la scritta a mano della 4 non copre più la scheda. Prima che la scena sia
+  disegnata resta il mondo della schermata di lancio. In Home la frase della tappa si dice una volta sola. Workflow TestFlight: scelta del Mac e tre tentativi.
+- Dal collaudo (T-040): in Home, e nel primo avvio, Slo ferma o il mondo della schermata di lancio restano finché Rive non ha
+  disegnato davvero un fotogramma (alla prima apertura Slo poteva sparire per quasi un secondo); «Un giretto prima di
+  cena?» solo fino alle 20; due tocchi vicini su «Salta» valgono uno.
+- L'entrata di Slo (T-040, D2): al primo avvio della 2.0 spunta dal basso in primo piano e indietreggia fino alla strada, una volta
+  sola, per chi installa, per chi aggiorna e per chi aveva già finito l'introduzione su una build precedente della 2.0 (percorso di chi
+  aggiorna, dati invariati); un tocco la chiude; con «Riduci movimento» non c'è. Le sue immagini si liberano alla fine. Il fumetto
+  segue la testa; bottone alla stessa altezza in tutte le schermate, tranne quella con «No, grazie». Dopo mezzanotte Slo non dice più
+  «Domani strada nuova».
+- Attesa prima dell'entrata (T-040): si vede già il mondo della scena, vuoto, invece di quello della schermata di lancio, e lo scambio
+  con Rive non si nota; le due scene si preparano insieme, circa un quarto di secondo in meno.
+- Dal secondo collaudo (T-040): le battute della 1.3 ancora programmate si tolgono anche se iOS, appena acceso, risponde in ritardo (per
+  identificativo, senza chiedere la lista; controllo ripetuto per una settimana; ciò che scrive Slo ha un segno e non si tocca); chi
+  lascia l'app prima che Slo spunti ritrova l'entrata intera; se il motore delle animazioni non risponde, dopo 10 secondi
+  l'introduzione va avanti con Slo ferma; dopo mezzanotte Slo è sveglia, dorme solo dalle 22 (20:30 a obiettivo raggiunto) a mezzanotte.
+- La Home nuova (T-042, D-062, D-063, D-064): Slo cammina in un mondo illustrato (casa, ferrovia, ponte, tempio, bandierina), di
+  giorno, di sera e di notte, con acqua, treno, petali, lanterne e lucciole; giorni, Jolly, passi e minuti in stile fumetto, e in
+  basso la strada della giornata a onde larghe che si riempie mentre cammina. Le tappe sono sempre tre, a un quarto, metà e tre
+  quarti; niente nomi di posti: Slo dice quanta strada è fatta. Via il bottone «Guarda avanti» (resta per VoiceOver). In secondo
+  piano le immagini si liberano; con «Riduci movimento» tutto fermo. Calcolo, serie, Jolly e storico non cambiano. Slo fa tutta la strada dall'ultimo posto visto,
+  in 5 secondi al massimo, e parla solo quando è arrivata; schermata di lancio blu, senza disegni, che si dissolve nella Home.
+  I giorni di fila salgono quando Slo arriva alla bandierina; quando dorme dice solo le frasi della notte. La festa
+  non va più persa se si chiude NEAT mentre Slo cammina.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

@@ -1,4 +1,4 @@
-import Foundation
+import UIKit
 
 /// State of the introduction (UserDefaults, on this phone only).
 enum Onboarding {
@@ -7,8 +7,24 @@ enum Onboarding {
     static let healthAskedKey = "stepteller.onboarding.healthAsked"
     /// Slo already met (2.0, D-059): who used NEAT before sees her opening once.
     static let sloKey = "stepteller.slo.met"
+    /// Slo's entrance in close-up already seen (T-040): once, even if the introduction is left halfway.
+    static let enteredKey = "stepteller.slo.entered"
     /// «No, grazie» to the evening reminder: the app does not ask for the notifications by itself.
     static let declinedKey = "stepteller.slo.notificationsDeclined"
+
+    /// Slo has still to come in, and can be seen doing it: not with Reduce Motion, not with VoiceOver.
+    @MainActor static var entranceDue: Bool {
+        !UserDefaults.standard.bool(forKey: enteredKey) && !UIAccessibility.isReduceMotionEnabled && !UIAccessibility.isVoiceOverRunning
+    }
+
+    /// Who finished an introduction from before the entrance (1.261.1) sees the path of who updates once more, only to meet her
+    /// (Director, 23/12/2026). If she cannot come in, the matter is closed without showing anything.
+    @MainActor static func meetsAgain(_ defaults: UserDefaults = .standard) -> Bool {
+        guard defaults.bool(forKey: doneKey), defaults.bool(forKey: sloKey), !defaults.bool(forKey: enteredKey) else { return false }
+        if entranceDue { return true }
+        defaults.set(true, forKey: enteredKey)
+        return false
+    }
 
     /// Keys the app has always saved: if at least one exists, the app was already installed.
     private static let existingUserKeys = [

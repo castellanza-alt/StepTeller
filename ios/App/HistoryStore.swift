@@ -79,6 +79,9 @@ final class HistoryStore {
             var seeded = StreakState()
             seeded.streak = cached.streak
             seeded.jolly = cached.jolly
+            // the saved streak already counts today when it is the one that reaching the goal gives
+            seeded.day = cal.startOfDay(for: Date())
+            if let reach = SharedStore.goalReach { seeded.todayReached = reach.day == DayKey.of(Date(), calendar: cal) && reach.streak == cached.streak }
             streak = seeded
             showsCachedStreak = true
         } else {

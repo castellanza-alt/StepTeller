@@ -14,14 +14,17 @@ private struct PaperCard: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         content.background {
-            shape.fill(.sloPaper(c)).overlay(shape.strokeBorder(c.ink, lineWidth: line)).compositingGroup()
-                .shadow(color: .black.opacity(0.12), radius: 0, y: 4)
-                .shadow(color: SloPalette.warmShadow, radius: 11, y: 10)
+            shape.fill(.sloPaper(c)).overlay(shape.strokeBorder(c.ink, lineWidth: line)).paperShadow()
         }
     }
 }
 
 extension View {
+    fileprivate func paperShadow() -> some View {
+        compositingGroup()
+            .shadow(color: .black.opacity(0.12), radius: 0, y: 4)
+            .shadow(color: SloPalette.warmShadow, radius: 11, y: 10)
+    }
     func paperCard(_ radius: CGFloat = 22, line: CGFloat = 2.5) -> some View { modifier(PaperCard(radius: radius, line: line)) }
 }
 
@@ -41,15 +44,23 @@ struct DashedLine: View {
 
 // MARK: speech bubble
 
-struct BubbleTail: Shape {
-    var closed: Bool
+/// Bubble and tail in one outline. The tail hangs out of the rectangle: `tail` is its left edge.
+struct BubbleShape: Shape {
+    let radius: CGFloat, line: CGFloat
+    var tail: CGFloat?
     func path(in r: CGRect) -> Path {
+        let card = r.insetBy(dx: line / 2, dy: line / 2)
+        let body = Path(roundedRect: card, cornerRadius: radius - line / 2, style: .continuous)
+        guard let tail else { return body }
+        func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + tail + x, y: r.maxY - 2 + y) }
         var p = Path()
-        p.move(to: CGPoint(x: 1, y: 0))
-        p.addCurve(to: CGPoint(x: 2, y: 18), control1: CGPoint(x: 6, y: 8), control2: CGPoint(x: 4, y: 14))
-        p.addCurve(to: CGPoint(x: 27, y: 0), control1: CGPoint(x: 12, y: 15), control2: CGPoint(x: 20, y: 9))
-        if closed { p.closeSubpath() }
-        return p
+        p.move(to: at(1, -6))
+        p.addLine(to: at(1, 0))
+        p.addCurve(to: at(2, 18), control1: at(6, 8), control2: at(4, 14))
+        p.addCurve(to: at(27, 0), control1: at(12, 15), control2: at(20, 9))
+        p.addLine(to: at(27, -6))
+        p.closeSubpath()
+        return body.union(p)
     }
 }
 
@@ -57,23 +68,16 @@ struct BubbleTail: Shape {
 struct Bubble<Content: View>: View {
     var radius: CGFloat = 24
     var tail: CGFloat?
+    /// Narrower margins, for short screens.
+    var tight = false
     @ViewBuilder var content: () -> Content
     @Environment(\.slo) private var c
     var body: some View {
         content()
-            .padding(EdgeInsets(top: 13, leading: 18, bottom: 14, trailing: 18))
-            .paperCard(radius)
-            .overlay(alignment: .bottomLeading) {
-                if let tail {
-                    ZStack {
-                        BubbleTail(closed: true).fill(c.paperEdge)
-                        BubbleTail(closed: false).stroke(c.ink, style: StrokeStyle(lineWidth: 2.5, lineJoin: .round))
-                        Rectangle().fill(c.paperEdge).frame(width: 23, height: 3).offset(x: -1.5, y: -10)
-                    }
-                    .frame(width: 30, height: 19)
-                    .offset(x: tail, y: 17)
-                    .accessibilityHidden(true)
-                }
+            .padding(tight ? EdgeInsets(top: 11, leading: 15, bottom: 11, trailing: 15) : EdgeInsets(top: 13, leading: 18, bottom: 14, trailing: 18))
+            .background {
+                let shape = BubbleShape(radius: radius, line: 2.5, tail: tail)
+                shape.fill(.sloPaper(c)).overlay(shape.stroke(c.ink, style: StrokeStyle(lineWidth: 2.5, lineJoin: .round))).paperShadow()
             }
     }
 }
@@ -156,41 +160,14 @@ struct PaperStyle<S: InsettableShape>: ButtonStyle {
     }
 }
 
-/// Drawings of the Home's two buttons: thin lines, round ends.
-struct ThinDrawing: Shape {
-    enum Kind { case bars, sliders }
-    let kind: Kind
-    func path(in r: CGRect) -> Path {
-        var p = Path()
-        let x = r.midX, y = r.midY
-        switch kind {
-        case .bars:
-            for (dx, h) in [(-6.5, 8.0), (0, 16), (6.5, 11)] {
-                p.move(to: CGPoint(x: x + dx, y: y + 8)); p.addLine(to: CGPoint(x: x + dx, y: y + 8 - h))
-            }
-        case .sliders:
-            for (dy, knob) in [(-4.5, 3.5), (4.5, -3.5)] {
-                p.move(to: CGPoint(x: x - 9, y: y + dy)); p.addLine(to: CGPoint(x: x + knob - 3, y: y + dy))
-                p.addEllipse(in: CGRect(x: x + knob - 3, y: y + dy - 3, width: 6, height: 6))
-                p.move(to: CGPoint(x: x + knob + 3, y: y + dy)); p.addLine(to: CGPoint(x: x + 9, y: y + dy))
-            }
-        }
-        return p
-    }
-}
-
 struct RoundButton: View {
     var symbol = ""
-    var drawing: ThinDrawing.Kind?
     let label: String
     var size: CGFloat = 44
     let action: () -> Void
     var body: some View {
         Button { Haptic.light(); action() } label: {
-            Group {
-                if let drawing { ThinDrawing(kind: drawing).stroke(style: StrokeStyle(lineWidth: 2.6, lineCap: .round)) }
-                else { Image(systemName: symbol).font(.system(size: size == 44 ? 18 : 20, weight: size == 44 ? .semibold : .heavy)) }
-            }
+            Image(systemName: symbol).font(.system(size: size == 44 ? 18 : 20, weight: size == 44 ? .semibold : .heavy))
                 .frame(width: size, height: size).contentShape(Circle())
         }
         .buttonStyle(PaperStyle(shape: Circle(), base: size == 44 ? 2.5 : 3))
@@ -216,26 +193,6 @@ struct SmallButton: View {
         }
         .buttonStyle(PaperStyle(shape: RoundedRectangle(cornerRadius: 18, style: .continuous), line: 2))
         .padding(.vertical, 4).contentShape(Rectangle()).padding(.vertical, -4)
-    }
-}
-
-/// Plate of the top bar (streak, Jolly): not a button.
-struct Plate<Icon: View>: View {
-    let text: String
-    @ViewBuilder var icon: () -> Icon
-    @Environment(\.slo) private var c
-    var body: some View {
-        HStack(spacing: 6) {
-            icon()
-            Text(text).slo(16, .bold, relativeTo: .callout).monospacedDigit().lineLimit(1).foregroundStyle(c.ink)
-        }
-        .padding(.leading, 9).padding(.trailing, 13)
-        .frame(minHeight: 36)
-        .background {
-            let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
-            shape.fill(LinearGradient(colors: [c.paperLight, c.paperEdge], startPoint: .top, endPoint: .bottom))
-                .overlay(shape.strokeBorder(c.ink, lineWidth: 2))
-        }
     }
 }
 
@@ -392,41 +349,6 @@ struct HoldButton: View {
     private func stop() {
         repeating?.cancel(); repeating = nil
         Task { try? await Task.sleep(for: .seconds(0.05)); held = false }
-    }
-}
-
-// MARK: the day's bar
-
-struct DayBar: View {
-    let progress: Double
-    let stops: [(fraction: Double, taken: Bool)]
-    let done: Bool
-    @Environment(\.slo) private var c
-    @Environment(\.accessibilityReduceMotion) private var still
-    var body: some View {
-        GeometryReader { g in
-            let w = g.size.width - 16
-            Capsule().fill(c.empty)
-                .overlay(alignment: .leading) {
-                    Rectangle().fill(LinearGradient(colors: [SloPalette.barTop, SloPalette.barLow], startPoint: .top, endPoint: .bottom))
-                        .frame(width: max(0, w * min(1, progress)))
-                }
-                .clipShape(Capsule())
-                .overlay(Capsule().strokeBorder(c.ink, lineWidth: 2.5))
-                .frame(width: w, height: 14).offset(y: 9)
-            ForEach(stops.indices, id: \.self) { i in
-                Group {
-                    if stops[i].taken { Circle().fill(.sloGloss).overlay(Circle().strokeBorder(c.ink, lineWidth: 2.5)) } else { Knob(size: 18) }
-                }
-                .frame(width: 18, height: 18)
-                .offset(x: w * stops[i].fraction - 9, y: 7)
-            }
-            // the pole stands 4 past the end of the bar
-            WorldObject(name: done ? "gagliardetto_rosso" : "gagliardetto_bianco", height: 28).offset(x: w, y: -4)
-        }
-        .frame(height: 26)
-        .animation(still ? nil : .easeOut(duration: 0.5), value: progress)
-        .accessibilityHidden(true)
     }
 }
 

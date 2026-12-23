@@ -37,6 +37,13 @@ public struct StreakState: Sendable, Equatable {
     public var jollyEarnedDays: [Date] = []
 
     public var daysToNextJolly: Int { StreakEngine.jollyEvery - counter }
+    /// The day these numbers were counted on (start of day).
+    public var day: Date?
+    /// What the Home shows: until Slo gets to the flag (`arrived`) today's goal does not count. Numbers of an earlier day
+    /// stay as they are: nothing of today is in them.
+    public func shownStreak(arrived: Bool, today: Date) -> Int {
+        todayReached && !arrived && day == today ? streak - 1 : streak
+    }
     public init() {}
 }
 
@@ -106,6 +113,7 @@ public enum StreakEngine {
             day = next
         }
         // today: provisional
+        s.day = today
         receiveGifts(today)
         if (steps[today] ?? 0) >= goals.goal(on: today) {
             apply(reached: true, day: today)

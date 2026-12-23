@@ -6,7 +6,7 @@ CSS = "@font-face{font-family:AN;src:url('file://%s')}@font-face{font-family:R;s
 
 def pagina(v, altro="", stato="null"):                       # v: A, B, C oppure B:05 (la B nello stile 05)
     v, _, st = v.partition(":"); f = G + "p%s%s%s%s.html" % (v, st, "r" if altro else "", "s" if stato != "null" else "")
-    open(f, "w").write('<!doctype html><meta charset="utf-8"><style>%s</style><svg id="scena" width="393" height="852" viewBox="0 0 393 852" style="display:block"></svg><script src="%s/slo.js"></script><script src="../pezzi/misure.js"></script><script src="%s/stampa.js"></script>%s%s<script>avvia("%s","%s",%s)</script>' % (CSS, QUI, QUI, '<script src="%s/stili.js"></script>' % QUI if st else "", altro, v, st, stato)); return f
+    open(f, "w").write('<!doctype html><meta charset="utf-8"><style>%s</style><svg id="scena" width="393" height="852" viewBox="0 0 393 852" style="display:block"></svg><script src="%s/slo.js"></script><script src="../pezzi/misure.js"></script><script src="%s/stampa.js"></script>%s%s<script>avvia("%s","%s",%s)</script>' % (CSS, QUI, QUI, '<script src="%s/stili.js"></script><script src="%s/pop.js"></script>' % (QUI, QUI) if st else "", altro, v, st, stato)); return f
 
 
 if __name__ == "__main__":

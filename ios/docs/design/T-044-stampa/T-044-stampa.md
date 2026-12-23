@@ -1,7 +1,6 @@
 # T-044 · La Home in stile stampa, primo giro
 
-Designer, 23/12/2026. Solo mockup. **Vale la A, scelta da William, tutta in piano (D-068). Lo stile non è ancora scelto. Consiglio: uno stile solo che cambia intensità, stampa crema in
-cammino, 05 all'arrivo, 07 di notte.**
+Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha scelto lo stile 04, Pop psichedelico: ora si sceglie la variante. Consiglio: 4E di giorno e 4F di notte.**
 
 In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-…png` … `stile-09-…png`, `A-home-giorno.png` (1179 × 2556), `T-044-tre-intensita.jpg`.
 `T-044-tavola.jpg` è la tavola con cui William ha scelto (oggi, A, B, C): lì la A pende ancora di 3°. I nove fatti prima sulla B stanno in `giro/composizione-B/`. Il video si fa dopo la scelta.
@@ -16,7 +15,46 @@ In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-�
 La strada in basso va dal letto al traguardo a scacchi. In mezzo solo la parte fatta, la testa di Slo e tre tacche ai quarti: niente casa, treno, ponte, tempio, stelle o impronte.
 La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto a «22 GIORNI».
 
-## I nove stili di William
+## Pop, sei varianti
+In `/Volumes/SSD/Temp/NEAT/t044/pop/`: `T-044-pop-sei-varianti.jpg` (due colonne, tre righe) e le sei immagini 1179 × 2556. Stessi testi, stessa Slo, strada in piano.
+
+| | Si legge? | Stanca? | Si anima? | Paesaggio |
+|---|---|---|---|---|
+| **4A** Più ordinata | sì: dietro 22 GIORNI e ai pulsanti il cielo è liscio | poco | bene; bosco e pagoda restano immagini | 0,72 MB |
+| **4B** Coi nostri colori | sì, è la più nitida di giorno | poco, è la più calma | come la 4A | 0,68 MB |
+| **4C** Anni Settanta | sì, ma Slo e il bosco sono tutti caldi: si stacca solo grazie al bordo | poco, ma è un po' cupa | come la 4A | 0,68 MB |
+| **4D** Al massimo | sì, però il numero ha più concorrenza | **sì**, se la si guarda ogni giorno | le onde sono a forme; bosco e pagoda no, e si vedono due mani diverse | 0,59 MB |
+| **4E** Mondo a forme | sì, Slo si stacca meglio che in ogni altra | poco: campi larghi e fermi | benissimo: ogni pezzo si muove da solo | quasi zero |
+| **4F** Di notte | sì, il fondo scuro non abbaglia | no, è la più riposante | come la 4E | quasi zero |
+
+Peso in WebP, per una luce sola. «Stanca» e «si anima» sono giudizi miei, non prove.
+
+**Consiglio 4E, con 4F come sua notte.** Cielo e paesaggio sono finalmente della stessa mano, e giorno e notte sono lo stesso disegno con altri colori: niente immagini, una tavolozza per ogni luce.
+Se a William piacciono di più i colori della 4B o della 4C, si possono mettere sulla 4E: cambia la tavolozza, non il disegno. Questo incrocio non è ancora disegnato.
+**Il prezzo della 4E:** il paesaggio è più semplice di quello di oggi e va arricchito (qui c'è un solo giro di bosco, lungo due schermi). La 4D la terrei come idea per la festa.
+
+**Contrasti**, misurati sui pixel delle immagini (la riga rossa, le cifre rosse e la strada ancora vuota sono calcolate sui colori):
+
+| | Targa | Fumetto | Cifre rosse | Numero | Riga rossa | Strada fatta: sul bordo / sulla parte vuota |
+|---|---|---|---|---|---|---|
+| 4A, 4D, 4E | 16,8 | 16,8 | 5,9 | 16,8 | 4,4 | 3,8 / 4,1 |
+| 4B | 17,1 | 17,1 | circa 6 | 17,1 | circa 4,4 | 4,0 / 3,9 |
+| 4C | 15,3 | 15,3 | 6,1 | 15,3 | 4,5 | 3,4 / 4,0 |
+| 4F | 18,5 | 18,5 | 5,9 | 18,5 | 4,4 | 4,1 / 3,2 |
+
+Riga rossa e strada stanno tra 3 e 4,5: bastano perché sono scritte e segni grandi. Slo ha due bordi, uno chiaro e uno scuro (contrasto oltre 15 tra loro): si stacca da qualunque fondo.
+
+**Le onde, come le muoverei (proposta, da provare nel video):**
+- Solo in orizzontale, mai su e giù, mai un cambio di colore. Partono e si fermano con Slo.
+- Cielo quasi fermo, circa 2 punti al secondo: un giro in sei minuti e mezzo. Onde in fondo circa 6 punti al secondo. Colline col mondo, come oggi.
+- Con Riduci movimento le onde stanno ferme.
+- La mattonella è di 786 punti, due schermi, e i bordi combaciano perché sono curve periodiche. Si disegna una volta e si sposta: non si ricalcola a ogni fotogramma.
+
+**Provato:** il mondo fatto scorrere in tre punti per la 4E, due per 4D e 4F, uno per 4A, 4B e 4C, su immagini ferme: nessuna giunta visibile nelle onde, nelle colline e nel bosco.
+**Non provato:** il movimento vero, l'app, il telefono. Nelle varianti a immagini (4A–4D) il viadotto finisce dopo circa due schermi, perché nel mockup ci sono pochi pezzi.
+**Regole:** nessuna onda parte dal sole o gli gira attorno; nessun simbolo in mezzo alla strada; nessun richiamo a droghe né, a mio giudizio, somiglianze riconoscibili con film, dischi o artisti.
+
+## I nove stili di William (primo giro, chiuso: scelto lo 04)
 Tutti sulla A: stessi pezzi, stessi testi, stessa Slo con ciglia, guance e guscio rossi. Sono fermi veloci.
 
 **Livelli e mattonelle, provati** facendo scorrere il mondo e guardando le giunte in due punti. «Si anima» è un giudizio mio, non una prova.
@@ -49,7 +87,7 @@ di notte il nero non abbaglia, con luna e stelle al posto di sole rosso e pioggi
 - La sera non è disegnata. Il passaggio da uno stile all'altro nemmeno.
 - Nel mockup dell'arrivo Slo dice «Obiettivo raggiunto! Che giornata.»: è la frase neutra senza il nome.
 
-**Se invece ne va scelto uno solo dei nove:** 05 se si vuole energia, 08 se si vuole leggerezza e pulizia. Lascerei 04, 06 e 09.
+Il mio consiglio era questo; William ha scelto lo 04.
 
 ## Regole rispettate
 - La parola è sempre «obiettivo».
@@ -80,11 +118,12 @@ appoggiano senza scivolare (`slo.js`): è già pensata per Rive.
    È il lavoro più grande.
 2. **Quasi tutto M4 cambia aspetto** (targhe, feste, Storico, Impostazioni, primo avvio, widget). Le strutture restano, i disegni no.
 3. **Il paesaggio è fitto.** Dietro Slo regge grazie al bordo crema; su un telefono piccolo va provato.
-4. **La sera non è provata.** La notte è provata solo nel noir (07).
+4. **La sera non è provata.** La notte è provata nel noir (07) e nella 4F.
 5. **Testi lunghi** (tedesco) e numeri a cinque cifre: con le targhe inclinate c'è meno spazio. Da provare.
 6. **Grana** sopra a tutto: da misurare sul telefono.
 
 ## Sorgenti
 `inchiostri.py` (conversione), `grana.py`, `slo.js`, `stampa.js` (la scena; vale la A), `regia.js` (video della B, da rifare), `pagina.py` e `scatta.mjs` (foto e video con Chrome), `tavola.py`;
-per i nove stili `stili.py` (paesaggio e fondi), `stili.js` (colori, numero, targhe), `nove.py` (immagini, tavole, contrasti, pesi).
+per i nove stili `stili.py` (paesaggio e fondi), `stili.js` (colori, numero, targhe), `nove.py` (immagini, tavole, contrasti, pesi);
+per le sei varianti `pop.py` (paesaggio a pochi colori piatti), `pop.js` (onde, mondo a forme, tavolozze), `varianti.py` (immagini, tavola, contrasti, pesi).
 Nessun credito usato, nessuna immagine presa dall'esempio. Niente provato nell'app o nel Simulatore.

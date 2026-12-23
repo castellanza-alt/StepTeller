@@ -142,7 +142,7 @@ function comandi(q) {
 }
 const FR = { prima: q => [[["Quasi a metà:"]], [["ancora "], [mil(4250 - q.passi), 1], [" passi."]]], presa: () => [[["Siamo a metà!"]], [["Il più è partire."]]], dopo: q => [[["Ancora "], [mil(6375 - q.passi), 1], [" passi"]], [["e siamo a tre quarti."]]], arrivo: () => [[["Obiettivo raggiunto!"]], [["Che giornata."]]] };
 function prepara(v) {
-  V = v; C = CFG[v]; tinta("mondo"); const im = (id, n, w, _, x = 0, y = 0) => { const h = w * MIS[n][1] / MIS[n][0]; return `<image id="${id}" href="${P + (ST.cartella || "") + n}.png" x="${x}" y="${y}" width="${w}" height="${h}"/>`; };
+  V = v; C = CFG[v]; tinta("mondo"); const im = (id, n, w, _, x = 0, y = 0) => { if (ST.forme) return `<g id="${id}"></g>`; const h = w * MIS[n][1] / MIS[n][0]; return `<image id="${id}" href="${P + (ST.cartella || "") + n}.png" x="${x}" y="${y}" width="${w}" height="${h}"/>`; };
   const [sx, sy, sr] = C.sole; let pun = puntini(sx - sr - 70, sy - sr - 70, 420, sy + sr + 70, 7.4, (x, y) => { const d = Math.hypot(x - sx, y - sy), a = Math.atan2(y - sy, x - sx); return d < sr ? 0 : 2.2 * (1 - (d - sr) / 62) * Math.max(0, .35 + .65 * Math.cos(a + .75)); }, BLU);
   $("scena").innerHTML = `<defs><clipPath id="taglio"><path d="M-10,-10 H403 V${n1(C.orlo + 403 * tan(C.ang) + 14)} L-10,${n1(C.orlo + 14)} Z"/></clipPath><clipPath id="tsole"><circle cx="${sx}" cy="${sy}" r="${sr}"/></clipPath>
 <filter id="alone" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${ST.raggio || 2.6}" result="d"/><feFlood flood-color="${ST.alone || CREMA}"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${ST.defs ? ST.defs(sx, sy, sr) : ""}</defs>
@@ -157,7 +157,8 @@ function disegna(t, q0) {
   _id = 0; const tv = q.tv ?? t, piede = y0 + 9 + px * tan(A);
   const pos = (id, tr) => $(id).setAttribute("transform", tr), G = (id, h) => $(id).innerHTML = h;
   const nv = { A: [[250, 262, .95, 3], [292, 176, .8, 8], [-60, 300, .8, 5]], B: [[262, 300, 1.05, 3], [270, 150, .95, 8], [-50, 292, .9, 5]], C: [[-60, 300, .9, 3], [300, 168, .7, 8]] }[V];
-  tinta("nuvole"); G("nuvole", (ST.nuvole === 0 ? [] : nv).map((n, i) => nuvola(((n[0] + 120 - s * (.06 + .03 * i) - tv * 3) % 640 + 640) % 640 - 120, n[1], n[2], n[3])).join("") + (V == "A" ? "" : Array.from({ length: V == "B" ? 9 : 16 }, (_, i) => { const r = sorte(i + 40), l = 60 + 130 * r(), x = ((r() * 700 - s * (.3 + .3 * r()) - tv * 60 * C.vento) % 700 + 700) % 700 - 180; return scheggia(x, 110 + 260 * r() + x * tan(A), l, 2.4 + 3 * r(), i % 3 ? CREMA : BLU, A); }).join("")));
+  if (ST.vivo) { tinta("mondo"); G("cielo", ST.cielo(...C.sole, s)); }                                 // il cielo che scorre
+  tinta("nuvole"); G("nuvole", (ST.nuvole === 0 ? [] : ST.nuvole || nv).map((n, i) => nuvola(((n[0] + 120 - s * (.06 + .03 * i) - tv * 3) % 640 + 640) % 640 - 120, n[1], n[2], n[3])).join("") + (V == "A" ? "" : Array.from({ length: V == "B" ? 9 : 16 }, (_, i) => { const r = sorte(i + 40), l = 60 + 130 * r(), x = ((r() * 700 - s * (.3 + .3 * r()) - tv * 60 * C.vento) % 700 + 700) % 700 - 180; return scheggia(x, 110 + 260 * r() + x * tan(A), l, 2.4 + 3 * r(), i % 3 ? CREMA : BLU, A); }).join("")));
   pos("monte", `translate(${n1(C.monte[0] - s * .08)},${C.monte[1]}) skewY(${C.sk[0]})`);
   const hc = { A: 338, B: 372, C: 400 }[V]; pos("colline", `translate(0,${hc}) skewY(${C.sk[1]}) translate(${n1(-90 - (s * .22) % 1637)},0)`);
   const dl = -s * .42; pos("lontano", `translate(0,${y0}) skewY(${C.sk[2]})`);
@@ -165,7 +166,7 @@ function disegna(t, q0) {
   G("ombra", ""); const m = C.medio; pos("medio", `translate(0,${n1(y0 + 5 + 393 * (tan(A) - tan(C.sk[2])) * 1)}) skewY(${C.sk[2]}) translate(${n1(-s * .8)},0) scale(${m})`);
   const M = { A: [-420, 130, -1100], B: [-408, 112, -1100], C: [-420, 170, -1100] }[V]; $("ipo").setAttribute("x", M[0]); $("ipo").setAttribute("y", -MIS.ponte[1]); $("ite").setAttribute("x", M[1]); $("ite").setAttribute("y", -MIS.tempio[1] * C.tempio); $("ica").setAttribute("x", M[2]); $("ica").setAttribute("y", -MIS.casa[1]); $("ife").setAttribute("x", M[0] - 316); $("ife").setAttribute("y", -MIS.ferrovia[1]);
   if (V == "C") G("ondag", onda(60, 316, .84, -6, t * .5)); 
-  tinta("suolo"); const info = { t, tv, s, A, y0, px, piede, k, L0: C.orlo, L1: C.orlo + 403 * tan(A) }; if (ST.mondo) { G("geometria", ST.mondo(info)); ["monte", "colline", "lontano", "medio"].forEach(i => $(i).setAttribute("display", "none")); }
+  tinta("suolo"); const info = { t, tv, s, A, y0, px, piede, k, L0: C.orlo, L1: C.orlo + 403 * tan(A) }; if (ST.mondo) { G("geometria", ST.mondo(info)); (ST.via || ["monte", "colline", "lontano", "medio"]).forEach(i => $(i).setAttribute("display", "none")); }
   G("suolo", ST.suolo ? ST.suolo(info) : `<g transform="translate(0,${n1(y0)}) skewY(${A})">${selciato(s)}</g>`);
   const L0 = C.orlo, L1 = C.orlo + 403 * tan(A);
   tinta("pannello"); const mare = V == "A" ? (tinta("onde"), (ST.onde || flutti)(838, 13, 3, t * .8, s * .3)) : ""; tinta("pannello"); G("pannello", ST.pannello ? ST.pannello(info) + mare : `<path d="M-10,${L0 + 2} L403,${n1(L1)} V862 H-10 Z" fill="${CREMA}"/>` + puntini(-6, L0 - 80, 90, 862, 8, (x, y) => Math.max(0, 3.2 * (1 - Math.hypot(x + 10, (y - L0 - 30) * .7) / 96)) * (y > L0 + x * tan(A) + 9 ? 1 : 0), ROSSO) + puntini(290, L1, 400, 862, 8, (x, y) => Math.max(0, 2.6 * (1 - Math.hypot(x - 400, (y - 740) * .55) / 90)), BLU) + mare +

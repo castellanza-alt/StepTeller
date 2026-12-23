@@ -18,10 +18,10 @@ La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto 
 ## Il video della P2
 `/Volumes/SSD/Temp/NEAT/t044/pop/video/T-044-P2-cammina.mp4`: 9 secondi, 60 fotogrammi al secondo, 1178 × 2556 (l'H.264 per telefono non accetta larghezze dispari: tagliata una colonna, niente ridimensionato). Accanto due fermi e `un-ciclo-54-quadri.png`.
 
-**Che cosa succede.** Slo cammina sempre, due passi ogni 0,9 secondi. I passi salgono da 4.180 a 5.100: a 4.250 la targa diventa «METÀ È FATTA» e il fumetto cambia. Il treno passa tra 3 e 7,5 secondi circa. Quattro battiti di ciglia.
+**Che cosa succede.** Slo cammina sempre, due passi ogni 0,9 secondi. I passi salgono da 4.180 a 5.100: a 4.250 la targa diventa «METÀ È FATTA» e il fumetto cambia. Il treno passa tra 3,3 e 7,6 secondi circa. Quattro battiti di ciglia.
 
 **I tre ritocchi.**
-1. Neve a zig zag, spigolosa, 14 punte in tutto.
+1. Neve a zig zag, spigolosa, una sola linea spezzata con sette punte in giù.
 2. Il monte si sposta di 40 punti in tutta la giornata, dal letto al traguardo, poi riparte: non può uscire. Provato a 8.300 passi.
 3. Viadotto alzato da 339 a 286: il treno corre sopra al fumetto e si vede per tutto il giro.
 

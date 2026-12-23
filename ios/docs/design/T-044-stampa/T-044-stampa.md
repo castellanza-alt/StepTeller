@@ -38,7 +38,7 @@ Se a William piacciono di più i colori della 4B o della 4C, si possono mettere 
 | | Targa | Fumetto | Cifre rosse | Numero | Riga rossa | Strada fatta: sul bordo / sulla parte vuota |
 |---|---|---|---|---|---|---|
 | 4A, 4D, 4E | 16,8 | 16,8 | 5,9 | 16,8 | 4,4 | 3,8 / 4,1 |
-| 4B | 17,1 | 17,1 | circa 6 | 17,1 | circa 4,4 | 4,0 / 3,9 |
+| 4B | 17,1 | 17,1 | 5,8 | 17,1 | 4,3 | 4,0 / 3,9 |
 | 4C | 15,3 | 15,3 | 6,1 | 15,3 | 4,5 | 3,4 / 4,0 |
 | 4F | 18,5 | 18,5 | 5,9 | 18,5 | 4,4 | 4,1 / 3,2 |
 

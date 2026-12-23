@@ -12,6 +12,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 ## 2. Ultima build
 | Versione | Build | Stato | Provata da William | Note |
 |---|---|---|---|---|
+| 2.0 | 1.261.1 | su TestFlight, gruppo «Personale», dalle 1:42 del 23/12/2026 (ramo `uscita/2.0-prova`, codice 45063ef; T-039). Prima di lei 1.258.1 e 1.260.1, superate | no, da provare | non in `main`; mai provata su un iPhone vero |
 | 1.3 | 1.212.1 | **non esce** (D-049, William 11/12): la voce cattiva è archiviata, il lavoro confluisce nella 2.0 | no |
 
 > **1.3, fermi prima dell'invio (William, 19/11).** Pronto: build 1.204.1 su TestFlight, testi e Novità in 10 lingue,
@@ -45,6 +46,17 @@ miglia/km, 10 lingue, introduzione al primo avvio, copia in iCloud e Backup manu
 
 Fatto e tolto dall'elenco: la pagina privacy (`neat/privacy`, IT+EN) parla già della copia in iCloud, online dal merge
 della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già tutti in `main`, cancellati il 17/11 (ok di William).
+
+## 5c. NEAT 2.0, dopo la prova di William (T-039)
+- **Da lui:** giudizio sulla build; testi italiani (`docs/design/T-039-testi.md`, approvata solo la schermata 0); ok al merge in `main`.
+- **Difetti minori noti:** schermata 4 su iPhone SE, la scritta a mano copre la scheda; frase della tappa ripetuta a ogni
+  apertura; etichetta dell'obiettivo sopra le ultime barre del grafico; «Una notifica sola» ma si accendono anche gli
+  avvisi; Backup senza tema; etichette VoiceOver. Elenco in `comms/qa/T-039-collaudo-indipendente.md` (ramo T-039).
+- **Mai provato:** iPhone vero (60 fps, memoria, apertura); «Salta» dopo l'aggiornamento (QA fermo dal 22/12 alle 23:20 su una
+  richiesta per William); serie dal Backup senza copia iCloud; Salute con soli 30 giorni (iOS 27); widget sulla Home vera.
+- **Build:** i Mac `macos-15` di GitHub non si liberavano (22/12), `macos-15-intel` sì. La scelta del Mac e i tre tentativi di
+  esportazione sono solo in `uscita/2.0-prova`: portarli in T-039 prima del merge.
+- **Poi:** altre nove lingue, stadi di crescita (servono i disegni), licenza Rive da chiarire prima dello store.
 
 ## 5b. Compiti
 | Compito | Chi | Ramo | Stato |
@@ -86,7 +98,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-036 NEAT 2.0: l'app ripensata attorno a Slo, tartaruga; strada che scorre (D-052, D-053, D-054) | Designer | `design/T-036-concetto` | quarto giro 12/12 bocciato da William (si vedono i pezzi); Slo femmina con ciglia (D-055); ottavo giro (Slo in piedi, D-056, animata in Rive) consegnato il 13/12, video in chat, giudizio di William atteso |
 | T-037 NEAT 2.0: primo avvio con Slo, nome e genere per primi (D-057) | Designer | `design/T-037-primo-avvio` | schermate ferme consegnate 22/12, a William piacciono «moltissimo»; secondo giro (D-058, tutto dipinto come Slo e animato a 60 fps): consegna A, video delle schermate 1-3, vista da William il 22/12 («Sì, avanti»); consegna B (tutte e sette, in Rive, 1,65 MB) vista da William il 22/12 («Sì, procedi»); battito d'occhi, Slo chiara di notte, bottone della 5 e freccia della 3 corretti lo stesso giorno (`90bb9fa`), controllati dal Director e mandati in chat; dal vivo su iPhone «molto fluida» (T-038); terzo giro consegnato il 22/12 (`bc0d380`): apertura per chi usa già NEAT (D-059, testi approvati), nessun «avanti» perso (51 prove del Designer), immagini aperte da 78,4 a 46,6 MB (23,0 con `primo-avvio-app.riv`), puntino tolto; fotogrammi visti dal Director, video mandato a William, **in attesa del suo giudizio**. Da misurare su iPhone: memoria e fluidità della 0. Da ritoccare: macchia chiara a bordo netto sul prato vicino alla bandierina (3 e 7) |
 | T-038 NEAT 2.0: prova della scena Rive di Slo su iPhone (fluidità, memoria, peso) | Developer | `task/T-038-prova-rive` | consegnato 22/12 (PR #67, bozza): il file si apre senza marchio Rive e senza piano a pagamento; pagina di prova pronta, solo nella build a parte 1.3.99. Build di prova **1.3.99 (1.249.1)** su TestFlight dal 22/12, dal ramo a `db63e5b`: eccezione a D-003 solo per questa prova, con il sì di William («Manda la prova»). **Misurata da William sul suo iPhone il 22/12** (iPhone19,7, iOS 27.3): 60,0 al secondo, 1 perso su 5347, peggiore 33 ms, apertura 290 ms, telefono non scaldato. Memoria da 75 a 241 MB (massima 248): da ridurre, l'app gira da iOS 17 e su iPhone vecchi non è provata. Giudizio di William: «Sì, è molto fluida.» La 1.3.99 non blocca niente: la 1.3 non esce e la prossima è la 2.0, più alta. Aperti: chiedere a Rive se il file si può pubblicare così (o piano a pagamento, D-035), prima dello store; per il Designer, «avanti» perso nei 0,3 s dopo la fine di una schermata e puntino nero in una nuvola |
-| T-039 NEAT 2.0: tutta l'app nello stile di Slo (D-060) | Designer, Developer, QA | `design/T-039-neat-2`, `task/T-039-neat-2`, `qa/T-039` | in corso dalla sera del 22/12; build di prova attesa alle 5:00 del 23/12 |
+| T-039 NEAT 2.0: tutta l'app nello stile di Slo (D-060) | Designer, Developer, QA | `design/T-039-neat-2`, `task/T-039-neat-2`, `qa/T-039` | build di prova 1.261.1 su TestFlight (23/12), PR #68 in bozza: aspetta la prova di William, poi testi, resti qui sotto e merge |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

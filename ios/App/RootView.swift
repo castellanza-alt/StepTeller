@@ -29,6 +29,8 @@ struct RootView: View {
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
+    /// The launch screen's blue, until the first frame is drawn: then it fades.
+    @State private var launching = true
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
     private let skipIntro: Bool
     private let debugPath: Onboarding.Path?
@@ -109,6 +111,7 @@ struct RootView: View {
                         .zIndex(2)
                     }
                 }
+                if launching { Color(.launchBackground).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true).transition(.opacity).zIndex(9) }
             }
             .environment(\.slo, palette)
             .animation(.easeInOut(duration: 0.8), value: light)
@@ -129,6 +132,10 @@ struct RootView: View {
             if !Task.isCancelled { await store.retireOldVoice() }
         }
         .onAppear { celebrateIfNeeded() }
+        .task {
+            await FirstFrame.drawn()
+            withAnimation(.easeOut(duration: 0.4)) { launching = false }
+        }
         .onChange(of: scenePhase) { _, phase in
             Task {
                 if phase == .active { if !showsIntro { await store.becameActive() } }

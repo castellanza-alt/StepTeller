@@ -113,8 +113,8 @@ per gli screenshot (`-stepteller.debugWidget 1`).
 ## Apertura
 
 Nessuna animazione sopra la Home (le lettere «NEAT» restano solo nella scena di chi incontra Slo per la prima volta).
-`App/Launch.storyboard` è la schermata di lancio di iOS: cielo, colline, strada e prato nelle stesse posizioni della Home, senza
-Slo, chiara o scura secondo l'aspetto del telefono (`LaunchSky`, `LaunchWorld`, `LaunchMeadow`, ricavate da `Shared/Mondo`).
+`App/Launch.storyboard` è la schermata di lancio di iOS: una tinta unita, il blu in alto del cielo della Home (`LaunchBackground`),
+uguale in tutte le luci e senza disegni. `RootView` tiene lo stesso blu finché il primo fotogramma è disegnato, poi lo dissolve.
 Il primo fotogramma della Home ha già mondo, Slo ferma e ultimo numero noto di oggi; il motore Rive parte dopo
 (`App/Slo/FirstFrame.swift`) e Slo animata prende il posto dell'immagine nella stessa posa. Senza un numero vero il posto dei
 passi resta vuoto. Nel Simulatore iOS ricorda la vecchia schermata di lancio finché non cambia il numero di build.

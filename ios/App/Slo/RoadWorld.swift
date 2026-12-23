@@ -55,6 +55,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var away = false
     private var driving = false                    // `scroll` moved by code, not by the finger
     private var link: CADisplayLink?
+    /// Time of the last frame: a phone busy for a moment stops her, it does not throw her ahead where nothing is painted yet.
+    private var last: CFTimeInterval = 0
+    private static let longestFrame: CFTimeInterval = 0.05
     private var walk: Move?
     private var glide: Move?
     private var comeBack: Task<Void, Never>?
@@ -115,7 +118,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         scene = new
         if !laid {
             let end = CGFloat(new.end) * road
-            at = new.still ? end : max(CGFloat(new.start) * road, end - Self.longestWalk)
+            at = new.still ? end : CGFloat(new.start) * road
             camera = at
         }
         slo.light = new.light
@@ -149,8 +152,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
     }
 
-    /// Slo goes from where she was to `target` (0…1) at the pace of her feet: a short stretch walking, a longer one
-    /// running; at most 3.5 s, so a very long road starts nearer.
+    /// Slo goes all the way from where she was to `target` (0…1): a short stretch walking, a longer one running, at the pace
+    /// of her feet; what would take more than `longest` goes by faster.
     func go(from start: Double, to target: Double) {
         let end = CGFloat(target) * road, begin = CGFloat(start) * road
         guard !scene.still, active, end - begin > 9 else {
@@ -167,13 +170,13 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
         // new steps while she walks: on from where she is
         let going = walk != nil && at < end - 9
-        let from = max(going ? at : begin, end - Self.longestWalk)
+        let from = going ? at : begin, wait = going ? 0 : 0.35
         let runs = end - from > 112
         let speed = runs ? SloFigure.runningSpeed : SloFigure.walkingSpeed
         at = from
         if !away { camera = from }
-        walk = Move(from: from, to: end, start: CACurrentMediaTime() + (going ? 0 : 0.35),
-                    duration: (end - from) / speed + SloFigure.blend, pace: .steps(SloFigure.blend))
+        walk = Move(from: from, to: end, start: CACurrentMediaTime() + wait,
+                    duration: min((end - from) / speed + SloFigure.blend, Self.longest - wait), pace: .steps(SloFigure.blend))
         slo.asleep = false
         slo.running = runs
         settle(now: !going)          // she may start far from the last picture
@@ -194,7 +197,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         art.layer.add(fade, forKey: "jump")
     }
 
-    private static let longestWalk: CGFloat = 330
+    /// Seconds, the wait before the first step included.
+    private static let longest: CFTimeInterval = 5
 
     var isWalking: Bool { walk != nil }
 
@@ -232,11 +236,18 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         new.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 60, preferred: 60)
         new.add(to: .main, forMode: .common)
         link = new
+        last = 0
     }
     private func runIfNeeded() { if walk != nil || glide != nil { run() } }
 
     fileprivate func tick() {
         let now = link?.targetTimestamp ?? CACurrentMediaTime()
+        if last > 0, now - last > Self.longestFrame {
+            let lost = now - last - Self.longestFrame
+            walk?.start += lost
+            glide?.start += lost
+        }
+        last = now
         #if DEBUG
         let began = CACurrentMediaTime()
         defer { RoadMeter.shared.moved(CACurrentMediaTime() - began) }

@@ -41,7 +41,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   giorno, di sera e di notte, con acqua, treno, petali, lanterne e lucciole; giorni, Jolly, passi e minuti in stile fumetto, e in
   basso la strada della giornata a onde larghe che si riempie mentre cammina. Le tappe sono sempre tre, a un quarto, metà e tre
   quarti; niente nomi di posti: Slo dice quanta strada è fatta. Via il bottone «Guarda avanti» (resta per VoiceOver). In secondo
-  piano le immagini si liberano; con «Riduci movimento» tutto fermo. Calcolo, serie, Jolly e storico non cambiano.
+  piano le immagini si liberano; con «Riduci movimento» tutto fermo. Calcolo, serie, Jolly e storico non cambiano. Slo fa tutta la strada dall'ultimo posto visto,
+  in 5 secondi al massimo, e parla solo quando è arrivata; schermata di lancio blu, senza disegni, che si dissolve nella Home.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

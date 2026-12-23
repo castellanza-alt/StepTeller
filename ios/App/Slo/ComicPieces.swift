@@ -189,11 +189,4 @@ extension CGContext {
         ink(path, nil, 3)
         placed(cx, cy + 10, turn: -4, scale: min(1, 150 / ComicType.width(text, 27))) { letters(text, 0, 0, 27, Comic.redLow, anchor: .middle) }
     }
-
-    /// She sleeps.
-    func zeds() {
-        for (x, y, size, turn) in [(200, 520, 17, -8), (217, 500, 24, 6), (241, 474, 33, -7)] as [(CGFloat, CGFloat, CGFloat, CGFloat)] {
-            placed(x, y, turn: turn) { letters("Z", 0, 0, size, edge: 5.5) }
-        }
-    }
 }

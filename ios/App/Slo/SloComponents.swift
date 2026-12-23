@@ -14,14 +14,17 @@ private struct PaperCard: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         content.background {
-            shape.fill(.sloPaper(c)).overlay(shape.strokeBorder(c.ink, lineWidth: line)).compositingGroup()
-                .shadow(color: .black.opacity(0.12), radius: 0, y: 4)
-                .shadow(color: SloPalette.warmShadow, radius: 11, y: 10)
+            shape.fill(.sloPaper(c)).overlay(shape.strokeBorder(c.ink, lineWidth: line)).paperShadow()
         }
     }
 }
 
 extension View {
+    fileprivate func paperShadow() -> some View {
+        compositingGroup()
+            .shadow(color: .black.opacity(0.12), radius: 0, y: 4)
+            .shadow(color: SloPalette.warmShadow, radius: 11, y: 10)
+    }
     func paperCard(_ radius: CGFloat = 22, line: CGFloat = 2.5) -> some View { modifier(PaperCard(radius: radius, line: line)) }
 }
 
@@ -41,15 +44,23 @@ struct DashedLine: View {
 
 // MARK: speech bubble
 
-struct BubbleTail: Shape {
-    var closed: Bool
+/// Bubble and tail in one outline. The tail hangs out of the rectangle: `tail` is its left edge.
+struct BubbleShape: Shape {
+    let radius: CGFloat, line: CGFloat
+    var tail: CGFloat?
     func path(in r: CGRect) -> Path {
+        let card = r.insetBy(dx: line / 2, dy: line / 2)
+        let body = Path(roundedRect: card, cornerRadius: radius - line / 2, style: .continuous)
+        guard let tail else { return body }
+        func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + tail + x, y: r.maxY - 2 + y) }
         var p = Path()
-        p.move(to: CGPoint(x: 1, y: 0))
-        p.addCurve(to: CGPoint(x: 2, y: 18), control1: CGPoint(x: 6, y: 8), control2: CGPoint(x: 4, y: 14))
-        p.addCurve(to: CGPoint(x: 27, y: 0), control1: CGPoint(x: 12, y: 15), control2: CGPoint(x: 20, y: 9))
-        if closed { p.closeSubpath() }
-        return p
+        p.move(to: at(1, -6))
+        p.addLine(to: at(1, 0))
+        p.addCurve(to: at(2, 18), control1: at(6, 8), control2: at(4, 14))
+        p.addCurve(to: at(27, 0), control1: at(12, 15), control2: at(20, 9))
+        p.addLine(to: at(27, -6))
+        p.closeSubpath()
+        return body.union(p)
     }
 }
 
@@ -64,18 +75,9 @@ struct Bubble<Content: View>: View {
     var body: some View {
         content()
             .padding(tight ? EdgeInsets(top: 11, leading: 15, bottom: 11, trailing: 15) : EdgeInsets(top: 13, leading: 18, bottom: 14, trailing: 18))
-            .paperCard(radius)
-            .overlay(alignment: .bottomLeading) {
-                if let tail {
-                    ZStack {
-                        BubbleTail(closed: true).fill(c.paperEdge)
-                        BubbleTail(closed: false).stroke(c.ink, style: StrokeStyle(lineWidth: 2.5, lineJoin: .round))
-                        Rectangle().fill(c.paperEdge).frame(width: 23, height: 3).offset(x: -1.5, y: -10)
-                    }
-                    .frame(width: 30, height: 19)
-                    .offset(x: tail, y: 17)
-                    .accessibilityHidden(true)
-                }
+            .background {
+                let shape = BubbleShape(radius: radius, line: 2.5, tail: tail)
+                shape.fill(.sloPaper(c)).overlay(shape.stroke(c.ink, style: StrokeStyle(lineWidth: 2.5, lineJoin: .round))).paperShadow()
             }
     }
 }

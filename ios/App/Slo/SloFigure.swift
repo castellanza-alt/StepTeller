@@ -56,6 +56,8 @@ final class SloFigure: UIView {
 
     private func load() async {
         await FirstFrame.drawn()            // the engine's start keeps the main thread busy: the picture is on screen first
+        // the road does not wait for ever, whatever the engine does: she goes on as a picture
+        Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
         defer { if stage == nil { loaded() } }
         guard let url = Bundle.main.url(forResource: "slo", withExtension: "riv"), let data = try? Data(contentsOf: url) else { return }
         do {
@@ -97,8 +99,6 @@ final class SloFigure: UIView {
     private func swapIfReady() {
         guard let stage, let inputs, !swapping, !paused else { return }
         swapping = true
-        // the road does not wait for ever: she goes on as a picture
-        Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
         Task { [weak self] in
             let ready = await stage.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "luce")) }) { self?.paused == false }
             try? await Task.sleep(for: .seconds(Self.blend + 0.1))

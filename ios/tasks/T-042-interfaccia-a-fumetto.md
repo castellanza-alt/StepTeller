@@ -76,3 +76,23 @@ le immagini definitive. VoiceOver letto dall'albero, non ascoltato. Altre lingue
 - Senza Salute e col testo grande la strada in basso sparisce: altrimenti il fumetto copriva la faccia di Slo su SE.
 - Quando Slo dorme, `slo.riv` disegna già delle «z» piccole, quasi tutte coperte dal fumetto; col testo grande se ne vedono due serie.
 - La schermata di lancio e il primo avvio hanno ancora il mondo di prima: all'apertura si passa dalle colline vecchie al mondo nuovo.
+
+### Developer, 23/12/2026: le sei correzioni del Director
+1. **Fumetto.** Durante la camminata non c'è; la frase compare quando il numero è arrivato. Alla bandierina prima «BANDIERINA!», poi la festa.
+   VoiceOver dice la frase nuova all'arrivo.
+2. **Camminata intera.** Via il limite di 330: parte dall'ultimo posto visto, con numero e strada, 5 secondi al massimo compresa la partenza.
+   Cammina fino a 112 punti, oltre corre; sui tratti lunghi il mondo scorre più in fretta dei piedi. Contati i fotogrammi con pezzi
+   mancanti su tutta la strada: 0 su 608. Un avvio a freddo ha mostrato buchi quando il telefono si bloccava per un attimo e Slo saltava
+   avanti: ora riprende da dov'era (blocco finto di 3 secondi: 0 buchi su 342).
+3. **Lancio.** Solo il blu in alto del cielo (`LaunchBackground`), poi dissolvenza di 0,4 secondi. Vale anche prima del primo avvio, che non cambia.
+4. **Slo dorme.** Le «z» di `slo.riv` non hanno un comando per spegnerle: tolte le nostre, il fumetto sta più in alto e non le copre. Su SE col
+   testo grande la frase della notte è un po' più piccola, per starci intera.
+5. **Coda del fumetto.** Un tracciato solo con lo stesso riempimento; vale anche per primo avvio e Storico, che usano lo stesso fumetto.
+6. **Senza Salute col testo grande:** invariato.
+
+**Cambio di luce ad app aperta** (18:00 e 20:30, orologio simulato): il mondo sfumava ma il prato in basso scattava. Corretto: insieme.
+**Revisione indipendente:** quattro punti, corretti: attesa di Slo senza un limite se il motore Rive non risponde, arrivo saltato con passi nuovi a
+fine camminata, frase persa da VoiceOver se la camminata si interrompe, README.
+**Non verificato.** iPhone vero, fluidità, VoiceOver ascoltato. In due avvii di prova, prima delle ultime correzioni, la festa non è comparsa
+su un simulatore dove era già stata vista in giornata; dopo, 6 volte su 6. Causa non provata: il QA la guardi.
+**Da sapere.** I giorni di fila contano già oggi mentre Slo cammina ancora verso la bandierina («23 giorni» a 4.300 passi).

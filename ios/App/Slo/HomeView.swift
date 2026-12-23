@@ -30,6 +30,12 @@ struct HomeView: View {
     @State private var walkedTo: (place: Double, steps: Int)?
     @State private var minute = 0
     @State private var jumping = false
+    /// Slo is on her way: her words tell where she has arrived, so they wait for the number.
+    @State private var walking = false
+    /// The line changed on the way: VoiceOver says it when she arrives.
+    @State private var untold = false
+    /// The meadow under the new one, while the light changes.
+    @State private var oldLight: SloLight?
 
     private var ready: Bool { phase == .active && !covered }
 
@@ -47,6 +53,9 @@ struct HomeView: View {
         var feet: CGFloat { base + (raised.map { $0 - 16 } ?? 631 + drop) * u }
         var head: CGFloat { feet - 187 * u }
     }
+
+    /// Height of the «z» over her head.
+    private static let zeds: CGFloat = 46
 
     private var large: Bool { type.isAccessibilitySize }
     private var halftone: Bool { contrast != .increased && !large }
@@ -71,10 +80,9 @@ struct HomeView: View {
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)
                 shade(l)
-                ComicCanvas(area: CGRect(x: 0, y: (l.raised ?? 632) - 10, width: 393, height: 880 - (l.raised ?? 632)), u: u) { [light = c.light, halftone] cg in
-                    cg.meadow(light, top: l.raised, drop: l.drop, dots: halftone, bottom: 880)
-                }
-                .offset(y: l.base)
+                meadow(oldLight ?? c.light, l)
+                // a new light comes in over the old one, as in the world
+                meadow(c.light, l).id(c.light).transition(.asymmetric(insertion: .opacity, removal: .identity))
                 if party == nil { interface(l).transition(.opacity) }
             }
             .frame(width: l.size.width, height: l.size.height)
@@ -92,8 +100,13 @@ struct HomeView: View {
         .onChange(of: store.history.refreshedAt) { _, _ in store.updateSloLine() }
         .onChange(of: store.sloLine) { old, new in
             guard let new, old != nil, ready, old?.id != new.id else { return }
+            if walking || remote.isWalking { untold = true; return }
             speak()
             UIAccessibility.post(notification: .announcement, argument: new.plain)
+        }
+        .task(id: c.light) {
+            try? await Task.sleep(for: .seconds(1))
+            if !Task.isCancelled { oldLight = c.light }
         }
         .task(id: ready) {
             // the hour changes the situation (evening, night) with the app open
@@ -139,6 +152,7 @@ struct HomeView: View {
         let left = store.road.position(steps: store.walkedSteps)
         if !store.knowsToday, let share = remote.count.share, share > left { remote.go(from: left, to: left, steps: store.walkedSteps, store.walkedSteps) }
         walk()
+        tell()
         welcomed = false
         welcome()
         if owesCheer {
@@ -154,7 +168,7 @@ struct HomeView: View {
             greeted = true
             Task { try? await Task.sleep(for: .seconds(0.5)); remote.gesture(.waves) }
         }
-        speak(after: 0.4)
+        if !remote.isWalking { speak(after: 0.4) }          // else when she arrives
     }
 
     private func leave() { remote.talk(false) }
@@ -166,9 +180,16 @@ struct HomeView: View {
         let from = walkedTo?.place ?? store.road.position(steps: store.walkedSteps), before = walkedTo?.steps ?? store.walkedSteps
         walkedTo = (to, steps)
         remote.go(from: min(from, to), to: to, steps: min(before, steps), steps)
+        if remote.isWalking { walking = true }          // `arrived` ends it, also when she is there at once
     }
 
     private func arrived() {
+        guard !remote.isWalking else { return }          // off again meanwhile
+        if walking {
+            withAnimation(still ? .easeOut(duration: 0.2) : .spring(duration: 0.35, bounce: 0.25)) { walking = false }
+            if ready { speak(after: 0.2) }
+            tell()
+        }
         let before = store.walkedSteps
         if store.steps != before { store.walkedSteps = store.steps }
         guard before < store.steps else { return }
@@ -185,6 +206,13 @@ struct HomeView: View {
         } else if road.stops.contains(where: { $0.steps > before && $0.steps <= store.steps }) {
             cheer()
         }
+    }
+
+    /// The line VoiceOver has not said yet; interrupted, at the next opening.
+    private func tell() {
+        guard untold, ready, !remote.isWalking, let line = store.sloLine else { return }
+        untold = false
+        UIAccessibility.post(notification: .announcement, argument: line.plain)
     }
 
     /// The bubble makes room for the jump.
@@ -216,6 +244,13 @@ struct HomeView: View {
 
     // MARK: pieces
 
+    private func meadow(_ light: SloLight, _ l: Layout) -> some View {
+        ComicCanvas(area: CGRect(x: 0, y: (l.raised ?? 632) - 10, width: 393, height: 880 - (l.raised ?? 632)), u: l.u) { [halftone] cg in
+            cg.meadow(light, top: l.raised, drop: l.drop, dots: halftone, bottom: 880)
+        }
+        .offset(y: l.base)
+    }
+
     /// Dark behind the clock and the battery, over any cloud.
     private func shade(_ l: Layout) -> some View {
         let full = max(20, l.safeTop - 12), all = full + 46 * l.u
@@ -234,18 +269,17 @@ struct HomeView: View {
             if shouting {
                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(SloVoice.flagShout.uppercased(), dots: halftone) }
                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
-            } else if let line = store.sloLine {
-                bubble(line, u: u, short: l.short)
+            } else if let line = store.sloLine, !walking {
+                // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
+                let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
+                let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
+                bubble(line, u: u, short: l.short, largest: tiny ? .xLarge : .accessibility1)
                     .frame(maxWidth: l.size.width - 32, maxHeight: room, alignment: .bottomLeading)
                     .frame(height: room, alignment: .bottomLeading)
                     .offset(x: 16, y: over - (jumping ? 16 * u : 0))
                     .allowsHitTesting(false)
                     .accessibilitySortPriority(10)
                     .transition(.opacity)
-            }
-            if asleep {
-                ComicCanvas(area: CGRect(x: 185, y: 430, width: 90, height: 100), u: u) { $0.zeds() }
-                    .offset(y: l.feet - 631 * u).transition(.opacity)
             }
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
             Color.clear.frame(width: 120 * u, height: 187 * u)
@@ -282,13 +316,14 @@ struct HomeView: View {
         }
     }
 
-    private func bubble(_ line: SloLine, u: CGFloat, short: Bool) -> some View {
+    /// `largest`: how far the words follow «Larger Text»; less where they would not fit whole.
+    private func bubble(_ line: SloLine, u: CGFloat, short: Bool, largest: DynamicTypeSize) -> some View {
         Bubble(tail: 112 * u - 16 - 6, tight: short) {
             SloWords(line).slo(short ? 19 : 20, .bold, relativeTo: .title3).lineLimit(short ? 3 : 4).minimumScaleFactor(0.7)
                 .fixedSize(horizontal: false, vertical: !large)
                 .frame(minWidth: 112 * u)
         }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .dynamicTypeSize(...largest)
         .id(line.id)
         .transition(still ? .opacity : .scale(scale: 0.9, anchor: .bottomLeading).combined(with: .opacity))
         .animation(.spring(duration: 0.35, bounce: 0.25), value: line.id)

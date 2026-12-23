@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, avvisi, carte e Storico (A–H): «Va bene tutto»; «ricordati di usare l'icona nuova» → T-048
 - **23/12/2026**, frase 28, avviso della sera e regola delle 20: «Va tutto bene. Procedi» → T-049
 - **23/12/2026**, frasi avanti, in linea, indietro: «Queste 3 vanno bene»; «dopo le ore 20 devi dirgli qualcosa del tipo: dai, ti mancano 1000 passi, virgola, bastano n minuti» → D-073, T-049
 - **23/12/2026**, 23 frasi di Slo per la Home: «Ok vanno bene» → T-048

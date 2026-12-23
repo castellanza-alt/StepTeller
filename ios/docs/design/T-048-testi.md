@@ -53,8 +53,8 @@ Stessa frase del fumetto, all'ora scelta da chi usa l'app (di serie le 20:30).
 | serie in pericolo, con Jolly | come sopra | …e in coda: Se ti fermi qui, un Jolly salva la serie. |
 | passi non noti | Quanto manca all'obiettivo? | Vieni a vedere. |
 
-## Mai approvati da William
-Le altre notifiche, le carte e lo Storico di `T-039-testi.md`, mandati a William il 23/12 con due ritocchi del Director. Valgono solo dopo il suo sì.
+## Fuori dalla Home · approvati da William il 23/12/2026 («Va bene tutto»)
+Le altre notifiche, le carte e lo Storico di `T-039-testi.md`, con due ritocchi del Director (D e F).
 
 | | Dove | Testo |
 |---|---|---|

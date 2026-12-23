@@ -1,5 +1,7 @@
 # M3. Le immagini di tutta la strada
 
+**Piani consegnati al Developer il 23/12/2026:** file, quote e pezzi a parte in `T-041-consegna.md`, che vale più di questo foglio dove i due non coincidono.
+
 ## Esito, 23/12/2026
 
 **La strada è montata nelle tre luci, treno compreso. I crediti AI di Canva sono finiti: mi sono fermato (D-035).**

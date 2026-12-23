@@ -1,6 +1,9 @@
 # T-041 M4 · Il mondo illustrato nel resto dell'app (Designer, 23/12/2026)
 
-**Fermi pronti, non ancora la specifica.** 14 immagini su 393 × 852 in `/Volumes/SSD/Temp/NEAT/t041/m4/`; tutte insieme in `M4-tutto.png`.
+**Approvati da William il 23/12 (D-065).** Specifica a pezzi: **1** `M4-1-pulsante.md` e **2** `M4-2-feste.md` pronti; Storico, Impostazioni,
+primo avvio e widget seguono. Dove i pezzi e questo foglio non vanno d'accordo, valgono i pezzi.
+
+**I fermi.** 14 immagini su 393 × 852 in `/Volumes/SSD/Temp/NEAT/t041/m4/`; tutte insieme in `M4-tutto.png`.
 Solo immagini che avevamo già e disegno vettoriale: niente crediti, niente acquisti. Nessun testo nuovo, nessun nome di posto.
 
 ## Un pulsante solo (`1-pulsante`)

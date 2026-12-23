@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, fermi del resto dell'app (T-041 M4) in chat; alla domanda «va bene quello stile per tutta l'app col pulsante a targa rossa, o
+  preferisci tenere il guscio?»: «Va bene». → D-065
 - **23/12/2026**, Home nuova (T-042), due video e tre luci in chat; alla domanda se metterla su TestFlight dopo correzioni e collaudo:
   «Sì, mettila». → build di prova quando il QA ha finito
 - **23/12/2026**, frasi nuove senza posti (T-042) lette in chat: «va bene. unica cosa: non "Con 12 minuti e siamo a metà" ma: "Cammina

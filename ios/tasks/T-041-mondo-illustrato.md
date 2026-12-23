@@ -73,3 +73,8 @@ bottone «Guarda avanti», stile a fumetto dal suo mockup).
 Tutta la strada montata nelle tre luci (b7c9bff, `t041/m3/M3-strada.png`), tavola mandata a William. 15 immagini e 9 ingrandimenti con Canva: la quota
 AI del piano è finita, nessun acquisto. Ritocchi chiesti, in locale: casa tagliata prima del ponte (dal primo paesaggio), fine del viadotto, luna che non
 tocca il monte, lanterna non coperta da Slo. Non provati: movimento su tutta la strada, peso, memoria, SE e Pro Max.
+
+### Director, 23/12/2026: M4, fermi del resto dell'app
+14 immagini del Designer (0885708, `t041/m4/`), viste e mandate a William: pulsante unico a targa, festa e tre carte dei Jolly, Storico, Impostazioni, primo avvio,
+widget. Deciso: 30 fondali per i widget (circa 2,1 MB) vanno bene; nel widget piccolo la parola «passi» può mancare. **William, 23/12: «Va bene»** (D-065):
+stile per tutta l'app e pulsante a targa al posto del guscio. Ora la specifica, poi il Developer. Niente di tutto questo entra nella build di prova con la Home.

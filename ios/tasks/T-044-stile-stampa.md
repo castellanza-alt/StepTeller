@@ -73,3 +73,7 @@ Note brevi in `ios/docs/design/T-044-stampa/T-044-stampa.md` sul ramo `design/T-
 
 23/12: A, B e C pronte e mandate a William. **Scelta la A, in piano (D-068).** I nove stili si fanno tutti sulla A, strada a 0 gradi; B, C e la pendenza sono chiuse. Dove questo
 compito parla di diagonali, tagli e profondità, vale D-068.
+
+23/12, sera: nove stili e tre intensità mandati a William. **Scelto lo 04, Pop psichedelico (D-069).** Sei varianti sulla Home A, in `/Volumes/SSD/Temp/NEAT/t044/pop/`:
+4A più ordinata, 4B coi nostri colori, 4C anni Settanta, 4D al massimo, 4E mondo a forme, 4F di notte. Le onde non partono dal sole, si ripetono a mattonelle, si muovono piano e
+stanno ferme con Riduci movimento; niente richiami a droghe né a film, dischi o artisti riconoscibili. Sera, festa e video dopo la scelta della variante.

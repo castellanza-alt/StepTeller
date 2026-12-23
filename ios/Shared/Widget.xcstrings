@@ -990,7 +990,7 @@
       }
     },
     "w.vo.days" : {
-      "comment" : "Widget. Letto dopo il conto del giorno. Il plurale segue i giorni. Segnaposto: %1$@ = n, %2$@ = jolly.",
+      "comment" : "Widget. Letto dopo il conto del giorno. Il plurale segue i giorni; {jolly} può essere 0, 1 o più: usare una forma che va sempre bene, come «Jokers: {jolly}». Segnaposto: %1$@ = n, %2$@ = jolly.",
       "extractionState" : "manual",
       "localizations" : {
         "it" : {

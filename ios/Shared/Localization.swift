@@ -29,8 +29,11 @@ enum L10n {
 
     /// Between two labels side by side («passi · 17 giu 2026»): not a sentence.
     static let dot = " · "
-    /// Between the two lines of a title when they become one: Japanese and Chinese have no spaces.
-    static let gap = ["ja", "zh"].contains(Locale.current.language.languageCode?.identifier ?? "") ? "" : " "
+    /// A title of two lines, in one: Japanese and Chinese have no spaces.
+    static func oneLine(_ key: String) -> String {
+        let (words, locale) = find(key, Phrase.table(of: key))
+        return words.replacingOccurrences(of: "\n", with: ["ja", "zh"].contains(locale.language.languageCode?.identifier ?? "") ? "" : " ")
+    }
 
     static func text(_ n: Notice) -> ReminderContent { ReminderContent(title: text(n.title), body: text(n.body)) }
 

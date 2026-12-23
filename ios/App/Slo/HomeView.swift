@@ -509,7 +509,7 @@ private struct TopSigns: View {
                 .animation(.easeInOut(duration: 0.2), value: place)
                 .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
                 ComicCanvas(area: CGRect(x: 0, y: 120, width: 240, height: 75), u: u) { cg in
-                    cg.ticket(L10n.text(Phrase("home.jolly", .number(jolly))).uppercased(), full: jolly > 0)
+                    cg.ticket(L10n.text(Phrase("home.jolly", .number(jolly), plural: jolly)).uppercased(), full: jolly > 0)
                 }
                 .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
             }

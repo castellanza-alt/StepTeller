@@ -31,3 +31,33 @@ Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
 5. La voce cattiva non si tocca.
 
 ## Esito
+**Passo 3, Developer, 24/12/2026**
+Fatto: neve, cataloghi, prova automatica, foglio per il Traduttore. PR in bozza sopra la 77; niente unito, nessuna build. **L'italiano non è cambiato di una parola** e nessuna frase approvata ha avuto bisogno
+di essere cambiata per entrare nei cataloghi.
+
+**Neve** (commit a parte): fiocchi morbidi, senza contorno, più piccoli, tutti dietro Slo. Fermi in `/Volumes/SSD/Temp/NEAT/t048/`: `neve-giorno.png`, `neve-notte.png`.
+
+**Come funziona:** il nucleo sceglie la frase e dà chiave e numeri (`Phrase.swift`); l'app la scrive nella lingua del telefono (`L10n` in `Localization.swift`). I test leggono l'italiano dagli stessi cataloghi,
+anche su Linux. Spiegato nel README, sezione «Lingue».
+
+**Per il Traduttore:** `localizzazione/NEAT_2.0_testi_nuovi.xlsx`. 265 righe (210 testi, molti con singolare e plurale), circa 1.600 parole. Tre fogli: istruzioni; testi; «Da ricontrollare», 22 traduzioni
+vecchie riusate con l'italiano ritoccato («streak» → «serie», maiuscole → minuscole). Compilato il foglio: `python3 scripts/cataloghi.py`, e si tolgono da `localizzazione/in_attesa.txt` gli ID tradotti.
+**Finché non è tradotto, le altre lingue sono metà e metà:** nuovo in italiano, vecchio nella loro lingua (`testi-inglese-a-meta.png`). Prima di pubblicare, `in_attesa.txt` deve essere vuoto.
+
+**Prova automatica** (`TextsTests`): fallisce se una parola mostrata è scritta nel codice, se una chiave non esiste o non si usa, se manca una lingua, se segnaposto, plurali o parti in rosso non tornano. Provata
+rimettendo «Indietro» nel codice e togliendo una chiave dall'attesa: fallisce.
+
+**Scelte mie**
+- Quattro parole restano accanto a un numero disegnato a parte («4.200 PASSI», «22 giorni»): il numero viene sempre prima, in tutte le lingue.
+- L'ora nell'anteprima dell'avviso e i nomi dei giorni seguono il telefono; in italiano sono come prima.
+- VoiceOver dice prima il conto e poi serie e Jolly, in due frasi, invece di una frase incollata. Nel widget, con un passo solo, ora legge «1 passo», non «1 passi».
+
+**Prove:** 202 test; Debug e Release compilano; schermate in italiano, inglese e giapponese (`testi-app`, `testi-primo-avvio`, `testi-feste`); VoiceOver letto su festa, Home e Storico. Revisione indipendente: 3,6 milioni
+di frasi confrontate tra il nucleo vecchio e il nuovo, nessuna diversa. Sei difetti trovati e corretti: due buchi nella prova automatica; «Jolly» senza plurale; un'abbreviazione tedesca nello Storico; un titolo letto
+attaccato in giapponese; una nota sul portoghese.
+
+**Da sapere**
+- **Permesso di Salute:** il testo è cambiato con la 2.0, ma nelle nove lingue c'è ancora quello della 1.x. È nel foglio, da rifare.
+- **Caratteri giapponesi, coreani e cinesi:** quelli dei titoli contengono solo i segni dei testi vecchi. Dopo la traduzione vanno rifatti, se no i segni nuovi escono col carattere di iOS.
+- Le righe della voce cattiva restano nel foglio vecchio, com'erano; non entrano nei cataloghi perché la 2.0 non le usa.
+- Non provato: Linux (lo fa la CI della PR), un iPhone vero, la carta «Ci ha pensato un Jolly» a schermo (la frase è coperta dai test), la lunghezza delle altre lingue: si vede solo a traduzione fatta.

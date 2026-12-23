@@ -219,7 +219,7 @@ struct PartyView: View {
         case .jolly(let j): j.kind == .used ? "jolly.used" : j.kind == .earned ? "jolly.earned" : "jolly.gift"
         }
     }
-    private var title: String { L10n.text(words).replacingOccurrences(of: "\n", with: L10n.gap) }
+    private var title: String { L10n.oneLine(words) }
 
     private var lines: [Phrase] {
         switch item {

@@ -60,7 +60,7 @@ semplificato e tradizionale: l'app segue la lingua del telefono (o quella scelta
 - **Cataloghi**: `App/Localizable.xcstrings` (app), `Shared/Widget.xcstrings` (ID che cominciano per `w.`, `n.`, `notif.`: widget e notifiche,
   nell'app e nell'estensione), `App/InfoPlist.xcstrings` e `LiveActivity/InfoPlist.xcstrings` (permessi di Salute).
 - **Nel codice nessuna parola**: il nucleo dà una `Phrase` (chiave, valori, numero del plurale), l'app la scrive con
-  `L10n.text(Phrase("home.jolly", .number(3)))` o `L10n.text("set.you")`. Una frase è una voce intera: niente pezzi incollati.
+  `L10n.text(Phrase("w.togo", .number(38)))` o `L10n.text("set.you")`. Una frase è una voce intera: niente pezzi incollati.
 - **Segnaposto** `{passi}` → `%1$@` nell'ordine della colonna «Segnaposto», che è quello dei valori di `Phrase`; le lingue possono spostarli.
   Righe `.one`/`.other` → una chiave con plurale. `*…*` = parte in rosso.
 - **Prova automatica** (`TextsTests`, anche su Linux): fallisce se una parola mostrata è scritta nel codice, se una chiave manca o non si usa, se

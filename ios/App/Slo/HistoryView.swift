@@ -174,7 +174,7 @@ struct HistoryView: View {
     private func amount(_ steps: Int, _ km: Double) -> String { amount(metric == .steps ? LocalFormat.integer(steps) : distance(km)) }
     private func amount(_ written: String) -> String {
         switch metric {
-        case .steps: L10n.text(Phrase("w.inline", .text(written)))
+        case .steps: L10n.text(Phrase("history.value.steps", .text(written)))
         case .distance: unit == .miles ? L10n.text(Phrase("history.value.mi", .text(written))) : L10n.text(Phrase("history.value.km", .text(written)))
         }
     }

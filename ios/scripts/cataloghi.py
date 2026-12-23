@@ -95,14 +95,15 @@ def params_of(key, row):
     return PARAMS.get(key, [])
 
 
-def to_format(where, text, params, one=False):
+def to_format(where, text, params, one=False, plural=False):
     """{name} → %N$@. In «one» of the old sheet a written 1 becomes the number."""
     if one and "{" not in text and params:
         text = re.sub(r"(?<!\d)1(?!\d)", "{" + params[0] + "}", text)
     found = re.findall(r"\{(\w+)\}", text)
     if sorted(found) != sorted(params):
         sys.exit(f"{where}: segnaposto {found}, attesi {params}")
-    if not params:
+    # a plural always goes through a format, also without placeholders
+    if not params and not plural:
         return text
     text = text.replace("%", "%%")
     for i, name in enumerate(params, 1):
@@ -125,7 +126,7 @@ def localization(key, rows, col, lang, state="translated"):
         if text.count("*") != red:
             sys.exit(f"{i} [{lang}]: {text.count('*')} asterischi, attesi {red}")
         form = i.rsplit(".", 1)[1] if i != key else ""
-        out[form] = to_format(f"{i} [{lang}]", text, params_of(key, rows[i]), form == "one")
+        out[form] = to_format(f"{i} [{lang}]", text, params_of(key, rows[i]), form == "one", bool(form))
     if "" in out:
         return unit(out[""], state)
     variants = {c: unit(out[c], state) for c in PLURAL_CATEGORIES.get(lang, ["one", "other"])}

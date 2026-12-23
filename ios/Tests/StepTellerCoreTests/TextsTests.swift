@@ -12,44 +12,59 @@ final class TextsTests: XCTestCase {
     /// Words in the code that nobody reads on the screen, or that are the same in every language. Any other has its place in the sheet of
     /// `localizzazione/`.
     private static let allowed: [String: Set<String>] = [
-        "*": ["NEAT", "Slo", "Anton-Regular",
-              // names of drawings, by light and by pose
-              "giorno", "sera", "notte", "medio", "piccolo", "testina", "luna", "bagliore", "lucciola", "cammina", "corre", "dorme", "esulta",
-              "felice", "ferma", "saluta", "Strada", "Sfondi", "webp",
-              // Rive
-              "Entrata", "annuisce", "luce", "parla", "slo", "tocco", "intro", "riv",
-              // languages, tables, formats
-              "it", "ja", "ko", "zh", "lproj", "Widget", "Localizable", "EEE", "EEEE", "EEEEdMMMM", "MMMMy", "MMMy",
-              // the version in the bundle, the kind of the widget, the letters of an SVG path
-              "CFBundleShortVersionString", "StepsWidget", "MLHVQZ"],
-        // names of screens and of animations, never shown
-        "*code": ["contents", "opacity", "wave", "fade", "hop", "in", "jump", "party", "flow", "glow", "trip", "fall", "lands", "sway", "cut", "tab",
-                  "case", "light", "best", "steps", "storico", "impostazioni", "oggi", "goal", "gift", "reminder", "events", "touch", "stepteller",
-                  "earned", "used", "break", "calibration", "jolly", "speed", "streak", "theme", "units",
-                  "notif.", "stepteller.reminder.", "stepteller.roast.", "roast.", "stepteller.event."],
+        "*": ["NEAT", "Slo"],
+        // the core and the app underneath: names of states, prefixes, files, formats
+        "SloVoice.swift": ["touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
+        "RoastPlan.swift": ["roast.", "stepteller.roast."], "StreakEvents.swift": ["earned", "goal", "used", "stepteller.event."],
+        "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"],
+        "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "theme", "units"],
+        "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
+        "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
+        // drawings and animations, by light, pose and place
+        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta"],
+        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "light", "luna"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
+        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["fall", "lands", "opacity", "sway"],
+        "DayStrip.swift": ["testina", "contents", "fade", "hop", "in", "opacity", "wave"], "StepsWidgetView.swift": ["Sfondi", "medio", "piccolo", "testina"],
+        "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
+        "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "best", "steps", "storico"],
+        "RootView.swift": ["oggi", "stepteller"],
+        "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
+                               "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
+        // Rive, and its line in the log
+        "SloFigure.swift": ["annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
+        "IntroScene.swift": ["Entrata", "intro", "notte", "riv", "slo-entrata.riv: "],
         // the log, for who develops
-        "EventNotifier.swift": ["events:  marked, not sent (on: , allowed: , app open: )", "events:  sent", " for 08:00", "events:  withdrawn, no longer true"],
-        "WidgetReminder.swift": ["widget: no reminder pending for today", "widget: goal reached with  steps, reminder cancelled",
+        "EventNotifier.swift": ["events", "events:  marked, not sent (on: , allowed: , app open: )", "events:  sent", " for 08:00", "events:  withdrawn, no longer true"],
+        "WidgetReminder.swift": ["reminder", "widget: no reminder pending for today", "widget: goal reached with  steps, reminder cancelled",
                                  "widget: reminder already up to date", "widget: reminder rewritten with  steps"],
-        "IntroScene.swift": ["slo-entrata.riv: "], "SloFigure.swift": ["slo.riv: "],
         // titles of notifications of the first builds, only to recognise them and write them again
-        "OldVoicePlan.swift": ["Due passi insieme?", "Quanto manca", "Bandierina presa!", "Obiettivo raggiunto!", "alla bandierina", "all'obiettivo"],
+        "OldVoicePlan.swift": ["Due passi insieme?", "Quanto manca", "Bandierina presa!", "Obiettivo raggiunto!", "alla bandierina", "all'obiettivo", "slo"],
     ]
     /// The Italian dates of the web app, golden in `HistoryStats`; the other languages take theirs from iOS. The bad voice has texts of its own
     /// and is off in 2.0.
     private static let aside = ["HistoryLabels.swift", "NastyCatalog.swift", "NastyCatalog+Bordo.swift", "NastyPicker.swift", "NastyBubble.swift"]
 
-    /// The literals of a file that are words and are neither keys nor allowed.
+    /// Every word of the Italian catalogs: a literal with one of them is a text, whatever is around it («Passi/giorno»).
+    private static func words(_ text: String) -> Set<String> {
+        Set(text.lowercased().components(separatedBy: CharacterSet.letters.inverted).filter { $0.count > 2 })
+    }
+    private static let vocabulary = Catalogs.shared.texts.values.flatMap(\.values).compactMap { $0["it"] }.flatMap(\.forms.values)
+        .reduce(into: Set<String>()) { $0.formUnion(words($1)) }.subtracting(["slo", "neat"])
+
+    /// The literals of a file that are words and are neither keys nor allowed; and the keys that no catalog has.
     private func loose(_ file: SwiftFile, keys: Set<String>) -> [String] {
         guard !Self.aside.contains(file.name) else { return [] }
-        let here = Self.allowed["*"]!.union(Self.allowed["*code"]!).union(Self.allowed[file.name] ?? [])
+        let here = Self.allowed["*"]!.union(Self.allowed[file.name] ?? []), families = Set(keys.map { $0.prefix { $0 != "." } })
         return file.literals.compactMap { literal in
             // what the interpolations add has its own literals
-            let text = Self.withoutInterpolations(literal.text)
+            let text = Self.withoutInterpolations(literal.text), found = "\(file.name):\(literal.line) «\(literal.text)»"
             guard !keys.contains(text), !here.contains(text), text.range(of: "\\p{L}{2}", options: .regularExpression) != nil else { return nil }
+            // «home.nuovo», wherever it is written
+            if text.range(of: "^[a-z]+(\\.[A-Za-z0-9]+)+$", options: .regularExpression) != nil, families.contains(text.prefix { $0 != "." }) { return found }
             // «stepteller.goal», «transform.scale», «%04d-%02d», «jollyGifts», «https://…»: one word with a mark or a capital inside
             let technical = "^(https?://\\S+|[%\\w/]*[A-Za-z0-9]?[._/:%-][\\w./:%-]*|\\\\u\\{\\w+\\}|[a-z]+([A-Z][a-z0-9]*)+)$"
-            return text.range(of: technical, options: .regularExpression) != nil && !text.hasSuffix(".") ? nil : "\(file.name):\(literal.line) «\(literal.text)»"
+            let isTechnical = text.range(of: technical, options: .regularExpression) != nil && !text.hasSuffix(".") && Self.words(text).isDisjoint(with: Self.vocabulary)
+            return isTechnical ? nil : found
         }
     }
 
@@ -69,6 +84,14 @@ final class TextsTests: XCTestCase {
         XCTAssertEqual(files.flatMap { loose($0, keys: keys) }, [])
     }
 
+    /// An allowed word that the code no longer has leaves the list.
+    func testAllowedWordsAreWritten() throws {
+        let written = Dictionary(grouping: try SwiftFile.all(), by: \.name).mapValues { Set($0.flatMap(\.literals).map { Self.withoutInterpolations($0.text) }) }
+        for (file, words) in Self.allowed where file != "*" {
+            XCTAssertEqual(words.subtracting(written[file] ?? []).sorted(), [], file)
+        }
+    }
+
     /// The check itself: it sees the texts, and only them.
     func testTheCheckSees() {
         let code = #"""
@@ -83,10 +106,13 @@ final class TextsTests: XCTestCase {
         Text("Anche questo")
         #endif
         Text("Fine.")
+        Text("Passi/giorno"); Text("Obiettivo:\(n)"); Text("\(n)/giorno"); Text("giorno")
+        L10n.text(flag ? "home.back" : "home.nuovo")
         """#
         XCTAssertEqual(loose(SwiftFile(name: "Prova.swift", code), keys: ["home.back"]),
                        ["Prova.swift:2 «Ciao»", "Prova.swift:3 «passi»", #"Prova.swift:4 «\(n) giorni di \(ok ? "fila" : "home.back")»"#, "Prova.swift:4 «fila»",
-                        "Prova.swift:9 «Anche questo»", "Prova.swift:11 «Fine.»"])
+                        "Prova.swift:9 «Anche questo»", "Prova.swift:11 «Fine.»", "Prova.swift:12 «Passi/giorno»", #"Prova.swift:12 «Obiettivo:\(n)»"#,
+                        #"Prova.swift:12 «\(n)/giorno»"#, "Prova.swift:12 «giorno»", "Prova.swift:13 «home.nuovo»"])
         let calls = SwiftFile(name: "Prova.swift", #"a(Phrase("a.b", .number(f(1, 2)), .text("x, y"), plural: n)); Phrase("c.d"); Phrase(key, .number(1))"#).phrases
         XCTAssertEqual(calls.map { "\($0.key) \($0.values) \($0.plural)" }, ["a.b 2 true", "c.d 0 false"])
     }

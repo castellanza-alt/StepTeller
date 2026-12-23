@@ -82,6 +82,7 @@ history.unit.mi
 history.unknown
 history.value.km
 history.value.mi
+history.value.steps
 home.ahead
 home.back
 home.days

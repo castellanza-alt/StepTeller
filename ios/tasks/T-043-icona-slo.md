@@ -42,3 +42,5 @@ In `/Volumes/SSD/Temp/NEAT/t043/`:
 Note brevi in `ios/docs/design/T-043-icona/T-043-icona.md` su un ramo `design/T-043-icona`.
 
 ## Esito
+23/12: tre proposte più una con le ciglia (`design/T-043-icona`, f19f8ff). William: «Facciamo la seconda, quella con solo il volto». Scelta la **B** senza ciglia, montata in
+`App/AppIcon.icon` e in `Shared/Mondo/icona.webp` su `uscita/2.0-prova` (c67d5e8). Compilata con lo strumento di Apple; su un iPhone vero ancora da guardare.

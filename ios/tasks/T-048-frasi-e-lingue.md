@@ -30,4 +30,17 @@ Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
 4. **Per il Traduttore, un file unico** in `localizzazione/`: chiave, italiano, dove appare, segnaposto, spazio massimo, plurali, forme col genere. Solo i testi nuovi: quelli già tradotti si riusano.
 5. La voce cattiva non si tocca.
 
+## Passo 4 nel dettaglio (Traduttore)
+Ramo `task/T-048-lingue` da `origin/task/T-048-cataloghi` (PR #78, ec7e619), PR in bozza sopra la #78. L'italiano del foglio è approvato: non si cambia.
+1. `localizzazione/NEAT_2.0_testi_nuovi.xlsx`: 265 righe in nove lingue, più le 22 di «Da ricontrollare». Glossario e tono come in `GLOSSARIO.md`, col suo aggiornamento (Slo, traguardo, avanti e indietro rispetto al solito).
+2. **Slo è femmina** in ogni lingua che lo dice («Io sono pronta»). Chi legge ha tre forme: f, m, n; la n non deve far capire nessun genere.
+3. Frasi da fumetto: corte, parlate, come le direbbe chi è nato in quella lingua. Se una traduzione fedele suona da manuale, si riscrive tenendo il senso.
+4. **Saltare** `first.reminder.example` e `first.reminder.example.name`: l'esempio nel primo avvio deve essere uguale all'avviso vero, approvato il 23/12 («Dai, ti mancano 1.800 passi» · «Bastano 18 minuti.»),
+   e userà quei testi. Lo cambia il Developer dopo le traduzioni.
+5. Poi `python3 scripts/cataloghi.py`, `in_attesa.txt` con solo quelle due righe, `swift test`. Rilettura finale di ogni lingua, fatta da capo e senza guardare la prima stesura.
+6. In Esito: le frasi più lontane dall'italiano con il perché, e quelle vicine al limite di lunghezza.
+
+## Passo 5 nel dettaglio (Developer, dopo il 4)
+Esempio dell'avviso uguale a quello vero; caratteri giapponesi, coreani e cinesi dei titoli rifatti; schermate delle nove lingue per controllare le lunghezze; `in_attesa.txt` vuoto.
+
 ## Esito

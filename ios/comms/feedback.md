@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, T-040, scelta tra i tre bottoni (immagine in chat): «2 guscio». → D-061, T-040
 - **23/12/2026**, build 1.261.1 presunta (2.0, TestFlight), scritto nella chat del QA: «Guardavo la nuova app: molto bene, facciamo
   solo qualche cambiamento.» Vuole: al primo avvio Slo che «spunta magari dal basso in primo piano con la testa e poi
   indietreggia e va nello sfondo […] un effetto wow»; i pulsanti sotto «un pochino meno noiosi con quella pillola regolare»;

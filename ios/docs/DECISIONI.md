@@ -34,6 +34,7 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   forma meno regolare della pillola; il fumetto sta accanto al volto di chi parla. Il Director aggiunge (ribaltabile):
   l'entrata vale anche per chi aggiorna; la forma dei bottoni la sceglie William tra tre proposte; nel primo avvio i
   comandi vanno sotto la strada, come la scheda della Home. Compito T-040.
+  **Bottone scelto da William il 23/12: «2 guscio»** (la cupola rossa di Slo con l'orlo crema, `docs/design/T-040-primo-piano.md` §2).
 - **D-060 La 2.0 si costruisce intera, prova la mattina del 23/12 (22/12/2026, William).** «Fai fare un completo restyling
   della app con la grafica che ci siamo detti. Domani mattina, tra sette ore, al mio risveglio voglio poter testare questa
   nuova versione.» Vale come sì alla build TestFlight della 2.0 dal ramo di lavoro (eccezione a D-003 per questa prova);

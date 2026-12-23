@@ -76,6 +76,7 @@ Il resto è approvato («molto bene»): non si ridisegna altro. I testi non camb
 - D2 approvata per il montaggio (69373e9), stesso ramo e stessa PR #69. William non l'ha ancora giudicata.
 - Chi ha già finito l'introduzione sulla 1.261.1 vede l'entrata una volta, con il percorso di chi aggiorna; dati e permessi non
   si toccano. Con «Riduci movimento» va dritto in Home.
+- **Bottone: 2, il guscio** (scelta di William, 23/12). Cartello e bandiera non si costruiscono.
 - Dopo mezzanotte non si dice «Domani strada nuova»: si usa una frase che esiste già.
 
 ## Esito

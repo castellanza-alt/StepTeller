@@ -62,3 +62,9 @@ PR 70 in bozza (`task/T-042-home`, c7e7168): Home a fumetto nel mondo illustrato
 Release riuscite, SE, iPhone e Pro Max nelle tre luci al Simulatore. Video e schermate visti dal Director e mandati a William.
 Correzioni chieste prima del collaudo: il fumetto anticipa il finale; il mondo parte già a metà strada; schermata di lancio con le colline vecchie; due serie di «z»; coda del
 fumetto di un altro colore. Non provati: iPhone vero (60 fotogrammi, memoria, formato), VoiceOver ascoltato, altre lingue, CI.
+
+### Director, 23/12/2026: collaudo del QA
+c67d5e8, solo Simulatore: nessun bloccante, dati conservati da 1.261.1 e da 1.3 (`comms/qa/T-042.md` su `qa/T-042`, c225a9e). Il difetto medio («Torna da Slo» toccato
+mentre corre) è corretto in da65b45, da rivedere a schermo. Tre minori al Developer: giorni sbagliati sulla carta del Jolly guadagnato ieri; «Salta» di chi aggiorna, che
+dalla schermata 0 deve portare dritto alla Home (D-059, scelta del Director); ultima schermata che dice «La prima tappa è a…» anche a chi ha già camminato (testi da
+approvare). Non provati: iPhone vero, Watch, widget, notifiche, VoiceOver ascoltato, giorno che cambia mentre la festa aspetta.

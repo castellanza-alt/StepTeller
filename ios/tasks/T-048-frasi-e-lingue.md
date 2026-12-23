@@ -61,3 +61,35 @@ attaccato in giapponese; una nota sul portoghese.
 - **Caratteri giapponesi, coreani e cinesi:** quelli dei titoli contengono solo i segni dei testi vecchi. Dopo la traduzione vanno rifatti, se no i segni nuovi escono col carattere di iOS.
 - Le righe della voce cattiva restano nel foglio vecchio, com'erano; non entrano nei cataloghi perché la 2.0 non le usa.
 - Non provato: Linux (lo fa la CI della PR), un iPhone vero, la carta «Ci ha pensato un Jolly» a schermo (la frase è coperta dai test), la lunghezza delle altre lingue: si vede solo a traduzione fatta.
+
+**Passo 4, Traduttore, 24/12/2026**
+Fatto: 263 righe su 265 in nove lingue; restano in attesa solo i due esempi dell'avviso. PR in bozza sopra la 78; niente unito, nessuna build. Italiano non toccato.
+`cataloghi.py` passa e `in_attesa.txt` ha solo quelle due righe. Le 22 di «Da ricontrollare» vanno bene com'erano.
+
+**Rilettura:** ogni lingua riletta riga per riga da un lettore che non aveva visto la prima stesura (tre agenti, non persone di madrelingua). Corretti una sessantina di punti: errori veri («até 10 minutos» in portoghese
+diceva il contrario), frasi tradotte alla lettera e modi di dire solo spagnoli.
+
+**Le più lontane dall'italiano, e perché**
+- `jolly.used` («Ci ha pensato un Jolly»): alla lettera non esiste. EN «A Joker had your back», ES «Un Comodín al rescate», FR «Un Joker a assuré», DE «ha aiutato», JA e KO «ha protetto», ZH «ha dato una mano».
+- `slo.shout`: gridato, massimo 14 lettere. EN «We made it!», FR «On y est !», DE «Geschafft!», JA «ゴール！».
+- `slo.done`: un complimento che vale per tutti («Well done», «Muy bien», «Bravo»), uguale nelle tre forme.
+- `slo.touch.step`: EN «You take a step, I take a step», FR «Tu fais un pas, moi aussi»; alla lettera sembrava di spartirsi qualcosa.
+- `slo.ahead` in JA («buon passo») e ZH («sei avanti sui tempi»): «davanti» lì vuole un avversario.
+- «Te ne restano 2»: in EN, ES, DE e PT c'è il nome del Jolly, se no sembrano giorni.
+- `jolly.used.day` in DE e PT: senza «Domenica» dentro la frase, per la forma della data di iOS.
+- `slo.risk.jolly` in JA e KO: «anche se ti fermi qui», più naturale di «se».
+- `party.steps` in JA e KO: «6.500 passi / traguardo 6.000»; «6.500 su 6.000» lì non ha senso.
+- `first.meet`: EN «Get to know Slo», DE «Slo kennenlernen»; «Let's meet» è darsi appuntamento.
+
+**Vicine al limite** (da guardare per prime nelle schermate)
+- DE: `road.three` (22 su 22), `road.quarter`, `jolly.gift` (12 su 12), `first.skip` (12 su 12), `first.address`, `first.goal.usual`, `p.health.widget` (193 su 200).
+- FR: `first.goal.usual` (30 su 30, 31 se la media supera 9.999), `first.meet` (20 su 20), `road.three`, `n.unknown`, `set.pace`.
+- PT: `first.goal.usual` (come il francese), `history.title` (20 su 20), `road.three`. ES: `first.address`. EN: `road.three.near`.
+- JA, KO e ZH: oltre la metà del limite, che è solo una stima, `party.thanks`, `history.value.*`, `first.goal.start`, `first.ready.*.name` con nomi lunghi; in KO anche `party.steps`, `history.missed.*`, `first.new`,
+  `first.goal.usual`.
+
+**Da decidere**
+- In EN, DE, JA, KO e ZH la scelta femminile, maschile o neutro **non cambia nessun testo**, e i tre esempi del primo avvio sono uguali: lì la domanda e la voce in Impostazioni si potrebbero nascondere.
+- In America Latina iOS chiama l'app «Configuración», non «Ajustes». Con un solo spagnolo resta «Ajustes», come già nella 1.x.
+
+**Non provato:** le schermate nelle nove lingue (passo 5) e una lettura di persone madrelingua. I percorsi di iOS (`home.health.path`) sono scritti a memoria, non controllati su un telefono.

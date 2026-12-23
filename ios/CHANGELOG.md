@@ -81,6 +81,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Tutti i testi nei cataloghi, pronti per nove lingue (T-048): Slo, Home, Storico, Impostazioni, primo avvio, feste, widget, notifiche e VoiceOver, una
   frase una voce, con plurali, forme col genere e parti in rosso. Italiano invariato; nelle altre lingue i testi nuovi restano in italiano finché non sono
   tradotti. Tolte le chiavi non più usate; una prova ferma ogni testo rimasto fuori o senza una lingua.
+- La 2.0 in nove lingue (T-048): 263 testi nuovi tradotti e riletti, compreso il permesso di Salute; restano in italiano solo i due esempi
+  dell'avviso nel primo avvio, che cambieranno. Glossario aggiornato con Slo.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

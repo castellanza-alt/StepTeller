@@ -77,3 +77,6 @@ compito parla di diagonali, tagli e profondità, vale D-068.
 23/12, sera: nove stili e tre intensità mandati a William. **Scelto lo 04, Pop psichedelico (D-069).** Sei varianti sulla Home A, in `/Volumes/SSD/Temp/NEAT/t044/pop/`:
 4A più ordinata, 4B coi nostri colori, 4C anni Settanta, 4D al massimo, 4E mondo a forme, 4F di notte. Le onde non partono dal sole, si ripetono a mattonelle, si muovono piano e
 stanno ferme con Riduci movimento; niente richiami a droghe né a film, dischi o artisti riconoscibili. Sera, festa e video dopo la scelta della variante.
+
+23/12, 19:30: William vuole tenere **il cielo dello 04 coi suoi colori** e «un filo semplificare e avere meno dettagli nelle immagini». Le varianti 4A–4F sono sostituite da cinque, tutte col
+cielo fisso: P1 ripulito, P2 disegnato a forme col contorno di Slo, P3 colline e terreno a onde, P4 quasi vuoto, P5 di notte sulla consigliata. Nella tavola il primo riquadro è lo 04 di oggi.

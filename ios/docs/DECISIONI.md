@@ -30,7 +30,9 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
 - **D-069 Lo stile è il Pop psichedelico, lo 04 dei nove (23/12/2026, William).** «Pop psichedelico.  Creiamo delle varianti?» Scelto contro il consiglio di
-  Director e Designer (tre intensità: stampa crema, 05, 07), che è chiuso. Quale variante è ancora da scegliere: sei in lavorazione (T-044). Valgono D-067 e D-068. Quando la
+  Director e Designer (tre intensità: stampa crema, 05, 07), che è chiuso. Poi: «Allora, a me piace
+  particolarmente il cielo con questi colori. Sì, per fare questo design dobbiamo un filo semplificare e avere meno dettagli nelle immagini. Però è bello, mi piace.» Quindi il
+  cielo e i colori dello 04 sono fissi e il paesaggio si semplifica; quanto, è ancora da scegliere (T-044). Valgono D-067 e D-068. Quando la
   variante è scelta, l'aspetto di D-065 va rifatto in tutta l'app; strutture, testi e funzioni restano.
 - **D-068 Slo cammina in piano verso destra, dal letto al traguardo (23/12/2026, William).** Sulle tre Home in stile stampa (T-044): «A ma fammi vedere i 9
   mockup. ricordati comunque sempre che poi slow dovrà muoversi camminando verso destra dal letto al traguardo, quindi non facciamo grafiche strane in cui

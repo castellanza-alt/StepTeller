@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, Pop psichedelico: «a me piace particolarmente il cielo con questi colori», «un filo semplificare e avere meno dettagli nelle immagini» → D-069, cinque varianti in T-044
 - **23/12/2026**, nove stili: «Pop psichedelico.  Creiamo delle varianti?» → D-069, sei varianti in T-044
 - **23/12/2026**, tre Home in stile stampa: «A ma fammi vedere i 9 mockup», Slo cammina in piano verso destra, niente salite né tre dimensioni → D-068
 - **23/12/2026**, tavola con nove stili della Home (cyber, sumi-e, graffiti, psichedelico, shonen, mecha, noir, costruttivista, glitch): «magari fai dei mockup con questi stili.

@@ -17,15 +17,22 @@ ingrandendo lo riempie di sfumature) e la prima collina 3b. Nessun acquisto.
 | 6 fronde (ciliegio, acero, edera, ortensia) | ritagliate, non ancora messe nella scena; il ciliegio nuovo sostituisce quello del video |
 | 5b strada | di riserva: ingrandita come serve sarebbe sfocata. Si usa 5a e il suo specchio |
 
-**Da rifare quando tornano i crediti:** la scena 4c, perché la casa è tagliata a sinistra. Per ora la copre un albero fatto con quelli del
-tempio e il loro specchio: da vicino si vede che è simmetrico. **Da finire:** il viadotto termina dietro quella casa e il treno prosegue
-oltre; alle tappe 4 e 5 Slo copre la lanterna; le finestre accese della città sono approssimate; la luna passa dietro il monte.
-Non provati: movimento, peso e memoria, SE e Pro Max.
+**Ritocchi del Director, fatti in locale il 23/12 (nessun credito):**
+- **Casa intera:** `casa.py` la prende dal paesaggio approvato (`gen/canva-1-4x.jpg`), la allinea alla scena 4c (errore mediano 4 pixel) e la cuce sulla
+  facciata, con il suo albero vero. Nuovo pezzo `4c-ponte-intero.png`. La scena 4c non va più rifatta.
+- **Viadotto e treno** finiscono dietro la chioma piena di quell'albero, a x 688 del piano delle case. Nell'app il treno va ritagliato lì.
+- **Luna** ferma sullo schermo a (318, 126): 20 punti sopra la cima (monte abbassato di 24). Non può toccarlo in nessuna tappa.
+- **Lanterne** del tempio e dell'arrivo a sinistra di Slo, libere.
+- Per far stare la casa **la strada di un giorno passa da 2.260 a 2.500 punti** (`LUNGA`): il Developer deve usare questa misura.
+
+**Da finire:** le fronde in primo piano (ciliegio nuovo) non sono in scena; un piccolo gradino fra le due colline; l'edera è simmetrica dove la strada
+si specchia, al ponte (la copre il pannello); alla ferrovia Slo copre la casetta sotto il viadotto; finestre della città approssimate.
+Non provati: movimento, peso e memoria.
 
 **Cambiato nei testi:** in ogni scena «empty magenta margin on the left and on the right: nothing touches the side edges»; per le colline
 il riferimento è il ritaglio della sola città, con «not big detailed tree crowns, no bright yellow-green leaves».
 Se Canva toglie il fondo da sola, l'immagine si posa su un foglio magenta e si esporta: non usa crediti.
-Sorgenti: `ritaglia.py` (toglie il magenta), `strada.py` (misure, luci, montaggio).
+Sorgenti: `ritaglia.py` (toglie il magenta), `casa.py` (casa intera), `strada.py` (misure, luci, montaggio).
 
 ---
 

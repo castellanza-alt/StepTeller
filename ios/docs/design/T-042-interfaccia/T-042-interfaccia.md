@@ -123,6 +123,8 @@ Più tappe prese insieme: scattano una dopo l'altra mentre la testina passa, con
 - **Scritte lunghe:** titolo al massimo 245, nastri al massimo 340; poi si rimpiccioliscono fino a 0,75. Tedesco provato nel fermo 13 con parole mie, da tradurre davvero.
 - VoiceOver: una sola voce per numero, obiettivo, minuti e tappe, come oggi; la striscia è nascosta.
 
+**Luna (T-041):** ferma sullo schermo a (330, 128), non scorre col cielo. Dove Slo sta più in alto (SE, testo grande) il monte sale e la luna non si disegna.
+
 ## 9. Non provato
 Coreano e cinese nel disegno, francese e spagnolo coi posti nuovi, AX su SE, movimenti (servono il video e l'app).
 La frase del fermo 14 in giapponese è un segnaposto. «BANDIERINA!» e i capitoli sono testi da far vedere a William.

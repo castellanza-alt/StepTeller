@@ -1,5 +1,9 @@
 # T-041, la Home nel mondo illustrato (D-062)
 
+> **Aggiornamento 23/12/2026.** Vale `M3-immagini.md` dove contrasta con questo testo: strada lunga 2.500 punti, luna ferma, treno sul viadotto,
+> ramo di ciliegio nuovo (non più dal video). L'interfaccia è quella di `../T-042-interfaccia/`.
+
+
 Ramo `design/T-041-mondo`. Immagini e video stanno sull'SSD (`/Volumes/SSD/Temp/NEAT/t041/`): qui ci sono solo sorgenti, testi e misure.
 
 ## M1. La testa nuova: scartata da William il 23/12/2026

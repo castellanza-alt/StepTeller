@@ -6,7 +6,8 @@ import cv2, numpy as np
 from ritaglia import ritaglia
 import piani as MO
 M = "/Volumes/SSD/Temp/NEAT/t041/m3/"; S = 3.0; W, H = 1179, 2556
-LUNGA, TERRA = 2260, 581.0
+LUNGA, TERRA = 2500, 581.0             # la strada di un giorno: allungata da 2260 per far stare la casa intera prima del ponte
+LUNA = (318, 126)                      # ferma sullo schermo: sta sopra la cima (y 164) in ogni tappa
 VEL = dict(cielo=.10, monte=.20, citta=.45, case=.80, strada=1.0)
 CAM = lambda t: t * (LUNGA - 393)
 # foglio.png: le immagini a cui Canva aveva tolto il fondo, rimesse sul magenta a grandezza originale (x, y, lato, alto)
@@ -27,7 +28,7 @@ def ritagli():
 
 # finestre e lanterne, in frazioni dell'immagine
 LUCI = {"4a-casa": [(.566, .684, .708, .761), (.498, .448, .659, .510), (.332, .453, .407, .514)], "4b-ferrovia": [(.340, .799, .422, .856), (.520, .799, .586, .856)],
-        "4c-ponte": [(.032, .524, .076, .563), (.139, .532, .166, .565), (.214, .551, .234, .581), (.044, .655, .074, .695)], "4d-tempio": [(.195, .675, .28, .74)], "4e-arrivo": [(.22, .59, .285, .645)]}
+        "4c-ponte-intero": [(.353, .524, .3805, .564), (.4235, .532, .442, .566), (.474, .551, .488, .582), (.360, .655, .3815, .697), (.295, .523, .316, .552), (.238, .632, .281, .70), (.284, .64, .309, .69)], "4d-tempio": [(.195, .675, .28, .74)], "4e-arrivo": [(.22, .59, .285, .645)]}
 CALDO = np.array([1.0, .78, .40], np.float32)
 FORZA = dict(giorno=0, sera=.75, notte=1)
 
@@ -63,11 +64,23 @@ def pezzo(n, largo, specchio=False, luce="giorno", aria=0):
     return o[:, ::-1] if specchio else o
 
 
-def albero(luce):
-    """Gli alberi a destra del tempio, uniti al loro specchio: contorno intero da due lati. Coprono il taglio della scena del ponte."""
-    a = pezzo("4d-tempio", 540, luce="giorno"); h, w = a.shape[:2]
-    a = a[:round(BASSO["4d-tempio"] * h), round(.832 * w):]; o = np.hstack([a[:, ::-1], a[:, 1:]])
-    return np.dstack([tinta(np.clip(o[..., :3] / np.maximum(o[..., 3:], 1e-3), 0, 1), luce) * o[..., 3:], o[..., 3]]).astype(np.float32)
+def ritaglio(n, largo, x0, y0, x1, y1, luce):
+    """Un pezzo solo di un'immagine: per esempio un cespuglio."""
+    a = pezzo(n, largo, luce=luce); h, w = H0, W0 = a.shape[:2]
+    a = a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].copy(); h, w = a.shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); m = np.hypot((x / w - .5) / .515, np.minimum(0, y / h - .62) / .64) < 1
+    g = a if luce == "giorno" else pezzo(n, largo)[int(y0 * H0):int(y1 * H0), int(x0 * W0):int(x1 * W0)]
+    m &= ~((g[..., 0] > g[..., 1] * 1.02) & (g[..., 0] > .15) & (x > w * .55)); m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))      # via il legno della casa
+    a *= cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8)[..., None]
+    return a
+
+
+def luna(c):
+    """Ferma, davanti al cielo e dietro il monte."""
+    y, x = np.mgrid[0:c.shape[0], 0:c.shape[1]]; lx, ly = LUNA[0] * S, LUNA[1] * S; d = np.hypot(x - lx, y - ly); m = np.clip(18 * S - d, 0, 1)[..., None]
+    c = c + np.exp(-(d / 180) ** 1.3)[..., None] * np.array([.35, .42, .55]) * .8
+    pieno = MO.hexa("FFF6DC") - np.clip((np.hypot(x - lx - 17, y - ly + 12) - 38) / 60, 0, 1)[..., None] * np.array([.10, .10, .06])
+    return np.clip(c * (1 - m) + pieno * m, 0, 1).astype(np.float32)
 
 
 def posa(tela, p, x, y):
@@ -85,40 +98,43 @@ def piani(luce="giorno", treno=None):
     if luce == "giorno":
         t[..., :3] = c
     else:
-        MO.H, MO.K, MO.LUNA = H, 3 * 393 / 720, (590, 262); z = MO.cielo(c, luce).astype(np.float32)
+        MO.H, MO.K, MO.LUNA = H, 3 * 393 / 720, (-9999, 0); z = MO.cielo(c, luce).astype(np.float32)
         t[..., :3] = z if luce == "sera" else MO.stelle(z, np.clip((c.min(2) - .12) / .75, 0, 1))
     t[..., 3] = 1
-    posa(P["monte"], pezzo("2-monte", P["monte"].shape[1] / S, luce=luce, aria=1), 0, 16)
-    posa(P["citta"], pezzo("3a-citta", 650, luce=luce, aria=.55), 0, 172)
-    b = pezzo("3b-citta", 650, luce=luce, aria=.55); r = np.clip(np.arange(b.shape[1]) / (36 * S), 0, 1)[None, :, None]; posa(P["citta"], b * r, 603, 158)
+    posa(P["monte"], pezzo("2-monte", P["monte"].shape[1] / S, luce=luce, aria=1), 0, 40)
+    posa(P["citta"], pezzo("3a-citta", 700, luce=luce, aria=.55), 0, 160)
+    b = pezzo("3b-citta", 700, luce=luce, aria=.55); r = np.clip(np.arange(b.shape[1]) / (36 * S), 0, 1)[None, :, None]; posa(P["citta"], b * r, 650, 145)
     for v, y in (("monte", 395), ("citta", 478)):       # sotto il piano resta pieno: lo coprono case e cespugli
         t = P[v]; j = round(y * S); t[j:round(TERRA * S)] = cv2.GaussianBlur(t[j - 40:j].mean(0, keepdims=True), (0, 0), 90, borderType=cv2.BORDER_REPLICATE)
         n = 90; k = np.linspace(0, 1, n)[:, None, None]; t[j - n:j] = t[j - n:j] * (1 - k) + t[j:j + 1] * k
     for n, largo, x, basso in SCENE:
-        if n == "albero":
-            q = albero(luce); posa(P["case"], q, x, TERRA + 1 - q.shape[0] / S)
+        if n == "cespuglio":                             # quello tondo a sinistra della prima casa
+            q = ritaglio("4a-casa", 420, .040, .692, .243, .870, luce); posa(P["case"], q, x, TERRA + 2 - q.shape[0] / S)
         elif n == "treno":
             if treno is not None:
-                q = pezzo("7-treno", 560, luce=luce); posa(P["case"], q, treno, BINARI - .605 * q.shape[0] / S)
+                q = pezzo("7-treno", 440, luce=luce); q = q[:, :max(1, round((TAGLIO - treno) * S))]; posa(P["case"], q, treno, BINARI - .605 * q.shape[0] / S)
         else:
-            q = pezzo(n, largo, luce=luce); posa(P["case"], q, x, TERRA + 1 - basso * q.shape[0] / S)
+            q = pezzo(n, largo, luce=luce); q = q[:, :round((TAGLIO - x) * S)] if n == "4b-ferrovia" else q; posa(P["case"], q, x, TERRA + 1 - basso * q.shape[0] / S)
     a = pezzo("5a-strada", 1320, luce=luce); y = TERRA - ALTO5 * a.shape[0] / S
+    P["luna"] = luce == "notte"
     posa(P["strada"], a, 0, y); posa(P["strada"], a[:, ::-1], 1320, y)
     return P
 
 
 BASSO = {"4a-casa": .86, "4b-ferrovia": .945, "4c-ponte": .916, "4d-tempio": .908, "4e-arrivo": .88}
 ALTO5 = .612
-BINARI = 397.0
+BINARI, TAGLIO = 427.7, 688            # il viadotto e il treno finiscono qui, dietro la chioma piena dell'albero
 # dal fondo verso chi guarda: nome, larghezza, x sul piano, quota della terra nell'immagine
-SCENE = [("treno", 0, 0, 0), ("4b-ferrovia", 420, 365, BASSO["4b-ferrovia"]), ("4c-ponte", 500, 700, BASSO["4c-ponte"]), ("4d-tempio", 470, 1088, BASSO["4d-tempio"]), ("albero", 0, 618, 1),
-         ("4a-casa", 420, -10, BASSO["4a-casa"]), ("4e-arrivo", 420, 1490, BASSO["4e-arrivo"])]
+SCENE = [("treno", 0, 0, 0), ("4b-ferrovia", 350, 372, BASSO["4b-ferrovia"]), ("4c-ponte-intero", 672.6, 595, BASSO["4c-ponte"]), ("cespuglio", 0, 566, 1), ("4d-tempio", 470, 1180, BASSO["4d-tempio"]),
+         ("4a-casa", 420, -10, BASSO["4a-casa"]), ("4e-arrivo", 420, 1611, BASSO["4e-arrivo"]), ("cespuglio", 0, 1996, 1)]
 
 
 def scena(P, t):
     o = np.zeros((H, W, 4), np.float32)
     for n in VEL:
         x = round(CAM(t) * VEL[n] * S); q = P[n][:, x:x + W]; o = q + o * (1 - q[..., 3:])
+        if n == "cielo" and P.get("luna"):
+            o[..., :3] = luna(o[..., :3])
     return o
 
 

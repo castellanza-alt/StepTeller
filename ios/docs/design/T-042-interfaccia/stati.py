@@ -21,7 +21,8 @@ _p = {}
 
 def scena(luce, t, largo, alto, piedi, u, barra):
     if luce not in _p:
-        _p.clear(); _p[luce] = M3.piani(luce)
+        _p.clear(); _p[luce] = M3.piani(luce, treno=300)
+    _p[luce]["luna"] = luce == "notte" and piedi > 600 * u      # dove Slo sta piu' in alto (SE, testo grande) il monte sale: niente luna
     a = M3.scena(_p[luce], t)[..., :3]; z = u * Z
     m = np.float32([[z, 0, (112 * u - 112 * z) * P], [0, z, (piedi - 601 * z) * P]])
     b = cv2.warpAffine(a, m, (largo * P, alto * P), flags=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -67,7 +68,7 @@ def fai(nome, luce, ora, passi, obiettivo, frase, giorni="22 GIORNI", n_jolly=3,
         c += '<g transform="scale(%g)">%s</g>' % (u, F.coriandoli() + F.nuvola_esclamazione(128, 392, 178, 62, "BANDIERINA!", 27, (124, 446)))
         ui.png(svg('<g transform="translate(0,%g) scale(%g)">%s</g>' % (base, u, F.bandiera(262, 636, 176, 112, 74, sp=3.2))), OUT + "giro/d.png", P, W, H); sopra(b, carica(OUT + "giro/d.png")[:H * P, :W * P])
     if dorme:
-        c += '<g transform="translate(0,%g) scale(%g)">%s</g>' % (base, u, F.zeta(192, 508))
+        c += '<g transform="translate(0,%g) scale(%g)">%s</g>' % (base, u, F.zeta(200, 526))
     if via:                                                # si e' guardato altrove col dito: il bottone sta dove stava Slo
         c += '<g transform="translate(16,%g)"><rect x="0" y="4" width="184" height="50" rx="25" fill="%s"/><rect width="184" height="50" rx="25" fill="%s" stroke="%s" stroke-width="2.8"/><path d="M22,17 l-8,8 l8,8" fill="none" stroke="%s" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><image href="%s" x="30" y="9" width="32" height="32"/><text x="70" y="32" font-size="18" fill="%s">Torna da Slo</text></g>' % (piedi - 64, F.INK, F.CARTA, F.INK, F.INK, F.testina(t), F.INK)
     else:

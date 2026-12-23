@@ -45,6 +45,12 @@ Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul p
 - **M4 Tutta l'app** (William: «Tutta la app»): dopo il suo sì alla prova della Home, lo stesso mondo nel primo avvio, Storico,
   Impostazioni, feste e widget. Prima della prova non si comincia.
 
+## Il paesaggio, primo tratto (Director, 23/12)
+`t041/gen/canva-1-4x.jpg` (7104 × 3584, circa 3,4 schermi) fatto con Canva da un ritaglio della striscia, poi ingrandito 4 volte;
+`t041/gen/home-canva.png` è la Home con quel paesaggio e la testa nuova. Costo: nessun acquisto; 1 immagine e 1 ingrandimento della
+quota del piano. Le condizioni di Canva lasciano a chi genera la proprietà dell'immagine e l'uso commerciale
+(canva.com/policies/ai-product-terms); non garantiscono che sia unica. Da rileggere prima dello store.
+
 ## Developer
 Dopo le tre correzioni di T-040: prova tecnica dietro un interruttore solo Debug, con la striscia di prova divisa in piani. Quanto
 pesa, quanta memoria, 60 fotogrammi al secondo, caricamento a pezzi.

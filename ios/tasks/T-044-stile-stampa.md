@@ -92,3 +92,7 @@ cielo fisso: P1 ripulito, P2 disegnato a forme col contorno di Slo, P3 colline e
 23/12, 20:30: visto il video, **P2 e P5 bocciate**: «Troppo estremo. Troppi colori e pochi dettagli». Il secondo giro qui sopra è sospeso. Quattro fermi nuovi in `/Volumes/SSD/Temp/NEAT/t044/sobrio/`:
 R1 cielo dello 04 e mondo della A in pochi inchiostri; R2 la A col cielo a onde, senza viola né rosa; R3 la P1 con più dettaglio e meno colori; R4 i pezzi della P2 arricchiti, tavolozza di R2.
 Al massimo sei colori, monte ben visibile, tratto pulito senza grana. Il passo di Slo si tiene.
+
+23/12, sera: **scelta la R3 «Ripulito»** (3437edb). Prossimi passi, in `/Volumes/SSD/Temp/NEAT/t044/r3/`: 1. paesaggio continuo coi pezzi che l'app ha già, viadotto a mattonelle, almeno cinque schermi;
+2. video di 9 s a 60 fps col passo già fatto; 3. un fermo di notte. Da correggere: foglie che sembrano mimetiche, macchia sulla neve, fondo dietro la nuca di Slo, chiazza sabbia sotto il ponte.
+Dopo il sì al video riprende il secondo giro: sera, festa, Storico, Impostazioni, primo avvio, widget, Slo di fronte.

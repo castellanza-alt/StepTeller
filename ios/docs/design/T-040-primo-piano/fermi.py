@@ -123,9 +123,9 @@ def fermo(n, tel, notte=False, tastiera=True):
             mx, mx, alto_blocco + hc - b, b, T + "icona.png", 13.5 if c else 14.5)
         h += '<div style="position:absolute;left:0;right:0;top:%gpx;text-align:center;font-weight:800;font-size:16px;color:#5f574c">No, grazie</div>' % (y_btn + posto + 5)
     if n == 3:
-        h += '<div class="nota" style="left:%gpx;top:%gpx;font-size:%gpx;transform:rotate(-4deg)">una tappa<br>a 2.500 passi</div>' % (X(196), max(Y(440) - S, fb + 12), 19 * k)
-        h += '<svg style="position:absolute;left:0;top:0" width="%d" height="%d"><g fill="none" stroke="#D21A12" stroke-width="2.8" stroke-linecap="round"><path d="M%g,%g q4,30 -16,54 m-1,-14 l1,14 l13,-5"/><path d="M%g,%g q14,-14 12,-44 m-9,8 l9,-8 l8,9"/></g></svg>' % (
-            W, H, X(244), max(Y(486) - S, fb + 12 + 43 * k), X(330), Y(676) - S)
+        h += '<div class="nota" style="left:%gpx;top:%gpx;font-size:%gpx;transform:rotate(-4deg)">una tappa<br>a 2.500 passi</div>' % (X(207), Y(478) - S, 18 * k)      # tra la linea della collina e la panchina: nessuna riga dietro
+        h += '<svg style="position:absolute;left:0;top:0" width="%d" height="%d"><g fill="none" stroke="#D21A12" stroke-width="2.8" stroke-linecap="round"><path d="M%g,%g q-15,3 -19,22 m-7,-8 l7,8 l8,-7"/><path d="M%g,%g q14,-14 12,-44 m-9,8 l9,-8 l8,9"/></g></svg>' % (
+            W, H, X(202), Y(510) - S, X(330), Y(676) - S)
         h += '<div class="nota" style="left:%gpx;top:%gpx;font-size:%gpx;transform:rotate(3deg)">la bandierina:<br>il tuo obiettivo</div>' % (X(196), Y(662) - S + (4 if c else 14), 20 * k)
     if btn:
         h += '<div class="pill" style="left:24px;right:24px;top:%gpx">%s</div>' % (y_btn + (posto - 58) / 2, btn)
@@ -133,7 +133,11 @@ def fermo(n, tel, notte=False, tastiera=True):
     os.makedirs(T + "fermi", exist_ok=True)
     scatta(h, out, W, H, 2)
     r = lambda v: round(v, 1)
-    return dict(S=r(S), testa_y=r(testa), testa_x=[r(X(xs - 44.4 * sc)), r(X(xs + 56.3 * sc))], bocca=[r(bocca[0]), r(bocca[1])], fumetto_fondo=r(fb), fumetto_x=[mx, W - mx], fumetto_max=r(fb - yd - 7 - 8),
+    if n == 3:
+        note = {"nota_tappa": [r(X(207)), r(Y(478) - S)], "nota_tappa_corpo": r(18 * k)}
+    else:
+        note = {}
+    return dict(**note, S=r(S), testa_y=r(testa), testa_x=[r(X(xs - 44.4 * sc)), r(X(xs + 56.3 * sc))], bocca=[r(bocca[0]), r(bocca[1])], fumetto_fondo=r(fb), fumetto_x=[mx, W - mx], fumetto_max=r(fb - yd - 7 - 8),
                 coda_x=r(coda), comandi=None if not hc else [r(alto_blocco), r(alto_blocco + hc)], posto_bottone=None if not btn else [r(y_btn), r(y_btn + posto)])
 
 

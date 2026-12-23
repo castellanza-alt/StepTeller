@@ -36,12 +36,13 @@ def compone(fondo, x, y, scala, bocca="bocca_chiusa", occhi="occhio_", notte=Fal
 
 
 if __name__ == "__main__":
-    s1 = 355 / 711.0                                  # il volto largo 355 punti su 393
-    # testa: centro x = 522, cima 50, mento 682 (pixel di William)
-    x = 196.5 - (522 - 480) * s1
-    L = [("1-spunta", "v0", x, 560 + (1280 - 50) * s1, s1, {}, 0), ("2-primo-piano", "v0", x, 738 + (1280 - 682) * s1, s1, {}, 0),
-         ("2-primo-piano-sorride", "v0", x, 738 + (1280 - 682) * s1, s1, dict(bocca="bocca_felice", occhi="felice_"), 0),
-         ("2-primo-piano-notte", "v0n", x, 738 + (1280 - 682) * s1, s1, dict(notte=True), 0),
+    s1 = 0.60                                         # il volto largo 427 punti su 393: la nuca esce, occhi bocca e ciglia no
+    # ciglia 305..872, occhi y 395, cima 50 (pixel di William)
+    x = 196.5 - (588 - 480) * s1
+    y, s0 = 426 + (1280 - 395) * s1, .88 * s1
+    L = [("1-spunta", "v0", x + 4, 845 + (1280 - 490) * s0, s0, {}, 0), ("2-primo-piano", "v0", x, y, s1, {}, 0),
+         ("2-primo-piano-sorride", "v0", x, y, s1, dict(bocca="bocca_felice", occhi="felice_"), 0),
+         ("2-primo-piano-notte", "v0n", x, y, s1, dict(notte=True), 0),
          ("3-indietreggia", "v0", 176, 760, .285, dict(rot=-3), 1), ("4-al-suo-posto", "v0", 158, 626, 177 / 1244, dict(bocca="bocca_parla"), 1)]
     for n, f, a, b, c, o, om in L:
         compone(f, a, b, c, ombra=om, **o).save(T + "D1-c-%s.png" % n)

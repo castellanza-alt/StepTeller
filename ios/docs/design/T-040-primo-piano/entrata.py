@@ -13,11 +13,15 @@ import camminata
 from anima import ease, curva, segue, gobba, battito
 from regia_b import s, FPS, PT
 
-E = dict(spunta=0.40, sbircia=0.74, sale=1.08, su=1.42, batte=1.52, ride=1.78, serio=2.16, via=2.24, arriva=3.52, ferma=3.75, fine=4.0)
+E = dict(spunta=0.40, sbircia=0.74, sale=1.08, su=1.42, batte=1.52, ride=1.78, serio=2.08, via=2.14, arriva=3.52, ferma=3.75, fine=4.0)
 PASSI = 5
-GRANDE = 355 / 711.0 / PT                        # grandezza in primo piano (1 = al suo posto): il volto largo 355 punti
+S_GRANDE = 0.60                                  # punti per pixel di William al culmine: il volto e' largo 427 punti su 393
+GRANDE = S_GRANDE / PT                           # la stessa, con 1 = al suo posto
+PRIMA = 0.88                                     # quanto e' grande quando sbircia, prima di sporgersi (parte di GRANDE)
 ORIZZONTE, TERRA_Y = 462.0, 164.0
-X_GRANDE, X_POSTO = 196.5 - 42 * 355 / 711.0, 158.0
+# ciglia (305..872) centrate nello schermo, la nuca esce a sinistra; occhi (y 395) a meta' altezza, 426
+X_GRANDE, X_POSTO = 196.5 - (588 - 480) * S_GRANDE, 158.0
+Y_GRANDE = 426 + (1280 - 395) * S_GRANDE
 INIZIO_1 = s(3.55)                               # la 1 comincia qui: Slo e' gia' al suo posto, sta per salutare
 FERMA, FINE = s(E["ferma"]), s(E["fine"])
 RIPOSO = ("scala", "y", "x")
@@ -41,13 +45,20 @@ def entrata():
     k = np.minimum(np.floor(q), PASSI - 1)
     u = q - k
     passo = (k + 0.35 * u + 0.65 * ease(u, "sin")) / PASSI
-    lon = 0.5 * (1 + (GRANDE - 1) * passo) + 0.5 * GRANDE ** passo
+    lon = 0.25 * (1 + (GRANDE - 1) * passo) + 0.75 * GRANDE ** passo
     r = GRANDE / lon
-    r = r * (1 + 0.022 * curva(f, [(s(2.02), 0), (a + 2, 1, "io"), (a + 12, 0, "io")]))          # prima viene un filo avanti
-    # --- spunta: prima gli occhi, poi tutto il volto
-    giu = curva(f, [(s(E["spunta"]), 470), (s(E["sbircia"]) - 5, 150, "out3"), (s(E["sbircia"]) + 6, 165, "io"), (s(E["sale"]) - 5, 165), (s(E["sale"]) + 1, 176, "io"),
-                    (s(E["su"]), 0, "back")])
-    y = ORIZZONTE + TERRA_Y * r + giu
+    r = r * (1 + 0.022 * curva(f, [(s(1.94), 0), (a + 2, 1, "io"), (a + 12, 0, "io")]))          # prima viene un filo avanti
+    # --- spunta: prima gli occhi, poi si sporge verso chi legge, piu' in alto e piu' grande. Il volto sta sopra il punto dove lo
+    # metterebbe il piano di terra: lo raggiunge arretrando, prima che si vedano i piedi
+    sporta = curva(f, [(0, 0), (s(E["sale"]), 0), (s(E["su"]) + 2, 1, "io5")])
+    r = r * (PRIMA + (1 - PRIMA) * sporta)
+    s0 = S_GRANDE * PRIMA
+    basso, meta = 852 + 1230 * s0 + 14, 845 + (1280 - 490) * s0                                # nascosta; occhi appena sopra il bordo
+    giu = curva(f, [(s(E["spunta"]), basso), (s(E["sbircia"]) - 5, meta - 15, "out3"), (s(E["sbircia"]) + 6, meta, "io"), (s(E["sale"]) - 5, meta),
+                    (s(E["sale"]) + 1, meta + 12, "io"),
+                    (s(E["su"]) + 2, Y_GRANDE, "back")])
+    su = Y_GRANDE - (ORIZZONTE + TERRA_Y * GRANDE)
+    y = np.where(f < s(1.92), giu, ORIZZONTE + TERRA_Y * r + su * ease((r - 2.3) / (GRANDE - 2.3), "io"))
     x = X_POSTO + (X_GRANDE - X_POSTO) * (r - 1) / (GRANDE - 1)
 
     # --- il passo: gambe, busto, braccia di camminata.py, girate all'indietro
@@ -68,7 +79,7 @@ def entrata():
     c["figura", "sx"] = v(("figura", "sx")) + 0.013 * posa
 
     # --- il corpo nel primo piano: si allunga salendo, si schiaccia quando si ferma, si piega quando ride
-    vel = -np.gradient(giu) / 30.0
+    vel = -np.gradient(giu) / 44.0
     allunga = np.clip(segue(vel, 6.0, 0.55), -0.7, 1.0)
     c["figura", "sy"] = c["figura", "sy"] + 0.026 * allunga
     c["figura", "sx"] = c["figura", "sx"] - 0.018 * allunga

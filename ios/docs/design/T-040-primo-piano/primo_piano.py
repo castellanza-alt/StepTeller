@@ -1,4 +1,4 @@
-"""I pezzi di Slo per il primo piano (T-040): gli stessi dell'ottavo giro e di volto.py, a 1,6 volte l'immagine di William e con
+"""I pezzi di Slo per il primo piano (T-040): gli stessi dell'ottavo giro e di volto.py, a 1,8 volte l'immagine di William e con
 i bordi ricalcolati (nitida.py), di giorno e di notte. Uso: python primo_piano.py <volto> <cartella>
 Scrive <pezzo>.webp, <pezzo>_notte.webp e pezzi.json (centri, perni, scala = pixel di William per pixel del pezzo)."""
 import json, os, sys
@@ -11,7 +11,7 @@ from PIL import Image
 import luci_slo as L
 import volto as V
 from nitida import nitida, livello
-K = 1.6
+K = 1.8
 MENTO = {"testa": (188, 604, 512, 668), "corpo": (276, 88, 602, 142)}      # le pieghe sotto il mento, a cavallo di due pezzi
 DISEGNATI = {"bocca_parla", "bocca_aperta", "bocca_felice", "chiuso_s", "chiuso_d", "felice_s", "felice_d"}
 

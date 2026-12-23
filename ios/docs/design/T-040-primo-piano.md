@@ -3,8 +3,8 @@
 Designer · 23/12/2026 · ramo `design/T-040-primo-piano` · immagini in `/Volumes/SSD/Temp/NEAT/t040/` · sorgenti in `T-040-primo-piano/`
 
 ## 1. Nitidezza del primo piano
-**Regge, ma non ingrandendo e basta.** Il volto nell'immagine di William è largo 711 pixel; in primo piano ne servono 1090 su
-1206 (355 punti su 393). Ingrandito così com'è i contorni neri si sfumano su 8-9 pixel e si vede. `nitida.py` ricalcola gli stessi contorni
+**Regge, ma non ingrandendo e basta.** Il volto nell'immagine di William è largo 711 pixel; in primo piano ne servono 1280,
+più dello schermo (427 punti su 393: la nuca esce). Ingrandito così com'è i contorni neri si sfumano su una decina di pixel e si vede. `nitida.py` ricalcola gli stessi contorni
 come curve, a misura piena: tornano netti, forme e colori restano quelli dell'immagine. Nessuna forma nuova. Restano appena
 morbide le righe sottili della pancia e le pieghe sotto il mento. Tolto un segnetto grigio sul braccio, che da vicino sembrava sporco.
 
@@ -86,7 +86,9 @@ Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La
 Tutti i numeri, con testa e bocca, sono in `T-040-primo-piano/misure.json`. Altezza dei comandi: nome 60 (SE 52), scelte 176 (156), Salute 72, obiettivo 146 (138),
 ora e notifica 138 (122). La tastiera è contata alta 336 su 393 × 852 e 260 su SE: usare quella vera.
 
-- **3:** «una tappa a 2.500 passi» sta 12 punti sotto il fumetto, a destra della testa; la freccia si accorcia. «la bandierina» resta sotto la strada, sopra il bottone.
+- **3 (cambiata dopo D1):** «una tappa a 2.500 passi» sta sotto la linea della collina e sopra la panchina, così nessuna riga la taglia. Angolo in alto a sinistra
+  `X(207)`, `Y(478) − S`, corpo 18·k, ruotata di −4°: (207, 478) su iPhone, (197,5, 359) su SE, (232, 536) su Pro Max. La freccia parte da `X(202)`, `Y(510) − S` e scende a sinistra
+  sulla bandierina della tappa. Le altre misure non cambiano. «la bandierina» resta sotto la strada, sopra il bottone.
 - **4:** la scritta a mano sta tra il fumetto e la bandiera, a destra della testa, corpo 17 (16 su SE). Non copre più la scheda.
 - **2 e 7:** Slo salta. Il fumetto entra a salto finito, oppure sale con la testa come già fa la Home.
 - **Feste, Storico, avvisi:** stessa regola, fondo del fumetto a 16-24 punti dalla testa e coda sulla bocca.
@@ -99,14 +101,14 @@ Fermi a grandezza vera: `D1-c-2-primo-piano.png` (giorno), `-notte`, `-sorride`.
 |---|---|
 | 0 – 0,40 | mondo fermo e vuoto: niente Slo, niente scritte; solo «Salta» |
 | 0,40 – 1,08 | la testa spunta dal bordo in basso fino agli occhi, guarda a sinistra e a destra |
-| 1,08 – 1,42 | sale tutto il volto: 355 punti su 393 |
-| 1,52 – 2,16 | batte gli occhi, ride |
-| 2,24 – 3,52 | cinque passi all'indietro, in prospettiva: ogni passo ha il suo peso, l'ombra la segue |
+| 1,08 – 1,45 | si sporge verso chi legge: sale e cresce. Volto largo 427 punti su 393, occhi a metà schermo (y 426), nuca e guscio fuori dai bordi; occhi, ciglia e bocca interi |
+| 1,52 – 2,08 | batte gli occhi, ride |
+| 2,14 – 3,52 | cinque passi all'indietro, in prospettiva: ogni passo ha il suo peso, l'ombra la segue |
 | 3,52 – 4,00 | si ferma al suo posto (158, 626); da 3,75 è immobile e le due scene si scambiano |
 | 4,00 | trattini e fumetto: parla |
 
 **Due file, uno sopra l'altro.** `slo-entrata.riv` ha solo Slo, grande, su sfondo trasparente (tavola e macchina `Entrata`, modello `Entrata`,
-ingresso `notte`). Pesa 463 KB; le sue immagini aperte occupano 31 MB, che si liberano buttando via la vista. `primo-avvio-app.riv` sostituisce quello di oggi.
+ingresso `notte`). Pesa 530 KB; le sue immagini aperte occupano 40 MB, che si liberano buttando via la vista. `primo-avvio-app.riv` sostituisce quello di oggi.
 
 Per il Developer:
 1. Si parte con `entrata = true` insieme a `schermata = 1` (chi installa) o `schermata = 0` e `gia_utente = true` (chi aggiorna). È l'unico ingresso nuovo; di base è

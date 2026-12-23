@@ -75,6 +75,11 @@
   ]
  },
  "iphone-3": {
+  "nota_tappa": [
+   207.0,
+   478.0
+  ],
+  "nota_tappa_corpo": 18.0,
   "S": 0,
   "testa_y": 451.0,
   "testa_x": [
@@ -279,6 +284,11 @@
   ]
  },
  "se-3": {
+  "nota_tappa": [
+   197.5,
+   359.1
+  ],
+  "nota_tappa_corpo": 17.2,
   "S": 24,
   "testa_y": 333.4,
   "testa_x": [
@@ -483,6 +493,11 @@
   ]
  },
  "promax-3": {
+  "nota_tappa": [
+   231.8,
+   536.3
+  ],
+  "nota_tappa_corpo": 20.2,
   "S": 0,
   "testa_y": 506.1,
   "testa_x": [

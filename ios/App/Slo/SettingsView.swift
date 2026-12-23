@@ -23,7 +23,7 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var store = store
-        SloPage(title: L10n.text("set.title"), onBack: leave) {
+        SloPage(title: L10n.text("set.title"), showing: goalFocused ? "goal" : nil, onBack: leave) {
             SectionTitle("Tu")
             row("Come ti chiami") {
                 TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.muted))
@@ -58,7 +58,7 @@ struct SettingsView: View {
                     Text(L10n.text("goal.unit")).slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
                 }
             }
-            .paperCard()
+            .paperCard().id("goal")
             note("Vale da oggi. I giorni passati restano valutati con l'obiettivo che avevi allora, quindi la serie non cambia.")
 
             SectionTitle("Passo per contare i minuti")
@@ -154,8 +154,12 @@ struct SettingsView: View {
             if clean != store.userName { store.userName = clean }
         }
         .onChange(of: nameFocused) { _, now in if !now { name = store.userName ?? "" } }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) { Spacer(); Button(L10n.text("set.done")) { endEditing() }.tint(c.redText) }
+        // a paper button of ours over the keyboard: the system's is glass, red on the night's blue
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if goalFocused || nameFocused {
+                SmallButton(title: L10n.text("set.done")) { endEditing() }
+                    .frame(maxWidth: .infinity, alignment: .trailing).padding(.horizontal, 16).padding(.vertical, 8)
+            }
         }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { readBackup($0) }
         .alert(L10n.text("set.backup.confirm.title"), isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } }),

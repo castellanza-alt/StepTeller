@@ -98,7 +98,7 @@ targets:
         CFBundleDisplayName: NEAT
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSHealthShareUsageDescription: NEAT legge i tuoi passi e i tuoi allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano. Non scrive nulla e non invia dati fuori dal telefono.
+        NSHealthShareUsageDescription: NEAT legge passi, distanza e allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano. Non scrive nulla e non invia dati fuori dal telefono.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

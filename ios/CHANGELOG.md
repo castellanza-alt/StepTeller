@@ -15,6 +15,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Apertura (T-039): la schermata di lancio ha già il mondo, chiaro o scuro; la Home compare subito con Slo ferma e l'ultimo
   numero noto, poi Slo si anima (Rive parte dopo il primo fotogramma). Via le lettere NEAT dall'apertura normale. Mai
   «0 passi» o «0 giorni» finché non c'è un numero vero.
+- Collaudo indipendente (T-039): il Jolly usato dice il giorno vero, non sempre «Ieri»; «Fine» sulla tastiera è un bottone
+  di carta e il campo dell'obiettivo sale sopra la tastiera; con il testo molto grande le carte non coprono più Slo; senza
+  dati, la strada per il permesso è quella di Impostazioni; schermata 4 e permesso nominano passi, distanza e
+  allenamenti; Storico a obiettivo raggiunto; nomi dei giorni per VoiceOver; «No, grazie» leggibile di notte.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

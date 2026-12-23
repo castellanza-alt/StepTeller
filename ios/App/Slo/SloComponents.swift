@@ -72,7 +72,7 @@ struct Bubble<Content: View>: View {
                     }
                     .frame(width: 30, height: 19)
                     .offset(x: tail, y: 17)
-                    .accessibilityElement(children: .ignore).accessibilityHidden(true)
+                    .accessibilityHidden(true)
                 }
             }
     }

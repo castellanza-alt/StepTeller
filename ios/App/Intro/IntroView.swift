@@ -12,6 +12,7 @@ struct IntroView: View {
     @Environment(\.slo) private var c
     @Environment(\.accessibilityReduceMotion) private var still
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var type
     @AppStorage(Onboarding.healthAskedKey) private var healthAsked = false
 
     @State private var scene = IntroScene()
@@ -86,10 +87,14 @@ struct IntroView: View {
             }
         }
         .frame(width: full.width, height: full.height)
+        .scaleEffect(lowered ? 1.1 : 1, anchor: .top)       // lower without uncovering the sky above
         .offset(y: typing ? -46 * k : 0)
         .animation(.easeOut(duration: 0.3), value: typing)
         .accessibilityHidden(true)
     }
+
+    /// With very large text the bubble and the cards are tall: Slo stands lower, right above the button.
+    private var lowered: Bool { type.isAccessibilitySize && !scene.failed && [2, 4, 5, 6].contains(screen) }
 
     /// Where the Designer's 393 × 852 falls on this screen: the scene covers it, centred.
     private struct Frame {
@@ -115,6 +120,7 @@ struct IntroView: View {
             }
             .padding(.horizontal, 18)
             .padding(.top, f.bubble)
+            .dynamicTypeSize(...(screen == 2 || screen == 6 ? .xxxLarge : .accessibility1))     // the two fullest screens
             .id("\(screen)-\(announcement)")
             .transition(still ? .opacity : .asymmetric(insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .opacity), removal: .opacity))
             notes(f)
@@ -265,6 +271,7 @@ struct IntroView: View {
             .paperCard()
             .transition(.opacity)
         case 4 where beat >= 1:
+            VStack(alignment: .trailing, spacing: 6) {
             HStack(spacing: 14) {
                 Image(systemName: "heart.fill").font(.system(size: 20)).foregroundStyle(c.redText)
                     .frame(width: 44, height: 44)
@@ -272,13 +279,17 @@ struct IntroView: View {
                         .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(c.ink, lineWidth: 2)))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Passi").slo(17, .heavy).foregroundStyle(c.ink)
+                    Text("Passi, distanza e allenamenti").slo(17, .heavy).foregroundStyle(c.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text("solo lettura · niente in rete").slo(14.5, .medium, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(14).paperCard().padding(.top, 18)
+            .padding(14).paperCard().padding(.top, type.isAccessibilitySize ? 0 : 18)
             .accessibilityElement(children: .combine)
+            // very large text: the card is taller and lower, the note goes under it
+            if type.isAccessibilitySize, beat >= 2 { handwriting("poi te lo\nchiede l'iPhone", 17 * f.k, tilt: -4) }
+            }
             .transition(.opacity)
         case 5 where beat >= 1:
             VStack(spacing: 4) {
@@ -363,17 +374,21 @@ struct IntroView: View {
                 NoteArrow(down: false).stroke(c.isNight ? c.selection : c.redText, style: StrokeStyle(lineWidth: 2.8, lineCap: .round))
                     .frame(width: 40 * f.k, height: 58 * f.k).offset(x: f.x(316), y: f.y(612)).transition(.opacity).accessibilityHidden(true)
             }
-        } else if screen == 4, beat >= 2 {
+        } else if screen == 4, beat >= 2, !type.isAccessibilitySize {
             note("poi te lo\nchiede l'iPhone", 19, tilt: -4, x: 250, y: 404, f)
         }
     }
 
     private func note(_ text: String, _ size: CGFloat, tilt: Double, x: CGFloat, y: CGFloat, _ f: Frame) -> some View {
-        Text(text).font(.custom("BradleyHandITCTT-Bold", fixedSize: size * f.k)).foregroundStyle(c.isNight ? c.selection : c.redText)
+        handwriting(text, size * f.k, tilt: tilt)
+            .offset(x: f.x(x), y: f.y(y))
+    }
+
+    private func handwriting(_ text: String, _ size: CGFloat, tilt: Double) -> some View {
+        Text(text).font(.custom("BradleyHandITCTT-Bold", fixedSize: size)).foregroundStyle(c.isNight ? c.selection : c.redText)
             .shadow(color: c.isNight ? c.skyBottom : c.paperLight, radius: 3).shadow(color: c.isNight ? c.skyBottom : c.paperLight, radius: 3)
             .fixedSize().rotationEffect(.degrees(tilt))
             .accessibilityLabel(text.replacingOccurrences(of: "\n", with: " "))
-            .offset(x: f.x(x), y: f.y(y))
             .transition(.opacity)
     }
 
@@ -407,7 +422,7 @@ struct IntroView: View {
                 VStack(spacing: 12) {
                     RedButton("Sì, avvisami") { answerReminder(true) }
                     Button("No, grazie") { answerReminder(false) }
-                        .slo(16, .heavy).foregroundStyle(c.isNight ? c.onSky : c.muted).buttonStyle(.plain)
+                        .slo(16, .heavy).foregroundStyle(c.isNight ? c.ink : c.muted).buttonStyle(.plain)
                         .frame(minHeight: 32).contentShape(Rectangle())
                 }
             case 7 where beat >= 1: RedButton("Andiamo!") { finish() }

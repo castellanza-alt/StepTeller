@@ -140,3 +140,38 @@ etichette); firma e pacchetto Rive su GitHub.
 - Revisione indipendente: sei rilievi, cinque corretti (saluto prima del numero, gesti durante il caricamento, esultanza sotto un Jolly, numero di
   ieri dopo mezzanotte, zero che rotola); resta uno scarto di circa 6 punti della strada sugli schermi larghi 375. 165 test.
 - Video: `avvio-giorno.mov`, `avvio-notte.mov` in `/Volumes/SSD/Temp/NEAT/t039/app/`.
+
+### Quarto giro: collaudo indipendente (23/12, ore 00:20–01:30)
+Fatto da un subagente che non ha visto il codice, su d0696a0, solo sul simulatore NEAT-DEV-iPhone. Rapporto completo:
+`comms/qa/T-039-collaudo-indipendente.md`. **Nessun difetto bloccante, 21 rilievi.**
+
+**Corretti e rivisti a schermo:** 1 nome lungo con spazio in fondo · 2 schermata 4 e permesso: «passi, distanza e
+allenamenti» · 3 senza dati: strada giusta · 4 «Fine» illeggibile di notte · 5 obiettivo sotto la tastiera · 8 Jolly usato
+sempre «Ieri» (visti «Ieri» e «Domenica»; la forma con la data, da una settimana in su, solo nei test) · 9, 10, 11 testo
+molto grande · 13 Storico a obiettivo raggiunto · 16 «No, grazie» di notte · 19 in parte: giorni della settimana per
+intero, Slo fuori schermo non più leggibile · 20 in parte: stella del Jolly nello Storico di notte.
+
+**Strada per il permesso (3).** Su iOS 27, nel simulatore, Salute → Condivisione → App dice «Nessuna», con il permesso
+negato e anche dato. NEAT è in Impostazioni → Privacy e sicurezza → Salute → NEAT: provato fino in fondo, dato il permesso
+NEAT riparte da sola. Quindi testo con quella strada e bottone «Apri Impostazioni», non «Apri Salute». Su iPhone vero
+l'app Salute potrebbe elencare NEAT: da guardare.
+
+**Non sono difetti:** 6 (opzione di prova) · 12 («3 Jolly» in Impostazioni sono quelli di partenza della serie).
+
+**Lasciati, minori:** 7 la frase della tappa si ripete a ogni apertura · 14 l'etichetta dell'obiettivo copre le ultime
+barre del grafico · 15 dissolvenza dell'apertura di notte · 17 nota del tema (attende William) · 18 «Una notifica sola», ma
+si accendono anche gli avvisi di obiettivo e Jolly · 19 coda del fumetto senza nome, 7.000 letto come selezionato · 20 ordine
+maschile/femminile diverso tra primo avvio e Impostazioni, riga in più nella carta del regalo, trattini che salgono di 5
+punti · 21 un Backup senza tema lascia il tema di prima.
+
+**Non provato:** serie portata dal Backup (nel simulatore c'è una copia iCloud locale più vecchia, che vince) · testi con
+zero Jolly · scelta dell'ora nella 6 · due frasi della Home · collegamenti Privacy e Supporto · widget sulla schermata Home
+e scuro · notifiche consegnate · VoiceOver ascoltato · schermi piccoli e iPhone vero per queste correzioni · «Salta» dopo
+l'aggiornamento (del QA). Visto dopo il collaudo: festa del Jolly guadagnato.
+
+**Da sapere.** iOS 27, dando il permesso, chiede se condividere tutti i dati o solo gli ultimi 30 giorni: con 30 giorni
+Storico e serie potrebbero risultare più corti. Non provato.
+
+Revisione indipendente del codice: due difetti lievi, corretti (scorrimento non annullato in Impostazioni; Slo di riserva
+senza Rive), e il dubbio sulla fascia di cielo in cima col testo grande, vero e corretto. 166 test; Debug e Release per il
+Simulatore; Release per iPhone senza firma.

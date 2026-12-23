@@ -30,7 +30,7 @@ Si sceglie per situazione; a parità, cambia col giorno, mai due volte di fila l
 | Oltre l'obiettivo | «{n} passi in più della bandierina. Io ti seguo!» |
 | Serie in pericolo la sera, con Jolly | «Se stasera ci fermiamo qui, un Jolly tiene viva la serie.» |
 | Serie in pericolo, senza Jolly | «Ancora {n} passi e la serie arriva a {serie} giorni.» |
-| Nessun dato da Salute | «Non riesco a vedere i tuoi passi.» · bottone «Apri Impostazioni» · «Salute → Condivisione → App → NEAT» |
+| Nessun dato da Salute | «Non riesco a vedere i tuoi passi.» · bottone «Apri Impostazioni» · «Impostazioni → Privacy e sicurezza → Salute → NEAT» |
 | Si tocca Slo | «Ehi, mi fai il solletico!» · «Eccomi!» · «Il guscio pesa, ma ci sono affezionata.» · «Vado piano, ma arrivo sempre.» · «Sai che sotto il guscio ho una coda?» · «Un passo tuo, un passo mio.» |
 
 «Oggi siamo arrivate»: Slo parla di sé e di chi legge: f «arrivate», m «arrivati», n «Oggi la strada finisce qui, e va
@@ -43,7 +43,7 @@ Sotto la scena: «{passi} passi» · «su {obiettivo}» · «{min} min alla band
 ## Storico
 Titolo «La strada fatta». Giorno toccato: preso «{Giorno}: {n} passi. Bandierina presa!» · non preso «{Giorno}: {n}
 passi, fino a {luogo}.» · Jolly «{Giorno}: {n} passi. Ci ha pensato un Jolly.» · oggi «Oggi siamo a {n}. La strada è
-ancora aperta.» · senza dati «{Giorno}: di quel giorno non so niente.» Luoghi: casa, la panchina, la fontana, il ponte.
+ancora aperta.», a obiettivo raggiunto «Oggi bandierina presa: {n} passi.» · senza dati «{Giorno}: di quel giorno non so niente.» Luoghi: casa, la panchina, la fontana, il ponte.
 Schede: «Serie», «Serie più lunga», «Prossimo Jolly tra {n} giorni», «I tuoi passi», «Il tuo meglio»; il resto come oggi,
 in minuscolo normale.
 
@@ -56,7 +56,8 @@ nota «Restano su questo iPhone.» · «Passo per contare i minuti», nota «Ser
 - Obiettivo: titolo «Bandierina presa!» · «{passi} passi su {obiettivo}» · «{n} giorni di fila» · bottone «Evviva!»
 - Jolly guadagnato: «Un Jolly per te!» · «{n} giorni di fila: te lo sei meritato.» → senza genere: «{n} giorni di fila, e
   questo è il premio.» (**usare la seconda per tutti**) · «Se salti un giorno, salva la serie.» · «Ora ne hai {n}.»
-- Jolly usato: «Ci ha pensato un Jolly.» · «Ieri la bandierina era lontana, ma la serie di {n} giorni è salva.» · «Te ne
+- Jolly usato: «Ci ha pensato un Jolly.» · «Ieri la bandierina era lontana, ma la serie di {n} giorni è salva.» (se il giorno
+  saltato non è ieri: «Domenica…», da una settimana in su «Domenica 13 dicembre…») · «Te ne
   restano {n}.» / «Erano finiti con questo: oggi si cammina insieme.»
 - Jolly in regalo: «Un regalo per te!» · «È Natale: questo Jolly te lo offro io.» · «Vale come gli altri.»
 Bottone di chiusura dei tre: «Grazie, Slo!»
@@ -71,3 +72,8 @@ Bottone di chiusura dei tre: «Grazie, Slo!»
 
 ## Widget
 «{n} passi» · «su {obiettivo}» · «{min} min alla bandierina» · fatto «Bandierina presa!» · senza dati «Apri NEAT».
+
+## Salute, prima del permesso (Director, 23/12)
+Scheda della schermata 4: «Passi, distanza e allenamenti» · «solo lettura · niente in rete». Descrizione del permesso,
+app e widget: «NEAT legge passi, distanza e allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano.
+Non scrive nulla e non invia dati fuori dal telefono.»

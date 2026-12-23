@@ -65,7 +65,7 @@ struct HistoryView: View {
         }
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
-                WorldObject(name: "jolly", height: 48).frame(width: 44)
+                WorldObject(name: "jolly", height: 48, light: c.isNight ? .day : nil).frame(width: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     SloWords("Prossimo Jolly tra *\(s.daysToNextJolly)* \(s.daysToNextJolly == 1 ? "giorno" : "giorni")").slo(18, .heavy)
                     Text("Jolly pronti: \(s.jolly)").slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
@@ -169,7 +169,9 @@ struct HistoryView: View {
         if offset == 0 && period != .week { bars = bars.filter { !$0.isFuture } }
         return bars.enumerated().map { i, b in
             let target = b.goal > 0 ? b.goal : store.goal
-            return ChartBar(id: "\(b.id)", label: period != .month || i == bars.count - 1 || (i % 5 == 0 && i < bars.count - 2) ? b.label : "", name: b.label,
+            return ChartBar(id: "\(b.id)", label: period != .month || i == bars.count - 1 || (i % 5 == 0 && i < bars.count - 2) ? b.label : "",
+                            // read aloud «M» would be both Tuesday and Wednesday
+                            name: period == .week && bars.count == 7 ? Calendar.current.standaloneWeekdaySymbols[(i + 1) % 7] : b.label,
                             value: metric == .steps ? Double(b.steps) : unit.value(fromKm: b.km),
                             display: metric == .steps ? LocalFormat.integer(b.steps) : distance(b.km) + " " + unitName,
                             hit: target > 0 && b.steps >= target, current: b.isCurrent, future: b.isFuture)

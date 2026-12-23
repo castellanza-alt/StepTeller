@@ -31,6 +31,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   aggiorna, dati invariati); un tocco la chiude; con «Riduci movimento» non c'è. Le sue immagini si liberano alla fine. Il fumetto
   segue la testa; bottone alla stessa altezza in tutte le schermate, tranne quella con «No, grazie». Dopo mezzanotte Slo non dice più
   «Domani strada nuova».
+- Attesa prima dell'entrata (T-040): si vede già il mondo della scena, vuoto, invece di quello della schermata di lancio, e lo scambio
+  con Rive non si nota; le due scene si preparano insieme, circa un quarto di secondo in meno.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

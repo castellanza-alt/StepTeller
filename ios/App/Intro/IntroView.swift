@@ -60,7 +60,7 @@ struct IntroView: View {
             let up = lift(f)
             ZStack(alignment: .topLeading) {
                 c.sky
-                if !scene.failed { launchWorld(f) }
+                if !scene.failed { waitingWorld(f) }
                 stage(f, up: up)
                 ui(f, up: up)
             }
@@ -121,7 +121,7 @@ struct IntroView: View {
                 if let view = scene.view {
                     let paused = scene.stopped || scene.waiting || (entering ? phase == .background : phase != .active)
                     ZStack {
-                        // she comes in softly where the launch world was; drawn, not seen, until then
+                        // the same world is already there, still: drawn, not seen, until then
                         IntroStage(view: view, paused: paused).opacity(scene.seen ? 1 : 0.01)
                             .animation(.easeOut(duration: 0.3), value: scene.seen)
                         if let closeUp = scene.closeUp { IntroStage(view: closeUp, paused: paused) }
@@ -146,16 +146,12 @@ struct IntroView: View {
         .accessibilityHidden(true)
     }
 
-    /// The world of the launch screen, where the launch screen draws it: it stays until the scene has drawn its first frame over it.
-    private func launchWorld(_ f: Frame) -> some View {
-        let height = f.size.width * 408 / 393, low = f.size.height - max(f.bottom, 12)
-        return ZStack(alignment: .top) {
-            Image("LaunchSky").resizable()
-            SwiftUI.Color("LaunchMeadow").frame(height: f.size.height - low + 2).offset(y: low - 2)
-            Image("LaunchWorld").resizable().frame(height: height).offset(y: low - height)
-        }
-        .frame(width: f.size.width, height: f.size.height, alignment: .top)
-        .allowsHitTesting(false).accessibilityHidden(true)
+    /// The scene's own first frame, still empty, there from the opening: when Rive has drawn, nothing changes under the eyes.
+    /// Taken from the scene, `entrata` on (iPhone Pro Max, 3x); to be taken again if the world of `primo-avvio.riv` changes.
+    private func waitingWorld(_ f: Frame) -> some View {
+        Image(c.isNight ? "IntroWorldNight" : "IntroWorldDay").resizable().scaledToFill()
+            .frame(width: f.size.width, height: f.size.height).clipped()
+            .allowsHitTesting(false).accessibilityHidden(true)
     }
 
     /// The scene has day and night only; on the reminder's screen the evening falls, here as in the drawing.

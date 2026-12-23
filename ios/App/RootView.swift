@@ -57,6 +57,7 @@ struct RootView: View {
         skipIntro = skip
         debugPath = path
         debugScreen = screen
+        if introPath != nil { IntroScene.prepare(entrance: path != .replay && (screen ?? 0) <= 1 && Onboarding.entranceDue) }
     }
 
     private var introPath: Onboarding.Path? {

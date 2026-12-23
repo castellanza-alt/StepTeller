@@ -51,21 +51,38 @@ final class IntroScene {
         if still { left = left ?? now } else if let from = left { began += now - max(from, min(began, now)); left = nil }
     }
 
+    /// The files, read ahead: at launch, before the introduction's view is there. Each is taken once.
+    private static var ahead: [String: Task<File, Error>] = [:]
+    private static var prepared = false
+
+    static func prepare(entrance: Bool) {
+        // woken up in the background nobody sees anything
+        guard !prepared, UIApplication.shared.applicationState != .background else { return }
+        prepared = true
+        for name in entrance ? ["primo-avvio", "slo-entrata"] : ["primo-avvio"] { ahead[name] = Task { try await read(name) } }
+    }
+    private static func open(_ name: String) async throws -> File {
+        if let task = ahead.removeValue(forKey: name) { return try await task.value }
+        return try await read(name)
+    }
+    /// Each file with an engine of its own, so that letting go of it frees everything of it.
+    private static func read(_ name: String) async throws -> File {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "riv") else { throw CocoaError(.fileNoSuchFile) }
+        return try await File(source: .data(Data(contentsOf: url)), worker: Worker())
+    }
+
     /// `entrance`: the first screen waits for Slo to come in; false in return if she cannot.
     @discardableResult
     func start(from first: Int, entrance: Bool = false) async -> Bool {
         var enters = false
         turn += 1
         let mine = turn
-        if !entrance { dropCloseUp() }
+        if !entrance { dropCloseUp(); Self.ahead["slo-entrata"] = nil }
         do {
-            if file == nil {
-                guard let url = Bundle.main.url(forResource: "primo-avvio", withExtension: "riv") else { failed = true; return false }
-                let worker = try await Worker()
-                file = try await File(source: .data(Data(contentsOf: url)), worker: worker)
-            }
+            let coming = entrance ? Task { await loadCloseUp() } : nil           // the two together
+            if file == nil { file = try await Self.open("primo-avvio") }
             guard let file else { return false }
-            let near = entrance ? await loadCloseUp() : nil
+            let near = await coming?.value
             enters = near != nil
             let board = try await file.createArtboard(Self.name)
             let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
@@ -102,10 +119,9 @@ final class IntroScene {
     }
 
     private func loadCloseUp() async -> (view: RiveUIView, inputs: ViewModelInstance)? {
-        guard let url = Bundle.main.url(forResource: "slo-entrata", withExtension: "riv") else { return nil }
         do {
             // everything of hers is held by her view only
-            let file = try await File(source: .data(Data(contentsOf: url)), worker: Worker())
+            let file = try await Self.open("slo-entrata")
             let board = try await file.createArtboard("Entrata")
             let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
             model.setValue(of: BoolProperty(path: "notte"), to: night)
@@ -132,11 +148,15 @@ final class IntroScene {
         guard let inputs, let view else { if failed { seen = true }; return }
         defer { seen = true }
         let end = CACurrentMediaTime() + 15
-        await view.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "schermata")) }) { CACurrentMediaTime() < end }
         // the close-up starts with nobody in it: no pixels to look for, the engine's answers are enough
-        if let closeUp, let closeInputs {
-            await closeUp.firstFrame(answers: 5, asking: { _ = try await closeInputs.value(of: BoolProperty(path: "notte")) }) { CACurrentMediaTime() < end }
-        }
+        let near = Task { await self.closeUpDrawn(by: end) }
+        await view.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "schermata")) }) { CACurrentMediaTime() < end }
+        await near.value
+    }
+
+    private func closeUpDrawn(by end: Double) async {
+        guard let closeUp, let closeInputs else { return }
+        await closeUp.firstFrame(answers: 5, asking: { _ = try await closeInputs.value(of: BoolProperty(path: "notte")) }) { self.closeUp === closeUp && CACurrentMediaTime() < end }
     }
 
     /// Her time starts here, for both scenes together.

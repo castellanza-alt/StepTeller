@@ -152,6 +152,40 @@ che dipendono da tempi rari (le prime quattro) e VoiceOver sono verificate solo 
 
 **Da sapere**
 - Con **VoiceOver** acceso all'avvio, chi ha già finito l'introduzione va in Home come con «Riduci movimento» (scelta mia: l'entrata è solo da vedere).
-- Nel Simulatore l'entrata parte 2,5-3 s dopo l'apertura (avvio di Rive); intanto si vede il mondo vuoto. Da misurare su iPhone vero.
+- L'attesa prima dell'entrata: vedi la terza parte.
 - Non provato: iPhone vero, Zoom schermo.
 - Video e schermate: `/Volumes/SSD/Temp/NEAT/t040/app/` (`T-040-entrata-app-*.mp4`, `T-040-schermate*.png`).
+
+### Developer, 23/12/2026 — terza parte: l'attesa prima dell'entrata
+**Il mondo non cambia più sotto gli occhi.** Mentre la scena si carica si vede il suo stesso primo fotogramma, vuoto (`IntroWorldDay`,
+`IntroWorldNight`, presi dalla scena, 150 KB l'uno), invece del mondo della schermata di lancio. Un'immagine sola per tutti i formati: la scena
+riempie lo schermo allo stesso modo. Nelle riprese a 60 fps lo scambio con Rive non si vede (nessun punto cambia in modo visibile). Il
+passaggio dalla schermata di lancio avviene al primo fotogramma dell'app. Schermata di lancio e Home invariate. Con «Riduci movimento»
+Slo compare in dissolvenza sullo stesso mondo. **Se cambia il mondo di `primo-avvio.riv`, le due immagini vanno rifatte.**
+
+**L'attesa.** Release, Simulatore, installazione nuova a ogni apertura, build vecchia e nuova alternate, 6 aperture ciascuna; mediane in secondi:
+
+| Tratto | iPhone prima | iPhone dopo | SE prima | SE dopo |
+|---|---|---|---|---|
+| apertura → parte il codice dell'app (il mondo di lancio) | 1,65 | 1,59 | 1,59 | 1,64 |
+| → compare l'introduzione | 0,15 | 0,16 | 0,16 | 0,17 |
+| → motore e file pronti | 0,52 | 0,54 | 0,53 | 0,56 |
+| → tutte e due le scene disegnate, si parte | 1,04 | 0,74 | 1,07 | 0,80 |
+| **dal codice dell'app alla partenza** | **1,72** | **1,45** | **1,81** | **1,58** |
+| minimo – massimo | 1,60 – 1,87 | 1,35 – 1,75 | 1,67 – 2,40 | 1,45 – 1,94 |
+
+Poi 0,4 s di mondo vuoto, voluti dal disegno. (I totali sono mediane a sé, non la somma delle righe.)
+- Il guadagno, circa 0,25 s, viene dall'aspettare insieme il primo disegno delle due scene. Caricare i due file insieme, e prima della
+  vista, da solo non fa guadagnare: i due motori di Rive si contendono l'avvio. Un motore solo per i due file è più lento: scartato.
+- La parte più lunga, 1,6 s, è prima del nostro codice: l'avvio del processo. Un campione mostra il Simulatore che carica librerie sue.
+- Il primo disegno (0,75 s) passa dalla grafica del Simulatore: quanto duri su un iPhone vero non si può dire da qui.
+
+**Provato:** nuova installazione (iPhone, Pro Max di notte, SE con il telefono scuro), chi aggiorna (iPhone e SE, con dati salvati come quelli della 1.3, non
+reinstallando la 1.3), «Riduci movimento», memoria (348 MB al massimo, 222 dopo: come prima), 166 test, Debug, Release, Release per dispositivo.
+
+**Da guardare su un iPhone vero:** in circa metà delle riprese su iPhone, prima e dopo questa modifica, la testa di Slo salta fuori di colpo invece di
+salire in un decimo di secondo. Succede quando le immagini grandi si disegnano la prima volta. Su SE e Pro Max non si è visto. Può essere solo il Simulatore.
+
+**Revisione indipendente** (sola lettura): 2 rilievi minori, nessun blocco. Corretto quello vero: se si accende «Riduci movimento» proprio durante
+il caricamento, il primo piano già tolto non resta più in attesa (provato solo leggendo il codice). L'altro, che la lettura anticipata potesse non
+partire, è smentito dalle misure sul Simulatore: comincia prima che la vista compaia.

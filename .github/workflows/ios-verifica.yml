@@ -50,8 +50,9 @@ jobs:
   build:
     name: Build simulatore e screenshot (macOS)
     needs: [registro, nucleo]
-    runs-on: macos-15
-    timeout-minutes: 40
+    # Intel: i macos-15 arm64 a volte non si liberano (23/12/2026) e il lavoro non parte mai. Più lento, da qui il limite più alto
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Seleziona Xcode

@@ -15,7 +15,7 @@ Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul p
 ## Che cosa si tiene del video
 - Il paesaggio: contorni neri, colori pieni, un posto riconoscibile a ogni tratto (casa, ferrovia, ponte, tempio, bandierina).
 - Numero dei passi enorme, linea con le tappe, pannello scuro in basso, barra scura in alto, bottone inclinato «Guarda avanti».
-- La luce che cambia con l'ora. La testa di Slo: più larga che alta, cranio allungato all'indietro, mento piccolo.
+- La luce che cambia con l'ora. ~~La testa di Slo più larga e allungata~~: vista e scartata da William il 23/12, resta quella di oggi.
 
 ## Dove si fa meglio
 1. **Profondità.** Nel video tutto scorre insieme come un foglio solo (misurato: cielo, monte e strada alla stessa velocità).
@@ -36,9 +36,9 @@ Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul p
   ha 0 crediti. Il video e le immagini di William restano sull'SSD.
 
 ## Consegne del Designer (`design/T-041-mondo`, da `design/T-040-primo-piano`), in `t041/`
-- **M1 Testa:** Slo di oggi e Slo con la testa nuova, affiancate: ferma, che cammina, che parla, occhi chiusi. Una proposta sola,
+- **M1 Testa** (fatta, scartata: «Testa usiamo la vecchia»): Slo di oggi e Slo con la testa nuova, affiancate: ferma, che cammina, che parla, occhi chiusi. Una proposta sola,
   più un fermo della Home. Consegnare subito.
-- **M2 Prova animata:** video a 60 fps, 12–15 s, sotto i 25 MB: Slo con la testa nuova cammina nel mondo a più piani, si ferma a
+- **M2 Prova animata:** video a 60 fps, 12–15 s, sotto i 25 MB: Slo con la testa di oggi cammina nel mondo di Canva (approvato: «Paesaggio ok») a più piani, si ferma a
   una tappa e parla; poi sera e notte. Con barra, pannello e bottone.
 - **M3 Le immagini definitive, fatte da noi** (William: «No fai tu»): misure, piani separati, tratti che si attaccano senza
   salto, giorno, sera e notte. Il testo usato per generarle va nella specifica.
@@ -47,7 +47,7 @@ Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul p
 
 ## Il paesaggio, primo tratto (Director, 23/12)
 `t041/gen/canva-1-4x.jpg` (7104 × 3584, circa 3,4 schermi) fatto con Canva da un ritaglio della striscia, poi ingrandito 4 volte;
-`t041/gen/home-canva.png` è la Home con quel paesaggio e la testa nuova. Costo: nessun acquisto; 1 immagine e 1 ingrandimento della
+`t041/gen/home-canva-testa-oggi.png` è la Home con quel paesaggio e la testa di oggi: approvati da William il 23/12. Costo: nessun acquisto; 1 immagine e 1 ingrandimento della
 quota del piano. Le condizioni di Canva lasciano a chi genera la proprietà dell'immagine e l'uso commerciale
 (canva.com/policies/ai-product-terms); non garantiscono che sia unica. Da rileggere prima dello store.
 

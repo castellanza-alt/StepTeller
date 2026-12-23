@@ -38,6 +38,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   **Stesso giorno, risposte di William:** il nuovo stile vale per «tutta la app» (si parte dalla Home, poi primo avvio, Storico,
   Impostazioni, feste, widget); il paesaggio lo facciamo noi («No fai tu»), con «canva o higg». Higgsfield ha 0 crediti: si usa
   Canva, già collegato, senza acquisti (D-035).
+  **Viste le immagini (23/12):** «Paesaggio ok. Testa usiamo la vecchia. Procedi». Il paesaggio di Canva è approvato; la testa più
+  larga e allungata è scartata: Slo tiene la testa di oggi.
 - **D-061 Slo in primo piano, bottoni, fumetto (23/12/2026, William).** Sulla 2.0 di prova: «molto bene, facciamo solo qualche
   cambiamento». Al primo avvio Slo spunta dal basso con la testa, grande, poi indietreggia fino alla strada; bottoni con una
   forma meno regolare della pillola; il fumetto sta accanto al volto di chi parla. Il Director aggiunge (ribaltabile):

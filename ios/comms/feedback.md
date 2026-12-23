@@ -8,6 +8,7 @@ parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogn
   giornata. Analizza e dimmi che ne pensi.» → D-062, T-041
   Poi, alle due domande del Director (hai l'immagine originale del paesaggio? lo stile vale per tutta l'app?): «1. No fai tu
   2. Tutta la app». E sugli strumenti: «Usa ciò che vuoi: canva o higg». → D-062, T-041
+  Viste la Home col paesaggio di Canva e la testa nuova di Slo: «Paesaggio ok. Testa usiamo la vecchia. Procedi». → D-062, T-041
 - **23/12/2026**, T-040, scelta tra i tre bottoni (immagine in chat): «2 guscio». → D-061, T-040
 - **23/12/2026**, build 1.261.1 presunta (2.0, TestFlight), scritto nella chat del QA: «Guardavo la nuova app: molto bene, facciamo
   solo qualche cambiamento.» Vuole: al primo avvio Slo che «spunta magari dal basso in primo piano con la testa e poi

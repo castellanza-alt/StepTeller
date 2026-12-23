@@ -49,7 +49,7 @@ def fumetto(t, x=16, fondo=425, largo=258, coda=70, notte=False):
 
 def png(corpo, out, scala, w=393, h=852):
     d = LAVORO; os.makedirs(d, exist_ok=True); f = os.path.join(d, "p.html")
-    open(f, "w").write('<!doctype html><meta charset="utf-8"><style>%s</style><body>%s' % (CSS, corpo))
+    open(f, "w").write('<!doctype html><meta charset="utf-8"><style>%s body{height:%dpx;width:%dpx}</style><body>%s' % (CSS, h, w, corpo))
     p = subprocess.Popen([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d + "/u",
                           "--force-device-scale-factor=%g" % scala, "--window-size=%d,%d" % (max(w, 500), h), "--virtual-time-budget=1500", "--screenshot=" + out, "file://" + f], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:

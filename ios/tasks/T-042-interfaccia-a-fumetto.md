@@ -43,7 +43,7 @@ come azione, perché il trascinamento da solo non basta. Lo spazio del bottone v
 - Il bottone a guscio (T-040 §2) e i bottoni del primo avvio si rivedono in questo stile dopo I1, con T-041 M4.
 
 ## Developer
-Non si costruisce niente di questa interfaccia prima del sì di William a I1.
+William ha visto I1 il 23/12 e ha scelto la strada B: si costruisce quando il Designer consegna I2, sopra la base di T-041.
 
 ## Esito
 
@@ -51,3 +51,5 @@ Non si costruisce niente di questa interfaccia prima del sì di William a I1.
 Quattro fermi in `t042/` (sorgenti dffd60f su `design/T-041-mondo`): giorno con la strada A (curva a S) e B (onde larghe), notte, obiettivo
 raggiunto. Il Designer e il Director consigliano la A. Resta «22 GIORNI», non «GIORNO 22»: l'app conta i giorni riusciti e oggi entra solo a
 obiettivo raggiunto. Da sistemare in I2: con cinque cifre il nastro «su 10.000» sfiora la strada; contrasto da misurare.
+
+**Scelta di William, 23/12: «B, onde larghe».** Nessuna altra correzione chiesta. Vale per giorno, sera, notte e obiettivo raggiunto.

@@ -35,6 +35,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   dal mockup etichette inclinate, biglietto del Jolly, bottoni d'inchiostro, numero retinato, nastri, strada delle tappe curva. **Scelte
   del Director, ribaltabili:** «la strada sotto» è la linea delle tappe; trascinare col dito resta; il «capitolo» è il posto in cui si
   trova Slo; prima i fermi, poi l'app. Compito T-042.
+  **Visti i fermi I1, strada in basso scelta da William il 23/12: «B, onde larghe»**, da sinistra a destra con i posti più grandi. Sul resto
+  nessuna correzione chiesta: si procede.
 - **D-062 La Home diventa un mondo illustrato (23/12/2026, William).** Su un video fatto con ChatGPT: «La vorrei così. O meglio di
   così. […] Con il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo
   durante la giornata.» Il paesaggio diventa fitto e colorato, da cartone giapponese, con un posto diverso a ogni tratto; Slo

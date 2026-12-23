@@ -56,3 +56,9 @@ obiettivo raggiunto. Da sistemare in I2: con cinque cifre il nastro «su 10.000�
 
 **D-064, 23/12:** niente nomi di posti e niente «capitolo»: la riga rossa e le frasi dicono quanta strada è fatta (`docs/design/T-042-testi.md`). Tappe
 sempre tre, a un quarto, metà e tre quarti. Supera il punto 3 di «Dove si fa meglio».
+
+### Director, 23/12/2026: Home costruita, prima revisione
+PR 70 in bozza (`task/T-042-home`, c7e7168): Home a fumetto nel mondo illustrato, con le immagini definitive del Designer (c1db420). Dal Developer: 171 test verdi, Debug e
+Release riuscite, SE, iPhone e Pro Max nelle tre luci al Simulatore. Video e schermate visti dal Director e mandati a William.
+Correzioni chieste prima del collaudo: il fumetto anticipa il finale; il mondo parte già a metà strada; schermata di lancio con le colline vecchie; due serie di «z»; coda del
+fumetto di un altro colore. Non provati: iPhone vero (60 fotogrammi, memoria, formato), VoiceOver ascoltato, altre lingue, CI.

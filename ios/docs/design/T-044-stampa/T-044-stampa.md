@@ -1,6 +1,6 @@
 # T-044 · La Home in stile stampa, primo giro
 
-Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). Lo stile è il Pop psichedelico (D-069): P2 di giorno, P5 di notte. Il video della P2 è fatto e aspetta il giudizio; le altre schermate vengono dopo.**
+Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha visto il video della P2: «Troppo estremo. Troppi colori e pochi dettagli». Del passo di Slo non ha detto niente: resta. Ora sceglie fra i quattro fermi R1–R4, con meno colori e più dettagli.**
 
 In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-…png` … `stile-09-…png`, `A-home-giorno.png` (1179 × 2556), `T-044-tre-intensita.jpg`.
 `T-044-tavola.jpg` è la tavola con cui William ha scelto (oggi, A, B, C): lì la A pende ancora di 3°. I nove fatti prima sulla B stanno in `giro/composizione-B/`. Il video si fa dopo la scelta.
@@ -14,6 +14,30 @@ In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-�
 ## Correzione di William (D-067), applicata
 La strada in basso va dal letto al traguardo a scacchi. In mezzo solo la parte fatta, la testa di Slo e tre tacche ai quarti: niente casa, treno, ponte, tempio, stelle o impronte.
 La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto a «22 GIORNI».
+
+## Giro sobrio: R1–R4
+`/Volumes/SSD/Temp/NEAT/t044/sobrio/`: `T-044-sobrio.jpg` (2 × 3, con lo 04 e la P2 per confronto) e i quattro fermi 1179 × 2556. Stessa Home A, stessa Slo, stessi testi, di giorno.
+
+| | Cielo | Mondo | Colori |
+|---|---|---|---|
+| **R1** Cielo a colori | quello dello 04, com'è | la A in campiture piatte | 5 fuori dal cielo, più i 5 del cielo dello 04 (con la sua crema e il suo inchiostro) |
+| **R2** Onde sobrie | crema, blu medio, una fascia arancio | la A, con qualche ciuffo arancio | 6 |
+| **R3** Ripulito | crema, sabbia, blu medio, arancio | la P1 con tegole, foglie a gruppi e pietre | 6 |
+| **R4** Disegnato ricco | come R2, con una fascia sabbia | tutto a forme: tegole, finestre, assi del ponte, rami, pietre, retino | 6 |
+
+**I sei colori:** crema `FBEBCF`, blu notte `0C1C2E`, blu medio `2F6690`, rosso `D4180E`, arancio `F09A36`, sabbia `E8C89A`. La sabbia è la crema in ombra: il Director non l'aveva in elenco. Contati sui pixel: crema 40–46%, blu notte 28–31%, blu medio 6–10%, rosso 7–8%, sabbia 1–5%, arancio circa 1%. L'isola nera e la barra di stato sono del telefono e non contano.
+
+**Consiglio: R4.** Si legge meglio sul telefono, è tutta a forme (niente immagini del mondo, tranne il cielo) e regge in ogni punto della strada. Se manca il colore, il cielo di R1 si monta su R4 senza toccare altro: sono piani separati.
+
+**Limite di R1, R2 e R3.** Il mondo sono immagini della A, preparate per questa inquadratura. Provate più avanti sulla strada, il viadotto finisce nel vuoto e resta una zona scura quasi vuota: per muoverle servono altri pezzi.
+
+**Che cosa cambia rispetto alla P2.** Monte di nuovo grande, con canaloni e gole; in R4 il viadotto torna a 344 (era 286). Pannello: carta liscia, onde solo in fondo, numero con due contorni (crema e rosso). Slo ha il passo nuovo; l'ombra sotto al guscio è a retino e quella sotto al mento è sabbia, non più rosa.
+
+**Contrasti:** numero e testi 14,6; cifre rosse nel fumetto, riga rossa e strada fatta 4,5; tratteggio 5,2.
+
+**Non provato:** movimento, notte, app e telefono. La P5 è la notte della P2: dopo la scelta va rifatta con questi colori.
+
+**Sorgenti:** `sobrio.py` (pezzi di R1–R3, cieli, monte in poligoni), `sobrio.js` (stili), `r4.js` e `monte-r4.js` (il mondo di R4), `sobrio_tavola.py` (fermi, conteggio dei colori, tavola).
 
 ## Il video della P2
 `/Volumes/SSD/Temp/NEAT/t044/pop/video/T-044-P2-cammina.mp4`: 9 secondi, 60 fotogrammi al secondo, 1178 × 2556 (l'H.264 per telefono non accetta larghezze dispari: tagliata una colonna, niente ridimensionato). Accanto due fermi e `un-ciclo-54-quadri.png`.

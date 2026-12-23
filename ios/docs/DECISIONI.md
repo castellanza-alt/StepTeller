@@ -29,6 +29,12 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-062 La Home diventa un mondo illustrato (23/12/2026, William).** Su un video fatto con ChatGPT: «La vorrei così. O meglio di
+  così. […] Con il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo
+  durante la giornata.» Il paesaggio diventa fitto e colorato, da cartone giapponese, con un posto diverso a ogni tratto; Slo
+  resta la nostra, con la testa più larga e allungata. Supera per lo sfondo «tutto nello stile di Slo» di D-058; restano strada,
+  tappe e 60 fotogrammi. **Scelte del Director, ribaltabili:** prima una prova animata, poi l'app; il guscio di D-061 si ferma
+  finché William non ha visto la prova. **Aperto:** se il nuovo stile vale per tutta l'app. Compito T-041.
 - **D-061 Slo in primo piano, bottoni, fumetto (23/12/2026, William).** Sulla 2.0 di prova: «molto bene, facciamo solo qualche
   cambiamento». Al primo avvio Slo spunta dal basso con la testa, grande, poi indietreggia fino alla strada; bottoni con una
   forma meno regolare della pillola; il fumetto sta accanto al volto di chi parla. Il Director aggiunge (ribaltabile):

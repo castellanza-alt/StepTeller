@@ -46,7 +46,13 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     /// In a celebration Slo stands at the centre: the road moves under her, so the footprints end at her feet; for the
     /// goal the flag stays beside her.
     private var partyShift: CGFloat { !scene.party ? 0 : scene.partyAtFlag ? -84 : -65.5 }
+    #if DEBUG
+    /// Trial of the illustrated world (T-041): takes the place of everything painted.
+    private let painted = PaintedRoad()
+    private var road: CGFloat { painted?.length ?? map?.strada_lunga ?? 1572 }
+    #else
     private var road: CGFloat { map?.strada_lunga ?? 1572 }
+    #endif
     private var rest: CGFloat { map?.slo_schermo_x ?? 131 }
     private var maxCamera: CGFloat { road + rest }
 
@@ -60,6 +66,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var glide: Move?
     private var comeBack: Task<Void, Never>?
     private var active = false
+    #if DEBUG
+    private var touring: Task<Void, Never>?
+    #endif
 
     private struct Move {
         /// `steps`: constant, with the start and the stop as long as the change of her pose.
@@ -90,6 +99,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         art.isUserInteractionEnabled = false
         addSubview(art)
         for l in [sky, stars, moon, clouds, meadow, far, near, front] { l.anchorPoint = .zero; art.layer.addSublayer(l) }
+        #if DEBUG
+        if let painted { painted.layer.anchorPoint = .zero; art.layer.addSublayer(painted.layer) }
+        #endif
         addSubview(slo)
         scroll.delegate = self
         scroll.showsHorizontalScrollIndicator = false
@@ -141,6 +153,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         guard on != active else { return }
         active = on
         slo.paused = !on
+        #if DEBUG
+        if on { tour() }
+        #endif
         if on { refreshLoops(); runIfNeeded() } else {
             finishMoves()
             comeBack?.cancel()
@@ -234,6 +249,10 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     fileprivate func tick() {
         let now = link?.targetTimestamp ?? CACurrentMediaTime()
+        #if DEBUG
+        let began = CACurrentMediaTime()
+        defer { RoadMeter.shared.moved(CACurrentMediaTime() - began) }
+        #endif
         var arrived = false
         // her legs first: at a cold launch the animated Slo may still be on her way
         if let w = walk, now < w.start + SloFigure.blend, slo.isLoading { walk?.start = now + 0.1 }
@@ -271,6 +290,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         CATransaction.setDisableActions(true)
         let y = scene.feet
         let c = camera
+        #if DEBUG
+        painted?.place(c)
+        #endif
         far.position = CGPoint(x: -c * 0.25 * k, y: y)
         near.position = CGPoint(x: -c * 0.55 * k, y: y)
         front.position = CGPoint(x: -c * k, y: y)
@@ -343,6 +365,15 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
         scroll.contentSize = CGSize(width: bounds.width + maxCamera * k, height: 1)
+        #if DEBUG
+        if let painted {
+            built = (scene.light, scene.stops, bounds.size, skyKey)
+            backgroundColor = UIColor(SloPalette.of(.day).ink)
+            painted.lay(light: scene.light, size: bounds.size, feet: scene.feet, k: k, camera: camera)
+            settle()
+            return
+        }
+        #endif
         if let built, built.light == scene.light, built.stops == scene.stops, built.size == bounds.size, built.sky == skyKey {
             meadow.frame = CGRect(x: 0, y: scene.feet + 80 * k, width: bounds.width, height: max(0, bounds.height - scene.feet - 80 * k))
             settle()
@@ -544,6 +575,49 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
     }
 }
+
+#if DEBUG
+extension RoadWorld {
+    /// The whole road in the ways the app moves on it, while `RoadMeter` counts (T-041).
+    private func tour() {
+        guard RoadMeter.name != nil, touring == nil else { return }
+        let meter = RoadMeter.shared
+        meter.state = { [weak self] in (self.map { $0.painted?.holes($0.camera) ?? 0 } ?? 0, self?.painted?.count ?? 0, self?.painted?.held ?? 0) }
+        touring = Task { [weak self] in
+            await FirstFrame.drawn()
+            meter.note("primo_fotogramma")
+            while let self, self.painted?.holes(self.camera) ?? 0 > 0 { try? await Task.sleep(for: .milliseconds(4)) }
+            meter.note("mondo_intero")
+            func pause(_ s: Double) async { try? await Task.sleep(for: .seconds(s)) }
+            await pause(6)                                  // the opening is over, Slo is there
+            meter.note("inizio_giro")
+            meter.begin("ferma"); await pause(4)
+            let day = self?.scene.light ?? .day
+            for light in [SloLight.evening, .night, .day] {
+                meter.begin("luce \(light.rawValue)"); self?.relight(light); await pause(2.5)
+            }
+            self?.relight(day)
+            meter.begin("cammina"); await self?.stroll(to: 420, running: false)
+            meter.begin("corre tutta la strada"); await self?.stroll(to: self?.road ?? 0, running: true)
+            for i in 1...2 {
+                meter.begin("guarda indietro \(i)"); self?.moveCamera(to: 0, time: 1.6); await pause(2.2)
+                meter.begin("guarda avanti \(i)"); self?.moveCamera(to: self?.maxCamera ?? 0, time: 1.6); await pause(2.2)
+            }
+            meter.write(times: self?.painted?.times ?? [])
+        }
+    }
+    private func relight(_ light: SloLight) { var s = scene; s.light = light; show(s) }
+    private func stroll(to end: CGFloat, running: Bool) async {
+        let speed = running ? SloFigure.runningSpeed : SloFigure.walkingSpeed
+        let begin = running ? 0 : at
+        at = begin; camera = begin
+        slo.running = running
+        walk = Move(from: begin, to: end, start: CACurrentMediaTime() + 0.35, duration: (end - begin) / speed + SloFigure.blend, pace: .steps(SloFigure.blend))
+        run()
+        while walk != nil, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(50)) }
+    }
+}
+#endif
 
 /// The display link does not keep the view alive.
 @MainActor

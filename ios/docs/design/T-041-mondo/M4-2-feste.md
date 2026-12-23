@@ -79,8 +79,8 @@ Tempi: pannello e mondo 0–0,45 s · titolo 0,30 e 0,45 · carta 0,45–1,00, v
 Usato svanisce, col numero già sceso.
 
 **Più feste insieme.** Fra una e l'altra non si torna alla Home: cambiano titolo, carta e didascalia in 0,3 s.
-Ordine consigliato: **usato, regalo, camminata, bandierina, guadagnato.** Oggi il Jolly guadagnato arriva prima della bandierina che l'ha fatto vincere.
-Vale solo se il Jolly è di oggi; se è di ieri resta prima. **Lo decide il Director.**
+Ordine: **usato, regalo, camminata, bandierina, guadagnato.** Oggi il Jolly guadagnato arriva prima della bandierina che l'ha fatto vincere.
+Vale solo se il Jolly è di oggi; se è di ieri resta prima. Deciso dal Director il 23/12/2026.
 
 ## 5. Telefoni, lingue, accessibilità
 | | 393 e gli altri alti | Pro Max | SE |

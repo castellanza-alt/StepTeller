@@ -46,9 +46,10 @@ Nelle pagine da leggere la stessa forma, piccola, segna la voce scelta (Settiman
 **Contrasti misurati.** Bianco sul pulsante da 4,0 in alto a 5,5 in basso, più il bordo nero; voce scelta 5,8; note su crema 6,5; rosso su carta 5,7
 di giorno e 4,9 di notte; giorni sul prato 6,0 e 12,3 di notte; titoli di notte 12,5. Pulsante spento 3,3, voluto.
 
-## Da decidere (Director)
-1. Pezzo 2: il Jolly guadagnato oggi, dopo la festa della bandierina che l'ha fatto vincere? Consigliato: sì.
-2. Pezzo 5: la nota a mano «poi te lo chiede l'iPhone» non ha più posto. Consigliato: toglierla, iOS lo chiede un attimo dopo.
+## Deciso (Director, 23/12/2026)
+1. **Pezzo 2:** il Jolly guadagnato oggi si mostra **dopo** la festa della bandierina che l'ha fatto vincere.
+2. **Pezzo 5:** la nota a mano «poi te lo chiede l'iPhone» **si toglie**, come nei fermi.
+3. Vanno bene i cambi rispetto ai primi fermi: Slo a x 158 nel primo avvio, fondale del widget sull'ultima tappa raggiunta.
 
 ## Non provato
 Niente nell'app, in nessuno dei sei pezzi. Altre lingue: misurato solo il tedesco delle feste. I dati dei fermi sono di esempio.

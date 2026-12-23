@@ -25,7 +25,7 @@ Installa: 1 → 7. Aggiorna: 0, 1, 2, 3, 7. Rivedi: 1, 2, 3, 7. Un trattino per 
 
 - **3:** i nastri sostituiscono le scritte a mano e le frecce; le parole sono le stesse. La testina corre da casa alla prima tappa in 1,5 s mentre Slo cammina, poi i nastri entrano uno dopo l'altro.
   Il numero è un quarto dell'obiettivo in uso: a questo punto non è ancora stato scelto, quindi 2.500.
-- **4:** via la nota a mano «poi te lo chiede l'iPhone», che non ha più posto. Se va tenuta, è la terza riga del fumetto: **lo decide il Director.**
+- **4:** via la nota a mano «poi te lo chiede l'iPhone», deciso dal Director il 23/12/2026: iOS lo chiede un attimo dopo.
 - **6, l'icona:** quella nuova di D-066, 38 × 38, angolo 9. Nel codice è già `icona.webp`: niente da fare.
 - **6, «No, grazie»:** la targa di carta del pezzo 1, alta 42, Anton 19. Ha lo stesso peso di lettura del rosso, non è nascosta.
 - **7, «Andiamo!»:** fumetto, trattini e pulsante svaniscono in 0,2 s; Slo corre fuori a destra in 1,1 s; cambio di vignetta e si è nella Home.

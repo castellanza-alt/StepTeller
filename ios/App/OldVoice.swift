@@ -11,9 +11,10 @@ enum OldVoice {
     /// come back with the first read of Health). What Slo wrote only changes its old words. Called in the reminders' queue
     /// (`StepsStore.retireOldVoice`), or it could put its words over a reminder just written.
     static func retire() async {
-        let center = UNUserNotificationCenter.current()
+        // the roasts first, by identifier: iOS may take long to say what is waiting
+        let more = SloNote.retireRoasts(), center = UNUserNotificationCenter.current()
         await renewWords(center)
-        guard SloNote.retireRoasts() else { return }
+        guard more else { return }
         let pending = await center.pendingNotificationRequests()
         func action(_ request: UNNotificationRequest, delivered: Bool) -> OldVoicePlan.Action {
             OldVoicePlan.action(id: request.identifier, marked: SloNote.isSlo(request.content), delivered: delivered,
@@ -30,8 +31,11 @@ enum OldVoice {
         center.removeDeliveredNotifications(withIdentifiers: delivered.map(\.identifier))
     }
 
-    /// The first builds of 2.0 said «bandierina» (D-067).
-    private static func renewWords(_ center: UNUserNotificationCenter) async {
+    /// The first builds of 2.0 said «bandierina» (D-067): once each time the app starts, this one writes only the new words.
+    @MainActor private static var renewed = false
+    @MainActor private static func renewWords(_ center: UNUserNotificationCenter) async {
+        guard !renewed else { return }
+        renewed = true
         func new(_ request: UNNotificationRequest) -> ReminderContent? {
             SloNote.isSlo(request.content) ? OldVoicePlan.renewed(ReminderContent(title: request.content.title, body: request.content.body)) : nil
         }

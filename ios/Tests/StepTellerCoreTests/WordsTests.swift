@@ -36,8 +36,8 @@ final class WordsTests: XCTestCase {
     func testNoOldWordAnywhere() throws {
         let ios = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let old = try NSRegularExpression(pattern: "bandierin|\\btapp[ae]\\b", options: .caseInsensitive)
-        var read = 0
         for folder in ["App", "Shared", "LiveActivity", "Sources"] {
+            var read = 0
             let files = try XCTUnwrap(FileManager.default.enumerator(at: ios.appendingPathComponent(folder), includingPropertiesForKeys: nil))
             for case let file as URL in files where ["swift", "xcstrings", "strings", "plist"].contains(file.pathExtension) {
                 // the one place that knows the old words, to replace them
@@ -48,7 +48,7 @@ final class WordsTests: XCTestCase {
                     XCTAssertNil(old.firstMatch(in: code, range: NSRange(code.startIndex..., in: code)), "\(file.lastPathComponent):\(n + 1)")
                 }
             }
+            XCTAssertGreaterThan(read, folder == "LiveActivity" ? 0 : 5, folder)
         }
-        XCTAssertGreaterThan(read, 60)
     }
 }

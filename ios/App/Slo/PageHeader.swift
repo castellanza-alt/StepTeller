@@ -76,7 +76,7 @@ struct SloPage<Head: View, Content: View>: View {
             Color.clear.frame(width: width - 88, height: 44).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel(title).accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
                 .offset(x: 72, y: plate)
-            SignButton(sign: .back, label: "Indietro", center: CGPoint(x: 38, y: 82), u: 1, action: onBack)
+            SignButton(sign: .back, label: L10n.text("page.back.vo"), center: CGPoint(x: 38, y: 82), u: 1, action: onBack)
         }
         .offset(y: up)
     }

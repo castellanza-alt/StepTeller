@@ -30,9 +30,9 @@ public enum OldVoicePlan {
     }
 
     /// A waiting notification of the first builds of 2.0, which said «bandierina» (D-067), or a reminder without numbers from before D-073: the
-    /// same one with the words of now; nil if there is nothing to change.
-    public static func renewed(_ old: ReminderContent) -> ReminderContent? {
-        if old.title == "Due passi insieme?", old.body.hasPrefix("Quanto manca") { return SloVoice.reminder(.generic) }
+    /// same one with the words of now; nil if there is nothing to change. Those builds spoke Italian only. `generic`: the reminder without numbers.
+    public static func renewed(_ old: ReminderContent, generic: ReminderContent) -> ReminderContent? {
+        if old.title == "Due passi insieme?", old.body.hasPrefix("Quanto manca") { return generic }
         func now(_ text: String) -> String {
             text.replacingOccurrences(of: "Bandierina presa!", with: "Obiettivo raggiunto!").replacingOccurrences(of: "alla bandierina", with: "all'obiettivo")
         }

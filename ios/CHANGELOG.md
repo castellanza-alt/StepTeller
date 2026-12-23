@@ -78,6 +78,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   feriali e fine settimana separati), e dice se è avanti, in linea o indietro; via la regola uguale per tutti dalle 7 alle 21. Dalle
   20 alle 22, se manca l'obiettivo, spinge comunque. Frasi di Slo e avviso della sera nuovi (T-048-testi). Nessun permesso in più,
   niente da vedere; i dati del solito restano sul telefono, fuori da iCloud e dai backup.
+- Tutti i testi nei cataloghi, pronti per nove lingue (T-048): Slo, Home, Storico, Impostazioni, primo avvio, feste, widget, notifiche e VoiceOver, una
+  frase una voce, con plurali, forme col genere e parti in rosso. Italiano invariato; nelle altre lingue i testi nuovi restano in italiano finché non sono
+  tradotti. Tolte le chiavi non più usate; una prova ferma ogni testo rimasto fuori o senza una lingua.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

@@ -157,15 +157,14 @@ extension View {
 
 /// Slo's words with the red parts («*1.200*»).
 struct SloWords: View {
-    let marked: String
+    let text: MarkedText
     @Environment(\.slo) private var c
-    init(_ line: SloLine) { marked = line.marked }
-    init(_ marked: String) { self.marked = marked }
+    init(_ phrase: Phrase) { text = MarkedText(L10n.text(phrase)) }
     var body: some View {
-        SloLine(id: "", marked: marked).runs.reduce(Text("")) { text, run in
+        text.runs.reduce(Text("")) { text, run in
             text + Text(run.text).foregroundColor(run.red ? c.redText : c.ink)
         }
-        .accessibilityLabel(SloLine(id: "", marked: marked).plain.replacingOccurrences(of: "\n", with: " "))
+        .accessibilityLabel(text.plain.replacingOccurrences(of: "\n", with: " "))
     }
 }
 

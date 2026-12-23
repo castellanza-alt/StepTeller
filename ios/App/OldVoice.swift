@@ -37,7 +37,7 @@ enum OldVoice {
         guard !renewed else { return }
         renewed = true
         func new(_ request: UNNotificationRequest) -> ReminderContent? {
-            SloNote.isSlo(request.content) ? OldVoicePlan.renewed(ReminderContent(title: request.content.title, body: request.content.body)) : nil
+            SloNote.isSlo(request.content) ? OldVoicePlan.renewed(ReminderContent(title: request.content.title, body: request.content.body), generic: L10n.text(SloVoice.reminder(.generic))) : nil
         }
         for request in await center.pendingNotificationRequests() where new(request) != nil {
             // read again: meanwhile it may have been withdrawn or written anew
@@ -47,15 +47,15 @@ enum OldVoice {
     }
 
     private static func words(for id: String) -> ReminderContent? {
-        if id.hasPrefix(ReminderPlanner.notificationPrefix) { return SloVoice.reminder(.generic) }
+        if id.hasPrefix(ReminderPlanner.notificationPrefix) { return L10n.text(SloVoice.reminder(.generic)) }
         guard id.hasPrefix(StreakEvents.notificationPrefix) else { return nil }
         let event = id.dropFirst(StreakEvents.notificationPrefix.count)
         func make(_ kind: StreakEvent.Kind) -> ReminderContent {
-            SloVoice.event(StreakEvent(kind: kind, day: "", streak: SharedStore.streak, jolly: SharedStore.jolly), steps: SharedStore.goal)
+            L10n.text(SloVoice.event(StreakEvent(kind: kind, day: "", streak: SharedStore.streak, jolly: SharedStore.jolly), steps: SharedStore.goal))
         }
         if event.hasPrefix(StreakEvent.Kind.jollyEarned.rawValue) { return make(.jollyEarned) }
         if event.hasPrefix(StreakEvent.Kind.jollyUsed.rawValue) { return make(.jollyUsed) }
-        return ReminderContent(title: "Obiettivo raggiunto!", body: "Vieni a festeggiare con me.")
+        return L10n.text(SloVoice.goalNotice)
     }
 
     /// Back to the app's own icon if the Christmas one is still on (iOS shows its notice, once).

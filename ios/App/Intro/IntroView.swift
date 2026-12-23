@@ -275,19 +275,20 @@ struct IntroView: View {
                 }
             }
             Color.clear.frame(width: 180, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
-                .accessibilityElement().accessibilityLabel("Schermata \(red) di \(all)")
+                .accessibilityElement().accessibilityLabel(L10n.text(Phrase("first.page.vo", .number(red), .number(all))))
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .opacity(entering || !present ? 0 : 1)
         .overlay(alignment: .topTrailing) {
             if screen <= 2 {
+                let title = L10n.text("first.skip")
                 Button { skip() } label: {
-                    ComicCanvas(area: CGRect(x: 0, y: 0, width: ComicType.width("Salta", size, rounded: true) + 8, height: size * 1.5), u: 1) { cg in
-                        cg.letters("Salta", 4, size * 1.1, size, edge: 4, rounded: true)
+                    ComicCanvas(area: CGRect(x: 0, y: 0, width: ComicType.width(title, size, rounded: true) + 8, height: size * 1.5), u: 1) { cg in
+                        cg.letters(title, 4, size * 1.1, size, edge: 4, rounded: true)
                     }
                     .padding(.vertical, 12).padding(.leading, 20).padding(.trailing, 16).contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).accessibilityLabel("Salta")
+                .buttonStyle(.plain).accessibilityLabel(title)
                 .offset(y: 83 - size * 1.1 - 12)
             }
         }
@@ -326,33 +327,31 @@ struct IntroView: View {
         switch screen {
         case 0:
             // the app speaks of itself, then she does
-            if beat == 1 { return say("Dalla versione 2.0\nNEAT cambia faccia.", nil, short) }
-            if beat == 2 { return say("La nuova faccia\nsi chiama *Slo*.", nil, short) }
+            if beat == 1 { return say(Phrase("first.new"), nil, short) }
+            if beat == 2 { return say(Phrase("first.new.name"), nil, short) }
             guard beat >= 3 else { return nil }
-            return say("Ciao, sono *Slo*!", "Ti guido io, solo per questa prima volta: poche schermate per conoscerci.", short, foot: "Obiettivo, serie e storico restano come sono.")
+            return say(Phrase("first.hello"), Phrase("first.hello.guide"), short, foot: Phrase("first.hello.kept"))
         case 1:
-            return say(path == .existing ? "E tu, come ti chiami?" : "Ciao, sono *Slo*.\nE tu come ti chiami?", "Ti chiamo così quando camminiamo insieme.", short)
+            return say(Phrase(path == .existing ? "first.name" : "first.name.hello"), Phrase("first.name.why"), short)
         case 2:
-            return say(SloVoice.cleanName(name).map { "Piacere, *\($0)*!\nCome preferisci che ti parli?" } ?? "Piacere!\nCome preferisci che ti parli?",
-                       "Così so come dirti le cose.", short)
+            return say(SloVoice.named(name, Phrase("first.address")) { Phrase("first.address.name", $0) }, Phrase("first.address.why"), short)
         case 3:
-            return say("Tu cammini, io vado avanti.", "Ogni giorno una strada nuova: con i tuoi passi arrivo fino all'obiettivo.", short)
+            return say(Phrase("first.road"), Phrase("first.road.how"), short)
         case 4:
-            return say("Mi fai vedere\ni tuoi passi?",
-                       "Li leggo da Salute per sapere quanta strada fare. *Leggo e basta*: non scrivo niente e i dati restano nel tuo account Apple.", short)
+            return say(Phrase("first.health"), Phrase("first.health.why"), short)
         case 5:
             if let average {
-                return say("Di solito fai *\(number(average))* passi.\nPartiamo da *\(number(suggested(average)))*?", "Un po' più di adesso: la strada si allunga piano piano.", short)
+                return say(Phrase("first.goal.usual", .number(average), .number(suggested(average))), Phrase("first.goal.usual.why"), short)
             }
-            return say("Quanti passi al giorno\nproviamo a fare?", "Scegli tu da dove partire. Lo cambi quando vuoi.", short)
+            return say(Phrase("first.goal"), Phrase("first.goal.why"), short)
         case 6:
-            return say("La sera ti dico\nquanto manca?", "Una notifica sola, all'ora che vuoi tu. Se hai già fatto, festeggiamo. Se no, ti dico quanto manca.", short)
+            return say(Phrase("first.reminder"), Phrase("first.reminder.why"), short)
         default:
             return say(SloVoice.ready(name: name, address: address ?? .neutral), SloVoice.readyRoad(goal: store.goal, steps: walked), short)
         }
     }
 
-    private func say(_ title: String, _ sub: String?, _ short: Bool, foot: String? = nil) -> BubbleWords {
+    private func say(_ title: Phrase, _ sub: Phrase?, _ short: Bool, foot: Phrase? = nil) -> BubbleWords {
         BubbleWords(title: title, sub: sub, foot: foot, short: short)
     }
 
@@ -362,15 +361,15 @@ struct IntroView: View {
         switch screen {
         case 1:
             HStack(spacing: 8) {
-                TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.ink.opacity(0.62)))
+                TextField("", text: $name, prompt: Text(L10n.text("set.name.field")).foregroundColor(c.ink.opacity(0.62)))
                     .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
                     .slo(24, .heavy, relativeTo: .title2).foregroundStyle(c.ink).tint(c.redText)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($typing)
                     .onSubmit { answerName() }
-                    .accessibilityLabel("Il tuo nome")
+                    .accessibilityLabel(L10n.text("set.name.field"))
                 if SloVoice.cleanName(name) != nil {
-                    RoundButton(sign: Sign.next, label: "Avanti", red: true) { answerName() }
+                    RoundButton(sign: Sign.next, label: L10n.text("first.next"), red: true) { answerName() }
                         .transition(still ? .opacity : .scale.combined(with: .opacity))
                 }
             }
@@ -380,11 +379,11 @@ struct IntroView: View {
             .animation(.spring(duration: 0.3), value: name.isEmpty)
         case 2:
             VStack(spacing: 0) {
-                choice(.masculine, "Al maschile", "Slo: «Sei arrivato!»", l)
+                choice(.masculine, L10n.text("set.address.m"), L10n.text("first.address.m"), l)
                 DashedLine()
-                choice(.feminine, "Al femminile", "Slo: «Sei arrivata!»", l)
+                choice(.feminine, L10n.text("set.address.f"), L10n.text("first.address.f"), l)
                 DashedLine()
-                choice(.neutral, "Senza genere", "Slo: «Ce l'hai fatta!»", l)
+                choice(.neutral, L10n.text("set.address.n"), L10n.text("first.address.n"), l)
             }
             .paperCard().padding(.bottom, 3)
         case 3: ribbons(l)
@@ -396,9 +395,9 @@ struct IntroView: View {
                         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(c.ink, lineWidth: 2.6)))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Passi, distanza e allenamenti").slo(17, .heavy).foregroundStyle(c.ink)
+                    Text(L10n.text("first.health.what")).slo(17, .heavy).foregroundStyle(c.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("solo lettura · niente in rete").slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
+                    Text(L10n.text("first.health.only")).slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
                 Spacer(minLength: 0)
             }
@@ -412,13 +411,13 @@ struct IntroView: View {
                     VStack(spacing: 0) {
                         Text(number(goal)).anton(40).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.7)
                             .contentTransition(.numericText())
-                        Text("passi al giorno").slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
+                        Text(L10n.text("first.goal.unit")).slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                     }
                     .accessibilityElement(children: .combine)
                 }
                 .paperCard()
                 if let average {
-                    Text("la tua media degli ultimi 30 giorni: \(number(average))").slo(14.5, .semibold, relativeTo: .footnote)
+                    Text(L10n.text(Phrase("first.goal.average", .number(average)))).slo(14.5, .semibold, relativeTo: .footnote)
                         .foregroundStyle(c.onSky).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 } else {
                     HStack(spacing: 10) { ForEach([5_000, 7_000, 10_000], id: \.self) { n in NumberChip(title: number(n), on: goal == n) { goal = n } } }
@@ -429,9 +428,9 @@ struct IntroView: View {
         case 6:
             VStack(spacing: l.short ? 12 : 13) {
                 HStack {
-                    Text("Ogni sera alle").slo(17, .heavy).foregroundStyle(c.ink).accessibilityHidden(true)
+                    Text(L10n.text("first.reminder.at")).slo(17, .heavy).foregroundStyle(c.ink).accessibilityHidden(true)
                     Spacer()
-                    DatePicker("Ogni sera alle", selection: .reminderTime($minutes), displayedComponents: .hourAndMinute)
+                    DatePicker(L10n.text("first.reminder.at"), selection: .reminderTime($minutes), displayedComponents: .hourAndMinute)
                         .labelsHidden().tint(c.redText).environment(\.colorScheme, .light)
                         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(c.empty))
                 }
@@ -448,7 +447,7 @@ struct IntroView: View {
 
     /// The road of the day as it is in the Home, a quarter done, with the goal's ribbon.
     private func ribbons(_ l: Layout) -> some View {
-        let u = l.u, size: CGFloat = l.short ? 12 : 13, text = "il tuo obiettivo"
+        let u = l.u, size: CGFloat = l.short ? 12 : 13, text = L10n.text("first.road.goal")
         // the panel starts 24 from the edge of the screen
         let end = l.size.width - 38 - ComicType.width(text.uppercased(), size)
         return Color.clear.frame(height: (l.short ? 130 : 136) * u)
@@ -462,7 +461,7 @@ struct IntroView: View {
                 .offset(x: -24)
             }
             .allowsHitTesting(false)
-            .accessibilityElement(children: .ignore).accessibilityLabel("Il tuo obiettivo")
+            .accessibilityElement(children: .ignore).accessibilityLabel(L10n.text("first.road.goal"))
     }
     private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, _ l: Layout) -> some View {
         ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: true) }
@@ -471,7 +470,7 @@ struct IntroView: View {
 
     /// How the notification will look.
     private func preview(_ l: Layout) -> some View {
-        let who = SloVoice.cleanName(name).map { ", \($0)" } ?? ""
+        let words = SloVoice.named(name, Phrase("first.reminder.example", .number(1_800))) { Phrase("first.reminder.example.name", .number(1_800), $0) }
         return HStack(alignment: .top, spacing: 11) {
             Image(uiImage: WorldArt.image("icona.webp") ?? UIImage()).resizable().frame(width: 38, height: 38)
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous)).padding(.top, 1).accessibilityHidden(true)
@@ -479,9 +478,9 @@ struct IntroView: View {
                 HStack {
                     Text("NEAT").slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.ink)
                     Spacer()
-                    Text(String(format: "%d:%02d", minutes / 60, minutes % 60)).slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.muted)
+                    Text(LocalFormat.time(minutes)).slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.muted)
                 }
-                Text("Slo: mancano 1.800 passi\(who). Un giretto dopo cena e ci siamo!")
+                Text(L10n.text(words))
                     .slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -494,17 +493,17 @@ struct IntroView: View {
     private func bottom(_ l: Layout) -> some View {
         Group {
             switch screen {
-            case 0 where beat >= 3: RedButton("Conosciamoci", u: l.u) { next() }
-            case 2 where beat >= 1: RedButton("Avanti", u: l.u) { answerAddress() }.disabled(address == nil)
-            case 3 where beat >= 1: RedButton("Ho capito", u: l.u) { next() }
-            case 4 where beat >= 1: RedButton("Va bene", u: l.u) { askHealth() }
-            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))", u: l.u) { store.goal = goal; next() }
+            case 0 where beat >= 3: RedButton(L10n.text("first.meet"), u: l.u) { next() }
+            case 2 where beat >= 1: RedButton(L10n.text("first.next"), u: l.u) { answerAddress() }.disabled(address == nil)
+            case 3 where beat >= 1: RedButton(L10n.text("first.understood"), u: l.u) { next() }
+            case 4 where beat >= 1: RedButton(L10n.text("first.fine"), u: l.u) { askHealth() }
+            case 5 where beat >= 1: RedButton(L10n.text(average == nil ? Phrase("first.goal.fine") : Phrase("first.goal.start", .number(goal))), u: l.u) { store.goal = goal; next() }
             case 6 where beat >= 1:
                 VStack(spacing: 8 * l.u) {
-                    RedButton("Sì, avvisami", u: l.u) { answerReminder(true) }
-                    RedButton("No, grazie", height: 42, u: l.u, secondary: true) { answerReminder(false) }
+                    RedButton(L10n.text("first.reminder.yes"), u: l.u) { answerReminder(true) }
+                    RedButton(L10n.text("first.reminder.no"), height: 42, u: l.u, secondary: true) { answerReminder(false) }
                 }
-            case 7 where beat >= 1: RedButton("Andiamo!", u: l.u) { finish() }
+            case 7 where beat >= 1: RedButton(L10n.text("first.go"), u: l.u) { finish() }
             default: EmptyView()
             }
         }
@@ -769,11 +768,11 @@ struct IntroView: View {
 
 /// The words of a bubble. The focus of VoiceOver is only on the one that is read: on two at once the title would have no height.
 private struct BubbleWords: View {
-    let title: String, sub: String?, foot: String?, short: Bool
+    let title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool
     private var focus: AccessibilityFocusState<Bool>.Binding?
     @Environment(\.slo) private var c
 
-    init(title: String, sub: String?, foot: String?, short: Bool) {
+    init(title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool) {
         self.title = title; self.sub = sub; self.foot = foot; self.short = short
     }
     func reading(_ focus: AccessibilityFocusState<Bool>.Binding) -> BubbleWords {
@@ -787,15 +786,15 @@ private struct BubbleWords: View {
             if let focus { heading.accessibilityAddTraits(.isHeader).accessibilityFocused(focus) } else { heading }
             if let sub {
                 // «*…*» in the small text is only bolder
-                sub.split(separator: "*", omittingEmptySubsequences: false).enumerated().reduce(Text("")) { text, part in
-                    text + (part.offset % 2 == 1 ? Text(String(part.element)).foregroundColor(c.ink).fontWeight(.heavy) : Text(String(part.element)))
+                MarkedText(L10n.text(sub)).runs.reduce(Text("")) { text, run in
+                    text + (run.red ? Text(run.text).foregroundColor(c.ink).fontWeight(.heavy) : Text(run.text))
                 }
                 .slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words)
                 .fixedSize(horizontal: false, vertical: true)
             }
             if let foot {
                 DashedLine().padding(.top, 5)
-                Text(foot).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
+                Text(L10n.text(foot)).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

@@ -132,7 +132,7 @@ struct HomeView: View {
             guard let new, old != nil, ready, old?.id != new.id else { return }
             if walking || flagWaits || remote.isWalking { untold = true; return }
             speak()
-            UIAccessibility.post(notification: .announcement, argument: new.plain)
+            UIAccessibility.post(notification: .announcement, argument: L10n.plain(new.phrase))
         }
         .onChange(of: streak) { old, new in
             // today's day in a row, just taken: never at the first read, nor with Reduce Motion
@@ -204,7 +204,7 @@ struct HomeView: View {
     private func startCount() {
         remote.count.read = { [store] n in
             let plan = Plan(goal: store.goal, steps: n, speed: store.speed, model: store.model)
-            return DayCount.Words(place: store.road.whereNow(steps: n), left: plan.isDone ? HomeTexts.done : HomeTexts.left(LocalFormat.integer(plan.minutes)), done: plan.isDone)
+            return DayCount.Words(place: L10n.text(store.road.whereNow(steps: n)), left: L10n.text(HomeTexts.left(plan)), done: plan.isDone)
         }
         remote.count.show(store.walkedSteps, share: nil)
     }
@@ -310,7 +310,7 @@ struct HomeView: View {
     private func tell() {
         guard untold, ready, !remote.isWalking, let line = store.sloLine else { return }
         untold = false
-        UIAccessibility.post(notification: .announcement, argument: line.plain)
+        UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase))
     }
 
     /// The bubble makes room for the jump.
@@ -329,7 +329,7 @@ struct HomeView: View {
         remote.gesture(.touched)
         store.touchSlo()
         // asleep her words stay the same: VoiceOver says them again
-        if store.isSloAsleep(), !remote.isWalking, let line = store.sloLine { UIAccessibility.post(notification: .announcement, argument: line.plain) }
+        if store.isSloAsleep(), !remote.isWalking, let line = store.sloLine { UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase)) }
     }
 
     /// Her mouth moves for as long as one reads.
@@ -337,7 +337,7 @@ struct HomeView: View {
         Task {
             try? await Task.sleep(for: .seconds(delay))
             remote.talk(true)
-            try? await Task.sleep(for: .seconds(min(3, 0.6 + Double(store.sloLine?.plain.count ?? 0) * 0.035)))
+            try? await Task.sleep(for: .seconds(min(3, 0.6 + Double(store.sloLine.map { L10n.plain($0.phrase).count } ?? 0) * 0.035)))
             remote.talk(false)
         }
     }
@@ -359,7 +359,7 @@ struct HomeView: View {
             backButton(l).transition(.opacity).accessibilitySortPriority(10)
         } else {
             if shouting {
-                ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(SloVoice.flagShout.uppercased(), dots: halftone) }
+                ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
             } else if let line = store.sloLine, met, !walking, party == nil, !backing, !flagWaits {
                 // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
@@ -376,16 +376,16 @@ struct HomeView: View {
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
             Color.clear.frame(width: 120 * u, height: 187 * u)
                 .allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel("Slo").accessibilityHint("Tocca per farla parlare")
+                .accessibilityElement().accessibilityLabel("Slo").accessibilityHint(L10n.text("home.touch.vo"))
                 .accessibilityAddTraits(.isButton).accessibilityAction { touch() }
-                .accessibilityAction(named: Text(verbatim: HomeTexts.ahead)) { lookAhead() }
+                .accessibilityAction(named: Text(verbatim: L10n.text(HomeTexts.ahead))) { lookAhead() }
                 .accessibilitySortPriority(8)
                 .offset(x: 52 * u, y: l.head)
         }
         // without Health, or before it is read for the first time, the streak is not known: no «0 days»
-        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, halftone: halftone, known: known, hold: untoldFlag ? store.road.whereNow(steps: max(0, store.goal - 1)) : nil, u: u, count: remote.count).offset(y: l.top) }
-        SignButton(sign: .bars, label: "Storico", center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
-        SignButton(sign: .sliders, label: "Impostazioni", center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
+        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, halftone: halftone, known: known, hold: untoldFlag ? L10n.text(store.road.whereNow(steps: max(0, store.goal - 1))) : nil, u: u, count: remote.count).offset(y: l.top) }
+        SignButton(sign: .bars, label: L10n.text("top.storico.vo"), center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
+        SignButton(sign: .sliders, label: L10n.text("set.title"), center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
 
         DayStripView(look: DayStrip.Look(light: c.light, unknown: store.lacksData, still: still, u: u), start: min(store.road.position(steps: store.walkedSteps), 1), remote: remote)
             .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
@@ -403,12 +403,12 @@ struct HomeView: View {
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
         let u = l.u, known = store.knowsToday
         if !store.lacksData {
-            DayNumber(goal: HomeTexts.goal(LocalFormat.integer(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, u: u, count: remote.count)
+            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, u: u, count: remote.count)
                 .offset(y: l.base)
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
                 .accessibilityElement()
-                .accessibilityLabel(summary(store.plan)).accessibilitySortPriority(9).accessibilityHidden(!known)
+                .accessibilityLabel(L10n.text(HomeTexts.spoken(store.plan))).accessibilitySortPriority(9).accessibilityHidden(!known)
                 .offset(x: 16, y: l.base + (large ? 560 : 665) * u)
         }
     }
@@ -416,7 +416,7 @@ struct HomeView: View {
     /// `largest`: how far the words follow «Larger Text»; less where they would not fit whole.
     private func bubble(_ line: SloLine, u: CGFloat, short: Bool, largest: DynamicTypeSize) -> some View {
         Bubble(tail: 112 * u - 16 - 6, tight: short) {
-            SloWords(line).slo(short ? 19 : 20, .bold, relativeTo: .title3).lineLimit(short ? 3 : 4).minimumScaleFactor(0.7)
+            SloWords(line.phrase).slo(short ? 19 : 20, .bold, relativeTo: .title3).lineLimit(short ? 3 : 4).minimumScaleFactor(0.7)
                 .fixedSize(horizontal: false, vertical: !large)
                 .frame(minWidth: 112 * u)
         }
@@ -434,27 +434,23 @@ struct HomeView: View {
             Color.clear.frame(width: 184 * l.u, height: 50 * l.u).contentShape(Capsule())
         }
         .buttonStyle(BackStyle(u: l.u, large: large))
-        .accessibilityLabel(HomeTexts.back)
+        .accessibilityLabel(L10n.text(HomeTexts.back))
         .offset(x: 16 * l.u, y: l.feet - 64 * l.u)
     }
 
     private func healthCard(_ u: CGFloat) -> some View {
         VStack(spacing: 10) {
             // tried on iOS 27: from here the permission comes back; the Health app does not list NEAT (simulator)
-            Text("Impostazioni → Privacy e sicurezza → Salute → NEAT").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
+            Text(L10n.text("home.health.path")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            RedButton("Apri Impostazioni", height: 52, u: u) {
+            RedButton(L10n.text("home.health.button"), height: 52, u: u) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
         }
         .padding(EdgeInsets(top: 14, leading: 16, bottom: 18, trailing: 16))
         .paperCard()
         .accessibilitySortPriority(9)
-    }
-
-    private func summary(_ p: Plan) -> String {
-        "\(LocalFormat.integer(p.steps)) \(HomeTexts.word(p.steps)) su \(LocalFormat.integer(p.goal)), \(HomeTexts.spoken(p))"
     }
 }
 
@@ -506,22 +502,22 @@ private struct TopSigns: View {
             } else {
                 ZStack(alignment: .topLeading) {
                     ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { [halftone] cg in
-                        cg.title(SloVoice.days(streak).uppercased(), place.uppercased(), dots: halftone)
+                        cg.title(L10n.text(HomeTexts.days(streak)).uppercased(), place.uppercased(), dots: halftone)
                     }
                     .id(place).transition(.opacity)
                 }
                 .animation(.easeInOut(duration: 0.2), value: place)
                 .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
                 ComicCanvas(area: CGRect(x: 0, y: 120, width: 240, height: 75), u: u) { cg in
-                    cg.ticket("\(HomeTexts.jolly.uppercased()) \(LocalFormat.integer(jolly))", full: jolly > 0)
+                    cg.ticket(L10n.text(Phrase("home.jolly", .number(jolly))).uppercased(), full: jolly > 0)
                 }
                 .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
             }
             Color.clear.frame(width: (large ? 104 : 200) * u, height: 60 * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel("Serie: \(SloVoice.days(streak)) di fila" + (place.isEmpty ? "" : ". \(place)")).accessibilitySortPriority(6)
+                .accessibilityElement().accessibilityLabel(L10n.text(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilityValue(place).accessibilitySortPriority(6)
                 .offset(x: 16 * u, y: 60 * u)
             Color.clear.frame(width: 110 * u, height: (large ? 60 : 44) * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel("Jolly pronti: \(jolly)").accessibilitySortPriority(5)
+                .accessibilityElement().accessibilityLabel(L10n.text(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
                 .offset(x: (large ? 130 : 20) * u, y: (large ? 60 : 138) * u)
         }
     }
@@ -553,7 +549,7 @@ private struct DayNumber: View {
     let u: CGFloat
     let count: DayCount
     var body: some View {
-        let steps = LocalFormat.integer(count.steps), word = HomeTexts.word(count.steps), words = count.words, untrue = count.steps == 0 && truth > 0
+        let steps = LocalFormat.integer(count.steps), word = L10n.text(HomeTexts.word(count.steps)), words = count.words, untrue = count.steps == 0 && truth > 0
         ZStack(alignment: .topLeading) {
             ZStack(alignment: .topLeading) {
                 ComicCanvas(area: CGRect(x: 0, y: large ? 540 : 630, width: 393, height: 140), u: u) { [large, halftone, goal, ribbonScale] cg in
@@ -597,8 +593,8 @@ private struct BackStyle: ButtonStyle {
                     UIGraphicsPushContext(cg)
                     UIImage(named: "testina")?.draw(in: CGRect(x: 30, y: 9, width: 32, height: 32))
                     UIGraphicsPopContext()
-                    let size = min(large ? 20 : 18, 18 * 104 / ComicType.width(HomeTexts.back, 18, rounded: large))
-                    cg.letters(HomeTexts.back, 70, 25 + size * 0.38, size, Comic.ink, rounded: large)
+                    let back = L10n.text(HomeTexts.back), size = min(large ? 20 : 18, 18 * 104 / ComicType.width(back, 18, rounded: large))
+                    cg.letters(back, 70, 25 + size * 0.38, size, Comic.ink, rounded: large)
                 }
             }
         }

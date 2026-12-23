@@ -27,29 +27,29 @@ struct SettingsView: View {
         SloPage(title: L10n.text("set.title"), art: "impostazioni", picture: 138, plate: 60, start: 128, showing: goalFocused ? "goal" : nil, onBack: leave) { width in
             ComicCanvas(area: CGRect(x: 0, y: 100, width: width, height: 60), u: 1) { [page = c.page] in $0.pageEdge(page, width: width) }
         } content: {
-            SectionTitle("Tu")
-            row("Come ti chiami") {
-                TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.muted))
+            SectionTitle(L10n.text("set.you"))
+            row(L10n.text("set.name")) {
+                TextField("", text: $name, prompt: Text(L10n.text("set.name.field")).foregroundColor(c.muted))
                     .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
                     .slo(17, .bold).foregroundStyle(c.ink).tint(c.redText)
                     .multilineTextAlignment(type.isAccessibilitySize ? .leading : .trailing)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($nameFocused)
-                    .accessibilityLabel("Come ti chiami")
+                    .accessibilityLabel(L10n.text("set.name"))
             }
             .contentShape(Rectangle()).onTapGesture { nameFocused = true }
             .paperCard()
-            Text("Come mi rivolgo a te").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.onSky)
+            Text(L10n.text("set.address")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.onSky)
                 .padding(.top, 15).padding(.bottom, 8).padding(.leading, 4)
             VStack(spacing: 0) {
-                address(.feminine, "Al femminile")
+                address(.feminine, L10n.text("set.address.f"))
                 DashedLine()
-                address(.masculine, "Al maschile")
+                address(.masculine, L10n.text("set.address.m"))
                 DashedLine()
-                address(.neutral, "Senza genere")
+                address(.neutral, L10n.text("set.address.n"))
             }
             .paperCard()
-            note("Restano su questo iPhone.")
+            note(L10n.text("set.you.note"))
 
             SectionTitle(L10n.text("set.goal.section"))
             SloStepper(minus: L10n.text("goal.minus.vo"), plus: L10n.text("goal.plus.vo"),
@@ -63,18 +63,18 @@ struct SettingsView: View {
                 }
             }
             .paperCard().id("goal")
-            note("Vale da oggi. I giorni passati restano valutati con l'obiettivo che avevi allora, quindi la serie non cambia.")
+            note(L10n.text("set.goal.note"))
 
-            SectionTitle("Passo per contare i minuti")
-            SloStepper(minus: "Più piano", plus: "Più veloce", step: changeSpeed) {
+            SectionTitle(L10n.text("set.pace"))
+            SloStepper(minus: L10n.text("set.pace.slower.vo"), plus: L10n.text("set.pace.faster.vo"), step: changeSpeed) {
                 VStack(spacing: 0) {
                     Text(speedText).anton(42).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.7)
-                    Text(store.unit == .miles ? "mph" : "km/h").slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
+                    Text(L10n.text(store.unit == .miles ? "home.speed.unit.mi" : "home.speed.unit")).slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
                 .accessibilityElement(children: .combine)
             }
             .paperCard()
-            note("Serve a dirti quanti minuti mancano.")
+            note(L10n.text("set.pace.note"))
 
             SectionTitle(L10n.text("set.reminder.section"))
             VStack(spacing: 0) {
@@ -88,23 +88,23 @@ struct SettingsView: View {
                 .disabled(!store.reminderEnabled).opacity(store.reminderEnabled ? 1 : 0.4)
             }
             .paperCard()
-            note("Se l'obiettivo non è chiuso: i minuti che ti servono e, se serve, un avviso sulla serie o sul Jolly.")
+            note(L10n.text("set.reminder.note"))
             toggle(L10n.text("set.notify.toggle"), $store.eventNotificationsOn).paperCard().padding(.top, 12)
             note(L10n.text("set.notify.note"))
 
             SectionTitle(L10n.text("set.theme.section"))
             SloTabs(items: ThemeMode.allCases.map { ($0.rawValue, $0.label) }, selection: $themeMode)
-            note("Sistema: il cielo segue l'ora vera, e resta notte se il telefono è in aspetto scuro. Orario: giorno dalle 7 alle 19. Giorno e Notte restano fissi.")
+            note(L10n.text("set.theme.sky"))
 
             SectionTitle(L10n.text("set.units.section"))
             SloTabs(items: [(UnitPreference.automatic, L10n.text("set.units.auto")), (.kilometers, L10n.text("set.units.km")),
                             (.miles, L10n.text("set.units.mi"))], selection: $store.unitPreference)
             note(L10n.text("set.units.note"))
 
-            SectionTitle("Serie e Jolly")
+            SectionTitle(L10n.text("set.streak.section"))
             VStack(spacing: 0) {
                 row(L10n.text("set.streak.started")) {
-                    Text(L10n.format("set.streak.startValue", Self.date.string(from: store.history.streakStart), "\(HistoryStore.initialJolly)"))
+                    Text(L10n.text(Phrase("set.streak.startValue", .text(Self.date.string(from: store.history.streakStart)), .number(HistoryStore.initialJolly))))
                         .slo(17, .semibold).foregroundStyle(c.muted)
                 }
                 .accessibilityElement(children: .combine)
@@ -113,7 +113,7 @@ struct SettingsView: View {
                     link(L10n.text("set.streak.how"), showRules ? Sign.up : Sign.down)
                 }
                 .buttonStyle(.plain)
-                .accessibilityValue(showRules ? "aperto" : "chiuso")
+                .accessibilityValue(L10n.text(showRules ? "set.open.vo" : "set.closed.vo"))
                 if showRules {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(Self.rules, id: \.self) { rule in
@@ -141,7 +141,7 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
             }
             .paperCard()
-            note("Un file con inizio della serie, storico degli obiettivi e impostazioni, da salvare dove vuoi. I passi non ci sono: restano in Salute. Se usi iCloud, una copia si salva anche lì da sola.")
+            note(L10n.text("set.backup.note"))
 
             SectionTitle(L10n.text("set.info.section"))
             VStack(spacing: 0) {
@@ -149,10 +149,10 @@ struct SettingsView: View {
                 DashedLine()
                 Link(destination: Self.supportURL) { link(L10n.text("set.info.support"), Sign.out) }.buttonStyle(.plain)
                 DashedLine()
-                Button { endEditing(); onReplayIntro() } label: { link("Rivedi la presentazione di Slo", Sign.right) }.buttonStyle(.plain)
+                Button { endEditing(); onReplayIntro() } label: { link(L10n.text("set.info.slo"), Sign.right) }.buttonStyle(.plain)
             }
             .paperCard()
-            note(L10n.format("set.version", Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"))
+            note(L10n.text(Phrase("set.version", .text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"))))
         }
         .onAppear { name = store.userName ?? "" }
         .onChange(of: name) { _, new in
@@ -176,7 +176,7 @@ struct SettingsView: View {
                 importMessage = L10n.text("set.backup.done")
             }
         } message: { file in
-            Text("Obiettivi e impostazioni verranno sostituiti con quelli del backup (\(Self.date.string(from: file.exportedAt))). La serie non si accorcia.")
+            Text(L10n.text(Phrase("set.backup.confirm.body", .text(Self.date.string(from: file.exportedAt)))))
         }
         .alert(importMessage ?? "", isPresented: Binding(get: { importMessage != nil }, set: { if !$0 { importMessage = nil } })) {
             Button(L10n.text("set.backup.ok"), role: .cancel) {}
@@ -251,13 +251,7 @@ struct SettingsView: View {
         }
     }
 
-    private static let rules = [
-        "Un giorno è riuscito se i passi raggiungono l'obiettivo di quel giorno. Oggi non rompe mai la serie.",
-        "Ogni 15 giorni riusciti di fila matura 1 Jolly (nessun limite).",
-        "Se manchi un giorno, un Jolly salva la serie da solo: la serie resta, non aumenta e il conto verso il prossimo Jolly riparte da 0.",
-        "Senza Jolly, un giorno mancato azzera la serie. Il record resta.",
-        "Nessun Jolly viene speso se la serie è a 0.",
-    ]
+    private static let rules = ["set.rules.1", "set.rules.2", "set.rules.3", "set.rules.4", "set.rules.5"].map { L10n.text($0) }
     private static let date: DateFormatter = {
         let f = DateFormatter()
         f.locale = .current

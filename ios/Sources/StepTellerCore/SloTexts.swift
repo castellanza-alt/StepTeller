@@ -1,55 +1,50 @@
 import Foundation
 
-/// Italian words on how much of the road is done (T-048-testi.md, D-064): no names of places. All here, to change them at once.
-/// Red parts between asterisks; `{nome}`, `{n}` (steps), `{passi}` («passo», «passi»), `{min}`, `{minuti}`, `{dove}`, `{obiettivo}` are filled by `SloVoice`.
+/// The keys of Slo's phrases (T-048-testi.md, D-064: no names of places). The words are in the catalogs, made from the sheets in
+/// `localizzazione/` by `scripts/cataloghi.py`. One phrase for each stop: a quarter, half, three quarters, and the goal where it can be next.
 enum SloTexts {
-    /// «a un quarto», for each stop.
-    static let stopWhere = ["a un quarto", "a metà", "a tre quarti"]
-    static let stopTaken = ["*Un quarto è fatto!* Avanti così.", "*Siamo a metà!* L'altra metà è più corta.", "*Tre quarti fatti!* Manca l'ultimo tratto."]
-
-    static let morning = ["Buongiorno, {nome}! Partiamo piano, come piace a me.", newDay]
-    /// Also after midnight.
-    static let newDay = "Oggi sono {obiettivo}. Io sono pronta."
-    /// On the road, last stretch included.
-    static let towards = ["Ancora {n} {passi} e siamo {dove}.", "Cammina ancora {min} {minuti} e siamo {dove}."]
-    static let near = ["Quasi {dove}: ancora {n} {passi}."]
-    static let almostDone = ["Quasi finito! Ancora {n} {passi}."]
-    /// Compared with the usual (T-049): `{solito}`, the steps of distance; `{pari}`, the minutes to walk them.
-    static let ahead = "Sei avanti: {solito} passi più del solito."
-    static let level = "Sei in linea col tuo solito."
-    static let behind = "{solito} passi meno del solito. Cammina {pari} e sei in pari."
-    static let thereIsTime = "C'è tempo. Cammina ancora {min} {minuti} e siamo {dove}."
-    static let eveningFar = "Ogni passo conta, anche stasera."
-    static let touch = ["Vado piano, ma arrivo sempre.", "Un passo tuo, un passo mio."]
+    static let stopTaken = ["slo.stop.quarter", "slo.stop.half", "slo.stop.three"]
+    /// On the road, last stretch included: the steps, or the minutes, to the next stop.
+    static let steps = ["slo.steps.quarter", "slo.steps.half", "slo.steps.three", "slo.steps.goal"]
+    static let walk = ["slo.walk.quarter", "slo.walk.half", "slo.walk.three", "slo.walk.goal"]
+    /// Only where a stop is still ahead.
+    static let near = ["slo.near.quarter", "slo.near.half", "slo.near.three"]
+    static let thereIsTime = ["slo.time.quarter", "slo.time.half", "slo.time.three"]
+    static let touch = ["slo.touch.slow", "slo.touch.step"]
 
     /// The red line before and after each stop: Slo's own phrases on the stops go with these.
-    static let stopNear = ["Quasi a un quarto", "Quasi a metà", "Quasi a tre quarti"]
-    static let stopDone = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
+    static let stopNear = ["road.quarter.near", "road.half.near", "road.three.near"]
+    static let stopDone = ["road.quarter", "road.half", "road.three"]
 
     /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the goal
     /// in the History (nil: only the steps).
     static let stretches: [(below: Int, now: String, history: String?)] = [
-        (1, "Si parte", nil),
-        (15, "Ancora all'inizio", nil),
-        (25, stopNear[0], "quasi un quarto di strada"),
-        (40, stopDone[0], "più di un quarto di strada"),
-        (50, stopNear[1], "quasi metà strada"),
-        (65, stopDone[1], "più di metà strada"),
-        (75, stopNear[2], "quasi tre quarti di strada"),
-        (90, stopDone[2], "più di tre quarti di strada"),
-        (100, "Quasi finito", "quasi all'obiettivo"),
+        (1, "road.start", nil),
+        (15, "road.beginning", nil),
+        (25, stopNear[0], "history.missed.quarter.near"),
+        (40, stopDone[0], "history.missed.quarter"),
+        (50, stopNear[1], "history.missed.half.near"),
+        (65, stopDone[1], "history.missed.half"),
+        (75, stopNear[2], "history.missed.three.near"),
+        (90, stopDone[2], "history.missed.three"),
+        (100, "road.almost", "history.missed.almost"),
     ]
-    static let flagTaken = "Obiettivo raggiunto"
-    /// Slo's shout at the finish.
-    static let shout = "Obiettivo!"
+    static let flagTaken = "home.done.vo"
 }
 
-/// The words of the comic Home (T-042), Italian only for now.
+/// The words of the comic Home (T-042) and of the widgets.
 public enum HomeTexts {
-    public static let jolly = "Jolly", back = "Torna da Slo", ahead = "Guarda avanti", done = "Obiettivo raggiunto!"
-    public static func word(_ steps: Int) -> String { steps == 1 ? "passo" : "passi" }
-    public static func goal(_ n: String) -> String { "su \(n)" }
-    public static func left(_ minutes: String) -> String { "\(minutes) min all'obiettivo" }
-    /// The same for VoiceOver.
-    public static func spoken(_ p: Plan) -> String { p.isDone ? "obiettivo raggiunto" : "\(p.minutes) \(p.minutes == 1 ? "minuto" : "minuti") all'obiettivo" }
+    public static let back = Phrase("home.back"), ahead = Phrase("home.ahead"), done = Phrase("notif.goal.title")
+    /// «passi», beside the number.
+    public static func word(_ steps: Int) -> Phrase { Phrase("unit.steps", plural: steps) }
+    public static func goal(_ n: Int) -> Phrase { Phrase("w.of", .number(n)) }
+    public static func days(_ n: Int) -> Phrase { Phrase("home.days", .number(n), plural: n) }
+    /// Under the road, and in the widgets.
+    public static func left(_ p: Plan) -> Phrase { p.isDone ? done : Phrase("w.togo", .number(p.minutes)) }
+    /// The whole count for VoiceOver.
+    public static func spoken(_ p: Plan) -> Phrase {
+        if p.isDone { return Phrase("w.vo.reached", .number(p.steps), .number(p.goal)) }
+        if p.steps == 1 { return Phrase("w.vo.togo.step", .number(p.goal), .number(p.minutes), plural: p.minutes) }
+        return Phrase("w.vo.togo", .number(p.steps), .number(p.goal), .number(p.minutes), plural: p.minutes)
+    }
 }

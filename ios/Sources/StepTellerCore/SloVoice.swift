@@ -1,18 +1,11 @@
 import Foundation
 
-/// A line of Slo's: Italian text with the parts in red between asterisks («mancano *1.200* passi»).
+/// A line of Slo's.
 public struct SloLine: Sendable, Equatable {
     /// Which phrase it is («towards.1»), to avoid saying the same one twice in a row.
     public let id: String
-    public let marked: String
-    public init(id: String, marked: String) { self.id = id; self.marked = marked }
-
-    public var plain: String { marked.replacingOccurrences(of: "*", with: "") }
-    /// Pieces in order, red or not.
-    public var runs: [(text: String, red: Bool)] {
-        marked.split(separator: "*", omittingEmptySubsequences: false).enumerated()
-            .map { (String($0.element), $0.offset % 2 == 1) }.filter { !$0.0.isEmpty }
-    }
+    public let phrase: Phrase
+    public init(id: String, phrase: Phrase) { self.id = id; self.phrase = phrase }
 }
 
 /// What Slo can talk about in the Home (T-048-testi).
@@ -109,7 +102,7 @@ public struct SloDay: Sendable, Equatable {
     }
 }
 
-/// Slo's lines (T-048-testi.md; for the other places, T-039-testi.md). Italian only for now: the other languages show these too.
+/// Slo's lines (T-048-testi.md; for the other places, T-039-testi.md): which one, and with which numbers. The words are in the catalogs.
 public enum SloVoice {
     /// `day`: any number that changes with the day; `avoiding`: the id said last (never twice in a row, when the
     /// situation has more than one line).
@@ -122,140 +115,121 @@ public enum SloVoice {
         let parts = id.split(separator: ".")
         guard parts.count == 2, parts[0] == d.situation.rawValue, let i = Int(parts[1]) else { return nil }
         let all = lines(d, name: name, address: address)
-        return all.indices.contains(i) ? SloLine(id: id, marked: all[i]) : nil
+        return all.indices.contains(i) ? SloLine(id: id, phrase: all[i]) : nil
     }
 
     public static func touched(day: Int, avoiding last: String? = nil) -> SloLine {
         pick("touch", touch, day: day, avoiding: last)
     }
 
-    static let touch = SloTexts.touch + SeasonTexts.touch
+    static let touch = (SloTexts.touch + SeasonTexts.touch).map { Phrase($0) }
 
-    private static func pick(_ key: String, _ all: [String], day: Int, avoiding last: String?) -> SloLine {
+    private static func pick(_ key: String, _ all: [Phrase], day: Int, avoiding last: String?) -> SloLine {
         var i = ((day % all.count) + all.count) % all.count
         if all.count > 1, "\(key).\(i)" == last { i = (i + 1) % all.count }
-        return SloLine(id: "\(key).\(i)", marked: all[i])
+        return SloLine(id: "\(key).\(i)", phrase: all[i])
     }
 
-    static func lines(_ d: SloDay, name: String?, address: Address) -> [String] {
-        let next = d.road.next(steps: d.steps)
-        let toNext = (next?.steps ?? d.goal) - d.steps
-        let left = max(0, d.goal - d.steps)
-        let min = d.minutes(for: toNext), minLeft = d.minutes(for: left)
-        let away = switch d.standing { case .ahead(let n), .behind(let n): n; case .level, nil: 0 }
-        let place = next.map { SloTexts.stopWhere[$0.index] } ?? "all'obiettivo"
-        /// The lines of `SloTexts` with the numbers of the next stop, or of the flag on the last stretch.
-        func fill(_ all: [String]) -> [String] {
-            let toUsual = d.minutes(for: away)
-            let values = ["{passi}": steps(toNext), "{minuti}": minutes(min), "{min}": red(min), "{n}": red(toNext), "{dove}": place,
-                          "{obiettivo}": "\(red(d.goal)) \(steps(d.goal))", "{solito}": red(away), "{pari}": "\(red(toUsual)) \(minutes(toUsual))"]
-            return all.map { line in values.reduce(named(line, name)) { $0.replacingOccurrences(of: $1.key, with: $1.value) } }
-        }
+    static func lines(_ d: SloDay, name: String?, address: Address) -> [Phrase] {
+        let next = d.road.next(steps: d.steps), stop = next?.index ?? 3       // 3: the goal
+        let toNext = (next?.steps ?? d.goal) - d.steps, left = max(0, d.goal - d.steps)
+        /// The number is the one that makes the plural.
+        func counted(_ key: String, _ n: Int) -> Phrase { Phrase(key, .number(n), plural: n) }
+        let towards = [counted(SloTexts.steps[stop], toNext), counted(SloTexts.walk[stop], d.minutes(for: toNext))]
+        let newDay = Phrase("slo.newDay", .number(d.goal)), level = Phrase("slo.level")
+        func ahead(_ n: Int) -> Phrase { Phrase("slo.ahead", .number(n)) }
+        func behind(_ n: Int) -> Phrase { Phrase("slo.behind", .number(n), .number(d.minutes(for: n)), plural: d.minutes(for: n)) }
         /// In the evening the usual takes turns with the line of the hour.
-        func evening(_ line: String) -> [String] {
+        func evening(_ line: Phrase) -> [Phrase] {
             switch d.standing {
-            case .ahead: [line] + fill([SloTexts.ahead])
-            case .behind: [line] + fill([SloTexts.behind])
+            case .ahead(let n): [line, ahead(n)]
+            case .behind(let n): [line, behind(n)]
             case .level, nil: [line]
             }
         }
-        let push = "Dai, ti \(missing(left)) \(red(left)) \(steps(left)), \(enough(minLeft)) \(red(minLeft)) \(minutes(minLeft))."
-        let ten = "Dai, anche *10* minuti contano: sono \(red(SloDay.inTenMinutes(stepsPerMinute: d.stepsPerMinute))) passi in più."
+        let minutes = d.minutes(for: left)
+        // one step is always one minute: a phrase of its own, so the other has one plural only
+        let push = left == 1 ? Phrase("slo.push.last") : Phrase("slo.push", .number(left), .number(minutes), plural: minutes)
+        let ten = Phrase("slo.ten", .number(SloDay.inTenMinutes(stepsPerMinute: d.stepsPerMinute)))
         switch d.situation {
-        case .noData:
-            return ["Non riesco a vedere i tuoi passi."]
-        case .morning: return fill(SloTexts.morning)
-        case .towards: return fill(SloTexts.towards + (d.standing == .level ? [SloTexts.level] : []))
-        case .near: return fill(SloTexts.near)
-        case .stopTaken: return [SloTexts.stopTaken[d.justTaken?.index ?? 0]]
-        case .lastStretch: return fill(d.road.has(90, steps: d.steps) ? SloTexts.almostDone : SloTexts.towards)
-        case .ahead: return fill([SloTexts.ahead])
-        case .behind: return fill([SloTexts.behind, SloTexts.thereIsTime])
-        case .eveningNear: return evening("Un giro di \(red(minLeft)) \(minutes(minLeft)) e per oggi abbiamo finito.")
-        case .eveningFar: return evening(SloTexts.eveningFar)
+        case .noData: return [Phrase("slo.noData")]
+        case .morning: return [named(name, Phrase("slo.morning")) { Phrase("slo.morning.name", $0) }, newDay]
+        case .towards: return towards + (d.standing == .level ? [level] : [])
+        case .near: return [counted(SloTexts.near[min(stop, 2)], toNext)]
+        case .stopTaken: return [Phrase(SloTexts.stopTaken[d.justTaken?.index ?? 0])]
+        case .lastStretch: return d.road.has(90, steps: d.steps) ? [counted("slo.almost", toNext)] : towards
+        case .ahead, .behind:
+            switch d.standing {
+            case .ahead(let n): return [ahead(n)]
+            case .behind(let n): return [behind(n), counted(SloTexts.thereIsTime[min(stop, 2)], d.minutes(for: toNext))]
+            case .level, nil: return towards
+            }
+        case .eveningNear: return evening(counted("slo.evening.near", minutes))
+        case .eveningFar: return evening(Phrase("slo.evening.far"))
         case .push: return [push]
         case .pushFar: return [ten]
-        case .riskWithoutJolly: return [push, "Ancora \(red(left)) \(steps(left)) e la serie arriva a \(red(d.streak + 1)) giorni."]
-        case .riskWithJolly: return [ten, "Se ti fermi qui, un Jolly salva la serie."]
+        case .riskWithoutJolly: return [push, Phrase("slo.risk", .number(left), .number(d.streak + 1), plural: left)]
+        case .riskWithJolly: return [ten, Phrase("slo.risk.jolly")]
         case .night:
             // after midnight the new day has begun: nothing about tomorrow
-            if d.minuteOfDay < 12 * 60 { return fill([SloTexts.newDay]) }
-            return [named("Buonanotte, {nome}. A domani.", name)] + (d.steps < d.goal ? ["Oggi va così. Domani si riparte."] : [])
+            if d.minuteOfDay < 12 * 60 { return [newDay] }
+            return [named(name, Phrase("slo.night")) { Phrase("slo.night.name", $0) }] + (d.steps < d.goal ? [Phrase("slo.night.missed")] : [])
         case .done:
             let taken = switch address {
-            case .feminine: "*Obiettivo raggiunto!* Brava, {nome}."
-            case .masculine: "*Obiettivo raggiunto!* Bravo, {nome}."
-            case .neutral: "*Obiettivo raggiunto!* Ottimo, {nome}."
+            case .feminine: named(name, Phrase("slo.done.f")) { Phrase("slo.done.f.name", $0) }
+            case .masculine: named(name, Phrase("slo.done.m")) { Phrase("slo.done.m.name", $0) }
+            case .neutral: named(name, Phrase("slo.done.n")) { Phrase("slo.done.n.name", $0) }
             }
-            return [named(taken, name)]
-        case .beyond:
-            return ["\(red(d.steps - d.goal)) passi in più. Ehi, aspettami!"]
+            return [taken]
+        case .beyond: return [Phrase("slo.beyond", .number(d.steps - d.goal))]
         }
     }
 
     // MARK: the other places
 
-    /// First line of the «Jolly used» card. Who opens NEAT after some days hears the true day, not «Ieri».
-    public static func jollyUsed(day: String, streak: Int, now: Date, calendar: Calendar) -> String {
-        "\(when(day, now: now, calendar: calendar)) l'obiettivo era lontano, ma la serie di *\(days(streak))* è salva."
-    }
-
-    /// `day` is a `DayKey`: «Ieri», «Domenica», or with the date from a week ago on: «Domenica 13 dicembre».
-    static func when(_ day: String, now: Date, calendar: Calendar) -> String {
+    /// First line of the «Jolly used» card. Who opens NEAT after some days hears the true day, not «Ieri». `day` is a `DayKey`: the name of the
+    /// day, from a week ago on also with the date.
+    public static func jollyUsed(day: String, streak: Int, now: Date, calendar: Calendar) -> Phrase {
         guard let back = (1...400).first(where: { DayKey.of(now, minusDays: $0, calendar: calendar) == day }), back > 1,
-              let date = calendar.date(byAdding: .day, value: -back, to: now) else { return "Ieri" }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "it_IT")
-        f.calendar = calendar
-        f.timeZone = calendar.timeZone
-        f.dateFormat = back < 7 ? "EEEE" : "EEEE d MMMM"
-        let name = f.string(from: date)
-        return name.prefix(1).uppercased() + name.dropFirst()
+              let date = calendar.date(byAdding: .day, value: -back, to: now) else { return Phrase("jolly.used.yesterday", .number(streak), plural: streak) }
+        return Phrase("jolly.used.day", .day(date, dated: back >= 7), .number(streak), plural: streak)
     }
 
     /// A day tapped in the History. `status`: nil without data for that day.
-    public static func historyDay(name day: String, steps n: Int?, goal: Int, status: DayStatus?, isToday: Bool) -> SloLine {
-        let text: String
-        if isToday, let n, n >= goal { text = "Oggi obiettivo raggiunto: \(red(n)) \(steps(n))." }
-        else if isToday { text = "Oggi siamo a \(red(n ?? 0)) \(steps(n ?? 0)), per ora." }
-        else if let n, let status {
-            switch status {
-            case .reached: text = "\(day): \(red(n)) \(steps(n)). Obiettivo raggiunto!"
-            case .saved: text = "\(day): \(red(n)) \(steps(n)). Ci ha pensato un Jolly."
-            case .missed, .inProgress:
-                text = "\(day): \(red(n)) \(steps(n))" + (Road(goal: goal).whereEnded(steps: n).map { ", \($0)." } ?? ".")
-            }
-        } else if status == .saved { text = "\(day): ci ha pensato un Jolly."      // the phone stayed home
-        } else { text = "\(day): di quel giorno non so niente." }
-        return SloLine(id: "history", marked: text)
+    public static func historyDay(_ day: Phrase.Value, steps n: Int?, goal: Int, status: DayStatus?, isToday: Bool) -> Phrase {
+        if isToday, let n, n >= goal { return Phrase("history.today.done", .number(n), plural: n) }
+        if isToday { return Phrase("history.today", .number(n ?? 0), plural: n ?? 0) }
+        guard let n, let status else {
+            // saved without steps: the phone stayed home
+            return status == .saved ? Phrase("history.saved.noSteps", day) : Phrase("history.unknown", day)
+        }
+        switch status {
+        case .reached: return Phrase("history.reached", day, .number(n), plural: n)
+        case .saved: return Phrase("history.saved", day, .number(n), plural: n)
+        case .missed, .inProgress: return Phrase(Road(goal: goal).whereEnded(steps: n) ?? "history.missed", day, .number(n), plural: n)
+        }
     }
 
     /// At the flag, in the pointed bubble.
-    public static let flagShout = SloTexts.shout
+    public static let flagShout = Phrase("slo.shout")
 
     /// Last screen of the first launch.
-    public static func ready(name: String?, address: Address) -> String {
-        let text = switch address {
-        case .feminine: "Pronta, *{nome}*?\nSi parte!"
-        case .masculine: "Pronto, *{nome}*?\nSi parte!"
-        case .neutral: "Si parte, *{nome}*!"
+    public static func ready(name: String?, address: Address) -> Phrase {
+        switch address {
+        case .feminine: named(name, Phrase("first.ready.f")) { Phrase("first.ready.f.name", $0) }
+        case .masculine: named(name, Phrase("first.ready.m")) { Phrase("first.ready.m.name", $0) }
+        case .neutral: named(name, Phrase("first.ready.n")) { Phrase("first.ready.n.name", $0) }
         }
-        return named(text, name)
     }
 
     /// Its small line: the goal and where it is, true also for who has already walked. `steps` 0 when not known yet.
-    public static func readyRoad(goal: Int, steps: Int) -> String {
-        Road(goal: goal).isDone(steps: steps) ? "L'obiettivo di oggi è già raggiunto. Ti aspetto al traguardo."
-            : "L'obiettivo di oggi è a \(ItalianFormat.integer(goal)) passi. Io sono già sulla strada."
+    public static func readyRoad(goal: Int, steps: Int) -> Phrase {
+        Road(goal: goal).isDone(steps: steps) ? Phrase("first.ready.done") : Phrase("first.ready.road", .number(goal))
     }
 
-    /// `{nome}` with its comma goes away when the name is missing.
-    public static func named(_ text: String, _ name: String?) -> String {
-        let name = cleanName(name)
-        guard let name else {
-            return text.replacingOccurrences(of: ", *{nome}*", with: "").replacingOccurrences(of: ", {nome}", with: "")
-        }
-        return text.replacingOccurrences(of: "{nome}", with: name)
+    /// The phrase with the name, or the one without.
+    public static func named(_ name: String?, _ without: Phrase, _ with: (Phrase.Value) -> Phrase) -> Phrase {
+        cleanName(name).map { with(.text($0)) } ?? without
     }
 
     /// Trimmed, on one line, at most 24 characters, no asterisks (they mark the red parts); nil if empty.
@@ -268,44 +242,36 @@ public enum SloVoice {
 
     // MARK: notifications (sender NEAT)
 
-    public static func reminder(_ message: ReminderMessage) -> ReminderContent {
+    public static func reminder(_ message: ReminderMessage) -> Notice {
         switch message {
         case let .precise(minutes, _, _, remaining, inTenMinutes, warning):
             // the same words as in the Home from 20 to 22 (D-073)
-            let little = minutes <= SloDay.pushMinutes
-            var body = little ? "\(enough(minutes).capitalized) \(minutes) \(Self.minutes(minutes))."
-                : "Anche 10 minuti contano: sono \(ItalianFormat.integer(inTenMinutes)) passi in più."
-            switch warning {
-            case .wouldUseJolly?: body += " Se ti fermi qui, un Jolly salva la serie."
-            case let .wouldBreak(streak)? where little: body += " Così la serie di \(days(streak)) continua."
-            case .wouldBreak?, nil: break
-            }
-            return ReminderContent(title: "Dai, ti \(missing(remaining)) \(ItalianFormat.integer(remaining)) \(steps(remaining))", body: body)
-        case .generic:
-            return ReminderContent(title: "Quanto manca all'obiettivo?", body: "Vieni a vedere.")
+            let body = if minutes <= SloDay.pushMinutes {
+                switch warning {
+                case .wouldUseJolly?: Phrase("n.little.jolly", .number(minutes), plural: minutes)
+                // the plural is of the days
+                case let .wouldBreak(streak)? where minutes == 1: Phrase("n.little.streak.minute", .number(streak), plural: streak)
+                case let .wouldBreak(streak)?: Phrase("n.little.streak", .number(minutes), .number(streak), plural: streak)
+                case nil: Phrase("n.little", .number(minutes), plural: minutes)
+                }
+            } else if case .wouldUseJolly? = warning { Phrase("n.far.jolly", .number(inTenMinutes)) } else { Phrase("n.far", .number(inTenMinutes)) }
+            return Notice(title: Phrase("n.push", .number(remaining), plural: remaining), body: body)
+        case .generic: return Notice(title: Phrase("n.unknown"), body: Phrase("n.unknown.body"))
         }
     }
 
-    public static func event(_ e: StreakEvent, steps n: Int) -> ReminderContent {
+    public static func event(_ e: StreakEvent, steps n: Int) -> Notice {
+        let days = e.streak, left = e.jolly
         switch e.kind {
-        case .goalReached:
-            return ReminderContent(title: "Obiettivo raggiunto!", body: "\(ItalianFormat.integer(n)) \(steps(n)). Vieni a festeggiare con me.")
-        case .jollyEarned:
-            return ReminderContent(title: "Un Jolly per te!", body: "\(days(e.streak)) di fila. Ora ne hai \(e.jolly).")
+        case .goalReached: return Notice(title: Phrase("notif.goal.title"), body: Phrase("notif.goal.steps", .number(n), plural: n))
+        case .jollyEarned: return Notice(title: Phrase("notif.earned"), body: Phrase("notif.earned.body", .number(days), .number(left), plural: days))
         case .jollyUsed:
-            let left = e.jolly > 0 ? " \(remain(e.jolly))." : ""
-            return ReminderContent(title: "Ci ha pensato un Jolly", body: "La serie di \(days(e.streak)) è salva.\(left)")
+            let body = if left <= 0 { Phrase("notif.used.last", .number(days), plural: days) }
+            else if days == 1 { Phrase("notif.used.oneDay", .number(left), plural: left) }
+            else { Phrase("notif.used.body", .number(days), .number(left), plural: left) }
+            return Notice(title: Phrase("notif.used"), body: body)
         }
     }
-
-    // MARK: Italian plurals
-
-    public static func days(_ n: Int) -> String { n == 1 ? "1 giorno" : "\(ItalianFormat.integer(n)) giorni" }
-    /// «Te ne restano 2», «Te ne resta 1».
-    public static func remain(_ n: Int) -> String { n == 1 ? "Te ne resta 1" : "Te ne restano \(n)" }
-    static func red(_ n: Int) -> String { "*\(ItalianFormat.integer(n))*" }
-    static func steps(_ n: Int) -> String { n == 1 ? "passo" : "passi" }
-    static func minutes(_ n: Int) -> String { n == 1 ? "minuto" : "minuti" }
-    static func missing(_ n: Int) -> String { n == 1 ? "manca" : "mancano" }
-    static func enough(_ minutes: Int) -> String { minutes == 1 ? "basta" : "bastano" }
+    /// A goal reached before, without its steps.
+    public static let goalNotice = Notice(title: Phrase("notif.goal.title"), body: Phrase("notif.goal.party"))
 }

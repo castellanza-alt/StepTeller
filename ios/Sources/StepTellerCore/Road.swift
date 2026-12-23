@@ -48,7 +48,7 @@ public struct Road: Sendable, Equatable {
     /// The red line says «Quasi a…».
     func isNear(_ stop: RoadStop, steps: Int) -> Bool { !isDone(steps: steps) && stretch(steps: steps)?.now == SloTexts.stopNear[stop.index] }
     /// «Quasi a metà».
-    public func whereNow(steps: Int) -> String { stretch(steps: steps)?.now ?? SloTexts.flagTaken }
-    /// «più di metà strada», for a past day without the flag; nil when little was done.
-    public func whereEnded(steps: Int) -> String? { stretch(steps: steps)?.history }
+    public func whereNow(steps: Int) -> Phrase { Phrase(stretch(steps: steps)?.now ?? SloTexts.flagTaken) }
+    /// The key of «{giorno}: {n} passi, più di metà strada.», for a past day without the flag; nil when little was done.
+    func whereEnded(steps: Int) -> String? { stretch(steps: steps)?.history }
 }

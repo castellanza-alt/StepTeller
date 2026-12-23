@@ -35,7 +35,7 @@ struct PartyView: View {
             ZStack(alignment: .topLeading) {
                 if confetti > 0, !large, !show.ended, show.past(show.score.second) { Confetti(count: confetti, still: still) }
                 if large { sheet(l) } else { comic(l) }
-                RedButton(item.isGoal ? "Evviva!" : "Grazie, Slo!", u: u) { close() }
+                RedButton(L10n.text(item.isGoal ? "party.cheer" : "party.thanks"), u: u) { close() }
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { buttonHeight = $0 }
                     .padding(.horizontal, 24 * u)
                     .frame(height: l.size.height - foot, alignment: .bottom)
@@ -162,7 +162,7 @@ struct PartyView: View {
         VStack(spacing: 0) {
             Color.clear.accessibilityElement().accessibilityLabel(title).accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
             ForEach(lines.indices, id: \.self) { i in
-                Color.clear.accessibilityElement().accessibilityLabel(SloLine(id: "", marked: lines[i]).plain)
+                Color.clear.accessibilityElement().accessibilityLabel(L10n.plain(lines[i]))
             }
         }
         .frame(width: l.size.width - 32, height: 230 * l.u)
@@ -204,47 +204,38 @@ struct PartyView: View {
     // MARK: words
 
     private var heading: PartyTitle {
-        let dots = contrast != .increased
-        switch item {
-        case .goal: return .goal(halftone: dots)
-        case .jolly(let j):
-            return switch j.kind {
-            case .used: PartyTitle(["Ci ha pensato", "un Jolly."], y: 150, size: 58, halftone: dots)
-            case .earned: PartyTitle(["Un Jolly", "per te!"], y: 150, halftone: dots)
-            case .gift: PartyTitle(["Un regalo", "per te!"], y: 150, halftone: dots)
-            }
-        }
+        let small = if case .jolly(let j) = item { j.kind == .used } else { false }
+        return PartyTitle(L10n.text(words), y: item.isGoal ? 166 : 150, size: small ? 58 : 74, halftone: contrast != .increased)
     }
     private var days: String? {
         guard case .goal(_, _, let streak) = item, streak > 0 else { return nil }
-        return "\(SloVoice.days(streak)) di fila"
+        return L10n.plain(Phrase("party.days", .number(streak), plural: streak))
     }
 
-    private var title: String {
+    /// The title, in two lines.
+    private var words: String {
         switch item {
-        case .goal: HomeTexts.done
-        case .jolly(let j): j.kind == .used ? "Ci ha pensato un Jolly." : j.kind == .earned ? "Un Jolly per te!" : "Un regalo per te!"
+        case .goal: "party.goal"
+        case .jolly(let j): j.kind == .used ? "jolly.used" : j.kind == .earned ? "jolly.earned" : "jolly.gift"
         }
     }
+    private var title: String { L10n.text(words).replacingOccurrences(of: "\n", with: L10n.gap) }
 
-    private var lines: [String] {
-        func n(_ v: Int) -> String { LocalFormat.integer(v) }
+    private var lines: [Phrase] {
         switch item {
         case .goal(let steps, let goal, let streak):
-            return ["*\(n(steps))* passi su \(n(goal))"] + (streak > 0 ? ["*\(SloVoice.days(streak))* di fila"] : [])
+            return [Phrase("party.steps", .number(steps), .number(goal))] + (streak > 0 ? [Phrase("party.days", .number(streak), plural: streak)] : [])
         case .jolly(let j):
+            let have = Phrase("jolly.have", .number(j.jolly))
             switch j.kind {
-            case .earned:
-                return ["*\(SloVoice.days(j.streak))* di fila, e questo è il premio.", "Se salti un giorno, salva la serie.", have(j.jolly)]
+            case .earned: return [Phrase("jolly.earned.prize", .number(j.streak), plural: j.streak), Phrase("jolly.earned.saves"), have]
             case .used:
                 return [SloVoice.jollyUsed(day: j.day, streak: j.streak, now: AppClock.now(), calendar: .current),
-                        j.jolly > 0 ? SloVoice.remain(j.jolly) + "." : "Era l'ultimo: oggi tocca a noi."]
-            case .gift:
-                return ["È Natale: questo Jolly te lo offro io.", "Vale come gli altri.", have(j.jolly)]
+                        j.jolly > 0 ? Phrase("jolly.used.left", .number(j.jolly), plural: j.jolly) : Phrase("jolly.used.last")]
+            case .gift: return [Phrase("jolly.gift.mine"), Phrase("jolly.gift.same"), have]
             }
         }
     }
-    private func have(_ n: Int) -> String { "Ora ne hai *\(n)*." }
 }
 
 /// Her word between the cloud and the title.
@@ -255,7 +246,7 @@ private struct FlyingWord: View, Animatable {
     var animatableData: CGFloat { get { q } set { q = newValue } }
     var body: some View {
         ComicCanvas(area: CGRect(x: 0, y: -20, width: 393, height: 480), u: u) { [title, down, q] cg in
-            if q >= 1 { title.draw(0, cg) } else { title.fly(SloVoice.flagShout, q, down: down, cg) }
+            if q >= 1 { title.draw(0, cg) } else { title.fly(L10n.text(SloVoice.flagShout), q, down: down, cg) }
         }
     }
 }

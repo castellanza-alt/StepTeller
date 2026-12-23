@@ -1,6 +1,6 @@
 # T-044 · La Home in stile stampa, primo giro
 
-Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha scelto lo stile 04, Pop psichedelico: ora si sceglie la variante. Consiglio: 4E di giorno e 4F di notte.**
+Designer, 23/12/2026. Solo mockup. **Vale la A in piano (D-068). William ha scelto lo stile 04, Pop psichedelico, col suo cielo: ora si sceglie quanto semplificare il mondo sotto. Consiglio: P2 di giorno e P5 di notte.**
 
 In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-…png` … `stile-09-…png`, `A-home-giorno.png` (1179 × 2556), `T-044-tre-intensita.jpg`.
 `T-044-tavola.jpg` è la tavola con cui William ha scelto (oggi, A, B, C): lì la A pende ancora di 3°. I nove fatti prima sulla B stanno in `giro/composizione-B/`. Il video si fa dopo la scelta.
@@ -15,44 +15,48 @@ In `/Volumes/SSD/Temp/NEAT/t044/`: `T-044-nove-stili.jpg` (3 × 3), `stile-01-�
 La strada in basso va dal letto al traguardo a scacchi. In mezzo solo la parte fatta, la testa di Slo e tre tacche ai quarti: niente casa, treno, ponte, tempio, stelle o impronte.
 La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto a «22 GIORNI».
 
-## Pop, sei varianti
-In `/Volumes/SSD/Temp/NEAT/t044/pop/`: `T-044-pop-sei-varianti.jpg` (due colonne, tre righe) e le sei immagini 1179 × 2556. Stessi testi, stessa Slo, strada in piano.
+## Pop: stesso cielo, meno dettagli
+William: «a me piace particolarmente il cielo con questi colori… dobbiamo un filo semplificare e avere meno dettagli nelle immagini».
+In `/Volumes/SSD/Temp/NEAT/t044/pop/`: `T-044-pop-semplificare.jpg` (due colonne, tre righe, nel primo riquadro lo 04 di oggi) e `P1-…png` … `P5-…png`, 1179 × 2556.
 
-| | Si legge? | Stanca? | Si anima? | Paesaggio |
+**Fisso in tutte:** cielo, sole, nuvole, numero, targhe, fumetto, Slo, strada dal letto al traguardo e fondo del numero dello 04. Il cielo delle P1–P4 è quello dello 04 punto per punto.
+Nessun contrasto ha chiesto di toccarlo: le targhe sono piene, le onde non arrivano mai sotto le scritte. Unica differenza: le foglie sono spostate un po' a destra, una copriva la punta della pagoda.
+
+| | Si legge? | Stanca? | Si anima? | Peso del paesaggio |
 |---|---|---|---|---|
-| **4A** Più ordinata | sì: dietro 22 GIORNI e ai pulsanti il cielo è liscio | poco | bene; bosco e pagoda restano immagini | 0,72 MB |
-| **4B** Coi nostri colori | sì, è la più nitida di giorno | poco, è la più calma | come la 4A | 0,68 MB |
-| **4C** Anni Settanta | sì, ma Slo e il bosco sono tutti caldi: si stacca solo grazie al bordo | poco, ma è un po' cupa | come la 4A | 0,68 MB |
-| **4D** Al massimo | sì, però il numero ha più concorrenza | **sì**, se la si guarda ogni giorno | le onde sono a forme; bosco e pagoda no, e si vedono due mani diverse | 0,59 MB |
-| **4E** Mondo a forme | sì, Slo si stacca meglio che in ogni altra | poco: campi larghi e fermi | benissimo: ogni pezzo si muove da solo | quasi zero |
-| **4F** Di notte | sì, il fondo scuro non abbaglia | no, è la più riposante | come la 4E | quasi zero |
+| **P1** Ripulito | sì, meglio di oggi; la pagoda è ancora fitta | poco | bene, a piani; i pezzi sono immagini e dentro stanno fermi | 0,65 MB (lo 04 di oggi: 1,83) |
+| **P2** Disegnato | sì, Slo si stacca subito | poco | benissimo: treno, alberi e acqua si muovono da soli | quasi zero |
+| **P3** A onde | sì, è molto pulita | un po': onde sopra e sotto, l'occhio non riposa | benissimo, ma le onde in movimento sono tante | quasi zero |
+| **P4** Quasi vuoto | sì, la più facile da leggere | no, però annoia: metà mondo è viola liscio | benissimo | quasi zero |
+| **P5** Di notte | sì, e il fondo scuro non abbaglia | poco | come la P2 | quasi zero |
 
-Peso in WebP, per una luce sola. «Stanca» e «si anima» sono giudizi miei, non prove.
+Il cielo si aggiunge a tutte: 0,52 MB di giorno e 0,30 di notte come immagine; disegnato a forme non pesa quasi niente. Peso in WebP. «Stanca» e «si anima» sono giudizi miei, non prove.
 
-**Consiglio 4E, con 4F come sua notte.** Cielo e paesaggio sono finalmente della stessa mano, e giorno e notte sono lo stesso disegno con altri colori: niente immagini, una tavolozza per ogni luce.
-Se a William piacciono di più i colori della 4B o della 4C, si possono mettere sulla 4E: cambia la tavolozza, non il disegno. Questo incrocio non è ancora disegnato.
-**Il prezzo della 4E:** il paesaggio è più semplice di quello di oggi e va arricchito (qui c'è un solo giro di bosco, lungo due schermi). La 4D la terrei come idea per la festa.
+**Consiglio P2, con P5 come sua notte.** È il punto in cui cielo e mondo sembrano della stessa mano e il paesaggio resta ricco: monte, case, viadotto, treno, pagoda, ponte, bosco.
+**P1 se William vuole restare più vicino a oggi:** è letteralmente «un filo» più semplice, ma si vede ancora che pagoda e casa vengono da un altro disegno.
+P3 è bella da ferma; la terrei per la festa. P4 è troppo: lo stile perde l'allegria.
 
-**Contrasti**, misurati sui pixel delle immagini (la riga rossa, le cifre rosse e la strada ancora vuota sono calcolate sui colori):
+**Contrasti.** Targa, fumetto e numero sono misurati sui pixel; gli altri sono calcolati sui colori.
 
 | | Targa | Fumetto | Cifre rosse | Numero | Riga rossa | Strada fatta: sul bordo / sulla parte vuota |
 |---|---|---|---|---|---|---|
-| 4A, 4D, 4E | 16,8 | 16,8 | 5,9 | 16,8 | 4,4 | 3,8 / 4,1 |
-| 4B | 17,1 | 17,1 | 5,8 | 17,1 | 4,3 | 4,0 / 3,9 |
-| 4C | 15,3 | 15,3 | 6,1 | 15,3 | 4,5 | 3,4 / 4,0 |
-| 4F | 18,5 | 18,5 | 5,9 | 18,5 | 4,4 | 4,1 / 3,2 |
+| P1, P2, P3, P4 | 16,8 | 16,8 | 5,9 | 16,8 | 4,4 | 3,8 / 4,1 |
+| P5 | 18,5 | 18,5 | 5,9 | 18,5 | 4,4 | 4,1 / 3,2 |
 
-Riga rossa e strada stanno tra 3 e 4,5: bastano perché sono scritte e segni grandi. Slo ha due bordi, uno chiaro e uno scuro (contrasto oltre 15 tra loro): si stacca da qualunque fondo.
+Riga rossa e strada stanno tra 3 e 4,5: bastano perché sono scritte e segni grandi.
 
 **Le onde, come le muoverei (proposta, da provare nel video):**
 - Solo in orizzontale, mai su e giù, mai un cambio di colore. Partono e si fermano con Slo.
-- Cielo quasi fermo, circa 2 punti al secondo: un giro in sei minuti e mezzo. Onde in fondo circa 6 punti al secondo. Colline col mondo, come oggi.
+- Cielo quasi fermo, circa 2 punti al secondo: un giro in sei minuti e mezzo. Onde in fondo circa 6. Nella P3 le colline a onde vanno col mondo, come oggi.
 - Con Riduci movimento le onde stanno ferme.
-- La mattonella è di 786 punti, due schermi, e i bordi combaciano perché sono curve periodiche. Si disegna una volta e si sposta: non si ricalcola a ogni fotogramma.
+- La mattonella è di 786 punti, due schermi: il primo è il cielo dello 04, nel secondo le onde tornano piano al punto di partenza. Si disegna una volta e si sposta.
 
-**Provato:** il mondo fatto scorrere in tre punti per la 4E, due per 4D e 4F, uno per 4A, 4B e 4C, su immagini ferme: nessuna giunta visibile nelle onde, nelle colline e nel bosco.
-**Non provato:** il movimento vero, l'app, il telefono. Nelle varianti a immagini (4A–4D) il viadotto finisce dopo circa due schermi, perché nel mockup ci sono pochi pezzi.
-**Regole:** nessuna onda parte dal sole o gli gira attorno; nessun simbolo in mezzo alla strada; nessun richiamo a droghe né, a mio giudizio, somiglianze riconoscibili con film, dischi o artisti.
+**Provato** su immagini ferme, in uno, due o tre punti dello scorrimento per variante: nessuna giunta visibile, nemmeno nel cielo. Quella del cielo è vista nella P3 e nella P5.
+**Non provato:** il movimento vero, l'app, il telefono. Nella P1 il viadotto finisce dopo circa due schermi, perché nel mockup ci sono pochi pezzi; il monte è uno solo e dopo un lungo cammino esce di scena.
+**Regole:** nessuna onda parte dal sole o gli gira attorno a raggi; nessun simbolo in mezzo alla strada; nessun richiamo a droghe né, a mio giudizio, somiglianze riconoscibili con film, dischi o artisti.
+
+### Le sei varianti di prima (4A–4F, chiuse)
+Cambiavano anche il cielo: più ordinata, coi nostri colori, anni Settanta, al massimo, mondo a forme, di notte. Stanno in `pop/sei-di-prima/`. La P1 viene dalla 4A, la P2 dalla 4E, la P3 dalla 4D, la P5 dalla 4F.
 
 ## I nove stili di William (primo giro, chiuso: scelto lo 04)
 Tutti sulla A: stessi pezzi, stessi testi, stessa Slo con ciglia, guance e guscio rossi. Sono fermi veloci.
@@ -118,12 +122,12 @@ appoggiano senza scivolare (`slo.js`): è già pensata per Rive.
    È il lavoro più grande.
 2. **Quasi tutto M4 cambia aspetto** (targhe, feste, Storico, Impostazioni, primo avvio, widget). Le strutture restano, i disegni no.
 3. **Il paesaggio è fitto.** Dietro Slo regge grazie al bordo crema; su un telefono piccolo va provato.
-4. **La sera non è provata.** La notte è provata nel noir (07) e nella 4F.
+4. **La sera non è provata.** La notte è disegnata nel noir (07) e nella P5.
 5. **Testi lunghi** (tedesco) e numeri a cinque cifre: con le targhe inclinate c'è meno spazio. Da provare.
 6. **Grana** sopra a tutto: da misurare sul telefono.
 
 ## Sorgenti
 `inchiostri.py` (conversione), `grana.py`, `slo.js`, `stampa.js` (la scena; vale la A), `regia.js` (video della B, da rifare), `pagina.py` e `scatta.mjs` (foto e video con Chrome), `tavola.py`;
 per i nove stili `stili.py` (paesaggio e fondi), `stili.js` (colori, numero, targhe), `nove.py` (immagini, tavole, contrasti, pesi);
-per le sei varianti `pop.py` (paesaggio a pochi colori piatti), `pop.js` (onde, mondo a forme, tavolozze), `varianti.py` (immagini, tavola, contrasti, pesi).
+per le varianti Pop `pop.py` (paesaggio a pochi colori piatti, cielo a mattonella), `pop.js` (onde, mondi a forme, tavolozze), `varianti.py` (immagini, tavola, contrasti, pesi).
 Nessun credito usato, nessuna immagine presa dall'esempio. Niente provato nell'app o nel Simulatore.

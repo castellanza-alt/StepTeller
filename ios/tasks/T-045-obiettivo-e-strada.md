@@ -20,3 +20,6 @@ PR in bozza sopra la #73, riga nel CHANGELOG, test verdi. Schermate in `/Volumes
 solo quando lo dice il Director. Nessuna unione, nessuna build.
 
 ## Esito
+
+23/12, sera: 181388b visto dal Director nelle nove schermate. **Decisione del Director:** se i Jolly non coprono tutti i giorni saltati e la serie è persa, la carta «Ci ha pensato un Jolly.» e la sua
+notifica non compaiono. Nessuna frase nuova.

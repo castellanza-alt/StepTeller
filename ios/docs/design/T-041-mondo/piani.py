@@ -10,13 +10,14 @@ import cv2
 from PIL import Image
 from fermo import striscia, D
 Image.MAX_IMAGE_PIXELS = None
-K = 1.5
+FATT = float(os.environ.get("MONDO_FATTORE", 1))   # 1 = il video; per i fermi a grandezza iPhone si passa altro
+K = 1.5 * FATT
 PT = 3161 / 601                                # pixel dell'immagine per punto: i piedi di Slo a 0,882 dell'altezza
-Q = 1080 / 393 / PT                            # pixel del video per pixel dell'immagine
+Q = FATT * 1080 / 393 / PT                            # pixel del video per pixel dell'immagine
 A_U = Q / K                                    # u per pixel dell'immagine
-LARGA, H = round(7104 * Q), 2340
+LARGA, H = round(7104 * Q), round(2340 * FATT)
 TERRA = round(3056 * Q)                        # qui finiscono i piani dietro e comincia la strada
-LUNA = (1387, 236)                             # u
+LUNA = tuple(map(float, os.environ.get("MONDO_LUNA", "1387,236").split(",")))      # u
 hexa = lambda h: np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
 CASE = [(-9, 1320), (100, 1370), (250, 1440), (310, 1490), (325, 1720), (560, 1820), (650, 1830), (720, 1790), (830, 1810), (900, 1850), (900, 1920), (1040, 1960), (1060, 2010), (1105, 1945), (1200, 1910),
         (1460, 1720), (1490, 1690), (1530, 1690), (1560, 1730), (1880, 1820), (1910, 1800), (1940, 1840), (2130, 1925), (2200, 1800), (2300, 1760), (2400, 1690), (2520, 1690), (2570, 1760), (2700, 1760),
@@ -127,7 +128,7 @@ def alone(e, forza=1.0):
 
 
 def fai():
-    dest = D + "piani/"; os.makedirs(dest, exist_ok=True)
+    dest = os.environ.get("MONDO_PIANI", D + "piani/"); os.makedirs(dest, exist_ok=True)
     im = np.asarray(Image.open(D + "gen/canva-1-4x.jpg").convert("RGB").resize((LARGA, round(3584 * Q)), Image.LANCZOS)).astype(np.float32) / 255
     S = np.concatenate([im, im[::-1][:H - len(im)]])      # sotto il muro c'e' il pannello scuro: basta lo specchio
     f = lambda q: q.astype(np.float32) / 255

@@ -12,6 +12,7 @@ stelle, cielo. Ogni immagine del mondo e di Slo c'e' in tre luci (giorno sotto, 
 Macchina a stati «PrimoAvvio», ingressi nel modello di dati:
   gia_utente (si/no: chi usa gia' NEAT fa 0, 1b, 2, 3, 7b; si da' insieme a schermata = 0),
   schermata (numero 0..7, da dove partire), avanti (scatto: schermata dopo; dalla 7 Slo corre via), notte (si/no), senza_dati (si/no),
+  entrata (si/no: con schermata 0 o 1 il mondo resta vuoto per 4 s mentre sopra suona slo-entrata.riv, T-040),
   esulta e annuisce (scatti: reazioni di Slo), interfaccia (si/no: nell'app i testi e i bottoni sono nativi).
 Livelli: schermate (una animazione per schermata, poi l'attesa), reazioni, luce, dati, interfaccia, ambiente
 (fiori, bandiere, stelle, finestre), una nuvola per livello.
@@ -24,6 +25,8 @@ import anima
 from rml import El, Ids
 import atlante
 import regia_b as R
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../T-040-primo-piano"))
+import entrata as EN                               # T-040: Slo entra in primo piano, la 0 senza tessere
 
 PX = 2
 W, H = 393 * PX, 852 * PX
@@ -390,32 +393,6 @@ def figura(sc, tmp):
     return pos, riposo, solo
 
 
-def tessere(sc, tmp):
-    """Le tessere N E A T della schermata 0, due volte con le stesse immagini: davanti a Slo (si nasconde) e dietro."""
-    J = {l: json.load(open(os.path.join(tmp, d, "strati.json")))["strati"] for l, d in (("giorno", "strati2"), ("notte", "strati_notte"))}
-    gruppi = []
-    pz = json.load(open(os.path.join(tmp, "slo", "pezzi.json")))["ombra"]
-    omb = Image.open(os.path.join(tmp, "slo", "ombra.webp")).convert("RGBA")
-    k_o = 100.0 * PX / (omb.width * pz["scala"])
-    for g in ("davanti", "dietro"):
-        figli, ombre = [], []
-        for i, lett in enumerate(R.TESSERE):
-            imgs = []
-            for l, d in (("notte", "strati_notte"), ("giorno", "strati2")):
-                s = J[l]["tessera_" + lett]
-                im, x0, y0 = ritaglia(os.path.join(tmp, d, s["file"]))
-                el = sc.grande("tessera_%s_%s_%s" % (lett, l, g), "tessera_%s_%s" % (lett, l), im, s["x"] * PX + x0 + im.width / 2,
-                               s["y"] * PX + y0 + im.height / 2 - R.Y_TESSERE * PX - 8, 88, opacity=1.0 if l == "giorno" else 0.0)
-                if l == "notte":
-                    sc.luce["notte"].append(el.attr["id"])
-                imgs.append(el)
-            figli.append(sc.nodo("tess_%s_%d" % (g, i), 0, 0, *imgs))
-            ombre.append(sc.nodo("tess_ombra_%s_%d" % (g, i), 0, (R.Y_TESSERE - 1) * PX, sc.immagine(
-                "tess_ombra_img_%s_%d" % (g, i), sc.ids["asset_slo_ombra"], 0, 0, pz["scala"] * k_o)))
-        gruppi.append(sc.nodo("tessere_" + g, 0, 0, *figli, *ombre, opacity=0.0))
-    return gruppi
-
-
 # ---------------------------------------------------------------- interfaccia
 
 BOLLE = ("bolla1", "bolla2", "bolla3", "bolla4", "bolla5", "bolla6", "bolla7")
@@ -544,15 +521,18 @@ def schermate(sc, rg, riposo, solo_slo, ui):
     tagli = [R.s(t) for t in R.TAGLI]
     tagli[-1] = rg["N"] - 1
     pezzi = [("schermata_%d" % (i + 1), R._fetta(rg, tagli[i], tagli[i + 1])) for i in range(7)]
-    pezzi += [("schermata_0", R.zero(rg)), ("schermata_1b", R.nome_corto(rg)), ("schermata_7b", R.parte_corto(rg)), ("via", R.via(rg))]
+    pezzi[0] = ("schermata_1", R._fetta(rg, EN.INIZIO_1, tagli[1]))       # T-040: Slo e' gia' al suo posto, saluta subito
+    pezzi += [("entrata", EN.dietro(rg)), ("schermata_0", EN.zero(rg)), ("schermata_1b", R.nome_corto(rg)), ("schermata_7b", R.parte_corto(rg)), ("via", R.via(rg))]
     canali = set().union(*(p["canali"] for _, p in pezzi))
-    anim, tot = [], 0
+    anim, tot, volti = [], 0, {}
     for nome_s, p in pezzi:
         N = p["N"]
         c = p["canali"]
         la = animazione(sc, nome_s, N - 1)
         n = 0
-        dy = -R.KB_SU * R.ease(p["kb"], "io")
+        # nell'app la scena la sposta solo l'app (S, misure di T-040), anche con la tastiera
+        dy = -(R.KB_SU if sc.vuota is None else 0.0) * R.ease(p["kb"], "io")
+        volti[nome_s] = EN.volto(p)
         # Slo: posizione e scala, poi le giunture
         n += chiavi(sc, la, "slo_pos", "x", p["xs"] * PX)
         n += chiavi(sc, la, "slo_pos", "y", (p["yp"] + dy) * PX)
@@ -586,18 +566,6 @@ def schermate(sc, rg, riposo, solo_slo, ui):
             for oid in sc.luce["sera"]:
                 n += chiavi(sc, la, None, "op", p["sera"], ogg_id=oid)
             n += chiavi(sc, la, "finestre", "op", np.maximum(p["luce_finestra"] * (p["sera"] > 0.3), 0))
-        # tessere N E A T: solo nella 0; davanti a Slo finche' e' nascosta, dietro da quando e' in cima al salto
-        for g in ("davanti", "dietro"):
-            if "tessere" not in p:
-                n += chiavi(sc, la, "tessere_" + g, "op", np.zeros(N))
-                continue
-            n += chiavi(sc, la, "tessere_" + g, "op", (p["davanti"] == (g == "dietro")).astype(float), scatti=True)
-            for i, t in enumerate(p["tessere"]):
-                nd, no = "tess_%s_%d" % (g, i), "tess_ombra_%s_%d" % (g, i)
-                n += chiavi(sc, la, nd, "x", t["x"] * PX) + chiavi(sc, la, nd, "y", t["y"] * PX)
-                n += chiavi(sc, la, nd, "rot", t["rot"]) + chiavi(sc, la, nd, "sx", t["sx"]) + chiavi(sc, la, nd, "sy", t["sy"])
-                n += chiavi(sc, la, nd, "op", t["op"], scatti=True) + chiavi(sc, la, no, "x", t["x"] * PX)
-                n += chiavi(sc, la, no, "op", t["op"] * np.clip(1 - t["alta"] / 260.0, 0, 1))
         # interfaccia: quello che in questa schermata non c'e' resta spento
         for nome, nd in nodi_ui.items():
             d = p["interfaccia"].get(nome)
@@ -617,6 +585,8 @@ def schermate(sc, rg, riposo, solo_slo, ui):
                 n += chiavi(sc, la, None, "sx" if verso == "x" else "sy", np.maximum(d["rivela"], 0.001), ogg_id=mid)
         anim.append(la)
         tot += n
+    json.dump({"ogni_secondi": 0.05, "valori": ["cima della testa y", "bocca x", "bocca y"], "schermate": volti},
+              open(os.path.join(sc.dest, "volto.json"), "w"), separators=(",", ":"))
     return anim, tot
 
 
@@ -734,10 +704,10 @@ def _tr(a, ms=0, uscita=None, se=None):
 def macchina(sc, anim):
     ids = sc.ids
     vm, ist = ids.nuovo("modello"), ids.nuovo("istanza")
-    P = {n: ids.nuovo("p_" + n) for n in ("schermata", "avanti", "notte", "senza_dati", "esulta", "annuisce", "interfaccia", "gia_utente")}
+    P = {n: ids.nuovo("p_" + n) for n in ("schermata", "avanti", "notte", "senza_dati", "esulta", "annuisce", "interfaccia", "gia_utente", "entrata")}
     tipi = {"schermata": ("Number", 1.0), "avanti": ("Trigger", None), "notte": ("Boolean", False),
             "senza_dati": ("Boolean", False), "esulta": ("Trigger", None), "annuisce": ("Trigger", None),
-            "interfaccia": ("Boolean", True), "gia_utente": ("Boolean", False)}
+            "interfaccia": ("Boolean", True), "gia_utente": ("Boolean", False), "entrata": ("Boolean", False)}
     modello = El("ViewModel", defaultInstanceId=ist, name="PrimoAvvio", id=vm)
     istanza = El("ViewModelInstance", exports=True, name="Base", id=ist)
     for n, (tp, val) in tipi.items():
@@ -759,7 +729,7 @@ def macchina(sc, anim):
     for k in nomi:
         st[k] = ids.nuovo("st_s" + k)
         st["a" + k] = ids.nuovo("st_a" + k)
-    st["via"] = ids.nuovo("st_via")
+    st["via"], st["e0"], st["e1"] = ids.nuovo("st_via"), ids.nuovo("st_e0"), ids.nuovo("st_e1")
     dopo = {"0": [("1b", ())], "1b": [("2", ())], "1": [("2", ())], "2": [("3", ())], "3": [("7b", (gia,)), ("4", ())],
             "4": [("5", ())], "5": [("6", ())], "6": [("7", ())], "7": [("via", ())], "7b": [("via", ())]}
 
@@ -769,6 +739,8 @@ def macchina(sc, anim):
 
     lv = El("StateMachineLayer", name="schermate", id=ids.nuovo())
     entry = El("EntryState", x=-200.0, y=0.0)
+    entra = lambda: _cond(vm, P["entrata"], "bool", True)
+    entry.add(_tr(st["e0"], se=dove(0)).add(entra()), _tr(st["e1"], se=dove(1)).add(entra()))
     entry.add(_tr(st["0"], se=dove(0)), _tr(st["1b"], se=dove(1)).add(gia()), _tr(st["7b"], se=dove(7)).add(gia()))
     for i in range(1, 8):
         entry.add(_tr(st[str(i)], se=dove(i)))
@@ -779,6 +751,10 @@ def macchina(sc, anim):
         sfuma.attr["enableEarlyExit"] = True
         lv.add(El("AnimationState", x=float(j * 120), y=0.0, animationId=A["schermata_" + k], id=st[k]).add(*avanti(k), sfuma))
         lv.add(El("AnimationState", x=float(j * 120), y=140.0, animationId=A["attesa"], id=st["a" + k]).add(*avanti(k)))
+    # l'entrata: il mondo vuoto sotto slo-entrata.riv; finita, o con un «avanti» (chi tocca), si va alla 0 o alla 1
+    for j, k in enumerate("01"):
+        lv.add(El("AnimationState", x=float(j * 120), y=-120.0, animationId=A["entrata"], id=st["e" + k]).add(
+            _tr(st[k], 0, se=scatto()), _tr(st[k], 0, uscita=100)))
     # la corsa non torna in attesa: Slo resta fuori, e altri «avanti» non fanno niente
     lv.add(El("AnimationState", x=float(len(nomi) * 120), y=0.0, animationId=A["via"], id=st["via"]))
     m.add(lv)
@@ -826,7 +802,6 @@ def scrivi(tmp, dest, con_interfaccia=True):
     el_mondo, info = mondo(sc, tmp)
     slo, riposo, solo_slo = figura(sc, tmp)
     slo.attr["opacity"] = 0.0
-    tess_davanti, tess_dietro = tessere(sc, tmp)
     ui = interfaccia(sc, tmp)
     radice_ui = ui[0]
     rg = R.regia()
@@ -844,7 +819,7 @@ def scrivi(tmp, dest, con_interfaccia=True):
     m, modello, vm, ist = macchina(sc, anim)
     t = El("Artboard", width=W, height=H, styleId=stile, name="PrimoAvvio", id=tav, defaultStateMachineId=m.attr["id"],
            viewModelId=vm, viewModelInstanceId=ist, clip=True)
-    t.add(El("LayoutComponentStyle", name="Stile", id=stile), radice_ui, tess_davanti, slo, tess_dietro, *el_mondo, m, *anim)
+    t.add(El("LayoutComponentStyle", name="Stile", id=stile), radice_ui, slo, *el_mondo, m, *anim)
     radice = El("Rive", version="1", kind="fragment").add(t, modello, *sc.risorse)
     open(os.path.join(dest, "scene.rml"), "w").write(radice.xml())
     open(os.path.join(dest, "rive.yaml"), "w").write("name: primo-avvio\nlogs:\n  file: build/rive.log\n  problems: build/problems.log\n")

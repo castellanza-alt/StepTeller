@@ -9,6 +9,9 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 import regia_b as R
+import os as _o
+sys.path.append(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "../../T-040-primo-piano"))
+import entrata as EN
 from riprendi_b import scatta, argomenti, TAGLI
 
 
@@ -41,7 +44,7 @@ def corse():
 def casi():
     d4 = TAGLI[4] - TAGLI[3]
     d3 = TAGLI[3] - TAGLI[2]
-    z = R.s(R.Z["fine"])
+    z = R.s(EN.Z["fine"])
     for k in range(-4, 24):
         yield "4 poi avanti a fine%+d" % k, ["schermata=4"], [d4 + k], 5
     for k in (1, 2, 60, 150):
@@ -54,6 +57,11 @@ def casi():
         yield "0 avanti a %d" % k, g, [k], 2
     for k in (40, d3, d3 + 9):
         yield "3 corta avanti a %d" % k, ["gia_utente=true", "schermata=3"], [k], 5
+    e = ["entrata=true", "schermata=1"]                       # T-040: il primo tocco porta alla fine dell'entrata, poi si va avanti
+    for k in (1, 5, 100, EN.FERMA, EN.FINE - 2, EN.FINE - 1):
+        yield "entrata, tocco a %d" % k, e, [k], 1
+        yield "entrata di chi aggiorna, due tocchi a %d" % k, ["gia_utente=true", "entrata=true", "schermata=0"], [k, k + 3], 2
+    yield "entrata, poi avanti dalla 1", e, [EN.FINE + 5], 2
     yield "0 quattro tocchi, uno per fotogramma", g, [30, 31, 32, 33], 5
 
 

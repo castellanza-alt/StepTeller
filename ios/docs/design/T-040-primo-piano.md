@@ -91,6 +91,43 @@ ora e notifica 138 (122). La tastiera è contata alta 336 su 393 × 852 e 260 su
 - **2 e 7:** Slo salta. Il fumetto entra a salto finito, oppure sale con la testa come già fa la Home.
 - **Feste, Storico, avvisi:** stessa regola, fondo del fumetto a 16-24 punti dalla testa e coda sulla bocca.
 
-## 4. L'entrata: `D1-c-entrata.png`; a grandezza vera `D1-c-2-primo-piano.png` (giorno), `-notte`, `-sorride`
-Mondo vuoto, poi la testa spunta dal basso; il volto occupa 355 punti su 393, mento a 738; batte gli occhi, sorride; indietreggia a passi
-fino a (158, 626) e lì parla. Movimento, tempi e video: D2.
+## 4. L'entrata (D2)
+Video a 60 fps in `/Volumes/SSD/Temp/NEAT/t040/`: `D2-installa-giorno.mp4`, `-notte`, `D2-aggiorna-giorno.mp4`, `-notte`. File per l'app in `T-040-primo-piano/consegna/`.
+Fermi a grandezza vera: `D1-c-2-primo-piano.png` (giorno), `-notte`, `-sorride`.
+
+| Secondi | Cosa si vede |
+|---|---|
+| 0 – 0,40 | mondo fermo e vuoto: niente Slo, niente scritte; solo «Salta» |
+| 0,40 – 1,08 | la testa spunta dal bordo in basso fino agli occhi, guarda a sinistra e a destra |
+| 1,08 – 1,42 | sale tutto il volto: 355 punti su 393 |
+| 1,52 – 2,16 | batte gli occhi, ride |
+| 2,24 – 3,52 | cinque passi all'indietro, in prospettiva: ogni passo ha il suo peso, l'ombra la segue |
+| 3,52 – 4,00 | si ferma al suo posto (158, 626); da 3,75 è immobile e le due scene si scambiano |
+| 4,00 | trattini e fumetto: parla |
+
+**Due file, uno sopra l'altro.** `slo-entrata.riv` ha solo Slo, grande, su sfondo trasparente (tavola e macchina `Entrata`, modello `Entrata`,
+ingresso `notte`). Pesa 463 KB; le sue immagini aperte occupano 31 MB, che si liberano buttando via la vista. `primo-avvio-app.riv` sostituisce quello di oggi.
+
+Per il Developer:
+1. Si parte con `entrata = true` insieme a `schermata = 1` (chi installa) o `schermata = 0` e `gia_utente = true` (chi aggiorna). È l'unico ingresso nuovo; di base è
+   falso e la scena parte senza sorpresa. Gli altri nomi non cambiano.
+2. `slo-entrata.riv` sopra, stessa cornice, stesso riempimento, S = 0, fatta partire nello stesso istante. Si toglie a **3,87 s**: da 3,77 a 4,00 sotto c'è già lo stesso Slo,
+   nella stessa posa, quindi un ritardo fino a un decimo non si vede. Se il file grande non è pronto si aspetta: il mondo è già lì, fermo.
+3. **Un tocco qualsiasi, o VoiceOver acceso:** si toglie la vista di sopra in 0,15 s e si manda **un** `avanti`: la scena va alla fine dell'entrata, non alla schermata dopo. Dopo i 4 s `avanti` torna quello di sempre.
+4. **Una volta sola.** Dal secondo avvio, e con **Riduci movimento**, `entrata = false`: Slo è già al suo posto; con Riduci movimento la si fa apparire in dissolvenza, 0,3 s.
+5. `volto.json`: cima della testa e bocca ogni 0,05 s, per ogni schermata, in punti sulla tavola 393 × 852 (poi `X`, `Y`, S come al § 3). Nella **2**, nella **7** e nella **0** Slo salta
+   di 13-19 punti: il fumetto sale con la testa di altrettanto.
+6. La scena non si solleva più da sola con la tastiera: S è tutto dell'app, compresi i 112·k della 1 di prima.
+
+**Cosa cambia nelle schermate.** La **1** dura 5,10 s (era 8,65): via la camminata d'ingresso, Slo è già lì e saluta. La **0** dura 7,60 s (era 12,60), dopo i 4 dell'entrata:
+«Dalla versione 2.0 NEAT cambia faccia.» 0,10 – 2,23 · «La nuova faccia si chiama Slo.» 2,35 – 4,43, e sul suo nome salta di gioia · il fumetto a 4,55 · il bottone a 5,70.
+Le altre durate sono quelle di prima.
+
+**Per il Director.**
+- Testi della 0: parole e ordine approvati. «La nuova faccia si chiama Slo.» dopo la sorpresa funziona, secondo me meglio: prima la vedi, poi sai come si chiama.
+- Le lettere NEAT che cadevano le ho tolte: nascondevano Slo dietro le tessere proprio dopo che si era fatta vedere.
+- I due cartelli della 0 non hanno la coda: li dice l'app, non Slo. Stanno nello stesso posto del fumetto.
+
+**Prove.** `--verify` senza errori sulle due scene. Tocchi: 64 prove e 51 corse, nessuno perso, compresi quelli durante l'entrata. Non provato: dentro l'app e su un telefono vero.
+
+Sorgenti: `entrata.py` (movimento), `rive_entrata.py` (scena sopra), `riprendi_entrata.py` (video), `../T-037-primo-avvio/animato/rive_avvio.py` (scena di sempre).

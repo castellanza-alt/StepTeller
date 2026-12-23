@@ -77,6 +77,12 @@ le immagini definitive. VoiceOver letto dall'albero, non ascoltato. Altre lingue
 - Quando Slo dorme, `slo.riv` disegna già delle «z» piccole, quasi tutte coperte dal fumetto; col testo grande se ne vedono due serie.
 - La schermata di lancio e il primo avvio hanno ancora il mondo di prima: all'apertura si passa dalle colline vecchie al mondo nuovo.
 
+### Director, 23/12/2026: Home costruita, prima revisione
+PR 70 in bozza (`task/T-042-home`, c7e7168): Home a fumetto nel mondo illustrato, con le immagini definitive del Designer (c1db420). Dal Developer: 171 test verdi, Debug e
+Release riuscite, SE, iPhone e Pro Max nelle tre luci al Simulatore. Video e schermate visti dal Director e mandati a William.
+Correzioni chieste prima del collaudo: il fumetto anticipa il finale; il mondo parte già a metà strada; schermata di lancio con le colline vecchie; due serie di «z»; coda del
+fumetto di un altro colore. Non provati: iPhone vero (60 fotogrammi, memoria, formato), VoiceOver ascoltato, altre lingue, CI.
+
 ### Developer, 23/12/2026: le sei correzioni del Director
 1. **Fumetto.** Durante la camminata non c'è; la frase compare quando il numero è arrivato. Alla bandierina prima «BANDIERINA!», poi la festa.
    VoiceOver dice la frase nuova all'arrivo.

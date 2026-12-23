@@ -25,12 +25,12 @@ La scritta è «34 min all'obiettivo». Tolta anche la bandierina rossa accanto 
 **I quattro difetti del Director**
 1. Chiome: tre toni a gruppi di foglie, luce in alto e ombra in basso, bordo frastagliato.
 2. Macchia azzurra sulla neve: tolta; sotto c'è una cresta bassa a più punte.
-3. Dietro la nuca: solo colline e bosco lungo tutto il video. Più avanti nella giornata il paese lontano passa dietro la testa, come ogni cosa che scorre.
+3. Dietro la nuca, nel fermo dei 5.100 passi: solo colline, bosco e l'arco del ponte. Nel video ci passa la casa sul fiume, intera, per circa tre secondi; tetti e piloni tagliati non ce ne sono più. In altri punti della giornata ci passa il paese lontano.
 4. Sotto il ponte: torrente con cascatella, schiuma e massi.
 
 **Il video.** Stesso passo di Slo della P2. Cielo a metà velocità (circa 5 punti al secondo, erano 10). Monte grande e in scena per tutto il film; il treno passa e il fumetto ne copre un pezzo.
 
-**Sfarfallio: come si evita.** Ogni immagine è resa a 3 pixel per punto, non si riscala mai e si sposta solo di pixel interi: per quadro colline 1, viadotto 2, strada vicina 3. Misurato fra quadri consecutivi: strada vicina identica al 100%; nel film compresso cambia davvero lo 0,065% dei suoi pixel. **Nell'app va tenuta la stessa regola**, altrimenti i dettagli fini tremolano. Restano da decidere gli schermi a 120 Hz (3 pixel ogni 1/60 di secondo, o velocità diverse) e quelli a 2 pixel per punto (serie di immagini a parte).
+**Sfarfallio: come si evita.** Ogni immagine è resa a 3 pixel per punto, non si riscala mai e si sposta solo di pixel interi: per quadro colline 1, viadotto 2, strada vicina 3. Misurato fra quadri consecutivi: strada vicina identica al 100%; nel film compresso, su un secondo, cambia in modo visibile lo 0,065% dei suoi pixel. **Nell'app va tenuta la stessa regola**, altrimenti i dettagli fini tremolano. Restano da decidere gli schermi a 120 Hz (3 pixel ogni 1/60 di secondo, o velocità diverse) e quelli a 2 pixel per punto (serie di immagini a parte).
 
 **Peso del paesaggio, per una luce: 0,83 MB** in WebP senza perdita (1,87 in PNG). Notte 0,72; le due insieme 1,55.
 

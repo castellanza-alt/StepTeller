@@ -62,6 +62,10 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var glide: Move?
     private var comeBack: Task<Void, Never>?
     private var active = false
+    /// The launch screen is still fading: she waits, and with her the number and the strip.
+    var held = false
+    /// Where she goes when the launch screen is gone.
+    private var waiting: (start: Double, target: Double)?
     #if DEBUG
     private var touring: Task<Void, Never>?
     #endif
@@ -122,7 +126,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             camera = at
         }
         slo.light = new.light
-        slo.asleep = new.asleep && walk == nil
+        slo.asleep = new.asleep && !isWalking
         slo.calm = new.still
         build()
         if old.feet != new.feet || old.party != new.party {
@@ -154,8 +158,19 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     /// Slo goes all the way from where she was to `target` (0…1): a short stretch walking, a longer one running, at the pace
     /// of her feet; what would take more than `longest` goes by faster.
-    func go(from start: Double, to target: Double) {
+    /// `news`: there is something to see, even without a step.
+    func go(from start: Double, to target: Double, news: Bool) {
         let end = CGFloat(target) * road, begin = CGFloat(start) * road
+        if held, active, news {
+            waiting = (start, target)
+            walk = nil
+            at = begin
+            if !away { camera = begin }
+            settle(now: true)
+            run()
+            return
+        }
+        waiting = nil
         guard !scene.still, active, end - begin > 9 else {
             if abs(end - at) > 0.5, scene.still, window != nil { fadeAway() }
             walk = nil
@@ -200,7 +215,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     /// Seconds, the wait before the first step included.
     private static let longest: CFTimeInterval = 5
 
-    var isWalking: Bool { walk != nil }
+    var isWalking: Bool { walk != nil || waiting != nil }
 
     func returnToSlo() {
         comeBack?.cancel()
@@ -238,7 +253,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         link = new
         last = 0
     }
-    private func runIfNeeded() { if walk != nil || glide != nil { run() } }
+    private func runIfNeeded() { if isWalking || glide != nil { run() } }
 
     fileprivate func tick() {
         let now = link?.targetTimestamp ?? CACurrentMediaTime()
@@ -252,6 +267,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         let began = CACurrentMediaTime()
         defer { RoadMeter.shared.moved(CACurrentMediaTime() - began) }
         #endif
+        if !held, let next = waiting { go(from: next.start, to: next.target, news: true) }
         var arrived = false
         // her legs first: at a cold launch the animated Slo may still be on her way
         if let w = walk, now < w.start + SloFigure.blend, slo.isLoading { walk?.start = now + 0.1 }
@@ -276,14 +292,14 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             slo.asleep = scene.asleep
             onArrive()
         }
-        if walk == nil, glide == nil { link?.invalidate(); link = nil }
+        if !isWalking, glide == nil { link?.invalidate(); link = nil }
     }
 
     private func finishMoves() {
         link?.invalidate(); link = nil
-        if let walk { at = walk.to; self.walk = nil; camera = scene.party ? clamped(at + partyShift) : at; slo.walking = false
+        if let end = walk?.to ?? waiting.map({ CGFloat($0.target) * road }) { at = end; walk = nil; waiting = nil; camera = scene.party ? clamped(at + partyShift) : at; slo.walking = false
             // it may come from SwiftUI, which does not want changes while it draws
-            DispatchQueue.main.async { [weak self] in if let self, self.walk == nil { self.onWalk(1, nil) } }
+            DispatchQueue.main.async { [weak self] in if let self, !self.isWalking { self.onWalk(1, nil) } }
             onArrive()
         }
         if let glide { camera = glide.to; self.glide = nil }
@@ -487,12 +503,12 @@ final class WorldRemote {
             if abs(to - trip.to) < 1e-6 { trip.after = after; return }
             let here = min(count.share ?? from, to)
             trip = (here, to, min(count.steps, after), after)
-            world?.go(from: here, to: to)
+            world?.go(from: here, to: to, news: true)
             return
         }
         trip = (from, to, before, after)
         tapped = false
-        world?.go(from: from, to: to)
+        world?.go(from: from, to: to, news: from != to || before != after)
     }
 
     /// `time` nil: there at once.
@@ -513,6 +529,7 @@ final class WorldRemote {
 struct RoadWorldView: UIViewRepresentable {
     let scene: RoadWorld.Scene
     let active: Bool
+    var held = false
     let remote: WorldRemote
     let onAway: (Bool) -> Void
     let onTouch: () -> Void
@@ -529,6 +546,7 @@ struct RoadWorldView: UIViewRepresentable {
         world.onTouchSlo = onTouch
         world.onWalk = { [remote] share, time in remote.walked(share, time) }
         world.onArrive = { DispatchQueue.main.async { onArrive() } }
+        world.held = held
         world.show(scene)
         world.setActive(active)
     }

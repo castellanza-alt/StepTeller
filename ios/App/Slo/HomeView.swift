@@ -5,6 +5,8 @@ import SwiftUI
 struct HomeView: View {
     /// Settings, History or a celebration over it.
     let covered: Bool
+    /// The launch screen is still fading: she waits for it.
+    var launching = false
     let party: PartyItem?
     let remote: WorldRemote
     let onHistory: () -> Void
@@ -27,6 +29,8 @@ struct HomeView: View {
     @State private var owesCheer = false
     /// She has taken the flag now: she shouts it.
     @State private var shouting = false
+    /// The streak has just gone up, at the flag.
+    @State private var streakJumps = 0
     @State private var walkedTo: (place: Double, steps: Int)?
     @State private var minute = 0
     @State private var jumping = false
@@ -75,7 +79,7 @@ struct HomeView: View {
         GeometryReader { geo in
             let l = layout(geo), u = l.u
             ZStack(alignment: .topLeading) {
-                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), remote: remote,
+                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, remote: remote,
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)
@@ -104,14 +108,29 @@ struct HomeView: View {
             speak()
             UIAccessibility.post(notification: .announcement, argument: new.plain)
         }
+        .onChange(of: streak) { old, new in
+            // today's day in a row, just taken: never at the first read, nor with Reduce Motion
+            if ready, !still, new == old + 1, store.history.streak.todayReached, store.walkedSteps >= store.goal { streakJumps += 1 }
+        }
         .task(id: c.light) {
             try? await Task.sleep(for: .seconds(1))
             if !Task.isCancelled { oldLight = c.light }
         }
         .task(id: ready) {
             // the hour changes the situation (evening, night) with the app open
-            while ready, !Task.isCancelled { try? await Task.sleep(for: .seconds(60)); minute += 1; store.updateSloLine() }
+            // on the minute, as the light and her sleep
+            while ready, !Task.isCancelled {
+                let gone = AppClock.now().timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 60)
+                try? await Task.sleep(for: .seconds(60.05 - gone))
+                minute += 1
+                store.updateSloLine()
+            }
         }
+    }
+
+    /// Until Slo gets to the flag today does not count: it would tell the ending.
+    private var streak: Int {
+        store.history.streak.shownStreak(arrived: store.walkedSteps >= store.goal, today: Calendar.current.startOfDay(for: Date()))
     }
 
     private func world(_ l: Layout) -> RoadWorld.Scene {
@@ -230,6 +249,8 @@ struct HomeView: View {
         if away { remote.back() }
         remote.gesture(.touched)
         store.touchSlo()
+        // asleep her words stay the same: VoiceOver says them again
+        if store.isSloAsleep(), !remote.isWalking, let line = store.sloLine { UIAccessibility.post(notification: .announcement, argument: line.plain) }
     }
 
     /// Her mouth moves for as long as one reads.
@@ -291,7 +312,7 @@ struct HomeView: View {
                 .offset(x: 52 * u, y: l.head)
         }
         // without Health, or before it is read for the first time, the streak is not known: no «0 days»
-        if store.knowsStreak { TopSigns(streak: store.history.streak.streak, jolly: store.history.streak.jolly, large: large, halftone: halftone, known: known, u: u, count: remote.count).offset(y: l.top) }
+        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: store.history.streak.jolly, large: large, halftone: halftone, known: known, u: u, count: remote.count).offset(y: l.top) }
         SignButton(sign: .bars, label: "Storico", center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
         SignButton(sign: .sliders, label: "Impostazioni", center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
 
@@ -369,7 +390,7 @@ struct HomeView: View {
 
 /// The days with how much of the road is done, and the Jolly days.
 private struct TopSigns: View {
-    let streak, jolly: Int
+    let streak, jumps, jolly: Int
     let large, halftone, known: Bool
     let u: CGFloat
     let count: DayCount
@@ -383,6 +404,7 @@ private struct TopSigns: View {
                     cg.plate(a, x: 16, width: w[0], size: 32, jolly: false)
                     cg.plate(b, x: 26 + w[0], width: w[1], size: 32, jolly: true, full: jolly > 0)
                 }
+                .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.2, y: 0.5)))
             } else {
                 ZStack(alignment: .topLeading) {
                     ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { [halftone] cg in
@@ -391,6 +413,7 @@ private struct TopSigns: View {
                     .id(place).transition(.opacity)
                 }
                 .animation(.easeInOut(duration: 0.2), value: place)
+                .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
                 ComicCanvas(area: CGRect(x: 0, y: 120, width: 240, height: 75), u: u) { cg in
                     cg.ticket("\(HomeTexts.jolly.uppercased()) \(LocalFormat.integer(jolly))", full: jolly > 0)
                 }
@@ -401,6 +424,20 @@ private struct TopSigns: View {
             Color.clear.frame(width: 110 * u, height: (large ? 60 : 44) * u).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel("Jolly pronti: \(jolly)").accessibilitySortPriority(5)
                 .offset(x: (large ? 130 : 20) * u, y: (large ? 60 : 138) * u)
+        }
+    }
+}
+
+/// A small jump, when the streak goes up.
+private struct Jump: ViewModifier {
+    let times: Int
+    let anchor: UnitPoint
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: 1.0, trigger: times) { view, scale in
+            view.scaleEffect(scale, anchor: anchor)
+        } keyframes: { _ in
+            CubicKeyframe(1.12, duration: 0.12)
+            SpringKeyframe(1, duration: 0.4, spring: .bouncy)
         }
     }
 }

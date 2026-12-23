@@ -100,5 +100,20 @@ fumetto di un altro colore. Non provati: iPhone vero (60 fotogrammi, memoria, fo
 **Revisione indipendente:** quattro punti, corretti: attesa di Slo senza un limite se il motore Rive non risponde, arrivo saltato con passi nuovi a
 fine camminata, frase persa da VoiceOver se la camminata si interrompe, README.
 **Non verificato.** iPhone vero, fluidità, VoiceOver ascoltato. In due avvii di prova, prima delle ultime correzioni, la festa non è comparsa
-su un simulatore dove era già stata vista in giornata; dopo, 6 volte su 6. Causa non provata: il QA la guardi.
-**Da sapere.** I giorni di fila contano già oggi mentre Slo cammina ancora verso la bandierina («23 giorni» a 4.300 passi).
+su un simulatore dove era già stata vista in giornata; dopo, 6 volte su 6. Causa probabile, non provata: il giorno segnato prima della camminata (vedi sotto).
+
+### Developer, 23/12/2026: quattro ritocchi del Director
+1. **Giorni di fila.** Se l'obiettivo si prende in quella camminata, il titolo mostra il numero di prima e sale all'arrivo con un piccolo scatto
+   («22» poi «23»); con «Riduci movimento» senza scatto. Widget, notifiche e Storico non cambiano.
+2. **Slo dorme.** Dalle 20:30 a obiettivo preso dice solo le frasi della notte, anche se la si tocca (VoiceOver le ripete). La frase cambia
+   allo scattare del minuto, insieme alla luce. Due test nuovi, 173 in tutto.
+3. **Avvio.** Numero, strada e Slo partono a dissolvenza finita, anche per pochi passi e con «Riduci movimento». La pausa a 1.280 era della
+   registrazione: misurati i fotogrammi dentro l'app in tre avvii, uno anche mentre si registrava, nessuna sosta; un solo fotogramma lungo,
+   67 millesimi. I due video sono rifatti.
+4. **Festa.** Il giorno si segna quando la festa compare, non prima della camminata; finita l'attesa si ricontrollano app in primo piano, pagine e
+   carte dei Jolly, e se qualcosa è in mezzo la festa resta dovuta. Provato al simulatore: app chiusa a metà camminata, festa al riavvio;
+   uscita e rientro, festa. Pagina o carta dei Jolly aperte durante l'attesa: solo letto nel codice, non provato.
+**Revisione indipendente** sui primi tre: sei punti, corretti (il numero lampeggiava se lo storico arrivava prima dei passi; un giorno in meno al
+mattino con l'app rimasta aperta; scatto su un numero fermo; arrivo sotto il blu; frase in ritardo; VoiceOver muto). Il quarto e le correzioni non
+hanno avuto una seconda revisione.
+**Da sapere.** Il quindicesimo giorno di fila anche il Jolly guadagnato si vede già durante la camminata: non toccato.

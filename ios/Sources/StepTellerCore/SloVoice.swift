@@ -75,7 +75,8 @@ public struct SloDay: Sendable, Equatable {
         let hour = minuteOfDay / 60
         guard hasData else { return .noData }
         if steps >= goal {
-            if isNight { return .night }
+            // from 20:30 with the flag taken she is in bed: only night words
+            if isNight || Self.sleeps(minuteOfDay: minuteOfDay, done: true) { return .night }
             return steps - goal >= Self.beyondSteps ? .beyond : .done
         }
         if isNight { return .night }

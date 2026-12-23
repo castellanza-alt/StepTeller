@@ -54,8 +54,9 @@ extension StepsStore {
         sloLine = line
     }
 
-    /// A tap on Slo: her line stays 6 s, then the one of the situation comes back.
+    /// A tap on Slo: her line stays 6 s, then the one of the situation comes back. Asleep she keeps to her night words.
     func touchSlo() {
+        guard !isSloAsleep() else { return }
         let until = Date().addingTimeInterval(6)
         touchLineUntil = until
         sloLine = SloVoice.touched(day: Int.random(in: 0..<600), avoiding: sloLine?.id)

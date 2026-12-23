@@ -31,6 +31,10 @@ struct RootView: View {
     @State private var remote = WorldRemote()
     /// The launch screen's blue, until the first frame is drawn: then it fades.
     @State private var launching = true
+    /// The goal celebration waits for Slo to get to the flag.
+    @State private var partyComing = false
+    /// The blue is gone: Slo may go.
+    @State private var launched = false
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
     private let skipIntro: Bool
     private let debugPath: Onboarding.Path?
@@ -89,7 +93,7 @@ struct RootView: View {
                     IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
-                    HomeView(covered: page != nil || party != nil || leavingIntro, party: party, remote: remote,
+                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, remote: remote,
                              onHistory: { show(.history) }, onSettings: { show(.settings) })
                         .accessibilityHidden(page != nil || party != nil)
                     if let party {
@@ -135,6 +139,8 @@ struct RootView: View {
         .task {
             await FirstFrame.drawn()
             withAnimation(.easeOut(duration: 0.4)) { launching = false }
+            try? await Task.sleep(for: .seconds(0.45))
+            launched = true
         }
         .onChange(of: scenePhase) { _, phase in
             Task {
@@ -224,6 +230,21 @@ extension RootView {
         }
     }
 
+    /// The goal is taken, not celebrated yet, and nothing is in the way.
+    private var partyDue: Bool {
+        // only with a read of today: on wake-up the number may still be yesterday's
+        // live state, not `scenePhase`: this also runs from tasks started earlier
+        guard UIApplication.shared.applicationState == .active, goalParty == nil, page == nil, !showsIntro,
+              store.goal > 0, store.plan.isDone, store.origin == .health,
+              let read = store.lastUpdate, Calendar.current.isDateInToday(read)
+        else { return false }
+        return store.popups.isEmpty && !popupPause && celebratedDay != Self.dayName(Date())
+    }
+    private static func dayName(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
     /// Celebration at the first launch after reaching the day's goal (only with Health steps).
     private func celebrateIfNeeded(afterPopups: Bool = false) {
         let item = PartyItem.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)
@@ -234,30 +255,26 @@ extension RootView {
             return
         }
         #endif
-        // only with a read of today: on wake-up the number may still be yesterday's
-        // live state, not `scenePhase`: this also runs from a task started 0.3 s earlier (`closeParty`)
-        guard UIApplication.shared.applicationState == .active, goalParty == nil, page == nil, !showsIntro,
-              store.goal > 0, store.plan.isDone, store.origin == .health,
-              let read = store.lastUpdate, Calendar.current.isDateInToday(read),
-              store.popups.isEmpty, !popupPause
-        else { return }
+        guard partyDue, !partyComing, let read = store.lastUpdate else { return }
         if !afterPopups {
             // a history reread since the app came up, and the Jolly pop-ups of this reading come first
             guard store.history.eventsReady, let history = store.history.refreshedAt, history >= activeSince,
                   let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
             else { return }
         }
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        let today = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-        guard celebratedDay != today else { return }
-        celebratedDay = today
         // Slo first gets to the flag
+        partyComing = true
         Task {
             try? await Task.sleep(for: .seconds(still ? 0.3 : 1.2))
             let walks = remote.isWalking
             while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
             // time for her shout
             if walks { try? await Task.sleep(for: .seconds(1.2)) }
+            partyComing = false
+            // meanwhile the app may have left, a page or a Jolly card come up: still due, and what ends them asks again
+            guard partyDue else { return }
+            // told only now: with the app closed while she walks, it comes at the next opening
+            celebratedDay = Self.dayName(Date())
             goalPartyDay = Date()
             withAnimation(.easeOut(duration: 0.25)) {
                 goalParty = .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)

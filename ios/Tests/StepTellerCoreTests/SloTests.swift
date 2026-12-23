@@ -191,6 +191,34 @@ final class OldVoiceTests: XCTestCase {
         XCTAssertTrue(SloDay.sleeps(minuteOfDay: 20 * 60 + 30, done: true))
     }
 
+    func testAsleepOnlyNightWords() {
+        for steps in [0, 2_600, 5_100, 9_800, 10_000, 10_300, 12_500, 25_000] {
+            for m in stride(from: 12 * 60, to: 24 * 60, by: 5) {
+                let d = SloDay(steps: steps, goal: 10_000, stepsPerMinute: 100, minuteOfDay: m, streak: 22, willUseJolly: steps < 10_000, stepsBefore: 0)
+                let asleep = SloDay.sleeps(minuteOfDay: m, done: steps >= 10_000)
+                XCTAssertEqual(d.situation == .night, asleep, "\(steps) \(m)")
+                for i in 0..<4 where asleep {
+                    let line = SloVoice.home(d, name: "Marta", address: .neutral, day: i).plain
+                    XCTAssertTrue(["Io dormo qui. Domani strada nuova.", "Buonanotte, Marta. A domani."].contains(line), line)
+                }
+            }
+        }
+    }
+
+    func testStreakBeforeToday() {
+        let start = calendar.startOfDay(for: date(20)), days = [20, 21, 22].map { calendar.startOfDay(for: date($0)) }
+        func streak(today: Int) -> StreakState {
+            var steps = Dictionary(uniqueKeysWithValues: days.map { ($0, 9_000) })
+            steps[calendar.startOfDay(for: date(23))] = today
+            return StreakEngine.compute(start: start, steps: steps, goals: GoalHistory(initialGoal: 8_500), now: date(23, 18), calendar: calendar)
+        }
+        let today = calendar.startOfDay(for: date(23)), tomorrow = calendar.startOfDay(for: date(24))
+        XCTAssertEqual([false, true].map { streak(today: 4_000).shownStreak(arrived: $0, today: today) }, [3, 3])
+        XCTAssertEqual([false, true].map { streak(today: 8_500).shownStreak(arrived: $0, today: today) }, [3, 4])
+        // the morning after, before Health is read again: yesterday counts
+        XCTAssertEqual(streak(today: 8_500).shownStreak(arrived: false, today: tomorrow), 4)
+    }
+
     func testActions() {
         let roast = "stepteller.roast.2026-12-23.1742", reminder = "stepteller.reminder.2026-12-24", event = "stepteller.event.used.2026-12-22"
         for delivered in [false, true] {

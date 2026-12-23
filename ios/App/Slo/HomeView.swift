@@ -34,7 +34,9 @@ struct HomeView: View {
             let H = geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
             let W = geo.size.width, k = W / 393, S = geo.safeAreaInsets.top
             let G = max(geo.safeAreaInsets.bottom, 12)
-            let feet = min(H - G - 178 * k, H - G - cardHeight - 42 * k)
+            let usual = min(H - G - 178 * k, H - G - cardHeight - 42 * k)
+            // in a celebration with very large text the card is tall: Slo stands lower, right above the button
+            let feet = party != nil && type.isAccessibilitySize ? max(usual, H - G - 124) : usual
             let head = feet - 176 * k
             ZStack(alignment: .topLeading) {
                 RoadWorldView(scene: world(feet: feet, top: S + 62 * k, short: H < 700), active: phase == .active && (!covered || party != nil), remote: remote,
@@ -54,11 +56,13 @@ struct HomeView: View {
                                 .transition(.opacity)
                         }
                         // Slo for VoiceOver: a touch on the drawing speaks to the world itself
+                        if !away {
                         Color.clear.frame(width: 120 * k, height: 176 * k).offset(x: 71 * k, y: head)
                             .allowsHitTesting(false)
                             .accessibilityElement().accessibilityLabel("Slo").accessibilityHint("Tocca per farla parlare")
                             .accessibilityAddTraits(.isButton).accessibilityAction { touch() }
                             .accessibilitySortPriority(8)
+                        }
                         topBar.padding(.horizontal, 16).offset(y: S + 8)
                         card
                             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
@@ -223,8 +227,10 @@ struct HomeView: View {
 
     @ViewBuilder private var card: some View {
         if store.lacksData {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Salute → Condivisione → App → NEAT").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
+            VStack(spacing: 10) {
+                // tried on iOS 27: from here the permission comes back; the Health app does not list NEAT (simulator)
+                Text("Impostazioni → Privacy e sicurezza → Salute → NEAT").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
+                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 RedButton("Apri Impostazioni", height: 52) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }

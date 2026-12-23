@@ -12,6 +12,8 @@ struct JollyPopupItem: Identifiable, Equatable {
     var jolly: Int
     let count: Int
     let id: String
+    /// Day of the event (`DayKey`); empty for the gift.
+    let day: String
 
     /// Change of the Jollies this pop-up tells.
     var delta: Int {
@@ -28,10 +30,11 @@ struct JollyPopupItem: Identifiable, Equatable {
         jolly = event.jolly
         self.count = count
         id = event.id
+        day = event.day
     }
 
     private init(kind: Kind, streak: Int, jolly: Int, count: Int, id: String) {
-        self.kind = kind; self.streak = streak; self.jolly = jolly; self.count = count; self.id = id
+        self.kind = kind; self.streak = streak; self.jolly = jolly; self.count = count; self.id = id; day = ""
     }
 
     static func gift(streak: Int, jolly: Int) -> JollyPopupItem {

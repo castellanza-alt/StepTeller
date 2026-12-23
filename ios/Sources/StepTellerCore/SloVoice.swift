@@ -187,10 +187,29 @@ public enum SloVoice {
 
     // MARK: the other places
 
+    /// First line of the «Jolly used» card. Who opens NEAT after some days hears the true day, not «Ieri».
+    public static func jollyUsed(day: String, streak: Int, now: Date, calendar: Calendar) -> String {
+        "\(when(day, now: now, calendar: calendar)) la bandierina era lontana, ma la serie di *\(days(streak))* è salva."
+    }
+
+    /// `day` is a `DayKey`: «Ieri», «Domenica», or with the date from a week ago on: «Domenica 13 dicembre».
+    static func when(_ day: String, now: Date, calendar: Calendar) -> String {
+        guard let back = (1...400).first(where: { DayKey.of(now, minusDays: $0, calendar: calendar) == day }), back > 1,
+              let date = calendar.date(byAdding: .day, value: -back, to: now) else { return "Ieri" }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "it_IT")
+        f.calendar = calendar
+        f.timeZone = calendar.timeZone
+        f.dateFormat = back < 7 ? "EEEE" : "EEEE d MMMM"
+        let name = f.string(from: date)
+        return name.prefix(1).uppercased() + name.dropFirst()
+    }
+
     /// A day tapped in the History. `status`: nil without data for that day.
     public static func historyDay(name day: String, steps n: Int?, goal: Int, status: DayStatus?, isToday: Bool) -> SloLine {
         let text: String
-        if isToday { text = "Oggi siamo a \(red(n ?? 0)). La strada è ancora aperta." }
+        if isToday, let n, n >= goal { text = "Oggi bandierina presa: \(red(n)) \(steps(n))." }
+        else if isToday { text = "Oggi siamo a \(red(n ?? 0)). La strada è ancora aperta." }
         else if let n, let status {
             switch status {
             case .reached: text = "\(day): \(red(n)) \(steps(n)). Bandierina presa!"
@@ -226,7 +245,8 @@ public enum SloVoice {
     public static func cleanName(_ raw: String?) -> String? {
         let one = (raw ?? "").replacingOccurrences(of: "*", with: "").components(separatedBy: .newlines).joined(separator: " ")
             .trimmingCharacters(in: .whitespaces)
-        return one.isEmpty ? nil : String(one.prefix(24))
+        // trimmed again after the cut, which may fall right after a space
+        return one.isEmpty ? nil : String(one.prefix(24)).trimmingCharacters(in: .whitespaces)
     }
 
     // MARK: notifications (sender NEAT)

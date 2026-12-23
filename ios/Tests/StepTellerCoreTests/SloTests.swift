@@ -97,6 +97,10 @@ final class SloTests: XCTestCase {
     }
 
     func testHistoryAndNotifications() {
+        XCTAssertEqual(SloVoice.historyDay(name: "Oggi", steps: 11_000, goal: 10_500, status: .reached, isToday: true).plain,
+                       "Oggi bandierina presa: 11.000 passi.")
+        XCTAssertEqual(SloVoice.historyDay(name: "Oggi", steps: 7_200, goal: 10_500, status: .inProgress, isToday: true).plain,
+                       "Oggi siamo a 7.200. La strada è ancora aperta.")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 8_120, goal: 10_000, status: .missed, isToday: false).plain,
                        "Sabato: 8.120 passi, fino al ponte.")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 900, goal: 10_000, status: .missed, isToday: false).plain,
@@ -108,6 +112,17 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(SloVoice.event(StreakEvent(kind: .jollyUsed, day: "2026-12-21", streak: 22, jolly: 2), steps: 0).body,
                        "La serie di 22 giorni è salva. Te ne restano 2.")
         XCTAssertEqual(SloVoice.cleanName("  Ma*rta\n "), "Marta")
+        XCTAssertEqual(SloVoice.cleanName("Massimiliano Bartolomeo Pierfrancesco"), "Massimiliano Bartolomeo")
+    }
+
+    func testJollyUsedSaysTheTrueDay() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Rome")!
+        let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 23, hour: 14))!
+        func say(_ day: String) -> String { SloVoice.jollyUsed(day: day, streak: 22, now: now, calendar: cal) }
+        XCTAssertEqual(say("2026-12-22"), "Ieri la bandierina era lontana, ma la serie di *22 giorni* è salva.")
+        XCTAssertEqual(say("2026-12-20"), "Domenica la bandierina era lontana, ma la serie di *22 giorni* è salva.")
+        XCTAssertEqual(say("2026-12-13"), "Domenica 13 dicembre la bandierina era lontana, ma la serie di *22 giorni* è salva.")
     }
 
     func testLight() {

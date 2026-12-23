@@ -46,3 +46,8 @@ come azione, perché il trascinamento da solo non basta. Lo spazio del bottone v
 Non si costruisce niente di questa interfaccia prima del sì di William a I1.
 
 ## Esito
+
+### Director, 23/12/2026: I1 vista e mandata a William
+Quattro fermi in `t042/` (sorgenti dffd60f su `design/T-041-mondo`): giorno con la strada A (curva a S) e B (onde larghe), notte, obiettivo
+raggiunto. Il Designer e il Director consigliano la A. Resta «22 GIORNI», non «GIORNO 22»: l'app conta i giorni riusciti e oggi entra solo a
+obiettivo raggiunto. Da sistemare in I2: con cinque cifre il nastro «su 10.000» sfiora la strada; contrasto da misurare.

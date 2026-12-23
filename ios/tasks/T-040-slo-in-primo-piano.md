@@ -72,4 +72,10 @@ Il resto è approvato («molto bene»): non si ridisegna altro. I testi non camb
 - Commit `[skip ci]`. File pesanti solo su `/Volumes/SSD/Temp/NEAT/t040/`. A fine turno niente resta acceso.
 - Nessuna spesa né crediti; niente `rive login`, `--publish`, `--rev`, `push`, `rive update`.
 
+## Decisioni del Director, 23/12
+- D2 approvata per il montaggio (69373e9), stesso ramo e stessa PR #69. William non l'ha ancora giudicata.
+- Chi ha già finito l'introduzione sulla 1.261.1 vede l'entrata una volta, con il percorso di chi aggiorna; dati e permessi non
+  si toccano. Con «Riduci movimento» va dritto in Home.
+- Dopo mezzanotte non si dice «Domani strada nuova»: si usa una frase che esiste già.
+
 ## Esito

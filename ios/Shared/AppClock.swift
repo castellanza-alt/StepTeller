@@ -1,8 +1,8 @@
 import Foundation
 
-/// «Now» for the seasonal theme and the Christmas gift. Always the real time, except in Debug with
+/// «Now» for the Christmas gift. Always the real time, except in Debug with
 /// `-stepteller.debugNow 2026-12-24T23:59` (local time): the clock starts there at launch and runs on, so the dates
-/// of the gift and of the season can be checked on the Simulator (T-016).
+/// of the gift can be checked on the Simulator (T-016).
 enum AppClock {
     static func now() -> Date {
         #if DEBUG

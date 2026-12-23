@@ -71,6 +71,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   si è persa comunque; alla fine del primo avvio
   la Home non mostra più «0 passi» né un fumetto che sparisce, numero e parole arrivano con Slo; nella festa VoiceOver legge il pulsante per ultimo; il foglio del
   permesso di Salute segue la luce, chiaro di giorno.
+- Inverno nella 2.0 (T-047, D-070 e D-071): nel mondo di Slo nevica, pochi fiocchi lenti di tre grandezze, dietro le case, dietro Slo e davanti a lei, mai
+  sopra scritte e pulsanti; niente petali né lucciole; con «Riduci movimento» nessun fiocco. Una stagione è un pacchetto di file che si sostituisce:
+  `mondo.json` dice anche che cosa scende (neve, foglie, niente). Tolte le date e la regola dei temi stagionali di prima; il Jolly in regalo non cambia.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

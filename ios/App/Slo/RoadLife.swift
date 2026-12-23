@@ -9,6 +9,9 @@ final class RoadLife {
     /// The train is seen from the house to the tree the viaduct ends behind.
     struct Train: Decodable { let box: Box; let from, to: CGFloat }
     struct Water: Decodable { let box: Box; let frames: Int; let seconds: Double }
+    /// What comes down from the sky in this season (T-047); absent: nothing. The snow is `Snow`; the leaves, or the petals, are the
+    /// pictures `petalo_<light>` and come from `box`.
+    struct Falls: Decodable { enum What: String, Decodable { case snow, leaves }; let what: What; let box: Box? }
 
     private let map: PaintedRoad.Map
     private let read: (String, @escaping @MainActor (CGImage?) -> Void) -> Void
@@ -68,8 +71,8 @@ final class RoadLife {
         water.frame = frame(map.water.box)
 
         if light != .day { get("bagliore") { [weak self] in self?.glow($0) } }
-        if light != .night { get("petalo_\(light.rawValue)") { [weak self] in self?.fall($0) } }
-        else { get("lucciola") { [weak self] in self?.blink($0) } }
+        if light != .night, map.falls?.what == .leaves, let box = map.falls?.box { get("petalo_\(light.rawValue)") { [weak self] in self?.fall($0, from: box) } }
+        if light == .night, map.falls?.what != .snow { get("lucciola") { [weak self] in self?.blink($0) } }
     }
 
     /// What of the houses' plane is on the screen.
@@ -150,10 +153,11 @@ final class RoadLife {
         }
     }
 
-    /// From the cherry tree of the first house.
-    private func fall(_ image: CGImage) {
-        petals.emitterPosition = CGPoint(x: 280 * z, y: top + 350 * z)
-        petals.emitterSize = CGSize(width: 190 * z, height: 90 * z)
+    /// From a tree.
+    private func fall(_ image: CGImage, from box: Box) {
+        let tree = frame(box)
+        petals.emitterPosition = CGPoint(x: tree.midX, y: tree.midY)
+        petals.emitterSize = tree.size
         let c = CAEmitterCell()
         c.contents = image
         c.contentsScale = 3

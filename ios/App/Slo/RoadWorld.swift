@@ -55,6 +55,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private let painted = PaintedRoad()
     private let flag = CALayer()
     private let rays = CAGradientLayer()
+    /// The nearest flakes, on a clock that never stops.
+    private let snowfall = CALayer()
     private let card = CALayer(), bow = CALayer()
     /// Slo's steps towards the pole, and back when the party is over.
     private var forward: CGFloat = 0
@@ -140,6 +142,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         art.layer.addSublayer(rays)
         art.layer.addSublayer(flag)
         addSubview(slo)
+        if let painted { snowfall.addSublayer(painted.snow.near); layer.addSublayer(snowfall) }          // over her too
         card.isHidden = true
         card.addSublayer(bow)
         layer.insertSublayer(card, above: art.layer)          // in front of the world, behind Slo
@@ -544,6 +547,20 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             flag.opacity = scene.flagHidden ? 0 : 1
             CATransaction.commit()
         }
+        if (old.card == nil) != (scene.card == nil) {
+            // no flake over a Jolly card
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            snowfall.opacity = scene.card == nil ? 1 : 0
+            CATransaction.commit()
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = 1 - snowfall.opacity
+            // away before the card is down, back when it is gone
+            fade.duration = scene.card == nil ? 0.3 : 0.12
+            fade.beginTime = scene.card == nil ? CACurrentMediaTime() + 0.45 : 0
+            fade.fillMode = .backwards
+            snowfall.add(fade, forKey: "fade")
+        }
         if old.card != scene.card { if let new = scene.card { land(new) } else { dismiss(old) } }
     }
 
@@ -703,7 +720,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
         scroll.contentSize = CGSize(width: bounds.width + (cameras.upperBound - cameras.lowerBound) * z, height: 1)
-        painted?.lay(light: scene.light, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
+        painted?.lay(light: scene.light, still: scene.still, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
         painted?.alive = active && !scene.still
         raiseFlag()
         laid = true

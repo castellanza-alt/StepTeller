@@ -3,7 +3,7 @@
 
 Dentro: `<piano>-<luce>.png` interi, 3 pixel per punto, con le quote di `T-041-consegna.md`. Fuori: un pezzo ogni LATO punti, senza le
 righe vuote o coperte, e `mondo.json`. Serve solo Pillow (il python3 di Xcode ce l'ha). Le immagini si cambiano rifacendo la cartella:
-l'app non cambia. Il formato si decide qui sotto, in un punto solo; l'app lo legge da `mondo.json`."""
+l'app non cambia. Una stagione e' questa cartella (T-047): anche che cosa scende dal cielo, `CADE`. Il formato si decide qui sotto, in un punto solo; l'app lo legge da `mondo.json`."""
 import json, os, sys
 from PIL import Image
 
@@ -15,6 +15,9 @@ P = 3                                        # pixel per punto dei piani interi
 PIEDI, STRADA, SLO, PRIMA, DOPO = 1863, 2107, 112, 100, 60
 # velocita' e ultima riga che serve: cielo e monte sono coperti dalla collina, sotto la strada c'e' il pannello
 PIANI = [("cielo", .10, 1500), ("monte", .20, 1500), ("citta", .45, 1810), ("case", .80, 1940), ("strada", 1.0, 2016)]
+# che cosa scende: dict(what="snow"), la neve; dict(what="leaves", box=...), foglie o petali da un albero (`petalo-<luce>.png`, e il
+# riquadro della chioma coi punti di `mondo.json`: il ciliegio di T-042 era x=185, y=305, w=190, h=90); None, niente
+CADE = dict(what="snow")
 SOPRA = 20                                   # il disegno comincia 20 punti sopra lo schermo
 
 
@@ -50,11 +53,12 @@ def main(da, a):
         peso += salva(leggi("treno-" + l), os.path.join(a, "treno_" + l))
         for k in range(12):
             peso += salva(leggi("acqua-%s-%02d" % (l, k)), os.path.join(a, "acqua_%s_%d" % (l, k)))
-        peso += salva(leggi("petalo-" + l), os.path.join(a, "petalo_" + l))
-    for n in ("luna", "lucciola", "bagliore"):
+        if CADE and CADE["what"] == "leaves":
+            peso += salva(leggi("petalo-" + l), os.path.join(a, "petalo_" + l))
+    for n in ("luna", "bagliore") + (() if CADE and CADE["what"] == "snow" else ("lucciola",)):          # con la neve niente lucciole
         peso += salva(leggi(n), os.path.join(a, n))
     q = lambda x, y, w, h: dict(x=x, y=y + SOPRA, w=w, h=h)
-    json.dump(dict(type=TIPO, tile=LATO, road=STRADA, slo=SLO, feet=PIEDI / P, before=PRIMA, after=DOPO, planes=piani,
+    json.dump(dict(type=TIPO, tile=LATO, road=STRADA, slo=SLO, feet=PIEDI / P, before=PRIMA, after=DOPO, planes=piani, falls=CADE,
                    moon=q(318 - 90, 126 - 90, 180, 180), train=dict(box=q(0, 293.4, 440, 222), **{"from": 250, "to": 688}),
                    water=dict(box=q(925, 505, 290, 77), frames=12, seconds=1), lamps=[[1292, 488 + SOPRA], [1717, 472 + SOPRA]]),
               open(os.path.join(a, "mondo.json"), "w"), indent=1)

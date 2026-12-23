@@ -76,5 +76,5 @@ tocca il monte, lanterna non coperta da Slo. Non provati: movimento su tutta la 
 
 ### Director, 23/12/2026: M4, fermi del resto dell'app
 14 immagini del Designer (0885708, `t041/m4/`), viste e mandate a William: pulsante unico a targa, festa e tre carte dei Jolly, Storico, Impostazioni, primo avvio,
-widget. Deciso: 30 fondali per i widget (circa 2,1 MB) vanno bene; nel widget piccolo la parola «passi» può mancare. **Aspetta William:** lo stile e il pulsante a targa
-al posto del guscio (D-061). Dopo il sì: specifica, poi Developer. Niente di tutto questo entra nella build di prova con la Home.
+widget. Deciso: 30 fondali per i widget (circa 2,1 MB) vanno bene; nel widget piccolo la parola «passi» può mancare. **William, 23/12: «Va bene»** (D-065):
+stile per tutta l'app e pulsante a targa al posto del guscio. Ora la specifica, poi il Developer. Niente di tutto questo entra nella build di prova con la Home.

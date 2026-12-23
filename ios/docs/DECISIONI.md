@@ -29,6 +29,10 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-065 Lo stile della Home in tutta l'app, pulsante a targa (23/12/2026, William).** Visti i 14 fermi di M4 (0885708); alla domanda se vada
+  bene lo stile per tutta l'app col pulsante a targa al posto del guscio: «Va bene». Il pulsante grande è uno solo ovunque: targa rossa a
+  quattro angoli storti, bordo nero, ombra dura. **Supera il guscio di D-061**, che resta da parte su `task/T-040-guscio`. Valgono anche i fermi di
+  feste, carte dei Jolly, Storico, Impostazioni, primo avvio e widget. Nella build di prova con la Home (T-042) non entra ancora niente di questo.
 - **D-064 Niente nomi di posti (23/12/2026, William).** «i nomi sono inutilmente specifici. Che ne sa l'utente di dove sta il tepio o la
   fontana? mettiamo o frasi tipo quasi a metà; quasi a tre quesrti, ecc. Oppure quasi finito. Oppure, ancora all'inizio. cose così».
   Né Slo, né l'etichetta, né lo Storico nominano panchina, fontana, ferrovia, ponte o tempio: dicono quanta strada è fatta. Via il

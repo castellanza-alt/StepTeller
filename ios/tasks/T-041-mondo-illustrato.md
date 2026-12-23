@@ -112,8 +112,8 @@ Simulatore iOS 27, iPhone, SE e Pro Max. 183 test, Debug e Release riuscite. Vid
 - **Revisione indipendente, nessun blocco.** Corretti: widget «APRI NEAT» dopo mezzanotte a telefono bloccato (ora 0); paesaggio e frase di VoiceOver che
   svelavano i dati nascosti; disegni dello Storico 6 punti troppo alti; giorni vecchi forse persi da VoiceOver; tastiera scura di giorno. Non toccato: i 61
   giorni dello Storico si disegnano tutti insieme (da misurare su un telefono vero).
-- **Correzioni del QA:** 1 e 2 fatte (la 1 con due test). **3: aspetta le parole di William.** I casi sono in `Road.along(steps:)`, con i test; intanto con almeno una
-  tappa, con tutte e tre o con la bandierina Slo dice solo «Io sono già sulla strada.».
+- **Correzioni del QA:** fatte tutte e tre (la 1 e la 3 con i test). Nella 3 le frasi sono quelle approvate in `docs/design/T-042-testi.md`; i numeri sono il
+  totale a cui sta la tappa o la bandierina, come nella frase che c'era già.
 - **T-042:** «Torna da Slo» toccato durante la corsa la riprende e la segue fino all'arrivo; la bandiera sventola solo all'arrivo.
 - **Pulsante e feste:** grido, titolo, salto all'asta, coriandoli, ritorno e poi le parole, come nei fermi; carta del Jolly usato; schizzo d'inchiostro su SE.
 - **Primo avvio:** entrata intera; uscendo a metà riparte da capo con una sola Slo; tutte le schermate sui tre telefoni. **Trovato e corretto:** l'altezza del
@@ -123,4 +123,4 @@ Simulatore iOS 27, iPhone, SE e Pro Max. 183 test, Debug e Release riuscite. Vid
 - **CI:** su PR 71 il Mac Intel è partito, ma Xcode 26.3 non riusciva a compilare `HomeView.body`; spezzato in pezzi (sul ramo `task/T-041-m4`).
 
 **Non provato:** VoiceOver, Riduci movimento, StandBy, schermata di blocco vera, carte del Jolly regalato e guadagnato, permesso di Salute, memoria del widget e
-fluidità su un iPhone vero, tedesco e giapponese. L'ultima schermata del primo avvio con i passi già fatti non è vista a schermo.
+fluidità su un iPhone vero, tedesco e giapponese.

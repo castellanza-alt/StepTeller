@@ -767,8 +767,9 @@ struct IntroView: View {
     private var soFar: String {
         switch Road(goal: store.goal).along(steps: walked) {
         case .beforeFirst(let stop): "La prima tappa è a \(number(stop.steps)) passi. Io sono già sulla strada."
-        // waiting for William's words, one for each case: until then only what is always true
-        case .between, .lastStretch, .flag: "Io sono già sulla strada."
+        case .between(let next): "La prossima tappa è a \(number(next.steps)) passi. Io sono già sulla strada."
+        case .lastStretch: "Manca solo la bandierina, a \(number(store.goal)) passi. Io sono già sulla strada."
+        case .flag: "La bandierina di oggi è già presa. Ti aspetto lì."
         }
     }
     private var goalInForce: Int { path == .new && screen < 5 ? 10_000 : store.goal }

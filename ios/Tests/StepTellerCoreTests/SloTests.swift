@@ -32,9 +32,9 @@ final class SloTests: XCTestCase {
         let r = Road(goal: 10_000)
         let words: [(Int, String)] = [(0, "Si parte"), (99, "Si parte"), (100, "Ancora all'inizio"), (1_499, "Ancora all'inizio"), (1_500, "Quasi a un quarto"),
             (2_499, "Quasi a un quarto"), (2_500, "Un quarto è fatto"), (4_000, "Quasi a metà"), (5_000, "Metà è fatta"), (6_500, "Quasi a tre quarti"),
-            (7_500, "Tre quarti fatti"), (9_000, "Quasi finito"), (9_999, "Quasi finito"), (10_000, "Bandierina presa"), (30_000, "Bandierina presa")]
+            (7_500, "Tre quarti fatti"), (9_000, "Quasi finito"), (9_999, "Quasi finito"), (10_000, "Obiettivo raggiunto"), (30_000, "Obiettivo raggiunto")]
         for (steps, text) in words { XCTAssertEqual(r.whereNow(steps: steps), text, "\(steps)") }
-        XCTAssertEqual(Road(goal: 0).whereNow(steps: 0), "Bandierina presa")
+        XCTAssertEqual(Road(goal: 0).whereNow(steps: 0), "Obiettivo raggiunto")
         for goal in [1, 7, 3_333, 9_999] {
             let done = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
             for stop in Road(goal: goal).stops where goal > 100 {
@@ -45,7 +45,7 @@ final class SloTests: XCTestCase {
         XCTAssertNil(r.whereEnded(steps: 1_499))
         XCTAssertEqual([1_500, 2_500, 4_000, 5_000, 6_500, 7_500, 9_000].map { r.whereEnded(steps: $0) },
                        ["quasi un quarto di strada", "più di un quarto di strada", "quasi metà strada", "più di metà strada", "quasi tre quarti di strada",
-                        "più di tre quarti di strada", "quasi alla bandierina"])
+                        "più di tre quarti di strada", "quasi all'obiettivo"])
     }
 
     func testSituations() {
@@ -108,8 +108,8 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(line(day(6_000, at: 15), 1), "Si cammina bene, oggi. Circa 15 minuti e siamo a tre quarti.")
         XCTAssertEqual(line(day(7_499, at: 15), 0), "Quasi a tre quarti: ancora 1 passo.")
         XCTAssertEqual(line(day(2_100, at: 15), 1), "Ci siamo quasi: ancora 400 passi.")
-        XCTAssertEqual(line(day(8_000, at: 15), 0), "Ultimo tratto: 2.000 passi alla bandierina.")
-        XCTAssertEqual(line(day(8_000, at: 15), 1), "Laggiù c'è la bandierina. Circa 20 minuti.")
+        XCTAssertEqual(line(day(8_000, at: 15), 0), "Ultimo tratto: 2.000 passi all'obiettivo.")
+        XCTAssertEqual(line(day(8_000, at: 15), 1), "Laggiù c'è il traguardo. Circa 20 minuti.")
         XCTAssertEqual(SloVoice.lines(day(9_000, at: 15), name: nil, address: .neutral), ["Quasi finito! Ancora *1.000* passi."])
         XCTAssertEqual(line(day(1_500, at: 16), 0), "C'è tempo. Cammina ancora 10 minuti e siamo a un quarto.")
         XCTAssertEqual(line(day(1_500, at: 16), 1), "Due passi insieme? Ancora 1.000 e siamo a un quarto.")
@@ -122,9 +122,9 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(line(day(5_000, at: 15), 0), "Siamo a metà! Il più è partire.")
         XCTAssertEqual(line(day(2_550, at: 15), 0), "Un quarto è fatto! Avanti così.")
         XCTAssertEqual(line(day(2_950, at: 15, goal: 3_900), 0), "Tre quarti fatti! Manca l'ultimo tratto.")
-        XCTAssertEqual(line(day(10_000, at: 15), 0), "Bandierina presa! Sei stata brava, Marta.")
-        XCTAssertEqual(line(day(10_000, at: 15), 0, .masculine), "Bandierina presa! Sei stato bravo, Marta.")
-        XCTAssertEqual(line(day(10_000, at: 15), 0, name: nil, .neutral), "Bandierina presa! Che giornata.")
+        XCTAssertEqual(line(day(10_000, at: 15), 0), "Obiettivo raggiunto! Sei stata brava, Marta.")
+        XCTAssertEqual(line(day(10_000, at: 15), 0, .masculine), "Obiettivo raggiunto! Sei stato bravo, Marta.")
+        XCTAssertEqual(line(day(10_000, at: 15), 0, name: nil, .neutral), "Obiettivo raggiunto! Che giornata.")
         XCTAssertEqual(line(day(3_000, at: 19), 0, .masculine), "Oggi siamo arrivati fin qui, e va bene così.")
         XCTAssertEqual(line(day(8_000, at: 21, streak: 5, breaks: true), 0), "Ancora 2.000 passi e la serie arriva a 6 giorni.")
         XCTAssertEqual(line(day(9_950, at: 19), 1), "Un giretto prima di cena? Basta 1 minuto.")
@@ -160,7 +160,7 @@ final class SloTests: XCTestCase {
 
     func testHistoryAndNotifications() {
         XCTAssertEqual(SloVoice.historyDay(name: "Oggi", steps: 11_000, goal: 10_500, status: .reached, isToday: true).plain,
-                       "Oggi bandierina presa: 11.000 passi.")
+                       "Oggi obiettivo raggiunto: 11.000 passi.")
         XCTAssertEqual(SloVoice.historyDay(name: "Oggi", steps: 7_200, goal: 10_500, status: .inProgress, isToday: true).plain,
                        "Oggi siamo a 7.200. La strada è ancora aperta.")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 8_120, goal: 10_000, status: .missed, isToday: false).plain,
@@ -182,9 +182,9 @@ final class SloTests: XCTestCase {
         cal.timeZone = TimeZone(identifier: "Europe/Rome")!
         let now = cal.date(from: DateComponents(year: 2026, month: 12, day: 23, hour: 14))!
         func say(_ day: String) -> String { SloVoice.jollyUsed(day: day, streak: 22, now: now, calendar: cal) }
-        XCTAssertEqual(say("2026-12-22"), "Ieri la bandierina era lontana, ma la serie di *22 giorni* è salva.")
-        XCTAssertEqual(say("2026-12-20"), "Domenica la bandierina era lontana, ma la serie di *22 giorni* è salva.")
-        XCTAssertEqual(say("2026-12-13"), "Domenica 13 dicembre la bandierina era lontana, ma la serie di *22 giorni* è salva.")
+        XCTAssertEqual(say("2026-12-22"), "Ieri l'obiettivo era lontano, ma la serie di *22 giorni* è salva.")
+        XCTAssertEqual(say("2026-12-20"), "Domenica l'obiettivo era lontano, ma la serie di *22 giorni* è salva.")
+        XCTAssertEqual(say("2026-12-13"), "Domenica 13 dicembre l'obiettivo era lontano, ma la serie di *22 giorni* è salva.")
     }
 
     func testLight() {

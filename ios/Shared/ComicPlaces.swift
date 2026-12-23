@@ -1,14 +1,14 @@
 import StepTellerCore
 import SwiftUI
 
-// What the Home and the widgets draw alike: ribbons, the places of the road, the flag, the day's little road.
+// What the Home and the widgets draw alike: ribbons, the bed, the flag, the day's little road.
 
 /// The day's road, in points of a 393 × 852 screen.
 enum DayLine {
-    /// Width of the road; how large the places and the flag are on it.
-    static let wide: CGFloat = 17, placeScale: CGFloat = 0.98, flagScale: CGFloat = 0.98 * 1.22
+    /// Width of the road; how large the bed and the flag are on it.
+    static let wide: CGFloat = 17, bedScale: CGFloat = 0.98, flagScale: CGFloat = 0.98 * 1.22
 
-    /// The road's line, by length: 0 the house, 1 the flag.
+    /// The road's line, by length: 0 the bed, 1 the flag.
     static let points: [CGPoint] = {
         let p = [(28, 784), (68, 792), (112, 782), (154, 770), (198, 780), (240, 794), (282, 786), (320, 766), (358, 758)].map { CGPoint(x: $0.0, y: $0.1) }
         let gaps = zip(p, p.dropFirst()).map { hypot($1.x - $0.x, $1.y - $0.y) }
@@ -42,6 +42,13 @@ enum DayLine {
     }()
     private(set) static var length: CGFloat = 346
 
+    /// Three notches across the road, at the quarters: they are the same before and after Slo.
+    static let quarters = [0.25, 0.5, 0.75]
+    static let notches: [[CGPoint]] = quarters.map { f in
+        let a = point(f - 0.01), b = point(f + 0.01), p = point(f), turn = atan2(b.y - a.y, b.x - a.x), half = wide / 2
+        return [1, -1].map { CGPoint(x: p.x - sin(turn) * half * $0, y: p.y + cos(turn) * half * $0) }
+    }
+
     static func point(_ f: Double) -> CGPoint {
         let x = min(1, max(0, f)) * Double(points.count - 1), i = min(points.count - 2, Int(x)), t = CGFloat(x) - CGFloat(i)
         return CGPoint(x: points[i].x + (points[i + 1].x - points[i].x) * t, y: points[i].y + (points[i + 1].y - points[i].y) * t)
@@ -62,29 +69,14 @@ extension CGContext {
         }
     }
 
-    /// The five places of the road, each in a 40 × 40 box with its foot at (20, 39): house, train, bridge, temple, flag.
-    func place(_ n: Int, off: Bool) {
-        let red = off ? Comic.offRed : Comic.red, roof = off ? Comic.offRoof : Comic.roof, cream = off ? Comic.offCream : Comic.cream
-        let wood = off ? Comic.offWood : Comic.wood, glass = off ? Comic.offGlass : Comic.glass, lamp = off ? Comic.offCream : Comic.yellow
-        func p(_ d: String, _ c: Color, _ line: CGFloat = 2) { ink(.drawing(d), c, line) }
-        switch n {
-        case 0:
-            p("M7,20 H33 V39 H7 Z", cream); p("M2,21 L10,7 H30 L38,21 Z", roof); p("M12,26 H20 V39 H12 Z", wood, 1.6); p("M24,25 H30 V31 H24 Z", lamp, 1.6)
-            ink(.drawing("M13,12 L10,18 M20,11 V18 M27,12 L30,18"), nil, 1.4, Comic.white.opacity(0.7))
-        case 1:
-            p("M3,36 H37 V39 H3 Z", roof, 1.6); p("M8,10 Q8,5 13,5 H27 Q32,5 32,10 V35 H8 Z", cream); p("M8,24 H32 V35 H8 Z", red)
-            p("M11,10 H19 V20 H11 Z", glass, 1.6); p("M21,10 H29 V20 H21 Z", glass, 1.6)
-            for x in [13.0, 27] { ink(CGPath(ellipseIn: CGRect(x: x - 2.2, y: 27.3, width: 4.4, height: 4.4), transform: nil), lamp, 1.2) }
-        case 2:
-            p("M1,35 Q20,12 39,35 L33,39 Q20,24 7,39 Z", red)
-            let rail = CGPath.drawing("M4,24 Q20,5 36,24 M4,34 V21 M13,26 V15 M20,23 V13 M27,26 V15 M36,34 V21")
-            ink(rail, nil, 5.2); ink(rail, nil, 2.2, red)
-        case 3:
-            p("M9,27 H31 V39 H9 Z", red); p("M16,30 H24 V39 H16 Z", cream, 1.6); p("M2,28 Q10,24 12,18 H28 Q30,24 38,28 Z", roof)
-            p("M13,12 H27 V19 H13 Z", red, 1.8); p("M6,14 Q14,10 20,3 Q26,10 34,14 Z", roof)
-            ink(.drawing("M20,4 V-3"), nil, 4); ink(.drawing("M20,3 V-2"), nil, 1.6, lamp)
-        default: flag(9, 39, height: 40, cloth: CGSize(width: 25, height: 17))
-        }
+    /// Slo's bed, where the day starts, in a 40 × 40 box with its foot at (20, 39). `off`: nothing is known of the day.
+    func bed(off: Bool) {
+        let wood = off ? Comic.offWood : Comic.wood
+        ink(.drawing("M4,13 H8.5 V39 H4 Z"), wood, 2)
+        ink(.drawing("M8.5,29 H33 V35 H8.5 Z"), off ? Comic.offCream : Comic.cream, 2)
+        ink(.drawing("M9.5,29 Q8.5,22.5 13,22.5 H17 Q21.5,22.5 20.5,29 Z"), off ? Comic.offCream : Comic.white, 1.8)
+        ink(.drawing("M18.5,35 V29 Q18.5,24 23.5,24 H33 V35 Z"), off ? Comic.offRed : Comic.red, 2)
+        ink(.drawing("M33,21 H37.5 V39 H33 Z"), wood, 2)
     }
 
     /// Chequered flag: `phase` turns once for a whole wave.
@@ -137,13 +129,9 @@ extension CGContext {
         }
         let end = L.point(1)
         placed(end.x, end.y, scale: L.flagScale) { flag(0, 0, height: 40, cloth: CGSize(width: 25, height: 17)) }
-        if value >= 1 { ink(.star(end.x, end.y, 9), Comic.yellow, 1.9) }
-        for (i, f) in [(2, 0.5), (1, 0.25), (0, 0.0), (3, 0.75)] {          // from the farthest to the nearest
-            let p = L.point(f), taken = value >= f - 1e-6
-            placed(p.x, p.y - wide / 2 + 1, scale: L.placeScale) { placed(-20, -39) { place(i, off: !taken) } }
-            if taken, started { ink(.star(p.x, p.y, 7.4), Comic.yellow, 1.9) }
-            else { ink(CGPath(ellipseIn: CGRect(x: p.x - 4.4, y: p.y - 4.4, width: 8.8, height: 8.8), transform: nil), Comic.white, 2) }
-        }
+        for notch in L.notches { ink(.polyline(notch), nil, 2.4) }
+        let start = L.point(0)
+        placed(start.x, start.y - wide / 2 + 1, scale: L.bedScale) { placed(-20, -39) { bed(off: false) } }
         var p = L.point(min(value, 0.925))
         if !started { p.x += 4 }
         func circle(_ x: CGFloat, _ y: CGFloat) -> CGPath { CGPath(ellipseIn: CGRect(x: x - 13.5, y: y - 13.5, width: 27, height: 27), transform: nil) }

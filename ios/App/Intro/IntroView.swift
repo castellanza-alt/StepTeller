@@ -336,7 +336,7 @@ struct IntroView: View {
             return say(SloVoice.cleanName(name).map { "Piacere, *\($0)*!\nCome preferisci che ti parli?" } ?? "Piacere!\nCome preferisci che ti parli?",
                        "Così so come dirti le cose.", short)
         case 3:
-            return say("Tu cammini, io vado avanti.", "Ogni giorno una strada nuova: con i tuoi passi arrivo alle tappe e alla bandierina.", short)
+            return say("Tu cammini, io vado avanti.", "Ogni giorno una strada nuova: con i tuoi passi arrivo fino all'obiettivo.", short)
         case 4:
             return say("Mi fai vedere\ni tuoi passi?",
                        "Li leggo da Salute per sapere quanta strada fare. *Leggo e basta*: non scrivo niente e i dati restano nel tuo account Apple.", short)
@@ -348,7 +348,7 @@ struct IntroView: View {
         case 6:
             return say("La sera ti dico\nquanto manca?", "Una notifica sola, all'ora che vuoi tu. Se hai già fatto, festeggiamo. Se no, ti dico quanto manca.", short)
         default:
-            return say(SloVoice.ready(name: name, address: address ?? .neutral), soFar, short)
+            return say(SloVoice.ready(name: name, address: address ?? .neutral), SloVoice.readyRoad(goal: store.goal, steps: walked), short)
         }
     }
 
@@ -446,28 +446,27 @@ struct IntroView: View {
         ChoiceRow(title: title, detail: example, least: l.short ? 55 : 56, on: address == value) { address = value; remote.gesture(.nods) }
     }
 
-    /// The road of the day as it is in the Home, a quarter done, with two ribbons.
+    /// The road of the day as it is in the Home, a quarter done, with the goal's ribbon.
     private func ribbons(_ l: Layout) -> some View {
-        let u = l.u, size: CGFloat = l.short ? 12 : 13, stop = "una tappa a \(number(firstStop)) passi", flag = "la bandierina: il tuo obiettivo"
+        let u = l.u, size: CGFloat = l.short ? 12 : 13, text = "il tuo obiettivo"
         // the panel starts 24 from the edge of the screen
-        let end = l.size.width - 38 - ComicType.width(flag.uppercased(), size)
+        let end = l.size.width - 38 - ComicType.width(text.uppercased(), size)
         return Color.clear.frame(height: (l.short ? 130 : 136) * u)
             .overlay(alignment: .topLeading) {
                 ZStack(alignment: .topLeading) {
                     DayStripView(look: DayStrip.Look(light: light, still: still, u: u), start: still ? 0.25 : 0, remote: remote)
                         .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
                         .offset(y: (l.short ? 86 : 90) + (DayStrip.area.minY - 798) * u)
-                    if beat >= 2 { ribbon(stop, l.short ? 20 : 28, l.short ? 102 : 113, size, red: false, l) }
-                    if beat >= 3 { ribbon(flag, end, l.short ? 99 : 108, size, red: true, l) }
+                    if beat >= 2 { ribbon(text, end, l.short ? 99 : 108, size, l) }
                 }
                 .offset(x: -24)
             }
             .allowsHitTesting(false)
-            .accessibilityElement(children: .ignore).accessibilityLabel(stop.prefix(1).uppercased() + stop.dropFirst() + ", " + flag)
+            .accessibilityElement(children: .ignore).accessibilityLabel("Il tuo obiettivo")
     }
-    private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, red: Bool, _ l: Layout) -> some View {
-        ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: red) }
-            .transition(still ? .opacity : .scale(scale: 0.8, anchor: red ? .trailing : .leading).combined(with: .opacity))
+    private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, _ l: Layout) -> some View {
+        ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: true) }
+            .transition(still ? .opacity : .scale(scale: 0.8, anchor: .trailing).combined(with: .opacity))
     }
 
     /// How the notification will look.
@@ -519,7 +518,7 @@ struct IntroView: View {
     // MARK: story
 
     /// When the pieces of each screen come in, in seconds. After a cut the first are already there.
-    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2, 2.7], 4: [0.15], 5: [0.15]]
+    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2], 4: [0.15], 5: [0.15]]
 
     private func play(cut: Bool = false) {
         beats?.cancel()
@@ -763,17 +762,6 @@ struct IntroView: View {
         }
     }
 
-    /// The last words before the road, true also for who has already walked today.
-    private var soFar: String {
-        switch Road(goal: store.goal).along(steps: walked) {
-        case .beforeFirst(let stop): "La prima tappa è a \(number(stop.steps)) passi. Io sono già sulla strada."
-        case .between(let next): "La prossima tappa è a \(number(next.steps)) passi. Io sono già sulla strada."
-        case .lastStretch: "Manca solo la bandierina, a \(number(store.goal)) passi. Io sono già sulla strada."
-        case .flag: "La bandierina di oggi è già presa. Ti aspetto lì."
-        }
-    }
-    private var goalInForce: Int { path == .new && screen < 5 ? 10_000 : store.goal }
-    private var firstStop: Int { Road(goal: goalInForce).stops.first?.steps ?? 2_500 }
     /// A little more than now, to the next 500.
     private func suggested(_ average: Int) -> Int { max(2_000, Int((Double(average) * 1.1 / 500).rounded(.up)) * 500) }
     private func number(_ n: Int) -> String { ItalianFormat.integer(n) }

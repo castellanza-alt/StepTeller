@@ -2,7 +2,7 @@ import StepTellerCore
 import SwiftUI
 import UIKit
 
-/// The day's road at the bottom of the Home (T-042 §5–§7): from the house to the flag, red with footprints up to Slo's little
+/// The day's road at the bottom of the Home (T-042 §5–§7): from the bed to the flag, red with footprints up to Slo's little
 /// head. Layers only: `RoadWorld` moves it at each frame of her walk. Measures in points of a 393 × 852 screen, times `u`.
 @MainActor
 final class DayStrip: UIView {
@@ -16,10 +16,9 @@ final class DayStrip: UIView {
     /// What of the 393 × 852 drawing this view covers.
     static let area = CGRect(x: 0, y: 690, width: 393, height: 130)
 
-    private struct Stop { let fraction: Double; let picture, star: CALayer; let ring: CALayer?; let off, on: CGImage?; var taken: Bool }
     private var look: Look?
-    private var stops: [Stop] = []
-    private let red = CAShapeLayer(), head = CALayer(), flag = CALayer(), flagStar = CALayer()
+    private let red = CAShapeLayer(), head = CALayer(), flag = CALayer()
+    private var atFlag = false
     private var prints: [(layer: CALayer, at: CGFloat)] = []
     private var waves: [CGImage] = []
     /// 0 … 1.
@@ -42,7 +41,7 @@ final class DayStrip: UIView {
         build()
     }
 
-    /// Slo walks: `value` follows her. True if a place was just reached.
+    /// Slo walks: `value` follows her. True if a quarter, or the flag, was just reached.
     @discardableResult
     func walk(to new: Double, bob: CGFloat) -> Bool {
         CATransaction.begin()
@@ -86,7 +85,7 @@ final class DayStrip: UIView {
     }
     private func ellipse(_ r: CGFloat) -> CGPath { CGPath(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r), transform: nil) }
 
-    private static let wide = DayLine.wide, placeScale = DayLine.placeScale, flagScale = DayLine.flagScale
+    private static let wide = DayLine.wide, bedScale = DayLine.bedScale, flagScale = DayLine.flagScale
 
     private func build() {
         guard let look else { return }
@@ -111,7 +110,7 @@ final class DayStrip: UIView {
         if look.light == .night { _ = stroke(Comic.thread, Self.wide + 9) }
         _ = stroke(Comic.ink.opacity(0.22), Self.wide + 5, down: 4)
         _ = stroke(Comic.ink, Self.wide + 5)
-        _ = stroke(look.unknown ? Comic.offGlass : c.road, Self.wide)
+        _ = stroke(look.unknown ? Comic.offRoad : c.road, Self.wide)
         let dashes = stroke(Comic.ink.opacity(0.38), 1.8)
         dashes.lineCap = .butt
         dashes.lineDashPattern = [NSNumber(value: 6 * Double(u)), NSNumber(value: 7 * Double(u))]
@@ -133,9 +132,13 @@ final class DayStrip: UIView {
             side = -side
         }
 
-        let starBox = CGRect(x: -11, y: -11, width: 22, height: 22)
-        func star(_ r: CGFloat) -> CGImage? { picture(starBox) { $0.ink(.star(0, 0, r), Comic.yellow, 1.9) } }
-        let small = star(7.4), ring = picture(starBox) { [self] in $0.ink(ellipse(4.4), Comic.white, 2) }
+        let notches = CAShapeLayer(), marks = CGMutablePath()
+        for notch in DayLine.notches { marks.addLines(between: notch.map(spot)) }
+        notches.path = marks
+        notches.strokeColor = UIColor(Comic.ink).cgColor
+        notches.lineWidth = 2.4 * u
+        notches.lineCap = .round
+        layer.addSublayer(notches)
 
         // the flag is always in colour: the goal is seen from the first step
         let flagBox = CGRect(x: -4, y: -45, width: 34, height: 48), end = DayLine.point(1)
@@ -148,24 +151,10 @@ final class DayStrip: UIView {
         flag.contents = still.contents; flag.bounds = still.bounds; flag.anchorPoint = still.anchorPoint; flag.position = still.position
         flag.removeAllAnimations()
         layer.addSublayer(flag)
-        let big = sprite(star(9), starBox, at: end)
-        flagStar.contents = big.contents; flagStar.bounds = big.bounds; flagStar.anchorPoint = big.anchorPoint; flagStar.position = big.position
-        layer.addSublayer(flagStar)
 
-        stops = []
-        let box = CGRect(x: -22, y: -46, width: 44, height: 48)
-        for (n, f) in [(2, 0.5), (1, 0.25), (0, 0.0), (3, 0.75)] {          // from the farthest to the nearest
-            let p = DayLine.point(f)
-            func image(_ off: Bool) -> CGImage? { picture(box, scale: Self.placeScale) { cg in cg.placed(-20, -39) { cg.place(n, off: off) } } }
-            let off = image(true), on = image(false)
-            let house = sprite(off, box, at: CGPoint(x: p.x, y: p.y - Self.wide / 2 + 1), scale: Self.placeScale)
-            layer.addSublayer(house)
-            let circle = n == 0 ? nil : sprite(ring, starBox, at: p)
-            circle.map(layer.addSublayer)
-            let mark = sprite(small, starBox, at: p)
-            layer.addSublayer(mark)
-            stops.append(Stop(fraction: f, picture: house, star: mark, ring: circle, off: off, on: on, taken: false))
-        }
+        let box = CGRect(x: -22, y: -46, width: 44, height: 48), start = DayLine.point(0)
+        layer.addSublayer(sprite(picture(box, scale: Self.bedScale) { cg in cg.placed(-20, -39) { cg.bed(off: look.unknown) } },
+                                 box, at: CGPoint(x: start.x, y: start.y - Self.wide / 2 + 1), scale: Self.bedScale))
 
         let headBox = CGRect(x: -16, y: -16, width: 34, height: 36)
         let face = UIImage(named: "testina")
@@ -185,9 +174,10 @@ final class DayStrip: UIView {
     @discardableResult
     private func place(_ new: Double, pops: Bool, bob: CGFloat, all: Bool = false) -> Bool {
         guard let look else { value = new; return false }
+        let before = value
         value = look.unknown ? 0 : min(1, max(0, new))
         let started = value > 0.002
-        var reached = false
+        let reached = !all && (DayLine.quarters + [1]).contains { before < $0 - 1e-6 && value >= $0 - 1e-6 }
         red.isHidden = !started
         red.strokeEnd = value
         for (l, at) in prints {
@@ -196,34 +186,10 @@ final class DayStrip: UIView {
             l.opacity = on
             if pops, on == 1 { l.add(change("opacity", [0, 1], 0.12), forKey: "in") }
         }
-        for i in stops.indices {
-            let house = stops[i].fraction == 0
-            let taken = !look.unknown && (house || value >= stops[i].fraction - 1e-6)
-            if taken != stops[i].taken || all {
-                stops[i].picture.contents = taken ? stops[i].on : stops[i].off
-                stops[i].ring?.isHidden = taken
-                if pops, taken, !house {
-                    reached = true
-                    let colour = CATransition()
-                    colour.duration = 0.2
-                    stops[i].picture.add(colour, forKey: "colour")
-                    stops[i].picture.add(change("transform.translation.y", [0, -4 * u, 0], 0.35), forKey: "hop")
-                    stops[i].star.add(change("transform.scale", [0, 1.35, 1], 0.35), forKey: "pop")
-                } else if taken, !house, !all { reached = true }
-                stops[i].taken = taken
-            }
-            stops[i].star.isHidden = !(taken && started)
-        }
         let done = value >= 1
-        if done == flagStar.isHidden || all {
-            flagStar.isHidden = !done
-            if done, !all {
-                reached = true
-                if pops {
-                    flagStar.add(change("transform.scale", [0, 1.35, 1], 0.35), forKey: "pop")
-                    flag.add(change("transform.translation.y", [0, -6 * u, 0], 0.4), forKey: "hop")
-                }
-            }
+        if done != atFlag || all {
+            atFlag = done
+            if done, !all, pops { flag.add(change("transform.translation.y", [0, -6 * u, 0], 0.4), forKey: "hop") }
             if done, waves.count > 1 {
                 let wave = CAKeyframeAnimation(keyPath: "contents")
                 wave.values = waves
@@ -235,7 +201,7 @@ final class DayStrip: UIView {
                 flag.add(wave, forKey: "wave")
             } else { flag.removeAnimation(forKey: "wave") }
         }
-        // she stands on the house at first, and beside the flag's pole at the end
+        // she stands by the bed at first, and beside the flag's pole at the end
         var p = DayLine.point(min(value, 0.925))
         if !started { p.x += 4 }
         p.y -= bob

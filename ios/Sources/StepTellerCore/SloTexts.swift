@@ -10,7 +10,7 @@ enum SloTexts {
     static let morning = ["Buongiorno, {nome}! Siamo ancora all'inizio.", newRoad, "Mi sono appena stiracchiata. Facciamo due passi?"]
     static let towards = ["Ancora {n} {passi} e siamo {dove}.", "Si cammina bene, oggi. Circa {min} {minuti} e siamo {dove}."]
     static let near = ["Quasi {dove}: ancora {n} {passi}.", "Ci siamo quasi: ancora {n} {passi}."]
-    static let lastStretch = ["Ultimo tratto: {n} {passi} alla bandierina.", "Laggiù c'è la bandierina. Circa {min} {minuti}."]
+    static let lastStretch = ["Ultimo tratto: {n} {passi} all'obiettivo.", "Laggiù c'è il traguardo. Circa {min} {minuti}."]
     static let almostDone = ["Quasi finito! Ancora {n} {passi}."]
     static let behind = ["C'è tempo. Cammina ancora {min} {minuti} e siamo {dove}.", "Due passi insieme? Ancora {n} e siamo {dove}."]
     static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono."
@@ -19,7 +19,7 @@ enum SloTexts {
     static let stopNear = ["Quasi a un quarto", "Quasi a metà", "Quasi a tre quarti"]
     static let stopDone = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
 
-    /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the flag
+    /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the goal
     /// in the History (nil: only the steps).
     static let stretches: [(below: Int, now: String, history: String?)] = [
         (1, "Si parte", nil),
@@ -30,11 +30,11 @@ enum SloTexts {
         (65, stopDone[1], "più di metà strada"),
         (75, stopNear[2], "quasi tre quarti di strada"),
         (90, stopDone[2], "più di tre quarti di strada"),
-        (100, "Quasi finito", "quasi alla bandierina"),
+        (100, "Quasi finito", "quasi all'obiettivo"),
     ]
-    static let flagTaken = "Bandierina presa"
-    /// Slo's shout at the flag.
-    static let shout = "Bandierina!"
+    static let flagTaken = "Obiettivo raggiunto"
+    /// Slo's shout at the finish.
+    static let shout = "Obiettivo!"
 }
 
 /// The words of the comic Home (T-042), Italian only for now.
@@ -42,5 +42,7 @@ public enum HomeTexts {
     public static let jolly = "Jolly", back = "Torna da Slo", ahead = "Guarda avanti", done = "Obiettivo raggiunto!"
     public static func word(_ steps: Int) -> String { steps == 1 ? "passo" : "passi" }
     public static func goal(_ n: String) -> String { "su \(n)" }
-    public static func left(_ minutes: String) -> String { "\(minutes) min alla bandierina" }
+    public static func left(_ minutes: String) -> String { "\(minutes) min all'obiettivo" }
+    /// The same for VoiceOver.
+    public static func spoken(_ p: Plan) -> String { p.isDone ? "obiettivo raggiunto" : "\(p.minutes) \(p.minutes == 1 ? "minuto" : "minuti") all'obiettivo" }
 }

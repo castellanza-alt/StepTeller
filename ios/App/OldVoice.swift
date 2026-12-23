@@ -8,11 +8,12 @@ import StepTellerCore
 enum OldVoice {
     /// At every launch, return and wake-up until nothing of 1.3 can be left (`OldVoicePlan`): the roasts go, waiting or
     /// delivered; the reminders and the events waiting for the morning keep their moment and get Slo's words (the numbers
-    /// come back with the first read of Health). What Slo wrote is never touched. Called in the reminders' queue
+    /// come back with the first read of Health). What Slo wrote only changes its old words. Called in the reminders' queue
     /// (`StepsStore.retireOldVoice`), or it could put its words over a reminder just written.
     static func retire() async {
-        guard SloNote.retireRoasts() else { return }
         let center = UNUserNotificationCenter.current()
+        await renewWords(center)
+        guard SloNote.retireRoasts() else { return }
         let pending = await center.pendingNotificationRequests()
         func action(_ request: UNNotificationRequest, delivered: Bool) -> OldVoicePlan.Action {
             OldVoicePlan.action(id: request.identifier, marked: SloNote.isSlo(request.content), delivered: delivered,
@@ -29,6 +30,18 @@ enum OldVoice {
         center.removeDeliveredNotifications(withIdentifiers: delivered.map(\.identifier))
     }
 
+    /// The first builds of 2.0 said «bandierina» (D-067).
+    private static func renewWords(_ center: UNUserNotificationCenter) async {
+        func new(_ request: UNNotificationRequest) -> ReminderContent? {
+            SloNote.isSlo(request.content) ? OldVoicePlan.renewed(ReminderContent(title: request.content.title, body: request.content.body)) : nil
+        }
+        for request in await center.pendingNotificationRequests() where new(request) != nil {
+            // read again: meanwhile it may have been withdrawn or written anew
+            guard let still = await center.pendingNotificationRequests().first(where: { $0.identifier == request.identifier }), let text = new(still) else { continue }
+            try? await center.add(UNNotificationRequest(identifier: still.identifier, content: SloNote.content(text), trigger: still.trigger))
+        }
+    }
+
     private static func words(for id: String) -> ReminderContent? {
         if id.hasPrefix(ReminderPlanner.notificationPrefix) { return SloVoice.reminder(.generic) }
         guard id.hasPrefix(StreakEvents.notificationPrefix) else { return nil }
@@ -38,7 +51,7 @@ enum OldVoice {
         }
         if event.hasPrefix(StreakEvent.Kind.jollyEarned.rawValue) { return make(.jollyEarned) }
         if event.hasPrefix(StreakEvent.Kind.jollyUsed.rawValue) { return make(.jollyUsed) }
-        return ReminderContent(title: "Bandierina presa!", body: "Vieni a festeggiare con me.")
+        return ReminderContent(title: "Obiettivo raggiunto!", body: "Vieni a festeggiare con me.")
     }
 
     /// Back to the app's own icon if the Christmas one is still on (iOS shows its notice, once).

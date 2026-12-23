@@ -221,7 +221,7 @@ struct PartyView: View {
 
     private var title: String {
         switch item {
-        case .goal: "Bandierina presa!"
+        case .goal: HomeTexts.done
         case .jolly(let j): j.kind == .used ? "Ci ha pensato un Jolly." : j.kind == .earned ? "Un Jolly per te!" : "Un regalo per te!"
         }
     }

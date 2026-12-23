@@ -64,6 +64,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   a telefono bloccato; a dati nascosti anche il paesaggio non dice più a che punto si è.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
+- «Obiettivo» al posto di «bandierina», e niente più «tappe» (T-045, D-067): in Home, feste, Storico, widget, notifiche, primo avvio e VoiceOver; le
+  notifiche già in attesa cambiano parole quando si apre NEAT. La strada piccola va dal letto al traguardo: via treno, ponte, tempio e stelle, restano le orme,
+  Slo e tre tacche sui quarti, anche nella schermata di blocco. L'ultima schermata del primo avvio ha due frasi: quanto è l'obiettivo di oggi, o che è già raggiunto.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

@@ -451,11 +451,7 @@ struct HomeView: View {
     }
 
     private func summary(_ p: Plan) -> String {
-        let stops = store.road.stops, taken = stops.filter { p.steps >= $0.steps }.count
-        let words = ["nessuna", "una", "due", "tre"]
-        return "\(LocalFormat.integer(p.steps)) \(HomeTexts.word(p.steps)) su \(LocalFormat.integer(p.goal)), "
-            + (p.isDone ? "obiettivo raggiunto" : "\(p.minutes) \(p.minutes == 1 ? "minuto" : "minuti") alla bandierina")
-            + ", \(words[min(3, taken)]) \(taken == 1 ? "tappa" : "tappe") su \(words[min(3, stops.count)])"
+        "\(LocalFormat.integer(p.steps)) \(HomeTexts.word(p.steps)) su \(LocalFormat.integer(p.goal)), \(HomeTexts.spoken(p))"
     }
 }
 

@@ -7,17 +7,17 @@ public enum Address: String, Sendable, CaseIterable {
     public static func saved(_ raw: String?) -> Address { raw.flatMap(Address.init(rawValue:)) ?? .neutral }
 }
 
-/// One stop between the house and the flag.
+/// One stop between the bed and the flag.
 public struct RoadStop: Sendable, Equatable {
     /// 0, 1, 2: a quarter, half, three quarters.
     public let index: Int
-    /// Position on the road, 0 (house) … 1 (flag).
+    /// Position on the road, 0 (bed) … 1 (flag).
     public let fraction: Double
     /// Steps needed to get there.
     public let steps: Int
 }
 
-/// The road of the day (T-039, D-064): from the house to the flag (the goal), with three stops, whatever the goal: a quarter, half
+/// The road of the day (T-039, D-064): from the bed to the flag (the goal), with three stops, whatever the goal: a quarter, half
 /// and three quarters. Nobody names the places: one says how much is done.
 public struct Road: Sendable, Equatable {
     public let goal: Int
@@ -37,14 +37,6 @@ public struct Road: Sendable, Equatable {
     public func reached(steps: Int) -> [RoadStop] { stops.filter { steps >= $0.steps } }
     /// The next stop; nil on the last stretch (then the flag is next) or when done.
     public func next(steps: Int) -> RoadStop? { stops.first { steps < $0.steps } }
-
-    /// How far one already is, for who meets Slo in the middle of a day (last screen of the first launch).
-    public enum Along: Sendable, Equatable { case beforeFirst(RoadStop), between(next: RoadStop), lastStretch, flag }
-    public func along(steps: Int) -> Along {
-        if isDone(steps: steps) { return .flag }
-        guard let next = next(steps: steps) else { return .lastStretch }
-        return next.index == 0 ? .beforeFirst(next) : .between(next: next)
-    }
 
     /// `percent` of the road is done.
     func has(_ percent: Int, steps: Int) -> Bool { steps * 100 >= goal * percent }

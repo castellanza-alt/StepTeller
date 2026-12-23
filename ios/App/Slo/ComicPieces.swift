@@ -318,7 +318,7 @@ struct PartyTitle: Equatable {
     /// Increase Contrast: no dots.
     var halftone = true
 
-    static func goal(halftone: Bool) -> PartyTitle { PartyTitle(["Bandierina", "presa!"], y: 166, halftone: halftone) }
+    static func goal(halftone: Bool) -> PartyTitle { PartyTitle(["Obiettivo", "raggiunto!"], y: 166, halftone: halftone) }
     init(_ lines: [String], y: CGFloat, size: CGFloat = 74, halftone: Bool) {
         self.lines = lines.map { $0.uppercased() }
         self.y = lines.count > 1 ? y : 205

@@ -169,13 +169,13 @@ public enum SloVoice {
             return ["Io dormo qui. Domani strada nuova.", t("Buonanotte, {nome}. A domani.")]
         case .done:
             let taken = switch address {
-            case .feminine: "*Bandierina presa!* Sei stata brava, {nome}."
-            case .masculine: "*Bandierina presa!* Sei stato bravo, {nome}."
-            case .neutral: "*Bandierina presa!* Che giornata, {nome}."
+            case .feminine: "*Obiettivo raggiunto!* Sei stata brava, {nome}."
+            case .masculine: "*Obiettivo raggiunto!* Sei stato bravo, {nome}."
+            case .neutral: "*Obiettivo raggiunto!* Che giornata, {nome}."
             }
             return [t(taken), gift]
         case .beyond:
-            return ["\(red(d.steps - d.goal)) passi in più della bandierina. Io ti seguo!"]
+            return ["\(red(d.steps - d.goal)) passi oltre l'obiettivo. Io ti seguo!"]
         case .riskWithJolly:
             return ["Se stasera ci fermiamo qui, un Jolly tiene viva la serie."]
         case .riskWithoutJolly:
@@ -187,7 +187,7 @@ public enum SloVoice {
 
     /// First line of the «Jolly used» card. Who opens NEAT after some days hears the true day, not «Ieri».
     public static func jollyUsed(day: String, streak: Int, now: Date, calendar: Calendar) -> String {
-        "\(when(day, now: now, calendar: calendar)) la bandierina era lontana, ma la serie di *\(days(streak))* è salva."
+        "\(when(day, now: now, calendar: calendar)) l'obiettivo era lontano, ma la serie di *\(days(streak))* è salva."
     }
 
     /// `day` is a `DayKey`: «Ieri», «Domenica», or with the date from a week ago on: «Domenica 13 dicembre».
@@ -206,11 +206,11 @@ public enum SloVoice {
     /// A day tapped in the History. `status`: nil without data for that day.
     public static func historyDay(name day: String, steps n: Int?, goal: Int, status: DayStatus?, isToday: Bool) -> SloLine {
         let text: String
-        if isToday, let n, n >= goal { text = "Oggi bandierina presa: \(red(n)) \(steps(n))." }
+        if isToday, let n, n >= goal { text = "Oggi obiettivo raggiunto: \(red(n)) \(steps(n))." }
         else if isToday { text = "Oggi siamo a \(red(n ?? 0)). La strada è ancora aperta." }
         else if let n, let status {
             switch status {
-            case .reached: text = "\(day): \(red(n)) \(steps(n)). Bandierina presa!"
+            case .reached: text = "\(day): \(red(n)) \(steps(n)). Obiettivo raggiunto!"
             case .saved: text = "\(day): \(red(n)) \(steps(n)). Ci ha pensato un Jolly."
             case .missed, .inProgress:
                 text = "\(day): \(red(n)) \(steps(n))" + (Road(goal: goal).whereEnded(steps: n).map { ", \($0)." } ?? ".")
@@ -231,6 +231,12 @@ public enum SloVoice {
         case .neutral: "Si parte, *{nome}*!"
         }
         return named(text, name)
+    }
+
+    /// Its small line: the goal and where it is, true also for who has already walked. `steps` 0 when not known yet.
+    public static func readyRoad(goal: Int, steps: Int) -> String {
+        Road(goal: goal).isDone(steps: steps) ? "L'obiettivo di oggi è già raggiunto. Ti aspetto al traguardo."
+            : "L'obiettivo di oggi è a \(ItalianFormat.integer(goal)) passi. Io sono già sulla strada."
     }
 
     /// `{nome}` with its comma goes away when the name is missing.
@@ -266,14 +272,14 @@ public enum SloVoice {
             }
             return ReminderContent(title: title, body: body)
         case .generic:
-            return ReminderContent(title: title, body: "Quanto manca alla bandierina? Vieni a vedere.")
+            return ReminderContent(title: title, body: "Quanto manca all'obiettivo? Vieni a vedere.")
         }
     }
 
     public static func event(_ e: StreakEvent, steps n: Int) -> ReminderContent {
         switch e.kind {
         case .goalReached:
-            return ReminderContent(title: "Bandierina presa!", body: "\(ItalianFormat.integer(n)) \(steps(n)). Vieni a festeggiare con me.")
+            return ReminderContent(title: "Obiettivo raggiunto!", body: "\(ItalianFormat.integer(n)) \(steps(n)). Vieni a festeggiare con me.")
         case .jollyEarned:
             return ReminderContent(title: "Un Jolly per te!", body: "\(days(e.streak)) di fila. Ora ne hai \(e.jolly).")
         case .jollyUsed:

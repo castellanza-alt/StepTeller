@@ -112,6 +112,13 @@ final class HistoryStore {
         refreshedAt = Date()
     }
 
+    /// The steps hour by hour of the last weeks, only to know the usual (T-049): nothing is kept here.
+    func readUsual(now: Date) async -> Usual? {
+        guard let provider else { return nil }
+        let hourly = await provider.hourlySteps(from: Usual.start(now: now, calendar: calendar), to: calendar.startOfDay(for: now))
+        return hourly.isEmpty ? nil : Usual(hourly: hourly, now: now, calendar: calendar)
+    }
+
     /// Today's steps already read by the app: the streak updates as soon as the goal is passed, without
     /// waiting for the history reread (slower and limited to one every 20 s).
     func updateToday(steps: Int) {

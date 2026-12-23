@@ -27,7 +27,7 @@ enum WidgetReminder {
             return
         }
         let text = SloVoice.reminder(message)
-        guard text.body != pending.content.body else { log.notice("widget: reminder already up to date"); return }
+        guard text != ReminderContent(title: pending.content.title, body: pending.content.body) else { log.notice("widget: reminder already up to date"); return }
         // same identifier and trigger: the request replaces the old one
         try? await center.add(UNNotificationRequest(identifier: id, content: SloNote.content(text), trigger: trigger))
         log.notice("widget: reminder rewritten with \(freshSteps) steps")

@@ -45,5 +45,11 @@ final class DebugHistoryProvider: HistoryProvider, @unchecked Sendable {
         }
         return out
     }
+
+    /// `-stepteller.debugSolito sera|pranzo|ufficio|irregolare`: a made-up usual; anything else («nessuno»), or without it: not known.
+    func hourlySteps(from start: Date, to end: Date) async -> [Date: Double] {
+        Self.usual?.hourly(now: end, calendar: .current) ?? [:]
+    }
+    static var usual: UsualSample? { UserDefaults.standard.string(forKey: "stepteller.debugSolito").flatMap(UsualSample.init(rawValue:)) }
 }
 #endif

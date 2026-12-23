@@ -238,7 +238,7 @@ struct PartyView: View {
                 return ["*\(SloVoice.days(j.streak))* di fila, e questo è il premio.", "Se salti un giorno, salva la serie.", have(j.jolly)]
             case .used:
                 return [SloVoice.jollyUsed(day: j.day, streak: j.streak, now: AppClock.now(), calendar: .current),
-                        j.jolly > 0 ? SloVoice.remain(j.jolly) + "." : "Erano finiti con questo: oggi si cammina insieme."]
+                        j.jolly > 0 ? SloVoice.remain(j.jolly) + "." : "Era l'ultimo: oggi tocca a noi."]
             case .gift:
                 return ["È Natale: questo Jolly te lo offro io.", "Vale come gli altri.", have(j.jolly)]
             }

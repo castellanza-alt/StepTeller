@@ -14,11 +14,11 @@ final class WordsTests: XCTestCase {
 
     func testNewPhrases() {
         func day(_ steps: Int) -> SloDay { SloDay(steps: steps, goal: 10_000, stepsPerMinute: 100, minuteOfDay: 15 * 60) }
-        XCTAssertEqual(SloVoice.lines(day(10_600), name: nil, address: .neutral), ["*600* passi oltre l'obiettivo. Io ti seguo!"])
+        XCTAssertEqual(SloVoice.lines(day(10_600), name: nil, address: .neutral), ["*600* passi in più. Ehi, aspettami!"])
         XCTAssertEqual(SloVoice.flagShout, "Obiettivo!")
         XCTAssertEqual(HomeTexts.left("38"), "38 min all'obiettivo")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 11_000, goal: 10_000, status: .reached, isToday: false).plain, "Sabato: 11.000 passi. Obiettivo raggiunto!")
-        XCTAssertEqual(SloVoice.reminder(.generic).body, "Quanto manca all'obiettivo? Vieni a vedere.")
+        XCTAssertEqual(SloVoice.reminder(.generic), ReminderContent(title: "Quanto manca all'obiettivo?", body: "Vieni a vedere."))
         XCTAssertEqual(SloVoice.event(StreakEvent(kind: .goalReached, day: "2026-12-23", streak: 3, jolly: 0), steps: 10_240),
                        ReminderContent(title: "Obiettivo raggiunto!", body: "10.240 passi. Vieni a festeggiare con me."))
     }
@@ -28,6 +28,8 @@ final class WordsTests: XCTestCase {
         XCTAssertEqual(OldVoicePlan.renewed(ReminderContent(title: "Bandierina presa!", body: "10.240 passi. Vieni a festeggiare con me.")),
                        ReminderContent(title: "Obiettivo raggiunto!", body: "10.240 passi. Vieni a festeggiare con me."))
         XCTAssertEqual(OldVoicePlan.renewed(ReminderContent(title: "Due passi insieme?", body: "Quanto manca alla bandierina? Vieni a vedere.")),
+                       SloVoice.reminder(.generic))
+        XCTAssertEqual(OldVoicePlan.renewed(ReminderContent(title: "Due passi insieme?", body: "Quanto manca all'obiettivo? Vieni a vedere.")),
                        SloVoice.reminder(.generic))
         XCTAssertNil(OldVoicePlan.renewed(SloVoice.reminder(.generic)))
     }

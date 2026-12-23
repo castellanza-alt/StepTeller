@@ -18,8 +18,8 @@ public enum ReminderMessage: Sendable, Equatable {
         case wouldBreak(streak: Int)
     }
 
-    /// Today: minutes at the chosen speed to reach the goal.
-    case precise(minutes: Int, speed: Double, goal: Int, remaining: Int, warning: Warning?)
+    /// Today: minutes at the chosen speed to reach the goal; `inTenMinutes`, the steps of ten minutes at that speed.
+    case precise(minutes: Int, speed: Double, goal: Int, remaining: Int, inTenMinutes: Int, warning: Warning?)
     /// Future days, when the steps are not known yet.
     case generic
 
@@ -47,7 +47,8 @@ public enum ReminderPlanner {
     /// the past days, not on today's count).
     public static func message(for plan: Plan, warning: ReminderMessage.Warning?) -> ReminderMessage? {
         guard !plan.isDone else { return nil }
-        return .precise(minutes: plan.minutes, speed: plan.speed, goal: plan.goal, remaining: plan.remaining, warning: warning)
+        return .precise(minutes: plan.minutes, speed: plan.speed, goal: plan.goal, remaining: plan.remaining,
+                        inTenMinutes: SloDay.inTenMinutes(stepsPerMinute: plan.cadence), warning: warning)
     }
 
     /// Streak warning for tonight, if any.

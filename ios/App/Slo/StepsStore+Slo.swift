@@ -24,9 +24,39 @@ extension StepsStore {
     func sloDay(now: Date = AppClock.now()) -> SloDay {
         let t = Calendar.current.dateComponents([.hour, .minute], from: now)
         let streak = history.streak
-        return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: (t.hour ?? 0) * 60 + (t.minute ?? 0),
+        let minute = (t.hour ?? 0) * 60 + (t.minute ?? 0)
+        return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: minute,
                       streak: streak.streak, willUseJolly: streak.todayWouldUseJolly, willBreak: streak.todayWouldBreak,
-                      hasData: !lacksData, stepsBefore: stepsBefore)
+                      hasData: !lacksData, stepsBefore: stepsBefore,
+                      standing: usual?.usual.standing(steps: steps, minuteOfDay: minute, weekend: Calendar.current.isDateInWeekend(now)))
+    }
+
+    /// With made-up steps (Debug) the usual is made up too, and never saved.
+    private var usualIsMadeUp: Bool {
+        #if DEBUG
+        defaults.object(forKey: "stepteller.debugSteps") != nil
+        #else
+        false
+        #endif
+    }
+    func savedUsual() -> UsualFile? {
+        #if DEBUG
+        if usualIsMadeUp {
+            // as if counted yesterday
+            let now = AppClock.now(), calendar = Calendar.current
+            return DebugHistoryProvider.usual.map { UsualFile(day: "", usual: Usual(hourly: $0.hourly(now: now, calendar: calendar), now: now, calendar: calendar)) }
+        }
+        #endif
+        return UsualFile.load()
+    }
+
+    /// Once a day, at the first opening. No answer from Health: the last count stays, and the next opening asks again.
+    func refreshUsual(now: Date = AppClock.now()) async {
+        let today = DayKey.of(now, calendar: .current)
+        guard usual?.day != today, let new = await history.readUsual(now: now) else { return }
+        usual = UsualFile(day: today, usual: new)
+        if !usualIsMadeUp { usual?.save() }
+        if sloLine != nil { updateSloLine() }
     }
 
     func isSloAsleep(now: Date = AppClock.now()) -> Bool {

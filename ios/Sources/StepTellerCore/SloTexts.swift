@@ -1,19 +1,26 @@
 import Foundation
 
-/// Italian words on how much of the road is done (T-042-testi.md, D-064): no names of places. All here, to change them at once.
-/// Red parts between asterisks; `{nome}`, `{n}` (steps), `{passi}` («passo», «passi»), `{min}`, `{minuti}`, `{dove}` are filled by `SloVoice`.
+/// Italian words on how much of the road is done (T-048-testi.md, D-064): no names of places. All here, to change them at once.
+/// Red parts between asterisks; `{nome}`, `{n}` (steps), `{passi}` («passo», «passi»), `{min}`, `{minuti}`, `{dove}`, `{obiettivo}` are filled by `SloVoice`.
 enum SloTexts {
     /// «a un quarto», for each stop.
     static let stopWhere = ["a un quarto", "a metà", "a tre quarti"]
-    static let stopTaken = ["*Un quarto è fatto!* Avanti così.", "*Siamo a metà!* Il più è partire.", "*Tre quarti fatti!* Manca l'ultimo tratto."]
+    static let stopTaken = ["*Un quarto è fatto!* Avanti così.", "*Siamo a metà!* L'altra metà è più corta.", "*Tre quarti fatti!* Manca l'ultimo tratto."]
 
-    static let morning = ["Buongiorno, {nome}! Siamo ancora all'inizio.", newRoad, "Mi sono appena stiracchiata. Facciamo due passi?"]
-    static let towards = ["Ancora {n} {passi} e siamo {dove}.", "Si cammina bene, oggi. Circa {min} {minuti} e siamo {dove}."]
-    static let near = ["Quasi {dove}: ancora {n} {passi}.", "Ci siamo quasi: ancora {n} {passi}."]
-    static let lastStretch = ["Ultimo tratto: {n} {passi} all'obiettivo.", "Laggiù c'è il traguardo. Circa {min} {minuti}."]
+    static let morning = ["Buongiorno, {nome}! Partiamo piano, come piace a me.", newDay]
+    /// Also after midnight.
+    static let newDay = "Oggi sono {obiettivo}. Io sono pronta."
+    /// On the road, last stretch included.
+    static let towards = ["Ancora {n} {passi} e siamo {dove}.", "Cammina ancora {min} {minuti} e siamo {dove}."]
+    static let near = ["Quasi {dove}: ancora {n} {passi}."]
     static let almostDone = ["Quasi finito! Ancora {n} {passi}."]
-    static let behind = ["C'è tempo. Cammina ancora {min} {minuti} e siamo {dove}.", "Due passi insieme? Ancora {n} e siamo {dove}."]
-    static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono."
+    /// Compared with the usual (T-049): `{solito}`, the steps of distance; `{pari}`, the minutes to walk them.
+    static let ahead = "Sei avanti: {solito} passi più del solito."
+    static let level = "Sei in linea col tuo solito."
+    static let behind = "{solito} passi meno del solito. Cammina {pari} e sei in pari."
+    static let thereIsTime = "C'è tempo. Cammina ancora {min} {minuti} e siamo {dove}."
+    static let eveningFar = "Ogni passo conta, anche stasera."
+    static let touch = ["Vado piano, ma arrivo sempre.", "Un passo tuo, un passo mio."]
 
     /// The red line before and after each stop: Slo's own phrases on the stops go with these.
     static let stopNear = ["Quasi a un quarto", "Quasi a metà", "Quasi a tre quarti"]

@@ -17,6 +17,11 @@ extension HealthKitStepsProvider: HistoryProvider {
         }
     }
 
+    func hourlySteps(from start: Date, to end: Date) async -> [Date: Double] {
+        guard isAvailable else { return [:] }
+        return await totals(stepType, unit: .count(), from: start, to: end, every: DateComponents(hour: 1))
+    }
+
     private func firstStepDate() async -> Date? {
         await withCheckedContinuation { continuation in
             let query = HKSampleQuery(sampleType: stepType, predicate: nil, limit: 1,
@@ -28,18 +33,23 @@ extension HealthKitStepsProvider: HistoryProvider {
     }
 
     private func dailyTotals(_ type: HKQuantityType, unit: HKUnit, from start: Date, to end: Date) async -> [Date: Double] {
+        let calendar = Calendar.current, days = await totals(type, unit: unit, from: start, to: end, every: DateComponents(day: 1))
+        return Dictionary(days.map { (calendar.startOfDay(for: $0.key), $0.value) }, uniquingKeysWith: { $1 })
+    }
+
+    /// By the start of each interval, only those with data.
+    private func totals(_ type: HKQuantityType, unit: HKUnit, from start: Date, to end: Date, every interval: DateComponents) async -> [Date: Double] {
         await withCheckedContinuation { continuation in
-            let calendar = Calendar.current
-            // strictStartDate: a sample counts in the day it starts in, so day totals never overlap
+            // strictStartDate: a sample counts where it starts, so the totals never overlap
             let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
             let query = HKStatisticsCollectionQuery(quantityType: type, quantitySamplePredicate: predicate,
                                                     options: .cumulativeSum, anchorDate: start,
-                                                    intervalComponents: DateComponents(day: 1))
+                                                    intervalComponents: interval)
             query.initialResultsHandler = { _, results, _ in
                 var out: [Date: Double] = [:]
                 results?.enumerateStatistics(from: start, to: end) { statistics, _ in
                     if let value = statistics.sumQuantity()?.doubleValue(for: unit) {
-                        out[calendar.startOfDay(for: statistics.startDate)] = value
+                        out[statistics.startDate] = value
                     }
                 }
                 continuation.resume(returning: out)

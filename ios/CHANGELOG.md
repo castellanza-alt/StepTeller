@@ -74,6 +74,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Inverno nella 2.0 (T-047, D-070 e D-071): nel mondo di Slo nevica, pochi fiocchi lenti di tre grandezze, dietro le case, dietro Slo e davanti a lei, mai
   sopra scritte e pulsanti; niente petali né lucciole; con «Riduci movimento» nessun fiocco. Una stagione è un pacchetto di file che si sostituisce:
   `mondo.json` dice anche che cosa scende (neve, foglie, niente). Tolte le date e la regola dei temi stagionali di prima; il Jolly in regalo non cambia.
+- Il tuo solito (T-049, D-072, D-073): Slo sa com'è di solito la giornata di chi cammina, ora per ora (ultimi 56 giorni di Salute,
+  feriali e fine settimana separati), e dice se è avanti, in linea o indietro; via la regola uguale per tutti dalle 7 alle 21. Dalle
+  20 alle 22, se manca l'obiettivo, spinge comunque. Frasi di Slo e avviso della sera nuovi (T-048-testi). Nessun permesso in più,
+  niente da vedere; i dati del solito restano sul telefono, fuori da iCloud e dai backup.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

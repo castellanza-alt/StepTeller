@@ -15,10 +15,12 @@ public struct SloLine: Sendable, Equatable {
     }
 }
 
-/// What Slo can talk about in the Home (T-039-testi).
+/// What Slo can talk about in the Home (T-048-testi).
 public enum SloSituation: String, Sendable, CaseIterable {
-    case noData, morning, towards, near, stopTaken, lastStretch, behind, eveningNear, eveningFar, night
-    case done, beyond, riskWithJolly, riskWithoutJolly
+    case noData, morning, towards, near, stopTaken, lastStretch, ahead, behind, eveningNear, eveningFar, night
+    case done, beyond
+    /// From 20 to 22 she pushes whoever has not got there (D-073): little is missing, or much; and the same with the streak at risk.
+    case push, pushFar, riskWithoutJolly, riskWithJolly
 }
 
 /// The day as Slo sees it.
@@ -35,12 +37,15 @@ public struct SloDay: Sendable, Equatable {
     public var hasData: Bool
     /// Steps at the last opening today (nil: first of the day): a stop passed since then is «just taken».
     public var stepsBefore: Int?
+    /// Compared with the person's usual at this time (`Usual`); nil: not known.
+    public var standing: Usual.Standing?
 
     public init(steps: Int, goal: Int, stepsPerMinute: Double, minuteOfDay: Int, streak: Int = 0,
-                willUseJolly: Bool = false, willBreak: Bool = false, hasData: Bool = true, stepsBefore: Int? = nil) {
+                willUseJolly: Bool = false, willBreak: Bool = false, hasData: Bool = true, stepsBefore: Int? = nil,
+                standing: Usual.Standing? = nil) {
         self.steps = steps; self.goal = goal; self.stepsPerMinute = stepsPerMinute; self.minuteOfDay = minuteOfDay
         self.streak = streak; self.willUseJolly = willUseJolly; self.willBreak = willBreak
-        self.hasData = hasData; self.stepsBefore = stepsBefore
+        self.hasData = hasData; self.stepsBefore = stepsBefore; self.standing = standing
     }
 
     public var road: Road { Road(goal: goal) }
@@ -53,6 +58,10 @@ public struct SloDay: Sendable, Equatable {
     public static let beyondSteps = 500
     /// «Little is missing» in the evening: a short walk.
     public static let eveningMinutes = 30
+    /// From 20 on: up to here «bastano»; beyond, she proposes ten minutes.
+    public static let pushMinutes = 45
+    /// Steps of ten minutes at this pace, to the hundred.
+    public static func inTenMinutes(stepsPerMinute: Double) -> Int { max(1, Int((stepsPerMinute / 10).rounded())) * 100 }
 
     /// The stop just taken: passed since the last opening, so its line is said at one opening only; without knowing the
     /// last opening, a few steps ago. Only as long as the red line says the same.
@@ -76,28 +85,31 @@ public struct SloDay: Sendable, Equatable {
         guard hasData else { return .noData }
         if steps >= goal {
             // from 20:30 with the flag taken she is in bed: only night words
-            if isNight || Self.sleeps(minuteOfDay: minuteOfDay, done: true) { return .night }
+            if Self.sleeps(minuteOfDay: minuteOfDay, done: true) { return .night }
             return steps - goal >= Self.beyondSteps ? .beyond : .done
         }
         if isNight { return .night }
-        if justTaken != nil { return .stopTaken }
         let left = goal - steps
-        if hour >= 20, streak > 0 {
-            if willUseJolly { return .riskWithJolly }
-            if willBreak { return .riskWithoutJolly }
+        if hour >= 20 {
+            let little = minutes(for: left) <= Self.pushMinutes
+            if streak > 0, little, willBreak { return .riskWithoutJolly }
+            if streak > 0, !little, willUseJolly, hour >= 21 { return .riskWithJolly }
+            return little ? .push : .pushFar
         }
+        if justTaken != nil { return .stopTaken }
         if let next = road.next(steps: steps), next.steps - steps < Self.nearSteps, road.isNear(next, steps: steps) { return .near }
         if hour >= 18 { return minutes(for: left) <= Self.eveningMinutes ? .eveningNear : .eveningFar }
         if hour < 12, steps * 100 < goal { return .morning }
         guard road.next(steps: steps) != nil else { return .lastStretch }
-        // behind: a fifth of the road less than a steady day from 7 to 21
-        let expected = Double(minuteOfDay - 7 * 60) / Double(14 * 60)
-        if hour >= 12, road.position(steps: steps) < expected - 0.2 { return .behind }
-        return .towards
+        switch standing {
+        case .ahead: return .ahead
+        case .behind: return .behind
+        case .level, nil: return .towards
+        }
     }
 }
 
-/// Slo's lines (T-039-testi.md). Italian only for now: the other languages show these too.
+/// Slo's lines (T-048-testi.md; for the other places, T-039-testi.md). Italian only for now: the other languages show these too.
 public enum SloVoice {
     /// `day`: any number that changes with the day; `avoiding`: the id said last (never twice in a row, when the
     /// situation has more than one line).
@@ -117,10 +129,7 @@ public enum SloVoice {
         pick("touch", touch, day: day, avoiding: last)
     }
 
-    static let touch = [
-        "Ehi, mi fai il solletico!", "Eccomi!", "Il guscio pesa, ma ci sono affezionata.",
-        "Vado piano, ma arrivo sempre.", "Sai che sotto il guscio ho una coda?", "Un passo tuo, un passo mio.",
-    ]
+    static let touch = SloTexts.touch + SeasonTexts.touch
 
     private static func pick(_ key: String, _ all: [String], day: Int, avoiding last: String?) -> SloLine {
         var i = ((day % all.count) + all.count) % all.count
@@ -128,58 +137,59 @@ public enum SloVoice {
         return SloLine(id: "\(key).\(i)", marked: all[i])
     }
 
-    private static let gift = "Ci siamo! Da qui in poi è tutto regalo."
-
     static func lines(_ d: SloDay, name: String?, address: Address) -> [String] {
         let next = d.road.next(steps: d.steps)
         let toNext = (next?.steps ?? d.goal) - d.steps
         let left = max(0, d.goal - d.steps)
-        let n = red(toNext), g = red(left)
         let min = d.minutes(for: toNext), minLeft = d.minutes(for: left)
-        func t(_ s: String) -> String { named(s, name) }
+        let away = switch d.standing { case .ahead(let n), .behind(let n): n; case .level, nil: 0 }
+        let place = next.map { SloTexts.stopWhere[$0.index] } ?? "all'obiettivo"
         /// The lines of `SloTexts` with the numbers of the next stop, or of the flag on the last stretch.
         func fill(_ all: [String]) -> [String] {
-            let place = next.map { SloTexts.stopWhere[$0.index] } ?? ""
-            let values = ["{passi}": steps(toNext), "{minuti}": minutes(min), "{min}": red(min), "{n}": n, "{dove}": place]
-            return all.map { line in values.reduce(t(line)) { $0.replacingOccurrences(of: $1.key, with: $1.value) } }
+            let toUsual = d.minutes(for: away)
+            let values = ["{passi}": steps(toNext), "{minuti}": minutes(min), "{min}": red(min), "{n}": red(toNext), "{dove}": place,
+                          "{obiettivo}": "\(red(d.goal)) \(steps(d.goal))", "{solito}": red(away), "{pari}": "\(red(toUsual)) \(minutes(toUsual))"]
+            return all.map { line in values.reduce(named(line, name)) { $0.replacingOccurrences(of: $1.key, with: $1.value) } }
         }
+        /// In the evening the usual takes turns with the line of the hour.
+        func evening(_ line: String) -> [String] {
+            switch d.standing {
+            case .ahead: [line] + fill([SloTexts.ahead])
+            case .behind: [line] + fill([SloTexts.behind])
+            case .level, nil: [line]
+            }
+        }
+        let push = "Dai, ti \(missing(left)) \(red(left)) \(steps(left)), \(enough(minLeft)) \(red(minLeft)) \(minutes(minLeft))."
+        let ten = "Dai, anche *10* minuti contano: sono \(red(SloDay.inTenMinutes(stepsPerMinute: d.stepsPerMinute))) passi in più."
         switch d.situation {
         case .noData:
             return ["Non riesco a vedere i tuoi passi."]
         case .morning: return fill(SloTexts.morning)
-        case .towards: return fill(SloTexts.towards)
+        case .towards: return fill(SloTexts.towards + (d.standing == .level ? [SloTexts.level] : []))
         case .near: return fill(SloTexts.near)
         case .stopTaken: return [SloTexts.stopTaken[d.justTaken?.index ?? 0]]
-        case .lastStretch: return fill(d.road.has(90, steps: d.steps) ? SloTexts.almostDone : SloTexts.lastStretch)
-        case .behind: return fill(SloTexts.behind)
-        case .eveningNear:
-            let calm = "\(missing(left).capitalized) \(g) \(steps(left)): li facciamo con calma?"
-            if d.minuteOfDay >= 20 * 60 { return [calm] }           // dinner is over
-            return [calm, "Un giretto prima di cena? \(minLeft == 1 ? "Basta" : "Bastano") \(red(minLeft)) \(minutes(minLeft))."]
-        case .eveningFar:
-            let here = switch address {
-            case .feminine: "Oggi siamo arrivate fin qui, e va bene così."
-            case .masculine: "Oggi siamo arrivati fin qui, e va bene così."
-            case .neutral: "Oggi la strada finisce qui, e va bene così."
-            }
-            return [here, "Io mi siedo un po'. Se ti va, facciamo ancora due passi."]
+        case .lastStretch: return fill(d.road.has(90, steps: d.steps) ? SloTexts.almostDone : SloTexts.towards)
+        case .ahead: return fill([SloTexts.ahead])
+        case .behind: return fill([SloTexts.behind, SloTexts.thereIsTime])
+        case .eveningNear: return evening("Un giro di \(red(minLeft)) \(minutes(minLeft)) e per oggi abbiamo finito.")
+        case .eveningFar: return evening(SloTexts.eveningFar)
+        case .push: return [push]
+        case .pushFar: return [ten]
+        case .riskWithoutJolly: return [push, "Ancora \(red(left)) \(steps(left)) e la serie arriva a \(red(d.streak + 1)) giorni."]
+        case .riskWithJolly: return [ten, "Se ti fermi qui, un Jolly salva la serie."]
         case .night:
             // after midnight the new day has begun: nothing about tomorrow
-            if d.minuteOfDay < 12 * 60 { return [d.steps >= d.goal ? gift : SloTexts.newRoad] }
-            return ["Io dormo qui. Domani strada nuova.", t("Buonanotte, {nome}. A domani.")]
+            if d.minuteOfDay < 12 * 60 { return fill([SloTexts.newDay]) }
+            return [named("Buonanotte, {nome}. A domani.", name)] + (d.steps < d.goal ? ["Oggi va così. Domani si riparte."] : [])
         case .done:
             let taken = switch address {
-            case .feminine: "*Obiettivo raggiunto!* Sei stata brava, {nome}."
-            case .masculine: "*Obiettivo raggiunto!* Sei stato bravo, {nome}."
-            case .neutral: "*Obiettivo raggiunto!* Che giornata, {nome}."
+            case .feminine: "*Obiettivo raggiunto!* Brava, {nome}."
+            case .masculine: "*Obiettivo raggiunto!* Bravo, {nome}."
+            case .neutral: "*Obiettivo raggiunto!* Ottimo, {nome}."
             }
-            return [t(taken), gift]
+            return [named(taken, name)]
         case .beyond:
-            return ["\(red(d.steps - d.goal)) passi oltre l'obiettivo. Io ti seguo!"]
-        case .riskWithJolly:
-            return ["Se stasera ci fermiamo qui, un Jolly tiene viva la serie."]
-        case .riskWithoutJolly:
-            return ["Ancora \(g) \(steps(left)) e la serie arriva a \(red(d.streak + 1)) giorni."]
+            return ["\(red(d.steps - d.goal)) passi in più. Ehi, aspettami!"]
         }
     }
 
@@ -207,7 +217,7 @@ public enum SloVoice {
     public static func historyDay(name day: String, steps n: Int?, goal: Int, status: DayStatus?, isToday: Bool) -> SloLine {
         let text: String
         if isToday, let n, n >= goal { text = "Oggi obiettivo raggiunto: \(red(n)) \(steps(n))." }
-        else if isToday { text = "Oggi siamo a \(red(n ?? 0)). La strada è ancora aperta." }
+        else if isToday { text = "Oggi siamo a \(red(n ?? 0)) \(steps(n ?? 0)), per ora." }
         else if let n, let status {
             switch status {
             case .reached: text = "\(day): \(red(n)) \(steps(n)). Obiettivo raggiunto!"
@@ -259,20 +269,20 @@ public enum SloVoice {
     // MARK: notifications (sender NEAT)
 
     public static func reminder(_ message: ReminderMessage) -> ReminderContent {
-        let title = "Due passi insieme?"
         switch message {
-        case let .precise(minutes, _, _, remaining, warning):
-            var body = "\(missing(remaining).capitalized) \(ItalianFormat.integer(remaining)) \(steps(remaining)): "
-                + "circa \(minutes) \(Self.minutes(minutes)). Io ti aspetto."
+        case let .precise(minutes, _, _, remaining, inTenMinutes, warning):
+            // the same words as in the Home from 20 to 22 (D-073)
+            let little = minutes <= SloDay.pushMinutes
+            var body = little ? "\(enough(minutes).capitalized) \(minutes) \(Self.minutes(minutes))."
+                : "Anche 10 minuti contano: sono \(ItalianFormat.integer(inTenMinutes)) passi in più."
             switch warning {
-            case let .wouldUseJolly(left)?: body += " Se oggi riposi, ci pensa un Jolly: ne hai \(left + 1)."
-            case let .wouldBreak(streak)?:
-                body += " Con \(ItalianFormat.integer(remaining)) \(steps(remaining)) la serie di \(days(streak)) continua."
-            case nil: break
+            case .wouldUseJolly?: body += " Se ti fermi qui, un Jolly salva la serie."
+            case let .wouldBreak(streak)? where little: body += " Così la serie di \(days(streak)) continua."
+            case .wouldBreak?, nil: break
             }
-            return ReminderContent(title: title, body: body)
+            return ReminderContent(title: "Dai, ti \(missing(remaining)) \(ItalianFormat.integer(remaining)) \(steps(remaining))", body: body)
         case .generic:
-            return ReminderContent(title: title, body: "Quanto manca all'obiettivo? Vieni a vedere.")
+            return ReminderContent(title: "Quanto manca all'obiettivo?", body: "Vieni a vedere.")
         }
     }
 
@@ -297,4 +307,5 @@ public enum SloVoice {
     static func steps(_ n: Int) -> String { n == 1 ? "passo" : "passi" }
     static func minutes(_ n: Int) -> String { n == 1 ? "minuto" : "minuti" }
     static func missing(_ n: Int) -> String { n == 1 ? "manca" : "mancano" }
+    static func enough(_ minutes: Int) -> String { minutes == 1 ? "basta" : "bastano" }
 }

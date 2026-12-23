@@ -13,10 +13,14 @@ struct RootView: View {
     @State private var page: AppPage?
     /// Day (yyyy-MM-dd) of the last «Goal reached» celebration: one per day.
     @AppStorage("stepteller.celebratedDay") private var celebratedDay = ""
-    @State private var goalParty: PartyItem?
-    @State private var goalPartyDay = Date.distantPast
-    /// 0.3 s between one celebration and the next (T-005 §1.1).
-    @State private var popupPause = false
+    /// The celebration going on, its clock, and the day it is of.
+    @State private var onStage: PartyItem?
+    @State private var show = PartyShow()
+    @State private var stageDay = Date.distantPast
+    /// One is due and waits for Slo to stop.
+    @State private var partyComing = false
+    /// Slo is at the flag and the reading of the Jolly days is not over: her shout waits for it.
+    @State private var flagWaits = false
     /// Last launch (or return to the foreground): the celebration waits for a history reread since then,
     /// otherwise the streak would show today only («1 day in a row»).
     @State private var activeSince = Date()
@@ -31,10 +35,6 @@ struct RootView: View {
     @State private var remote = WorldRemote()
     /// The launch screen's blue, until the first frame is drawn: then it fades.
     @State private var launching = true
-    /// The goal celebration waits for Slo to get to the flag.
-    @State private var partyComing = false
-    /// The card of the Jolly earned today that may show: Slo is at the flag that earned it.
-    @State private var earnedCard: String?
     /// The blue is gone: Slo may go.
     @State private var launched = false
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
@@ -77,14 +77,8 @@ struct RootView: View {
     private var showsIntro: Bool { introPath != nil }
     private var themeMode: ThemeMode { ThemeMode(rawValue: themeModeRaw) ?? .system }
 
-    /// Celebration on screen: Jolly gift, used, earned, then the goal; only when it can be seen.
-    private var party: PartyItem? {
-        guard page == nil, !showsIntro else { return nil }
-        if let goalParty { return goalParty }
-        guard let item = store.popups.first, scenePhase == .active, !popupPause else { return nil }
-        if isEarnedToday(item), earnedCard != item.id { return nil }
-        return .jolly(item)
-    }
+    /// Celebration on screen, only where it can be seen.
+    private var party: PartyItem? { page == nil && !showsIntro ? onStage : nil }
 
     var body: some View {
         TimelineView(.everyMinute) { _ in
@@ -96,12 +90,11 @@ struct RootView: View {
                     IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
-                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, remote: remote,
+                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
                              onHistory: { show(.history) }, onSettings: { show(.settings) })
                         .accessibilityHidden(page != nil || party != nil)
                     if let party {
-                        PartyView(item: party, onClose: closeParty).id(party.id).transition(.opacity).zIndex(1)
-                            .onAppear { cheer(party) }
+                        PartyView(item: party, show: show, onClose: closeParty).id(party.id).transition(.opacity).zIndex(1)
                     }
                     if let page {
                         Group {
@@ -138,18 +131,10 @@ struct RootView: View {
             try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled { await store.retireOldVoice() }
         }
-        .onAppear { celebrateIfNeeded() }
-        .task(id: earnedWait) {
-            earnedCard = nil
-            guard let id = earnedWait else { return }
-            // the walk starts with the steps that earned it, and her shout comes first
-            try? await Task.sleep(for: .seconds(0.5))
-            let walks = remote.isWalking
-            while remote.isWalking, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.2)) }
-            if walks { try? await Task.sleep(for: .seconds(1.2)) }
-            guard !Task.isCancelled else { return }
-            withAnimation(.easeInOut(duration: 0.3)) { earnedCard = id }
-        }
+        .onAppear { callParty() }
+        .onChange(of: store.popups.first) { _, _ in callParty() }
+        .onChange(of: store.walkedSteps) { _, _ in callParty() }
+        .onChange(of: show.now) { _, _ in markSeen() }
         .task {
             await FirstFrame.drawn()
             withAnimation(.easeOut(duration: 0.4)) { launching = false }
@@ -166,16 +151,19 @@ struct RootView: View {
                 activeSince = Date()
                 store.dropYesterday()
                 // a card left open yesterday is not today's
-                if goalParty != nil, !Calendar.current.isDateInToday(goalPartyDay) { goalParty = nil }
-                celebrateIfNeeded()
-            }
+                if onStage?.isGoal == true, !Calendar.current.isDateInToday(stageDay) { show.stop(); onStage = nil }
+                markSeen()
+                callParty()
+            } else if phase == .background, onStage != nil { show.finish() }
         }
-        .onChange(of: store.plan.isDone) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.lastUpdate) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.history.refreshedAt) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.eventsCheckedAt) { _, _ in celebrateIfNeeded() }
+        .onChange(of: store.plan.isDone) { _, _ in callParty() }
+        .onChange(of: store.lastUpdate) { _, _ in callParty() }
+        .onChange(of: store.history.refreshedAt) { _, _ in callParty() }
+        .onChange(of: store.eventsCheckedAt) { _, _ in callParty() }
         .onChange(of: store.homeRequests) { _, _ in show(nil) }      // a notification was tapped
-        .onChange(of: page) { _, now in if now == nil { celebrateIfNeeded() } }
+        .onChange(of: page) { _, now in
+            if now == nil { markSeen(); callParty() } else if onStage != nil { show.finish() }
+        }
     }
 
     /// The phone's own appearance: the app's window follows Slo's light instead.
@@ -221,85 +209,123 @@ struct RootView: View {
     }
 }
 
+// MARK: celebrations
+
 extension RootView {
-    private func isEarnedToday(_ item: JollyPopupItem) -> Bool { item.kind == .earned && item.day == DayKey.of(Date(), calendar: .current) }
-    /// The Jolly earned today, first in the queue with nothing over the Home: its card would tell the ending of the walk.
-    private var earnedWait: String? {
-        guard let item = store.popups.first, isEarnedToday(item), page == nil, !showsIntro, scenePhase == .active else { return nil }
-        return item.id
-    }
-
-    private func cheer(_ item: PartyItem) {
-        Task {
-            try? await Task.sleep(for: .seconds(0.45))
-            if case .jolly(let j) = item, j.kind == .used { remote.gesture(.waves) } else { remote.gesture(.cheers) }
-        }
-    }
-
-    /// The card on screen closed: 0.3 s, then the next one or, after the last, the goal celebration if it is due.
-    private func closeParty() {
-        if goalParty != nil {
-            withAnimation(.easeInOut(duration: 0.3)) { goalParty = nil }
-            return
-        }
-        withAnimation(.easeInOut(duration: 0.3)) { store.dismissPopup(); popupPause = true }
-        Task {
-            try? await Task.sleep(for: .seconds(0.3))
-            withAnimation(.easeInOut(duration: 0.3)) { popupPause = false }
-            // the reading that queued the pop-ups is the one the celebration waited for: no timing checks again
-            celebrateIfNeeded(afterPopups: store.popups.isEmpty)
-        }
-    }
-
-    /// The goal is taken, not celebrated yet, and nothing is in the way.
-    private var partyDue: Bool {
-        // only with a read of today: on wake-up the number may still be yesterday's
+    /// The next celebration that may show now: Jolly days used, gift, earned before today; then the flag; last the Jolly earned
+    /// with it, whose card would tell the ending. `queued`: the reading that queued the cards is the one the flag waits for.
+    private func nextParty(queued: Bool = false) -> PartyItem? {
         // live state, not `scenePhase`: this also runs from tasks started earlier
-        guard UIApplication.shared.applicationState == .active, goalParty == nil, page == nil, !showsIntro,
-              store.goal > 0, store.plan.isDone, store.origin == .health,
-              let read = store.lastUpdate, Calendar.current.isDateInToday(read)
-        else { return false }
-        return store.popups.isEmpty && !popupPause && celebratedDay != Self.dayName(Date())
+        guard UIApplication.shared.applicationState == .active, page == nil, !showsIntro else { return nil }
+        let card = store.popups.first, lastly = card.map(isEarnedToday) ?? false
+        if let card, !lastly { return .jolly(card) }
+        if goalDue(queued: queued) { return .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak) }
+        guard let card, celebratedDay == Self.dayName(Date()) || !store.plan.isDone else { return nil }
+        return .jolly(card)
     }
+    private func isEarnedToday(_ item: JollyPopupItem) -> Bool { item.kind == .earned && item.day == DayKey.of(Date(), calendar: .current) }
+
+    /// The goal is taken and not celebrated yet (only with Health steps), and Slo is at the flag.
+    private var goalTaken: Bool {
+        // only with a read of today: on wake-up the number may still be yesterday's
+        guard store.goal > 0, store.plan.isDone, store.walkedSteps >= store.goal, store.origin == .health,
+              let read = store.lastUpdate, Calendar.current.isDateInToday(read), celebratedDay != Self.dayName(Date())
+        else { return false }
+        return true
+    }
+    private func goalDue(queued: Bool) -> Bool {
+        guard goalTaken, let read = store.lastUpdate else { return false }
+        if queued { return true }
+        // a history reread since the app came up, and the Jolly events of this reading checked
+        guard store.history.eventsReady, let history = store.history.refreshedAt, history >= activeSince,
+              let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
+        else { return false }
+        return true
+    }
+
     private static func dayName(_ date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
-    /// Celebration at the first launch after reaching the day's goal (only with Health steps).
-    private func celebrateIfNeeded(afterPopups: Bool = false) {
-        let item = PartyItem.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)
+    /// Something changed: if a celebration is due, it comes when Slo has stopped.
+    private func callParty() {
         #if DEBUG
-        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, goalParty == nil, store.steps > 0, page == nil {
-            goalParty = item
-            goalPartyDay = Date()
+        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, onStage == nil, store.steps > 0, page == nil {
+            raise(.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak))
             return
         }
         #endif
-        guard partyDue, !partyComing, let read = store.lastUpdate else { return }
-        if !afterPopups {
-            // a history reread since the app came up, and the Jolly pop-ups of this reading come first
-            guard store.history.eventsReady, let history = store.history.refreshedAt, history >= activeSince,
-                  let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
-            else { return }
-        }
-        // Slo first gets to the flag
+        guard onStage == nil, !partyComing, !flagWaits, nextParty() != nil else { return }
         partyComing = true
         Task {
-            try? await Task.sleep(for: .seconds(still ? 0.3 : 1.2))
-            let walks = remote.isWalking
-            while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
-            // time for her shout
-            if walks { try? await Task.sleep(for: .seconds(1.2)) }
-            partyComing = false
-            // meanwhile the app may have left, a page or a Jolly card come up: still due, and what ends them asks again
-            guard partyDue else { return }
-            // told only now: with the app closed while she walks, it comes at the next opening
-            celebratedDay = Self.dayName(Date())
-            goalPartyDay = Date()
-            withAnimation(.easeOut(duration: 0.25)) {
-                goalParty = .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)
+            // the walk starts with the steps, and at launch after the blue
+            try? await Task.sleep(for: .seconds(still ? 0.3 : 0.6))
+            while !launched { try? await Task.sleep(for: .seconds(0.1)) }
+            while remote.isWalking {
+                while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
+                // time for what she does when she arrives
+                try? await Task.sleep(for: .seconds(1.2))
             }
+            partyComing = false
+            // meanwhile the app may have left, or a page come up: still due, and what ends them asks again
+            guard onStage == nil, !flagWaits, let item = nextParty() else { return }
+            raise(item)
+        }
+    }
+
+    /// Slo takes the flag now: her shout opens the celebration.
+    private func takeFlag() -> Bool {
+        guard onStage == nil, !flagWaits, goalTaken else { return false }
+        let away = remote.isAway
+        if !away, let item = nextParty() { raise(item, shouts: item.isGoal); return true }
+        // the view comes back to her first; the streak and the Jolly days of this reading take a moment
+        if away { remote.back() }
+        flagWaits = true
+        Task {
+            if away { try? await Task.sleep(for: .seconds(0.75)) }
+            for _ in 0..<30 {
+                if let item = nextParty() {
+                    flagWaits = false
+                    if onStage == nil { raise(item, shouts: item.isGoal) }
+                    return
+                }
+                guard page == nil, UIApplication.shared.applicationState == .active else { break }
+                try? await Task.sleep(for: .seconds(0.1))
+            }
+            withAnimation(.easeInOut(duration: 0.2)) { flagWaits = false }
+            callParty()
+        }
+        return true
+    }
+
+    private func raise(_ item: PartyItem, shouts: Bool = false, after previous: PartyItem? = nil) {
+        stageDay = Date()
+        withAnimation(.easeInOut(duration: previous == nil && !still ? 0.45 : 0.3)) {
+            onStage = item
+            show.begin(item, shouts: shouts, after: previous, still: still, remote: remote)
+        }
+        markSeen()
+    }
+
+    /// Told only when its button is there: with the app closed before, it comes at the next opening.
+    private func markSeen() {
+        guard let party, show.past(show.score.button), UIApplication.shared.applicationState == .active else { return }
+        switch party {
+        case .goal: celebratedDay = Self.dayName(stageDay)
+        case .jolly(let card): store.sawPopup(card)
+        }
+    }
+
+    /// The celebration on screen was closed: straight to the next one, or back to the Home.
+    private func closeParty() {
+        guard let old = onStage else { return }
+        if case .jolly = old { store.dismissPopup() }
+        if let next = nextParty(queued: !old.isGoal) {
+            raise(next, after: old)
+        } else {
+            show.stop()
+            withAnimation(.easeInOut(duration: still ? 0.3 : 0.35)) { onStage = nil }
         }
     }
 }

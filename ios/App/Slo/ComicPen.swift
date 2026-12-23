@@ -144,11 +144,11 @@ extension CGContext {
         restoreGState()
     }
 
-    /// The halftone of comics: dots that grow downwards, from `top` for `height`.
-    func dots(_ path: CGPath, _ color: Color, top: CGFloat, height: CGFloat, step: CGFloat = 4.6, strength: CGFloat = 0.5) {
+    /// The halftone of comics: dots that grow downwards, from `top` for `height`; then, for `more`, as large as they got.
+    func dots(_ path: CGPath, _ color: Color, top: CGFloat, height: CGFloat, step: CGFloat = 4.6, strength: CGFloat = 0.5, more: CGFloat = 0) {
         let r = path.boundingBoxOfPath, rows = Int(height / step * 2) + 2, all = CGMutablePath()
-        for row in 0..<rows {
-            let t = CGFloat(row) / CGFloat(rows), d = step * strength * pow(max(0, (t - 0.38) / 0.62), 0.8), y = top + CGFloat(row) * step / 2
+        for row in 0..<rows + Int(more / step * 2) {
+            let t = min(1, CGFloat(row) / CGFloat(rows)), d = step * strength * pow(max(0, (t - 0.38) / 0.62), 0.8), y = top + CGFloat(row) * step / 2
             guard d > 0.15, y + d > r.minY, y - d < r.maxY else { continue }
             var x = (r.minX / step).rounded(.down) * step + (row % 2 == 1 ? step / 2 : 0)
             while x - d < r.maxX { all.addEllipse(in: CGRect(x: x - d, y: y - d, width: 2 * d, height: 2 * d)); x += step }

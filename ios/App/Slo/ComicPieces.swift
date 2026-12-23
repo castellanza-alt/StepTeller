@@ -116,13 +116,13 @@ extension CGContext {
     }
 
     /// The meadow under the road, with its white edge: slanted, or straight and higher (`top`).
-    func meadow(_ light: SloLight, top: CGFloat?, drop: CGFloat, dots halftone: Bool, bottom: CGFloat) {
-        let c = Comic.meadow(light), left = top ?? 669 + drop, right = top ?? 641 + drop
+    func meadow(_ light: SloLight, top: CGFloat?, dots halftone: Bool, bottom: CGFloat) {
+        let c = Comic.meadow(light), left = top ?? 669, right = top ?? 641
         ink(.polygon([CGPoint(x: -5, y: left + 4), CGPoint(x: 398, y: right + 4), CGPoint(x: 398, y: bottom), CGPoint(x: -5, y: bottom)]), c.near)
         let hill = CGPath.drawing("M-5,756 Q48,727 100,734 Q145,739 190,746 Q262,755 325,722 Q362,709 398,716 V\(bottom) H-5 Z")
         ink(hill, c.far)
-        if halftone { dots(hill, c.dots, top: 716, height: 130, step: 6, strength: 0.3) }
-        for (x, y) in [(250, 694), (285, 710), (18, 746), (374, 684), (226, 724)] as [(CGFloat, CGFloat)] where drop == 0 {
+        if halftone { dots(hill, c.dots, top: 716, height: 130, step: 6, strength: 0.3, more: 100) }
+        for (x, y) in [(250, 694), (285, 710), (18, 746), (374, 684), (226, 724)] as [(CGFloat, CGFloat)] {
             let grass = CGPath.drawing("M\(x),\(y) L\(x - 3),\(y - 7) M\(x + 2),\(y) V\(y - 9) M\(x + 4),\(y) L\(x + 8),\(y - 7)")
             ink(grass, nil, 1.8, c.dots.opacity(0.75))
         }
@@ -175,18 +175,8 @@ extension CGContext {
 
     /// The pointed bubble, for a shout only.
     func shout(_ text: String, dots halftone: Bool) {
-        var random = SeededRandom(seed: 5)
-        let cx: CGFloat = 128, cy: CGFloat = 386, n = 26, tip = CGPoint(x: 124, y: 438)
-        var points = (0..<n).map { i in
-            let a = CGFloat(i) * 2 * .pi / CGFloat(n) + 0.06, r: CGFloat = i % 2 == 1 ? 1 : 1.24 + 0.16 * .random(in: 0...1, using: &random)
-            return CGPoint(x: cx + 89 * r * cos(a), y: cy + 31 * r * sin(a))
-        }
-        if let near = stride(from: 0, to: n, by: 2).min(by: { hypot(points[$0].x - tip.x, points[$0].y - tip.y) < hypot(points[$1].x - tip.x, points[$1].y - tip.y) }) { points[near] = tip }
-        let path = CGPath.polygon(points)
-        placed(3, 5) { ink(path, Comic.ink, 3) }
-        ink(path, Comic.paper)
-        if halftone { dots(path, Comic.bubbleDots, top: 334, height: 90, step: 5, strength: 0.35) }
-        ink(path, nil, 3)
+        let cx: CGFloat = 128, cy: CGFloat = 386
+        cloud(CGPoint(x: cx, y: cy), CGSize(width: 89, height: 31), tip: CGPoint(x: 124, y: 438), dots: halftone)
         placed(cx, cy + 10, turn: -4, scale: min(1, 150 / ComicType.width(text, 27))) { letters(text, 0, 0, 27, Comic.redLow, anchor: .middle) }
     }
 }
@@ -262,5 +252,119 @@ struct ButtonPlate: Equatable {
             cg.letters(line, w / 2, first + step * CGFloat(i), fit.size, red ? Comic.white : look == .off ? Comic.buttonOffText : Comic.ink,
                        edge: red && !large ? 6.5 : 0, anchor: .middle, rounded: large)
         }
+    }
+}
+
+// MARK: celebrations (T-041 M4-2), in the Designer's measures
+
+/// The title of a celebration: one or two lines, gold then white, slanted together around the first baseline.
+struct PartyTitle: Equatable {
+    let lines: [String]
+    var y: CGFloat = 166
+    var size: CGFloat = 74
+    /// Increase Contrast: no dots.
+    var halftone = true
+
+    static func goal(halftone: Bool) -> PartyTitle { PartyTitle(["Bandierina", "presa!"], y: 166, halftone: halftone) }
+    init(_ lines: [String], y: CGFloat, size: CGFloat = 74, halftone: Bool) {
+        self.lines = lines.map { $0.uppercased() }
+        self.y = lines.count > 1 ? y : 205
+        self.size = size
+        self.halftone = halftone
+    }
+
+    /// Where a line stands, from the first baseline.
+    func place(_ i: Int) -> (x: CGFloat, drop: CGFloat, size: CGFloat, width: CGFloat) {
+        let c = min(size, size * 350 / max(1, ComicType.width(lines[i], size))), w = ComicType.width(lines[i], c)
+        return ((393 - w) / 2 - 4 + (lines.count > 1 ? CGFloat(i) * 10 - 5 : 0), CGFloat(i) * size * 1.06, c, w)
+    }
+    /// The middle of a line, for its fall.
+    func middle(_ i: Int) -> CGPoint { CGPoint(x: 196, y: y + place(i).drop - size * 0.4) }
+
+    func draw(_ i: Int, _ cg: CGContext) {
+        let p = place(i)
+        cg.placed(196, y, turn: -4, slant: -5) {
+            cg.letters(lines[i], p.x - 196 + 3, p.drop + 6, p.size, Comic.ink, edge: 15)
+            let path = cg.letters(lines[i], p.x - 196, p.drop, p.size, edge: 13)
+            if i == 0 { cg.gradient(path, Comic.goldTop, Comic.goldLow) }
+            guard halftone else { return }
+            if i == 0 { cg.dots(path, Comic.goldDots, top: p.drop - size * 0.95, height: size, strength: 0.42) }
+            else { cg.dots(path, Comic.numberDots, top: p.drop - size * 0.94, height: size * 1.06) }
+        }
+    }
+
+    /// The red plate with the days in a row, under the last line.
+    func plate(_ text: String, _ cg: CGContext) {
+        let t = text.uppercased(), c = min(21, 21 * 316 / max(1, ComicType.width(t, 21))), w = ComicType.width(t, c) + 34
+        let path = CGPath.polygon([CGPoint(x: 0, y: 2), CGPoint(x: w, y: 0), CGPoint(x: w - 6, y: 35), CGPoint(x: -5, y: 37)])
+        cg.placed(196, y, turn: -4, slant: -5) {
+            cg.placed((393 - w) / 2 - 196, place(lines.count - 1).drop + 21) {
+                cg.placed(3, 4) { cg.ink(path, Comic.ink, 2.6) }
+                cg.ink(path, Comic.redLow, 2.8)
+                cg.letters(t, w / 2 - 2, 26.5, c, anchor: .middle)
+            }
+        }
+    }
+
+    /// Her shout on the way to the title: `q` 0, the red word in the cloud with its baseline `down` lower than the title's.
+    func fly(_ shout: String, _ q: CGFloat, down: CGFloat, _ cg: CGContext) {
+        let p = place(0), text = q < 0.5 ? shout.uppercased() : lines[0], size = 32 + (p.size - 32) * q
+        let end = p.x + p.width / 2
+        cg.placed(150 + (end - 150) * q, y + down * (1 - q), turn: -4, slant: -5 * q) {
+            if q > 0 { cg.letters(text, 3 * q, 6 * q, size, Comic.ink, edge: 15 * q, anchor: .middle) }
+            let path = cg.letters(text, 0, 0, size, Comic.redLow, edge: 13 * q, anchor: .middle)
+            guard q > 0 else { return }
+            cg.saveGState()
+            cg.setAlpha(min(1, q * 2))
+            cg.gradient(path, Comic.goldTop, Comic.goldLow)
+            cg.restoreGState()
+        }
+    }
+}
+
+extension CGContext {
+    fileprivate func cloud(_ c: CGPoint, _ size: CGSize, tip: CGPoint, dots halftone: Bool) {
+        var random = SeededRandom(seed: 5)
+        let n = 26
+        var points = (0..<n).map { i in
+            let a = CGFloat(i) * 2 * .pi / CGFloat(n) + 0.06, r: CGFloat = i % 2 == 1 ? 1 : 1.24 + 0.16 * .random(in: 0...1, using: &random)
+            return CGPoint(x: c.x + size.width * r * cos(a), y: c.y + size.height * r * sin(a))
+        }
+        if let near = stride(from: 0, to: n, by: 2).min(by: { hypot(points[$0].x - tip.x, points[$0].y - tip.y) < hypot(points[$1].x - tip.x, points[$1].y - tip.y) }) { points[near] = tip }
+        let path = CGPath.polygon(points)
+        placed(3, 5) { ink(path, Comic.ink, 3) }
+        ink(path, Comic.paper)
+        if halftone { dots(path, Comic.bubbleDots, top: c.y - 52, height: 90, step: 5, strength: 0.35, more: 24) }
+        ink(path, nil, 3)
+    }
+
+    /// The cloud of the shout beside her head, without the word: it flies away.
+    func shoutCloud(dots halftone: Bool) {
+        cloud(CGPoint(x: 150, y: 372), CGSize(width: 100, height: 35), tip: CGPoint(x: 176, y: 432), dots: halftone)
+    }
+
+    /// The big Jolly card, 96 × 136 from its corner; `bow` alone is the ribbon of the gift, over it.
+    func bigJolly() {
+        func rounded(_ r: CGRect, _ radius: CGFloat) -> CGPath { CGPath(roundedRect: r, cornerWidth: radius, cornerHeight: radius, transform: nil) }
+        let card = rounded(CGRect(x: 0, y: 0, width: 96, height: 136), 13)
+        placed(4, 6) { ink(card, Comic.ink) }
+        gradient(card, Comic.buttonTop, Comic.buttonLow)
+        ink(card, nil, 5)
+        ink(rounded(CGRect(x: 9, y: 9, width: 78, height: 118), 7), nil, 2.6, Comic.white.opacity(0.75))
+        ink(.star(48, 70, 34), Comic.yellow, 5)
+        ink(.polyline([CGPoint(x: 36, y: 57), CGPoint(x: 45, y: 54)]), nil, 4, Comic.white.opacity(0.85))
+    }
+    func bow() {
+        ink(.polyline([CGPoint(x: 0, y: 28), CGPoint(x: 96, y: 28)]), nil, 18)
+        ink(.polyline([CGPoint(x: 1, y: 28), CGPoint(x: 95, y: 28)]), nil, 12, Comic.white)
+        for v in [CGFloat(-1), 1] {
+            let loop = CGMutablePath()
+            loop.move(to: CGPoint(x: 48, y: 28))
+            loop.addCurve(to: CGPoint(x: 48 + v * 44, y: 16), control1: CGPoint(x: 48 + v * 18, y: -14), control2: CGPoint(x: 48 + v * 54, y: -10))
+            loop.addCurve(to: CGPoint(x: 48, y: 28), control1: CGPoint(x: 48 + v * 40, y: 34), control2: CGPoint(x: 48 + v * 20, y: 32))
+            loop.closeSubpath()
+            ink(loop, Comic.white, 4.4)
+        }
+        ink(CGPath(ellipseIn: CGRect(x: 39, y: 17, width: 18, height: 18), transform: nil), Comic.white, 4.4)
     }
 }

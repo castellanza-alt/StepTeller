@@ -48,6 +48,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   bandiera sventola quando arriva; le frasi sulle tappe dicono sempre la stessa cosa della riga rossa.
 - Il pulsante a targa (T-041 M4, D-065): una targa rossa storta, a fumetto, al posto della pillola lucida nelle feste, nella scheda
   di Salute e nel primo avvio; premuto, spento, testo grande e «Aumenta contrasto» hanno il loro disegno.
+- La festa e le carte dei Jolly (T-041 M4, D-065): il grido «BANDIERINA!» vola in alto e diventa il titolo, Slo salta fino all'asta, il
+  mondo si avvicina coi raggi; il Jolly arriva come una carta e chiudendo vola nel biglietto. Un'esultanza sola. Ordine: usati,
+  regalo, bandierina, Jolly guadagnato oggi, che non si perde più se si chiude NEAT prima di vederlo.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
 

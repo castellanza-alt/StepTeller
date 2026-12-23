@@ -78,3 +78,17 @@ tocca il monte, lanterna non coperta da Slo. Non provati: movimento su tutta la 
 14 immagini del Designer (0885708, `t041/m4/`), viste e mandate a William: pulsante unico a targa, festa e tre carte dei Jolly, Storico, Impostazioni, primo avvio,
 widget. Deciso: 30 fondali per i widget (circa 2,1 MB) vanno bene; nel widget piccolo la parola «passi» può mancare. **William, 23/12: «Va bene»** (D-065):
 stile per tutta l'app e pulsante a targa al posto del guscio. Ora la specifica, poi il Developer. Niente di tutto questo entra nella build di prova con la Home.
+
+### Developer, 23/12/2026: M4, pezzi 1 e 2 (ramo task/T-041-m4, da T-042)
+**Non ancora visti nell'app: il simulatore era del QA.** Titoli, nuvola, volo, carte e pulsante disegnati fuori dall'app col codice vero e confrontati coi fermi.
+175 test, Debug e Release riuscite; revisione indipendente su tutti e due i pezzi.
+- **Pulsante a targa** in feste, scheda di Salute e primo avvio (`ButtonPlate`, `RedButton`). «No, grazie» resta un testo: la targa di carta c'è, non usata.
+  Schizzi con semi 57 e 58 al posto di 21 e 24: il generatore dell'app dà altre forme, questi somigliano di più al fermo. Su SE lo schizzo in alto a
+  destra può toccare di qualche punto la scheda sopra, nel primo avvio: da guardare.
+- **Festa** con un orologio solo (`PartyShow`); mondo, raggi, carta e passi di Slo in `RoadWorld`; scritte in `PartyView`; coda in `RootView`.
+- **Ordine delle feste:** quello consigliato dal Designer (usato, regalo, camminata, bandierina, guadagnato oggi). **Da confermare dal Director.** Una carta che
+  arriva a camminata iniziata aspetta che Slo si fermi.
+- **Se la lettura dei Jolly non è finita all'arrivo**, il grido aspetta fino a 3 secondi: così non si vede due volte.
+- **Scelte mie, da giudicare a schermo:** tornando dall'asta Slo si gira, cammina circa 2 secondi e si rigira; dopo la bandierina, il Jolly la trova ancora
+  vicino all'asta (su SE e col testo grande passa in dissolvenza).
+**Da provare:** tempi, vibrazioni, nitidezza del paesaggio ingrandito su Pro Max, SE, testo grande, Riduci movimento, VoiceOver, uscita a metà festa, 15° giorno, regalo.

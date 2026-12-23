@@ -3,7 +3,11 @@ import StepTellerCore
 
 // Components of Slo's style (`docs/design/T-039-neat-2.md` §4), used by every screen of the app.
 
-enum Haptic { @MainActor static func light() { UIImpactFeedbackGenerator(style: .light).impactOccurred() } }
+@MainActor
+enum Haptic {
+    static func light() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+}
 
 // MARK: paper
 

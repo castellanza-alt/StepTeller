@@ -362,31 +362,47 @@ final class StepsStore {
         // reading of «active»: the gift is never left for a later check while the events go in the queue now)
         let gift = started ? claimGift() : nil
         var ledger = EventNotifier.ledger(now: now, calendar: calendar)
-        let show = StreakEvents.toShow(events, ledger: ledger, now: now, calendar: calendar)
+        // one still in the queue is not a new one
+        let queued = Set(popups.map(\.id))
+        let show = StreakEvents.toShow(events, ledger: ledger, now: now, calendar: calendar).filter { !queued.contains($0.id) }
         let batch = StreakEvents.popups(show).map { JollyPopupItem(event: $0.event, count: $0.count) }
         if !show.isEmpty {
-            // marked before being seen: never shown twice, also if the app closes meanwhile
-            ledger.shown.formUnion(show.map(\.id))
+            // marked before being seen: never shown twice, also if the app closes meanwhile. Not the Jolly earned today, whose
+            // card waits for the walk and the celebration (`sawPopup`): with the app closed before, it comes at the next opening
+            let today = DayKey.of(now, calendar: calendar)
+            ledger.shown.formUnion(show.filter { $0.kind != .jollyEarned || $0.day != today }.map(\.id))
             EventNotifier.save(ledger, now: now, calendar: calendar)
             EventNotifier.withdraw(show)
         }
         guard gift != nil || !batch.isEmpty else { return }
         let onScreen = !popups.isEmpty                     // the first one may already be shown: it stays as it is
-        if let gift { popups.insert(gift, at: onScreen ? 1 : 0) }   // first of the queue, after one on screen
-        popups += batch
+        // the gift after the Jolly days used, before the ones earned (T-041 M4-2)
+        let used = batch.filter { $0.kind == .used }
+        popups += used
+        if let gift { popups.append(gift) }
+        popups += batch.filter { $0.kind != .used }
         // each pop-up still waiting shows the Jollies at its point of the queue, the last one those of now (T-018)
         let from = onScreen ? 1 : 0
         let counts = StreakEvents.stepCounts(final: history.streak.jolly, deltas: popups[from...].map(\.delta))
         for (k, i) in popups.indices.dropFirst(from).enumerated() { popups[i].jolly = counts[k] }
     }
 
-    /// Christmas gift (D-040): at the first opening from 25/12 to 6/1, one Jolly more, with its pop-up first in
-    /// the queue (gift → used → earned → celebration, T-015 §4.1).
+    /// Christmas gift (D-040): at the first opening from 25/12 to 6/1, one Jolly more, with its pop-up in
+    /// the queue (used → gift → earned; a Jolly earned today after the celebration of the goal, T-041 M4-2).
     /// After a reinstall it waits for iCloud (`CloudBackup.settled`), which may already know this season's gift.
     /// Returns its pop-up, which `announceEvents` puts in the queue with the events of the same check.
     private func claimGift() -> JollyPopupItem? {
         guard CloudBackup.settled, history.claimGift(now: AppClock.now()) else { return nil }
         return .gift(streak: history.streak.streak, jolly: history.streak.jolly)
+    }
+
+    /// Its button is there: not shown again.
+    func sawPopup(_ item: JollyPopupItem) {
+        guard item.kind != .gift else { return }
+        let now = Date()
+        var ledger = EventNotifier.ledger(now: now, calendar: controller.calendar)
+        guard ledger.shown.insert(item.id).inserted else { return }
+        EventNotifier.save(ledger, now: now, calendar: controller.calendar)
     }
 
     /// The pop-up on screen was closed: the next one, if any.

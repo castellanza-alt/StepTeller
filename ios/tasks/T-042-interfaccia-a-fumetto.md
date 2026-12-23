@@ -56,3 +56,23 @@ obiettivo raggiunto. Da sistemare in I2: con cinque cifre il nastro «su 10.000�
 
 **D-064, 23/12:** niente nomi di posti e niente «capitolo»: la riga rossa e le frasi dicono quanta strada è fatta (`docs/design/T-042-testi.md`). Tappe
 sempre tre, a un quarto, metà e tre quarti. Supera il punto 3 di «Dove si fa meglio».
+
+### Developer, 23/12/2026: la Home nuova è costruita (ramo `task/T-042-home`, PR in bozza)
+**Fatto.** Tre tappe sempre (1/4, 1/2, 3/4) e testi approvati, tutti in `SloTexts.swift`, con la frase corretta da William. Titolo, Jolly, tondi,
+numero, nastri e strada B; via «Guarda avanti», che resta come azione VoiceOver su Slo; «Torna da Slo» resta. Mondo con le immagini vere del
+Designer, non con pezzi di prova: cinque piani, luna, acqua, treno, petali, lanterne e lucciole. In secondo piano le immagini si liberano;
+con «Riduci movimento» Slo è subito al suo posto, in dissolvenza, e niente si muove da solo.
+**Immagini.** `python3 scripts/strada.py <consegna>` taglia e comprime in `App/Strada`: 145 file, 6 MB in WebP 3x, solo nell'app e non nei
+widget. Formato e scala stanno in due costanti in cima allo script; l'app legge il tipo da `mondo.json`.
+**Verificato.** 171 test; Debug, Release per simulatore e Release per iPhone senza firma. Al simulatore: SE, iPhone e Pro Max nelle tre luci,
+testo grande, senza Salute, sei cifre, notte che dorme, festa, dito e ritorno, uscita e rientro. Schermate e due video in
+`/Volumes/SSD/Temp/NEAT/t042/dev/` (`tutte.png`, `altri.png`, `camminata-due-tappe.mp4`, `arrivo-bandierina.mp4`).
+**Revisione indipendente:** cinque difetti, corretti: camminata tagliata se Salute risponde mentre Slo cammina, strada di ieri all'inizio di un
+giorno nuovo, «Zzz» non disegnate, cambio di luce che poteva restare a metà, osservatori non tolti.
+**Non verificato.** Fluidità, memoria e batteria: nessuna misura, come chiesto, e serve un iPhone vero. Cambio di luce ad app aperta non rivisto con
+le immagini definitive. VoiceOver letto dall'albero, non ascoltato. Altre lingue non provate: i testi sono solo in italiano.
+**Scelte da confermare.**
+- «BANDIERINA!», il grido all'arrivo, non è nel foglio dei testi: da mostrare a William.
+- Senza Salute e col testo grande la strada in basso sparisce: altrimenti il fumetto copriva la faccia di Slo su SE.
+- Quando Slo dorme, `slo.riv` disegna già delle «z» piccole, quasi tutte coperte dal fumetto; col testo grande se ne vedono due serie.
+- La schermata di lancio e il primo avvio hanno ancora il mondo di prima: all'apertura si passa dalle colline vecchie al mondo nuovo.

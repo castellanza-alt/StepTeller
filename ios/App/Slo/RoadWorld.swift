@@ -176,7 +176,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
                     duration: (end - from) / speed + SloFigure.blend, pace: .steps(SloFigure.blend))
         slo.asleep = false
         slo.running = runs
-        settle()
+        settle(now: !going)          // she may start far from the last picture
         onWalk(0, 0)
         run()
     }

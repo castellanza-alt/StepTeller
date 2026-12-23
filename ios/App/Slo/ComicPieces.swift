@@ -12,8 +12,8 @@ extension CGContext {
             ink(.blot(max(w1, w2) - 6, 44, 16, seed: 4), Comic.ink)
             let plate = CGPath.polygon([CGPoint(x: 0, y: 3), CGPoint(x: w1, y: 0), CGPoint(x: w1 - 5, y: 39), CGPoint(x: -5, y: 41)])
             let under = CGPath.polygon([CGPoint(x: -1, y: 38), CGPoint(x: w2 + 4, y: 36), CGPoint(x: w2 - 1, y: 61), CGPoint(x: -7, y: 63)])
-            placed(3, 4) { ink(plate, Comic.ink, 2.6); ink(under, Comic.ink, 2.6) }
-            ink(under, Comic.redLow, 2.6)
+            placed(3, 4) { ink(plate, Comic.ink, 2.6); if !line.isEmpty { ink(under, Comic.ink, 2.6) } }
+            if !line.isEmpty { ink(under, Comic.redLow, 2.6) }          // the count is not known yet: only the days
             gradient(plate, Comic.goldTop, Comic.goldLow)
             if halftone { dots(plate, Comic.goldDots, top: 0, height: 40, step: 4, strength: 0.42) }
             ink(plate, nil, 2.6)

@@ -5,7 +5,7 @@ import StepTellerCore
 /// Schedules the local notifications of the evening reminder. Everything stays on the phone.
 struct ReminderScheduler {
     private let center = UNUserNotificationCenter.current()
-    private static let prefix = "stepteller.reminder."
+    private static let prefix = ReminderPlanner.notificationPrefix
 
     /// Asks for permission if never asked. Returns `true` if notifications are allowed.
     func requestIfNeeded() async -> Bool {
@@ -39,12 +39,8 @@ struct ReminderScheduler {
         guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
         for r in requests {
             let text = SloVoice.reminder(r.message)
-            let content = UNMutableNotificationContent()
-            content.title = text.title
-            content.body = text.body
-            content.sound = .default
             let trigger = UNCalendarNotificationTrigger(dateMatching: r.fire, repeats: false)
-            try? await center.add(UNNotificationRequest(identifier: r.id, content: content, trigger: trigger))
+            try? await center.add(UNNotificationRequest(identifier: r.id, content: SloNote.content(text), trigger: trigger))
         }
     }
 

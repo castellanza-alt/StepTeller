@@ -20,6 +20,12 @@ struct IntroView: View {
     /// Steps of the screen that have come in (note, card, button…).
     @State private var beat = 0
     @State private var beats: Task<Void, Never>?
+    /// From the loading of the scene to its start.
+    @State private var opening: Task<Void, Never>?
+    @State private var patience: Task<Void, Never>?
+    /// The app was covered before her head came up: the entrance is still. `away`: it also went to the background.
+    @State private var frozen = false
+    @State private var away = false
     @State private var name = ""
     @State private var address: Address?
     @State private var goal = 7_000
@@ -83,17 +89,7 @@ struct IntroView: View {
             scene.calm = still
             scene.existing = path != .new
             scene.night = c.isNight
-            let enters = await scene.start(from: screen, entrance: entering)
-            if entering, !enters {                      // she cannot come in: not a reason to show the path again and again
-                UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
-                entering = false
-            }
-            await scene.drawn()
-            // on a slow launch the scene is ready before the app is on screen: nobody would see her come in
-            while UIApplication.shared.applicationState != .active, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.05)) }
-            scene.go()
-            if entering { enter() } else { play() }
-            if UIAccessibility.isVoiceOverRunning { endEntrance() }
+            open()
         }
         // iCloud may answer while the introduction is on screen
         .onChange(of: store.reminderMinutes) { _, now in minutes = now }
@@ -101,16 +97,31 @@ struct IntroView: View {
         .onChange(of: c.isNight) { _, night in scene.set(night: night) }
         .onChange(of: still) { _, now in
             scene.calm = now
-            if entering { UserDefaults.standard.set(true, forKey: Onboarding.enteredKey); entering = false; play() }
-            Task { await scene.start(from: screen); await scene.drawn(); scene.go() }
+            let unheard = entering || beats == nil          // the screen has yet to speak
+            opening?.cancel()
+            if entering {
+                beats?.cancel()
+                beats = nil
+                UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
+                entering = false
+            }
+            opening = Task {
+                await scene.start(from: screen)
+                await scene.drawn()
+                guard !Task.isCancelled else { return }
+                scene.go()
+                if unheard { play() }
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) { _ in
             if UIAccessibility.isVoiceOverRunning { endEntrance() }
         }
         .onChange(of: phase != .active && !entering) { _, away in scene.hold(away) }
-        // left during the entrance: on return she is already in her place
-        .onChange(of: phase) { _, now in if now == .background { endEntrance() } }
-        .onDisappear { beats?.cancel(); scene.dropCloseUp() }
+        // told by the app itself: `phase` may change only on return, when the app was already stopped
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in covered() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in left() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in back() }
+        .onDisappear { opening?.cancel(); patience?.cancel(); beats?.cancel(); scene.dropCloseUp() }
     }
 
     // MARK: scene
@@ -119,12 +130,12 @@ struct IntroView: View {
         ZStack(alignment: .bottom) {
             Group {
                 if let view = scene.view {
-                    let paused = scene.stopped || scene.waiting || (entering ? phase == .background : phase != .active)
+                    let paused = scene.stopped || scene.waiting || frozen || (entering ? phase == .background : phase != .active)
                     ZStack {
                         // the same world is already there, still: drawn, not seen, until then
-                        IntroStage(view: view, paused: paused).opacity(scene.seen ? 1 : 0.01)
+                        IntroStage(view: view, paused: paused).id(ObjectIdentifier(view)).opacity(scene.seen ? 1 : 0.01)
                             .animation(.easeOut(duration: 0.3), value: scene.seen)
-                        if let closeUp = scene.closeUp { IntroStage(view: closeUp, paused: paused) }
+                        if let closeUp = scene.closeUp { IntroStage(view: closeUp, paused: paused).id(ObjectIdentifier(closeUp)) }
                     }
                 } else if scene.failed {
                     // without the scene the introduction still works, with a still Slo
@@ -612,8 +623,72 @@ struct IntroView: View {
         }
     }
 
+    /// Loads the scene and starts it once it has drawn, with the app on screen.
+    private func open() {
+        opening?.cancel()
+        patience?.cancel()
+        let patience = Task { await losePatience() }
+        self.patience = patience
+        opening = Task {
+            let enters = await scene.start(from: screen, entrance: entering)
+            patience.cancel()
+            guard !Task.isCancelled else { return }
+            if entering, !enters {                      // she cannot come in: not a reason to show the path again and again
+                UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
+                entering = false
+            }
+            await scene.drawn()
+            // on a slow launch the scene is ready before the app is on screen: nobody would see her come in
+            while UIApplication.shared.applicationState != .active, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.05)) }
+            guard !Task.isCancelled else { return }
+            scene.go()
+            if entering { enter() } else { play() }
+            if UIAccessibility.isVoiceOverRunning { endEntrance() }
+        }
+    }
+
+    /// Ten seconds on screen without an answer from the engine: the story starts without the scene.
+    private func losePatience() async {
+        var waited = 0
+        while waited < 100 {
+            try? await Task.sleep(for: .milliseconds(100))
+            if Task.isCancelled { return }
+            if UIApplication.shared.applicationState == .active { waited += 1 }
+        }
+        guard scene.rive == nil, !scene.failed else { return }
+        opening?.cancel()
+        scene.giveUp()
+        if entering { UserDefaults.standard.set(true, forKey: Onboarding.enteredKey); entering = false }
+        scene.go()
+        play()
+    }
+
+    private func covered() {
+        guard entering, scene.rive != nil, !scene.waiting, scene.elapsed < IntroScene.head else { return }
+        beats?.cancel()
+        scene.hold(true)
+        frozen = true
+        scene.view?.isPaused = true                     // at once: the views may not be updated before the app stops
+        scene.closeUp?.isPaused = true
+    }
+
+    /// Left during the entrance: on return she is already in her place. Before it, she has yet to come in.
+    private func left() {
+        guard entering, !scene.failed else { return }
+        // also while it loads: iOS may refuse the graphics' work of an app in the background
+        if scene.rive == nil || frozen || scene.waiting { away = true } else { endEntrance() }
+    }
+
+    private func back() {
+        defer { frozen = false; away = false }
+        guard entering else { return }
+        if away { scene.reset(); open() }
+        else if frozen { scene.hold(false); enter() }
+    }
+
     /// Slo's entrance, once on this phone, for who installs and for who updates; not with Reduce Motion, not in the replay.
     private func enter() {
+        beats?.cancel()
         beats = Task {
             try? await Task.sleep(for: .seconds(IntroScene.swap - scene.elapsed))
             if Task.isCancelled { return }

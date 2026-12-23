@@ -120,8 +120,12 @@ struct RootView: View {
         }
         // Health, observation and reminders start only once the introduction is done.
         .task(id: showsIntro) {
-            await OldVoice.retire()
+            // Health does not wait for it: just switched on, iOS may take many seconds to answer
+            Task { await store.retireOldVoice() }
             if !showsIntro { await store.start() }
+            // and its first answer may be an empty list: once more, later
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { await store.retireOldVoice() }
         }
         .onAppear { celebrateIfNeeded() }
         .onChange(of: scenePhase) { _, phase in
@@ -129,6 +133,7 @@ struct RootView: View {
                 if phase == .active { if !showsIntro { await store.becameActive() } }
                 else if phase == .background { await store.becameInactive() }
             }
+            if phase != .inactive { Task { await store.retireOldVoice() } }
             if phase == .active {
                 activeSince = Date()
                 store.dropYesterday()

@@ -12,6 +12,8 @@ final class IntroScene {
     /// Slo's entrance in close-up (T-040 D2), before the first screen: this scene stays empty while `slo-entrata.riv` plays over
     /// it. From 3.77 s to the end the same Slo is in both, in the same pose: the one above can go.
     static let entrance = 4.0, swap = 3.87
+    /// Her head comes up from 0.4 s to 0.52 s: left before this, the entrance has not been seen.
+    static let head = 0.5
     /// At the end of its animation a screen blends into its waiting loop for 0.3 s and an «avanti» in the blend is lost
     /// (T-038): the command waits for it to be over.
     private static let blend = -0.2...0.6
@@ -80,9 +82,11 @@ final class IntroScene {
         if !entrance { dropCloseUp(); Self.ahead["slo-entrata"] = nil }
         do {
             let coming = entrance ? Task { await loadCloseUp() } : nil           // the two together
-            if file == nil { file = try await Self.open("primo-avvio") }
-            guard let file else { return false }
+            let file: File
+            if let own = self.file { file = own } else { file = try await Self.open("primo-avvio") }
             let near = await coming?.value
+            guard mine == turn, !Task.isCancelled else { return false }
+            self.file = file
             enters = near != nil
             let board = try await file.createArtboard(Self.name)
             let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
@@ -94,6 +98,10 @@ final class IntroScene {
             model.setValue(of: BoolProperty(path: "entrata"), to: enters)
             let machine = try await board.createStateMachine(Self.name, binding: model)
             let new = try await Rive(file: file, artboard: board, stateMachine: machine, fit: .cover(alignment: .center))
+            // loaded while the app is away: nothing is put on screen until it is all back, not while it is still coming in
+            if UIApplication.shared.applicationState == .background {
+                while UIApplication.shared.applicationState != .active, mine == turn, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.05)) }
+            }
             guard mine == turn, !Task.isCancelled else { return false }
             // the light may have changed while it loaded
             for model in [model, near?.inputs].compactMap({ $0 }) { model.setValue(of: BoolProperty(path: "notte"), to: night) }
@@ -111,6 +119,7 @@ final class IntroScene {
             }
             settle()
         } catch {
+            guard mine == turn else { return false }
             Self.log.error("primo-avvio.riv: \(error.localizedDescription)")
             failed = rive == nil
             enters = false
@@ -138,20 +147,52 @@ final class IntroScene {
         }
     }
 
+    /// The app was away before her head came up: what was drawn, or half drawn, while it left is not trusted. Everything is
+    /// made again, with new engines, and leaves when it has drawn.
+    func reset() {
+        turn += 1
+        dropCloseUp()
+        inputs = nil
+        file = nil
+        rive = nil
+        view = nil
+        seen = false
+        waiting = true
+        left = nil
+    }
+
+    /// The engine never answered: the introduction goes on with the still Slo, as without the file.
+    func giveUp() {
+        turn += 1
+        Self.log.error("primo-avvio.riv: no answer")
+        dropCloseUp()
+        waiting = false
+        failed = true
+        seen = true
+    }
+
     func dropCloseUp() {
         closeUp = nil
         closeInputs = nil
     }
 
-    /// Waits for the first frame, 15 s at most: before it there is nobody to speak.
+    /// Waits for the first frame, 8 s at most, also when the engine does not answer: before it there is nobody to speak.
     func drawn() async {
         guard let inputs, let view else { if failed { seen = true }; return }
-        defer { seen = true }
-        let end = CACurrentMediaTime() + 15
+        let mine = turn, end = CACurrentMediaTime() + 8
+        var done = false
         // the close-up starts with nobody in it: no pixels to look for, the engine's answers are enough
         let near = Task { await self.closeUpDrawn(by: end) }
-        await view.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "schermata")) }) { CACurrentMediaTime() < end }
-        await near.value
+        let work = Task {
+            await view.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "schermata")) }) { CACurrentMediaTime() < end }
+            await near.value
+            done = true
+        }
+        while !done, mine == turn, !Task.isCancelled, CACurrentMediaTime() < end { try? await Task.sleep(for: .milliseconds(20)) }
+        near.cancel()
+        work.cancel()
+        // overtaken by a new start: that one says when
+        if mine == turn { seen = true }
     }
 
     private func closeUpDrawn(by end: Double) async {
@@ -162,6 +203,7 @@ final class IntroScene {
     /// Her time starts here, for both scenes together.
     func go() {
         waiting = false
+        left = nil
         began = CACurrentMediaTime()
     }
 

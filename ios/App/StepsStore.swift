@@ -530,6 +530,17 @@ final class StepsStore {
         await task.value
     }
 
+    /// What is left of 1.3's notifications (`OldVoice`), in the same queue.
+    func retireOldVoice() async {
+        let previous = reminderQueue
+        let task = Task {
+            await previous?.value
+            await OldVoice.retire()
+        }
+        reminderQueue = task
+        await task.value
+    }
+
     /// Today's steps really known (T-033, `ReminderPlanner.knownSteps`): this launch's read of today if it found
     /// steps, and the copy saved today by a real read (app or widget), the larger. With the fake steps of the
     /// screenshots (Debug) only those: the saved copy may come from a real phone count.

@@ -24,6 +24,7 @@ enum SharedStore {
         static let eventLedger = "eventLedger"
         static let goalReach = "goalReach"
         static let jollyGifts = "jollyGifts"
+        static let oldVoiceSince = "oldVoiceSince"
     }
 
     /// Speed of the Home slider (km/h): the widget computes its minutes with the same one. On the slider's step of
@@ -121,6 +122,12 @@ enum SharedStore {
     static var goalReach: StreakEvents.Reach? {
         get { StreakEvents.Reach(encoded: defaults.string(forKey: Keys.goalReach)) }
         set { defaults.set(newValue?.encoded, forKey: Keys.goalReach) }
+    }
+
+    /// Day 2.0 ran for the first time, app or widget: the notifications of 1.3 are looked for from then (`OldVoicePlan`).
+    static var oldVoiceSince: String? {
+        get { defaults.string(forKey: Keys.oldVoiceSince) }
+        set { defaults.set(newValue, forKey: Keys.oldVoiceSince) }
     }
 
     /// Christmas gifts received (`JollyGift.Ledger`), copy in the App Group: the main copy is in the app's

@@ -151,3 +151,60 @@ final class SloTests: XCTestCase {
         XCTAssertEqual([light(.day, 19), light(.day, 23), light(.night, 12)], [.day, .day, .night])
     }
 }
+
+/// Slo's bed time and what is left of 1.3's notifications (T-040).
+final class OldVoiceTests: XCTestCase {
+    private var calendar: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Rome")!; return c }
+    private func date(_ day: Int, _ hour: Int = 9) -> Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))! }
+
+    func testSheIsUpAfterMidnight() {
+        for m in [0, 10, 3 * 60, 6 * 60 + 29, 12 * 60, 21 * 60 + 59] { XCTAssertFalse(SloDay.sleeps(minuteOfDay: m, done: false), "\(m)") }
+        XCTAssertFalse(SloDay.sleeps(minuteOfDay: 10, done: true))
+        XCTAssertTrue(SloDay.sleeps(minuteOfDay: 22 * 60, done: false))
+        XCTAssertTrue(SloDay.sleeps(minuteOfDay: 23 * 60 + 59, done: true))
+        XCTAssertFalse(SloDay.sleeps(minuteOfDay: 20 * 60 + 29, done: true))
+        XCTAssertTrue(SloDay.sleeps(minuteOfDay: 20 * 60 + 30, done: true))
+    }
+
+    func testActions() {
+        let roast = "stepteller.roast.2026-12-23.1742", reminder = "stepteller.reminder.2026-12-24", event = "stepteller.event.used.2026-12-22"
+        for delivered in [false, true] {
+            XCTAssertEqual(OldVoicePlan.action(id: roast, marked: false, delivered: delivered), .remove)
+            XCTAssertEqual(OldVoicePlan.action(id: reminder, marked: true, delivered: delivered), .keep)
+            XCTAssertEqual(OldVoicePlan.action(id: event, marked: true, delivered: delivered), .keep)
+            XCTAssertEqual(OldVoicePlan.action(id: "something.else", marked: false, delivered: delivered), .keep)
+        }
+        XCTAssertEqual(OldVoicePlan.action(id: reminder, marked: false, delivered: false), .rewrite)
+        XCTAssertEqual(OldVoicePlan.action(id: event, marked: false, delivered: false), .rewrite)
+        XCTAssertEqual(OldVoicePlan.action(id: reminder, marked: false, delivered: true), .remove)
+        // switched off in Settings: not written again; each switch counts for its own only
+        XCTAssertEqual(OldVoicePlan.action(id: reminder, marked: false, delivered: false, reminders: false), .remove)
+        XCTAssertEqual(OldVoicePlan.action(id: event, marked: false, delivered: false, events: false), .remove)
+        XCTAssertEqual(OldVoicePlan.action(id: event, marked: false, delivered: false, reminders: false), .rewrite)
+    }
+
+    /// Whatever level, frequency and seed 1.3 had, its identifiers are among those removed without asking.
+    func testEveryRoastIsNamed() {
+        let ids = Set(OldVoicePlan.roastIDs(now: date(23), calendar: calendar))
+        XCTAssertEqual(ids.count, 3 * 601)
+        for level in [NastyLevel.piccante, .nasty] {
+            for frequency in RoastFrequency.allCases {
+                for salt in 0..<200 {
+                    for minute in RoastPlan.minutes(level: level, frequency: frequency, seed: RoastPlan.seed(day: "2026-12-23", salt: UInt64(salt))) {
+                        XCTAssertTrue(ids.contains(RoastPlan.identifier(day: "2026-12-23", minute: minute)))
+                    }
+                }
+            }
+        }
+        XCTAssertTrue(ids.contains("stepteller.roast.2026-12-23.1000"))
+        XCTAssertTrue(ids.contains("stepteller.roast.2026-12-22.2000"))
+        XCTAssertFalse(ids.contains { !$0.hasPrefix(RoastPlan.notificationPrefix) })
+    }
+
+    /// Not over while a reminder written by 1.3 (today and six days more) may still be waiting.
+    func testOverOnlyWhenNothingCanBeLeft() {
+        for day in 16...23 { XCTAssertFalse(OldVoicePlan.isOver(since: "2026-12-16", now: date(day, 23), calendar: calendar), "\(day)") }
+        XCTAssertTrue(OldVoicePlan.isOver(since: "2026-12-16", now: date(24, 0), calendar: calendar))
+        XCTAssertFalse(OldVoicePlan.isOver(since: "2026-12-30", now: date(24), calendar: calendar))      // clock set back
+    }
+}

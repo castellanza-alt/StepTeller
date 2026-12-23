@@ -62,9 +62,13 @@ public struct SloDay: Sendable, Equatable {
         return steps - stop.steps <= 150 ? stop : nil
     }
 
-    /// Slo sleeps from 22:00 to 6:30.
+    /// Night words, from 22:00 to 6:30.
     public static func isNight(minuteOfDay m: Int) -> Bool { m >= 22 * 60 || m < 6 * 60 + 30 }
     public var isNight: Bool { Self.isNight(minuteOfDay: minuteOfDay) }
+
+    /// Slo goes to bed at 22:00, with the flag taken at 20:30. After midnight she is up: the new day has begun and she says
+    /// she is there, whenever one wants.
+    public static func sleeps(minuteOfDay m: Int, done: Bool) -> Bool { m >= (done ? 20 * 60 + 30 : 22 * 60) }
 
     /// First match wins.
     public var situation: SloSituation {

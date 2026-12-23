@@ -64,11 +64,7 @@ enum EventNotifier {
                 trigger = UNCalendarNotificationTrigger(dateMatching: morning, repeats: false)
             }
             let text = SloVoice.event(event, steps: steps)
-            let content = UNMutableNotificationContent()
-            content.title = text.title
-            content.body = text.body
-            content.sound = .default
-            try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+            try? await center.add(UNNotificationRequest(identifier: id, content: SloNote.content(text), trigger: trigger))
             log.notice("events: \(event.id) sent\(trigger == nil ? "" : " for 08:00")")
         }
     }

@@ -6,33 +6,31 @@ import StepTellerCore
 /// What 1.3 left on the phone and 2.0 no longer has (T-039): its voice in the notifications already written, and the
 /// Christmas icon.
 enum OldVoice {
-    private static let doneKey = "stepteller.slo.oldVoiceRetired"
-
-    /// At launch, once: the roasts are withdrawn, waiting or delivered; the reminders and the events waiting for the
-    /// morning keep their moment and get Slo's words (the numbers come back with the first read of Health).
-    static func retire(_ defaults: UserDefaults = .standard) async {
-        guard !defaults.bool(forKey: doneKey) else { return }
+    /// At every launch, return and wake-up until nothing of 1.3 can be left (`OldVoicePlan`): the roasts go, waiting or
+    /// delivered; the reminders and the events waiting for the morning keep their moment and get Slo's words (the numbers
+    /// come back with the first read of Health). What Slo wrote is never touched. Called in the reminders' queue
+    /// (`StepsStore.retireOldVoice`), or it could put its words over a reminder just written.
+    static func retire() async {
+        guard SloNote.retireRoasts() else { return }
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()
-        let roast = RoastPlan.notificationPrefix
-        center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(roast) })
-        let delivered = await center.deliveredNotifications().map(\.request.identifier).filter {
-            $0.hasPrefix(roast) || $0.hasPrefix("stepteller.reminder.") || $0.hasPrefix(StreakEvents.notificationPrefix)
+        func action(_ request: UNNotificationRequest, delivered: Bool) -> OldVoicePlan.Action {
+            OldVoicePlan.action(id: request.identifier, marked: SloNote.isSlo(request.content), delivered: delivered,
+                                reminders: SharedStore.reminderOn, events: SharedStore.eventsOn)
         }
-        center.removeDeliveredNotifications(withIdentifiers: delivered)
-        for request in pending {
+        center.removePendingNotificationRequests(withIdentifiers: pending.filter { action($0, delivered: false) == .remove }.map(\.identifier))
+        for request in pending where action(request, delivered: false) == .rewrite {
             guard let text = words(for: request.identifier) else { continue }
-            let content = UNMutableNotificationContent()
-            content.title = text.title
-            content.body = text.body
-            content.sound = .default
-            try? await center.add(UNNotificationRequest(identifier: request.identifier, content: content, trigger: request.trigger))
+            // iOS may have taken long to answer: withdrawn meanwhile (pop-up seen, goal reached), it must not come back
+            guard await center.pendingNotificationRequests().contains(where: { $0.identifier == request.identifier && !SloNote.isSlo($0.content) }) else { continue }
+            try? await center.add(UNNotificationRequest(identifier: request.identifier, content: SloNote.content(text), trigger: request.trigger))
         }
-        defaults.set(true, forKey: doneKey)
+        let delivered = await center.deliveredNotifications().map(\.request).filter { action($0, delivered: true) == .remove }
+        center.removeDeliveredNotifications(withIdentifiers: delivered.map(\.identifier))
     }
 
     private static func words(for id: String) -> ReminderContent? {
-        if id.hasPrefix("stepteller.reminder.") { return SloVoice.reminder(.generic) }
+        if id.hasPrefix(ReminderPlanner.notificationPrefix) { return SloVoice.reminder(.generic) }
         guard id.hasPrefix(StreakEvents.notificationPrefix) else { return nil }
         let event = id.dropFirst(StreakEvents.notificationPrefix.count)
         func make(_ kind: StreakEvent.Kind) -> ReminderContent {

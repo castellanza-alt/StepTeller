@@ -189,3 +189,44 @@ salire in un decimo di secondo. Succede quando le immagini grandi si disegnano l
 **Revisione indipendente** (sola lettura): 2 rilievi minori, nessun blocco. Corretto quello vero: se si accende «Riduci movimento» proprio durante
 il caricamento, il primo piano già tolto non resta più in attesa (provato solo leggendo il codice). L'altro, che la lettura anticipata potesse non
 partire, è smentito dalle misure sul Simulatore: comincia prima che la vista compaia.
+
+### Developer, 23/12/2026 — quarta parte: le tre correzioni dal collaudo di `dd4107e`
+**1. Battute della 1.3.** Causa confermata: appena acceso, iOS risponde tardi e con una lista vuota, che `OldVoice` prendeva per buona. Ora:
+- le battute si tolgono per identificativo (giorno e minuto, dalle 10 alle 20, ieri-oggi-domani), senza chiedere la lista; lo fa anche il widget;
+- il controllo si ripete all'apertura, dopo 20 secondi, a ogni uscita e rientro e ai risvegli, per 7 giorni: tanto durano i promemoria della 1.3;
+- tutto ciò che scrive Slo porta un segno (`SloNote`) e non viene toccato; promemoria e avvisi della 1.3 tengono la loro ora e prendono le
+  parole di Slo, o si tolgono se spenti in Impostazioni. Regola pura e testata: `OldVoicePlan`.
+
+Aggiornamenti veri dalla 1.3 (`4fb2b82`), iPhone Simulatore riavviato ogni volta; ogni volta c'erano 4 battute e 7 promemoria vecchi:
+
+| Prova | Battute rimaste | Promemoria con parole vecchie |
+|---|---|---|
+| `dd4107e`, dopo 40 s | 4, in 2 prove su 2 | 7, in 2 su 2 |
+| nuova, dopo 40 s | **0, in 8 su 8** | 0 in 8 su 8 (7 su 7 conservati) |
+| nuova, chiusa a forza dopo 3 s e riaperta | 0, in 2 su 2 | 0 in 2 su 2 |
+
+Dopo altre 3 riaperture i 7 promemoria di Slo sono sempre lì, invariati. La pulizia si vede tra 5 e 40 s dall'apertura (in 6 prove su 8 entro 15 s): prima iOS
+non risponde. **Limite:** se l'app viene chiusa a forza in quei primi secondi, le battute restano fino alla riapertura o al widget. Nelle prove non
+c'erano avvisi di Jolly in attesa: quella parte è coperta dai test e dalla lettura. I passi della 1.3 erano finti, scritti dalla sua build Debug.
+
+**2. App lasciata nell'attesa.** Due cause nel codice, trovate prima di correggere:
+- uscita tra la partenza e la testa (0-0,5 s): l'app arriva in secondo piano circa 0,8 s dopo e il codice dava l'entrata per vista. Succede sempre;
+- raro (visto una volta su `dd4107e`): scena montata mentre l'app stava rientrando, che poi non partiva.
+
+Ora, lasciata prima della testa, la scena si ferma subito e al ritorno si rifà da capo; si monta solo con l'app davanti. L'attesa ha un limite: 8 s per il
+primo disegno, 10 s per il motore, poi la storia va avanti con Slo ferma (provato con un blocco finto, anche uscendo e rientrando).
+- **Versione definitiva, SE: 12 prove filmate**, uscite da 0,3 a 5 s dall'apertura: 10 prima della testa, entrata intera in 10 su 10; 2 dopo, Slo già al suo posto.
+- Stessa logica, iPhone, prima della revisione: 13 uscite tra 0,6 e 3,2 s e 8 assenze di 20 s, entrata intera in 21 su 21; 4 uscite subito dopo la partenza, 4 su 4.
+- **Per il QA, sui filmati:** al rientro in un'app lo schermo del Simulatore si ferma circa 1,35 s, anche con un puntino animato da iOS e a introduzione finita. La salita può
+  cadere lì dentro. In più gli orari dei fotogrammi nei film possono essere sbagliati: vanno letti in ordine di numero, non di tempo.
+
+**3. Dopo mezzanotte.** Slo dorme dalle 22 (20:30 a obiettivo raggiunto) a mezzanotte; poi è sveglia, con la posa normale. Frasi invariate. A schermo: 00:10, 03:00 e
+06:20 sveglia con «Quando vuoi, io ci sono»; 22:30 «Buonanotte» e dorme; 21:00 a obiettivo raggiunto dorme, senza no.
+
+**Revisione indipendente** (sola lettura): 8 rilievi, nessun blocco. Corretti: avviso ritirato che poteva tornare mentre si riscriveva; attesa senza limite se il motore non
+risponde; scena caricata in secondo piano ora rifatta; interruttori spenti ora rispettati; «Riduci movimento» cambiato durante il caricamento. Le correzioni non sono
+state riviste da un altro agente; la prima e l'ultima sono verificate solo leggendo il codice.
+
+**Verifiche:** 170 test, Debug, Release, Release per dispositivo senza firma, `registro.py`. Dopo gli 8 aggiornamenti e i 12 film è cambiata una riga sola, nel caso del
+motore che non risponde. **Da guardare su un iPhone vero:** aggiornamento dalla 1.3 subito dopo l'accensione e la salita della testa al rientro.
+Senza motore, su SE il fumetto copre la cima della testa di Slo ferma: caso d'emergenza, non toccato.

@@ -33,6 +33,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   «Domani strada nuova».
 - Attesa prima dell'entrata (T-040): si vede già il mondo della scena, vuoto, invece di quello della schermata di lancio, e lo scambio
   con Rive non si nota; le due scene si preparano insieme, circa un quarto di secondo in meno.
+- Dal secondo collaudo (T-040): le battute della 1.3 ancora programmate si tolgono anche se iOS, appena acceso, risponde in ritardo (per
+  identificativo, senza chiedere la lista; controllo ripetuto per una settimana; ciò che scrive Slo ha un segno e non si tocca); chi
+  lascia l'app prima che Slo spunti ritrova l'entrata intera; se il motore delle animazioni non risponde, dopo 10 secondi
+  l'introduzione va avanti con Slo ferma; dopo mezzanotte Slo è sveglia, dorme solo dalle 22 (20:30 a obiettivo raggiunto) a mezzanotte.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

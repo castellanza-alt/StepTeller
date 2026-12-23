@@ -53,3 +53,6 @@ raggiunto. Il Designer e il Director consigliano la A. Resta «22 GIORNI», non 
 obiettivo raggiunto. Da sistemare in I2: con cinque cifre il nastro «su 10.000» sfiora la strada; contrasto da misurare.
 
 **Scelta di William, 23/12: «B, onde larghe».** Nessuna altra correzione chiesta. Vale per giorno, sera, notte e obiettivo raggiunto.
+
+**Tappe, Director 23/12:** ferrovia, ponte, tempio al posto di panchina, fontana, ponte; con l'obiettivo sotto i 4.000 passi, ferrovia e tempio. Vedi D-063. Il
+Developer cambia `RoadPlace`, le frasi e `SloTests`; i nomi li vede William.

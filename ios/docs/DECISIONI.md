@@ -37,6 +37,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   trova Slo; prima i fermi, poi l'app. Compito T-042.
   **Visti i fermi I1, strada in basso scelta da William il 23/12: «B, onde larghe»**, da sinistra a destra con i posti più grandi. Sul resto
   nessuna correzione chiesta: si procede.
+  **Tappe (Director, ribaltabile):** i posti prendono i nomi del mondo nuovo: la ferrovia (1/4), il ponte (1/2), il tempio (3/4); sotto i
+  4.000 passi la ferrovia (1/3) e il tempio (2/3). Posizioni e passi del modello non cambiano. Il «capitolo» è l'ultimo posto raggiunto.
 - **D-062 La Home diventa un mondo illustrato (23/12/2026, William).** Su un video fatto con ChatGPT: «La vorrei così. O meglio di
   così. […] Con il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo
   durante la giornata.» Il paesaggio diventa fitto e colorato, da cartone giapponese, con un posto diverso a ogni tratto; Slo

@@ -68,3 +68,8 @@ approvare; il ramo di ciliegio sfocato, che viene dal video di William; nessun t
 
 **Giudizio di William, 23/12: «mi piace molto la strada».** M3 parte: le immagini di tutta la strada. L'interfaccia passa a T-042 (via il
 bottone «Guarda avanti», stile a fumetto dal suo mockup).
+
+### Director, 23/12/2026: M3 vista
+Tutta la strada montata nelle tre luci (b7c9bff, `t041/m3/M3-strada.png`), tavola mandata a William. 15 immagini e 9 ingrandimenti con Canva: la quota
+AI del piano è finita, nessun acquisto. Ritocchi chiesti, in locale: casa tagliata prima del ponte (dal primo paesaggio), fine del viadotto, luna che non
+tocca il monte, lanterna non coperta da Slo. Non provati: movimento su tutta la strada, peso, memoria, SE e Pro Max.

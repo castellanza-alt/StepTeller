@@ -57,8 +57,7 @@ final class PaintedRoad {
     /// Water, train, petals…; `alive` false: all still.
     private var life: RoadLife?
     private let houses: Int?
-    /// The falling snow; its nearest flakes, in front of Slo, are laid by `RoadWorld`.
-    let snow = Snow()
+    private let snow = Snow()
     var alive = false { didSet { stir(); look() } }
     private var light = SloLight.day
     private var here = Place()
@@ -95,6 +94,7 @@ final class PaintedRoad {
             self.life = life
         }
         layer.addSublayer(snow.middle)
+        layer.addSublayer(snow.near)
         let center = NotificationCenter.default
         for (name, does) in [(UIApplication.didReceiveMemoryWarningNotification, PaintedRoad.lighten), (UIApplication.didEnterBackgroundNotification, PaintedRoad.sleep),
                              (UIApplication.willEnterForegroundNotification, PaintedRoad.wake)] {

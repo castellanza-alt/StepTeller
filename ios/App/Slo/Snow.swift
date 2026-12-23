@@ -2,17 +2,18 @@ import StepTellerCore
 import SwiftUI
 import UIKit
 
-/// The snow that falls in the illustrated world, if its season says so (T-047): few flakes, slow, of three sizes, one for each distance. Each
+/// The snow that falls in the illustrated world, if its season says so (T-047): few flakes, small, soft and slow, of three sizes, one
+/// for each distance, all behind Slo. Each
 /// distance is a strip of flakes as wide as the screen, repeated: it moves with the camera at its own speed and never ends,
 /// however far Slo runs. The fall runs in Core Animation; all the interface is over the world, so never a flake on a word.
 @MainActor
 final class Snow {
-    /// Behind the houses; before them, behind Slo; in front of her.
+    /// Behind the houses; before them, the other two.
     let far = CAReplicatorLayer(), middle = CAReplicatorLayer(), near = CAReplicatorLayer()
 
     /// Points of a 393-wide screen. `speed`: of the plane at that distance. `floor`: from her feet, where the flakes end (the nearest
     /// under the meadow).
-    private struct Depth { let layer: CAReplicatorLayer; let flakes: Int; let size, line, speed, fall, sway, floor: CGFloat }
+    private struct Depth { let layer: CAReplicatorLayer; let flakes: Int; let size, speed, fall, sway, floor: CGFloat }
     private let depths: [Depth]
     /// `reach`: how high over her feet the flakes start. Laid once: if only her feet move (a party, a card in the Home), the strips move
     /// with them and no flake jumps.
@@ -21,9 +22,9 @@ final class Snow {
     private var feet: CGFloat = 0
 
     init() {
-        depths = [Depth(layer: far, flakes: 18, size: 5.5, line: 0, speed: 0.6, fall: 21, sway: 5, floor: -60),
-                  Depth(layer: middle, flakes: 11, size: 10, line: 0.9, speed: 0.9, fall: 32, sway: 9, floor: 6),
-                  Depth(layer: near, flakes: 6, size: 16, line: 1.3, speed: 1.15, fall: 46, sway: 14, floor: 56)]
+        depths = [Depth(layer: far, flakes: 18, size: 3.6, speed: 0.6, fall: 21, sway: 5, floor: -60),
+                  Depth(layer: middle, flakes: 11, size: 5.6, speed: 0.9, fall: 30, sway: 8, floor: 6),
+                  Depth(layer: near, flakes: 7, size: 7.6, speed: 1, fall: 40, sway: 11, floor: 40)]
         for d in depths { d.layer.anchorPoint = .zero; d.layer.instanceCount = 3; d.layer.speed = 0; d.layer.isHidden = true }
     }
 
@@ -50,23 +51,13 @@ final class Snow {
         let new = light.map { light in
             Place(light: light, width: width, z: z, reach: old.map { $0.width == width && $0.z == z && $0.reach >= feet ? $0.reach : feet } ?? feet)
         }
-        if moving, old != nil, new != nil, feet != self.feet {
-            // the rest of the world slides from where it was seen (`RoadWorld.arrange`); these are not in it
-            let slide = CABasicAnimation(keyPath: "position.y")
-            slide.fromValue = self.feet - feet
-            slide.toValue = 0
-            slide.isAdditive = true
-            slide.duration = 0.35
-            slide.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-            near.add(slide, forKey: "slide")
-        }
         self.feet = feet
         for d in depths { d.layer.isHidden = new == nil; d.layer.position.y = feet }
         guard new != place else { return }
         place = new
         guard let new else { depths.forEach { $0.layer.sublayers = nil }; return }
         for (i, d) in depths.enumerated() {
-            let flake = Self.flake(d.size, d.line, new.light, new.z)
+            let flake = Self.flake(d.size, new.light, new.z)
             if let old, old.width == new.width, old.z == new.z, old.reach == new.reach { d.layer.sublayers?.forEach { $0.contents = flake }; continue }
             scatter(d, seed: UInt64(i + 11), flake, new)
         }
@@ -118,20 +109,13 @@ final class Snow {
         }
     }
 
-    /// White, not quite round, with the ink of the world.
-    private static func flake(_ size: CGFloat, _ line: CGFloat, _ light: SloLight, _ z: CGFloat) -> CGImage? {
+    /// White, round and with no edge: whole in the middle, it fades towards the outside.
+    private static func flake(_ size: CGFloat, _ light: SloLight, _ z: CGFloat) -> CGImage? {
         ComicImage.make(CGRect(x: 0, y: 0, width: size, height: size), u: z) { cg in
-            let r = size / 2 - line / 2
-            let points = (0..<9).map { i in
-                let a = CGFloat(i) * 2 * .pi / 9, q = r * (i % 3 == 0 ? 1.06 : 0.98)
-                return CGPoint(x: size / 2 + q * cos(a), y: size / 2 + q * sin(a))
-            }
-            func middle(_ i: Int) -> CGPoint { CGPoint(x: (points[i % 9].x + points[(i + 1) % 9].x) / 2, y: (points[i % 9].y + points[(i + 1) % 9].y) / 2) }
-            let dot = CGMutablePath()
-            dot.move(to: middle(8))
-            for i in 0..<9 { dot.addQuadCurve(to: middle(i), control: points[i]) }
-            dot.closeSubpath()
-            cg.ink(dot, light == .night ? Comic.thread : Comic.white, line)
+            let ink = UIColor(light == .night ? Comic.thread : Comic.white), c = CGPoint(x: size / 2, y: size / 2)
+            let colors = [0.95, 0.9, 0.35, 0].map { ink.withAlphaComponent($0).cgColor } as CFArray
+            guard let soft = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors, locations: [0, 0.5, 0.75, 1]) else { return }
+            cg.drawRadialGradient(soft, startCenter: c, startRadius: 0, endCenter: c, endRadius: size / 2, options: [])
         }
     }
 }

@@ -44,7 +44,24 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   piano le immagini si liberano; con «Riduci movimento» tutto fermo. Calcolo, serie, Jolly e storico non cambiano. Slo fa tutta la strada dall'ultimo posto visto,
   in 5 secondi al massimo, e parla solo quando è arrivata; schermata di lancio blu, senza disegni, che si dissolve nella Home.
   I giorni di fila salgono quando Slo arriva alla bandierina; quando dorme dice solo le frasi della notte. La festa
-  non va più persa se si chiude NEAT mentre Slo cammina.
+  non va più persa se si chiude NEAT mentre Slo cammina. «Torna da Slo» la segue anche mentre corre; la
+  bandiera sventola quando arriva; le frasi sulle tappe dicono sempre la stessa cosa della riga rossa.
+- Il pulsante a targa (T-041 M4, D-065): una targa rossa storta, a fumetto, al posto della pillola lucida nelle feste, nella scheda
+  di Salute e nel primo avvio; premuto, spento, testo grande e «Aumenta contrasto» hanno il loro disegno.
+- La festa e le carte dei Jolly (T-041 M4, D-065): il grido «BANDIERINA!» vola in alto e diventa il titolo, Slo salta fino all'asta, il
+  mondo si avvicina coi raggi; il Jolly arriva come una carta e chiudendo vola nel biglietto. Un'esultanza sola. Ordine: usati,
+  regalo, bandierina, Jolly guadagnato oggi, che non si perde più se si chiude NEAT prima di vederlo.
+- Il resto dell'app nel mondo illustrato (T-041 M4, D-065). Primo avvio: Slo sta nello stesso mondo della Home, una vignetta alla volta;
+  chi esce prima che l'entrata finisca la rivede da capo, chi copre lo schermo la riprende. Storico: testata col monte, strada dei
+  giorni a passi interi (il più vecchio si vede sempre intero), carte e barre a fumetto. Impostazioni: stessa carta, stessi segni.
+- Widget nuovi (T-041 M4): il tratto di strada dell'ultima tappa, di giorno, di sera e di notte come l'app, con Slo e i passi grandi; versione
+  semplice per icone colorate o trasparenti, StandBy e «Aumenta contrasto»; schermata di blocco con bandierina e tappe. A mezzanotte
+  e al cambio di luce si aggiornano da soli. Trenta sfondi piccoli, 2,3 MB in tutto; via 2,4 MB di disegni della prima versione.
+- Dal collaudo e dalle prove a schermo (T-041 M4): la carta «Un Jolly per te!» dice i giorni di fila del giorno in cui il Jolly è arrivato, non
+  quelli di oggi; per chi aggiorna, «Salta» su «Conosciamoci» porta dritto alla Home; l'ultima schermata del primo avvio non dice più «La prima
+  tappa è a…» a chi ha già camminato; su iPhone SE e con il testo grande Slo si fa più piccola e il fumetto si legge intero (la misura era
+  sbagliata); lo Storico si apre su oggi; tastiera chiara di giorno; il prato ha i puntini fino in fondo. Widget: dopo mezzanotte resta a 0 anche
+  a telefono bloccato; a dati nascosti anche il paesaggio non dice più a che punto si è.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
 

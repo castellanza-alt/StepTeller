@@ -10,6 +10,7 @@ struct HistoryView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.slo) private var c
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.accessibilityReduceMotion) private var still
     @State private var period = HistoryView.firstPeriod
     @State private var offset = 0
     @State private var bar: String?
@@ -30,8 +31,9 @@ struct HistoryView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            SloPage(title: "La strada fatta", onBack: onBack) {
-                DaysRoad().padding(.horizontal, -16).padding(.top, 10).padding(.bottom, 14)
+            SloPage(title: "La strada fatta", art: "storico", picture: 262, plate: 61, start: 384, onBack: onBack) { width in
+                DaysRoad(width: width)
+            } content: {
                 streaks
                 SectionTitle("I tuoi passi").id("steps")
                 stepsCard
@@ -44,7 +46,7 @@ struct HistoryView: View {
                 let d = UserDefaults.standard
                 if d.object(forKey: "stepteller.debugScroll") != nil {
                     let v = d.double(forKey: "stepteller.debugScroll")
-                    if v > 0 { proxy.scrollTo(v > 0.8 ? "best" : "steps", anchor: .top) }
+                    if v > 0 { proxy.scrollTo(v > 0.8 ? "best" : "steps", anchor: UnitPoint(x: 0.5, y: 0.09)) }       // under the clock
                 }
                 #endif
             }
@@ -63,10 +65,11 @@ struct HistoryView: View {
             number("Serie", s.streak, red: true)
             number("Serie più lunga", s.longest, red: false)
         }
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
-                WorldObject(name: "jolly", height: 48, light: c.isNight ? .day : nil).frame(width: 44)
-                VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 11) {
+            HStack(spacing: 13) {
+                ComicCanvas(area: CGRect(x: -2, y: -2, width: 34, height: 46), u: 1) { $0.smallJolly(CGSize(width: 29, height: 41), star: 9, inset: 4) }
+                    .offset(x: 2, y: 2)
+                VStack(alignment: .leading, spacing: 1) {
                     SloWords("Prossimo Jolly tra *\(s.daysToNextJolly)* \(s.daysToNextJolly == 1 ? "giorno" : "giorni")").slo(18, .heavy)
                     Text("Jolly pronti: \(s.jolly)").slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
                 }
@@ -74,30 +77,29 @@ struct HistoryView: View {
             }
             HStack(spacing: 3) {
                 ForEach(0..<StreakEngine.jollyEvery, id: \.self) { i in
-                    let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)
-                    shape.fill(i < s.counter ? AnyShapeStyle(LinearGradient(colors: [SloPalette.barTop, SloPalette.barLow], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(c.empty))
-                        .overlay(shape.strokeBorder(c.ink, lineWidth: 2)).frame(height: 14)
+                    let shape = RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    shape.fill(i < s.counter ? Comic.red : c.empty).overlay(shape.strokeBorder(c.ink, lineWidth: 2)).frame(height: 15)
                 }
             }
         }
-        .padding(EdgeInsets(top: 14, leading: 16, bottom: 16, trailing: 16))
+        .padding(EdgeInsets(top: 13, leading: 15, bottom: 15, trailing: 15))
         .paperCard()
-        .padding(.top, 12)
+        .padding(.top, 14)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Prossimo Jolly tra \(SloVoice.days(s.daysToNextJolly)): \(s.counter) su \(StreakEngine.jollyEvery). Jolly pronti: \(s.jolly)")
     }
 
     private func number(_ title: String, _ n: Int, red: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(title).slo(15, .bold, relativeTo: .subheadline).foregroundStyle(c.muted)
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(LocalFormat.integer(n)).slo(44, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(red ? c.redText : c.ink)
+            Text(title).slo(15, .bold, relativeTo: .subheadline).foregroundStyle(c.muted).lineLimit(1).minimumScaleFactor(0.7)
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                Text(LocalFormat.integer(n)).anton(43).foregroundStyle(red ? c.redText : c.ink)
                 Text(n == 1 ? "giorno" : "giorni").slo(17, .bold).foregroundStyle(c.ink)
             }
             .lineLimit(1).minimumScaleFactor(0.5)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 16).padding(.vertical, 13)
+        .padding(EdgeInsets(top: 9, leading: 15, bottom: 8, trailing: 15))
         .paperCard()
         .accessibilityElement(children: .combine)
     }
@@ -106,29 +108,32 @@ struct HistoryView: View {
 
     private var stepsCard: some View {
         let stats = store.history.stats
-        return VStack(spacing: 8) {
+        return VStack(spacing: 0) {
             SloTabs(items: [(HistoryPeriod.week, "Settimana"), (.month, "Mese"), (.year, "Anno"), (.all, "Sempre")], selection: $period)
-            SloTabs(items: [(StepsMetric.steps, "Passi"), (.distance, unit == .miles ? "Miglia" : "Chilometri")], selection: $metric)
+            SloTabs(items: [(StepsMetric.steps, "Passi"), (.distance, unit == .miles ? "Miglia" : "Chilometri")], selection: $metric).padding(.top, 9 + 3)
             HStack {
-                arrow("chevron.left", L10n.text("st.prev.vo"), on: offset < stats.maxOffset(period)) { offset += 1 }
+                arrow(Sign.left, L10n.text("st.prev.vo"), on: offset < stats.maxOffset(period)) { offset += 1 }
                 Text(stats.title(period, offset: offset)).slo(18, .bold).foregroundStyle(c.ink)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                arrow("chevron.right", L10n.text("st.next.vo"), on: offset > 0) { offset -= 1 }
+                arrow(Sign.right, L10n.text("st.next.vo"), on: offset > 0) { offset -= 1 }
             }
+            .padding(.top, 3)
             total(stats)
             BarChart(bars: bars(stats), goal: metric == .steps ? Double(chartGoal(stats)) : nil,
-                     goalLabel: LocalFormat.integer(chartGoal(stats)), thin: period == .month || period == .year, selected: $bar)
-                .padding(.top, 8)
-            DashedLine().padding(.horizontal, -3).padding(.top, 4)
-            second(stats).padding(.top, 2)
+                     goalLabel: LocalFormat.integer(chartGoal(stats)), thin: period == .month, selected: $bar)
+                .id("\(period)\(offset)\(metric)").transition(.opacity)
+                .padding(.top, 2)
+            DashedLine()
+            second(stats).padding(.top, 10).padding(.horizontal, 3)
         }
-        .padding(EdgeInsets(top: 14, leading: 14, bottom: 16, trailing: 14))
+        .animation(still ? .easeInOut(duration: 0.2) : nil, value: "\(period)\(offset)\(metric)")
+        .padding(EdgeInsets(top: 12, leading: 12, bottom: 14, trailing: 12))
         .paperCard()
     }
 
-    private func arrow(_ symbol: String, _ label: String, on: Bool, action: @escaping () -> Void) -> some View {
+    private func arrow(_ sign: String, _ label: String, on: Bool, action: @escaping () -> Void) -> some View {
         Button { Haptic.light(); action() } label: {
-            Image(systemName: symbol).font(.system(size: 18, weight: .bold)).foregroundStyle(c.ink).frame(width: 44, height: 44).contentShape(Rectangle())
+            Sign(drawing: sign).ink().frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain).disabled(!on).opacity(on ? 1 : 0.3).accessibilityLabel(label)
     }
@@ -139,8 +144,8 @@ struct HistoryView: View {
         let week = period == .week
         let value = metric == .steps ? LocalFormat.integer(week ? sum.steps : avg.steps) : distance(week ? sum.km : avg.km)
         return VStack(spacing: 0) {
-            Text(value).slo(52, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.4)
-                .contentTransition(.numericText())
+            Text(value).anton(52).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.4)
+                .contentTransition(still ? .opacity : .numericText())
             Text(unitName + (week ? "" : " al giorno, in media")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.muted)
         }
         .accessibilityElement(children: .combine)
@@ -157,7 +162,7 @@ struct HistoryView: View {
         .accessibilityElement(children: .combine)
     }
     private func secondTitle(_ week: Bool) -> some View {
-        Text(week ? "Media al giorno" : "Totale nel periodo").slo(17, .semibold).foregroundStyle(c.muted)
+        Text(week ? "Media al giorno" : "Totale nel periodo").slo(17, .bold).foregroundStyle(c.muted)
     }
     private func secondValue(_ v: String) -> some View { Text("\(v) \(unitName)").slo(17, .bold).monospacedDigit().foregroundStyle(c.ink) }
 
@@ -187,29 +192,30 @@ struct HistoryView: View {
 
     private var bestCard: some View {
         let b = bestValue
-        return VStack(spacing: 16) {
+        return VStack(spacing: 0) {
             SloTabs(items: [(BestTab.day, "Giorno"), (.week, "Settim."), (.month, "Mese"), (.year, "Anno"), (.streak, "Serie")], selection: $best)
-            HStack(spacing: 16) {
-                WorldObject(name: "gagliardetto_rosso", height: 74)
+            HStack(spacing: 20) {
+                ComicCanvas(area: CGRect(x: 0, y: 0, width: 54, height: 62), u: 1) { cg in cg.placed(-3, -6, scale: 1.45) { cg.dayPennant(8, 45, taken: b.known) } }
                 VStack(spacing: 0) {
-                    Text(b.value).slo(52, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.redText).lineLimit(1).minimumScaleFactor(0.4)
-                    (Text(b.unit).foregroundColor(c.ink) + Text(b.when.isEmpty ? "" : " · \(b.when)").foregroundColor(c.muted)).slo(17, .bold)
+                    Text(b.value).anton(50).foregroundStyle(c.redText).lineLimit(1).minimumScaleFactor(0.4)
+                    (Text(b.unit).foregroundColor(c.ink) + Text(b.when.isEmpty ? "" : " · \(b.when)").foregroundColor(c.ink)).slo(17, .bold)
                         .multilineTextAlignment(.center)
                 }
             }
+            .padding(.top, 15)
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Il tuo meglio: \(b.value) \(b.unit), \(b.when)")
         }
-        .padding(EdgeInsets(top: 14, leading: 14, bottom: 20, trailing: 14))
+        .padding(EdgeInsets(top: 12, leading: 12, bottom: 16, trailing: 12))
         .paperCard()
     }
 
-    private var bestValue: (value: String, unit: String, when: String) {
+    private var bestValue: (value: String, unit: String, when: String, known: Bool) {
         let r = store.history.personalRecords, s = store.history.streak
-        func entry(_ e: RecordEntry?) -> (String, String, String) {
-            guard let e else { return ("—", unitName, "") }
-            return (metric == .steps ? LocalFormat.integer(e.steps) : distance(e.km), unitName, e.label)
+        func entry(_ e: RecordEntry?) -> (String, String, String, Bool) {
+            guard let e else { return ("—", unitName, "", false) }
+            return (metric == .steps ? LocalFormat.integer(e.steps) : distance(e.km), unitName, e.label, true)
         }
         switch best {
         case .day: return entry(r.day)
@@ -218,7 +224,7 @@ struct HistoryView: View {
         case .year: return entry(r.year)
         case .streak:
             let when = s.longestStart.flatMap { a in s.longestEnd.map { store.history.stats.rangeLabel(from: a, to: $0) } } ?? ""
-            return (LocalFormat.integer(s.longest), s.longest == 1 ? "giorno di fila" : "giorni di fila", when)
+            return (LocalFormat.integer(s.longest), s.longest == 1 ? "giorno di fila" : "giorni di fila", when, s.longest > 0)
         }
     }
 
@@ -232,9 +238,20 @@ struct HistoryView: View {
 
 // MARK: - the days along the road
 
+/// The road stops with a day 28 from the edge, never with one cut.
+private struct DayByDay: ScrollTargetBehavior {
+    let step: CGFloat, rest: CGFloat
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        target.rect.origin.x = min(rest, max(0, (target.rect.minX / step).rounded() * step))
+    }
+}
+
+/// From y 236 to 372 of the page: the meadow stays, the road and the days follow the finger.
 private struct DaysRoad: View {
+    let width: CGFloat
     @Environment(StepsStore.self) private var store
     @Environment(\.slo) private var c
+    @Environment(\.accessibilityReduceMotion) private var still
     @State private var chosen: Date?
     @State private var scroll = Scroll()
 
@@ -244,9 +261,10 @@ private struct DaysRoad: View {
     private struct Day: Identifiable {
         let date: Date, x: CGFloat, steps: Int?, status: DayStatus?, today: Bool
         var id: Date { date }
+        var known: Bool { today || steps != nil || status == .saved }
     }
 
-    private static let z: CGFloat = 0.8, feet: CGFloat = 214, step: CGFloat = 52
+    private static let top: CGFloat = 230, tall: CGFloat = 142, tile: CGFloat = 208
     private static let short = formatter("EEE"), full = formatter("EEEE"), dated = formatter("EEEE d MMMM")
     private static func formatter(_ f: String) -> DateFormatter {
         let d = DateFormatter()
@@ -255,87 +273,94 @@ private struct DaysRoad: View {
         return d
     }
 
-    private var days: [Day] {
+    private func days() -> (DaysLayout, [Day]) {
         let cal = Calendar.current, today = cal.startOfDay(for: Date()), h = store.history
         let first = max(h.stats.byDay.keys.min() ?? today, cal.date(byAdding: .day, value: -60, to: today) ?? today)
-        let count = max(6, cal.dateComponents([.day], from: first, to: today).day ?? 6)
-        return (0...count).compactMap { i in
-            guard let date = cal.date(byAdding: .day, value: i - count, to: today).map(cal.startOfDay) else { return nil }
-            let isToday = i == count
+        let l = DaysLayout(width: width, known: cal.dateComponents([.day], from: first, to: today).day ?? 0)
+        return (l, (0...l.count).compactMap { i in
+            guard let date = cal.date(byAdding: .day, value: i - l.count, to: today).map(cal.startOfDay) else { return nil }
+            let isToday = i == l.count
             let steps = isToday ? (store.lacksData ? nil : store.steps) : h.stats.byDay[date]?.steps
             // days before the count of the streak: only the goal of then
             let status = h.streak.statuses[date] ?? steps.map { $0 >= h.goals.goal(on: date) ? .reached : .missed }
-            return Day(date: date, x: 28 + CGFloat(i) * Self.step + (isToday ? 20 : 0), steps: steps, status: status, today: isToday)
-        }
+            return Day(date: date, x: l.x(i), steps: steps, status: status, today: isToday)
+        })
     }
 
     var body: some View {
-        let days = days
-        let end = (days.last?.x ?? 355) + 38
-        GeometryReader { geo in
-            ZStack(alignment: .topLeading) {
-                c.meadow.frame(height: 33).offset(y: 248)
-                ScrollViewReader { reader in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    ZStack(alignment: .topLeading) {
-                        LazyHStack(spacing: -0.5) {
-                            ForEach(0..<Int(max(end, geo.size.width) / (224 * Self.z)) + 1, id: \.self) { _ in tile }
-                        }
-                        .frame(width: max(end, geo.size.width), height: 280, alignment: .leading).clipped()
-                        ForEach(days) { day in cell(day) }
-                        // the end of the road, for the first position
-                        Color.clear.frame(width: 1, height: 1).padding(.leading, max(end, geo.size.width) - 1).id("today")
+        let (l, days) = days()
+        // the road is red since something is known
+        let i = days.firstIndex(where: \.known) ?? l.count, red = i == 0 ? -20 : l.x(i) - l.step / 2
+        ZStack(alignment: .topLeading) {
+            ComicCanvas(area: CGRect(x: 0, y: Self.top, width: width, height: Self.tall), u: 1) { [light = c.light, width] in $0.pageMeadow(light, width: width) }
+            ScrollView(.horizontal, showsIndicators: false) {
+                ZStack(alignment: .topLeading) {
+                    LazyHStack(spacing: 0) {
+                        ForEach(0..<Int((l.length / Self.tile).rounded(.up)), id: \.self) { n in tile(n, l, from: red) }
                     }
-                    .frame(width: max(end, geo.size.width), height: 280, alignment: .topLeading)
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("days")).minX } action: { scroll.shift = $0 }
+                    .frame(width: l.length, height: Self.tall, alignment: .leading).clipped()
+                    ForEach(days) { day in cell(day, l, days) }
                 }
-                .coordinateSpace(name: "days")
-                .onAppear { reader.scrollTo("today", anchor: .trailing) }
-                .onChange(of: days.count) { _, _ in reader.scrollTo("today", anchor: .trailing) }
-                }
-                if let day = days.first(where: { $0.date == chosen }) ?? days.last {
-                    DayBubble(line: line(day), day: day.x, scroll: scroll, width: geo.size.width)
-                }
+                .frame(width: l.length, height: Self.tall, alignment: .topLeading)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minX } action: { scroll.shift = $0 }
+            }
+            .scrollTargetBehavior(DayByDay(step: l.step, rest: l.rest))
+            .defaultScrollAnchor(.trailing)
+            .id(l.count)            // the days known may come after the page: from today again
+            .frame(width: width, height: Self.tall)
+            .offset(y: Self.top)
+            if let day = days.first(where: { $0.date == chosen }) ?? days.last {
+                DayBubble(line: line(day), day: day.x, bottom: day.today ? 236 : 250, scroll: scroll, width: width)
+                    .id(still ? day.date : nil).transition(.opacity)
             }
         }
-        .frame(height: 280)
-        .clipped()
+        .frame(width: width, height: Self.top + Self.tall, alignment: .topLeading)
     }
 
-    @ViewBuilder private var tile: some View {
-        if let l = WorldMap.shared?.layer("strada_giorni", c.light), let p = l.pezzi.first, let image = WorldArt.image(p.file) {
-            Image(uiImage: image).resizable().frame(width: p.w * Self.z, height: l.h * Self.z)
-                .offset(y: Self.feet + l.y * Self.z).frame(maxHeight: .infinity, alignment: .top).accessibilityHidden(true)
+    /// A piece of the road, as wide as one wave.
+    private func tile(_ n: Int, _ l: DaysLayout, from red: CGFloat) -> some View {
+        let x = CGFloat(n) * Self.tile
+        return Canvas { [light = c.light] context, _ in
+            context.withCGContext { cg in
+                cg.translateBy(x: -x, y: -Self.top)
+                cg.daysRoad(light, over: (x - 20)...(x + Self.tile + 20), red: red...max(red, l.length - 43), y: l.y)
+            }
         }
+        .frame(width: Self.tile, height: Self.tall).clipped()
+        .allowsHitTesting(false).accessibilityHidden(true)
     }
 
-    @ViewBuilder private func cell(_ day: Day) -> some View {
-        let on = day.date == (chosen ?? days.last?.date)
-        Button { Haptic.light(); withAnimation(.easeOut(duration: 0.2)) { chosen = day.date } } label: {
-            ZStack(alignment: .topLeading) {
+    private func cell(_ day: Day, _ l: DaysLayout, _ days: [Day]) -> some View {
+        let on = day.date == (chosen ?? days.last?.date), wide = max(48, l.step), y = l.y(day.x) - 4
+        let name = day.today ? "Oggi" : Self.short.string(from: day.date).capitalized
+        return Button { Haptic.light(); withAnimation(.easeOut(duration: 0.2)) { chosen = day.today ? nil : day.date } } label: {
+            ZStack {
                 Color.clear
-                if day.today {
-                    SloStill(scale: 0.5).offset(x: 26 - 70, y: Self.feet - 128)
-                } else if day.steps != nil || day.status == .saved {
-                    switch day.status {
-                    case .reached?: ScenePiece(name: "gagliardetto_rosso", x: 14, feet: Self.feet - 4, z: Self.z)
-                    case .saved?: ScenePiece(name: "sasso", x: 25, feet: Self.feet - 2, z: Self.z)
-                    default: ScenePiece(name: "gagliardetto_bianco", x: 14, feet: Self.feet - 4, z: Self.z)
+                ComicCanvas(area: CGRect(x: -36, y: Self.top, width: 72, height: Self.tall), u: 1) { cg in
+                    if day.today { cg.todayHead(y) }
+                    else if !day.known { cg.ink(CGPath(ellipseIn: CGRect(x: -4.4, y: y - 0.4, width: 8.8, height: 8.8), transform: nil), Comic.white, 2) }
+                    else if day.status == .saved { cg.placed(-13, y - 37, turn: 6) { cg.smallJolly(CGSize(width: 27, height: 38), star: 8.4, inset: 3.5) } }
+                    else { cg.dayPennant(-6, y, taken: day.status == .reached) }
+                }
+                .offset(x: 36, y: -Self.top)
+                if on {
+                    ComicCanvas(area: CGRect(x: -36, y: Self.top, width: 72, height: Self.tall), u: 1) { cg in
+                        let half = max(38, 15 + 8.6 * CGFloat(name.count)) / 2
+                        cg.ink(.polygon([CGPoint(x: -half, y: 338), CGPoint(x: half + 1, y: 336.5), CGPoint(x: half - 2, y: 359), CGPoint(x: -half - 2, y: 360)]), Comic.redLow, 2.4)
                     }
+                    .offset(x: 36, y: -Self.top).transition(.opacity)
                 }
-                if on, !day.today {
-                    RoundedRectangle(cornerRadius: 27).stroke(c.isNight ? c.selection : c.redText, style: StrokeStyle(lineWidth: 3, dash: [6, 5]))
-                        .frame(width: 54, height: 84).offset(x: -1, y: 130)
-                }
-                Text(day.today ? "Oggi" : Self.short.string(from: day.date).capitalized)
-                    .font(.system(size: 15, weight: on || day.today ? .heavy : .semibold, design: .rounded)).foregroundStyle(c.ink)
-                    .frame(width: 52).offset(y: 250)
+                Text(name).font(.system(size: 15, weight: on ? .heavy : .bold, design: .rounded))
+                    .foregroundStyle(on || c.isNight ? Comic.white : c.ink).fixedSize()
+                    .position(x: max(wide, 72) / 2, y: 349 - Self.top)          // the drawings are 72 wide
             }
-            .frame(width: 52, height: 280, alignment: .topLeading)
-            .contentShape(Rectangle().inset(by: 0).offset(y: 130).size(width: 52, height: 150))
+            .frame(width: wide, height: 130, alignment: .top)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .offset(x: day.x - 26)
+        // gone before its flag is cut by the edge; not quite 0, or VoiceOver would lose the older days
+        .visualEffect { view, geo in view.opacity(Double(min(1, max(0.02, (geo.frame(in: .scrollView).midX + 20) / 12)))) }
+        .offset(x: day.x - wide / 2)
         .accessibilityLabel(line(day).plain)
         .accessibilityAddTraits(on ? [.isSelected] : [])
     }
@@ -348,19 +373,18 @@ private struct DaysRoad: View {
     }
 
     private struct DayBubble: View {
-        let line: SloLine, day: CGFloat, scroll: Scroll, width: CGFloat
-        @State private var bubbleWidth: CGFloat = 0
+        let line: SloLine, day, bottom: CGFloat, scroll: Scroll, width: CGFloat
+        private static let wide: CGFloat = 259
         var body: some View {
-            let x = day + scroll.shift
-            let left = min(max(16, x - bubbleWidth / 2), max(16, width - 16 - bubbleWidth))
-            Bubble(tail: min(max(14, x - left - 8), max(14, bubbleWidth - 46))) {
+            let x = day + scroll.shift, left = min(max(16, x - Self.wide / 2), width - 16 - Self.wide)
+            Bubble(tail: min(max(14, x - left - 8), Self.wide - 46)) {
                 SloWords(line).slo(18, .bold).lineLimit(3).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { bubbleWidth = $0 }
-            .frame(maxWidth: width - 32, alignment: .leading)
-            .frame(height: 104, alignment: .bottomLeading)
-            .offset(x: left)
+            .frame(width: Self.wide)
+            .frame(height: 170, alignment: .bottom)
+            .offset(x: left, y: bottom - 170)
             .opacity(x > -10 && x < width + 10 ? 1 : 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)          // each day says it
@@ -385,26 +409,25 @@ private struct BarChart: View {
     @Binding var selected: String?
     @Environment(\.slo) private var c
     @Environment(\.accessibilityReduceMotion) private var still
-    private let tall: CGFloat = 150
+    /// The bars have come up.
+    @State private var up = false
+    private static let tall: CGFloat = 150, base: CGFloat = 174
 
     var body: some View {
         let top = max(bars.map(\.value).max() ?? 0, (goal ?? 0)) * 1.06
         GeometryReader { geo in
-            let slot = geo.size.width / CGFloat(max(1, bars.count))
-            let w = min(slot * 0.69, 46)
+            let slot = geo.size.width / CGFloat(max(1, bars.count)), w = min(slot * 0.72, 46)
             ZStack(alignment: .topLeading) {
                 ForEach(bars.indices, id: \.self) { i in
-                    let b = bars[i], h = top > 0 ? max(b.future || b.value == 0 ? 0 : 6, b.value / top * tall) : 0
-                    let shape = RoundedRectangle(cornerRadius: min(thin ? 4 : 9, w / 2, h / 2), style: .continuous)
-                    Button { Haptic.light(); selected = selected == b.id ? nil : b.id } label: {
+                    let b = bars[i], h = top > 0 && b.value > 0 && !b.future ? max(6, b.value / top * Self.tall) : 0
+                    Button { Haptic.light(); withAnimation(still ? .easeInOut(duration: 0.2) : nil) { selected = selected == b.id ? nil : b.id } } label: {
                         VStack(spacing: 0) {
-                            Spacer(minLength: 0)
-                            shape.fill(LinearGradient(colors: b.hit ? [SloPalette.barTop, SloPalette.glossLow] : [c.paperLight, c.empty], startPoint: .leading, endPoint: .trailing))
-                                .overlay(shape.strokeBorder(c.ink, lineWidth: thin ? 1.5 : 2.5)).frame(width: w, height: h)
-                            Text(b.label).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(b.current ? c.ink : c.muted)
-                                .fixedSize().frame(width: slot, height: 30)
+                            Bar(hit: b.hit, thin: thin).frame(width: w, height: up || still ? h : 0).opacity(h > 0 ? 1 : 0)
+                                .frame(height: Self.base, alignment: .bottom)
+                            Text(b.label).font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(b.current ? c.ink : c.muted)
+                                .fixedSize().frame(width: slot, height: 32)
                         }
-                        .frame(width: slot, height: tall + 46).contentShape(Rectangle())
+                        .frame(width: slot).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).disabled(b.future)
                     .offset(x: slot * CGFloat(i))
@@ -412,26 +435,53 @@ private struct BarChart: View {
                     .accessibilityHidden(b.future)
                 }
                 if let goal, goal > 0, top > 0 {
-                    let y = 16 + tall - goal / top * tall
-                    Path { $0.move(to: CGPoint(x: 0, y: y)); $0.addLine(to: CGPoint(x: geo.size.width, y: y)) }
-                        .stroke(c.ink, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [0.1, 6])).allowsHitTesting(false)
+                    let y = Self.base - goal / top * Self.tall
+                    Path { $0.move(to: CGPoint(x: 2, y: y)); $0.addLine(to: CGPoint(x: geo.size.width, y: y)) }
+                        .stroke(c.ink, style: StrokeStyle(lineWidth: 2.6, lineCap: .round, dash: [0.1, 6.5])).allowsHitTesting(false)
                         .accessibilityElement().accessibilityLabel(L10n.format("st.chart.goal.vo", goalLabel))
-                    if selected == nil { capsule(goalLabel).position(x: geo.size.width - 34, y: max(12, y - 18)) }
+                    if selected == nil {
+                        Text(goalLabel).font(.system(size: 14, weight: .heavy, design: .rounded)).foregroundStyle(c.ink).fixedSize()
+                            .padding(.horizontal, 8).frame(minWidth: 58, minHeight: 24)
+                            .background(RoundedRectangle(cornerRadius: 5).fill(Comic.white).stroke(c.ink, lineWidth: 2.2))
+                            .frame(width: geo.size.width - 2, alignment: .trailing).offset(y: max(1, y - 32))
+                            .allowsHitTesting(false).accessibilityHidden(true)
+                    }
                 }
                 if let i = bars.firstIndex(where: { $0.id == selected }) {
-                    let h = top > 0 ? bars[i].value / top * tall : 0
-                    capsule(bars[i].display).position(x: min(max(40, slot * (CGFloat(i) + 0.5)), geo.size.width - 40), y: max(12, 16 + tall - h - 16))
+                    let h = top > 0 ? bars[i].value / top * Self.tall : 0, text = bars[i].display, wide = ComicType.width(text, 17) + 22
+                    let x = min(max(wide / 2 + 2, slot * (CGFloat(i) + 0.5)), geo.size.width - wide / 2 - 2)
+                    ComicCanvas(area: CGRect(x: -wide / 2 - 4, y: -4, width: wide + 8, height: 36), u: 1) { cg in
+                        cg.ink(.polygon([CGPoint(x: -wide / 2 + 2, y: 1), CGPoint(x: wide / 2, y: 0), CGPoint(x: wide / 2 - 3, y: 26), CGPoint(x: -wide / 2 - 1, y: 27)]), Comic.ink, 2)
+                        cg.letters(text, 0, 20, 17, anchor: .middle)
+                    }
+                    .offset(x: x, y: max(2, Self.base - h - 33))
+                    .transition(.opacity)
                 }
             }
-            .animation(still ? nil : .spring(duration: 0.4, bounce: 0.2), value: bars.map(\.value))
+            .animation(.easeOut(duration: still ? 0.2 : 0.35), value: bars.map(\.value))
         }
-        .frame(height: 196)
+        .frame(height: 206)
+        .onAppear { withAnimation(still ? nil : .easeOut(duration: 0.35)) { up = true } }
     }
 
-    private func capsule(_ text: String) -> some View {
-        Text(text).font(.system(size: 14, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(c.ink).fixedSize()
-            .padding(.horizontal, 9).frame(height: 24)
-            .background(Capsule().fill(c.paper).overlay(Capsule().strokeBorder(c.ink, lineWidth: 2)))
-            .allowsHitTesting(false).accessibilityHidden(true)
+    /// Red with the dots when the goal is reached, or paper: the dotted line says the same without the colour.
+    private struct Bar: View {
+        let hit, thin: Bool
+        @Environment(\.slo) private var c
+        @Environment(\.colorSchemeContrast) private var contrast
+        var body: some View {
+            let shape = Rectangle()
+            shape.fill(hit ? AnyShapeStyle(LinearGradient(colors: [Comic.buttonTop, Comic.buttonLow], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(c.isNight ? Comic.dayPage : Comic.white))
+                .overlay(alignment: .bottom) {
+                    if hit, !thin, contrast != .increased {
+                        Canvas { context, size in
+                            context.withCGContext { $0.dots(CGPath(rect: CGRect(origin: .zero, size: size), transform: nil), Comic.buttonDots, top: 0, height: 176, strength: 0.34) }
+                        }
+                        .frame(height: BarChart.base)
+                    }
+                }
+                .clipped()
+                .overlay(shape.stroke(c.ink, style: StrokeStyle(lineWidth: thin ? 1.5 : 2.6, lineJoin: .round)))
+        }
     }
 }

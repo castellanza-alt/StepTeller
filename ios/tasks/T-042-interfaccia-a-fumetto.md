@@ -117,3 +117,18 @@ su un simulatore dove era già stata vista in giornata; dopo, 6 volte su 6. Caus
 mattino con l'app rimasta aperta; scatto su un numero fermo; arrivo sotto il blu; frase in ritardo; VoiceOver muto). Il quarto e le correzioni non
 hanno avuto una seconda revisione.
 **Da sapere.** Il quindicesimo giorno di fila anche il Jolly guadagnato si vede già durante la camminata: non toccato.
+
+### Developer, 23/12/2026: sospetti del QA e frasi delle tappe
+Dentro anche l'icona T-043 (c67d5e8). **Niente di questo è stato visto a schermo: il simulatore era del QA.** 175 test, Debug e Release riuscite.
+- **«Torna da Slo»** la raggiunge dov'è adesso e resta con lei fino all'arrivo. Chi trascina, anche poco, tiene la vista ferma finché non lascia: niente
+  tremolio. Uscire dalla Home o una festa fermano lo scorrimento.
+- **Festa:** giorno e obiettivo a fine attesa si ricontrollavano già in b3d80e6; riletto, nessuna modifica.
+- **Giorno nuovo:** il paesaggio torna a casa in dissolvenza, a mezzanotte con l'app aperta e al mattino.
+- **Bandiera grande:** sventola solo quando Slo è lì.
+- **Jolly del quindicesimo giorno:** sale all'arrivo con lo scatto. La sua carta aspetta la fine della camminata e il grido: prima copriva Slo mentre
+  correva. L'ordine resta Jolly, poi festa; quello nuovo proposto in M4 lo decide il Director.
+- **Frasi delle tappe:** «Un quarto è fatto!» e «Quasi a…» solo quando lo dice anche la riga rossa, che è la fonte. 4.990 su 10.000 dice «Quasi a metà»;
+  20 su 2.000 «Ancora 480 passi e siamo a un quarto.»
+- **Revisione indipendente**, anche sulla festa: sei punti, corretti; le correzioni non hanno avuto una seconda revisione.
+**Da provare a schermo:** «Torna da Slo» durante la corsa, dito fermo e poi trascinato, lancio della strada e subito Storico, quindicesimo giorno, mezzanotte.
+**CI:** su 897f558 il lavoro macOS non è mai partito, GitHub non ha dato un Mac in 15 minuti. Non è un errore del codice.

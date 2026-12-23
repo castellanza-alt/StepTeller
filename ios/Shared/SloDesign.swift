@@ -21,36 +21,33 @@ enum ThemeMode: String, CaseIterable, Identifiable {
     }
 
     /// The rule is the core's (`SloLight.of`).
+    var theme: SloTheme { switch self { case .system: .system; case .day: .day; case .night: .night; case .clock: .clock } }
     func light(now: Date, phoneIsDark: Bool, calendar: Calendar = .current) -> SloLight {
         let t = calendar.dateComponents([.hour, .minute], from: now)
-        let theme: SloTheme = switch self { case .system: .system; case .day: .day; case .night: .night; case .clock: .clock }
         return .of(theme, minuteOfDay: (t.hour ?? 0) * 60 + (t.minute ?? 0), phoneIsDark: phoneIsDark)
     }
 }
 
 struct SloPalette: Equatable {
     let light: SloLight
-    let skyTop, skyBottom, meadow: Color
+    let skyTop, skyBottom: Color
     let paperLight, paper, paperEdge: Color
-    let muted, redText: Color
+    var muted: Color
+    let redText: Color
     let onSky, onSkyMuted: Color
-    let dashes, empty: Color
-    /// Road and grass of the small scenes (widget).
-    let road: Color
-    let selection: Color
+    var dashes: Color
+    let empty: Color
 
     let ink = Self.inkColor
     static let inkColor = Color(hex: 0x141414)
-    static let glossTop = Color(hex: 0xF2483E), gloss = Color(hex: 0xD21F18), glossLow = Color(hex: 0xB5150F)
-    static let onRed = Color(hex: 0xFFF8EC)
-    static let barTop = Color(hex: 0xEE4A40), barLow = Color(hex: 0xC81B14)
-    static let tabOff = Color(hex: 0x3A342C)
-    static let knob = Color(hex: 0xFFFFFF), knobEdge = Color(hex: 0xF1E6D0)
+    /// Small words on paper, and the smallest.
+    static let words = Color(hex: 0x3B372F), small = Color(hex: 0x5F584C)
+    /// Ground of History and Settings (T-041 M4): day and evening the same.
+    var page: Color { isNight ? Comic.nightPage : Comic.dayPage }
+    /// Paper of the cards: plain, shaded at night.
+    var card: LinearGradient { LinearGradient(colors: [paperLight, isNight ? paperEdge : paperLight], startPoint: .top, endPoint: .bottom) }
     static let warmShadow = Color(hex: 0x503214, opacity: 0.14)
     static let confetti = [Color(hex: 0xD8262B), Color(hex: 0xFFF8EA), Color(hex: 0xA8CC6C), Color(hex: 0xF2B53C), Color(hex: 0xD8262B)]
-    static let print = UIColor(red: 0xD8 / 255, green: 0x26 / 255, blue: 0x2B / 255, alpha: 1)
-    static let printEdge = UIColor(red: 0x8E / 255, green: 0x13 / 255, blue: 0x0E / 255, alpha: 1)
-    static let star = UIColor(red: 1, green: 0xF6 / 255, blue: 0xDA / 255, alpha: 1)
 
     var isNight: Bool { light == .night }
     var colorScheme: ColorScheme { isNight ? .dark : .light }
@@ -59,20 +56,25 @@ struct SloPalette: Equatable {
                        startPoint: .top, endPoint: .bottom)
     }
 
-    static func of(_ light: SloLight) -> SloPalette { light == .day ? day : light == .evening ? evening : night }
+    /// `strong`: Increase Contrast.
+    static func of(_ light: SloLight, strong: Bool = false) -> SloPalette {
+        var p = light == .day ? day : light == .evening ? evening : night
+        if strong { p.muted = inkColor; p.dashes = inkColor.opacity(0.5) }
+        return p
+    }
 
-    static let day = SloPalette(light: .day, skyTop: Color(hex: 0xFFFBF2), skyBottom: Color(hex: 0xFDEDD9), meadow: Color(hex: 0xE6E5C4),
+    static let day = SloPalette(light: .day, skyTop: Color(hex: 0xFFFBF2), skyBottom: Color(hex: 0xFDEDD9),
         paperLight: Color(hex: 0xFFFEF9), paper: Color(hex: 0xFFF8EA), paperEdge: Color(hex: 0xF6ECD8),
-        muted: Color(hex: 0x665E53), redText: Color(hex: 0xC81B14), onSky: Color(hex: 0x141414), onSkyMuted: Color(hex: 0x665E53),
-        dashes: Color(hex: 0xE2D6BE), empty: Color(hex: 0xF3E8D2), road: Color(hex: 0xF3E3BB), selection: Color(hex: 0xC81B14))
-    static let evening = SloPalette(light: .evening, skyTop: Color(hex: 0xF7C9A6), skyBottom: Color(hex: 0xE9A08E), meadow: Color(hex: 0xE3CE9F),
+        muted: inkColor.opacity(0.75), redText: Color(hex: 0xC81B14), onSky: Color(hex: 0x141414), onSkyMuted: Color(hex: 0x5F584C),
+        dashes: inkColor.opacity(0.2), empty: Color(hex: 0xE9DFCB))
+    static let evening = SloPalette(light: .evening, skyTop: Color(hex: 0xF7C9A6), skyBottom: Color(hex: 0xE9A08E),
         paperLight: Color(hex: 0xFFFEF9), paper: Color(hex: 0xFFF8EA), paperEdge: Color(hex: 0xF6ECD8),
-        muted: Color(hex: 0x665E53), redText: Color(hex: 0xC81B14), onSky: Color(hex: 0x141414), onSkyMuted: Color(hex: 0x5A332D),
-        dashes: Color(hex: 0xE2D6BE), empty: Color(hex: 0xF3E8D2), road: Color(hex: 0xEBC68F), selection: Color(hex: 0xC81B14))
-    static let night = SloPalette(light: .night, skyTop: Color(hex: 0x141A44), skyBottom: Color(hex: 0x3E4884), meadow: Color(hex: 0x8798AE),
+        muted: inkColor.opacity(0.75), redText: Color(hex: 0xC81B14), onSky: Color(hex: 0x141414), onSkyMuted: Color(hex: 0x5F584C),
+        dashes: inkColor.opacity(0.2), empty: Color(hex: 0xE9DFCB))
+    static let night = SloPalette(light: .night, skyTop: Color(hex: 0x141A44), skyBottom: Color(hex: 0x3E4884),
         paperLight: Color(hex: 0xEFE4CF), paper: Color(hex: 0xE6D9C0), paperEdge: Color(hex: 0xDCCDB1),
-        muted: Color(hex: 0x564E44), redText: Color(hex: 0xA8120C), onSky: Color(hex: 0xF3ECDD), onSkyMuted: Color(hex: 0xDCDDF0),
-        dashes: Color(hex: 0xC9B998), empty: Color(hex: 0xD3C5A9), road: Color(hex: 0x8D93A8), selection: Color(hex: 0xFFD9C8))
+        muted: inkColor.opacity(0.75), redText: Color(hex: 0xA8120C), onSky: Color(hex: 0xFFF3DA), onSkyMuted: Color(hex: 0xC3CBE2),
+        dashes: inkColor.opacity(0.2), empty: Color(hex: 0xC9BBA0))
 }
 
 /// Colours of the comic interface (T-042): the same in the three lights, except the meadow under the road.
@@ -90,6 +92,12 @@ enum Comic {
     static let offRed = Color(hex: 0xBFB9B4), offRoof = Color(hex: 0x8F9097), offCream = Color(hex: 0xE9E5DE), offWood = Color(hex: 0xA39C95), offGlass = Color(hex: 0xD5D9DE)
     /// Outside the black edge at night, when black on the dark meadow is lost.
     static let thread = Color(hex: 0xC9D1EA)
+    /// The button (T-041 M4): red from top to bottom, its dots, pressed; then switched off, plate and letters.
+    static let buttonTop = Color(hex: 0xF0372B), buttonLow = Color(hex: 0xCF1C14), buttonDots = Color(hex: 0x9E0F0A), buttonDown = Color(hex: 0xB5160F)
+    static let buttonOff = Color(hex: 0xC9C4BB), buttonOffText = Color(hex: 0x6B6660)
+    /// The pennant of a day not taken.
+    static let limp = Color(hex: 0xF4F0E8)
+    static let dayPage = Color(hex: 0xFFF6E3), nightPage = Color(hex: 0x1B2C50)
     /// Behind the clock and the battery.
     static let shade = Color(hex: 0x051233)
 
@@ -136,6 +144,17 @@ extension View {
     }
 }
 
+/// The brand's letters for numbers, following «Larger Text», on lines as tall as the Designer's.
+private struct AntonType: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    init(_ size: CGFloat, _ style: Font.TextStyle) { _size = ScaledMetric(wrappedValue: size, relativeTo: style) }
+    func body(content: Content) -> some View { content.font(.custom("Anton-Regular", fixedSize: size)).padding(.vertical, -0.19 * size) }
+}
+
+extension View {
+    func anton(_ size: CGFloat, relativeTo style: Font.TextStyle = .largeTitle) -> some View { modifier(AntonType(size, style)) }
+}
+
 /// Slo's words with the red parts («*1.200*»).
 struct SloWords: View {
     let marked: String
@@ -157,11 +176,6 @@ extension ShapeStyle where Self == EllipticalGradient {
         EllipticalGradient(stops: [.init(color: c.paperLight, location: 0), .init(color: c.paper, location: 0.6),
                                    .init(color: c.paperEdge, location: 1)],
                            center: UnitPoint(x: 0.3, y: 0.2), startRadiusFraction: 0, endRadiusFraction: 1.1)
-    }
-    static var sloGloss: EllipticalGradient {
-        EllipticalGradient(stops: [.init(color: SloPalette.glossTop, location: 0), .init(color: SloPalette.gloss, location: 0.48),
-                                   .init(color: SloPalette.glossLow, location: 1)],
-                           center: UnitPoint(x: 0.32, y: 0.12), startRadiusFraction: 0, endRadiusFraction: 0.9)
     }
 }
 

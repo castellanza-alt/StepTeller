@@ -38,11 +38,23 @@ public struct Road: Sendable, Equatable {
     /// The next stop; nil on the last stretch (then the flag is next) or when done.
     public func next(steps: Int) -> RoadStop? { stops.first { steps < $0.steps } }
 
+    /// How far one already is, for who meets Slo in the middle of a day (last screen of the first launch).
+    public enum Along: Sendable, Equatable { case beforeFirst(RoadStop), between(next: RoadStop), lastStretch, flag }
+    public func along(steps: Int) -> Along {
+        if isDone(steps: steps) { return .flag }
+        guard let next = next(steps: steps) else { return .lastStretch }
+        return next.index == 0 ? .beforeFirst(next) : .between(next: next)
+    }
+
     /// `percent` of the road is done.
     func has(_ percent: Int, steps: Int) -> Bool { steps * 100 >= goal * percent }
     private func stretch(steps: Int) -> (below: Int, now: String, history: String?)? {
         isDone(steps: steps) ? nil : SloTexts.stretches.first { !has($0.below, steps: steps) }
     }
+    /// The red line says this stop is done («Un quarto è fatto»), and not yet that the next one is near.
+    func isPast(_ stop: RoadStop, steps: Int) -> Bool { !isDone(steps: steps) && stretch(steps: steps)?.now == SloTexts.stopDone[stop.index] }
+    /// The red line says «Quasi a…».
+    func isNear(_ stop: RoadStop, steps: Int) -> Bool { !isDone(steps: steps) && stretch(steps: steps)?.now == SloTexts.stopNear[stop.index] }
     /// «Quasi a metà».
     public func whereNow(steps: Int) -> String { stretch(steps: steps)?.now ?? SloTexts.flagTaken }
     /// «più di metà strada», for a past day without the flag; nil when little was done.

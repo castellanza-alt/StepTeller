@@ -17,6 +17,7 @@ enum SharedStore {
         static let streak = "streak"
         static let jolly = "jolly"
         static let units = "units"
+        static let theme = "theme"
         static let reminderOn = "reminderOn"
         static let reminderMinutes = "reminderMinutes"
         static let reminderWarning = "reminderWarning"
@@ -42,6 +43,12 @@ enum SharedStore {
     static var unitPreference: UnitPreference {
         get { defaults.string(forKey: Keys.units).flatMap(UnitPreference.init(rawValue:)) ?? .automatic }
         set { defaults.set(newValue.rawValue, forKey: Keys.units) }
+    }
+
+    /// Theme chosen in Settings: the app copies it here, the widget has the same light.
+    static var theme: ThemeMode {
+        get { defaults.string(forKey: Keys.theme).flatMap(ThemeMode.init(rawValue:)) ?? .system }
+        set { defaults.set(newValue.rawValue, forKey: Keys.theme) }
     }
 
     /// Streak and Jollies as the app computes them (the widget does not read the history).
@@ -141,6 +148,12 @@ enum SharedStore {
     static func saveSteps(_ steps: Int, now: Date = Date(), calendar: Calendar = .current) {
         defaults.set(steps, forKey: Keys.lastSteps)
         defaults.set(calendar.startOfDay(for: now), forKey: Keys.lastStepsDay)
+    }
+
+    /// A count of an earlier day: today has begun, and nobody has walked yet as far as one knows.
+    static func isNewDay(now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        guard let day = defaults.object(forKey: Keys.lastStepsDay) as? Date else { return false }
+        return day < calendar.startOfDay(for: now) && !calendar.isDate(day, inSameDayAs: now)
     }
 
     /// The last count, only if it is today's.

@@ -15,17 +15,21 @@ enum SloTexts {
     static let behind = ["C'è tempo. Cammina ancora {min} {minuti} e siamo {dove}.", "Due passi insieme? Ancora {n} e siamo {dove}."]
     static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono."
 
+    /// The red line before and after each stop: Slo's own phrases on the stops go with these.
+    static let stopNear = ["Quasi a un quarto", "Quasi a metà", "Quasi a tre quarti"]
+    static let stopDone = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
+
     /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the flag
     /// in the History (nil: only the steps).
     static let stretches: [(below: Int, now: String, history: String?)] = [
         (1, "Si parte", nil),
         (15, "Ancora all'inizio", nil),
-        (25, "Quasi a un quarto", "quasi un quarto di strada"),
-        (40, "Un quarto è fatto", "più di un quarto di strada"),
-        (50, "Quasi a metà", "quasi metà strada"),
-        (65, "Metà è fatta", "più di metà strada"),
-        (75, "Quasi a tre quarti", "quasi tre quarti di strada"),
-        (90, "Tre quarti fatti", "più di tre quarti di strada"),
+        (25, stopNear[0], "quasi un quarto di strada"),
+        (40, stopDone[0], "più di un quarto di strada"),
+        (50, stopNear[1], "quasi metà strada"),
+        (65, stopDone[1], "più di metà strada"),
+        (75, stopNear[2], "quasi tre quarti di strada"),
+        (90, stopDone[2], "più di tre quarti di strada"),
         (100, "Quasi finito", "quasi alla bandierina"),
     ]
     static let flagTaken = "Bandierina presa"

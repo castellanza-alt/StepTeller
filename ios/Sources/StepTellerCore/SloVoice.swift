@@ -55,9 +55,9 @@ public struct SloDay: Sendable, Equatable {
     public static let eveningMinutes = 30
 
     /// The stop just taken: passed since the last opening, so its line is said at one opening only; without knowing the
-    /// last opening, a few steps ago.
+    /// last opening, a few steps ago. Only as long as the red line says the same.
     public var justTaken: RoadStop? {
-        guard let stop = road.reached(steps: steps).last, steps < goal else { return nil }
+        guard let stop = road.reached(steps: steps).last, road.isPast(stop, steps: steps) else { return nil }
         if let stepsBefore { return stepsBefore < stop.steps ? stop : nil }
         return steps - stop.steps <= 150 ? stop : nil
     }
@@ -86,7 +86,7 @@ public struct SloDay: Sendable, Equatable {
             if willUseJolly { return .riskWithJolly }
             if willBreak { return .riskWithoutJolly }
         }
-        if let next = road.next(steps: steps), next.steps - steps < Self.nearSteps, steps * 100 >= goal { return .near }
+        if let next = road.next(steps: steps), next.steps - steps < Self.nearSteps, road.isNear(next, steps: steps) { return .near }
         if hour >= 18 { return minutes(for: left) <= Self.eveningMinutes ? .eveningNear : .eveningFar }
         if hour < 12, steps * 100 < goal { return .morning }
         guard road.next(steps: steps) != nil else { return .lastStretch }

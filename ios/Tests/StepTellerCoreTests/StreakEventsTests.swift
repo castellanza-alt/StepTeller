@@ -42,6 +42,21 @@ final class StreakEventsTests: XCTestCase {
         XCTAssertEqual(e.first?.streak, 15)
     }
 
+    /// Earned yesterday on the 15th day, seen today with the goal already reached: the card says 15, not 16.
+    func testEarnedJollyTellsTheStreakOfItsOwnDay() {
+        let s = state(Array(repeating: 10_000, count: 16), now: at(16, 19))
+        let e = StreakEvents.events(in: s, now: at(16, 19), calendar: cal)
+        XCTAssertEqual(ids(e), ["earned.2026-11-15", "goal.2026-11-16"])
+        XCTAssertEqual(e.map(\.streak), [15, 16])
+    }
+
+    /// The same if the streak broke in the meantime.
+    func testEarnedJollyAfterABrokenStreak() {
+        let s = state(Array(repeating: 10_000, count: 15) + [0, 0, 500], now: at(18, 19), initialJolly: 0)
+        XCTAssertEqual(s.streak, 0)
+        XCTAssertEqual(StreakEvents.events(in: s, now: at(18, 19), calendar: cal).first { $0.kind == .jollyEarned }?.streak, 15)
+    }
+
     func testWouldEarnJollyFlagBeforeThe15thDay() {
         XCTAssertTrue(state(Array(repeating: 10_000, count: 14) + [500], now: at(15, 12)).todayWouldEarnJolly)
         XCTAssertFalse(state(Array(repeating: 10_000, count: 13) + [500], now: at(14, 12)).todayWouldEarnJolly)

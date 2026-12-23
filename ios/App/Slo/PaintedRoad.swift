@@ -149,6 +149,15 @@ final class PaintedRoad {
         look()
     }
 
+    /// Everything read again, at once: another place and another light together, with no fade.
+    func renew(_ camera: CGFloat) {
+        generation += 1
+        relighting = false
+        layer.removeAnimation(forKey: "light")
+        for p in tiles.indices { tiles[p].values.forEach { $0.layer.removeFromSuperlayer() }; tiles[p] = [:] }
+        place(camera, now: true)
+    }
+
     private func look() {
         guard let houses, let life, here.size.width > 0, !asleep else { return }
         life.under.position = groups[houses].position

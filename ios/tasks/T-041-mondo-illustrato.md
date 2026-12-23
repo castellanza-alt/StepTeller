@@ -78,3 +78,49 @@ tocca il monte, lanterna non coperta da Slo. Non provati: movimento su tutta la 
 14 immagini del Designer (0885708, `t041/m4/`), viste e mandate a William: pulsante unico a targa, festa e tre carte dei Jolly, Storico, Impostazioni, primo avvio,
 widget. Deciso: 30 fondali per i widget (circa 2,1 MB) vanno bene; nel widget piccolo la parola «passi» può mancare. **William, 23/12: «Va bene»** (D-065):
 stile per tutta l'app e pulsante a targa al posto del guscio. Ora la specifica, poi il Developer. Niente di tutto questo entra nella build di prova con la Home.
+
+### Developer, 23/12/2026: M4, pezzi 1 e 2 (ramo task/T-041-m4, da T-042)
+**Non ancora visti nell'app: il simulatore era del QA.** Titoli, nuvola, volo, carte e pulsante disegnati fuori dall'app col codice vero e confrontati coi fermi.
+175 test, Debug e Release riuscite; revisione indipendente su tutti e due i pezzi.
+- **Pulsante a targa** in feste, scheda di Salute e primo avvio (`ButtonPlate`, `RedButton`). «No, grazie» resta un testo: la targa di carta c'è, non usata.
+  Schizzi con semi 57 e 58 al posto di 21 e 24: il generatore dell'app dà altre forme, questi somigliano di più al fermo. Su SE lo schizzo in alto a
+  destra può toccare di qualche punto la scheda sopra, nel primo avvio: da guardare.
+- **Festa** con un orologio solo (`PartyShow`); mondo, raggi, carta e passi di Slo in `RoadWorld`; scritte in `PartyView`; coda in `RootView`.
+- **Ordine delle feste:** quello consigliato dal Designer (usato, regalo, camminata, bandierina, guadagnato oggi). **Confermato dal Director il 23/12.** Una carta che
+  arriva a camminata iniziata aspetta che Slo si fermi.
+- **Se la lettura dei Jolly non è finita all'arrivo**, il grido aspetta fino a 3 secondi: così non si vede due volte.
+- **Scelte mie, da giudicare a schermo:** tornando dall'asta Slo si gira, cammina circa 2 secondi e si rigira; dopo la bandierina, il Jolly la trova ancora
+  vicino all'asta (su SE e col testo grande passa in dissolvenza).
+**Da provare:** tempi, vibrazioni, nitidezza del paesaggio ingrandito su Pro Max, SE, testo grande, Riduci movimento, VoiceOver, uscita a metà festa, 15° giorno, regalo.
+
+### Developer, 23/12/2026: M4, pezzi 3–6 (ramo task/T-041-m4b, da task/T-041-m4)
+**Prima passata, fuori dall'app** (il simulatore era del QA). Storico (SE, 393, Pro Max, giorno e notte), Impostazioni e widget disegnati fuori dall'app col codice
+vero e confrontati coi fermi; il primo avvio no, è solo compilato. 180 test, Debug e Release riuscite, revisione indipendente.
+- **Primo avvio:** sul mondo della Home (`RoadWorldView`), cambio di vignetta a taglio (`PanelCut`). Uscita prima della fine dell'entrata: riparte da capo; schermo
+  solo coperto: riprende. Tolta la nota «poi te lo chiede l'iPhone». Via `primo-avvio.riv`, `FaceTrack` e i due mondi dipinti.
+- **Storico:** `DaysLayout` mette un numero intero di giorni nello schermo, almeno 48 punti l'uno: su SE il più vecchio (28 punti dal bordo) si vede intero, e quello
+  prima sfuma invece di mostrare la punta della bandierina. Il disegno è uguale al fermo nelle tre larghezze.
+- **Impostazioni:** testata, carte, segni e interruttori nuovi; testi e comportamento invariati.
+- **Widget:** colori, versione semplice e schermata di blocco. L'estensione apre **un fondale alla volta**, già ridotto alla misura del widget.
+  **Peso: 30 fondali, 2.277.574 byte (2,3 MB), da 37 a 122 KB l'uno**; niente piani della Home. Tolti 2,4 MB di disegni della prima versione. Estensione
+  in Release: 4,8 MB. La memoria usata su un iPhone vero non è misurata.
+- **Luce dei widget:** segue il tema scelto nell'app; la linea del tempo ha già il prossimo cambio di luce e la mezzanotte (0 passi).
+- **Scelta mia:** se chi usa il telefono nasconde i dati a schermo bloccato, il widget mostra «—» e la strada vuota.
+
+### Developer, 23/12/2026: revisione, tre correzioni del QA, prove a schermo (stesso ramo)
+Simulatore iOS 27, iPhone, SE e Pro Max. 183 test, Debug e Release riuscite. Video e schermate in `t041/m4/app/`.
+- **Revisione indipendente, nessun blocco.** Corretti: widget «APRI NEAT» dopo mezzanotte a telefono bloccato (ora 0); paesaggio e frase di VoiceOver che
+  svelavano i dati nascosti; disegni dello Storico 6 punti troppo alti; giorni vecchi forse persi da VoiceOver; tastiera scura di giorno. Non toccato: i 61
+  giorni dello Storico si disegnano tutti insieme (da misurare su un telefono vero).
+- **Correzioni del QA:** fatte tutte e tre (la 1 e la 3 con i test). Nella 3 le frasi sono quelle approvate in `docs/design/T-042-testi.md`; i numeri sono il
+  totale a cui sta la tappa o la bandierina, come nella frase che c'era già.
+- **T-042:** «Torna da Slo» toccato durante la corsa la riprende e la segue fino all'arrivo; la bandiera sventola solo all'arrivo.
+- **Pulsante e feste:** grido, titolo, salto all'asta, coriandoli, ritorno e poi le parole, come nei fermi; carta del Jolly usato; schizzo d'inchiostro su SE.
+- **Primo avvio:** entrata intera; uscendo a metà riparte da capo con una sola Slo; tutte le schermate sui tre telefoni. **Trovato e corretto:** l'altezza del
+  fumetto era misurata male, e su SE nella 6 mancava la riga piccola. Al testo massimo, su SE nelle 4, 5 e 6 il fumetto scorre, come da specifica.
+- **Storico:** si apriva sul giorno più vecchio invece che su oggi: **trovato e corretto**. Scatto dei giorni e fumetto a posto.
+- **Widget veri sulla Home del telefono:** piccolo e medio a colori, piccolo in vetro e a una tinta.
+- **CI:** su PR 71 il Mac Intel è partito, ma Xcode 26.3 non riusciva a compilare `HomeView.body`; spezzato in pezzi (sul ramo `task/T-041-m4`).
+
+**Non provato:** VoiceOver, Riduci movimento, StandBy, schermata di blocco vera, carte del Jolly regalato e guadagnato, permesso di Salute, memoria del widget e
+fluidità su un iPhone vero, tedesco e giapponese.

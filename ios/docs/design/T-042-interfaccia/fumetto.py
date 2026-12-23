@@ -165,8 +165,16 @@ def testina(slo_png):
 
 
 def tappe(obiettivo):
-    """I posti del giorno, dal modello (Road.swift): sotto i 4.000 passi il ponte non e' una tappa."""
-    return [(0, 0), (1, 1 / 3), (3, 2 / 3), (4, 1)] if obiettivo < 4000 else [(0, 0), (1, .25), (2, .5), (3, .75), (4, 1)]
+    """Sempre tre tappe, a un quarto, meta' e tre quarti, qualunque sia l'obiettivo (D-064)."""
+    return [(0, 0), (1, .25), (2, .5), (3, .75), (4, 1)]
+
+
+def dove(avanti):
+    """La riga rossa sotto i giorni: quanta strada e' fatta (T-042-testi.md)."""
+    for f, t in ((.01, "Si parte"), (.15, "Ancora all'inizio"), (.25, "Quasi a un quarto"), (.40, "Un quarto è fatto"), (.50, "Quasi a metà"), (.65, "Metà è fatta"), (.75, "Quasi a tre quarti"), (.90, "Tre quarti fatti"), (1, "Quasi finito")):
+        if avanti < f:
+            return t.upper()
+    return "BANDIERINA PRESA"
 
 
 def strada(v, avanti, luce, slo_png, posti=((0, 0), (1, .25), (2, .5), (3, .75), (4, 1))):

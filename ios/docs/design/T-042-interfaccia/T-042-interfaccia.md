@@ -1,16 +1,17 @@
 # T-042, l'interfaccia a fumetto (D-063)
 
-**Per il Developer. I2 consegnata il 23/12/2026, manca solo il video breve** (dopo il via del Director). Strada **B, onde larghe**, dappertutto (William).
+**Per il Developer. I2 consegnata il 23/12/2026**, allineata a D-064 lo stesso giorno. Strada **B, onde larghe**, dappertutto (William).
+I movimenti si giudicano nell'app, senza video (Director). I testi (`T-042-testi.md`, su `main`) aspettano ancora il sì di William.
 Immagini in `/Volumes/SSD/Temp/NEAT/t042/I2-*.png`, 3 pixel per punto. Unità: punti su 393 × 852; `u` = larghezza / 393.
 
-## 1. I posti sono le tappe del modello (sì del Director, 23/12)
-| Obiettivo | Posti e posizione |
-| --- | --- |
-| da 4.000 in su | casa 0 · ferrovia 1/4 · ponte 1/2 · tempio 3/4 · bandierina 1 |
-| sotto 4.000 | casa 0 · ferrovia 1/3 · **tempio** 2/3 · bandierina 1 (il ponte resta paesaggio) |
+> **Fermi e testi.** Con le parole nuove ci sono solo 02 e 03. **Il 07 è superato.** Gli altri valgono per misure, colori e stati, non per le scritte
+> con «Capitolo» o col nome di un posto.
 
-- Cambiano solo i nomi in `RoadPlace`; posizioni e passi restano. «La vedo!» per la ferrovia, «Lo vedo!» per ponte e tempio. Frasi e `SloTests`: Developer.
-- **Capitolo** = `lastPlace`; il numero è l'ordine tra i posti del giorno. Con l'obiettivo corto il tempio è il 3 e la bandierina il 4.
+## 1. Tappe e scritte (D-064)
+- **Sempre tre tappe:** 1/4, 1/2 e 3/4, più casa a 0 e bandierina a 1, qualunque sia l'obiettivo, anche sotto 4.000.
+- **Nella striscia sempre cinque disegni piccoli,** senza scritte: casa, treno, ponte, tempio, bandiera. Nessun testo li nomina, nemmeno VoiceOver.
+- **Riga rossa sotto i giorni:** quanta strada è fatta, secondo la tabella di `T-042-testi.md`. Corpo 14, tutto maiuscolo.
+  La più lunga è «Quasi a tre quarti»: 133 punti di targhetta, su 245 disponibili. Cambia insieme alla strada, in dissolvenza (0,2 s).
 
 ## 2. Caratteri
 Titolo, Jolly, numero e nastri usano caratteri con licenza **SIL Open Font License**, libera per le app; il testo della licenza va incluso.
@@ -46,7 +47,7 @@ Soglie: 4,5 per il testo, 3 per testo grande e segni.
 | Scritta | Contrasto | Esito |
 | --- | --- | --- |
 | nero su carta (nastri) | 18,2 | bene |
-| bianco su rosso (capitolo) | 5,8 | bene |
+| bianco su rosso (riga sotto i giorni) | 5,8 | bene |
 | bianco su giallo, su arancio | 1,8 | regge solo per il bordo nero (18,4): **bordo obbligatorio**, mai toglierlo |
 | bianco su Jolly grigio | 3,4 | bene col bordo nero |
 
@@ -70,13 +71,13 @@ Le quote qui sotto sono su 393 × 852.
 | Nastro «su 10.000» | sotto «PASSI», corpo 14,5 |
 | Strada | larga 17, più 2,5 di nero per lato, lunga 346; ombra 4 più in basso |
 | Nastro dei minuti | (24, 812), corpo 12,5, ruotato −1,5° |
-| Titolo | (20, 70), −5°; giorni corpo 29, capitolo corpo 14 |
+| Titolo | (20, 70), −5°; giorni corpo 29, riga rossa corpo 14 |
 | Jolly | (23, 146), −4°, corpo 18,5 |
 | Storico, Impostazioni | centri (303, 82) e (355, 78), diametro 44 |
 
 **Punti della strada** (curva liscia che passa per questi): (28, 784) (68, 792) (112, 782) (154, 770) (198, 780) (240, 794) (282, 786) (320, 766) (358, 758).
 Le posizioni si misurano **sulla lunghezza della curva**, non su x:
-0 → (28, 784) · 1/4 → (112, 782) · 1/3 → (139, 773) · 1/2 → (195, 779) · 2/3 → (250, 794) · 3/4 → (278, 788) · 1 → (358, 758).
+0 → (28, 784) · 1/4 → (112, 782) · 1/2 → (195, 779) · 3/4 → (278, 788) · 1 → (358, 758).
 
 **SE** (375 × 667, u 0,954): il pannello scende di 11, la barra dell'ora è alta 20, il fumetto ha al massimo tre righe. I tondi si disegnano a 42
 ma **la zona di tocco resta 44 × 44**. **Pro Max** (440 × 956, u 1,12): stesse regole.
@@ -89,7 +90,7 @@ nastro non tocca mai la bandiera. «PASSI» si rimpicciolisce per lasciare 16 pu
 | --- | --- | --- |
 | 0 passi | strada crema tratteggiata, casa accesa, testina di Slo sulla casa, gli altri posti grigi | 01 |
 | tra due tappe | rosso con le orme fino alla testina; stelle sui posti presi, cerchio bianco sugli altri | 02 |
-| tappa appena presa | il posto si colora, la testina è sopra la stella | 03, 07 |
+| tappa appena presa | il posto si colora, la testina è sopra la stella | 03 |
 | obiettivo | tutta rossa, stella alla base dell'asta, testina ferma a 0,925 accanto alla bandiera; nastro rosso «Obiettivo raggiunto!» | 04 |
 | oltre | la strada non si allunga: crescono il numero e la frase di Slo | 05, 08 |
 | Slo dorme (22:30) | strada con filo chiaro, «Zzz», occhi chiusi; dopo mezzanotte Slo è sveglia | 06 |
@@ -117,7 +118,7 @@ Più tappe prese insieme: scattano una dopo l'altra mentre la testina passa, con
 ## 8. Testo grande e lingue
 - **Fino a xxxL:** la composizione resta quella; i nastri crescono al massimo del 20%.
 - **Da AX1** (fermo 11): via inclinazione, retino e caratteri stretti. SF Rounded dritto, corpo 28 ad AX2, su una carta sola con «su 10.000» e i minuti.
-  In alto due targhe, «22» e «3». Il capitolo non si vede, lo legge VoiceOver. Resta Anton solo nel numero. Il pannello comincia a y 542 e Slo sale con lui.
+  In alto due targhe, «22» e «3». La riga rossa non si vede, la legge VoiceOver. Resta Anton solo nel numero. Il pannello comincia a y 542 e Slo sale con lui.
 - **Aumenta contrasto:** niente retino. **Testo in grassetto:** i caratteri sono già al massimo.
 - **ja, ko, zh:** sotto i 20 punti il carattere di sistema in peso massimo, perché quello di marca si impasta; bordo al massimo 16% del corpo (fermo 14).
 - **Scritte lunghe:** titolo al massimo 245, nastri al massimo 340; poi si rimpiccioliscono fino a 0,75. Tedesco provato nel fermo 13 con parole mie, da tradurre davvero.
@@ -126,7 +127,7 @@ Più tappe prese insieme: scattano una dopo l'altra mentre la testina passa, con
 **Luna (T-041):** ferma sullo schermo a (330, 128), non scorre col cielo. Dove Slo sta più in alto (SE, testo grande) il monte sale e la luna non si disegna.
 
 ## 9. Non provato
-Coreano e cinese nel disegno, francese e spagnolo coi posti nuovi, AX su SE, movimenti (servono il video e l'app).
-La frase del fermo 14 in giapponese è un segnaposto. «BANDIERINA!» e i capitoli sono testi da far vedere a William.
+Coreano e cinese nel disegno, francese e spagnolo, AX su SE, movimenti (nell'app).
+La frase del fermo 14 in giapponese è un segnaposto. «BANDIERINA!» è un testo da far vedere a William.
 
 Sorgenti: `fumetto.py` (comandi), `stati.py` (fermi I2), `fermi.py` (fermi I1), `misure.py` (§3 e §4).

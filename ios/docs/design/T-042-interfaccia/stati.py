@@ -10,7 +10,6 @@ from figura import Figura
 from fermo import carica, sopra, D
 from fermi import testina, OUT
 P, Z, PIEDI = 3, 1.06, 637
-POSTI = ["LA CASA", "LA FERROVIA", "IL PONTE", "IL TEMPIO", "LA BANDIERINA"]
 TEL = {"16": (393, 852, 59, -6), "SE": (375, 667, 20, 5), "PM": (440, 956, 62, -6)}       # largo, alto, zona sicura in alto, quanto scende il pannello
 FELICE = {("occhi", "ap"): 0.0, ("occhi", "felice"): 1.0, ("bocca", "forma"): 3.0, ("braccio_l", "rot"): -80, ("braccio_v", "rot"): 40}
 PARLA = {("bocca", "forma"): 2.0, ("testa", "rot"): -1.5, ("occhio_s", "x"): 5, ("occhio_d", "x"): 4}
@@ -45,7 +44,7 @@ def grande(q, luce, passi, ob, sotto, av, posti, t):
 
 def fai(nome, luce, ora, passi, obiettivo, frase, giorni="22 GIORNI", n_jolly=3, pose=PARLA, tel="16", mondo=None, largo=236, sotto=None, cap=None, su="su", festa=False, dorme=False, via=False, ax=False, righe=2):
     W, H, sicura, giu = TEL[tel]; u = W / 393; q = F.LUCI[luce]; posti = F.tappe(obiettivo); av = min(1, passi / obiettivo); fatto = passi >= obiettivo
-    k = sum(av >= f - 1e-9 for _, f in posti); cap = cap or "CAPITOLO %d · %s" % (k, POSTI[posti[k - 1][0]])
+    cap = cap or F.dove(passi / obiettivo)
     sotto = sotto or ("Obiettivo raggiunto!" if fatto else "%d min alla bandierina" % math.ceil((obiettivo - passi) / 85.5))
     base = H - 852 * u + giu * u; piedi = (PIEDI if not ax else 532) * u + base; testa = piedi - 187 * u; su_ = (sicura - 59 * u if tel != "SE" else -36)
     b = scena(luce, av if mondo is None else mondo, W, H, piedi, u, max(20, sicura - 12))
@@ -83,15 +82,14 @@ def fai(nome, luce, ora, passi, obiettivo, frase, giorni="22 GIORNI", n_jolly=3,
 T = "Obiettivo raggiunto"
 STATI = [
     ("01-zero", dict(luce="giorno", ora="8:10", passi=0, obiettivo=10000, frase="Strada nuova, oggi. Quando vuoi, <b>io ci sono</b>.", largo=262)),
-    ("02-tra-due-tappe", dict(luce="giorno", ora="11:05", passi=3800, obiettivo=10000, frase="Il ponte: mancano <b>1.200</b> passi.", largo=220)),
-    ("03-tappa-presa", dict(luce="giorno", ora="12:40", passi=5053, obiettivo=10000, frase="<b>Il ponte!</b> Siamo a metà strada.", largo=212)),
-    ("07-obiettivo-3000", dict(luce="giorno", ora="16:20", passi=2010, obiettivo=3000, frase="<b>Il tempio!</b> Due terzi: manca solo la bandierina.", largo=258)),
+    ("02-tra-due-tappe", dict(luce="giorno", ora="11:05", passi=3800, obiettivo=10000, frase="Ancora <b>1.200</b> passi e siamo a metà.", largo=220)),
+    ("03-tappa-presa", dict(luce="giorno", ora="12:40", passi=5053, obiettivo=10000, frase="<b>Siamo a metà!</b> Il più è partire.", largo=212)),
     ("08-sei-cifre", dict(luce="giorno", ora="17:10", passi=100240, obiettivo=20000, frase="<b>80.240</b> passi in più della bandierina. Io ti seguo!", largo=262)),
     ("09-SE", dict(luce="giorno", ora="", passi=8120, obiettivo=10000, frase="Ultimo tratto: <b>1.880</b> passi alla bandierina.", tel="SE", largo=244)),
-    ("10-ProMax", dict(luce="giorno", ora="12:40", passi=15230, obiettivo=20000, frase="<b>Il tempio!</b> Manca solo la bandierina.", tel="PM", largo=244)),
-    ("11-testo-grande", dict(luce="giorno", ora="11:05", passi=3800, obiettivo=10000, frase="Il ponte: mancano <b>1.200</b> passi.", ax=True, largo=290)),
+    ("10-ProMax", dict(luce="giorno", ora="12:40", passi=15230, obiettivo=20000, frase="<b>Tre quarti fatti!</b> Manca l'ultimo tratto.", tel="PM", largo=244)),
+    ("11-testo-grande", dict(luce="giorno", ora="11:05", passi=3800, obiettivo=10000, frase="Ancora <b>1.200</b> passi e siamo a metà.", ax=True, largo=290)),
     ("12-torna-da-Slo", dict(luce="giorno", ora="11:05", passi=3800, obiettivo=10000, frase="", mondo=.68, via=True)),
-    ("13-tedesco", dict(luce="giorno", ora="11:05", passi=12480, obiettivo=20000, frase="Der Tempel: noch <b>2.520</b> Schritte.", giorni="365 TAGE", cap="KAPITEL 3 · DIE BRÜCKE", su="von", sotto="88 Minuten bis zur Zielfahne", lingua="de")),
+    ("13-tedesco", dict(luce="giorno", ora="11:05", passi=12480, obiettivo=20000, frase="Noch <b>2.520</b> Schritte bis drei Viertel.", giorni="365 TAGE", cap="FAST DREI VIERTEL", su="von", sotto="88 Minuten bis zur Zielfahne", lingua="de")),
     ("14-giapponese", dict(luce="giorno", ora="11:05", passi=12480, obiettivo=20000, frase="今日の歩数", giorni="365日連続", cap="今日の歩数", su="目標", sotto="目標達成", largo=150, lingua="ja")),
     ("04-obiettivo", dict(luce="sera", ora="18:52", passi=10240, obiettivo=10000, frase="", giorni="23 GIORNI", pose=FELICE, festa=True)),
     ("05-oltre", dict(luce="sera", ora="19:40", passi=12480, obiettivo=10000, frase="<b>2.480</b> passi in più della bandierina. Io ti seguo!", giorni="23 GIORNI", largo=262)),

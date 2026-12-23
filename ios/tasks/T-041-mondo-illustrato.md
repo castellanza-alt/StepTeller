@@ -65,3 +65,6 @@ hanno un'altra forma, e il guscio va rivisto in quel mondo. Restano valide le co
 `t041/M2-prova.mp4` (8fa8aea): 1080 × 2340, 60 fps, 900 fotogrammi, 15 s, 13,9 MB, controllati i dati e un fotogramma al secondo. Giorno, sera e
 notte, piani separati, tappa e lanterna. Provvisori: le due frasi («Metà strada! Ora il ponte.», «Si è accesa la lanterna.»), da
 approvare; il ramo di ciliegio sfocato, che viene dal video di William; nessun treno. È un filmato, non l'app.
+
+**Giudizio di William, 23/12: «mi piace molto la strada».** M3 parte: le immagini di tutta la strada. L'interfaccia passa a T-042 (via il
+bottone «Guarda avanti», stile a fumetto dal suo mockup).

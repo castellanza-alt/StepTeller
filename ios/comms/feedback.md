@@ -3,6 +3,9 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, prova animata M2 (T-041, video in chat), con un mockup dell'interfaccia allegato: «mi piace molto la strada. come
+  interfaccia mi piaceva anche questa che vedi nel mockup che allego. il bottone (guarda avanti" non serve secondo me. e la strada
+  sotto mi piace ma facciamola meno noiosa». → D-063, T-041, T-042
 - **23/12/2026**, video della Home fatto con ChatGPT (paesaggio giapponese che scorre): «La vorrei così. O meglio di così. […] Con
   il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo durante la
   giornata. Analizza e dimmi che ne pensi.» → D-062, T-041

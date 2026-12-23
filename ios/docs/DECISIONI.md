@@ -29,6 +29,12 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-063 Interfaccia a fumetto, via «Guarda avanti» (23/12/2026, William).** Sulla prova animata M2: «mi piace molto la strada. come
+  interfaccia mi piaceva anche questa che vedi nel mockup che allego. il bottone (guarda avanti" non serve secondo me. e la strada
+  sotto mi piace ma facciamola meno noiosa». Il mondo di D-062 è approvato: si fanno le immagini di tutta la strada. La Home prende
+  dal mockup etichette inclinate, biglietto del Jolly, bottoni d'inchiostro, numero retinato, nastri, strada delle tappe curva. **Scelte
+  del Director, ribaltabili:** «la strada sotto» è la linea delle tappe; trascinare col dito resta; il «capitolo» è il posto in cui si
+  trova Slo; prima i fermi, poi l'app. Compito T-042.
 - **D-062 La Home diventa un mondo illustrato (23/12/2026, William).** Su un video fatto con ChatGPT: «La vorrei così. O meglio di
   così. […] Con il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo
   durante la giornata.» Il paesaggio diventa fitto e colorato, da cartone giapponese, con un posto diverso a ogni tratto; Slo

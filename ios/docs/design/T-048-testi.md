@@ -1,6 +1,6 @@
 # T-048 · Le frasi di Slo nella Home, seconda versione
 
-Director, 23/12/2026. **Frasi 1–23 approvate da William il 23/12/2026** («Ok vanno bene»), **24–26 pure** («Queste 3 vanno bene»), **27 sua**. Sostituiscono le frasi di Slo in `T-042-testi.md` e nella tabella «Home» di `T-039-testi.md`.
+Director, 23/12/2026. **Frasi 1–23 approvate da William il 23/12/2026** («Ok vanno bene»), **24–26 pure** («Queste 3 vanno bene»), **27 sua**, **28 e avviso della sera pure** («Va tutto bene. Procedi»). Sostituiscono le frasi di Slo in `T-042-testi.md` e nella tabella «Home» di `T-039-testi.md`.
 William: «non sono sempre convinto delle frasi che abbiamo messo».
 
 **Criterio:** ogni frase dice una cosa utile, quasi sempre quanto manca; corta; niente frasi leziose. Slo ha un carattere solo: va piano, è testarda, scherza poco. Prima 33 frasi, ora 23.
@@ -35,7 +35,7 @@ Una sola forma col genere (la 15). In rosso i numeri. `{dove}`: «a un quarto»,
 | 25 | in linea col solito | Sei in linea col tuo solito. | nuova |
 | 26 | indietro rispetto al solito | {n} passi meno del solito. Cammina {min} minuti e sei in pari. | nuova |
 | 27 | dalle 20 alle 22, al massimo 45 minuti | Dai, ti mancano {n} passi, bastano {min} minuti. | di William |
-| 28 | dalle 20 alle 22, più di 45 minuti | Dai, anche 10 minuti contano: sono {n} passi in più. | **da approvare** |
+| 28 | dalle 20 alle 22, più di 45 minuti | Dai, anche 10 minuti contano: sono {n} passi in più. | nuova |
 
 Le due invernali cambiano a ogni aggiornamento stagionale (D-071).
 
@@ -43,7 +43,7 @@ Le due invernali cambiano a ogni aggiornamento stagionale (D-071).
 «Due passi insieme?…» · «…li facciamo con calma?» · «Un giretto prima di cena?…» · «Oggi siamo arrivate fin qui…» · «Io mi siedo un po'…» · «Io dormo qui…» · «Ci siamo! Da qui in poi è tutto
 regalo.» · «Il più è partire.» · solletico, eccomi, guscio, coda.
 
-## Avviso della sera · **da approvare**
+## Avviso della sera · approvato da William il 23/12/2026
 Stessa frase del fumetto, all'ora scelta da chi usa l'app (di serie le 20:30).
 | Caso | Titolo | Testo |
 |---|---|---|
@@ -54,4 +54,20 @@ Stessa frase del fumetto, all'ora scelta da chi usa l'app (di serie le 20:30).
 | passi non noti | Quanto manca all'obiettivo? | Vieni a vedere. |
 
 ## Mai approvati da William
-Notifiche, carte dei Jolly, Storico e Impostazioni di `T-039-testi.md`: glieli mandiamo dopo queste, poi parte la traduzione.
+Le altre notifiche, le carte e lo Storico di `T-039-testi.md`, mandati a William il 23/12 con due ritocchi del Director. Valgono solo dopo il suo sì.
+
+| | Dove | Testo |
+|---|---|---|
+| A | avviso, obiettivo | Obiettivo raggiunto! · {n} passi. Vieni a festeggiare con me. |
+| B | avviso, Jolly guadagnato | Un Jolly per te! · {serie} giorni di fila. Ora ne hai {jolly}. |
+| B | carta, Jolly guadagnato | Un Jolly per te! · {serie} giorni di fila, e questo è il premio. · Se salti un giorno, salva la serie. · Ora ne hai {jolly}. |
+| C | avviso, Jolly usato | Ci ha pensato un Jolly · La serie di {serie} giorni è salva. Te ne restano {jolly}. |
+| C | carta, Jolly usato | Ci ha pensato un Jolly. · {Ieri} l'obiettivo era lontano, ma la serie di {serie} giorni è salva. · Te ne restano {jolly}. |
+| D | carta, era l'ultimo | Era l'ultimo: oggi tocca a noi. (prima: Erano finiti con questo: oggi si cammina insieme.) |
+| E | carta, regalo di Natale | Un regalo per te! · È Natale: questo Jolly te lo offro io. · Vale come gli altri. |
+| F | Storico, oggi | Oggi siamo a {n} passi, per ora. (prima: Oggi siamo a {n}. La strada è ancora aperta.) |
+| G | Storico, Jolly | {Giorno}: {n} passi. Ci ha pensato un Jolly. |
+| H | Storico, senza dati | {Giorno}: di quel giorno non so niente. |
+| | bottoni | Evviva! · Grazie, Slo! |
+
+Impostazioni: i testi sono quelli della 1.2, già approvati, con «serie» al posto di «streak»; le voci nuove (nome, come mi rivolgo a te, passo) si vedono nelle schermate.

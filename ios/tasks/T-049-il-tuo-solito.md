@@ -31,7 +31,7 @@ William: «dopo una certa ora deve iniziare comunque a stimolare l'utente. Per e
 - Con la serie in pericolo si alternano la 27 e la 17; dalle 21, con un Jolly e più di 45 minuti, la 28 e la 18.
 - Singolari: «ti manca 1 passo», «basta 1 minuto».
 - Dalle 22 Slo dorme come oggi; prima di mezzanotte, a obiettivo mancato, si alternano la 14 e la 13.
-- **Avviso della sera:** testi nuovi in `T-048-testi.md`, stessa ora e stesse regole di oggi. Da approvare: metterli per ultimi, in un commit a parte.
+- **Avviso della sera:** testi nuovi in `T-048-testi.md`, stessa ora e stesse regole di oggi. Approvati da William il 23/12.
 
 ## Limiti
 - **Non si mostra:** nessun grafico, nessuna voce in Impostazioni o Storico.

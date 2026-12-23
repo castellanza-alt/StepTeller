@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, immagine della Home rifatta da un'altra IA (crema, rosso, blu notte, nero): «mentre QA lavora chiedi a design di fare mockup sulla base di questo stile. teniamo
+  questo schema colori ma pensiamo a un maggiore dinamismo» → T-044
 - **23/12/2026**, tutta l'app nello stile nuovo (video e schermate di 26aa48a): «Sì, mettila» → build di prova su TestFlight a collaudo e CI a posto; vale per questa build
 - **23/12/2026**, tre frasi nuove per l'ultima schermata del primo avvio: «Vanno bene» → `docs/design/T-042-testi.md`
 - **23/12/2026**, icona e build: «Facciamo la seconda, quella con solo il volto per capirci. Vai in TestFlight ora» → D-066, build dal commit c67d5e8, partita prima

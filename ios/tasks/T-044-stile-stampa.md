@@ -1,0 +1,52 @@
+# T-044 · Mockup nello stile stampa: crema, rosso, blu notte, nero
+
+Director, 23/12/2026. **Designer**, solo mockup. Niente codice: poi William sceglie.
+
+**William**, con un'immagine della Home fatta da un'altra IA: «mentre QA lavora chiedi a design di fare mockup sulla base di questo stile. teniamo questo
+schema colori ma pensiamo a un maggiore dinamismo».
+
+Riferimento: `/Volumes/SSD/Temp/NEAT/t044/rif/william-home.png` (852 × 1846), fuori dal repo.
+La build di prova in arrivo (T-041 M4) resta com'è. Questo è un giro a parte: finché William non sceglie, D-062, D-063 e D-065 valgono.
+
+## Che cosa c'è nel riferimento
+- **Quattro inchiostri**, misurati: crema `#FAE8C9`, nero `#090707`, rosso `#E61B10`, blu notte `#0A2C43`; poi un blu medio `#1D5171` e poco giallo.
+- **Stampa:** grana di carta, retino a puntini, colori piatti, pennellate rosse agli angoli. Niente verde, niente cielo azzurro.
+- **Un segno solo:** Slo, paesaggio e interfaccia hanno lo stesso contorno grosso. È il punto debole della Home di oggi, e qui è risolto.
+- **Un punto forte:** il sole rosso dietro il monte.
+- **Numero enorme,** nero, inclinato, con l'ombra rossa staccata. Targhe grandi in alto, impilate a scala.
+- **Slo cammina di profilo,** con la polvere e le linee di velocità.
+
+## Maggiore dinamismo: che cosa vuol dire
+Nel riferimento il movimento è solo in Slo; il resto è fermo e diviso in fasce orizzontali. Da provare:
+- tagli in diagonale tra mondo e pannello, forme che escono dal riquadro (Slo, la bandierina, l'onda, una foglia davanti a tutto);
+- Slo sbilanciata in avanti, a metà passo, con più slancio;
+- linee di velocità, foglie, nuvole e onde nella stessa direzione del cammino;
+- profondità: qualcosa di molto vicino, qualcosa di molto lontano;
+- numero e strada che partecipano al movimento, senza perdere leggibilità.
+**Il dinamismo cresce col cammino:** calma a 0 passi, slancio a metà, esplosione alla bandierina.
+
+## Che cosa serve
+**Primo giro, da mandare appena pronto:**
+1. **Home di giorno, tre versioni** con dinamismo crescente: **A** vicina al riferimento, **B** diagonale, **C** spinta al massimo.
+2. **Un video breve** (5–8 s, 60 fps) della versione consigliata: Slo cammina, il mondo scorre a piani, il numero sale, qualcosa passa davanti.
+**Secondo giro, sulla versione consigliata:** Home di notte e di sera, festa, Storico, primo avvio, widget medio e piccolo.
+
+## Regole
+- **Testi e numeri identici** a quelli di oggi (`docs/design/T-042-testi.md`); nessun pulsante o dato nuovo, nessun nome di posto (D-064), niente «Guarda avanti».
+- **Slo resta Slo:** occhi grandi con le ciglia, guance rosse, guscio rosso. Cambia solo il segno: contorno grosso, colore piatto, puntini. Il profilo va bene quando
+  cammina. Non deve somigliare a personaggi di altri.
+- **Mai raggi che partono dal sole rosso.** Disco rosso coi raggi ricorda la bandiera militare giapponese, offensiva in Corea e in Cina, e l'app sarà in dieci
+  lingue. Nella festa i raggi, se servono, partono da altro e non sono rossi e bianchi.
+- **Leggibile camminando al sole:** contrasto misurato; le frasi da leggere non più piccole di oggi. Se il corsivo stretto si legge peggio, nel fumetto si usa altro.
+- **Rosso con misura:** segna la strada fatta e ciò che conta adesso. Se tutto è rosso, niente lo è.
+- **Si deve poter costruire:** paesaggio che scorre a piani, Slo animata in Rive, interfaccia a forme native, tre livelli separati. Dire per ogni idea se è
+  un'immagine, un'animazione o una forma, e quanto pesa.
+- **Il paesaggio di oggi si riusa** dove possibile (monte, casa, treno, ponte, tempio), riportato ai quattro inchiostri. Dire subito che cosa invece andrebbe ridisegnato.
+- Niente crediti, niente acquisti (D-035). Caratteri solo con licenza libera.
+- Niente simulatore: è del QA. Video fatti fuori dall'app, uno alla volta, lontano dai momenti in cui il Mac è carico.
+
+## Consegna
+In `/Volumes/SSD/Temp/NEAT/t044/`: una tavola sola con A, B, C e il confronto con la Home di oggi, leggibile sul telefono; le tre immagini singole 1179 × 2556; il video.
+Note brevi in `ios/docs/design/T-044-stampa/T-044-stampa.md` sul ramo `design/T-044-stampa`: versione consigliata e perché, che cosa si riusa, che cosa va rifatto, rischi.
+
+## Esito

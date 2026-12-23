@@ -29,6 +29,11 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-064 Niente nomi di posti (23/12/2026, William).** «i nomi sono inutilmente specifici. Che ne sa l'utente di dove sta il tepio o la
+  fontana? mettiamo o frasi tipo quasi a metà; quasi a tre quesrti, ecc. Oppure quasi finito. Oppure, ancora all'inizio. cose così».
+  Né Slo, né l'etichetta, né lo Storico nominano panchina, fontana, ferrovia, ponte o tempio: dicono quanta strada è fatta. Via il
+  «capitolo». **Scelte del Director, ribaltabili:** i disegni piccoli dei posti restano senza scritte; «bandierina» resta; le tappe sono
+  sempre tre (un quarto, metà, tre quarti), anche sotto i 4.000 passi, dove prima erano due. Testi: `docs/design/T-042-testi.md`.
 - **D-063 Interfaccia a fumetto, via «Guarda avanti» (23/12/2026, William).** Sulla prova animata M2: «mi piace molto la strada. come
   interfaccia mi piaceva anche questa che vedi nel mockup che allego. il bottone (guarda avanti" non serve secondo me. e la strada
   sotto mi piace ma facciamola meno noiosa». Il mondo di D-062 è approvato: si fanno le immagini di tutta la strada. La Home prende
@@ -37,8 +42,6 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   trova Slo; prima i fermi, poi l'app. Compito T-042.
   **Visti i fermi I1, strada in basso scelta da William il 23/12: «B, onde larghe»**, da sinistra a destra con i posti più grandi. Sul resto
   nessuna correzione chiesta: si procede.
-  **Tappe (Director, ribaltabile):** i posti prendono i nomi del mondo nuovo: la ferrovia (1/4), il ponte (1/2), il tempio (3/4); sotto i
-  4.000 passi la ferrovia (1/3) e il tempio (2/3). Posizioni e passi del modello non cambiano. Il «capitolo» è l'ultimo posto raggiunto.
 - **D-062 La Home diventa un mondo illustrato (23/12/2026, William).** Su un video fatto con ChatGPT: «La vorrei così. O meglio di
   così. […] Con il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo
   durante la giornata.» Il paesaggio diventa fitto e colorato, da cartone giapponese, con un posto diverso a ogni tratto; Slo

@@ -54,5 +54,5 @@ obiettivo raggiunto. Da sistemare in I2: con cinque cifre il nastro «su 10.000�
 
 **Scelta di William, 23/12: «B, onde larghe».** Nessuna altra correzione chiesta. Vale per giorno, sera, notte e obiettivo raggiunto.
 
-**Tappe, Director 23/12:** ferrovia, ponte, tempio al posto di panchina, fontana, ponte; con l'obiettivo sotto i 4.000 passi, ferrovia e tempio. Vedi D-063. Il
-Developer cambia `RoadPlace`, le frasi e `SloTests`; i nomi li vede William.
+**D-064, 23/12:** niente nomi di posti e niente «capitolo»: la riga rossa e le frasi dicono quanta strada è fatta (`docs/design/T-042-testi.md`). Tappe
+sempre tre, a un quarto, metà e tre quarti. Supera il punto 3 di «Dove si fa meglio».

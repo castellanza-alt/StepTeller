@@ -21,15 +21,16 @@ Misure, piani e velocità di `mondo.json`: i pezzi nuovi entrano al posto dei ve
 | lanterne di pietra | lampioni, accesi di sera e di notte |
 | tempio sulla roccia | piazzetta con torre dell'orologio civica |
 | acero rosso e giardino | parco di città: panchina, platano, lampione |
-| petali di ciliegio | niente a Natale; fuori stagione foglie comuni |
+| petali di ciliegio | neve |
 
 Una città europea qualunque: nessun monumento riconoscibile, nessuna scritta sulle insegne, nessuna croce o altro simbolo religioso, nessuna persona. Deve sembrare **città**, non campagna.
 
-## Natale (1° dicembre – 6 gennaio)
-- **Neve in giro:** su tetti, rami, parapetti, lampioni e bordi della strada, più pochi fiocchi che scendono piano. «Un po'»: si vedono ancora i colori della città. La neve posata sta in
-  **immagini separate e trasparenti** sopra i pezzi, così dal 7 gennaio si spegne senza un secondo paesaggio.
+## Inverno (D-071: vale per tutta questa versione, non si spegne)
+- **Neve in giro:** su tetti, rami, parapetti, lampioni e bordi della strada, più pochi fiocchi che scendono piano. «Un po'»: si vedono ancora i colori della città. Nei sorgenti la
+  neve posata sta **separata**, perché la città senza neve servirà in primavera; all'app si consegnano immagini uniche con la neve già dentro.
 - **Sciarpa a Slo:** rossa a righe bianche, o un'altra soluzione se il rosso si perde contro il guscio. Un capo si muove col passo. Va bene in tutte le pose, nel primo piano dell'avvio e nei widget.
-- **E basta:** niente cappello, luci, regali, abete, slitta, icona di Natale.
+  Pezzo sostituibile: in futuro al suo posto maschera o costume.
+- **E basta:** niente cappello, luci, regali, abete, slitta, icona di Natale. Deve andare bene anche a febbraio.
 
 ## Immagini
 Canva funziona di nuovo (provato dal Director il 23/12). Il primo pezzo, `MAHelXl04Dc` in Canva, è nello stile giusto: casa gialla con persiane, panetteria con la tenda, lampione, albero; si può usare.
@@ -39,7 +40,7 @@ mandati a Canva niente nome dell'app né di persone. Di sera e di notte si ricol
 ## Consegna, in `/Volumes/SSD/Temp/NEAT/t046/`
 1. **Prima un video**, 10 s, 60 fps, 1178 × 2556, sotto i 25 MB: la Home di giorno coi testi e la strada di T-045, Slo **com'è nell'app** (disegno e passo) con la sciarpa, neve, dalla casa in poi. Almeno
    tre pezzi nuovi attraversati. Più un fermo di notte dello stesso punto. Si comincia coi pezzi che si vedono nel video, gli altri dopo.
-2. **Dopo il sì di William:** tutta la strada nelle tre luci con e senza neve, primo avvio, Storico, festa, fondali dei widget, sciarpa nei file Rive e nelle pose dei widget, specifica per il Developer.
+2. **Dopo il sì di William:** tutta la strada nelle tre luci con la neve, primo avvio, Storico, festa, fondali dei widget, sciarpa nei file Rive e nelle pose dei widget, specifica per il Developer.
 
 Prima di consegnare: guardare i fotogrammi ingranditi, nessun pezzo tagliato né giunta, fumetto e numeri leggibili con la neve, piedi che non scivolano. Dire quante immagini di Canva sono state usate.
 Niente simulatore: è del Developer. Nessun processo lasciato acceso.

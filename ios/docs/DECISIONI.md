@@ -29,11 +29,16 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-071 Aggiornamenti stagionali, niente interruttore (23/12/2026, William).** «No, non voglio un interruttore, vorrei che facessimo degli aggiornamenti stagionali. In questo momento inverno
+  gli metteremo dei vestiti e un background invernale e poi vedremo volta per volta e decideremo se per carnevale farlo in maschera, se per il periodo estivo metterlo in costume, magari con una
+  spiaggia invece di una città e così via.» Ogni stagione è un aggiornamento dell'app; la 2.0 esce con l'inverno e lo tiene fino all'aggiornamento dopo. Supera D-037 (date, interruttore, icona di
+  stagione) e le date di D-070; il Jolly in regalo di Natale resta. **Scelta del Director, ribaltabile:** una stagione è un pacchetto che si sostituisce (immagini, che cosa scende dal cielo, vestito
+  di Slo, due frasi). Le frasi di Slo si rivedono prima di tradurre. → T-046, T-047, T-048
 - **D-070 Lo stile resta quello dell'app; città europea al posto del Giappone; a Natale neve e sciarpa (23/12/2026, William).** «Usiamo lo stile che abbiamo adesso, però rendiamolo meno
   Giappone, perché in fondo noi non viviamo in Giappone, quindi cerchiamo di usare un paesaggio urbano meno caratteristico del Giappone. E poi, siccome siamo in periodo natalizio, io direi di
   mettere un po' di neve in giro, magari qualcosa addosso a Slow che sia prettamente natalizio, una sciarpa tipo, e basta.» Vale D-065 per tutta l'app, con D-067 e D-068; D-069 è superata.
   **Scelte del Director, ribaltabili:** restano cielo, colline, città bianca, torrente, viadotto e treno; cambiano monte, case, ponte rosso, lanterne, tempio, ciliegio e acero; città qualunque, senza
-  monumenti riconoscibili (D-064); neve e sciarpa dal 1° dicembre al 6 gennaio, spegnibili in Impostazioni (D-037); niente altro di natalizio, nemmeno l'icona. → T-046, T-047
+  monumenti riconoscibili (D-064); neve e sciarpa restano per tutta la versione (D-071); niente altro di natalizio, nemmeno l'icona. → T-046, T-047
 - **D-069 Lo stile è il Pop psichedelico, lo 04 dei nove (23/12/2026, William). SUPERATA da D-070 la sera stessa:** visto il video della R3, «Non lo so. Mi piacciono i
   mockup ma poi i video no. Torniamo a qualcosa di più normale». La R3 è chiusa. **Regola nuova del Director:** nessuno stile si propone più da un fermo, il primo giudizio è su pochi secondi in movimento. Storia: «Pop psichedelico.  Creiamo delle varianti?» Scelto contro il consiglio di
   Director e Designer (tre intensità: stampa crema, 05, 07), che è chiuso. Poi: «Allora, a me piace

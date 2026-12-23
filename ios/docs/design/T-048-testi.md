@@ -1,0 +1,42 @@
+# T-048 · Le frasi di Slo nella Home, seconda versione
+
+Director, 23/12/2026. **Proposta, non ancora approvata da William.** Quando dice sì sostituisce le frasi di Slo in `T-042-testi.md` e nella tabella «Home» di `T-039-testi.md`.
+William: «non sono sempre convinto delle frasi che abbiamo messo».
+
+**Criterio:** ogni frase dice una cosa utile, quasi sempre quanto manca; corta; niente frasi leziose. Slo ha un carattere solo: va piano, è testarda, scherza poco. Prima 33 frasi, ora 23.
+Una sola forma col genere (la 15). In rosso i numeri. `{dove}`: «a un quarto», «a metà», «a tre quarti», «all'obiettivo».
+
+| N. | Quando | Frase | |
+|---|---|---|---|
+| 1 | mattina, sotto l'1% | Buongiorno, {nome}! Partiamo piano, come piace a me. | nuova |
+| 2 | mattina, sotto l'1%; dopo mezzanotte | Oggi sono {obiettivo} passi. Io sono pronta. | nuova |
+| 3 | in strada, ultimo tratto compreso | Ancora {n} passi e siamo {dove}. | com'è |
+| 4 | in strada, ultimo tratto compreso | Cammina ancora {min} minuti e siamo {dove}. | costruzione di William |
+| 5 | pomeriggio, indietro | C'è tempo. Cammina ancora {min} minuti e siamo {dove}. | com'è |
+| 6 | meno di 500 passi a un quarto, metà o tre quarti | Quasi {dove}: ancora {n} passi. | com'è |
+| 7 | un quarto appena preso | Un quarto è fatto! Avanti così. | com'è |
+| 8 | metà appena presa | Siamo a metà! L'altra metà è più corta. | nuova |
+| 9 | tre quarti appena presi | Tre quarti fatti! Manca l'ultimo tratto. | com'è |
+| 10 | dal 90% | Quasi finito! Ancora {n} passi. | com'è |
+| 11 | sera, al massimo 30 minuti | Un giro di {min} minuti e per oggi abbiamo finito. | nuova |
+| 12 | sera, manca tanto, 18–21 | Ogni passo conta, anche stasera. | nuova |
+| 13 | sera, manca tanto, dalle 21 | Oggi va così. Domani si riparte. | nuova |
+| 14 | notte, prima di mezzanotte | Buonanotte, {nome}. A domani. | com'è |
+| 15 | obiettivo raggiunto | Obiettivo raggiunto! f Brava / m Bravo / n Ottimo, {nome}. | accorciata |
+| 16 | almeno 500 oltre | {n} passi in più. Ehi, aspettami! | nuova |
+| 17 | serie in pericolo, senza Jolly | Ancora {n} passi e la serie arriva a {serie} giorni. | com'è |
+| 18 | serie in pericolo, con Jolly | Se ti fermi qui, un Jolly salva la serie. | accorciata |
+| 19 | si tocca Slo | Vado piano, ma arrivo sempre. | com'è |
+| 20 | si tocca Slo | Un passo tuo, un passo mio. | com'è |
+| 21 | si tocca Slo, inverno | Che freddo! Camminando passa. | nuova |
+| 22 | si tocca Slo, inverno | Ti piace la sciarpa? | nuova |
+| 23 | nessun dato | Non riesco a vedere i tuoi passi. | com'è |
+
+Le due invernali cambiano a ogni aggiornamento stagionale (D-071).
+
+**Tolte:** «Strada nuova, oggi. Quando vuoi, io ci sono.» · «Mi sono appena stiracchiata…» · «Si cammina bene, oggi…» · «Ci siamo quasi…» · «Ultimo tratto…» · «Laggiù c'è il traguardo…» ·
+«Due passi insieme?…» · «…li facciamo con calma?» · «Un giretto prima di cena?…» · «Oggi siamo arrivate fin qui…» · «Io mi siedo un po'…» · «Io dormo qui…» · «Ci siamo! Da qui in poi è tutto
+regalo.» · «Il più è partire.» · solletico, eccomi, guscio, coda.
+
+## Mai approvati da William
+Notifiche, carte dei Jolly, Storico e Impostazioni di `T-039-testi.md`: glieli mandiamo dopo queste, poi parte la traduzione.

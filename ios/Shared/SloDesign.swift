@@ -75,6 +75,28 @@ struct SloPalette: Equatable {
         dashes: Color(hex: 0xC9B998), empty: Color(hex: 0xD3C5A9), road: Color(hex: 0x8D93A8), selection: Color(hex: 0xFFD9C8))
 }
 
+/// The shell button (T-040 §2), on and off. The same red at night: only grass and shadow change.
+struct ShellColors {
+    let dome: [Gradient.Stop]
+    let rim: [Color]
+    let edge, plates, notches, words: Color
+    /// Strength of the plates in shade and in light.
+    let shades: Double
+    let shines: Bool
+
+    static let on = ShellColors(
+        dome: [.init(color: SloPalette.glossTop, location: 0), .init(color: Color(hex: 0xE5231B), location: 0.45), .init(color: Color(hex: 0xA50F0A), location: 1)],
+        rim: [Color(hex: 0xFBEBC6), Color(hex: 0xDDBE84)], edge: SloPalette.inkColor, plates: SloPalette.inkColor, notches: Color(hex: 0x9A7B4B),
+        words: SloPalette.onRed, shades: 1, shines: true)
+    static let off = ShellColors(
+        dome: [.init(color: Color(hex: 0xD9D0C3), location: 0), .init(color: Color(hex: 0xC2B7A8), location: 1)],
+        rim: [Color(hex: 0xEDE6D8), Color(hex: 0xD6CCBA)], edge: Color(hex: 0x6B6257), plates: Color(hex: 0xA3988A), notches: Color(hex: 0xA99E8E),
+        words: Color(hex: 0x4A4238), shades: 0.5, shines: false)
+    static let wordsShadow = Color(hex: 0x5A0000, opacity: 0.55)
+    static let grassDay = Color(hex: 0x7DB04A), grassNight = Color(hex: 0x597553)
+    static let shadowDay = Color(hex: 0x3C4A1C, opacity: 0.22), shadowNight = Color(hex: 0x141A44, opacity: 0.28)
+}
+
 extension EnvironmentValues {
     @Entry var slo = SloPalette.day
 }

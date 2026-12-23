@@ -37,6 +37,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   identificativo, senza chiedere la lista; controllo ripetuto per una settimana; ciò che scrive Slo ha un segno e non si tocca); chi
   lascia l'app prima che Slo spunti ritrova l'entrata intera; se il motore delle animazioni non risponde, dopo 10 secondi
   l'introduzione va avanti con Slo ferma; dopo mezzanotte Slo è sveglia, dorme solo dalle 22 (20:30 a obiettivo raggiunto) a mezzanotte.
+- Il bottone dell'introduzione è il guscio di Slo (T-040, D3): spunta dal prato, si schiaccia sotto il dito, è di pietra chiara finché manca una
+  risposta e resta rosso mentre l'app lavora; scritte lunghe su una riga che si stringe, poi su due. Feste, Home e bottoni piccoli come prima, per ora.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

@@ -231,27 +231,6 @@ state riviste da un altro agente; la prima e l'ultima sono verificate solo legge
 motore che non risponde. **Da guardare su un iPhone vero:** aggiornamento dalla 1.3 subito dopo l'accensione e la salita della testa al rientro.
 Senza motore, su SE il fumetto copre la cima della testa di Slo ferma: caso d'emergenza, non toccato.
 
-### Developer, 23/12/2026 — quinta parte: il guscio nell'introduzione (D3, `9039e5b`)
-**Fatto.** `App/Slo/ShellButton.swift`, disegno nativo con i numeri di `guscio.json`, colori in `ShellColors` (`Shared/SloDesign.swift`). Disegno, riposo, premuto, spento,
-entrata, uscita, accensione, scritte lunghe, «Riduci movimento». Sta nel posto già previsto (96 punti, 76 su SE): nessuna scheda si è spostata. Si tocca tutta la cornice.
-Grigio solo nella 2 finché non si sceglie; mentre l'app lavora resta rosso e non risponde. Feste, «Apri Impostazioni», freccia del nome e bottoni piccoli: come prima.
-
-**Due scelte mie, piccole**
-- L'attesa di 0,6 s vale ora anche tra il guscio di una schermata e quello della successiva: prima ripartiva da zero e un doppio tocco sulla 5 poteva rispondere «Sì, avvisami».
-- Nei primi 0,06 s dell'entrata il guscio non si disegna: allungato, la cima usciva già di un filo dalla riga del prato.
-
-**Provato sul Simulatore**
-- Tutte le schermate, giorno e notte, su iPhone, SE e Pro Max. SE con testo xxxLarge e con il più grande, schermate 2, 5 e 6: ci sta tutto. Nella 5 con il testo più grande la scheda copre i
-  piedi di Slo, come prima del guscio.
-- Scritte lunghe della specifica, su iPhone e SE: una riga, tranne il portoghese su iPhone, su due; anche con testo xxxLarge.
-- Movimento guardato fotogramma per fotogramma: accensione, premuto, uscita, entrata. In Release circa 60 al secondo. «Riduci movimento»: velo e dissolvenze.
-- In una prova l'app ha risposto con 12 secondi di ritardo a un tocco su «Salta»: il Mac era sovraccarico (carico 58) e l'app non si è chiusa. Ripetuto a Mac scarico: 1 secondo, lettura dello schermo compresa.
-- 170 test, Debug, Release, Release per dispositivo senza firma, `registro.py`.
-
-**Revisione indipendente** (sola lettura): 5 rilievi, nessun blocco. Corretti: doppio tocco tra due schermate, etichetta di VoiceOver esplicita, velo più scuro dove cupola e orlo si
-sovrappongono. L'animazione dei colori, che temeva si interrompesse, nel film funziona. Lasciato: con VoiceOver, mentre l'app lavora, il guscio è annunciato come attivo ma non risponde.
-Le correzioni non sono state riviste da un altro agente; quella del doppio tocco è verificata solo leggendo il codice.
-
-**Non provato:** iPhone vero, VoiceOver acceso, scritta ingrandita di sistema tenendo premuto.
-
-**Consegna**, in `/Volumes/SSD/Temp/NEAT/t040/app/`: `T-040-guscio-schermate.png`, `T-040-guscio-film.mp4` (60 fps, Release, entrata e tocco).
+### Developer, 23/12/2026 — il guscio è da parte
+Costruito (`c69af5e`) prima che arrivasse la decisione di aspettare la prova di T-041 (D-062). Sta sul ramo `task/T-040-guscio`, con il suo Esito, e non è in questa PR: qui il codice è
+di nuovo quello di `2c314eb`, le tre correzioni. Per riprenderlo: annullare il commit che lo toglie, o prendere di nuovo `c69af5e`.

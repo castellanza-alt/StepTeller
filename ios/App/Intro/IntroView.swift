@@ -568,35 +568,29 @@ struct IntroView: View {
 
     // MARK: buttons
 
-    private func bottom(_ f: Frame) -> some View {
-        ZStack(alignment: .topLeading) {
+    @ViewBuilder private func bottom(_ f: Frame) -> some View {
+        Group {
             switch screen {
-            case 0 where beat >= 4: shell(f, 0, "Conosciamoci") { next() }
-            case 2 where beat >= 2: shell(f, 2, "Avanti") { answerAddress() }.disabled(address == nil)
-            case 3 where beat >= 1: shell(f, 3, "Ho capito") { next() }
-            case 4 where beat >= 1: shell(f, 4, "Va bene") { askHealth() }
-            case 5 where beat >= 1: shell(f, 5, average == nil ? "Va bene così" : "Partiamo da \(number(goal))") { store.goal = goal; scene.cheer(); next() }
+            case 0 where beat >= 4: RedButton("Conosciamoci") { next() }
+            case 2 where beat >= 2: RedButton("Avanti") { answerAddress() }.disabled(address == nil)
+            case 3 where beat >= 1: RedButton("Ho capito") { next() }
+            case 4 where beat >= 1: RedButton("Va bene") { askHealth() }
+            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))") { store.goal = goal; scene.cheer(); next() }
             case 6 where beat >= 1:
-                shell(f, 6, "Sì, avvisami") { answerReminder(true) }
-                Button("No, grazie") { answerReminder(false) }
-                    .slo(16, .heavy).foregroundStyle(c.isNight ? c.ink : c.muted).buttonStyle(.plain)
-                    .frame(maxWidth: .infinity, minHeight: 32).contentShape(Rectangle())
-                    .disabled(busy)
-                    .offset(y: f.slot(6) + f.slotHeight)
-                    .transition(.opacity)
-            case 7 where beat >= 1: shell(f, 7, "Andiamo!") { finish() }
+                VStack(spacing: 12) {
+                    RedButton("Sì, avvisami") { answerReminder(true) }
+                    Button("No, grazie") { answerReminder(false) }
+                        .slo(16, .heavy).foregroundStyle(c.isNight ? c.ink : c.muted).buttonStyle(.plain)
+                        .frame(minHeight: 32).contentShape(Rectangle())
+                }
+            case 7 where beat >= 1: RedButton("Andiamo!") { finish() }
             default: EmptyView()
             }
         }
+        .disabled(busy)
         .padding(.horizontal, 24)
-    }
-
-    /// In the place of its own screen, also while it leaves. While the app works it stays red: grey only without an answer.
-    private func shell(_ f: Frame, _ screen: Int, _ title: String, action: @escaping () -> Void) -> some View {
-        ShellButton(title, busy: busy, action: action)
-            .frame(height: f.slotHeight)
-            .offset(y: f.slot(screen))
-            .transition(.shell(still: still))
+        .offset(y: f.slot(screen) + (f.slotHeight - 62) / 2)
+        .transition(.opacity)
     }
 
     // MARK: story

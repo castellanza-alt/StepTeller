@@ -45,6 +45,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   in 5 secondi al massimo, e parla solo quando è arrivata; schermata di lancio blu, senza disegni, che si dissolve nella Home.
   I giorni di fila salgono quando Slo arriva alla bandierina; quando dorme dice solo le frasi della notte. La festa
   non va più persa se si chiude NEAT mentre Slo cammina.
+- Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
+  versioni scura, colorata e trasparente di iOS (Icon Composer).
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

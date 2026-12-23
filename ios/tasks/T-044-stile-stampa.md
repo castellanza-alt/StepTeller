@@ -30,10 +30,25 @@ Nel riferimento il movimento è solo in Slo; il resto è fermo e diviso in fasce
 mezzo nessuna cosa così infantile.» La strada in basso va da un letto al traguardo; in mezzo solo la parte fatta e dove sta Slo, al massimo tacche sui quarti. Nei mockup «34 min
 all'obiettivo». Il traguardo può essere a scacchi, non una bandierina giocattolo. Il paesaggio grande resta. Tono energico e grafico, meno giocattolo.
 
+## I nove stili di William (23/12)
+Una tavola con nove Home: «magari fai dei mockup con questi stili. vediamo come vanno. che ne dici? aggiungi ai mockup da fare».
+Riferimento: `/Volumes/SSD/Temp/NEAT/t044/rif/william-nove-stili.png`. Sono 01 Cyber ukiyo-e, 02 Sumi-e a pennello, 03 Street graffiti, 04 Pop psichedelico, 05 Shonen
+impact, 06 Mecha industriale, 07 Noir a inchiostro, 08 Geometrico costruttivista, 09 Risograph glitch.
+
+**Tutti e nove, sulla stessa Home:** stessa composizione, stessi pezzi, stessi testi; cambia solo il trattamento (segno, trama, colori, sfondo, numeri). Così si confronta lo stile, non
+il disegno. Fermi veloci, non finiti. La composizione è la migliore tra A, B e C.
+- Dal riferimento si prende lo stile, non gli errori: valgono D-067 (obiettivo, letto, niente simboli in mezzo) e Slo con ciglia e guance rosse in tutti e nove.
+- Colori: 02, 03, 05, 07 e 08 stanno già nei nostri quattro inchiostri. 01, 04, 06 e 09 ne escono: si fanno col loro carattere, tenendo crema, rosso e blu notte come base.
+- 05 e 04: niente raggi dal sole rosso. In 05 le linee di velocità partono da dove va Slo, e il sole non è il loro centro.
+- Per ognuno una riga: si legge bene? si anima? si costruisce con forme native o servono immagini nuove?
+
+**Idea del Director, da provare in una riga a parte:** uno stile solo che cambia intensità con la giornata. Stampa crema mentre si cammina, 05 all'arrivo, 07 di notte.
+
 ## Che cosa serve
 **Primo giro, da mandare appena pronto:**
 1. **Home di giorno, tre versioni** con dinamismo crescente: **A** vicina al riferimento, **B** diagonale, **C** spinta al massimo.
-2. **Un video breve** (5–8 s, 60 fps) della versione consigliata: Slo cammina, il mondo scorre a piani, il numero sale, qualcosa passa davanti.
+2. **I nove stili** in una tavola 3 × 3, più le nove immagini singole; la riga a parte con stampa, 05 e 07 insieme.
+3. **Un video breve** (5–8 s, 60 fps) solo dopo che William ha scelto lo stile: Slo cammina, il mondo scorre a piani, il numero sale, qualcosa passa davanti.
 **Secondo giro, sulla versione consigliata:** Home di notte e di sera, festa, Storico, primo avvio, widget medio e piccolo.
 
 ## Regole

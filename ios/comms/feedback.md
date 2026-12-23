@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, frasi con «obiettivo» al posto di «bandierina»: «Vanno bene» → T-045
 - **23/12/2026**: «non usiamo bandierina, è Obiettivo. E anche i simboli intermdi non hanno senso (ponte, tram, ecc) Si parte dal letto e si arriva al traguardo o obiettivo. nel
   mezzo nessuna cosa così infantile.» → D-067
 - **23/12/2026**, immagine della Home rifatta da un'altra IA (crema, rosso, blu notte, nero): «mentre QA lavora chiedi a design di fare mockup sulla base di questo stile. teniamo

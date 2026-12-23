@@ -40,13 +40,15 @@ strada» (50–65) · «quasi tre quarti di strada» (65–75) · «più di tre 
 Esempio: «Sabato: 8.120 passi, più di tre quarti di strada.»
 
 ## Ultima schermata del primo avvio, per chi ha già camminato (approvati da William il 23/12/2026: «Vanno bene»)
+**Superati lo stesso giorno da D-067:** valgono le due frasi della tabella qui sotto.
+
 Solo la riga piccola; il titolo non cambia. Numeri veri di oggi, tappe a 1/4, 1/2 e 3/4 dell'obiettivo.
 - Nessuna tappa presa (com'è oggi): «La prima tappa è a {passi} passi. Io sono già sulla strada.»
 - Una o due tappe prese: «La prossima tappa è a {passi} passi. Io sono già sulla strada.»
 - Tre tappe prese: «Manca solo la bandierina, a {passi} passi. Io sono già sulla strada.»
 - Bandierina presa: «La bandierina di oggi è già presa. Ti aspetto lì.»
 
-## «Obiettivo» al posto di «bandierina» (D-067) · proposte del Director, 23/12/2026, DA APPROVARE
+## «Obiettivo» al posto di «bandierina» (D-067) · approvate da William il 23/12/2026 («Vanno bene»)
 | Dove | Oggi | Nuovo |
 |---|---|---|
 | Home, widget | {min} min alla bandierina | {min} min all'obiettivo |

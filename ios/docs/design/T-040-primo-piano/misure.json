@@ -1,0 +1,686 @@
+{
+ "iphone-0": {
+  "S": 0,
+  "testa_y": 451.0,
+  "testa_x": [
+   113.6,
+   214.3
+  ],
+  "bocca": [
+   183.2,
+   517.6
+  ],
+  "fumetto_fondo": 431.0,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 350.0,
+  "coda_x": 160.7,
+  "comandi": null,
+  "posto_bottone": [
+   654.0,
+   750.0
+  ]
+ },
+ "iphone-1": {
+  "S": 210.0,
+  "testa_y": 241.0,
+  "testa_x": [
+   113.6,
+   214.3
+  ],
+  "bocca": [
+   183.2,
+   307.6
+  ],
+  "fumetto_fondo": 221.0,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 140.0,
+  "coda_x": 160.7,
+  "comandi": [
+   446,
+   506
+  ],
+  "posto_bottone": null
+ },
+ "iphone-2": {
+  "S": 108.0,
+  "testa_y": 343.0,
+  "testa_x": [
+   113.6,
+   214.3
+  ],
+  "bocca": [
+   183.2,
+   409.6
+  ],
+  "fumetto_fondo": 323.0,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 242.0,
+  "coda_x": 160.7,
+  "comandi": [
+   548,
+   724
+  ],
+  "posto_bottone": [
+   736,
+   832
+  ]
+ },
+ "iphone-3": {
+  "S": 0,
+  "testa_y": 451.0,
+  "testa_x": [
+   51.6,
+   152.3
+  ],
+  "bocca": [
+   121.2,
+   517.6
+  ],
+  "fumetto_fondo": 431.0,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 350.0,
+  "coda_x": 98.7,
+  "comandi": null,
+  "posto_bottone": [
+   736.0,
+   832.0
+  ]
+ },
+ "iphone-4": {
+  "S": 18.0,
+  "testa_y": 432.5,
+  "testa_x": [
+   127.4,
+   242.2
+  ],
+  "bocca": [
+   206.7,
+   508.4
+  ],
+  "fumetto_fondo": 412.5,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 331.5,
+  "coda_x": 184.2,
+  "comandi": [
+   652,
+   724
+  ],
+  "posto_bottone": [
+   736,
+   832
+  ]
+ },
+ "iphone-5": {
+  "S": 92.0,
+  "testa_y": 358.5,
+  "testa_x": [
+   127.4,
+   242.2
+  ],
+  "bocca": [
+   206.7,
+   434.4
+  ],
+  "fumetto_fondo": 338.5,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 257.5,
+  "coda_x": 184.2,
+  "comandi": [
+   578,
+   724
+  ],
+  "posto_bottone": [
+   736,
+   832
+  ]
+ },
+ "iphone-6": {
+  "S": 116.0,
+  "testa_y": 334.5,
+  "testa_x": [
+   127.4,
+   242.2
+  ],
+  "bocca": [
+   206.7,
+   410.4
+  ],
+  "fumetto_fondo": 314.5,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 233.5,
+  "coda_x": 184.2,
+  "comandi": [
+   554,
+   692
+  ],
+  "posto_bottone": [
+   704,
+   800
+  ]
+ },
+ "iphone-7": {
+  "S": 0,
+  "testa_y": 451.0,
+  "testa_x": [
+   86.6,
+   187.3
+  ],
+  "bocca": [
+   156.2,
+   517.6
+  ],
+  "fumetto_fondo": 431.0,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 350.0,
+  "coda_x": 133.7,
+  "comandi": null,
+  "posto_bottone": [
+   654.0,
+   750.0
+  ]
+ },
+ "se-0": {
+  "S": 0,
+  "testa_y": 357.4,
+  "testa_x": [
+   108.4,
+   204.5
+  ],
+  "bocca": [
+   174.8,
+   420.9
+  ],
+  "fumetto_fondo": 343.4,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 304.4,
+  "coda_x": 156.3,
+  "comandi": null,
+  "posto_bottone": [
+   551.5,
+   627.5
+  ]
+ },
+ "se-1": {
+  "S": 198.5,
+  "testa_y": 158.8,
+  "testa_x": [
+   108.4,
+   204.5
+  ],
+  "bocca": [
+   174.8,
+   222.4
+  ],
+  "fumetto_fondo": 144.8,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 105.8,
+  "coda_x": 156.3,
+  "comandi": [
+   351,
+   403
+  ],
+  "posto_bottone": null
+ },
+ "se-2": {
+  "S": 130.5,
+  "testa_y": 226.8,
+  "testa_x": [
+   108.4,
+   204.5
+  ],
+  "bocca": [
+   174.8,
+   290.4
+  ],
+  "fumetto_fondo": 212.8,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 173.8,
+  "coda_x": 156.3,
+  "comandi": [
+   419,
+   575
+  ],
+  "posto_bottone": [
+   583,
+   659
+  ]
+ },
+ "se-3": {
+  "S": 24,
+  "testa_y": 333.4,
+  "testa_x": [
+   49.2,
+   145.3
+  ],
+  "bocca": [
+   115.6,
+   396.9
+  ],
+  "fumetto_fondo": 319.4,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 280.4,
+  "coda_x": 97.1,
+  "comandi": null,
+  "posto_bottone": [
+   583.0,
+   659.0
+  ]
+ },
+ "se-4": {
+  "S": 59.9,
+  "testa_y": 297.0,
+  "testa_x": [
+   121.5,
+   231.1
+  ],
+  "bocca": [
+   197.3,
+   369.5
+  ],
+  "fumetto_fondo": 283.0,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 244.0,
+  "coda_x": 178.8,
+  "comandi": [
+   503,
+   575
+  ],
+  "posto_bottone": [
+   583,
+   659
+  ]
+ },
+ "se-5": {
+  "S": 125.9,
+  "testa_y": 231.0,
+  "testa_x": [
+   121.5,
+   231.1
+  ],
+  "bocca": [
+   197.3,
+   303.5
+  ],
+  "fumetto_fondo": 217.0,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 178.0,
+  "coda_x": 178.8,
+  "comandi": [
+   437,
+   575
+  ],
+  "posto_bottone": [
+   583,
+   659
+  ]
+ },
+ "se-6": {
+  "S": 141.9,
+  "testa_y": 215.0,
+  "testa_x": [
+   121.5,
+   231.1
+  ],
+  "bocca": [
+   197.3,
+   287.5
+  ],
+  "fumetto_fondo": 201.0,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 162.0,
+  "coda_x": 178.8,
+  "comandi": [
+   421,
+   543
+  ],
+  "posto_bottone": [
+   551,
+   627
+  ]
+ },
+ "se-7": {
+  "S": 0,
+  "testa_y": 357.4,
+  "testa_x": [
+   82.6,
+   178.7
+  ],
+  "bocca": [
+   149.0,
+   420.9
+  ],
+  "fumetto_fondo": 343.4,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 304.4,
+  "coda_x": 130.5,
+  "comandi": null,
+  "posto_bottone": [
+   551.5,
+   627.5
+  ]
+ },
+ "promax-0": {
+  "S": 0,
+  "testa_y": 506.1,
+  "testa_x": [
+   127.0,
+   240.0
+  ],
+  "bocca": [
+   205.1,
+   580.8
+  ],
+  "fumetto_fondo": 486.1,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 397.1,
+  "coda_x": 182.6,
+  "comandi": null,
+  "posto_bottone": [
+   732.6,
+   828.6
+  ]
+ },
+ "promax-1": {
+  "S": 194.6,
+  "testa_y": 311.4,
+  "testa_x": [
+   127.0,
+   240.0
+  ],
+  "bocca": [
+   205.1,
+   386.2
+  ],
+  "fumetto_fondo": 291.4,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 202.4,
+  "coda_x": 182.6,
+  "comandi": [
+   540,
+   600
+  ],
+  "posto_bottone": null
+ },
+ "promax-2": {
+  "S": 82.6,
+  "testa_y": 423.4,
+  "testa_x": [
+   127.0,
+   240.0
+  ],
+  "bocca": [
+   205.1,
+   498.2
+  ],
+  "fumetto_fondo": 403.4,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 314.4,
+  "coda_x": 182.6,
+  "comandi": [
+   652,
+   828
+  ],
+  "posto_bottone": [
+   840,
+   936
+  ]
+ },
+ "promax-3": {
+  "S": 0,
+  "testa_y": 506.1,
+  "testa_x": [
+   57.4,
+   170.4
+  ],
+  "bocca": [
+   135.5,
+   580.8
+  ],
+  "fumetto_fondo": 486.1,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 397.1,
+  "coda_x": 113.0,
+  "comandi": null,
+  "posto_bottone": [
+   840.0,
+   936.0
+  ]
+ },
+ "promax-4": {
+  "S": 0,
+  "testa_y": 505.5,
+  "testa_x": [
+   142.4,
+   271.3
+  ],
+  "bocca": [
+   231.5,
+   590.7
+  ],
+  "fumetto_fondo": 485.5,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 396.5,
+  "coda_x": 209.0,
+  "comandi": [
+   756,
+   828
+  ],
+  "posto_bottone": [
+   840,
+   936
+  ]
+ },
+ "promax-5": {
+  "S": 68.3,
+  "testa_y": 437.2,
+  "testa_x": [
+   142.4,
+   271.3
+  ],
+  "bocca": [
+   231.5,
+   522.4
+  ],
+  "fumetto_fondo": 417.2,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 328.2,
+  "coda_x": 209.0,
+  "comandi": [
+   682,
+   828
+  ],
+  "posto_bottone": [
+   840,
+   936
+  ]
+ },
+ "promax-6": {
+  "S": 92.3,
+  "testa_y": 413.2,
+  "testa_x": [
+   142.4,
+   271.3
+  ],
+  "bocca": [
+   231.5,
+   498.4
+  ],
+  "fumetto_fondo": 393.2,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 304.2,
+  "coda_x": 209.0,
+  "comandi": [
+   658,
+   796
+  ],
+  "posto_bottone": [
+   808,
+   904
+  ]
+ },
+ "promax-7": {
+  "S": 0,
+  "testa_y": 506.1,
+  "testa_x": [
+   96.7,
+   209.7
+  ],
+  "bocca": [
+   174.8,
+   580.8
+  ],
+  "fumetto_fondo": 486.1,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 397.1,
+  "coda_x": 152.3,
+  "comandi": null,
+  "posto_bottone": [
+   732.6,
+   828.6
+  ]
+ },
+ "iphone-1-senza-tastiera": {
+  "S": 0,
+  "testa_y": 451.0,
+  "testa_x": [
+   113.6,
+   214.3
+  ],
+  "bocca": [
+   183.2,
+   517.6
+  ],
+  "fumetto_fondo": 431.0,
+  "fumetto_x": [
+   18,
+   375
+  ],
+  "fumetto_max": 350.0,
+  "coda_x": 160.7,
+  "comandi": [
+   658.0,
+   718.0
+  ],
+  "posto_bottone": null
+ },
+ "se-1-senza-tastiera": {
+  "S": 0,
+  "testa_y": 357.4,
+  "testa_x": [
+   108.4,
+   204.5
+  ],
+  "bocca": [
+   174.8,
+   420.9
+  ],
+  "fumetto_fondo": 343.4,
+  "fumetto_x": [
+   14,
+   361
+  ],
+  "fumetto_max": 304.4,
+  "coda_x": 156.3,
+  "comandi": [
+   555.5,
+   607.5
+  ],
+  "posto_bottone": null
+ },
+ "promax-1-senza-tastiera": {
+  "S": 0,
+  "testa_y": 506.1,
+  "testa_x": [
+   127.0,
+   240.0
+  ],
+  "bocca": [
+   205.1,
+   580.8
+  ],
+  "fumetto_fondo": 486.1,
+  "fumetto_x": [
+   18,
+   422
+  ],
+  "fumetto_max": 397.1,
+  "coda_x": 182.6,
+  "comandi": [
+   736.6,
+   796.6
+  ],
+  "posto_bottone": null
+ }
+}

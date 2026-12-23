@@ -1,6 +1,6 @@
 # T-048 · Le frasi di Slo nella Home, seconda versione
 
-Director, 23/12/2026. **Proposta, non ancora approvata da William.** Quando dice sì sostituisce le frasi di Slo in `T-042-testi.md` e nella tabella «Home» di `T-039-testi.md`.
+Director, 23/12/2026. **Frasi 1–23 approvate da William il 23/12/2026** («Ok vanno bene»). Sostituiscono le frasi di Slo in `T-042-testi.md` e nella tabella «Home» di `T-039-testi.md`.
 William: «non sono sempre convinto delle frasi che abbiamo messo».
 
 **Criterio:** ogni frase dice una cosa utile, quasi sempre quanto manca; corta; niente frasi leziose. Slo ha un carattere solo: va piano, è testarda, scherza poco. Prima 33 frasi, ora 23.
@@ -12,7 +12,7 @@ Una sola forma col genere (la 15). In rosso i numeri. `{dove}`: «a un quarto»,
 | 2 | mattina, sotto l'1%; dopo mezzanotte | Oggi sono {obiettivo} passi. Io sono pronta. | nuova |
 | 3 | in strada, ultimo tratto compreso | Ancora {n} passi e siamo {dove}. | com'è |
 | 4 | in strada, ultimo tratto compreso | Cammina ancora {min} minuti e siamo {dove}. | costruzione di William |
-| 5 | pomeriggio, indietro | C'è tempo. Cammina ancora {min} minuti e siamo {dove}. | com'è |
+| 5 | indietro rispetto al solito (T-049) | C'è tempo. Cammina ancora {min} minuti e siamo {dove}. | com'è |
 | 6 | meno di 500 passi a un quarto, metà o tre quarti | Quasi {dove}: ancora {n} passi. | com'è |
 | 7 | un quarto appena preso | Un quarto è fatto! Avanti così. | com'è |
 | 8 | metà appena presa | Siamo a metà! L'altra metà è più corta. | nuova |
@@ -31,6 +31,10 @@ Una sola forma col genere (la 15). In rosso i numeri. `{dove}`: «a un quarto»,
 | 21 | si tocca Slo, inverno | Che freddo! Camminando passa. | nuova |
 | 22 | si tocca Slo, inverno | Ti piace la sciarpa? | nuova |
 | 23 | nessun dato | Non riesco a vedere i tuoi passi. | com'è |
+
+| 24 | avanti rispetto al solito | Sei avanti: {n} passi più del solito. | **da approvare** |
+| 25 | in linea col solito | Sei in linea col tuo solito. | **da approvare** |
+| 26 | indietro rispetto al solito | {n} passi meno del solito. Cammina {min} minuti e sei in pari. | **da approvare** |
 
 Le due invernali cambiano a ogni aggiornamento stagionale (D-071).
 

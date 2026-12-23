@@ -10,9 +10,9 @@ I testi nuovi della 2.0 sono scritti in italiano dentro il codice: circa 130, ci
 sta già nei cataloghi in dieci lingue e si riusa. La voce cattiva non si traduce né si tocca.
 
 ## Passi
-1. **Frasi della Home:** proposta in `docs/design/T-048-testi.md`, aspetta William.
+1. **Frasi della Home:** 1–23 approvate il 23/12 (`docs/design/T-048-testi.md`); 24–26 (T-049) aspettano William.
 2. **Resto dei testi** mai approvati (notifiche, carte dei Jolly, Storico, Impostazioni): a William subito dopo.
-3. **Developer, dopo T-047:** tutti i testi nei cataloghi, con plurali e parti in rosso, prova che nessun testo mostrato resti fuori. Non dipende dalle parole definitive. Togliere le chiavi non più usate.
+3. **Developer, dopo T-047 e T-049:** tutti i testi nei cataloghi, con plurali e parti in rosso, prova che nessun testo mostrato resti fuori. Non dipende dalle parole definitive. Togliere le chiavi non più usate.
 4. **Traduttore, solo sui testi approvati:** 9 lingue, forme col genere dove la lingua le chiede, limiti di lunghezza del fumetto e delle targhe.
 5. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
 

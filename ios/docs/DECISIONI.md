@@ -29,6 +29,10 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-072 Slo conosce il tuo solito, ora per ora (23/12/2026, William).** «Vorrei che questa applicazione guardasse come normalmente l'utente fa i propri passi durante il giorno. […] Senza
+  mostrarlo all'utente, se avesse un grafico storico dei passi ora per ora, saprebbe ora per ora dire all'utente se è avanti o indietro rispetto al suo solito.» **Scelte del Director, ribaltabili:**
+  ultime otto settimane, feriali e fine settimana separati; avanti o indietro solo fuori dalla metà centrale dei giorni e con almeno 500 passi di differenza; lo dice nel fumetto della Home, non in
+  notifiche e widget; i dati restano sul telefono. Sostituisce la regola fissa 7–21. → T-049
 - **D-071 Aggiornamenti stagionali, niente interruttore (23/12/2026, William).** «No, non voglio un interruttore, vorrei che facessimo degli aggiornamenti stagionali. In questo momento inverno
   gli metteremo dei vestiti e un background invernale e poi vedremo volta per volta e decideremo se per carnevale farlo in maschera, se per il periodo estivo metterlo in costume, magari con una
   spiaggia invece di una città e così via.» Ogni stagione è un aggiornamento dell'app; la 2.0 esce con l'inverno e lo tiene fino all'aggiornamento dopo. Supera D-037 (date, interruttore, icona di

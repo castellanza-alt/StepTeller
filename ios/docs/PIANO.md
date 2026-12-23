@@ -110,7 +110,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-046 Paesaggio di città al posto del Giappone, neve posata e sciarpa (D-070) | Designer | `design/T-046-citta` | aperto il 23/12, sera: prima un video di 10 s, poi il resto dopo il sì di William. Canva funziona di nuovo, tetto di 10 immagini, nessun acquisto |
 | T-047 Inverno nella 2.0: neve che scende, stagione come pacchetto da sostituire (D-071) | Developer, QA | `task/T-047-natale` | aperto il 23/12, sera, sopra T-045; niente interruttore né date; i disegni arrivano da T-046 |
 | T-048 Frasi definitive di Slo e dieci lingue (D-071) | Director, Developer, Traduttore, QA | | 23 frasi della Home **approvate da William il 23/12** (`docs/design/T-048-testi.md`); poi notifiche, carte, Storico e Impostazioni; circa 130 testi oggi solo in italiano nel codice |
-| T-049 Il solito ora per ora: Slo dice se sei avanti o indietro (D-072) | Developer, QA | `task/T-049-solito` | aperto il 23/12, sera, dopo T-047; regola provata con dati finti; tre frasi da approvare |
+| T-049 Il solito ora per ora: Slo dice se sei avanti o indietro (D-072) | Developer, QA | `task/T-049-solito` | aperto il 23/12, sera, dopo T-047; regola provata con dati finti; dalle 20 spinge comunque (D-073); frasi 24–27 approvate, 28 e avviso della sera da approvare |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

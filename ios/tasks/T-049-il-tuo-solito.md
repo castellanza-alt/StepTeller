@@ -20,14 +20,23 @@ Oggi «indietro» vuol dire meno passi di una giornata regolare dalle 7 alle 21,
 ## Che cosa cambia in Slo
 - La regola fissa 7–21 sparisce. Se il solito non si conosce valgono le frasi 3 e 4 di `T-048-testi.md`.
 - Precedenze di prima: nessun dato, obiettivo, notte, quarto appena preso, serie in pericolo, quasi a un quarto, ultimo tratto vengono prima. Poi avanti, in linea, indietro.
-- **In linea** si alterna con le frasi 3 e 4, che restano le più frequenti. **Indietro** alterna la 26 e la 5; mai dopo le 21, mai con la serie in pericolo.
-- Dalle 18 alle 21, se è avanti o indietro, le frasi 24 e 26 si alternano con la 11 e la 12.
-- Frasi 24–26: **da approvare da William** (`T-048-testi.md`).
+- **In linea** si alterna con le frasi 3 e 4, che restano le più frequenti. **Indietro** alterna la 26 e la 5; mai con la serie in pericolo.
+- Dalle 18 alle 20, se è avanti o indietro, le frasi 24 e 26 si alternano con la 11 e la 12.
+- Frasi 24–26 approvate da William il 23/12.
+
+## Dalle 20 Slo spinge comunque (D-073)
+William: «dopo una certa ora deve iniziare comunque a stimolare l'utente. Per esempio dopo le ore 20 devi dirgli qualcosa del tipo: dai, ti mancano 1000 passi, virgola, bastano n minuti.»
+- Dalle 20 alle 22, a obiettivo non raggiunto, **niente** avanti, in linea o indietro, anche se è il suo solito: valgono la 27 (fino a 45 minuti) o la 28 (oltre). La 28 dice i passi di 10 minuti al suo passo,
+  arrotondati alle centinaia. Vengono prima di «quasi a un quarto», quarto appena preso e ultimo tratto.
+- Con la serie in pericolo si alternano la 27 e la 17; dalle 21, con un Jolly e più di 45 minuti, la 28 e la 18.
+- Singolari: «ti manca 1 passo», «basta 1 minuto».
+- Dalle 22 Slo dorme come oggi; prima di mezzanotte, a obiettivo mancato, si alternano la 14 e la 13.
+- **Avviso della sera:** testi nuovi in `T-048-testi.md`, stessa ora e stesse regole di oggi. Da approvare: metterli per ultimi, in un commit a parte.
 
 ## Limiti
 - **Non si mostra:** nessun grafico, nessuna voce in Impostazioni o Storico.
 - I numeri del solito restano sul telefono: né iCloud, né Backup, né rete. Si ricalcolano una volta al giorno alla prima apertura; l'ultimo calcolo si tiene, così Slo parla subito.
-- Notifiche e widget non cambiano.
+- Nei widget e nelle altre notifiche non cambia niente; il solito non entra nemmeno nell'avviso della sera.
 - Cambio dell'ora e viaggi: ore del calendario del telefono.
 
 ## Consegna

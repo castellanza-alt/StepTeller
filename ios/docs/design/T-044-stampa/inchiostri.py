@@ -35,9 +35,8 @@ def mezzo(d, tono):
     return np.clip((1.5 * np.sqrt(tono) - d) * 4.5 + .5, 0, 1) * (tono > .02)
 
 
-def stampa(rgb, al, linea=3, tono="", passo=9.0):
-    """rgb non premoltiplicato, 0..1. Ogni pixel prende un inchiostro; le vie di mezzo diventano puntini."""
-    h, w = al.shape; d = punti(h, w, passo)
+def mappe(rgb):
+    """Che cosa c'e' in ogni pixel del disegno di oggi: luce (L), nero della linea (n) e i colori, da 0 a 1."""
     q = cv2.bilateralFilter(rgb.astype(np.float32), 9, .16, 5); q = cv2.bilateralFilter(q, 9, .12, 5)
     r, g, b = q[..., 0], q[..., 1], q[..., 2]; mx, mn = q.max(2), q.min(2); L = .3 * r + .59 * g + .11 * b; sat = (mx - mn) / np.maximum(mx, .05)
     rosso = passa(r - np.maximum(g, b), .22, .30) * passa(r / np.maximum(g, .02), 1.55, 1.8)
@@ -45,6 +44,12 @@ def stampa(rgb, al, linea=3, tono="", passo=9.0):
     verde = passa(g - r, .02, .06) * passa(g - b, .02, .07); azz = passa(b - r, .06, .12) * (1 - verde)
     giallo = passa(r - b, .45, .55) * passa(g - b, .30, .40) * passa(L, .68, .74) * (1 - rosso) * (1 - verde)
     legno = passa(r - b, .10, .16) * passa(sat, .28, .36) * (1 - rosso) * (1 - verde) * (1 - giallo) * (1 - rosa)
+    return dict(L=L, rosso=rosso, rosa=rosa, verde=verde, azz=azz, giallo=giallo, legno=legno, n=1 - passa(rgb.max(2), .17, .27))
+
+
+def stampa(rgb, al, linea=3, tono="", passo=9.0):
+    """rgb non premoltiplicato, 0..1. Ogni pixel prende un inchiostro; le vie di mezzo diventano puntini."""
+    h, w = al.shape; d = punti(h, w, passo); m = mappe(rgb); L, rosso, rosa, verde, azz, giallo, legno = (m[k] for k in ("L", "rosso", "rosa", "verde", "azz", "giallo", "legno"))
     mix = lambda a, c, m: a * (1 - m[..., None]) + c * m[..., None]
     piatto = lambda c: np.broadcast_to(c, (h, w, 3)).astype(np.float32)
     # neutri (muri, pietra, tetti): blu notte in ombra, sabbia, crema in luce
@@ -62,7 +67,7 @@ def stampa(rgb, al, linea=3, tono="", passo=9.0):
     p = mix(piatto(CREMA), piatto(ROSSO), passa(-L, -.80, -.77)); p = mix(p, piatto(CREMA), mezzo(d, .35 * passa(L, .70, .74))); o = mix(o, p, rosa)
     o = mix(o, mix(piatto(SCURO), piatto(ROSSO), passa(L, .22, .27)), rosso); o = mix(o, piatto(GIALLO), giallo)
     # la linea: il nero di prima, ingrossato
-    n = 1 - passa(rgb.max(2), .17, .27)
+    n = m["n"]
     if linea:
         n = cv2.dilate(n, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (linea, linea))); n = cv2.GaussianBlur(n, (0, 0), .7)
     if tono != "bosco":
@@ -84,7 +89,8 @@ def orlo(al, px):
     return cv2.GaussianBlur(cv2.dilate(al, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * px + 1,) * 2)), (0, 0), .7)
 
 
-def fai(n):
+def carica(n):
+    """Il ritaglio di oggi, alla misura giusta: rgb non premoltiplicato e trasparenza."""
     f, largo, riq, sp, linea, tono = PEZZI[n]
     a = cv2.imread(M + f + ".png", -1).astype(np.float32) / 255
     if riq:
@@ -100,7 +106,11 @@ def fai(n):
         t = (1 - np.sqrt(1 - u ** 2)) * np.where(x > .5, .50, 1.0) * h + (u > 0) * 5 * np.abs(np.sin(x * w / 13)) + np.where(x > .5, .10, .03) * h * (u > 0); al = al * (np.arange(h)[:, None] > t[None])
     if tono not in ("monte", "bosco"):
         c, al = (np.pad(q, ((m, 0), (m, m)) + ((0, 0),) * (q.ndim - 2)) for q in (c, al))
-    rgb = np.clip(c / np.maximum(al[..., None], 1e-3), 0, 1); al = passa(al, .35, .65)
+    return np.clip(c / np.maximum(al[..., None], 1e-3), 0, 1), passa(al, .35, .65)
+
+
+def fai(n):
+    (rgb, al), (_, _, _, sp, linea, tono) = carica(n), PEZZI[n]
     o = monte(rgb, al) if tono == "monte" else stampa(rgb, al, linea, tono)
     px = 5 if tono in ("monte", "bosco") else 4
     fuori = orlo(al, px); o = o * al[..., None] + NERO * (1 - al[..., None]); al = np.maximum(al, fuori)

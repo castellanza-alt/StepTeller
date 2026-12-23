@@ -1,5 +1,35 @@
 # M3. Le immagini di tutta la strada
 
+## Esito, 23/12/2026
+
+**La strada è montata nelle tre luci, treno compreso. I crediti AI di Canva sono finiti: mi sono fermato (D-035).**
+Tavola `m3/M3-strada.png`; le 15 schermate 1179 × 2556 sono `m3/tappa-1…5-giorno|sera|notte.png` (SSD, `t041/`).
+
+**Conto Canva:** 15 immagini (12 previste, treno, due colline rifatte), 9 ingrandimenti riusciti e 1 rifiutato per crediti finiti,
+1 foglio di lavoro («Magenta Background», `DAHei_CE-0A`). Due ingrandimenti sono andati persi: le fronde (Canva aveva tolto il fondo, e
+ingrandendo lo riempie di sfumature) e la prima collina 3b. Nessun acquisto.
+
+| Pezzo | Stato |
+| --- | --- |
+| 1 cielo, 2 monte, 3a città, 4c ponte, 4d tempio, 5a strada, 7 treno | ingranditi 4 volte, bastano per tutti gli iPhone |
+| 4a casa, 4b ferrovia, 4e arrivo | grandezza originale, 3,0 pixel per punto: giusti a 3x, 11% sotto il Pro Max |
+| 3b città | grandezza originale, 2,7 pixel per punto: un po' morbida, è sfondo |
+| 6 fronde (ciliegio, acero, edera, ortensia) | ritagliate, non ancora messe nella scena; il ciliegio nuovo sostituisce quello del video |
+| 5b strada | di riserva: ingrandita come serve sarebbe sfocata. Si usa 5a e il suo specchio |
+
+**Da rifare quando tornano i crediti:** la scena 4c, perché la casa è tagliata a sinistra. Per ora la copre un albero fatto con quelli del
+tempio e il loro specchio: da vicino si vede che è simmetrico. **Da finire:** il viadotto termina dietro quella casa e il treno prosegue
+oltre; alle tappe 4 e 5 Slo copre la lanterna; le finestre accese della città sono approssimate; la luna passa dietro il monte.
+Non provati: movimento, peso e memoria, SE e Pro Max.
+
+**Cambiato nei testi:** in ogni scena «empty magenta margin on the left and on the right: nothing touches the side edges»; per le colline
+il riferimento è il ritaglio della sola città, con «not big detailed tree crowns, no bright yellow-green leaves».
+Se Canva toglie il fondo da sola, l'immagine si posa su un foglio magenta e si esporta: non usa crediti.
+Sorgenti: `ritaglia.py` (toglie il magenta), `strada.py` (misure, luci, montaggio).
+
+---
+
+
 **In breve:** le facciamo noi con Canva, solo di giorno, un piano alla volta: 12 immagini, più il treno se lo vogliamo far passare.
 Sera, notte, luci, acqua e petali li aggiungiamo noi, come nella prova M2. Si parte dopo il sì di William alla prova.
 

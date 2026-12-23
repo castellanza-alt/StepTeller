@@ -1,6 +1,7 @@
 # T-042 · Testi: dove siamo sulla strada, senza nomi di posti (D-064)
 
-Director, 23/12/2026. **Mandati a William, in attesa del suo sì.** Sostituiscono in `T-039-testi.md` tutte le frasi con {tappa}. Tono e regole
+Director, 23/12/2026. **Approvati da William il 23/12** (riga rossa, frasi principali di Slo, esempio dello Storico), con una
+correzione sua: «Cammina ancora {min} minuti e siamo {dove}». Le varianti segnate ° non le ha ancora lette. Sostituiscono in `T-039-testi.md` tutte le frasi con {tappa}. Tono e regole
 restano quelli di lì. William: «i nomi sono inutilmente specifici. […] mettiamo o frasi tipo quasi a metà; quasi a tre quarti, ecc. Oppure quasi
 finito. Oppure, ancora all'inizio. cose così».
 
@@ -24,12 +25,12 @@ Le tappe sono sempre tre, a un quarto, metà e tre quarti, anche sotto i 4.000 p
 ## Slo, nel fumetto ({dove}: «a un quarto», «a metà», «a tre quarti»)
 | Situazione | Frasi |
 |---|---|
-| Mattina, sotto l'1% | «Buongiorno, {nome}! Siamo ancora all'inizio.» · «Strada nuova, oggi. Quando vuoi, io ci sono.» · «Mi sono appena stiracchiata. Facciamo due passi?» |
-| Verso la prossima tappa | «Ancora {n} passi e siamo {dove}.» · «Si cammina bene, oggi. Circa {min} minuti e siamo {dove}.» |
-| Vicino (meno di 500 passi) | «Quasi {dove}: ancora {n} passi.» · «Ci siamo quasi: ancora {n} passi.» |
+| Mattina, sotto l'1% | «Buongiorno, {nome}! Siamo ancora all'inizio.» · «Strada nuova, oggi. Quando vuoi, io ci sono.»° · «Mi sono appena stiracchiata. Facciamo due passi?»° |
+| Verso la prossima tappa | «Ancora {n} passi e siamo {dove}.» · «Si cammina bene, oggi. Circa {min} minuti e siamo {dove}.»° |
+| Vicino (meno di 500 passi) | «Quasi {dove}: ancora {n} passi.» · «Ci siamo quasi: ancora {n} passi.»° |
 | Tappa appena presa | «Un quarto è fatto! Avanti così.» · «Siamo a metà! Il più è partire.» · «Tre quarti fatti! Manca l'ultimo tratto.» |
-| Ultimo tratto | dal 90%: «Quasi finito! Ancora {n} passi.» · prima: «Ultimo tratto: {n} passi alla bandierina.» · «Laggiù c'è la bandierina. Circa {min} minuti.» |
-| Pomeriggio, indietro | «C'è ancora tempo. Con {min} minuti siamo {dove}.» · «Due passi insieme? Ancora {n} e siamo {dove}.» |
+| Ultimo tratto | dal 90%: «Quasi finito! Ancora {n} passi.» · prima: «Ultimo tratto: {n} passi alla bandierina.»° · «Laggiù c'è la bandierina. Circa {min} minuti.»° |
+| Pomeriggio, indietro | «C'è tempo. Cammina ancora {min} minuti e siamo {dove}.» · «Due passi insieme? Ancora {n} e siamo {dove}.»° |
 
 Le altre situazioni non cambiano.
 

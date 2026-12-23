@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, frasi nuove senza posti (T-042) lette in chat: «va bene. unica cosa: non "Con 12 minuti e siamo a metà" ma: "Cammina
+  ancoras 12 minuti e siamo a metà"». → approvate, frase corretta in `T-042-testi.md`
 - **23/12/2026**, nomi delle tappe (ferrovia, ponte, tempio) letti in chat: «i nomi sono inutilmente specifici. Che ne sa l'utente di dove
   sta il tepio o la fontana? mettiamo o frasi tipo quasi a metà; quasi a tre quesrti, ecc. Oppure quasi finito. Oppure, ancora
   all'inizio. cose così». → D-064, T-042

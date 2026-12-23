@@ -96,3 +96,7 @@ Al massimo sei colori, monte ben visibile, tratto pulito senza grana. Il passo d
 23/12, sera: **scelta la R3 «Ripulito»** (3437edb). Prossimi passi, in `/Volumes/SSD/Temp/NEAT/t044/r3/`: 1. paesaggio continuo coi pezzi che l'app ha già, viadotto a mattonelle, almeno cinque schermi;
 2. video di 9 s a 60 fps col passo già fatto; 3. un fermo di notte. Da correggere: foglie che sembrano mimetiche, macchia sulla neve, fondo dietro la nuca di Slo, chiazza sabbia sotto il ponte.
 Dopo il sì al video riprende il secondo giro: sera, festa, Storico, Impostazioni, primo avvio, widget, Slo di fronte.
+
+23/12, sera: visto il video, **R3 chiusa**: «Mi piacciono i mockup ma poi i video no. Torniamo a qualcosa di più normale». Due stili su due piaciuti da fermi e bocciati in movimento (P2, R3).
+Lettura del Director, dai fotogrammi: ogni foglia ha lo stesso contorno duro e lo stesso contrasto di Slo, quindi quando scorre si muove tutto insieme; nell'app di oggi le colline lontane sono
+morbide e il tratto nero sta solo vicino. Il compito è **fermo** in attesa che William confermi lo stile già nell'app. Il ramo `design/T-044-stampa` (7dcee3a) resta com'è, non si unisce.

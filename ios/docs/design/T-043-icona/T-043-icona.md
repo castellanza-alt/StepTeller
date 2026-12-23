@@ -1,6 +1,6 @@
 # T-043 · L'icona (Designer, 23/12/2026)
 
-**Consiglio la B, il muso, senza ciglia.** Vale questo secondo giro, nato dai due esempi di William («Una cosa così»). Aspetta la sua scelta.
+**Esito: William ha scelto la B, solo il volto, senza ciglia.** Sorgente qui accanto: `B-muso.icon`, già nella build di prova. Nata dai suoi due esempi («Una cosa così»).
 Tavole in `/Volumes/SSD/Temp/NEAT/t043/`: `3-proposte-decisa.png` e `4-decisa-a-grandezza-vera.png` (3 pixel per punto: a tutta larghezza su un iPhone da 393 punti
 le icone sono a grandezza vera).
 
@@ -19,7 +19,7 @@ le icone sono a grandezza vera).
 - Versioni chiara, scura, colorata e trasparente rese con `ictool`, lo strumento di Apple dentro Icon Composer. Il viola della colorata è un colore di prova: lo sceglie chi usa il telefono.
 
 ## Non provato
-Su un telefono o in un simulatore. Icona di Natale non toccata. Dopo la scelta il pacchetto vincente va nell'app al posto di `AppIcon.icon`.
+Su un telefono o in un simulatore. Icona di Natale non toccata. 
 
 ## Primo giro, superato
 Muso tenero, spunta dal basso, mondo, bandierina: `icone.py`, tavole `1-` e `2-`. Provato e scartato anche il guscio dall'alto: da piccolo sembrava una ruota.

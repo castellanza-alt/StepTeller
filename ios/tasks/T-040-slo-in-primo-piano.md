@@ -234,3 +234,12 @@ Senza motore, su SE il fumetto copre la cima della testa di Slo ferma: caso d'em
 ### Developer, 23/12/2026 — il guscio è da parte
 Costruito (`c69af5e`) prima che arrivasse la decisione di aspettare la prova di T-041 (D-062). Sta sul ramo `task/T-040-guscio`, con il suo Esito, e non è in questa PR: qui il codice è
 di nuovo quello di `2c314eb`, le tre correzioni. Per riprenderlo: annullare il commit che lo toglie, o prendere di nuovo `c69af5e`.
+
+## Decisioni del Director, 23/12
+- D2 approvata per il montaggio (69373e9), stesso ramo e stessa PR #69. William non l'ha ancora giudicata.
+- Chi ha già finito l'introduzione sulla 1.261.1 vede l'entrata una volta, con il percorso di chi aggiorna; dati e permessi non
+  si toccano. Con «Riduci movimento» va dritto in Home.
+- **Bottone: 2, il guscio** (scelta di William, 23/12). Cartello e bandiera non si costruiscono.
+- Dopo mezzanotte non si dice «Domani strada nuova»: si usa una frase che esiste già.
+
+## Esito

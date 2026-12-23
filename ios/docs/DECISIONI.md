@@ -29,11 +29,36 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-064 Niente nomi di posti (23/12/2026, William).** «i nomi sono inutilmente specifici. Che ne sa l'utente di dove sta il tepio o la
+  fontana? mettiamo o frasi tipo quasi a metà; quasi a tre quesrti, ecc. Oppure quasi finito. Oppure, ancora all'inizio. cose così».
+  Né Slo, né l'etichetta, né lo Storico nominano panchina, fontana, ferrovia, ponte o tempio: dicono quanta strada è fatta. Via il
+  «capitolo». **Scelte del Director, ribaltabili:** i disegni piccoli dei posti restano senza scritte; «bandierina» resta; le tappe sono
+  sempre tre (un quarto, metà, tre quarti), anche sotto i 4.000 passi, dove prima erano due. Testi: `docs/design/T-042-testi.md`.
+- **D-063 Interfaccia a fumetto, via «Guarda avanti» (23/12/2026, William).** Sulla prova animata M2: «mi piace molto la strada. come
+  interfaccia mi piaceva anche questa che vedi nel mockup che allego. il bottone (guarda avanti" non serve secondo me. e la strada
+  sotto mi piace ma facciamola meno noiosa». Il mondo di D-062 è approvato: si fanno le immagini di tutta la strada. La Home prende
+  dal mockup etichette inclinate, biglietto del Jolly, bottoni d'inchiostro, numero retinato, nastri, strada delle tappe curva. **Scelte
+  del Director, ribaltabili:** «la strada sotto» è la linea delle tappe; trascinare col dito resta; il «capitolo» è il posto in cui si
+  trova Slo; prima i fermi, poi l'app. Compito T-042.
+  **Visti i fermi I1, strada in basso scelta da William il 23/12: «B, onde larghe»**, da sinistra a destra con i posti più grandi. Sul resto
+  nessuna correzione chiesta: si procede.
+- **D-062 La Home diventa un mondo illustrato (23/12/2026, William).** Su un video fatto con ChatGPT: «La vorrei così. O meglio di
+  così. […] Con il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo
+  durante la giornata.» Il paesaggio diventa fitto e colorato, da cartone giapponese, con un posto diverso a ogni tratto; Slo
+  resta la nostra, con la testa più larga e allungata. Supera per lo sfondo «tutto nello stile di Slo» di D-058; restano strada,
+  tappe e 60 fotogrammi. **Scelte del Director, ribaltabili:** prima una prova animata, poi l'app; il guscio di D-061 si ferma
+  finché William non ha visto la prova. Compito T-041.
+  **Stesso giorno, risposte di William:** il nuovo stile vale per «tutta la app» (si parte dalla Home, poi primo avvio, Storico,
+  Impostazioni, feste, widget); il paesaggio lo facciamo noi («No fai tu»), con «canva o higg». Higgsfield ha 0 crediti: si usa
+  Canva, già collegato, senza acquisti (D-035).
+  **Viste le immagini (23/12):** «Paesaggio ok. Testa usiamo la vecchia. Procedi». Il paesaggio di Canva è approvato; la testa più
+  larga e allungata è scartata: Slo tiene la testa di oggi.
 - **D-061 Slo in primo piano, bottoni, fumetto (23/12/2026, William).** Sulla 2.0 di prova: «molto bene, facciamo solo qualche
   cambiamento». Al primo avvio Slo spunta dal basso con la testa, grande, poi indietreggia fino alla strada; bottoni con una
   forma meno regolare della pillola; il fumetto sta accanto al volto di chi parla. Il Director aggiunge (ribaltabile):
   l'entrata vale anche per chi aggiorna; la forma dei bottoni la sceglie William tra tre proposte; nel primo avvio i
   comandi vanno sotto la strada, come la scheda della Home. Compito T-040.
+  **Bottone scelto da William il 23/12: «2 guscio»** (la cupola rossa di Slo con l'orlo crema, `docs/design/T-040-primo-piano.md` §2).
 - **D-060 La 2.0 si costruisce intera, prova la mattina del 23/12 (22/12/2026, William).** «Fai fare un completo restyling
   della app con la grafica che ci siamo detti. Domani mattina, tra sette ore, al mio risveglio voglio poter testare questa
   nuova versione.» Vale come sì alla build TestFlight della 2.0 dal ramo di lavoro (eccezione a D-003 per questa prova);

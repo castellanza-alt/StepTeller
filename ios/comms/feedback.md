@@ -3,6 +3,26 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, frasi nuove senza posti (T-042) lette in chat: «va bene. unica cosa: non "Con 12 minuti e siamo a metà" ma: "Cammina
+  ancoras 12 minuti e siamo a metà"». → approvate, frase corretta in `T-042-testi.md`
+- **23/12/2026**, nomi delle tappe (ferrovia, ponte, tempio) letti in chat: «i nomi sono inutilmente specifici. Che ne sa l'utente di dove
+  sta il tepio o la fontana? mettiamo o frasi tipo quasi a metà; quasi a tre quesrti, ecc. Oppure quasi finito. Oppure, ancora
+  all'inizio. cose così». → D-064, T-042
+- **23/12/2026**, prova animata M2 (T-041, video in chat), con un mockup dell'interfaccia allegato: «mi piace molto la strada. come
+  interfaccia mi piaceva anche questa che vedi nel mockup che allego. il bottone (guarda avanti" non serve secondo me. e la strada
+  sotto mi piace ma facciamola meno noiosa». → D-063, T-041, T-042
+  Visti i quattro fermi dell'interfaccia, scelta tra le due strade in basso: «B, onde larghe». → D-063, T-042
+- **23/12/2026**, video della Home fatto con ChatGPT (paesaggio giapponese che scorre): «La vorrei così. O meglio di così. […] Con
+  il tuo Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul percorso e frasi di Slo durante la
+  giornata. Analizza e dimmi che ne pensi.» → D-062, T-041
+  Poi, alle due domande del Director (hai l'immagine originale del paesaggio? lo stile vale per tutta l'app?): «1. No fai tu
+  2. Tutta la app». E sugli strumenti: «Usa ciò che vuoi: canva o higg». → D-062, T-041
+  Viste la Home col paesaggio di Canva e la testa nuova di Slo: «Paesaggio ok. Testa usiamo la vecchia. Procedi». → D-062, T-041
+- **23/12/2026**, T-040, scelta tra i tre bottoni (immagine in chat): «2 guscio». → D-061, T-040
+- **23/12/2026**, build 1.261.1 presunta (2.0, TestFlight), scritto nella chat del QA: «Guardavo la nuova app: molto bene, facciamo
+  solo qualche cambiamento.» Vuole: al primo avvio Slo che «spunta magari dal basso in primo piano con la testa e poi
+  indietreggia e va nello sfondo […] un effetto wow»; i pulsanti sotto «un pochino meno noiosi con quella pillola regolare»;
+  «se la mascotte parla, come succede nei fumetti, il fumetto deve essere vicino al volto della mascotte». → D-061, T-040
 - **22/12/2026**, sera, dopo il video dell'apertura per chi usa già NEAT (T-037, terzo giro): nessuna correzione chiesta.
   «Ora voglio che tu lavori anche per ore, ma fai fare un completo restyling della app con la grafica che ci siamo detti.
   Domani mattina, tra sette ore, al mio risveglio voglio poter testare questa nuova versione.» → D-060, T-039

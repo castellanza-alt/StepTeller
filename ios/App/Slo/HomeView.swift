@@ -332,7 +332,7 @@ struct HomeView: View {
             .offset(y: l.base + (DayStrip.area.minY + (large && !store.lacksData ? 12 : 0)) * u)
             .allowsHitTesting(false).accessibilityHidden(true)
         if store.lacksData {
-            healthCard
+            healthCard(u)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
                 .padding(.horizontal, 16)
                 .frame(height: l.base + cardFoot * u, alignment: .bottom)
@@ -372,13 +372,13 @@ struct HomeView: View {
         .offset(x: 16 * l.u, y: l.feet - 64 * l.u)
     }
 
-    private var healthCard: some View {
+    private func healthCard(_ u: CGFloat) -> some View {
         VStack(spacing: 10) {
             // tried on iOS 27: from here the permission comes back; the Health app does not list NEAT (simulator)
             Text("Impostazioni → Privacy e sicurezza → Salute → NEAT").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            RedButton("Apri Impostazioni", height: 52) {
+            RedButton("Apri Impostazioni", height: 52, u: u) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
         }

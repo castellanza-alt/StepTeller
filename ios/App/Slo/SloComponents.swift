@@ -84,32 +84,102 @@ struct Bubble<Content: View>: View {
 
 // MARK: buttons
 
-/// Red glossy button on its black base. A second tap within 0.6 s is ignored: it could hit the control that takes the
-/// place of the first one (seen in T-038).
+/// The app's button: a crooked red plate on its hard shadow (T-041 M4). A second tap within 0.6 s is ignored: it could hit the
+/// control that takes the place of the first one (seen in T-038).
 struct RedButton: View {
     let title: String
-    var height: CGFloat = 58
+    /// Without the shadow, in points of a 393-wide screen; `u` is how much larger this screen is.
+    let height, u: CGFloat
+    /// Paper instead of red.
+    let secondary: Bool
     let action: () -> Void
     @State private var last = Date.distantPast
-    init(_ title: String, height: CGFloat = 58, action: @escaping () -> Void) {
-        self.title = title; self.height = height; self.action = action
+    @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.colorSchemeContrast) private var contrast
+    init(_ title: String, height: CGFloat = 58, u: CGFloat = 1, secondary: Bool = false, action: @escaping () -> Void) {
+        self.title = title; self.height = height; self.u = u; self.secondary = secondary; self.action = action
     }
     var body: some View {
+        let plate = ButtonPlate(title: title, height: height, large: type.isAccessibilitySize, flat: contrast == .increased)
         Button {
             guard Date().timeIntervalSince(last) > 0.6 else { return }
             last = Date()
             Haptic.light()
             action()
         } label: {
-            Text(title).slo(20, .heavy, relativeTo: .title3).foregroundStyle(SloPalette.onRed)
-                .multilineTextAlignment(.center).minimumScaleFactor(0.7)
-                .padding(.horizontal, 18).padding(.vertical, 8)
-                .frame(maxWidth: .infinity, minHeight: height)
+            PlateBox(plate: plate, u: u) { Color.clear }.contentShape(Rectangle())
         }
-        .buttonStyle(GlossStyle(shape: RoundedRectangle(cornerRadius: height / 2, style: .continuous)))
+        .buttonStyle(PlateStyle(plate: plate, u: u, secondary: secondary))
+        .accessibilityLabel(title)          // the letters are drawn, and in capitals
     }
 }
 
+/// As wide as it can be, as tall as the letters ask, shadow included.
+private struct PlateBox: Layout {
+    let plate: ButtonPlate
+    let u: CGFloat
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? 345 * u
+        return CGSize(width: width, height: (plate.fit(width / u).height + ButtonPlate.shadow) * u)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for view in subviews { view.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size)) }
+    }
+}
+
+private struct PlateStyle: ButtonStyle {
+    let plate: ButtonPlate
+    let u: CGFloat
+    let secondary: Bool
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.background { PlateFace(plate: plate, u: u, secondary: secondary, down: configuration.isPressed, enabled: enabled) }
+    }
+}
+
+/// The looks one over the other, so that one fades into the next; the grey is always there, under the colour.
+struct PlateFace: View {
+    let plate: ButtonPlate
+    let u: CGFloat
+    let secondary, down, enabled: Bool
+    @Environment(\.accessibilityReduceMotion) private var still
+    var body: some View {
+        ZStack {
+            PlateLayer(plate: plate, u: u, look: nil).opacity(enabled ? 1 : 0)
+            ZStack {
+                PlateLayer(plate: plate, u: u, look: .off)
+                PlateLayer(plate: plate, u: u, look: secondary ? .paper : .red).opacity(enabled ? 1 : 0)
+                PlateLayer(plate: plate, u: u, look: secondary ? .paperDown : .redDown).opacity(enabled && down ? 1 : 0)
+            }
+            .offset(y: down && !still ? 5 * u : 0)
+        }
+        .animation(down ? .easeOut(duration: 0.08) : .spring(duration: 0.25, bounce: 0.3), value: down)
+        .animation(.easeInOut(duration: 0.2), value: enabled)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// One drawing of the plate; without a look, what is under it. Ink goes out of the box: the canvas is larger.
+private struct PlateLayer: View {
+    let plate: ButtonPlate
+    let u: CGFloat
+    let look: ButtonPlate.Look?
+    private static let margin: CGFloat = 32
+    var body: some View {
+        Canvas { context, size in
+            context.withCGContext { cg in
+                cg.scaleBy(x: u, y: u)
+                cg.translateBy(x: Self.margin, y: Self.margin)
+                let width = size.width / u - 2 * Self.margin
+                if let look { plate.face(cg, width: width, look) } else { plate.base(cg, width: width) }
+            }
+        }
+        .padding(-Self.margin * u)
+    }
+}
+
+/// Red glossy control on its black base: the round arrow of the introduction.
 struct GlossStyle<S: InsettableShape>: ButtonStyle {
     let shape: S
     @Environment(\.slo) private var c

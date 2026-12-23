@@ -46,6 +46,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   I giorni di fila salgono quando Slo arriva alla bandierina; quando dorme dice solo le frasi della notte. La festa
   non va più persa se si chiude NEAT mentre Slo cammina. «Torna da Slo» la segue anche mentre corre; la
   bandiera sventola quando arriva; le frasi sulle tappe dicono sempre la stessa cosa della riga rossa.
+- Il pulsante a targa (T-041 M4, D-065): una targa rossa storta, a fumetto, al posto della pillola lucida nelle feste, nella scheda
+  di Salute e nel primo avvio; premuto, spento, testo grande e «Aumenta contrasto» hanno il loro disegno.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
 

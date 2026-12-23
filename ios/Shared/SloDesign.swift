@@ -90,6 +90,9 @@ enum Comic {
     static let offRed = Color(hex: 0xBFB9B4), offRoof = Color(hex: 0x8F9097), offCream = Color(hex: 0xE9E5DE), offWood = Color(hex: 0xA39C95), offGlass = Color(hex: 0xD5D9DE)
     /// Outside the black edge at night, when black on the dark meadow is lost.
     static let thread = Color(hex: 0xC9D1EA)
+    /// The button (T-041 M4): red from top to bottom, its dots, pressed; then switched off, plate and letters.
+    static let buttonTop = Color(hex: 0xF0372B), buttonLow = Color(hex: 0xCF1C14), buttonDots = Color(hex: 0x9E0F0A), buttonDown = Color(hex: 0xB5160F)
+    static let buttonOff = Color(hex: 0xC9C4BB), buttonOffText = Color(hex: 0x6B6660)
     /// Behind the clock and the battery.
     static let shade = Color(hex: 0x051233)
 

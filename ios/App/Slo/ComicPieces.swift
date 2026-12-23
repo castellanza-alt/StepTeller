@@ -190,3 +190,77 @@ extension CGContext {
         placed(cx, cy + 10, turn: -4, scale: min(1, 150 / ComicType.width(text, 27))) { letters(text, 0, 0, 27, Comic.redLow, anchor: .middle) }
     }
 }
+
+/// The button's plate (T-041 M4), in the Designer's measures: `width` is the whole box, the hard shadow is `shadow` more below.
+struct ButtonPlate: Equatable {
+    enum Look { case red, redDown, paper, paperDown, off }
+    let title: String
+    var height: CGFloat = 58
+    /// Very large text: straighter, plain, SF Rounded as written.
+    var large = false
+    /// Increase Contrast: one red, no dots.
+    var flat = false
+
+    static let shadow: CGFloat = 6
+
+    struct Fit { let lines: [String], size, height: CGFloat }
+    /// One line down to 20, then two and a taller plate; past that it only gets smaller: never cut.
+    func fit(_ width: CGFloat) -> Fit {
+        let text = large ? title : title.uppercased(), room = max(1, width - 48)
+        let full: CGFloat = large ? 28 : height < 58 ? 24 : 27, least: CGFloat = large ? 28 : 20
+        let one = min(full, full * room / max(1, ComicType.width(text, full, rounded: large)))
+        if one >= least { return Fit(lines: [text], size: one, height: large ? max(78, height) : height) }
+        let lines = halves(text)
+        let widest = lines.map { ComicType.width($0, least, rounded: large) }.max() ?? 1
+        return Fit(lines: lines, size: min(least, least * room / max(1, widest)), height: large ? 94 : 72)
+    }
+
+    /// The most even break among the ones the language allows.
+    private func halves(_ text: String) -> [String] {
+        let all = text as NSString
+        let words = CFStringTokenizerCreate(nil, all, CFRange(location: 0, length: all.length), kCFStringTokenizerUnitLineBreak, CFLocaleCopyCurrent())
+        var best = [text], width = CGFloat.infinity
+        while CFStringTokenizerAdvanceToNextToken(words) != [] {
+            let cut = CFStringTokenizerGetCurrentTokenRange(words).location
+            guard cut > 0 else { continue }
+            let pair = [all.substring(to: cut), all.substring(from: cut)].map { $0.trimmingCharacters(in: .whitespaces) }
+            let w = pair.map { ComicType.width($0, 20, rounded: large) }.max() ?? 0
+            if w < width { (best, width) = (pair, w) }
+        }
+        return best
+    }
+
+    private func shape(_ w: CGFloat, _ h: CGFloat) -> CGPath {
+        .polygon(large ? [CGPoint(x: 3, y: 3), CGPoint(x: w, y: 0), CGPoint(x: w - 8, y: h - 2), CGPoint(x: -1, y: h)]
+                       : [CGPoint(x: 5, y: 6), CGPoint(x: w + 2, y: 0), CGPoint(x: w - 11, y: h - 3), CGPoint(x: -4, y: h + 1)])
+    }
+
+    /// What stays still under the plate: ink blots and hard shadow.
+    func base(_ cg: CGContext, width w: CGFloat) {
+        let h = fit(w).height
+        if !large {
+            cg.ink(.blot(8, h - 6, 17, seed: 57), Comic.ink)
+            cg.ink(.blot(w - 9, 8, 18, seed: 58), Comic.ink)
+        }
+        cg.placed(0, Self.shadow) { cg.ink(shape(w, h), Comic.ink, 3) }
+    }
+
+    func face(_ cg: CGContext, width w: CGFloat, _ look: Look) {
+        let fit = fit(w), h = fit.height, plate = shape(w, h), red = look == .red || look == .redDown
+        switch look {
+        case .red: if flat || large { cg.ink(plate, Comic.redLow) } else { cg.gradient(plate, Comic.buttonTop, Comic.buttonLow) }
+        case .redDown: cg.ink(plate, Comic.buttonDown)
+        case .paper: cg.ink(plate, Comic.paper)
+        case .paperDown: cg.ink(plate, Comic.paperBack)
+        case .off: cg.ink(plate, Comic.buttonOff)
+        }
+        if red, !flat, !large { cg.dots(plate, Comic.buttonDots, top: 0, height: h + 4, strength: 0.4) }
+        cg.ink(plate, nil, red ? 3.2 : 3)
+        if red, !large { cg.ink(.polyline([CGPoint(x: 12, y: 8.5), CGPoint(x: w * 0.34, y: 6)]), nil, 2.4, Comic.white.opacity(0.55)) }
+        let step: CGFloat = large ? 33 : 25, first = h / 2 + fit.size * (large ? 0.36 : 0.4) - step * CGFloat(fit.lines.count - 1) / 2
+        for (i, line) in fit.lines.enumerated() {
+            cg.letters(line, w / 2, first + step * CGFloat(i), fit.size, red ? Comic.white : look == .off ? Comic.buttonOffText : Comic.ink,
+                       edge: red && !large ? 6.5 : 0, anchor: .middle, rounded: large)
+        }
+    }
+}

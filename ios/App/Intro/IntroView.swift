@@ -38,6 +38,8 @@ struct IntroView: View {
     /// Heights of the bubble and of the controls of each screen: from them comes how much the scene goes up.
     @State private var bubbles: [Int: CGFloat] = [:]
     @State private var panels: [Int: CGFloat] = [:]
+    /// And of the button, with «No, grazie» where it is.
+    @State private var buttons: [Int: CGFloat] = [:]
     @State private var keyboard: CGFloat = 0
     /// How much the scene is up: a screen starts from the one before until its controls are measured.
     @State private var held: CGFloat = 0
@@ -62,7 +64,9 @@ struct IntroView: View {
     var body: some View {
         GeometryReader { geo in
             let full = CGSize(width: geo.size.width, height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom)
-            let f = Frame(k: max(full.width / 393, full.height / 852), size: full, top: geo.safeAreaInsets.top, bottom: geo.safeAreaInsets.bottom)
+            // until it is there, the height it will have
+            let button = buttons[screen] ?? (type.isAccessibilitySize ? 84 : 64) * full.width / 393 + (screen == 6 ? 36 : 0)
+            let f = Frame(k: max(full.width / 393, full.height / 852), size: full, top: geo.safeAreaInsets.top, bottom: geo.safeAreaInsets.bottom, button: button)
             let up = lift(f)
             ZStack(alignment: .topLeading) {
                 c.sky
@@ -234,7 +238,7 @@ struct IntroView: View {
 
     /// Where the Designer's 393 × 852 falls on this screen: the scene covers it, centred.
     private struct Frame {
-        let k: CGFloat, size: CGSize, top, bottom: CGFloat
+        let k: CGFloat, size: CGSize, top, bottom, button: CGFloat
         func x(_ v: CGFloat) -> CGFloat { size.width / 2 + (v - 196.5) * k }
         func y(_ v: CGFloat) -> CGFloat { size.height / 2 + (v - 426) * k }
         /// A short screen: smaller words and tighter gaps.
@@ -246,10 +250,14 @@ struct IntroView: View {
         /// Dashes and bubble stay clear of the top edge.
         var dashes: CGFloat { max(top + 6, y(66)) }
         var bubble: CGFloat { dashes + (short ? 13 : 15) }
-        /// Top of the place of the button, `slotHeight` tall: the same on every screen, higher only where «No, grazie» is under it.
+        /// The button's measures are of a 393-wide screen; its shadow ends `foot` above the edge.
+        var u: CGFloat { size.width / 393 }
+        var foot: CGFloat { (bottom > 0 ? 32 : 20) * u }
+        /// Top of the place of the button, `slotHeight` tall: the same on every screen, higher only where «No, grazie» is under it
+        /// or the button is taller (very large text, two lines).
         var slotHeight: CGFloat { short ? 76 : 96 }
         func slot(_ screen: Int) -> CGFloat {
-            size.height - (short ? max(8, bottom) : 20) - slotHeight - (screen == 6 ? 32 : 0)
+            min(size.height - (short ? max(8, bottom) : 20) - slotHeight - (screen == 6 ? 32 : 0), size.height - foot - button)
         }
     }
 
@@ -571,25 +579,26 @@ struct IntroView: View {
     @ViewBuilder private func bottom(_ f: Frame) -> some View {
         Group {
             switch screen {
-            case 0 where beat >= 4: RedButton("Conosciamoci") { next() }
-            case 2 where beat >= 2: RedButton("Avanti") { answerAddress() }.disabled(address == nil)
-            case 3 where beat >= 1: RedButton("Ho capito") { next() }
-            case 4 where beat >= 1: RedButton("Va bene") { askHealth() }
-            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))") { store.goal = goal; scene.cheer(); next() }
+            case 0 where beat >= 4: RedButton("Conosciamoci", u: f.u) { next() }
+            case 2 where beat >= 2: RedButton("Avanti", u: f.u) { answerAddress() }.disabled(address == nil)
+            case 3 where beat >= 1: RedButton("Ho capito", u: f.u) { next() }
+            case 4 where beat >= 1: RedButton("Va bene", u: f.u) { askHealth() }
+            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))", u: f.u) { store.goal = goal; scene.cheer(); next() }
             case 6 where beat >= 1:
-                VStack(spacing: 12) {
-                    RedButton("Sì, avvisami") { answerReminder(true) }
+                VStack(spacing: 4) {
+                    RedButton("Sì, avvisami", u: f.u) { answerReminder(true) }
                     Button("No, grazie") { answerReminder(false) }
                         .slo(16, .heavy).foregroundStyle(c.isNight ? c.ink : c.muted).buttonStyle(.plain)
                         .frame(minHeight: 32).contentShape(Rectangle())
                 }
-            case 7 where beat >= 1: RedButton("Andiamo!") { finish() }
+            case 7 where beat >= 1: RedButton("Andiamo!", u: f.u) { finish() }
             default: EmptyView()
             }
         }
-        .disabled(busy)
-        .padding(.horizontal, 24)
-        .offset(y: f.slot(screen) + (f.slotHeight - 62) / 2)
+        .allowsHitTesting(!busy)          // not disabled: the plate would turn grey under the finger
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in if $0 > 0 { buttons[screen] = $0 } }
+        .padding(.horizontal, 24 * f.u)
+        .frame(height: f.size.height - f.foot, alignment: .bottom)
         .transition(.opacity)
     }
 

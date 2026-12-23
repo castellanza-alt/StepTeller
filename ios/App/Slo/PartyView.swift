@@ -19,11 +19,14 @@ struct PartyView: View {
     @Environment(\.slo) private var c
     @Environment(\.accessibilityReduceMotion) private var still
     @State private var shown = false
+    @State private var buttonHeight: CGFloat = 64
     @AccessibilityFocusState private var reading: Bool
 
     var body: some View {
         GeometryReader { geo in
-            let short = geo.size.height < 660
+            let short = geo.size.height < 660, u = geo.size.width / 393
+            // from the edge of the screen; the safe area is already out
+            let foot = (geo.safeAreaInsets.bottom > 0 ? 32 : 20) * u - geo.safeAreaInsets.bottom
             ZStack(alignment: .top) {
                 if confetti > 0 { Confetti(count: confetti, still: still).ignoresSafeArea() }
                 if shown {
@@ -31,12 +34,13 @@ struct PartyView: View {
                         card(short)
                         ScrollView { card(short) }.scrollBounceBehavior(.basedOnSize)
                     }
-                    .frame(maxHeight: max(160, geo.size.height - 33 - 58 - 24 - 24), alignment: .top)
+                    .frame(maxHeight: max(160, geo.size.height - 33 - 24 - buttonHeight - foot), alignment: .top)
                     .padding(.horizontal, 20).padding(.top, 33)
                     .transition(still ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
                 }
-                RedButton(item.isGoal ? "Evviva!" : "Grazie, Slo!") { onClose() }
-                    .padding(.horizontal, 24).padding(.bottom, 24)
+                RedButton(item.isGoal ? "Evviva!" : "Grazie, Slo!", u: u) { onClose() }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { buttonHeight = $0 }
+                    .padding(.horizontal, 24 * u).padding(.bottom, foot)
                     .frame(maxHeight: .infinity, alignment: .bottom)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

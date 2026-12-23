@@ -87,6 +87,13 @@ extension CGPath {
         return path
     }
 
+    /// An open line.
+    static func polyline(_ points: [CGPoint]) -> CGPath {
+        let path = CGMutablePath()
+        path.addLines(between: points)
+        return path
+    }
+
     static func star(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> CGPath {
         polygon((0..<10).map { i in
             let a = CGFloat(i) * .pi / 5 - .pi / 2, q = i % 2 == 1 ? r / 2 : r

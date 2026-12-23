@@ -31,7 +31,6 @@ Una sola forma col genere (la 15). In rosso i numeri. `{dove}`: «a un quarto»,
 | 21 | si tocca Slo, inverno | Che freddo! Camminando passa. | nuova |
 | 22 | si tocca Slo, inverno | Ti piace la sciarpa? | nuova |
 | 23 | nessun dato | Non riesco a vedere i tuoi passi. | com'è |
-
 | 24 | avanti rispetto al solito | Sei avanti: {n} passi più del solito. | nuova |
 | 25 | in linea col solito | Sei in linea col tuo solito. | nuova |
 | 26 | indietro rispetto al solito | {n} passi meno del solito. Cammina {min} minuti e sei in pari. | nuova |

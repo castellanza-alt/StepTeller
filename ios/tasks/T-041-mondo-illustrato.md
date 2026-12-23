@@ -60,3 +60,8 @@ Il bottone a guscio (T-040 §2) è pronto in specifica ma non si costruisce finc
 hanno un'altra forma, e il guscio va rivisto in quel mondo. Restano valide le correzioni, l'entrata e il fumetto di T-040.
 
 ## Esito
+
+### Director, 23/12/2026: M2 vista e mandata a William
+`t041/M2-prova.mp4` (8fa8aea): 1080 × 2340, 60 fps, 900 fotogrammi, 15 s, 13,9 MB, controllati i dati e un fotogramma al secondo. Giorno, sera e
+notte, piani separati, tappa e lanterna. Provvisori: le due frasi («Metà strada! Ora il ponte.», «Si è accesa la lanterna.»), da
+approvare; il ramo di ciliegio sfocato, che viene dal video di William; nessun treno. È un filmato, non l'app.

@@ -135,6 +135,9 @@ struct HomeView: View {
         store.openedHome(keepingStop: owesCheer)
         store.updateSloLine()
         walkedTo = nil
+        // a new day not read yet: the road is not yesterday's any more
+        let left = store.road.position(steps: store.walkedSteps)
+        if !store.knowsToday, let share = remote.count.share, share > left { remote.go(from: left, to: left, steps: store.walkedSteps, store.walkedSteps) }
         walk()
         welcomed = false
         welcome()
@@ -239,6 +242,10 @@ struct HomeView: View {
                     .allowsHitTesting(false)
                     .accessibilitySortPriority(10)
                     .transition(.opacity)
+            }
+            if asleep {
+                ComicCanvas(area: CGRect(x: 185, y: 430, width: 90, height: 100), u: u) { $0.zeds() }
+                    .offset(y: l.feet - 631 * u).transition(.opacity)
             }
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
             Color.clear.frame(width: 120 * u, height: 187 * u)

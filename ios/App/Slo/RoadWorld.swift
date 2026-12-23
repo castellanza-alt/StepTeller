@@ -165,12 +165,14 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             onArrive()
             return
         }
-        let from = max(begin, end - Self.longestWalk)
+        // new steps while she walks: on from where she is
+        let going = walk != nil && at < end - 9
+        let from = max(going ? at : begin, end - Self.longestWalk)
         let runs = end - from > 112
         let speed = runs ? SloFigure.runningSpeed : SloFigure.walkingSpeed
         at = from
         if !away { camera = from }
-        walk = Move(from: from, to: end, start: CACurrentMediaTime() + 0.35,
+        walk = Move(from: from, to: end, start: CACurrentMediaTime() + (going ? 0 : 0.35),
                     duration: (end - from) / speed + SloFigure.blend, pace: .steps(SloFigure.blend))
         slo.asleep = false
         slo.running = runs
@@ -469,6 +471,14 @@ final class WorldRemote {
 
     /// Slo walks from one point of the road to another (0…1) while the steps count.
     func go(from: Double, to: Double, steps before: Int, _ after: Int) {
+        if isWalking {
+            // Health answers while she walks: the same place, only the count is new; another place, on from here
+            if abs(to - trip.to) < 1e-6 { trip.after = after; return }
+            let here = min(count.share ?? from, to)
+            trip = (here, to, min(count.steps, after), after)
+            world?.go(from: here, to: to)
+            return
+        }
         trip = (from, to, before, after)
         tapped = false
         world?.go(from: from, to: to)

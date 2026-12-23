@@ -90,7 +90,7 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(line(day(8_000, at: 15), 0), "Ultimo tratto: 2.000 passi alla bandierina.")
         XCTAssertEqual(line(day(8_000, at: 15), 1), "Laggiù c'è la bandierina. Circa 20 minuti.")
         XCTAssertEqual(SloVoice.lines(day(9_000, at: 15), name: nil, address: .neutral), ["Quasi finito! Ancora *1.000* passi."])
-        XCTAssertEqual(line(day(1_500, at: 16), 0), "C'è ancora tempo. Con 10 minuti siamo a un quarto.")
+        XCTAssertEqual(line(day(1_500, at: 16), 0), "C'è tempo. Cammina ancora 10 minuti e siamo a un quarto.")
         XCTAssertEqual(line(day(1_500, at: 16), 1), "Due passi insieme? Ancora 1.000 e siamo a un quarto.")
         // after midnight the new day has begun: nothing about tomorrow
         XCTAssertEqual(SloVoice.lines(day(0, at: 0), name: nil, address: .neutral), ["Strada nuova, oggi. Quando vuoi, io ci sono."])

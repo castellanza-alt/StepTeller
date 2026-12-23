@@ -37,6 +37,11 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   identificativo, senza chiedere la lista; controllo ripetuto per una settimana; ciò che scrive Slo ha un segno e non si tocca); chi
   lascia l'app prima che Slo spunti ritrova l'entrata intera; se il motore delle animazioni non risponde, dopo 10 secondi
   l'introduzione va avanti con Slo ferma; dopo mezzanotte Slo è sveglia, dorme solo dalle 22 (20:30 a obiettivo raggiunto) a mezzanotte.
+- La Home nuova (T-042, D-062, D-063, D-064): Slo cammina in un mondo illustrato (casa, ferrovia, ponte, tempio, bandierina), di
+  giorno, di sera e di notte, con acqua, treno, petali, lanterne e lucciole; giorni, Jolly, passi e minuti in stile fumetto, e in
+  basso la strada della giornata a onde larghe che si riempie mentre cammina. Le tappe sono sempre tre, a un quarto, metà e tre
+  quarti; niente nomi di posti: Slo dice quanta strada è fatta. Via il bottone «Guarda avanti» (resta per VoiceOver). In secondo
+  piano le immagini si liberano; con «Riduci movimento» tutto fermo. Calcolo, serie, Jolly e storico non cambiano.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

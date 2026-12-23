@@ -51,6 +51,7 @@ final class PaintedRoad {
     private var groups: [CALayer] = []
     private var tiles: [[Int: Tile]] = []
     private let moon = CALayer()
+    private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
     private let reader: TileReader
     /// Water, train, petals…; `alive` false: all still.
     private var life: RoadLife?
@@ -92,9 +93,11 @@ final class PaintedRoad {
         let center = NotificationCenter.default
         for (name, does) in [(UIApplication.didReceiveMemoryWarningNotification, PaintedRoad.lighten), (UIApplication.didEnterBackgroundNotification, PaintedRoad.sleep),
                              (UIApplication.willEnterForegroundNotification, PaintedRoad.wake)] {
-            center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { if let self { does(self)() } } }
+            observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { if let self { does(self)() } } })
         }
     }
+
+    deinit { observers.forEach(NotificationCenter.default.removeObserver) }
 
     func lay(light: SloLight, at new: Place, camera: CGFloat) {
         let first = here.size == .zero, relit = light != self.light, moved = new != here
@@ -141,6 +144,7 @@ final class PaintedRoad {
                 tiles[p][i] = nil
             }
         }
+        relightIfReady()          // the last one waited for may have gone away
         if now { readNow() }
         look()
     }
@@ -239,6 +243,7 @@ final class PaintedRoad {
     /// Only what is on the screen.
     private func lighten() {
         for p in tiles.indices { for (i, tile) in tiles[p] where !onScreen(p, i) { tile.layer.removeFromSuperlayer(); tiles[p][i] = nil } }
+        if !asleep { relightIfReady() }
     }
 
     private func sleep() {

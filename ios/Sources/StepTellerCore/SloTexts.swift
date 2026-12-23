@@ -12,7 +12,7 @@ enum SloTexts {
     static let near = ["Quasi {dove}: ancora {n} {passi}.", "Ci siamo quasi: ancora {n} {passi}."]
     static let lastStretch = ["Ultimo tratto: {n} {passi} alla bandierina.", "Laggiù c'è la bandierina. Circa {min} {minuti}."]
     static let almostDone = ["Quasi finito! Ancora {n} {passi}."]
-    static let behind = ["C'è ancora tempo. Con {min} {minuti} siamo {dove}.", "Due passi insieme? Ancora {n} e siamo {dove}."]
+    static let behind = ["C'è tempo. Cammina ancora {min} {minuti} e siamo {dove}.", "Due passi insieme? Ancora {n} e siamo {dove}."]
     static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono."
 
     /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the flag

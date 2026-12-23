@@ -80,3 +80,11 @@ stanno ferme con Riduci movimento; niente richiami a droghe né a film, dischi o
 
 23/12, 19:30: William vuole tenere **il cielo dello 04 coi suoi colori** e «un filo semplificare e avere meno dettagli nelle immagini». Le varianti 4A–4F sono sostituite da cinque, tutte col
 cielo fisso: P1 ripulito, P2 disegnato a forme col contorno di Slo, P3 colline e terreno a onde, P4 quasi vuoto, P5 di notte sulla consigliata. Nella tavola il primo riquadro è lo 04 di oggi.
+
+23/12, sera: **scelta la P2 «Disegnato»**, con la P5 come sua notte (8013ccf).
+
+## Secondo giro
+1. **Video della P2 di giorno**, 8–10 s, 60 fps, fatto solo con ciò che si può rifare in Rive e in forme native. Nessuna giunta visibile in Slo, piedi che non scivolano. Ritocchi: neve del monte
+   meno «a lingue», monte sempre in scena, treno non coperto dal fumetto. William lo approva prima di tutto il resto.
+2. **Poi i fermi:** sera, festa, Storico, Impostazioni, primo avvio, widget e schermata di blocco, Slo di fronte e di tre quarti. Strutture e testi di oggi.
+3. **Poi il compito per il Developer** (montaggio in tutta l'app, sopra T-045). Il QA prova T-045 insieme allo stile nuovo.

@@ -29,6 +29,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-074 Femminile, maschile o senza genere solo dove serve (24/12/2026, Director, ribaltabile).** In inglese, tedesco, giapponese, coreano e nei due cinesi la scelta non cambia nessun testo: lì la domanda
+  del primo avvio e la voce in Impostazioni non compaiono. Restano in italiano, spagnolo, francese e portoghese. La scelta già fatta si conserva se si cambia lingua. → T-048
 - **D-073 Dalle 20 Slo spinge comunque (23/12/2026, William).** «dopo una certa ora deve iniziare comunque a stimolare l'utente. Per esempio dopo le ore 20 devi dirgli qualcosa del tipo: dai, ti
   mancano 1000 passi, virgola, bastano n minuti.» Vale anche se la persona è in linea col suo solito. **Scelte del Director, ribaltabili:** dalle 20 alle 22, quando Slo va a dormire; oltre 45 minuti
   propone 10 minuti, perché «bastano 60 minuti» non stimola; la stessa frase nell'avviso della sera; «Oggi va così. Domani si riparte.» passa dopo le 22. → T-049

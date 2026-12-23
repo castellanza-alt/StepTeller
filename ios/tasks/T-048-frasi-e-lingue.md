@@ -18,7 +18,8 @@ sta già nei cataloghi in dieci lingue e si riusa. La voce cattiva non si traduc
    nessuna icona vecchia rimasta. Da ricontrollare in ogni build e nelle immagini dello store.
 6. **Pagina della privacy** (`neat/privacy/index.html`, italiano e inglese), prima di pubblicare la 2.0: oggi dice che i dati di Salute restano solo in Salute. Con la 2.0 sul telefono restano anche i passi
    ora per ora degli ultimi 56 giorni (T-049), il nome e come rivolgersi. Testo al Director, poi a William: è una pagina pubblica.
-7. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
+7. **Testi dello store e della privacy in italiano:** `docs/design/T-048-store.md`, mandati a William il 24/12.
+8. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
 
 ## Passo 3 nel dettaglio (Developer)
 Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
@@ -41,6 +42,12 @@ Ramo `task/T-048-lingue` da `origin/task/T-048-cataloghi` (PR #78, ec7e619), PR 
 6. In Esito: le frasi più lontane dall'italiano con il perché, e quelle vicine al limite di lunghezza.
 
 ## Passo 5 nel dettaglio (Developer, dopo il 4)
-Esempio dell'avviso uguale a quello vero; caratteri giapponesi, coreani e cinesi dei titoli rifatti; schermate delle nove lingue per controllare le lunghezze; `in_attesa.txt` vuoto.
+Ramo `task/T-048-rifinitura` da `origin/task/T-048-lingue` (PR #79, 0778b03), PR in bozza sopra la #79.
+1. Esempio dell'avviso nel primo avvio uguale a quello vero, con gli stessi testi; via le due chiavi `first.reminder.example*`; `in_attesa.txt` vuoto.
+2. La scelta f, m, n nascosta dove non cambia nulla (D-074), decisa dalla lingua dell'app e non da un elenco sparso nel codice; il primo avvio salta quella schermata e il conto delle schermate torna.
+3. Caratteri dei titoli rifatti per giapponese, coreano e cinesi, con tutti i segni nuovi; prova automatica che nessun segno manchi.
+4. Schermate nelle nove lingue: Home, primo avvio, festa, carta del Jolly, Storico, Impostazioni, widget. Prima le righe che il Traduttore segna vicine al limite. Se un testo non ci sta, si adatta lo spazio;
+   se non basta, la riga torna al Traduttore: niente testi tagliati né rimpiccioliti fino a non leggersi.
+5. `home.health.path`: controllare sul simulatore i nomi veri delle voci di iOS in ogni lingua.
 
 ## Esito

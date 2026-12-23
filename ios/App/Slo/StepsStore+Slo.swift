@@ -83,9 +83,9 @@ extension StepsStore {
     }
 
     /// The Home comes on screen: what she had walked at the last opening is «before».
-    func openedHome() {
+    func openedHome(keepingStop: Bool = false) {
         dropYesterday()
-        stepsBefore = walkedSteps
+        if !keepingStop || stepsBefore == nil { stepsBefore = walkedSteps }
     }
 }
 

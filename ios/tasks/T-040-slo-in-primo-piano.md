@@ -1,0 +1,116 @@
+# T-040 — NEAT 2.0: Slo in primo piano, bottoni meno noiosi, fumetto vicino al volto
+
+Director · 23/12/2026 · parte dalla build 1.261.1 (codice `45063ef`) · decisione D-061
+
+## Perché
+William, dopo aver provato la 2.0 (scritto nella chat del QA, 23/12): «Guardavo la nuova app: molto bene, facciamo solo
+qualche cambiamento.»
+1. «Vorrei che all'avvio, per la prima volta che uno installa la versione 2.0, si trovi davanti Slow che spunta magari dal
+   basso in primo piano con la testa e poi indietreggia e va nello sfondo, cioè vorrei un po' un effetto wow, che quando
+   l'utente entra e non lo sa e non se l'aspetta se lo trova proprio in primo piano, grande.»
+2. «Mi piacerebbe che i pulsanti sotto fossero un pochino meno noiosi con quella pillola regolare così, che va bene, però
+   insomma, che palle, un po' noiosetta con la pillola un po' in basso.»
+3. «I fumetti sono su in alto, disconnessi dalla mascotte. Invece se la mascotte parla, come succede nei fumetti, il
+   fumetto deve essere vicino al volto della mascotte.»
+
+Il resto è approvato («molto bene»): non si ridisegna altro. I testi non cambiano.
+
+## 1. L'entrata di Slo
+- Vale per **chi installa** e per **chi aggiorna**, una volta sola.
+- Il mondo è fermo e vuoto per un attimo, senza Slo e senza scritte. Poi la testa spunta dal bordo in basso, grande: il
+  volto riempie quasi la larghezza dello schermo. Guarda chi legge, batte gli occhi, sorride. Poi indietreggia fino al
+  suo posto sulla strada, sempre più piccola, e lì parla.
+- Deve sembrare che si allontani davvero: passi all'indietro, peso, ombra che la segue. Non una figurina che si riduce.
+  Valgono le bocciature di sempre: niente pezzi visibili, niente gomma. 60 fps.
+- Durata consigliata 3-4 secondi in tutto. Un tocco porta subito alla fine; «Salta» resta.
+- **Chi aggiorna:** la sorpresa viene prima. Proposta: Slo spunta, indietreggia, poi le frasi già approvate della schermata 0,
+  nello stesso ordine e parola per parola. Se così «La nuova faccia si chiama Slo» funziona peggio che con l'annuncio
+  prima, il Designer lo mostra e il Director decide. Le lettere NEAT che cadono si tolgono se rubano la sorpresa.
+- La schermata di lancio non deve mostrare Slo prima del tempo.
+- Con «Riduci movimento»: Slo compare al suo posto con una dissolvenza.
+- **Nitidezza:** l'immagine di William è larga 1188 punti per la figura intera; il volto a tutto schermo la ingrandisce.
+  Guardarlo a grandezza vera. Se è sfocato, non consegnare un ripiego: scrivere cosa manca e il testo preciso con cui
+  William può farsi generare il primo piano. Memoria: le immagini del primo piano si liberano dopo l'entrata.
+
+## 2. I bottoni
+- Riguarda il bottone rosso grande, ovunque sia (primo avvio, feste, Impostazioni), e di conseguenza i piccoli di carta.
+- Tre proposte davvero diverse nella forma, non tre pillole ritoccate, che appartengano al mondo di Slo (per esempio il
+  cartello di legno della strada, il guscio, una forma disegnata a mano e un po' storta). Da vedere sulla stessa
+  schermata vera, a riposo e premute. Con vita propria: come entrano, cosa fanno al tocco.
+- La posizione: William nota la pillola «un po' in basso». Provare a legarla alla scena invece di lasciarla sola nel prato.
+- Sempre: testo leggibile, zona di tocco di almeno 44 punti, testi più lunghi del 40%, spento riconoscibile, tre luci.
+- **Sceglie William**, su un'immagine in chat. Il Developer non le costruisce prima.
+
+## 3. Il fumetto
+- In **tutte** le schermate del primo avvio il fumetto sta accanto al volto, come in Home: bordo a circa 16-24 punti dalla
+  testa, coda che punta alla bocca. Segue Slo se lei si sposta tra una schermata e l'altra. Mai sopra il volto.
+- I comandi (nome, scelte, obiettivo, ora) escono dallo spazio tra fumetto e testa. Proposta del Director: come in Home,
+  vanno sotto la strada, sopra il bottone, e la scena sale quanto serve. Schermata 1: tastiera aperta, con fumetto,
+  volto e campo tutti visibili.
+- Controllare anche feste, Storico e avvisi: dove Slo parla, il fumetto è suo.
+- iPhone SE, Pro Max e testo grande compresi. Nella 4 su SE la scritta a mano oggi copre la scheda: si corregge qui.
+
+## Chi fa cosa
+**Designer** (`design/T-040-primo-piano`, da `design/T-039-neat-2`), consegne in `/Volumes/SSD/Temp/NEAT/t040/`:
+- **D1, prima di tutto il resto:** (a) un'immagine unica con le tre proposte di bottone, leggibile sul telefono; (b) le
+  misure del fumetto e dei comandi per ogni schermata, con un fermo ciascuna, su iPhone normale e SE; (c) tre o quattro
+  fermi dell'entrata, compreso il primo piano a grandezza vera. Avvisare il Director e proseguire con D2.
+- **D2:** la scena Rive con l'entrata, per chi installa e per chi aggiorna, e un video a 60 fps, giorno e notte, sotto i 25 MB.
+  I nomi della tavola, della macchina a stati e degli ingressi esistenti non cambiano.
+
+**Developer** (`task/T-040-primo-piano`, da `task/T-039-neat-2`):
+- subito, senza aspettare: il fumetto ancorato alla testa di Slo con la coda verso la bocca, i comandi fuori dallo spazio in
+  mezzo; la frase della tappa che oggi si ripete a ogni apertura; da `uscita/2.0-prova` le modifiche a
+  `.github/workflows/ios-testflight.yml` (scelta del Mac, tre tentativi);
+- poi le misure di D1, la scena di D2, i bottoni **dopo la scelta di William**.
+- Dati, chiavi salvate, serie e Jolly non si toccano. Prova dell'aggiornamento dalla 1.3 e dalla 1.261.1.
+
+**QA:** finisce il giro su `45063ef`; poi collauda T-040 quando il Director dà il commit.
+
+## Regole
+- Prima di una nuova build TestFlight il Director chiede a William, mostrandogli video e immagini in chat. Niente `main`.
+- Commit `[skip ci]`. File pesanti solo su `/Volumes/SSD/Temp/NEAT/t040/`. A fine turno niente resta acceso.
+- Nessuna spesa né crediti; niente `rive login`, `--publish`, `--rev`, `push`, `rive update`.
+
+## Esito
+
+### Developer, 23/12/2026 — prima parte (punti 1-4), ramo `task/T-040-primo-piano`
+**Fatto**
+- Fumetto a 20 punti dalla testa (14 su iPhone SE, misura di D1), coda verso la bocca, in tutte le schermate; segue Slo quando
+  cammina e quando salta. La posizione viene da una tabella sola: `IntroView.stands` (x, piedi, grandezza, bordo della strada).
+- Comandi sotto la strada, sopra il bottone; la scena sale quanto serve. Tastiera aperta: fumetto, volto e campo visibili, anche su SE.
+- Scritta a mano della 4 accanto alla testa: non copre più la scheda su SE.
+- Home: la frase della tappa una volta sola; se l'app viene lasciata mentre Slo sta arrivando, la dice alla riapertura.
+- `ios-testflight.yml` uguale a `uscita/2.0-prova`.
+- Posto per l'entrata: un tocco la chiude, «Salta», niente con «Riduci movimento», una volta sola per chi installa e per chi
+  aggiorna (chiave nuova `stepteller.slo.entered`). Si accende dando la durata in `IntroScene.entrance`; ora è spento.
+- Prima che Rive disegni resta il mondo della schermata di lancio, invece del cielo vuoto.
+
+**Aggiunte del 23/12, dal collaudo su `45063ef`**
+- Slo che manca in Home: causa dimostrata ritardando apposta il primo disegno di Rive (`-stepteller.debugLateSlo 4`, solo Debug). Lo
+  scambio toglieva l'immagine ferma a tempo fisso, ma Rive disegna su un altro thread. Ora aspetta che sulla superficie ci siano pixel;
+  se non arrivano mai, resta l'immagine. Stessi passi del QA, filmati: 12 prime aperture dopo l'installazione, 6 con il Mac sotto
+  carico: Slo non sparisce mai (0 su 12). Riserva: se la superficie esiste e il motore risponde per oltre 3 secondi, ma i pixel non si
+  leggono, lo scambio avviene comunque.
+- Primo avvio: stesso controllo, al massimo 15 secondi; nessun fumetto prima che la scena sia disegnata.
+- «Un giretto prima di cena?» solo fino alle 20, con test. Due tocchi vicini su «Salta»: avanza di una sola schermata (provato).
+- Schermata 3: la nota della tappa sta sotto la linea della collina.
+
+**`primo-avvio.riv` rigenerato** dagli script T-037 del Designer (`e3370d3`) con una sola modifica, `KB_SU` da 112 a 0 in `regia.py`:
+la scena non si alza più da sola nella schermata 1, la alza l'app. La scena D2 lo sostituisce e deve tenere la stessa regola.
+
+**Provato sul Simulatore:** tutte le schermate su iPhone normale, SE e Pro Max; notte; testo molto grande; «Riduci movimento»; percorso
+completo al tocco fino alla Home; percorso di chi aggiorna; entrata finta (tocco, «Salta», seconda apertura, uscita e ritorno);
+frase della tappa. Test del nucleo, Debug, Release, Release per dispositivo senza firma, `registro.py`.
+
+**Revisione indipendente** (sola lettura): 12 rilievi, nessun blocco. Corretti: fumetto che appariva prima dell'entrata, entrata lasciata
+a metà, scena che non si carica, VoiceOver nell'entrata, bottoni vicini al bordo con lo zoom dello schermo, scena che scendeva un attimo
+tra due schermate, frase della tappa persa se interrotta, cambio di giorno con l'app aperta.
+
+**Da decidere (Director):** chi ha già finito l'introduzione sulla 1.261.1 (William compreso) non la rivede, quindi non vedrebbe
+l'entrata: la vede chi aggiorna dalla 1.3 o reinstalla.
+
+**Dopo la revisione** sono arrivate le aggiunte qui sopra: provate, non riviste da un altro agente.
+
+**Limiti:** su SE con il testo più grande le schede coprono i piedi di Slo, mai il volto. Non provato: iPhone vero, zoom dello schermo,
+aggiornamento dalla 1.3 e dalla 1.261.1 (previsto con D2). Bottoni nuovi non costruiti: li sceglie William.

@@ -57,11 +57,13 @@ struct BubbleTail: Shape {
 struct Bubble<Content: View>: View {
     var radius: CGFloat = 24
     var tail: CGFloat?
+    /// Narrower margins, for short screens.
+    var tight = false
     @ViewBuilder var content: () -> Content
     @Environment(\.slo) private var c
     var body: some View {
         content()
-            .padding(EdgeInsets(top: 13, leading: 18, bottom: 14, trailing: 18))
+            .padding(tight ? EdgeInsets(top: 11, leading: 15, bottom: 11, trailing: 15) : EdgeInsets(top: 13, leading: 18, bottom: 14, trailing: 18))
             .paperCard(radius)
             .overlay(alignment: .bottomLeading) {
                 if let tail {

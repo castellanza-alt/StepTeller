@@ -37,6 +37,10 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(2_600, at: 10).situation, .stopTaken)
         XCTAssertEqual(day(3_500, at: 10).situation, .towards)
         XCTAssertEqual(day(3_500, at: 10, before: 2_000).situation, .stopTaken)
+        // told at one opening only: at the next one she was already past it
+        XCTAssertEqual(day(2_600, at: 10, before: 2_000).situation, .stopTaken)
+        XCTAssertEqual(day(2_600, at: 10, before: 2_600).situation, .towards)
+        XCTAssertEqual(day(2_600, at: 10, before: 2_500).situation, .towards)
         XCTAssertEqual(day(8_000, at: 15).situation, .lastStretch)
         XCTAssertEqual(day(1_500, at: 16).situation, .behind)
         XCTAssertEqual(day(20, at: 13).situation, .behind)
@@ -71,7 +75,13 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(line(day(10_000, at: 15), 0, name: nil, .neutral), "Bandierina presa! Che giornata.")
         XCTAssertEqual(line(day(3_000, at: 19), 0, .masculine), "Oggi siamo arrivati fin qui, e va bene così.")
         XCTAssertEqual(line(day(8_000, at: 21, streak: 5, breaks: true), 0), "Ancora 2.000 passi e la serie arriva a 6 giorni.")
-        XCTAssertEqual(line(day(9_950, at: 19), 0), "Un giretto prima di cena? Basta 1 minuto.")
+        XCTAssertEqual(line(day(9_950, at: 19), 1), "Un giretto prima di cena? Basta 1 minuto.")
+        // «before dinner» only until eight, also for a line chosen earlier
+        XCTAssertEqual(line(day(8_000, at: 20), 0), "Mancano 2.000 passi: li facciamo con calma?")
+        for hour in [20, 21] {
+            XCTAssertFalse(SloVoice.lines(day(8_000, at: hour), name: nil, address: .neutral).contains { $0.contains("cena") })
+            XCTAssertNil(SloVoice.refreshed("eveningNear.1", day(8_000, at: hour), name: nil, address: .neutral))
+        }
         XCTAssertEqual(SloVoice.ready(name: "Marta", address: .feminine), "Pronta, *Marta*?\nSi parte!")
         XCTAssertEqual(SloVoice.ready(name: nil, address: .neutral), "Si parte!")
     }

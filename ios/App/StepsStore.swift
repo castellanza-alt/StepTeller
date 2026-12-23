@@ -237,6 +237,7 @@ final class StepsStore {
         fresh.setHealthAvailable(state.healthAvailable)
         if let known = SharedStore.cachedStepsToday(now: now, calendar: controller.calendar) { fresh.seed(cachedSteps: known) }
         seededAt = now
+        stepsBefore = 0                    // a new road: no stop taken yet
         state = fresh
         sloLine = nil
     }

@@ -54,11 +54,12 @@ public struct SloDay: Sendable, Equatable {
     /// «Little is missing» in the evening: a short walk.
     public static let eveningMinutes = 30
 
-    /// The stop just taken: passed since the last opening, or a few steps ago.
+    /// The stop just taken: passed since the last opening, so its line is said at one opening only; without knowing the
+    /// last opening, a few steps ago.
     public var justTaken: RoadStop? {
         guard let stop = road.reached(steps: steps).last, steps < goal else { return nil }
-        if steps - stop.steps <= 150 { return stop }
-        return stepsBefore.map { $0 < stop.steps } == true ? stop : nil
+        if let stepsBefore { return stepsBefore < stop.steps ? stop : nil }
+        return steps - stop.steps <= 150 ? stop : nil
     }
 
     /// Slo sleeps from 22:00 to 6:30.
@@ -158,8 +159,9 @@ public enum SloVoice {
             return ["C'è ancora tempo. Con \(red(min)) \(minutes(min)) arriviamo \(place.italianTo).",
                     "Due passi insieme? \(place.italianCapitalized) è a \(n) \(steps(toNext))."]
         case .eveningNear:
-            return ["Un giretto prima di cena? \(minLeft == 1 ? "Basta" : "Bastano") \(red(minLeft)) \(minutes(minLeft)).",
-                    "\(missing(left).capitalized) \(g) \(steps(left)): li facciamo con calma?"]
+            let calm = "\(missing(left).capitalized) \(g) \(steps(left)): li facciamo con calma?"
+            if d.minuteOfDay >= 20 * 60 { return [calm] }           // dinner is over
+            return [calm, "Un giretto prima di cena? \(minLeft == 1 ? "Basta" : "Bastano") \(red(minLeft)) \(minutes(minLeft))."]
         case .eveningFar:
             let here = switch address {
             case .feminine: "Oggi siamo arrivate fin qui, e va bene così."

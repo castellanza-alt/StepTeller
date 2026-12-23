@@ -11,12 +11,23 @@ final class IntroScene {
     static let name = "PrimoAvvio"
     /// How long each screen's animation lasts, in seconds; after that it waits.
     static let durations: [Int: Double] = [0: 12.6, 1: 8.65, 2: 4.15, 3: 7.7, 4: 4.4, 5: 5.2, 6: 5.2, 7: 4.4]
+    /// How long Slo's entrance in close-up lasts, at the start of the first screen, in seconds. nil: this file has none (it
+    /// comes with the Designer's scene, T-040).
+    static var entrance: Double? {
+        #if DEBUG
+        // `-stepteller.debugEntrance 3`: tries the place of the entrance on the scene of now.
+        let seconds = UserDefaults.standard.double(forKey: "stepteller.debugEntrance")
+        if seconds > 0 { return seconds }
+        #endif
+        return nil
+    }
     /// At the end of its animation a screen blends into its waiting loop for 0.3 s and an «avanti» in the blend is lost
     /// (T-038): the command waits for it to be over.
     private static let blend = -0.2...0.6
     private static let log = Logger(subsystem: "it.castellanza.stepteller", category: "intro")
 
     private(set) var rive: Rive?
+    private(set) var view: RiveUIView?
     private(set) var failed = false
     private(set) var stopped = false
     @ObservationIgnored var calm = false
@@ -55,11 +66,33 @@ final class IntroScene {
             screen = first
             began = CACurrentMediaTime()
             rive = new
+            if let view { view.rive = new } else {
+                let first = RiveUIView(rive: new)
+                first.frameRate = .fps(60)
+                view = first
+            }
             settle()
         } catch {
             Self.log.error("primo-avvio.riv: \(error.localizedDescription)")
             failed = rive == nil
         }
+    }
+
+    /// Waits for the first frame, 15 s at most: before it there is nobody to speak. Her times count from there.
+    func drawn() async {
+        guard let inputs, let view else { return }
+        let end = CACurrentMediaTime() + 15
+        await view.firstFrame(inputs, asking: NumberProperty(path: "schermata")) { CACurrentMediaTime() < end }
+        began = CACurrentMediaTime()
+    }
+
+    /// A touch during the entrance: the scene goes straight to its end.
+    func endEntrance() {
+        guard let entrance = Self.entrance, let machine = rive?.stateMachine else { return }
+        let left = entrance - (CACurrentMediaTime() - began)
+        guard left > 0 else { return }
+        for _ in 0..<Int((left * 30).rounded(.up)) { machine.advance(by: 1 / 30) }
+        began -= left
     }
 
     /// To the next screen of the path.
@@ -110,4 +143,12 @@ final class IntroScene {
             if !Task.isCancelled { stopped = true }
         }
     }
+}
+
+/// The scene's view, kept by `IntroScene` so that it can tell when it has drawn.
+struct IntroStage: UIViewRepresentable {
+    let view: RiveUIView
+    let paused: Bool
+    func makeUIView(context: Context) -> RiveUIView { view }
+    func updateUIView(_ view: RiveUIView, context: Context) { if view.isPaused != paused { view.isPaused = paused } }
 }

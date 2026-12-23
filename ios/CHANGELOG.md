@@ -19,6 +19,14 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   di carta e il campo dell'obiettivo sale sopra la tastiera; con il testo molto grande le carte non coprono più Slo; senza
   dati, la strada per il permesso è quella di Impostazioni; schermata 4 e permesso nominano passi, distanza e
   allenamenti; Storico a obiettivo raggiunto; nomi dei giorni per VoiceOver; «No, grazie» leggibile di notte.
+- Slo in primo piano, prima parte (T-040, D-061): nel primo avvio il fumetto sta appena sopra la testa di Slo, con la coda
+  verso la bocca, e la segue quando cammina o salta; nome, scelte, obiettivo e ora stanno sotto la strada e la scena sale
+  quanto serve, anche con la tastiera aperta; la scritta a mano della 4 non copre più la scheda. Prima che la scena sia
+  disegnata resta il mondo della schermata di lancio. In Home la frase della tappa si dice una volta sola. Pronto il posto
+  per l'entrata di Slo (spento finché non arriva la sua scena). Workflow TestFlight: scelta del Mac e tre tentativi.
+- Dal collaudo (T-040): in Home, e nel primo avvio, Slo ferma o il mondo della schermata di lancio restano finché Rive non ha
+  disegnato davvero un fotogramma (alla prima apertura Slo poteva sparire per quasi un secondo); «Un giretto prima di
+  cena?» solo fino alle 20; due tocchi vicini su «Salta» valgono uno.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

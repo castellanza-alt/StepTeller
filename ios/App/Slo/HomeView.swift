@@ -116,7 +116,8 @@ struct HomeView: View {
     // MARK: story
 
     private func opened() {
-        store.openedHome()
+        // a stop reached under a celebration has not been told yet
+        store.openedHome(keepingStop: owesCheer)
         store.updateSloLine()
         walkedTo = nil
         walk()
@@ -155,7 +156,8 @@ struct HomeView: View {
         guard before < store.steps else { return }
         let road = store.road
         guard ready else {
-            owesCheer = party != nil && !road.isDone(steps: store.steps) && road.stops.contains { $0.steps > before && $0.steps <= store.steps }
+            // interrupted before arriving (a celebration, another page, the app left): told at the next opening
+            owesCheer = !road.isDone(steps: store.steps) && road.stops.contains { $0.steps > before && $0.steps <= store.steps }
             return
         }
         if road.isDone(steps: store.steps), !road.isDone(steps: before) {

@@ -29,6 +29,11 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-061 Slo in primo piano, bottoni, fumetto (23/12/2026, William).** Sulla 2.0 di prova: «molto bene, facciamo solo qualche
+  cambiamento». Al primo avvio Slo spunta dal basso con la testa, grande, poi indietreggia fino alla strada; bottoni con una
+  forma meno regolare della pillola; il fumetto sta accanto al volto di chi parla. Il Director aggiunge (ribaltabile):
+  l'entrata vale anche per chi aggiorna; la forma dei bottoni la sceglie William tra tre proposte; nel primo avvio i
+  comandi vanno sotto la strada, come la scheda della Home. Compito T-040.
 - **D-060 La 2.0 si costruisce intera, prova la mattina del 23/12 (22/12/2026, William).** «Fai fare un completo restyling
   della app con la grafica che ci siamo detti. Domani mattina, tra sette ore, al mio risveglio voglio poter testare questa
   nuova versione.» Vale come sì alla build TestFlight della 2.0 dal ramo di lavoro (eccezione a D-003 per questa prova);

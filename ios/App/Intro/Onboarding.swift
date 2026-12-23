@@ -7,6 +7,8 @@ enum Onboarding {
     static let healthAskedKey = "stepteller.onboarding.healthAsked"
     /// Slo already met (2.0, D-059): who used NEAT before sees her opening once.
     static let sloKey = "stepteller.slo.met"
+    /// Slo's entrance in close-up already seen (T-040): once, even if the introduction is left halfway.
+    static let enteredKey = "stepteller.slo.entered"
     /// «No, grazie» to the evening reminder: the app does not ask for the notifications by itself.
     static let declinedKey = "stepteller.slo.notificationsDeclined"
 

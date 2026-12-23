@@ -109,11 +109,17 @@ def carica(n):
     return np.clip(c / np.maximum(al[..., None], 1e-3), 0, 1), passa(al, .35, .65)
 
 
+def taglia(n, al):
+    """Il viadotto e' una mattonella: via il contorno ai due capi, se no fra una campata e l'altra resta un filo."""
+    if n == "ferrovia": al = al.copy(); al[:, :20] = 0; al[:, -20:] = 0
+    return al
+
+
 def fai(n):
     (rgb, al), (_, _, _, sp, linea, tono) = carica(n), PEZZI[n]
     o = monte(rgb, al) if tono == "monte" else stampa(rgb, al, linea, tono)
     px = 5 if tono in ("monte", "bosco") else 4
-    fuori = orlo(al, px); o = o * al[..., None] + NERO * (1 - al[..., None]); al = np.maximum(al, fuori)
+    fuori = orlo(al, px); o = o * al[..., None] + NERO * (1 - al[..., None]); al = taglia(n, np.maximum(al, fuori))
     if sp:
         o, al = o[:, ::-1], al[:, ::-1]
     cv2.imwrite(OUT + n + ".png", (np.dstack([np.clip(o[..., ::-1], 0, 1), al]) * 255 + .5).astype(np.uint8)); print(n, o.shape[1] / S, o.shape[0] / S, flush=True)

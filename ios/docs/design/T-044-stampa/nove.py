@@ -1,4 +1,4 @@
-"""T-044: rende i nove stili e la riga «uno stile, tre intensita'», poi le due tavole, i contrasti e i pesi.  python nove.py [solo tavole: --tavole]"""
+"""T-044: rende la A in piano, i nove stili sulla A e la riga «uno stile, tre intensita'», poi le due tavole, i contrasti e i pesi.  python nove.py [solo tavole: --tavole]"""
 import io, json, os, re, subprocess, sys
 from PIL import Image, ImageDraw
 sys.dont_write_bytecode = True
@@ -7,7 +7,7 @@ from tavola import an, con, r
 STILI = (("01", "Cyber ukiyo-e"), ("02", "Sumi-e a pennello"), ("03", "Street graffiti"), ("04", "Pop psichedelico"), ("05", "Shonen impact"), ("06", "Mecha industriale"), ("07", "Noir a inchiostro"), ("08", "Costruttivista"), ("09", "Risograph glitch"))
 ARRIVO = dict(t=0, tv=0, passi=8500, giorni=23, riga="OBIETTIVO RAGGIUNTO", frase="arrivo", fw=236, corsa=0, bocca=1, fase=.02)
 nome = lambda n, t: "stile-%s-%s.png" % (n, re.sub(r"[^a-z]+", "-", t.lower()))
-RIGA = (("B-home-giorno.png", "In cammino", "stampa crema"), ("intensita-2-arrivo.png", "All'arrivo", "05, Shonen impact"), ("intensita-3-notte.png", "Di notte", "07, Noir"))
+RIGA = (("A-home-giorno.png", "In cammino", "stampa crema"), ("intensita-2-arrivo.png", "All'arrivo", "05, Shonen impact"), ("intensita-3-notte.png", "Di notte", "07, Noir"))
 
 
 def rendi(v, out, stato=None):
@@ -24,8 +24,9 @@ def tavola(titolo, voci, colonne, out, W=2160, m=60, g=48, alto=130, testa=210):
 
 if __name__ == "__main__":
     if "--tavole" not in sys.argv:
-        for n, t in STILI: rendi("B:" + n, nome(n, t))
-        rendi("B:05", RIGA[1][0], ARRIVO); rendi("B:07N", RIGA[2][0])
+        rendi("A", "A-home-giorno.png")
+        for n, t in STILI: rendi("A:" + n, nome(n, t))
+        rendi("A:05", RIGA[1][0], ARRIVO); rendi("A:07N", RIGA[2][0])
     tavola("NOVE STILI, LA STESSA HOME", [(nome(n, t), n, t) for n, t in STILI], 3, "T-044-nove-stili.jpg")
     tavola("UNO STILE, TRE INTENSITÀ", RIGA, 3, "T-044-tre-intensita.jpg")
     #       numero, fondo; testo e cifre del fumetto, fondo; riga rossa: testo, fondo; strada fatta, il colore accanto

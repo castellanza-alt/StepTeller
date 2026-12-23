@@ -1,11 +1,11 @@
-// T-044: la Home in stile stampa, tre assetti dello stesso disegno (A calma, B diagonale, C al massimo). Punti, 393 x 852.
+// T-044: la Home in stile stampa. Vale la A (D-068): strada e mondo a 0 gradi, tutto scorre solo in orizzontale. B e C, inclinate, sono chiuse e restano per confronto. Punti, 393 x 852.
 // Tre strati separati: 1) il mondo a piani (immagini ritagliate + forme), 2) Slo (forme, da rifare in Rive), 3) i comandi (forme e testo vero).
 const P = "file:///Volumes/SSD/Temp/NEAT/t044/pezzi/", W = 393, H = 852, rad = g => g * Math.PI / 180, tan = g => Math.tan(rad(g)), $ = i => document.getElementById(i);
 const lerp = (a, b, t) => a + (b - a) * t, lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), dolce = t => { t = lim(t); return t * t * (3 - 2 * t); }, molla = t => t <= 0 ? 0 : 1 - Math.exp(-6 * t) * Math.cos(11 * t);
 const sorte = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const mil = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "."), OB = 8500;
 const CFG = {
-  A: { ang: -3, orlo: 614, strada: 28, slo: [108, .92], posa: { S: 27, H: 15, piega: 13 }, medio: 1, tempio: .80, sk: [0, -1, -2.4, -3], sole: [262, 222, 86], monte: [-190, 216, 1], num: 108, vento: .5 },
+  A: { ang: 0, orlo: 606, strada: 28, slo: [108, .92], posa: { S: 27, H: 15, piega: 13 }, medio: 1, tempio: .80, sk: [0, 0, 0, 0], sole: [262, 222, 86], monte: [-190, 216, 1], num: 108, vento: .8 },
   B: { ang: -11, orlo: 684, strada: 32, slo: [126, 1.1], posa: { S: 36, H: 22, piega: 22, testa: -3, braccia: 60 }, medio: 1.12, tempio: .82, sk: [-2, -6, -9.5, -11], sole: [292, 226, 92], monte: [-160, 206, 1], num: 120, vento: 1 },
   C: { ang: -17, orlo: 728, strada: 34, slo: [138, 1.34], posa: { S: 48, H: 32, piega: 31, testa: -8, braccia: 82, alto: 10 }, medio: 1.2, tempio: .8, sk: [-3, -9, -14, -17], sole: [300, 292, 104], monte: [-6, 330, .74], num: 126, vento: 1.8 },
 };
@@ -42,7 +42,7 @@ function onda(x, y, k, g = 0, fase = 0, specchio = 1) {
 }
 function flutti(y, amp, seme, fase, dx = 0) {                                 // le onde piccole in fondo al pannello
   let s = ""; const r = sorte(seme);
-  for (let j = 0; j < 3; j++) { const b = y + j * 17, f = x => b - amp * (1 - j * .22) * Math.pow(Math.abs(Math.sin((x + dx) / 58 + j * 1.3 + fase)), .8) - (x / W) * amp * 1.5; const l = d => linea(filo(t => { const x = -10 + t * 420; return [x, f(x) + d]; }, 0, 1, 90));
+  for (let j = 0; j < 3; j++) { const b = y + j * 17, f = x => b - amp * (1 - j * .22) * Math.pow(Math.abs(Math.sin((x + dx) / 58 + j * 1.3 + fase)), .8); const l = d => linea(filo(t => { const x = -10 + t * 420; return [x, f(x) + d]; }, 0, 1, 90));
     s += `<path d="${l(0)} L410,900 L-10,900 Z" fill="${j % 2 ? MEDIO : BLU}" stroke="${CREMA}" stroke-width="6"/><path d="${l(0)}" fill="none" stroke="${NERO}" stroke-width="2.6"/><path d="${l(7)}" fill="none" stroke="${CREMA}" stroke-width="2.6"/><path d="${l(12)}" fill="none" stroke="${CREMA}" stroke-width="1.2"/>`; }
   return s;
 }
@@ -118,7 +118,7 @@ function numero(passi, colpo) {
 }
 // ---- le tre composizioni ------------------------------------------------------------------------------------------------
 const STR = {                                                                    // curva della strada, larghezza, arrivo (largo, alto, rotazione), raggio di Slo
-  A: { p: t => [38 + 312 * t, 777 + 5 * Math.sin(t * 11) - 12 * t], w: t => 16, fine: [38, 34, 0], r: 17 },
+  A: { p: t => [38 + 312 * t, 773], w: t => 16, fine: [38, 34, 0], r: 17 },
   B: { p: t => [38 + 312 * t, 828 - 64 * t + 6 * Math.sin(t * 10.4)], w: t => 13 + 9 * t, fine: [42, 36, -5], r: 20 },
   C: { p: t => [38 + 300 * Math.pow(t, .92), 834 - 106 * Math.pow(t, 1.3) + 7 * Math.sin(t * 9.4)], w: t => 10 + 20 * t, fine: [48, 40, -9], r: 24 },
 };
@@ -147,9 +147,9 @@ function prepara(v) {
   $("scena").innerHTML = `<defs><clipPath id="taglio"><path d="M-10,-10 H403 V${n1(C.orlo + 403 * tan(C.ang) + 14)} L-10,${n1(C.orlo + 14)} Z"/></clipPath><clipPath id="tsole"><circle cx="${sx}" cy="${sy}" r="${sr}"/></clipPath>
 <filter id="alone" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${ST.raggio || 2.6}" result="d"/><feFlood flood-color="${ST.alone || CREMA}"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${ST.defs ? ST.defs(sx, sy, sr) : ""}</defs>
 <rect width="393" height="852" fill="${CREMA}"/><g clip-path="url(#taglio)" id="mondoG"><g id="cielo">${ST.cielo ? ST.cielo(sx, sy, sr) : `${pennello(-50, 176, 380, 96, -36, 4)}${pun}<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${ROSSO}"/>`}</g><g id="nuvole"></g>
-<g id="geometria"></g><g id="monte">${im("im", "monte", 900 * C.monte[2], 321 * C.monte[2])}</g><g id="colline">${im("ic", "colline", 820, 349.67)}${im("ic2", "colline", 820, 349.67, 812)}</g><g id="lontano"></g><g id="ombra"></g><g id="medio"></g><g id="ondag"></g></g>
+<g id="geometria"></g><g id="monte">${im("im", "monte", 900 * C.monte[2], 321 * C.monte[2])}</g><g id="colline">${im("ic", "colline", 820, 349.67)}<g transform="translate(1638.5,0) scale(-1,1)">${im("ic2", "colline", 820, 349.67)}</g>${im("ic3", "colline", 820, 349.67, 1637)}</g><g id="lontano"></g><g id="ombra"></g><g id="medio"></g><g id="ondag"></g></g>
 <g id="suolo"></g><g id="pannello"></g><g id="vento"></g><g id="velo"></g><g id="foglie"></g><g id="slo" ></g><g id="davanti"></g><g id="ramo">${im("ira", "acero", 236)}</g><g id="ui"></g>${ST.grana === undefined ? `<image href="${P}grana.png" width="393" height="852"/>` : ST.grana}<g id="sopra"></g>`;
-  $("lontano").innerHTML = `<g id="lt"><g id="treno">${im("it", "treno", 300, 101)}</g>${[-4, -3, -2, -1, 0, 1].map(i => im("if" + (i + 4), "ferrovia", 240, 0, i * 236)).join("")}</g>`;
+  $("lontano").innerHTML = `<g id="lt"><g id="treno">${im("it", "treno", 300, 101)}</g>${[-4, -3, -2, -1, 0, 1, 2].map(i => im("if" + (i + 4), "ferrovia", 240, 0, i * 230.4)).join("")}</g>`;
   $("medio").innerHTML = im("ife", "ferrovia", 338) + im("ipo", "ponte", 568, 231.33) + im("ite", "tempio", 408 * C.tempio) + im("ica", "casa", 338, 285.33);
 }
 function disegna(t, q0) {
@@ -159,7 +159,7 @@ function disegna(t, q0) {
   const nv = { A: [[250, 262, .95, 3], [292, 176, .8, 8], [-60, 300, .8, 5]], B: [[262, 300, 1.05, 3], [270, 150, .95, 8], [-50, 292, .9, 5]], C: [[-60, 300, .9, 3], [300, 168, .7, 8]] }[V];
   tinta("nuvole"); G("nuvole", (ST.nuvole === 0 ? [] : nv).map((n, i) => nuvola(((n[0] + 120 - s * (.06 + .03 * i) - tv * 3) % 640 + 640) % 640 - 120, n[1], n[2], n[3])).join("") + (V == "A" ? "" : Array.from({ length: V == "B" ? 9 : 16 }, (_, i) => { const r = sorte(i + 40), l = 60 + 130 * r(), x = ((r() * 700 - s * (.3 + .3 * r()) - tv * 60 * C.vento) % 700 + 700) % 700 - 180; return scheggia(x, 110 + 260 * r() + x * tan(A), l, 2.4 + 3 * r(), i % 3 ? CREMA : BLU, A); }).join("")));
   pos("monte", `translate(${n1(C.monte[0] - s * .08)},${C.monte[1]}) skewY(${C.sk[0]})`);
-  const hc = { A: 338, B: 372, C: 400 }[V]; pos("colline", `translate(0,${hc}) skewY(${C.sk[1]}) translate(${n1(-90 - (s * .22) % 812)},0)`);
+  const hc = { A: 338, B: 372, C: 400 }[V]; pos("colline", `translate(0,${hc}) skewY(${C.sk[1]}) translate(${n1(-90 - (s * .22) % 1637)},0)`);
   const dl = -s * .42; pos("lontano", `translate(0,${y0}) skewY(${C.sk[2]})`);
   const L = { A: [-120, -262, 230, -286], B: [-150, -300, 236, -304], C: [-190, -270, 262, -322] }[V]; pos("lt", `translate(${n1(L[0] + dl)},${L[1]})`); pos("treno", `translate(${n1(q.treno === undefined ? -40 : q.treno - L[0] - dl)},9)`);
   G("ombra", ""); const m = C.medio; pos("medio", `translate(0,${n1(y0 + 5 + 393 * (tan(A) - tan(C.sk[2])) * 1)}) skewY(${C.sk[2]}) translate(${n1(-s * .8)},0) scale(${m})`);
@@ -168,7 +168,7 @@ function disegna(t, q0) {
   tinta("suolo"); const info = { t, tv, s, A, y0, px, piede, k, L0: C.orlo, L1: C.orlo + 403 * tan(A) }; if (ST.mondo) { G("geometria", ST.mondo(info)); ["monte", "colline", "lontano", "medio"].forEach(i => $(i).setAttribute("display", "none")); }
   G("suolo", ST.suolo ? ST.suolo(info) : `<g transform="translate(0,${n1(y0)}) skewY(${A})">${selciato(s)}</g>`);
   const L0 = C.orlo, L1 = C.orlo + 403 * tan(A);
-  tinta("pannello"); G("pannello", ST.pannello ? ST.pannello(info) : `<path d="M-10,${L0 + 2} L403,${n1(L1)} V862 H-10 Z" fill="${CREMA}"/>` + puntini(-6, L0 - 80, 90, 862, 8, (x, y) => Math.max(0, 3.2 * (1 - Math.hypot(x + 10, (y - L0 - 30) * .7) / 96)) * (y > L0 + x * tan(A) + 9 ? 1 : 0), ROSSO) + puntini(290, L1, 400, 862, 8, (x, y) => Math.max(0, 2.6 * (1 - Math.hypot(x - 400, (y - 740) * .55) / 90)), BLU) + (V == "A" ? flutti(838, 13, 3, t * .8, s * .3) : V == "B" ? "" : "") +
+  tinta("pannello"); const mare = V == "A" ? (tinta("onde"), (ST.onde || flutti)(838, 13, 3, t * .8, s * .3)) : ""; tinta("pannello"); G("pannello", ST.pannello ? ST.pannello(info) + mare : `<path d="M-10,${L0 + 2} L403,${n1(L1)} V862 H-10 Z" fill="${CREMA}"/>` + puntini(-6, L0 - 80, 90, 862, 8, (x, y) => Math.max(0, 3.2 * (1 - Math.hypot(x + 10, (y - L0 - 30) * .7) / 96)) * (y > L0 + x * tan(A) + 9 ? 1 : 0), ROSSO) + puntini(290, L1, 400, 862, 8, (x, y) => Math.max(0, 2.6 * (1 - Math.hypot(x - 400, (y - 740) * .55) / 90)), BLU) + mare +
     `<path d="M-10,${L0 - 1} L403,${n1(L1 - 1)}" stroke="${NERO}" stroke-width="${V == "A" ? 7 : 9}"/>`);
   // polvere e linee dietro Slo
   tinta("polvere"); if (ST.velo) G("velo", ST.velo(info));

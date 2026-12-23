@@ -3,8 +3,8 @@ python stili.py 01 [02 ...] [solo=monte,ponte]     Scrive /Volumes/SSD/Temp/NEAT
 import os, sys
 sys.dont_write_bytecode = True
 import cv2, numpy as np
-from inchiostri import OUT, S, PEZZI, carica, hexa, mappe, mezzo, orlo, passa, punti
-W, H = 1179, 2556; SOLE = (292 * S, 226 * S, 92 * S)
+from inchiostri import OUT, S, PEZZI, carica, hexa, mappe, mezzo, orlo, passa, punti, taglia
+W, H = 1179, 2556; SOLE = (262 * S, 222 * S, 86 * S)
 USATI = ("monte", "colline", "ferrovia", "treno", "ponte", "tempio", "casa", "acero")
 X = lambda s: hexa(s.lstrip("#"))
 mix = lambda a, c, m: a * (1 - np.asarray(m)[..., None]) + c * np.asarray(m)[..., None]
@@ -47,6 +47,8 @@ def tratti(h, w, passo, ang):
 
 
 riga = lambda d, tono: np.clip((tono - d) * 5 + .5, 0, 1) * (tono > .02)
+def capi(w, n):                                               # alla giunta delle colline (a specchio) il tratteggio si spegne, se no fa una punta
+    x = np.arange(w, dtype=np.float32)[None]; return passa(np.minimum(x, w - 1 - x), 10, 150) if n == "colline" else np.ones((1, w), np.float32)
 fili = lambda n, k=11: np.clip(n - cv2.morphologyEx(n.astype(np.float32), cv2.MORPH_OPEN, disco(k)), 0, 1)       # solo le linee, non le macchie nere
 
 
@@ -95,8 +97,8 @@ def s03(rgb, al, m, n):                                       # Street: mascheri
 
 
 def onde(h, w, x0=0, y0=0, passo=58, seme=2):
-    """Fasce che scorrono in salita e si piegano: niente centro, niente raggi. Restituisce la fase."""
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32); x += x0; y += y0; q = y + .20 * x
+    """Fasce che scorrono in orizzontale e si piegano: niente centro, niente raggi, niente salita. Restituisce la fase."""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); x += x0; y += y0; q = y.copy()
     q = q + 46 * np.sin(x / 120 + q / 260) + 26 * np.sin(x / 61 - q / 150 + 1.3) + 60 * np.sin(q / 330 + x / 420); return q / passo
 
 
@@ -115,7 +117,7 @@ def s05(rgb, al, m, n):                                       # Shonen: bianco e
     L = m["L"]; h, w = L.shape; d = tratti(h, w, 9, -38); T = sfuma(L, .8)
     if n == "monte":
         o = scala(T, [(0, "#0A2C43"), (.40, "#1D5171"), (.60, "#FDF3DF")], .012); y = np.arange(h)[:, None] / h * np.ones((1, w)); o = mix(o, X("#090707"), riga(d, .62 * passa(-T, -.42, -.34)) * (1 - passa(y, .75, 1))); return bordo(o, al, 7, "#090707")
-    o = scala(T, [(0, "#090707"), (.33, "#FDF3DF")], .012); o = mix(o, X("#090707"), riga(d, .75 * passa(-T, -.56, -.36) * passa(T, .30, .34)))
+    o = scala(T, [(0, "#090707"), (.33, "#FDF3DF")], .012); o = mix(o, X("#090707"), riga(d, np.maximum(.75 * passa(-T, -.56, -.36) * passa(T, .30, .34), (1 - capi(w, n)) * 1.4 * passa(-T, -.50, -.44))))
     o = mix(o, mix(scala(T, [(0, "#5C0A05"), (.24, "#E61B10")], .012), X("#090707"), riga(d, .5 * passa(-T, -.36, -.27))), m["rosso"]); o = mix(o, X("#F4C53A"), m["giallo"]); o = mix(o, X("#090707"), passa(cv2.dilate(m["n"], disco(5)), .35, .6)); return bordo(o, al, 6, "#090707")
 
 
@@ -134,7 +136,7 @@ def s07(rgb, al, m, n):                                       # Noir: nero gratt
     if n == "monte":
         y = np.arange(h)[:, None] / h * np.ones((1, w)); lu = np.maximum(passa(T, .58, .63), riga(d1, .55 * passa(T, .38, .45))) * (1 - passa(y + (s - .5) * .3, .50, .95))
     else:
-        lu = np.maximum(passa(T, .57, .61), riga(d1, .80 * passa(T, .36, .56))); lu = np.maximum(lu, riga(d2, .34 * passa(T, .27, .36)) * passa(s, .4, .6)); lu = lu * (1 - passa(cv2.dilate(m["n"], disco(3)), .35, .6)); lu = np.maximum(lu, m["giallo"])
+        lu = np.maximum(passa(T, .57, .61), riga(d1, .80 * passa(T, .36, .56) * capi(w, n))); lu = np.maximum(lu, riga(d2, .34 * passa(T, .27, .36) * capi(w, n)) * passa(s, .4, .6)); lu = lu * (1 - passa(cv2.dilate(m["n"], disco(3)), .35, .6)); lu = np.maximum(lu, m["giallo"])
     o = mix(pieno(h, w, "#090707"), X("#F6EBD6"), lu); a2 = orlo(al.astype(np.float32), 2); e = np.clip(a2 - al, 0, 1); a = np.maximum(al, orlo(al.astype(np.float32), 6)); o = o * al[..., None] + X("#090707") * (1 - al[..., None]); return mix(o, X("#F6EBD6"), e * .9), a
 
 
@@ -178,14 +180,14 @@ def spray(cx, cy, r, seme, forza=1.0):
 
 
 def fondi(st):
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32); C = P = None; sale = y + .194 * x                      # sale: le quote parallele alla salita
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); C = P = None; sale = y                                  # D-068: tutto in piano, le lastre sono orizzontali
     if st == "02":
         n = nuvola(H, W, 420, 3); C = pieno(H, W, "#F7F0E2") * (1 - .05 * nuvola(H, W, 7, 8)[..., None]); C = mix(C, X("#8C887F"), .34 * passa(n, .52, .80) * passa(-y, -1500, -500))
         q = cerchio(5, 9, 60); an = np.deg2rad(-24); v = (-(x - SOLE[0]) * np.sin(an) + (y - SOLE[1]) * np.cos(an)) / SOLE[2]; u = ((x - SOLE[0]) * np.cos(an) + (y - SOLE[1]) * np.sin(an)) / SOLE[2]
         f = cv2.GaussianBlur(np.random.default_rng(2).random((1, 400)).astype(np.float32), (0, 0), 1.6)[0]; f = (f - f.min()) / (f.max() - f.min()); se = f[np.clip((v + 1.3) * 153, 0, 399).astype(int)]
         q = q + 16 * (se - .5) * np.abs(u); a = passa(q, -2, 3) * (.86 + .22 * nuvola(H, W, 150, 14)) * (1 - .92 * passa(se - .62 + .34 * passa(u, .1, 1), .22, .30) * passa(u, -.2, .5)); C = mix(C, X("#D6281A"), np.clip(a, 0, 1) * .97)
         for v in ((-60, 520, 800, 190, 240, 3, .75), (-40, 700, 560, 560, 130, 7, .8)): C = mix(C, X("#16151A"), pennellata(*v) * .93)
-        C = mix(C, X("#16151A"), spruzzi(4, 900, 330, 5, 60, 9) * .9); P = np.dstack([pieno(H, W, "#F7F0E2"), np.ones((H, W))]).astype(np.float32); c = mix(P[..., :3], X("#8C887F"), .30 * passa(n, .5, .8)); c = mix(c, X("#16151A"), pennellata(1230, 2330, 640, 2520, 150, 21, .8) * .28); c = mix(c, X("#16151A"), spruzzi(9, 1000, 2100, 5, 40, 8) * .8); P[..., :3] = c
+        C = mix(C, X("#16151A"), spruzzi(4, 900, 330, 5, 60, 9) * .9); P = np.dstack([pieno(H, W, "#F7F0E2"), np.ones((H, W))]).astype(np.float32); c = mix(P[..., :3], X("#8C887F"), .30 * passa(n, .5, .8)); c = mix(c, X("#16151A"), pennellata(1230, 2290, 560, 2300, 150, 21, .8) * .28); c = mix(c, X("#16151A"), spruzzi(9, 1000, 2100, 5, 40, 8) * .8); P[..., :3] = c
     if st == "03":
         n = nuvola(H, W, 300, 2); g = grana(H, W, 3, .8); C = pieno(H, W, "#EFE7D7") * (1 - .10 * passa(n, .45, .9)[..., None] - .10 * (g < .16)[..., None]); C = mix(C, X("#5D6A74"), .55 * spray(1130, 420, 380, 4, .75)); C = mix(C, X("#E2231A"), spray(270, 640, 470, 5, .95)); C = mix(C, X("#171C22"), .85 * spray(0, 900, 210, 6, .85))
         q = cerchio(); g2 = (np.random.default_rng(9).random((H, W)) < np.clip(.35 * np.exp(q / 60), 0, 1)) * (q < 0); C = mix(C, X("#E2231A"), np.maximum(passa(q, -2, 2), sfuma(g2, .8) * 1.3).clip(0, 1)); C = mix(C, X("#E2231A"), spruzzi(12, 760, 860, 26, 26, 9, 4))
@@ -200,15 +202,15 @@ def fondi(st):
         def giunti(o, righe, colonne, r0=0):
             for i, yy in enumerate(righe):
                 q = sale - yy; o = mix(o, X("#23292D"), passa(-np.abs(q), -4.5, -3)); o = mix(o, X("#EDF1F1"), .7 * passa(-np.abs(q - 6), -2.5, -1.5))
-                for xx in range(40, W, 96): o = bullone(o, xx, int(yy - .194 * xx + 34))
+                for xx in range(40, W, 96): o = bullone(o, xx, int(yy + 34))
             for a, b, xx in colonne:
-                q = (x - xx + .12 * (y - a)); k = ((sale > a) & (sale < b)).astype(np.float32); o = mix(o, X("#23292D"), k * passa(-np.abs(q), -4.5, -3)); o = mix(o, X("#EDF1F1"), .6 * k * passa(-np.abs(q - 6), -2.5, -1.5))
+                q = (x - xx); k = ((sale > a) & (sale < b)).astype(np.float32); o = mix(o, X("#23292D"), k * passa(-np.abs(q), -4.5, -3)); o = mix(o, X("#EDF1F1"), .6 * k * passa(-np.abs(q - 6), -2.5, -1.5))
             return o
         def bullone(o, cx, cy, r=10):
             if not (r + 4 < cx < W - r - 4 and r + 4 < cy < H - r - 4): return o
             z = np.s_[cy - r - 4:cy + r + 5, cx - r - 4:cx + r + 5]; yy, xx = np.mgrid[-r - 4:r + 5, -r - 4:r + 5]; d = np.hypot(xx, yy); t = o[z]; t = mix(t, X("#23292D"), passa(-d, -r - 3, -r - 1)); t = mix(t, X("#8E999D") * (1.12 - .022 * (xx + yy))[..., None], passa(-d, -r + .5, -r + 2)); o[z] = np.clip(t, 0, 1); return o
         C = giunti(lastra("#B4BEC1", 0, 11), (300, 830, 1330), ((300, 830, 470), (-200, 300, 900), (830, 1330, 160))); q = cerchio(); s = cv2.blur(np.random.default_rng(4).random((H, W)).astype(np.float32), (90, 2)); s = (s - s.mean()) / s.std()
-        C = mix(C, X("#23292D"), passa(q, -14, -12)); C = mix(C, X("#C8301F"), passa(q, 0, 2) * (1 - .8 * passa(s, 1.5, 2.0))); P = giunti(lastra("#C3CBCD", 0, 12), (2085, 2700), ()); k = passa(np.sin((x + y) / 21), -.08, .08); fa = passa(-np.abs(sale - 2725), -34, -32); P = mix(mix(P, X("#23292D"), passa(-np.abs(sale - 2725), -40, -38)), X("#F2B632") * k[..., None] + X("#16191B") * (1 - k[..., None]), fa); P = np.dstack([P, np.ones((H, W))])
+        C = mix(C, X("#23292D"), passa(q, -14, -12)); C = mix(C, X("#C8301F"), passa(q, 0, 2) * (1 - .8 * passa(s, 1.5, 2.0))); P = giunti(lastra("#C3CBCD", 0, 12), (1905, 2270), ()); k = passa(np.sin((x + y) / 21), -.08, .08); fa = passa(-np.abs(sale - 1842), -20, -18); P = mix(mix(P, X("#23292D"), passa(-np.abs(sale - 1842), -27, -25)), X("#F2B632") * k[..., None] + X("#16191B") * (1 - k[..., None]), fa); P = np.dstack([P, np.ones((H, W))])
     if st == "09":
         g = np.random.default_rng(6).random((H, W)).astype(np.float32); g = sfuma(g, .75); g = (g - g.mean()) / g.std(); d = punti(H, W, 8, 20); q = cerchio(); a = passa(q, -2, 2) * np.clip(.90 + g * .09, 0, 1); b = .5 * passa(-y, -1300, -100); b = mezzo(d, .30 * b) * .75
         C = pieno(H, W, "#F8F2EA"); teal = mezzo(punti(H, W, 9, 65), .28 * passa(np.hypot(x - 1180, y - 100), 900, 200) + 0 * x) * .8
@@ -228,5 +230,5 @@ if __name__ == "__main__":
         os.makedirs(OUT + st, exist_ok=True)
         for n in quali:
             if n == "fondi": fondi(st); continue
-            rgb, al = carica(n); o, a = FA[st](rgb, al, mappe(rgb), n); cv2.imwrite(OUT + st + "/" + n + ".png", (np.dstack([np.clip(o[..., ::-1], 0, 1), np.clip(a, 0, 1)]) * 255 + .5).astype(np.uint8))
+            rgb, al = carica(n); o, a = FA[st](rgb, al, mappe(rgb), n); cv2.imwrite(OUT + st + "/" + n + ".png", (np.dstack([np.clip(o[..., ::-1], 0, 1), taglia(n, np.clip(a, 0, 1))]) * 255 + .5).astype(np.uint8))
         print(st, "fatto", flush=True)

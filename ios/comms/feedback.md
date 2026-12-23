@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, stile già nell'app (tre luci della Home di T-045 in chat): «Usiamo lo stile che abbiamo adesso, però rendiamolo meno Giappone», «un paesaggio urbano», «un po' di neve in giro»,
+  «una sciarpa tipo, e basta» → D-070, T-046, T-047
 - **23/12/2026**, video della R3: «Non lo so. Mi piacciono i mockup ma poi i video no. Torniamo a qualcosa di più normale» → R3 chiusa, D-069 sospesa; proposto lo stile già nell'app (T-044)
 - **23/12/2026**, quattro fermi sobri: «R3» → D-069, paesaggio continuo e video in T-044
 - **23/12/2026**, video della P2: «Troppo estremo. Troppi colori e pochi dettagli» → P2 chiusa, quattro fermi più sobri in T-044

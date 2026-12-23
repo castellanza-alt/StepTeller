@@ -29,9 +29,13 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
-- **D-069 Lo stile è il Pop psichedelico, lo 04 dei nove (23/12/2026, William). SOSPESA la sera stessa:** visto il video della R3, «Non lo so. Mi piacciono i
-  mockup ma poi i video no. Torniamo a qualcosa di più normale». La R3 è chiusa. Lettura del Director, da confermare con William: «normale» è lo stile già
-  nell'app (D-065), con T-045. **Regola nuova del Director:** nessuno stile si propone più da un fermo, il primo giudizio è su pochi secondi in movimento. Storia: «Pop psichedelico.  Creiamo delle varianti?» Scelto contro il consiglio di
+- **D-070 Lo stile resta quello dell'app; città europea al posto del Giappone; a Natale neve e sciarpa (23/12/2026, William).** «Usiamo lo stile che abbiamo adesso, però rendiamolo meno
+  Giappone, perché in fondo noi non viviamo in Giappone, quindi cerchiamo di usare un paesaggio urbano meno caratteristico del Giappone. E poi, siccome siamo in periodo natalizio, io direi di
+  mettere un po' di neve in giro, magari qualcosa addosso a Slow che sia prettamente natalizio, una sciarpa tipo, e basta.» Vale D-065 per tutta l'app, con D-067 e D-068; D-069 è superata.
+  **Scelte del Director, ribaltabili:** restano cielo, colline, città bianca, torrente, viadotto e treno; cambiano monte, case, ponte rosso, lanterne, tempio, ciliegio e acero; città qualunque, senza
+  monumenti riconoscibili (D-064); neve e sciarpa dal 1° dicembre al 6 gennaio, spegnibili in Impostazioni (D-037); niente altro di natalizio, nemmeno l'icona. → T-046, T-047
+- **D-069 Lo stile è il Pop psichedelico, lo 04 dei nove (23/12/2026, William). SUPERATA da D-070 la sera stessa:** visto il video della R3, «Non lo so. Mi piacciono i
+  mockup ma poi i video no. Torniamo a qualcosa di più normale». La R3 è chiusa. **Regola nuova del Director:** nessuno stile si propone più da un fermo, il primo giudizio è su pochi secondi in movimento. Storia: «Pop psichedelico.  Creiamo delle varianti?» Scelto contro il consiglio di
   Director e Designer (tre intensità: stampa crema, 05, 07), che è chiuso. Poi: «Allora, a me piace
   particolarmente il cielo con questi colori. Sì, per fare questo design dobbiamo un filo semplificare e avere meno dettagli nelle immagini. Però è bello, mi piace.» Quindi il
   cielo e i colori dello 04 sono fissi e il paesaggio si semplifica; alla domanda

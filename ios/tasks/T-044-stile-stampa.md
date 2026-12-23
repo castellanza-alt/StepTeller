@@ -99,4 +99,4 @@ Dopo il sì al video riprende il secondo giro: sera, festa, Storico, Impostazion
 
 23/12, sera: visto il video, **R3 chiusa**: «Mi piacciono i mockup ma poi i video no. Torniamo a qualcosa di più normale». Due stili su due piaciuti da fermi e bocciati in movimento (P2, R3).
 Lettura del Director, dai fotogrammi: ogni foglia ha lo stesso contorno duro e lo stesso contrasto di Slo, quindi quando scorre si muove tutto insieme; nell'app di oggi le colline lontane sono
-morbide e il tratto nero sta solo vicino. Il compito è **fermo** in attesa che William confermi lo stile già nell'app. Il ramo `design/T-044-stampa` (7dcee3a) resta com'è, non si unisce.
+morbide e il tratto nero sta solo vicino. **Compito chiuso:** William tiene lo stile dell'app (D-070, T-046). Il ramo `design/T-044-stampa` (7dcee3a) resta com'è, non si unisce.

@@ -31,6 +31,8 @@ struct HomeView: View {
     @State private var shouting = false
     /// The streak has just gone up, at the flag.
     @State private var streakJumps = 0
+    /// And the Jolly earned with it.
+    @State private var jollyJumps = 0
     @State private var walkedTo: (place: Double, steps: Int)?
     @State private var minute = 0
     @State private var jumping = false
@@ -112,6 +114,10 @@ struct HomeView: View {
             // today's day in a row, just taken: never at the first read, nor with Reduce Motion
             if ready, !still, new == old + 1, store.history.streak.todayReached, store.walkedSteps >= store.goal { streakJumps += 1 }
         }
+        .onChange(of: jolly) { old, new in
+            let s = store.history.streak
+            if ready, !still, new == old + 1, s.todayReached, s.jollyEarnedDays.last == s.day, store.walkedSteps >= store.goal { jollyJumps += 1 }
+        }
         .task(id: c.light) {
             try? await Task.sleep(for: .seconds(1))
             if !Task.isCancelled { oldLight = c.light }
@@ -131,6 +137,10 @@ struct HomeView: View {
     /// Until Slo gets to the flag today does not count: it would tell the ending.
     private var streak: Int {
         store.history.streak.shownStreak(arrived: store.walkedSteps >= store.goal, today: Calendar.current.startOfDay(for: Date()))
+    }
+
+    private var jolly: Int {
+        store.history.streak.shownJolly(arrived: store.walkedSteps >= store.goal, today: Calendar.current.startOfDay(for: Date()))
     }
 
     private func world(_ l: Layout) -> RoadWorld.Scene {
@@ -312,7 +322,7 @@ struct HomeView: View {
                 .offset(x: 52 * u, y: l.head)
         }
         // without Health, or before it is read for the first time, the streak is not known: no «0 days»
-        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: store.history.streak.jolly, large: large, halftone: halftone, known: known, u: u, count: remote.count).offset(y: l.top) }
+        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, halftone: halftone, known: known, u: u, count: remote.count).offset(y: l.top) }
         SignButton(sign: .bars, label: "Storico", center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
         SignButton(sign: .sliders, label: "Impostazioni", center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
 
@@ -390,7 +400,7 @@ struct HomeView: View {
 
 /// The days with how much of the road is done, and the Jolly days.
 private struct TopSigns: View {
-    let streak, jumps, jolly: Int
+    let streak, jumps, jolly, jollyJumps: Int
     let large, halftone, known: Bool
     let u: CGFloat
     let count: DayCount
@@ -417,6 +427,7 @@ private struct TopSigns: View {
                 ComicCanvas(area: CGRect(x: 0, y: 120, width: 240, height: 75), u: u) { cg in
                     cg.ticket("\(HomeTexts.jolly.uppercased()) \(LocalFormat.integer(jolly))", full: jolly > 0)
                 }
+                .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
             }
             Color.clear.frame(width: (large ? 104 : 200) * u, height: 60 * u).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel("Serie: \(SloVoice.days(streak)) di fila" + (place.isEmpty ? "" : ". \(place)")).accessibilitySortPriority(6)

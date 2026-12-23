@@ -44,6 +44,10 @@ public struct StreakState: Sendable, Equatable {
     public func shownStreak(arrived: Bool, today: Date) -> Int {
         todayReached && !arrived && day == today ? streak - 1 : streak
     }
+    /// The same for the Jolly that today's goal earns (the 15th day).
+    public func shownJolly(arrived: Bool, today: Date) -> Int {
+        todayReached && !arrived && day == today && jollyEarnedDays.last == today ? jolly - 1 : jolly
+    }
     public init() {}
 }
 

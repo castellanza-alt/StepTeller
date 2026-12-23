@@ -77,6 +77,27 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(0, at: 9, goal: 0).situation, .done)
     }
 
+    /// Slo's phrases on the stops only where the red line says the same.
+    func testStopWordsFollowTheRedLine() {
+        XCTAssertEqual(day(4_990, at: 10, before: 0).situation, .near)
+        XCTAssertEqual(day(20, at: 10, goal: 2_000).situation, .towards)
+        for goal in [150, 1_000, 2_000, 3_333, 10_000, 30_000] {
+            let road = Road(goal: goal), done = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
+            for steps in stride(from: 0, to: goal, by: max(1, goal / 400)) {
+                for hour in [8, 13, 17] {
+                    for before in [nil, 0, steps] {
+                        let d = day(steps, at: hour, goal: goal, before: before), red = road.whereNow(steps: steps)
+                        if let stop = d.justTaken { XCTAssertEqual(red, done[stop.index], "\(steps)/\(goal)") }
+                        if before == 0, steps > 0, done.contains(red) { XCTAssertNotNil(d.justTaken, "\(steps)/\(goal)") }
+                        for line in SloVoice.lines(d, name: nil, address: .neutral) where line.hasPrefix("Quasi a") {
+                            XCTAssertTrue(line.hasPrefix(red), "\(steps)/\(goal): \(line) · \(red)")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     func testLines() {
         func line(_ d: SloDay, _ n: Int, name: String? = "Marta", _ a: Address = .feminine) -> String {
             SloVoice.lines(d, name: name, address: a)[n].replacingOccurrences(of: "*", with: "")
@@ -217,6 +238,22 @@ final class OldVoiceTests: XCTestCase {
         XCTAssertEqual([false, true].map { streak(today: 8_500).shownStreak(arrived: $0, today: today) }, [3, 4])
         // the morning after, before Health is read again: yesterday counts
         XCTAssertEqual(streak(today: 8_500).shownStreak(arrived: false, today: tomorrow), 4)
+    }
+
+    /// The Jolly of the 15th day comes with the flag, like the streak.
+    func testJollyBeforeTheFlag() {
+        let today = calendar.startOfDay(for: date(23)), tomorrow = calendar.startOfDay(for: date(24))
+        func state(days n: Int, today steps: Int) -> StreakState {
+            var all = Dictionary(uniqueKeysWithValues: (1..<n).map { (calendar.startOfDay(for: date(23 - $0)), 9_000) })
+            all[today] = steps
+            return StreakEngine.compute(start: calendar.startOfDay(for: date(24 - n)), steps: all, goals: GoalHistory(initialGoal: 8_500), now: date(23, 18), calendar: calendar)
+        }
+        XCTAssertEqual([false, true].map { state(days: 15, today: 9_000).shownJolly(arrived: $0, today: today) }, [3, 4])
+        XCTAssertEqual([false, true].map { state(days: 15, today: 4_000).shownJolly(arrived: $0, today: today) }, [3, 3])
+        XCTAssertEqual([false, true].map { state(days: 14, today: 9_000).shownJolly(arrived: $0, today: today) }, [3, 3])
+        // earned yesterday
+        XCTAssertEqual([false, true].map { state(days: 16, today: 9_000).shownJolly(arrived: $0, today: today) }, [4, 4])
+        XCTAssertEqual(state(days: 15, today: 9_000).shownJolly(arrived: false, today: tomorrow), 4)
     }
 
     func testActions() {

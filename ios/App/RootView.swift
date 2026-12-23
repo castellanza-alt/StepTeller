@@ -33,6 +33,8 @@ struct RootView: View {
     @State private var launching = true
     /// The goal celebration waits for Slo to get to the flag.
     @State private var partyComing = false
+    /// The card of the Jolly earned today that may show: Slo is at the flag that earned it.
+    @State private var earnedCard: String?
     /// The blue is gone: Slo may go.
     @State private var launched = false
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
@@ -80,6 +82,7 @@ struct RootView: View {
         guard page == nil, !showsIntro else { return nil }
         if let goalParty { return goalParty }
         guard let item = store.popups.first, scenePhase == .active, !popupPause else { return nil }
+        if isEarnedToday(item), earnedCard != item.id { return nil }
         return .jolly(item)
     }
 
@@ -136,6 +139,17 @@ struct RootView: View {
             if !Task.isCancelled { await store.retireOldVoice() }
         }
         .onAppear { celebrateIfNeeded() }
+        .task(id: earnedWait) {
+            earnedCard = nil
+            guard let id = earnedWait else { return }
+            // the walk starts with the steps that earned it, and her shout comes first
+            try? await Task.sleep(for: .seconds(0.5))
+            let walks = remote.isWalking
+            while remote.isWalking, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.2)) }
+            if walks { try? await Task.sleep(for: .seconds(1.2)) }
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.3)) { earnedCard = id }
+        }
         .task {
             await FirstFrame.drawn()
             withAnimation(.easeOut(duration: 0.4)) { launching = false }
@@ -208,6 +222,13 @@ struct RootView: View {
 }
 
 extension RootView {
+    private func isEarnedToday(_ item: JollyPopupItem) -> Bool { item.kind == .earned && item.day == DayKey.of(Date(), calendar: .current) }
+    /// The Jolly earned today, first in the queue with nothing over the Home: its card would tell the ending of the walk.
+    private var earnedWait: String? {
+        guard let item = store.popups.first, isEarnedToday(item), page == nil, !showsIntro, scenePhase == .active else { return nil }
+        return item.id
+    }
+
     private func cheer(_ item: PartyItem) {
         Task {
             try? await Task.sleep(for: .seconds(0.45))

@@ -40,6 +40,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private(set) var scene = Scene()
     private var laid = false
     private var flagLook: (light: SloLight, k: CGFloat, waves: Bool)?
+    private var flagWaves: CAKeyframeAnimation?
+    private var waving = false
     private var k: CGFloat { max(bounds.width, 1) / 393 }
     private var z: CGFloat { k * PaintedRoad.zoom }
     /// In a celebration Slo stands at the centre and the road moves under her; for the goal the flag stays beside her.
@@ -53,6 +55,16 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var at: CGFloat = 0
     private var camera: CGFloat = 0
     private var away = false
+    /// The finger, or a look ahead, holds the view: it does not go along with her until it comes back.
+    private var loose = false
+    /// Back to Slo: how far the view still is from her, wherever she is by now.
+    private var homing: Move?
+    /// Coming home from a celebration: nobody had gone away.
+    private var afterParty = false
+    /// Where the view stays with her.
+    private var home: CGFloat { scene.party ? clamped(at + partyShift) : at }
+    /// The finger starts from what is on screen, also when the scroll view was left behind (a finger resting while she walks).
+    private var fingerShift: CGFloat = 0
     private var driving = false                    // `scroll` moved by code, not by the finger
     private var link: CADisplayLink?
     /// Time of the last frame: a phone busy for a moment stops her, it does not throw her ahead where nothing is painted yet.
@@ -135,7 +147,11 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
         if old.party != new.party {
             comeBack?.cancel()
-            moveCamera(to: clamped(at + partyShift), time: 0.45)
+            // a finger on the road lets go
+            scroll.panGestureRecognizer.isEnabled = false
+            scroll.panGestureRecognizer.isEnabled = true
+            comeHome(time: 0.45)
+            afterParty = true
             scroll.isUserInteractionEnabled = !new.party
         }
     }
@@ -152,7 +168,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         if on { runIfNeeded() } else {
             finishMoves()
             comeBack?.cancel()
-            if away { camera = at; settle() }
+            scroll.setContentOffset(scroll.contentOffset, animated: false)       // stops the finger's throw
+            loose = false
+            if camera != home { camera = home; settle() }
         }
     }
 
@@ -164,20 +182,22 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         if held, active, news {
             waiting = (start, target)
             walk = nil
+            if abs(begin - at) > 9, window != nil { fadeAway() }
             at = begin
-            if !away { camera = begin }
+            if !loose { camera = home }
             settle(now: true)
             run()
             return
         }
         waiting = nil
         guard !scene.still, active, end - begin > 9 else {
-            if abs(end - at) > 0.5, scene.still, window != nil { fadeAway() }
+            // a new day, a new goal: she is elsewhere at once, and the landscape changes with a fade
+            if abs(end - at) > (scene.still ? 0.5 : 9), window != nil { fadeAway() }
             walk = nil
             slo.walking = false
             slo.asleep = scene.asleep
             at = end
-            if scene.party { camera = clamped(end + partyShift); glide = nil } else if !away { camera = end }
+            if !loose { camera = home; glide = nil; homing = nil }
             settle(now: true)
             onWalk(1, nil)
             onArrive()
@@ -188,8 +208,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         let from = going ? at : begin, wait = going ? 0 : 0.35
         let runs = end - from > 112
         let speed = runs ? SloFigure.runningSpeed : SloFigure.walkingSpeed
+        if abs(from - at) > 9, window != nil { fadeAway() }          // a new day: back at home first
         at = from
-        if !away { camera = from }
+        if !loose, homing == nil { camera = home }
         walk = Move(from: from, to: end, start: CACurrentMediaTime() + wait,
                     duration: min((end - from) / speed + SloFigure.blend, Self.longest - wait), pace: .steps(SloFigure.blend))
         slo.asleep = false
@@ -201,6 +222,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     /// The next stop (or the flag) as it will be when she gets there; `nil`, the day is done: back at home.
     func lookAhead(to fraction: Double?) {
+        loose = true
         moveCamera(to: clamped(fraction.map { max(at + 60, CGFloat($0) * road) } ?? 0), time: fraction == nil ? 1.6 : 0.9)
         returnLater()
     }
@@ -219,13 +241,31 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     func returnToSlo() {
         comeBack?.cancel()
-        moveCamera(to: at, time: 0.7)
+        comeHome(time: 0.7)
+    }
+
+    /// The view goes back to Slo and stays with her, also if she is walking.
+    private func comeHome(time: Double) {
+        scroll.setContentOffset(scroll.contentOffset, animated: false)       // stops the finger's throw
+        loose = false
+        afterParty = false
+        glide = nil
+        if scene.still || !active {
+            homing = nil
+            fadeAway()
+            camera = home
+            settle(now: true)
+            return
+        }
+        homing = Move(from: camera - home, to: 0, start: CACurrentMediaTime(), duration: time, pace: .eased)
+        run()
     }
 
     // MARK: moving
 
     private func moveCamera(to x: CGFloat, time: Double) {
-        scroll.setContentOffset(scroll.contentOffset, animated: false)       // stops the finger's throw
+        scroll.setContentOffset(scroll.contentOffset, animated: false)
+        homing = nil
         if scene.still || !active {
             fadeAway()
             camera = x
@@ -253,7 +293,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         link = new
         last = 0
     }
-    private func runIfNeeded() { if isWalking || glide != nil { run() } }
+    private func runIfNeeded() { if isWalking || glide != nil || homing != nil { run() } }
 
     fileprivate func tick() {
         let now = link?.targetTimestamp ?? CACurrentMediaTime()
@@ -261,6 +301,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             let lost = now - last - Self.longestFrame
             walk?.start += lost
             glide?.start += lost
+            homing?.start += lost
         }
         last = now
         #if DEBUG
@@ -278,31 +319,38 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             at = x
             slo.walking = walk.steps(now)
             onWalk(walk.to > walk.from ? Double((x - walk.from) / (walk.to - walk.from)) : 1, max(0, now - walk.start))
-            if scene.party { camera = clamped(x + partyShift); glide = nil } else if !away, glide == nil { camera = x }
             if done { self.walk = nil; arrived = true }
         }
-        if let glide {
+        if let homing {
+            let (left, done) = homing.value(now)
+            camera = home + left
+            if done { self.homing = nil }
+        } else if let glide {
             let (x, done) = glide.value(now)
             camera = x
             if done { self.glide = nil }
-        }
+        } else if !loose { camera = home }
         settle()
         if arrived {
             slo.walking = false
             slo.asleep = scene.asleep
             onArrive()
         }
-        if !isWalking, glide == nil { link?.invalidate(); link = nil }
+        if !isWalking, glide == nil, homing == nil { link?.invalidate(); link = nil }
     }
 
     private func finishMoves() {
         link?.invalidate(); link = nil
-        if let end = walk?.to ?? waiting.map({ CGFloat($0.target) * road }) { at = end; walk = nil; waiting = nil; camera = scene.party ? clamped(at + partyShift) : at; slo.walking = false
+        if let end = walk?.to ?? waiting.map({ CGFloat($0.target) * road }) {
+            at = end; walk = nil; waiting = nil
+            if !loose { camera = home }
+            slo.walking = false
             // it may come from SwiftUI, which does not want changes while it draws
             DispatchQueue.main.async { [weak self] in if let self, !self.isWalking { self.onWalk(1, nil) } }
             onArrive()
         }
         if let glide { camera = glide.to; self.glide = nil }
+        if homing != nil { camera = home; homing = nil }
         settle()
     }
 
@@ -314,13 +362,14 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         // it stands a little behind where Slo will be, at the end of the road
         flag.position = CGPoint(x: screenX * k + (road - camera) * z + 150 * k, y: scene.feet - k)
         CATransaction.commit()
+        wave()
         if !scrolling {
             driving = true
             scroll.contentOffset = CGPoint(x: (camera - cameras.lowerBound) * z, y: 0)
             driving = false
         }
         if !scene.party { slo.center = sloCenter }
-        let isAway = abs(camera - at) > 20 && !scene.party
+        let isAway = abs(camera - at) > 20 && !scene.party && (loose || (homing != nil && !afterParty))
         if isAway != away { away = isAway; onAway(isAway) }
     }
 
@@ -340,15 +389,25 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     // MARK: finger
 
-    func scrollViewWillBeginDragging(_ scrollView: UIScrollView) { glide = nil; comeBack?.cancel() }
+    func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
+        glide = nil; homing = nil
+        loose = true
+        comeBack?.cancel()
+        fingerShift = (camera - cameras.lowerBound) * z - scroll.contentOffset.x
+    }
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        guard !driving, scrolling else { return }
-        camera = clamped(scroll.contentOffset.x / z + cameras.lowerBound)
+        guard !driving, scrolling, loose, active else { return }
+        camera = clamped((scroll.contentOffset.x + fingerShift) / z + cameras.lowerBound)
         settle()
     }
     func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate: Bool) { if !willDecelerate { rested() } }
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) { rested() }
-    private func rested() { if away { returnLater() } else { returnToSlo() } }
+    private func rested() {
+        guard loose, active else { return }
+        if away { returnLater() } else { returnToSlo() }
+        // the scroll view back to what is on screen, for the next drag
+        DispatchQueue.main.async { [weak self] in self?.settle() }
+    }
 
     @objc private func tapped(_ tap: UITapGestureRecognizer) {
         let p = tap.location(in: self)
@@ -383,7 +442,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         settle()
     }
 
-    /// The flag at the end of the road, as in the strip below: it waves once the goal is reached.
+    /// The flag at the end of the road, as in the strip below; its waves are ready before she gets there.
     private func raiseFlag() {
         let waves = scene.end >= 1 && !scene.still
         guard flagLook == nil || flagLook! != (scene.light, k, waves) else { return }
@@ -404,6 +463,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         flag.bounds = CGRect(x: 0, y: 0, width: box.width * k, height: box.height * k)
         flag.anchorPoint = CGPoint(x: -box.minX / box.width, y: -box.minY / box.height)
         flag.removeAllAnimations()
+        waving = false
+        flagWaves = nil
         guard images.count > 1 else { return }
         let wave = CAKeyframeAnimation(keyPath: "contents")
         wave.values = images
@@ -411,7 +472,15 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         wave.duration = 1.8
         wave.repeatCount = .infinity
         wave.isRemovedOnCompletion = false          // goes on after the background
-        flag.add(wave, forKey: "wave")
+        flagWaves = wave
+    }
+
+    /// It waves when Slo is there, not before.
+    private func wave() {
+        let there = flagWaves != nil && !isWalking && at >= road - 1
+        guard there != waving else { return }
+        waving = there
+        if there, let flagWaves { flag.add(flagWaves, forKey: "wave") } else { flag.removeAnimation(forKey: "wave") }
     }
 }
 
@@ -449,6 +518,7 @@ extension RoadWorld {
     private func stroll(to end: CGFloat, running: Bool) async {
         let speed = running ? SloFigure.runningSpeed : SloFigure.walkingSpeed
         let begin = running ? 0 : at
+        loose = false; glide = nil; homing = nil
         at = begin; camera = begin
         slo.running = running
         walk = Move(from: begin, to: end, start: CACurrentMediaTime() + 0.35, duration: (end - begin) / speed + SloFigure.blend, pace: .steps(SloFigure.blend))

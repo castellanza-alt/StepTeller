@@ -51,6 +51,12 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - La festa e le carte dei Jolly (T-041 M4, D-065): il grido «BANDIERINA!» vola in alto e diventa il titolo, Slo salta fino all'asta, il
   mondo si avvicina coi raggi; il Jolly arriva come una carta e chiudendo vola nel biglietto. Un'esultanza sola. Ordine: usati,
   regalo, bandierina, Jolly guadagnato oggi, che non si perde più se si chiude NEAT prima di vederlo.
+- Il resto dell'app nel mondo illustrato (T-041 M4, D-065). Primo avvio: Slo sta nello stesso mondo della Home, una vignetta alla volta;
+  chi esce prima che l'entrata finisca la rivede da capo, chi copre lo schermo la riprende. Storico: testata col monte, strada dei
+  giorni a passi interi (il più vecchio si vede sempre intero), carte e barre a fumetto. Impostazioni: stessa carta, stessi segni.
+- Widget nuovi (T-041 M4): il tratto di strada dell'ultima tappa, di giorno, di sera e di notte come l'app, con Slo e i passi grandi; versione
+  semplice per icone colorate o trasparenti, StandBy e «Aumenta contrasto»; schermata di blocco con bandierina e tappe. A mezzanotte
+  e al cambio di luce si aggiornano da soli. Trenta sfondi piccoli, 2,3 MB in tutto; via 2,4 MB di disegni della prima versione.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
 

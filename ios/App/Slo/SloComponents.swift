@@ -11,14 +11,25 @@ enum Haptic {
 
 // MARK: paper
 
+/// Card of the comic style (T-041 M4): straight, a black edge and a hard shadow.
 private struct PaperCard: ViewModifier {
-    let radius: CGFloat
-    let line: CGFloat
     @Environment(\.slo) private var c
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        content.background {
-            shape.fill(.sloPaper(c)).overlay(shape.strokeBorder(c.ink, lineWidth: line)).paperShadow()
+        content.background { PaperPlate(shape: RoundedRectangle(cornerRadius: 12, style: .continuous), fill: c.card) }
+    }
+}
+
+/// Anything with a black edge on its hard shadow.
+struct PaperPlate<S: InsettableShape, F: ShapeStyle>: View {
+    let shape: S
+    let fill: F
+    var line: CGFloat = 2.6
+    var drop: CGFloat = 3
+    @Environment(\.slo) private var c
+    var body: some View {
+        ZStack {
+            shape.fill(c.ink).offset(y: drop)
+            shape.fill(fill).overlay(shape.strokeBorder(c.ink, lineWidth: line))
         }
     }
 }
@@ -29,7 +40,22 @@ extension View {
             .shadow(color: .black.opacity(0.12), radius: 0, y: 4)
             .shadow(color: SloPalette.warmShadow, radius: 11, y: 10)
     }
-    func paperCard(_ radius: CGFloat = 22, line: CGFloat = 2.5) -> some View { modifier(PaperCard(radius: radius, line: line)) }
+    func paperCard() -> some View { modifier(PaperCard()) }
+}
+
+/// A small sign drawn around the middle of its box, with the pen's commands.
+struct Sign: Shape {
+    let drawing: String
+    static let back = "M4,-8 L-4,0 L4,8", minus = "M-8,0 H8", plus = "M-8,0 H8 M0,-8 V8", next = "M-7,0 H7 M1,-6 L7,0 L1,6"
+    static let left = "M3,-6 L-3,0 L3,6", right = "M-3,-6 L3,0 L-3,6", down = "M-6,-3 L0,3 L6,-3", up = "M-6,3 L0,-3 L6,3"
+    static let out = "M-5,5 L5,-5 M-3,-5 H5 V3", share = "M0,4 V-8 M-4,-4 L0,-8 L4,-4 M-7,-1 V8 H7 V-1", take = "M0,-8 V4 M-4,0 L0,4 L4,0 M-7,-1 V8 H7 V-1"
+    func path(in r: CGRect) -> Path { Path(CGPath.drawing(drawing)).offsetBy(dx: r.midX, dy: r.midY) }
+}
+extension Sign {
+    /// In ink, `line` thick.
+    func ink(_ line: CGFloat = 2.8, _ color: Color = Comic.ink) -> some View {
+        stroke(color, style: StrokeStyle(lineWidth: line, lineCap: .round, lineJoin: .round)).accessibilityHidden(true)
+    }
 }
 
 /// Dashed line between the rows of a card.
@@ -41,7 +67,7 @@ struct DashedLine: View {
                 .stroke(c.dashes, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
         }
         .frame(height: 2)
-        .padding(.horizontal, 3)
+        .padding(.horizontal, 2.6)
         .accessibilityHidden(true)
     }
 }
@@ -183,90 +209,55 @@ private struct PlateLayer: View {
     }
 }
 
-/// Red glossy control on its black base: the round arrow of the introduction.
-struct GlossStyle<S: InsettableShape>: ButtonStyle {
-    let shape: S
-    @Environment(\.slo) private var c
-    @Environment(\.accessibilityReduceMotion) private var still
-    @Environment(\.isEnabled) private var enabled
-    func makeBody(configuration: Configuration) -> some View {
-        let down = configuration.isPressed
-        configuration.label
-            .background {
-                shape.fill(.sloGloss)
-                    .overlay {
-                        GeometryReader { g in
-                            Ellipse()
-                                .fill(EllipticalGradient(colors: [.white.opacity(0.6), .white.opacity(0)]))
-                                .frame(width: g.size.width * 0.3, height: g.size.height * 0.34)
-                                .offset(x: g.size.width * 0.07, y: g.size.height * 0.08)
-                        }
-                    }
-                    .overlay(shape.strokeBorder(c.ink, lineWidth: 2.5))
-            }
-            .offset(y: down && !still ? 3 : 0)
-            .background { shape.fill(c.ink).offset(y: 4) }
-            .contentShape(shape)
-            .opacity(enabled ? (down && still ? 0.7 : 1) : 0.5)
-            .animation(down ? .easeOut(duration: 0.08) : .spring(duration: 0.25, bounce: 0.3), value: down)
-    }
-}
-
-/// Paper button on its black base (small, round, ±).
-struct PaperStyle<S: InsettableShape>: ButtonStyle {
-    let shape: S
-    var line: CGFloat = 2.5
-    var base: CGFloat = 2.5
-    @Environment(\.slo) private var c
+/// Round control on its hard shadow: paper, or red for the arrow of the introduction.
+struct RoundStyle: ButtonStyle {
+    var red = false
     @Environment(\.accessibilityReduceMotion) private var still
     func makeBody(configuration: Configuration) -> some View {
         let down = configuration.isPressed
         configuration.label
-            .foregroundStyle(c.ink)
-            .background {
-                shape.fill(LinearGradient(colors: [c.paperLight, c.paperEdge], startPoint: .top, endPoint: .bottom))
-                    .overlay(shape.strokeBorder(c.ink, lineWidth: line))
-            }
-            .offset(y: down && !still ? base * 0.8 : 0)
-            .background { shape.fill(c.ink).offset(y: base) }
+            .background { Circle().fill(red ? Comic.redLow : Comic.white).overlay(Circle().stroke(Comic.ink, lineWidth: 2.8)).frame(width: 42, height: 42) }
+            .offset(y: down && !still ? 2.5 : 0)
+            .background { Circle().fill(Comic.ink).frame(width: 44.8, height: 44.8).offset(y: 3.5) }
             .opacity(down && still ? 0.7 : 1)
             .animation(down ? .easeOut(duration: 0.08) : .spring(duration: 0.25, bounce: 0.3), value: down)
     }
 }
 
 struct RoundButton: View {
-    var symbol = ""
+    let sign: String
     let label: String
-    var size: CGFloat = 44
+    var red = false
     let action: () -> Void
     var body: some View {
         Button { Haptic.light(); action() } label: {
-            Image(systemName: symbol).font(.system(size: size == 44 ? 18 : 20, weight: size == 44 ? .semibold : .heavy))
-                .frame(width: size, height: size).contentShape(Circle())
+            Sign(drawing: sign).ink(red ? 3.6 : 3.8, red ? Comic.white : Comic.ink).frame(width: 48, height: 48).contentShape(Rectangle())
         }
-        .buttonStyle(PaperStyle(shape: Circle(), base: size == 44 ? 2.5 : 3))
+        .buttonStyle(RoundStyle(red: red))
         .accessibilityLabel(label)
     }
 }
 
-struct SmallButton: View {
+/// A number to choose: a small plate, red when it is the one.
+struct NumberChip: View {
     let title: String
-    var leading: String?
-    var trailing: String?
-    var wide = false
+    let on: Bool
     let action: () -> Void
+    @Environment(\.slo) private var c
     var body: some View {
         Button { Haptic.light(); action() } label: {
-            HStack(spacing: 5) {
-                if let leading { Image(systemName: leading).font(.system(size: 14, weight: .bold)) }
-                Text(title).slo(15, .bold, relativeTo: .subheadline).lineLimit(1)
-                if let trailing { Image(systemName: trailing).font(.system(size: 14, weight: .bold)) }
-            }
-            .padding(.horizontal, 14)
-            .frame(maxWidth: wide ? .infinity : nil, minHeight: 36)
+            Text(title).anton(19).foregroundStyle(on ? Comic.white : c.ink).lineLimit(1).minimumScaleFactor(0.6)
+                .padding(.horizontal, 6).frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(PaperStyle(shape: RoundedRectangle(cornerRadius: 18, style: .continuous), line: 2))
-        .padding(.vertical, 4).contentShape(Rectangle()).padding(.vertical, -4)
+        .buttonStyle(ChipStyle(fill: on ? AnyShapeStyle(Comic.redLow) : AnyShapeStyle(c.paperLight)))
+        .accessibilityAddTraits(on ? [.isSelected] : [])
+    }
+    private struct ChipStyle: ButtonStyle {
+        let fill: AnyShapeStyle
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label.background { PaperPlate(shape: RoundedRectangle(cornerRadius: 10, style: .continuous), fill: fill) }
+                .opacity(configuration.isPressed ? 0.7 : 1).contentShape(Rectangle())
+        }
     }
 }
 
@@ -274,35 +265,28 @@ struct SmallButton: View {
 
 struct SloToggle: ToggleStyle {
     @Environment(\.slo) private var c
+    @Environment(\.accessibilityReduceMotion) private var still
     func makeBody(configuration: Configuration) -> some View {
-        Button { Haptic.light(); configuration.isOn.toggle() } label: {
+        let on = configuration.isOn, shape = RoundedRectangle(cornerRadius: 9, style: .continuous)
+        return Button { Haptic.light(); configuration.isOn.toggle() } label: {
             HStack(spacing: 12) {
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
-                Capsule()
-                    .fill(configuration.isOn ? AnyShapeStyle(LinearGradient(colors: [SloPalette.glossLow, SloPalette.gloss], startPoint: .top, endPoint: .bottom))
-                                             : AnyShapeStyle(c.empty))
-                    .overlay(Capsule().strokeBorder(c.ink, lineWidth: 2.5))
-                    .overlay(alignment: configuration.isOn ? .trailing : .leading) {
-                        Knob(size: 25, line: 2).padding(3.5)
+                shape.fill(on ? Comic.redLow : c.empty)
+                    .overlay(shape.stroke(c.ink, lineWidth: 2.8))
+                    // the tick is for who does not see the colour
+                    .overlay(alignment: .leading) { Sign(drawing: "M-5.500,0 L-1.500,4.500 L5.500,-4.500").ink(3, Comic.white).frame(width: 27, height: 29).opacity(on ? 1 : 0) }
+                    .overlay(alignment: on ? .trailing : .leading) {
+                        RoundedRectangle(cornerRadius: 6.5, style: .continuous).fill(Comic.white)
+                            .overlay(RoundedRectangle(cornerRadius: 6.5, style: .continuous).stroke(c.ink, lineWidth: 2.6)).frame(width: 23, height: 23).padding(3)
+                            .id(still ? on : false).transition(.opacity)
                     }
-                    .frame(width: 54, height: 32)
+                    .frame(width: 52, height: 29).padding(1.4)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .animation(.spring(duration: 0.25, bounce: 0.25), value: configuration.isOn)
+        .animation(still ? .easeInOut(duration: 0.2) : .spring(duration: 0.25, bounce: 0.25), value: on)
         .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label } }
-    }
-}
-
-struct Knob: View {
-    let size: CGFloat
-    var line: CGFloat = 2.5
-    @Environment(\.slo) private var c
-    var body: some View {
-        Circle().fill(RadialGradient(colors: [SloPalette.knob, SloPalette.knobEdge], center: UnitPoint(x: 0.35, y: 0.3),
-                                     startRadius: 0, endRadius: size * 0.8))
-            .overlay(Circle().strokeBorder(c.ink, lineWidth: line)).frame(width: size, height: size)
     }
 }
 
@@ -310,28 +294,39 @@ struct Knob: View {
 struct ChoiceRow: View {
     let title: String
     var detail: String?
+    /// As tall as the row should be, at least.
+    var least: CGFloat = 51
     let on: Bool
     let action: () -> Void
     @Environment(\.slo) private var c
+    @Environment(\.accessibilityReduceMotion) private var still
     var body: some View {
         Button { Haptic.light(); action() } label: {
-            HStack(spacing: 13) {
-                Knob(size: 26).overlay {
-                    if on { Circle().fill(.sloGloss).frame(width: 14, height: 14).transition(.scale) }
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).slo(17, detail == nil ? .semibold : .heavy).foregroundStyle(c.ink)
+            HStack(spacing: 12) {
+                Circle().fill(Comic.white).overlay(Circle().strokeBorder(c.ink, lineWidth: 2.8)).frame(width: 25, height: 25)
+                    .overlay { if on { Circle().fill(Comic.redLow).frame(width: 12, height: 12).transition(still ? .opacity : .scale) } }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(title).slo(17, on ? .heavy : .semibold).foregroundStyle(c.ink)
                     if let detail { Text(detail).slo(14, .medium, relativeTo: .footnote).foregroundStyle(c.muted) }
                 }
+                .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 16).padding(.vertical, 9)
-            .frame(minHeight: 54)
+            .padding(.horizontal, 15).padding(.vertical, 6)
+            .frame(minHeight: least)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .animation(.spring(duration: 0.25, bounce: 0.4), value: on)
+        .animation(still ? .easeInOut(duration: 0.2) : .spring(duration: 0.25, bounce: 0.4), value: on)
         .accessibilityAddTraits(on ? [.isSelected] : [])
+    }
+}
+
+/// The red plate under what is chosen, four crooked corners.
+struct CrookedPlate: Shape {
+    func path(in r: CGRect) -> Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + x * r.width, y: r.minY + y * r.height) }
+        return Path { $0.addLines([p(0.02, 0.06), p(0.99, 0.03), p(0.96, 0.97), p(0.01, 0.97)]); $0.closeSubpath() }
     }
 }
 
@@ -341,26 +336,30 @@ struct SloTabs<Value: Hashable>: View {
     @Binding var selection: Value
     @Environment(\.slo) private var c
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.accessibilityReduceMotion) private var still
     @Namespace private var space
     var body: some View {
         if type.isAccessibilitySize {
             VStack(spacing: 0) {
-                ForEach(items, id: \.0) { item in ChoiceRow(title: item.1, on: selection == item.0) { selection = item.0 } }
+                ForEach(items.indices, id: \.self) { i in
+                    if i > 0 { DashedLine() }
+                    ChoiceRow(title: items[i].1, on: selection == items[i].0) { selection = items[i].0 }
+                }
             }
             .paperCard()
         } else {
-            HStack(spacing: 2) {
+            HStack(spacing: 0) {
                 ForEach(items, id: \.0) { item in
                     let on = selection == item.0
-                    Button { Haptic.light(); withAnimation(.easeInOut(duration: 0.25)) { selection = item.0 } } label: {
-                        Text(item.1).slo(15, .bold, relativeTo: .subheadline).lineLimit(1).minimumScaleFactor(0.7)
-                            .foregroundStyle(on ? SloPalette.onRed : SloPalette.tabOff)
-                            .padding(.horizontal, 4)
+                    Button { Haptic.light(); withAnimation(.easeInOut(duration: still ? 0.2 : 0.25)) { selection = item.0 } } label: {
+                        Text(item.1).slo(15, on ? .heavy : .bold, relativeTo: .subheadline).lineLimit(1).minimumScaleFactor(0.7)
+                            .foregroundStyle(on ? Comic.white : c.ink)
+                            .padding(.horizontal, 5)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background {
                                 if on {
-                                    Capsule().fill(LinearGradient(colors: [SloPalette.gloss, SloPalette.glossLow], startPoint: .top, endPoint: .bottom))
-                                        .matchedGeometryEffect(id: "tab", in: space)
+                                    let plate = CrookedPlate().fill(Comic.redLow).overlay(CrookedPlate().stroke(c.ink, style: StrokeStyle(lineWidth: 2.4, lineJoin: .round)))
+                                    if still { plate.transition(.opacity) } else { plate.matchedGeometryEffect(id: "tab", in: space) }
                                 }
                             }
                             .contentShape(Rectangle())
@@ -369,9 +368,9 @@ struct SloTabs<Value: Hashable>: View {
                     .accessibilityAddTraits(on ? [.isSelected] : [])
                 }
             }
-            .padding(4.5)
+            .padding(5)
             .frame(height: 44)
-            .background(Capsule().fill(c.empty).overlay(Capsule().strokeBorder(c.ink, lineWidth: 2.5)))
+            .paperCard()
         }
     }
 }
@@ -384,18 +383,18 @@ struct SloStepper<Middle: View>: View {
     @ViewBuilder var middle: () -> Middle
     var body: some View {
         HStack {
-            HoldButton(symbol: "minus", label: minus) { step(-1) }
+            HoldButton(sign: Sign.minus, label: minus) { step(-1) }
             Spacer(minLength: 8)
             middle()
             Spacer(minLength: 8)
-            HoldButton(symbol: "plus", label: plus) { step(1) }
+            HoldButton(sign: Sign.plus, label: plus) { step(1) }
         }
-        .padding(EdgeInsets(top: 12, leading: 16, bottom: 14, trailing: 16))
+        .padding(EdgeInsets(top: 8, leading: 12, bottom: 9, trailing: 12))
     }
 }
 
 struct HoldButton: View {
-    let symbol: String
+    let sign: String
     let label: String
     let action: () -> Void
     @State private var held = false
@@ -404,7 +403,7 @@ struct HoldButton: View {
     @GestureState private var pressed = false
     @Environment(\.scenePhase) private var phase
     var body: some View {
-        RoundButton(symbol: symbol, label: label, size: 48) { if !held { action() }; held = false }
+        RoundButton(sign: sign, label: label) { if !held { action() }; held = false }
             .simultaneousGesture(LongPressGesture(minimumDuration: 0.4).sequenced(before: DragGesture(minimumDistance: 0))
                 .updating($pressed) { value, on, _ in
                     if case .second(true, _) = value { on = true }

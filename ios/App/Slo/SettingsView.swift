@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.slo) private var c
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.accessibilityReduceMotion) private var still
     @AppStorage(ThemeMode.storageKey) private var themeMode = ThemeMode.system.rawValue
     @FocusState private var goalFocused: Bool
     @FocusState private var nameFocused: Bool
@@ -23,7 +24,9 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var store = store
-        SloPage(title: L10n.text("set.title"), showing: goalFocused ? "goal" : nil, onBack: leave) {
+        SloPage(title: L10n.text("set.title"), art: "impostazioni", picture: 138, plate: 60, start: 128, showing: goalFocused ? "goal" : nil, onBack: leave) { width in
+            ComicCanvas(area: CGRect(x: 0, y: 100, width: width, height: 60), u: 1) { [page = c.page] in $0.pageEdge(page, width: width) }
+        } content: {
             SectionTitle("Tu")
             row("Come ti chiami") {
                 TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.muted))
@@ -36,7 +39,7 @@ struct SettingsView: View {
             .contentShape(Rectangle()).onTapGesture { nameFocused = true }
             .paperCard()
             Text("Come mi rivolgo a te").slo(16, .bold, relativeTo: .callout).foregroundStyle(c.onSky)
-                .padding(.top, 16).padding(.bottom, 8).padding(.leading, 4)
+                .padding(.top, 15).padding(.bottom, 8).padding(.leading, 4)
             VStack(spacing: 0) {
                 address(.feminine, "Al femminile")
                 DashedLine()
@@ -52,10 +55,10 @@ struct SettingsView: View {
                        step: { store.goal = min(max(100_000, store.goal), max(500, store.goal + $0 * 500)) }) {
                 VStack(spacing: 0) {
                     NumberField(value: store.goal, alignment: .center, onEdit: { store.goal = $0 }, isFocused: $goalFocused)
-                        .slo(36, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.ink).tint(c.redText)
-                        .minimumScaleFactor(0.5)
+                        .anton(42).foregroundStyle(c.ink).tint(c.redText)
+                        .minimumScaleFactor(0.7)
                         .accessibilityLabel(L10n.text("goal.field.vo"))
-                    Text(L10n.text("goal.unit")).slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
+                    Text(L10n.text("goal.unit")).slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
             }
             .paperCard().id("goal")
@@ -64,8 +67,8 @@ struct SettingsView: View {
             SectionTitle("Passo per contare i minuti")
             SloStepper(minus: "Più piano", plus: "Più veloce", step: changeSpeed) {
                 VStack(spacing: 0) {
-                    Text(speedText).slo(36, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.ink)
-                    Text(store.unit == .miles ? "mph" : "km/h").slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
+                    Text(speedText).anton(42).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(store.unit == .miles ? "mph" : "km/h").slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -79,6 +82,7 @@ struct SettingsView: View {
                 row(L10n.text("reminder.time")) {
                     DatePicker(L10n.text("reminder.time"), selection: .reminderTime($store.reminderMinutes), displayedComponents: .hourAndMinute)
                         .labelsHidden().tint(c.redText).environment(\.colorScheme, .light)
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(c.empty))
                 }
                 .disabled(!store.reminderEnabled).opacity(store.reminderEnabled ? 1 : 0.4)
             }
@@ -104,8 +108,8 @@ struct SettingsView: View {
                 }
                 .accessibilityElement(children: .combine)
                 DashedLine()
-                Button { Haptic.light(); withAnimation(.easeInOut(duration: 0.2)) { showRules.toggle() } } label: {
-                    link(L10n.text("set.streak.how"), showRules ? "chevron.up" : "chevron.down")
+                Button { Haptic.light(); withAnimation(.easeInOut(duration: still ? 0.2 : 0.25)) { showRules.toggle() } } label: {
+                    link(L10n.text("set.streak.how"), showRules ? Sign.up : Sign.down)
                 }
                 .buttonStyle(.plain)
                 .accessibilityValue(showRules ? "aperto" : "chiuso")
@@ -113,13 +117,14 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(Self.rules, id: \.self) { rule in
                             HStack(alignment: .firstTextBaseline, spacing: 9) {
-                                Circle().fill(c.redText).frame(width: 6, height: 6).accessibilityHidden(true)
+                                RuleMark().fill(c.redText).frame(width: 8, height: 8).accessibilityHidden(true)
                                 Text(rule).slo(15, .medium, relativeTo: .subheadline).foregroundStyle(c.ink)
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16).padding(.bottom, 16)
+                    .padding(.horizontal, 15).padding(.top, 4).padding(.bottom, 14)
+                    .transition(.opacity)
                 }
             }
             .paperCard()
@@ -127,11 +132,11 @@ struct SettingsView: View {
             SectionTitle(L10n.text("set.backup.section"))
             VStack(spacing: 0) {
                 ShareLink(item: BackupExport(file: store.makeBackup()), preview: SharePreview(L10n.text("set.backup.export"))) {
-                    link(L10n.text("set.backup.export"), "square.and.arrow.up")
+                    link(L10n.text("set.backup.export"), Sign.share)
                 }
                 .buttonStyle(.plain)
                 DashedLine()
-                Button { endEditing(); showImporter = true } label: { link(L10n.text("set.backup.import"), "square.and.arrow.down") }
+                Button { endEditing(); showImporter = true } label: { link(L10n.text("set.backup.import"), Sign.take) }
                     .buttonStyle(.plain)
             }
             .paperCard()
@@ -139,11 +144,11 @@ struct SettingsView: View {
 
             SectionTitle(L10n.text("set.info.section"))
             VStack(spacing: 0) {
-                Link(destination: Self.privacyURL) { link(L10n.text("set.info.privacy"), "arrow.up.right") }.buttonStyle(.plain)
+                Link(destination: Self.privacyURL) { link(L10n.text("set.info.privacy"), Sign.out) }.buttonStyle(.plain)
                 DashedLine()
-                Link(destination: Self.supportURL) { link(L10n.text("set.info.support"), "arrow.up.right") }.buttonStyle(.plain)
+                Link(destination: Self.supportURL) { link(L10n.text("set.info.support"), Sign.out) }.buttonStyle(.plain)
                 DashedLine()
-                Button { endEditing(); onReplayIntro() } label: { link("Rivedi la presentazione di Slo", "chevron.right") }.buttonStyle(.plain)
+                Button { endEditing(); onReplayIntro() } label: { link("Rivedi la presentazione di Slo", Sign.right) }.buttonStyle(.plain)
             }
             .paperCard()
             note(L10n.format("set.version", Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"))
@@ -157,7 +162,7 @@ struct SettingsView: View {
         // a paper button of ours over the keyboard: the system's is glass, red on the night's blue
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if goalFocused || nameFocused {
-                SmallButton(title: L10n.text("set.done")) { endEditing() }
+                RedButton(L10n.text("set.done"), height: 44, secondary: true) { endEditing() }.frame(width: 150)
                     .frame(maxWidth: .infinity, alignment: .trailing).padding(.horizontal, 16).padding(.vertical, 8)
             }
         }
@@ -186,23 +191,23 @@ struct SettingsView: View {
             if !type.isAccessibilitySize { Spacer(minLength: 0) }
             value()
         }
-        .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
-        .padding(.horizontal, 16).padding(.vertical, 12)
+        .padding(.horizontal, 15).padding(.vertical, 8)
+        .frame(maxWidth: .infinity, minHeight: 51, alignment: .leading)
     }
 
-    private func link(_ title: String, _ symbol: String) -> some View {
+    private func link(_ title: String, _ sign: String) -> some View {
         HStack {
             Text(title).slo(17, .semibold).multilineTextAlignment(.leading)
             Spacer()
-            Image(systemName: symbol).font(.system(size: 16, weight: .bold)).accessibilityHidden(true)
+            Sign(drawing: sign).ink().frame(width: 20, height: 20)
         }
-        .foregroundStyle(c.ink).frame(minHeight: 30)
-        .padding(.horizontal, 16).padding(.vertical, 12).contentShape(Rectangle())
+        .foregroundStyle(c.ink)
+        .padding(.horizontal, 15).padding(.vertical, 8).frame(minHeight: 51).contentShape(Rectangle())
     }
 
     private func toggle(_ title: String, _ on: Binding<Bool>) -> some View {
         Toggle(isOn: on) { Text(title).slo(17, .semibold).foregroundStyle(c.ink) }
-            .toggleStyle(SloToggle()).frame(minHeight: 32).padding(.horizontal, 16).padding(.vertical, 11)
+            .toggleStyle(SloToggle()).padding(.horizontal, 15).padding(.vertical, 8).frame(minHeight: 51)
     }
 
     private func address(_ value: Address, _ title: String) -> some View {
@@ -260,6 +265,11 @@ struct SettingsView: View {
     }()
     private static let privacyURL = URL(string: "https://castellanza-alt.github.io/StepTeller/neat/privacy/")!
     private static let supportURL = URL(string: "https://castellanza-alt.github.io/StepTeller/neat/supporto/")!
+}
+
+/// The red mark of a rule, four crooked corners.
+private struct RuleMark: Shape {
+    func path(in r: CGRect) -> Path { Path(CGPath.drawing("M1,1 L7,0 L7,7 L0,7 Z")).offsetBy(dx: r.minX, dy: r.minY) }
 }
 
 /// Backup file for the share sheet (Save to Files, AirDrop, Mail…): `NEAT-backup-2026-10-22.json`.

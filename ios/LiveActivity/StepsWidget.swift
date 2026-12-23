@@ -3,12 +3,12 @@ import SwiftUI
 import WidgetKit
 import StepTellerCore
 
-/// «Today's steps» widget with Slo on her road (T-039): small and medium on the Home Screen (day or night
-/// following the system appearance) and, on the lock screen, circular, rectangular and inline. A tap opens Home.
+/// «Today's steps» widget with Slo on her road (T-039): small and medium on the Home Screen (in the light
+/// of the app at that hour) and, on the lock screen, circular, rectangular and inline. A tap opens Home.
 struct StepsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "StepsWidget", provider: StepsTimelineProvider()) { entry in
-            StepsWidgetEntryView(data: entry.data)
+            StepsWidgetEntryView(data: entry.data, date: entry.date)
                 .widgetURL(URL(string: "stepteller://oggi"))
         }
         .configurationDisplayName(L10n.text("w.gallery.name", table: L10n.widget))
@@ -22,6 +22,8 @@ struct StepsWidget: Widget {
 struct StepsWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
     let data: WidgetSnapshot
+    let date: Date
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         switch family {
@@ -34,10 +36,16 @@ struct StepsWidgetEntryView: View {
                   ?? L10n.text("w.inline.none", table: L10n.widget), systemImage: "flag.fill")
                 .containerBackground(for: .widget) { Color.clear }
         case .systemMedium:
-            WidgetThemed { WidgetRoadView(data: data, medium: true) }.containerBackground(for: .widget) { WidgetPaper() }
+            road(medium: true)
         default:
-            WidgetThemed { WidgetRoadView(data: data, medium: false) }.containerBackground(for: .widget) { WidgetPaper() }
+            road(medium: false)
         }
+    }
+
+    private func road(medium: Bool) -> some View {
+        let light = SharedStore.theme.light(now: date, phoneIsDark: scheme == .dark)
+        return WidgetRoadView(data: data, medium: medium, light: light)
+            .containerBackground(for: .widget) { WidgetWorld(plan: data.plan, medium: medium, light: light) }
     }
 }
 
@@ -61,7 +69,16 @@ struct StepsTimelineProvider: TimelineProvider {
         Task {
             let e = await entry()
             // iOS decides when to really refresh (about every 15–60 minutes): this is only a hint.
-            completion(Timeline(entries: [e], policy: .after(WidgetReminder.nextRefresh(now: Date()))))
+            completion(Timeline(entries: [e] + later(e), policy: .after(WidgetReminder.nextRefresh(now: Date()))))
+        }
+    }
+
+    /// The same steps in the next light, and none after midnight, also if iOS does not call again.
+    private func later(_ now: StepsEntry) -> [StepsEntry] {
+        SloLight.turns(SharedStore.theme.theme, after: now.date, calendar: .current).map { date in
+            guard !Calendar.current.isDate(date, inSameDayAs: now.date), now.data.plan != nil else { return StepsEntry(date: date, data: now.data) }
+            let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
+            return StepsEntry(date: date, data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))
         }
     }
 

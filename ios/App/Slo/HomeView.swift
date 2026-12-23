@@ -84,7 +84,7 @@ struct HomeView: View {
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)
-                shade(l)
+                SkyShade(safeTop: l.safeTop, u: u)
                 meadow(oldLight ?? c.light, l)
                 // a new light comes in over the old one, as in the world
                 meadow(c.light, l).id(c.light).transition(.asymmetric(insertion: .opacity, removal: .identity))
@@ -333,14 +333,6 @@ struct HomeView: View {
         .offset(y: l.base + l.drop * l.u)
     }
 
-    /// Dark behind the clock and the battery, over any cloud.
-    private func shade(_ l: HomeLayout) -> some View {
-        let full = max(20, l.safeTop - 12), all = full + 46 * l.u
-        return LinearGradient(stops: [.init(color: Comic.shade.opacity(0.58), location: 0), .init(color: Comic.shade.opacity(0.58), location: full / all),
-                                      .init(color: Comic.shade.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
-            .frame(height: all).allowsHitTesting(false).accessibilityHidden(true)
-    }
-
     @ViewBuilder private func interface(_ l: HomeLayout) -> some View {
         let u = l.u, known = store.knowsToday, asleep = store.isSloAsleep()
         // what is over the bubble: the plates, the ticket or the two buttons
@@ -439,7 +431,7 @@ struct HomeView: View {
             }
         }
         .padding(EdgeInsets(top: 14, leading: 16, bottom: 18, trailing: 16))
-        .paperCard(24)
+        .paperCard()
         .accessibilitySortPriority(9)
     }
 
@@ -567,32 +559,6 @@ private struct DayNumber: View {
                     cg.ribbon(words.left, 24, 812, size: 12.5 * ribbonScale, turn: -1.5, red: words.done)
                 }
                 .opacity(left || !words.done ? 1 : 0)
-            }
-        }
-    }
-}
-
-/// History and Settings: an ink blot with a white circle. Drawn smaller on small screens, never touched on less than 44 × 44.
-private struct SignButton: View {
-    let sign: CGContext.RoundSign
-    let label: String
-    let center: CGPoint
-    let u: CGFloat
-    let action: () -> Void
-    var body: some View {
-        let side = max(44, 44 * u)
-        Button { Haptic.light(); action() } label: { Color.clear.frame(width: side, height: side).contentShape(Rectangle()) }
-            .buttonStyle(Style(sign: sign, u: u, side: side))
-            .accessibilityLabel(label)
-            .offset(x: center.x * u - side / 2, y: center.y * u - side / 2)
-    }
-    private struct Style: ButtonStyle {
-        let sign: CGContext.RoundSign
-        let u, side: CGFloat
-        func makeBody(configuration: Configuration) -> some View {
-            let down = configuration.isPressed
-            configuration.label.background(alignment: .topLeading) {
-                ComicCanvas(area: CGRect(x: -42, y: -42, width: 84, height: 84), u: u) { [sign] in $0.roundButton(sign, down: down) }.offset(x: side / 2, y: side / 2)
             }
         }
     }

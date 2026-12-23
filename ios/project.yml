@@ -41,7 +41,7 @@ targets:
         buildPhase: resources
       - path: Shared
         excludes: [Mondo]
-      # Slo's world: images and `mondo.json`, copied as a folder.
+      # Slo's still poses, copied as a folder.
       - path: Shared/Mondo
         type: folder
         buildPhase: resources
@@ -82,11 +82,20 @@ targets:
           - Info.plist
           - StepTellerWidgets.entitlements
           - PrivacyInfo.xcprivacy
+          - Sfondi
+      # Landscapes of the widgets (T-041 M4-6), already small: the extension opens one at a time.
+      - path: LiveActivity/Sfondi
+        type: folder
+        buildPhase: resources
+      - path: App/Fonts/Anton-Regular.ttf
+        buildPhase: resources
+      - path: App/Assets.xcassets/testina.imageset/testina.png
+        buildPhase: resources
       - path: LiveActivity/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: Shared
         excludes: [Mondo]
-      # Slo's world: images and `mondo.json`, copied as a folder.
+      # Slo's still poses, copied as a folder.
       - path: Shared/Mondo
         type: folder
         buildPhase: resources
@@ -103,6 +112,7 @@ targets:
         CFBundleDisplayName: NEAT
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIAppFonts: [Anton-Regular.ttf]
         NSHealthShareUsageDescription: NEAT legge passi, distanza e allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano. Non scrive nulla e non invia dati fuori dal telefono.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

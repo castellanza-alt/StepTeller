@@ -13,21 +13,21 @@ struct WidgetPreviewScreen: View {
                    model: CalibrationResult.empty.model)
             : nil
         let data = WidgetSnapshot(plan: plan, streak: 14, jolly: 2, unit: Units.current)
-        let palette: SloPalette = d.string(forKey: ThemeMode.storageKey) == "night" ? .night : .day
+        let palette: SloPalette = d.string(forKey: ThemeMode.storageKey) == "night" ? .night : d.string(forKey: "stepteller.debugLight") == "sera" ? .evening : .day
         ZStack {
             LinearGradient(colors: palette.isNight ? [Color(hex: 0x1B2350), Color(hex: 0x0A0D1E)]
                                                           : [Color(hex: 0xC9D6E8), Color(hex: 0xE8D9C8)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
             VStack(spacing: 28) {
-                WidgetRoadView(data: data, medium: false)
+                WidgetRoadView(data: data, medium: false, light: palette.light)
                     .frame(width: 158, height: 158)
-                    .background(palette.sky)
+                    .background(WidgetWorld(plan: plan, medium: false, light: palette.light))
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .shadow(color: .black.opacity(0.22), radius: 17, y: 14)
-                WidgetRoadView(data: data, medium: true)
+                WidgetRoadView(data: data, medium: true, light: palette.light)
                     .frame(width: 338, height: 158)
-                    .background(palette.sky)
+                    .background(WidgetWorld(plan: plan, medium: true, light: palette.light))
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .shadow(color: .black.opacity(0.22), radius: 17, y: 14)
                 HStack(spacing: 14) {

@@ -30,6 +30,12 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         /// Where she was left and where she is going (0…1): the first frame is already there.
         var start = 0.0, end = 0.0
         var still = false            // Reduce Motion
+        // the introduction, on the same road
+        /// How large she is: the world is not.
+        var size: CGFloat = 1
+        /// She has yet to come; then the seconds she takes to appear.
+        var hidden = false
+        var appears = 0.0
     }
 
     /// What stands at `anchor` on the usual screen goes to `x`, `zoom` times larger (points of a 393-wide screen).
@@ -54,6 +60,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var forward: CGFloat = 0
     private var backing: Task<Void, Never>?
     private var mirrored = false
+    /// She has run off the screen: how far.
+    private var off: CGFloat = 0
 
     private(set) var scene = Scene()
     private var laid = false
@@ -63,6 +71,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var k: CGFloat { max(bounds.width, 1) / 393 }
     private var z: CGFloat { k * PaintedRoad.zoom }
     private var road: CGFloat { painted?.map.road ?? 2107 }
+    var length: CGFloat { road }
     private var screenX: CGFloat { painted?.map.slo ?? 112 }
     /// The view ends where the world is painted: at home on one side, with Slo beside the flag on the other.
     private var cameras: ClosedRange<CGFloat> { -(painted?.map.before ?? 0)...road + (painted?.map.after ?? 0) }
@@ -163,6 +172,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         slo.calm = new.still
         build()
         if old.feet != new.feet || old.focus != new.focus || old.forward != new.forward { arrange(from: old, wasAt) }
+        if old.size != new.size { UIView.animate(withDuration: window == nil || new.still ? 0 : 0.4, delay: 0, options: .curveEaseInOut) { self.layoutSlo() } }
+        if old.hidden != new.hidden { UIView.animate(withDuration: new.hidden ? 0 : new.appears) { self.slo.alpha = new.hidden ? 0.01 : 1 } }          // drawn, not seen
         dress(from: old)
         if old.party != new.party {
             comeBack?.cancel()
@@ -237,6 +248,30 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         settle(now: !going)          // she may start far from the last picture
         onWalk(0, 0)
         run()
+    }
+
+    /// She is there at once, with the whole landscape of now: for what changes behind a picture of the screen.
+    func stand(at fraction: Double) {
+        walk = nil; waiting = nil; glide = nil; homing = nil
+        loose = false
+        off = 0
+        slo.walking = false
+        at = CGFloat(fraction) * road
+        camera = home
+        painted?.renew(camera)
+        settle(now: true)
+        layoutSlo()
+    }
+
+    /// She runs out of the screen.
+    func runOff(in time: Double) {
+        guard active, !scene.still else { return }
+        slo.running = true
+        slo.walking = true
+        UIView.animate(withDuration: time, delay: 0, options: .curveEaseIn) {
+            self.off = self.bounds.width - self.slo.center.x + SloFigure.size.width * self.z / 2
+            self.layoutSlo()
+        }
     }
 
     /// The next stop (or the flag) as it will be when she gets there; `nil`, the day is done: back at home.
@@ -398,14 +433,14 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
 
     private var sloCenter: CGPoint {
         // her feet, not the centre of her frame, stand on the road
-        var x = (screenX + forward) * k + (at - camera) * z
+        var x = (screenX + forward) * k + (at - camera) * z + off
         if let f = scene.focus { x = f.x * k + (x - f.anchor * k) * f.zoom }
-        return CGPoint(x: x, y: scene.feet + (SloFigure.size.height / 2 - SloFigure.feet.y) * z * zoom)
+        return CGPoint(x: x, y: scene.feet + (SloFigure.size.height / 2 - SloFigure.feet.y) * z * zoom * scene.size)
     }
     private var zoom: CGFloat { scene.focus?.zoom ?? 1 }
     /// Slo and the world around her feet.
     private func layoutSlo() {
-        let z = z * zoom
+        let z = z * zoom * scene.size
         slo.transform = CGAffineTransform(scaleX: mirrored ? -z : z, y: z)
         slo.center = sloCenter
         guard let f = scene.focus else { art.transform = .identity; return }
@@ -771,18 +806,6 @@ private final class WeakTick: NSObject {
     }
 }
 
-struct SeededRandom: RandomNumberGenerator {
-    private var state: UInt64
-    init(seed: UInt64) { state = seed &* 0x9E3779B97F4A7C15 }
-    mutating func next() -> UInt64 {
-        state &+= 0x9E3779B97F4A7C15
-        var z = state
-        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
-        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
-        return z ^ (z >> 31)
-    }
-}
-
 /// Handle SwiftUI uses to talk to the world, and what goes along with Slo's walk: the strip of the day and its numbers.
 @MainActor
 final class WorldRemote {
@@ -790,6 +813,8 @@ final class WorldRemote {
     weak var strip: DayStrip?
     let count = DayCount()
     private var trip: (from: Double, to: Double, before: Int, after: Int) = (0, 0, 0, 0)
+    /// The strip starts from elsewhere than the road: the introduction.
+    private var stripFrom: Double?
     private var tapped = false
 
     func gesture(_ g: SloFigure.Gesture) { world?.slo.perform(g) }
@@ -799,6 +824,23 @@ final class WorldRemote {
     var isAway: Bool { world?.isAway ?? false }
     /// The next stop, the flag (1), or with the day done (`nil`) back at home.
     func ahead(to fraction: Double?) { world?.lookAhead(to: fraction) }
+
+    // the introduction
+    func stand(at place: Double) { world?.stand(at: place) }
+    func runOff(in time: Double) { world?.runOff(in: time) }
+    func hide() { world?.slo.alpha = 0.01 }
+    /// Where she starts from, for that long a walk.
+    func before(_ place: Double, _ seconds: Double) -> Double {
+        place - max(0, seconds - SloFigure.blend) * Double(SloFigure.walkingSpeed / (world?.length ?? 2107))
+    }
+    /// A few steps that end at `place`, while the strip runs there from home.
+    func stroll(to place: Double, for seconds: Double) {
+        guard let world else { return }
+        let start = before(place, seconds)
+        trip = (start, place, 0, 0)
+        stripFrom = 0
+        world.go(from: start, to: place, news: true)
+    }
 
     /// Slo walks from one point of the road to another (0…1) while the steps count.
     func go(from: Double, to: Double, steps before: Int, _ after: Int) {
@@ -817,7 +859,7 @@ final class WorldRemote {
 
     /// `time` nil: there at once.
     fileprivate func walked(_ share: Double, _ time: CFTimeInterval?) {
-        let there = share >= 1, x = there ? trip.to : trip.from + (trip.to - trip.from) * share
+        let there = share >= 1, from = stripFrom ?? trip.from, x = there ? trip.to : from + (trip.to - from) * share
         let n = there ? trip.after : trip.before + Int(Double(trip.after - trip.before) * share)
         count.show(n, share: x, fades: world?.scene.still ?? false)
         let reached: Bool

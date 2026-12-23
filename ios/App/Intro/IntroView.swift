@@ -2,30 +2,39 @@ import RiveRuntime
 import StepTellerCore
 import SwiftUI
 
-/// First launch with Slo (T-037, T-039): seven screens for a new user, five for who already uses NEAT (D-059). The scene
-/// is Rive's, everything one reads or touches is native. The system prompts come from here, at their moment.
+/// First launch with Slo (T-037, T-041 M4-5): seven screens for a new user, five for who already uses NEAT (D-059), on the road
+/// and with the Slo of the Home. Everything one reads or touches is native; the system prompts come from here, at their moment.
 struct IntroView: View {
     let path: Onboarding.Path
+    /// The launch screen is still fading: she waits for it.
+    let launching: Bool
     let onFinish: () -> Void
 
     @Environment(StepsStore.self) private var store
-    @Environment(\.slo) private var c
+    @Environment(\.slo) private var home
     @Environment(\.accessibilityReduceMotion) private var still
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(Onboarding.healthAskedKey) private var healthAsked = false
 
     @State private var scene = IntroScene()
+    @State private var remote = WorldRemote()
     @State private var screen: Int
-    /// Steps of the screen that have come in (note, card, button…).
+    /// Steps of the screen that have come in (controls, ribbons…).
     @State private var beat = 0
     @State private var beats: Task<Void, Never>?
-    /// From the loading of the scene to its start.
+    /// From the loading of the close-up to its start.
     @State private var opening: Task<Void, Never>?
-    @State private var patience: Task<Void, Never>?
-    /// The app was covered before her head came up: the entrance is still. `away`: it also went to the background.
+    @State private var talking: Task<Void, Never>?
+    /// Slo's entrance in close-up is due or on screen (T-040): nothing over it but «Salta»; a touch takes it to its end.
+    @State private var entering: Bool
+    /// The entrance is still: the app is covered. `away`: it also went to the background, and the entrance starts again.
     @State private var frozen = false
     @State private var away = false
+    /// The Slo of the road is there, and how long she takes to appear.
+    @State private var present: Bool
+    @State private var appears = 0.0
     @State private var name = ""
     @State private var address: Address?
     @State private var goal = 7_000
@@ -33,687 +42,630 @@ struct IntroView: View {
     @State private var minutes = 20 * 60 + 30
     @State private var busy = false
     @State private var loaded = false
-    /// Slo's entrance in close-up is on screen (T-040): nothing over it but «Salta»; a touch takes it to its end.
-    @State private var entering: Bool
-    /// Heights of the bubble and of the controls of each screen: from them comes how much the scene goes up.
+    /// As `launching`, for the tasks: they keep the view of when they began.
+    @State private var launched = false
+    /// Heights of the bubble, of the controls and of the button of each screen: from them comes where the road is.
     @State private var bubbles: [Int: CGFloat] = [:]
     @State private var panels: [Int: CGFloat] = [:]
-    /// And of the button, with «No, grazie» where it is.
     @State private var buttons: [Int: CGFloat] = [:]
     @State private var keyboard: CGFloat = 0
-    /// How much the scene is up: a screen starts from the one before until its controls are measured.
-    @State private var held: CGFloat = 0
-    /// Her animation is going: the bubble follows her face.
-    @State private var following = false
-    @State private var dusk = 0.0
-    /// She runs off the road at the last touch: her bubble goes with her.
+    /// The evening has fallen, on the reminder's screen.
+    @State private var dusk = false
+    /// She runs off the road at the last touch: everything else has gone.
     @State private var gone = false
     @State private var skipped = Date.distantPast
+    @ScaledMetric private var letters: CGFloat = 17
     @FocusState private var typing: Bool
     @AccessibilityFocusState private var reading: Bool
 
-    init(path: Onboarding.Path, startAt: Int? = nil, onFinish: @escaping () -> Void) {
+    init(path: Onboarding.Path, startAt: Int? = nil, launching: Bool, onFinish: @escaping () -> Void) {
         self.path = path
+        self.launching = launching
         self.onFinish = onFinish
         let first = startAt.flatMap { path.screens.contains($0) ? $0 : nil } ?? path.screens[0]
         _screen = State(initialValue: first)
-        // known before the first frame, so that no bubble shows before the entrance
-        _entering = State(initialValue: path != .replay && first == path.screens[0] && Onboarding.entranceDue)
+        // known before the first frame, so that nobody shows before the entrance
+        let enters = path != .replay && first == path.screens[0] && Onboarding.entranceDue
+        _entering = State(initialValue: enters)
+        _present = State(initialValue: !enters && !UIAccessibility.isReduceMotionEnabled)
     }
+
+    /// Where each screen is along the road.
+    private static let places: [Int: Double] = [3: 0.25, 4: 0.25, 5: 0.25, 6: 0.5]
+    private var place: Double { Self.places[screen] ?? 0 }
+    /// Her x, in points of a 393-wide screen: where the entrance leaves her.
+    private static let x: CGFloat = 158
+    /// How long she walks on the third screen.
+    private static let stroll = 1.5
+
+    /// Day or night: `slo-entrata.riv` has no evening. It falls on the reminder's screen only.
+    private var light: SloLight { home.isNight ? .night : dusk ? .evening : .day }
+    private var c: SloPalette { .of(home.isNight ? .night : .day, strong: contrast == .increased) }
+    private var large: Bool { type.isAccessibilitySize }
 
     var body: some View {
         GeometryReader { geo in
-            let full = CGSize(width: geo.size.width, height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom)
-            // until it is there, the height it will have
-            let button = buttons[screen] ?? (type.isAccessibilitySize ? 84 : 64) * full.width / 393 + (screen == 6 ? 36 : 0)
-            let f = Frame(k: max(full.width / 393, full.height / 852), size: full, top: geo.safeAreaInsets.top, bottom: geo.safeAreaInsets.bottom, button: button)
-            let up = lift(f)
+            let l = layout(geo)
             ZStack(alignment: .topLeading) {
-                c.sky
-                if !scene.failed { waitingWorld(f) }
-                stage(f, up: up)
-                ui(f, up: up)
+                world(l)
+                SkyShade(safeTop: l.safeTop, u: l.u)
+                meadow(l)
+                entrance(l)
+                interface(l)
             }
-            .frame(width: full.width, height: full.height)
+            .frame(width: l.size.width, height: l.size.height, alignment: .topLeading)
+            .clipped()
             .ignoresSafeArea()
-            .onChange(of: up) { _, now in held = now }
         }
         .ignoresSafeArea(.keyboard)
+        .environment(\.slo, c)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
             guard let end = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-            keyboard = max(0, UIScreen.main.bounds.height - end.minY)
+            // the curve and the time of the keyboard
+            withAnimation(still ? nil : .interpolatingSpring(mass: 3, stiffness: 1000, damping: 500, initialVelocity: 0)) {
+                keyboard = max(0, UIScreen.main.bounds.height - end.minY)
+            }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .onChange(of: launching, initial: true) { _, now in launched = !now }
+        .onChange(of: type) { _, _ in bubbles = [:]; panels = [:]; buttons = [:] }
         .task {
             guard !loaded else { return }
             loaded = true
             name = store.userName ?? ""
             address = store.hasAddress ? store.address : nil
             minutes = store.reminderMinutes
-            scene.calm = still
-            scene.existing = path != .new
-            scene.night = c.isNight
             open()
         }
         // iCloud may answer while the introduction is on screen
         .onChange(of: store.reminderMinutes) { _, now in minutes = now }
         .onChange(of: store.goal) { _, now in if screen <= 5, goal != now { restoredGoal() } }
-        .onChange(of: c.isNight) { _, night in scene.set(night: night) }
-        .onChange(of: still) { _, now in
-            scene.calm = now
-            let unheard = entering || beats == nil          // the screen has yet to speak
-            opening?.cancel()
-            if entering {
-                beats?.cancel()
-                beats = nil
-                UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
-                entering = false
-            }
-            opening = Task {
-                await scene.start(from: screen)
-                await scene.drawn()
-                guard !Task.isCancelled else { return }
-                scene.go()
-                if unheard { play() }
-            }
-        }
+        .onChange(of: goal) { _, _ in if screen == 5, !busy { remote.gesture(.nods) } }
+        .onChange(of: home.isNight) { _, night in scene.set(night: night) }
+        .onChange(of: still) { _, now in if now { endEntrance() } }
         .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) { _ in
             if UIAccessibility.isVoiceOverRunning { endEntrance() }
         }
-        .onChange(of: phase != .active && !entering) { _, away in scene.hold(away) }
         // told by the app itself: `phase` may change only on return, when the app was already stopped
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in covered() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in left() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in back() }
-        .onDisappear { opening?.cancel(); patience?.cancel(); beats?.cancel(); scene.dropCloseUp() }
+        .onDisappear { opening?.cancel(); beats?.cancel(); talking?.cancel(); scene.drop() }
     }
 
-    // MARK: scene
+    // MARK: where things are
 
-    private func stage(_ f: Frame, up: CGFloat) -> some View {
-        ZStack(alignment: .bottom) {
-            Group {
-                if let view = scene.view {
-                    let paused = scene.stopped || scene.waiting || frozen || (entering ? phase == .background : phase != .active)
-                    ZStack {
-                        // the same world is already there, still: drawn, not seen, until then
-                        IntroStage(view: view, paused: paused).id(ObjectIdentifier(view)).opacity(scene.seen ? 1 : 0.01)
-                            .animation(.easeOut(duration: 0.3), value: scene.seen)
-                        if let closeUp = scene.closeUp { IntroStage(view: closeUp, paused: paused).id(ObjectIdentifier(closeUp)) }
-                    }
-                } else if scene.failed {
-                    // without the scene the introduction still works, with a still Slo
-                    VStack { Spacer(); SloStill(pose: .waving).padding(.bottom, 150) }.frame(maxWidth: .infinity)
-                }
-            }
-            .frame(width: f.size.width, height: f.size.height)
-            .offset(y: -up)
-            if !scene.failed {
-                // the scene moved up: its meadow goes on down to the edge
-                ground.frame(height: up)
-                    .overlay(alignment: .top) { ground.mask(LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)).frame(height: 30).offset(y: -30) }
-                    .opacity(up > 0 ? 1 : 0)
-            }
+    /// From the bottom up (M4-5 §3): button, controls, meadow, her feet, the bubble. Points of the screen.
+    private struct Layout {
+        let size: CGSize, safeTop: CGFloat
+        /// Top of the button; the controls; the white edge of the meadow on the left; her feet.
+        var button: CGFloat = 0, controls: CGFloat = 0, edge: CGFloat = 0
+        /// How large she is.
+        var k: CGFloat = 1
+        /// Nothing over the bubble above this.
+        var roof: CGFloat = 0
+
+        var u: CGFloat { size.width / 393 }
+        var short: Bool { safeTop < 30 }
+        var base: CGFloat { size.height - 852 * u + (short ? 5 : -6) * u }
+        /// How much the signs at the top go down with the safe area.
+        var up: CGFloat { max(safeTop - 59, -34) }
+        /// Between controls and button, over the controls, between her head and the bubble.
+        var near: CGFloat { short ? 8 : 14 }
+        var grass: CGFloat { short ? 16 : 18 }
+        var gap: CGFloat { short ? 14 : 20 }
+        /// The meadow without controls, and her feet there: the world is laid here, and goes up.
+        var restEdge: CGFloat { base + 694 * u }
+        var restFeet: CGFloat { restEdge - 44 * u }
+        var feet: CGFloat { edge - 44 * u }
+        var bubble: CGFloat { feet - 187 * u * k - gap }
+    }
+
+    private func layout(_ geo: GeometryProxy) -> Layout {
+        var l = Layout(size: CGSize(width: geo.size.width, height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom), safeTop: geo.safeAreaInsets.top)
+        let u = l.u, usual: CGFloat = (screen == 6 ? 120 : 64) * u, panel = panels[screen] ?? Self.usual[screen] ?? 0
+        // a taller button grows upwards
+        l.button = l.base + (screen == 6 ? 700 : 762) * u - max(0, (buttons[screen] ?? usual) - usual)
+        let written = screen == 1 && keyboard > 0
+        if written {
+            l.controls = l.size.height - keyboard - 12 - panel
+            l.edge = l.controls - 18
+        } else if screen == 1 || panel == 0 {
+            l.edge = l.restEdge
+            l.controls = l.edge + 18
+        } else {
+            l.controls = l.button - l.near - panel
+            l.edge = l.controls - l.grass
         }
-        .frame(width: f.size.width, height: f.size.height, alignment: .bottom)
-        .animation(still ? nil : .easeInOut(duration: 0.4), value: up)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+        l.roof = written ? max(l.safeTop, 20) + 4 : 72 + l.up + 17
+        l.k = min(1, max(0.62, (l.feet - l.gap - (bubbles[screen] ?? 0) - l.roof) / (187 * u)))
+        return l
     }
+    /// Until they are measured.
+    private static let usual: [Int: CGFloat] = [1: 60, 2: 176, 3: 136, 4: 72, 5: 140, 6: 138]
 
-    /// The scene's own first frame, still empty, there from the opening: when Rive has drawn, nothing changes under the eyes.
-    /// Taken from the scene, `entrata` on (iPhone Pro Max, 3x); to be taken again if the world of `primo-avvio.riv` changes.
-    private func waitingWorld(_ f: Frame) -> some View {
-        Image(c.isNight ? "IntroWorldNight" : "IntroWorldDay").resizable().scaledToFill()
-            .frame(width: f.size.width, height: f.size.height).clipped()
+    // MARK: world
+
+    private func world(_ l: Layout) -> some View {
+        var s = RoadWorld.Scene()
+        s.light = light
+        s.stops = [0.25, 0.5, 0.75]
+        s.feet = l.restFeet
+        s.moon = false
+        s.forward = Self.x - (PaintedRoad.map?.slo ?? 112)
+        s.size = l.k
+        s.hidden = !present
+        s.appears = appears
+        s.start = place
+        s.end = place
+        s.still = still
+        return RoadWorldView(scene: s, active: phase == .active && !frozen, remote: remote, onAway: { _ in }, onTouch: {}, onArrive: {})
+            .offset(y: l.feet - l.restFeet)
+            .animation(still ? nil : .easeInOut(duration: 0.4), value: screen)
             .allowsHitTesting(false).accessibilityHidden(true)
     }
 
-    /// The scene has day and night only; on the reminder's screen the evening falls, here as in the drawing.
-    private var ground: some View {
+    private func meadow(_ l: Layout) -> some View {
         ZStack {
-            (c.isNight ? SloPalette.night : .day).meadow
-            SloPalette.evening.meadow.opacity(c.isNight ? 0 : dusk)
+            grass(c.isNight ? .night : .day, l.u)
+            grass(.evening, l.u).opacity(dusk && !c.isNight ? 1 : 0).animation(.easeInOut(duration: still ? 0.3 : 0.8), value: dusk)
+        }
+        .offset(y: l.edge - 669 * l.u)
+        .animation(still ? nil : .easeInOut(duration: 0.4), value: screen)
+    }
+    private func grass(_ light: SloLight, _ u: CGFloat) -> some View {
+        ComicCanvas(area: CGRect(x: 0, y: 622, width: 393, height: 700), u: u) { [contrast, large] cg in
+            cg.meadow(light, top: nil, dots: contrast != .increased && !large, bottom: 1330)
         }
     }
 
-    // MARK: where Slo is
-
-    /// Slo at each screen once she is still, in the Designer's 393 × 852 (T-040 §3): x, feet, size, lower edge of the road.
-    /// Bubble and controls follow these numbers: when the scene changes, only they change.
-    private struct Stand {
-        var x: CGFloat
-        var feet: CGFloat = 626
-        var size: CGFloat = 1
-        var road: CGFloat = 644
-        /// She jumps for joy here: the bubble goes up with her head. Not while she walks: words that bounce are hard to read.
-        var jumps = false
-
-        var top: CGFloat { feet - 175 * size }
-        var mouth: CGFloat { x + 25 * size }
-    }
-    private static let stands: [Int: Stand] = [
-        0: Stand(x: 158, jumps: true),
-        1: Stand(x: 158),
-        2: Stand(x: 158, jumps: true),
-        3: Stand(x: 96),
-        4: Stand(x: 178, feet: 650, size: 1.14, road: 658),
-        5: Stand(x: 178, feet: 650, size: 1.14, road: 658),
-        6: Stand(x: 178, feet: 650, size: 1.14, road: 658),
-        7: Stand(x: 131, jumps: true),
-    ]
-    private var stand: Stand { Self.stands[screen] ?? Stand(x: 158) }
-
-    /// Her mouth now, and how much her head is above its place.
-    private func face() -> (mouth: CGFloat, up: CGFloat) {
-        guard !still, !scene.failed, let track = FaceTrack.of(screen, existing: path != .new) else { return (stand.mouth, 0) }
-        let now = scene.elapsed
-        var up = stand.jumps ? max(0, track.top(at: track.duration) - track.top(at: now)) : 0
-        if screen == 6 {
-            // the joy for the goal just chosen, not in the track: 0.2 s up, 0.2 s down
-            func ease(_ t: Double) -> CGFloat { let t = min(max(t, 0), 1); return t * t * (3 - 2 * t) }
-            up = 18 * (ease(now / 0.2) - ease((now - 0.5) / 0.2))
+    /// The close-up ends with her feet at (158, 626) and her head 175 higher: larger and lower, she is the Slo of the road.
+    private func entrance(_ l: Layout) -> some View {
+        let z = 187.0 / 175 * l.u
+        return ZStack {
+            if let closeUp = scene.closeUp {
+                IntroStage(view: closeUp, paused: !scene.running || frozen || phase == .background).id(ObjectIdentifier(closeUp))
+                    .frame(width: 393 * z, height: 852 * z)
+                    .offset(x: Self.x * l.u - 158 * z, y: l.restFeet - 626 * z)
+            }
         }
-        return (track.mouth(at: now), up)
-    }
-
-    /// How much the scene goes up so that the controls stay under the road, as long as the bubble has room above her head.
-    private func lift(_ f: Frame) -> CGFloat {
-        let road = f.y(stand.road)
-        let wanted: CGFloat
-        if screen == 3 { wanted = road + 65 - f.slot(screen) }          // «la bandierina» is written there
-        else if screen == 1, !typing { wanted = 0 }
-        else if let panel = panels[screen], panel > 0 { wanted = road + f.near + panel - panelEnd(f) }
-        else { return screen == 0 || screen == 7 ? 0 : held }
-        return max(0, min(wanted, f.y(stand.top) - f.gap - (bubbles[screen] ?? 0) - f.bubble))
-    }
-
-    /// Lower edge of the controls: above the button, or above the keyboard; the name, with no button, right under the road.
-    private func panelEnd(_ f: Frame) -> CGFloat {
-        if screen == 1 {
-            return typing && keyboard > 0 ? f.size.height - keyboard - f.near : f.y(stand.road) + f.near + (panels[1] ?? 60)
-        }
-        return f.slot(screen) - f.near
-    }
-
-    /// Where the Designer's 393 × 852 falls on this screen: the scene covers it, centred.
-    private struct Frame {
-        let k: CGFloat, size: CGSize, top, bottom, button: CGFloat
-        func x(_ v: CGFloat) -> CGFloat { size.width / 2 + (v - 196.5) * k }
-        func y(_ v: CGFloat) -> CGFloat { size.height / 2 + (v - 426) * k }
-        /// A short screen: smaller words and tighter gaps.
-        var short: Bool { size.height < 700 }
-        /// Between the bubble and her head, and between road, controls and button.
-        var gap: CGFloat { short ? 14 : 20 }
-        var near: CGFloat { short ? 8 : 12 }
-        var side: CGFloat { short ? 14 : 18 }
-        /// Dashes and bubble stay clear of the top edge.
-        var dashes: CGFloat { max(top + 6, y(66)) }
-        var bubble: CGFloat { dashes + (short ? 13 : 15) }
-        /// The button's measures are of a 393-wide screen; its shadow ends `foot` above the edge.
-        var u: CGFloat { size.width / 393 }
-        var foot: CGFloat { (bottom > 0 ? 32 : 20) * u }
-        /// Top of the place of the button, `slotHeight` tall: the same on every screen, higher only where «No, grazie» is under it
-        /// or the button is taller (very large text, two lines).
-        var slotHeight: CGFloat { short ? 76 : 96 }
-        func slot(_ screen: Int) -> CGFloat {
-            min(size.height - (short ? max(8, bottom) : 20) - slotHeight - (screen == 6 ? 32 : 0), size.height - foot - button)
-        }
+        .frame(width: l.size.width, height: l.size.height, alignment: .topLeading)
+        .allowsHitTesting(false).accessibilityHidden(true)
     }
 
     // MARK: interface
 
-    private func ui(_ f: Frame, up: CGFloat) -> some View {
+    private func interface(_ l: Layout) -> some View {
         ZStack(alignment: .topLeading) {
             // the entrance: a touch anywhere takes it to its end
             Color.clear.contentShape(Rectangle()).onTapGesture { endEntrance() }.allowsHitTesting(entering)
                 .accessibilityElement().accessibilityLabel("Slo").accessibilityAddTraits(.isButton)
                 .accessibilityAction { endEntrance() }.accessibilityHidden(!entering)
-            header(f).dynamicTypeSize(...(f.short ? .xLarge : .accessibility1)).accessibilitySortPriority(4)
-            // nobody speaks before Slo can be seen
-            if !entering, scene.seen {
+            header(l).accessibilitySortPriority(4)
+            // nobody speaks before Slo is there
+            if !entering, present, !gone {
                 Group {
-                    TimelineView(.animation(paused: !following)) { _ in
-                        let face = face()
-                        bubble(tail: f.x(face.mouth) - f.side - 2, short: f.short)       // the tip over her mouth
-                            .offset(y: -face.up * f.k)
-                    }
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in bubbles[screen] = $0 }
-                        .padding(.horizontal, f.side)
-                        .frame(height: max(0, f.y(stand.top) - up - f.gap - f.bubble), alignment: .bottom)
-                        .offset(y: f.bubble)
-                        .opacity(gone ? 0 : 1)
-                        .accessibilitySortPriority(3)
-                        .id("\(screen)-\(announcement)")
-                        .transition(still ? .opacity : .asymmetric(insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .opacity), removal: .opacity))
-                    panel(f)
+                    bubble(l).accessibilitySortPriority(3)
+                    panel(l)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in panels[screen] = $0 }
-                        .padding(.horizontal, f.side)
-                        .frame(height: panelEnd(f), alignment: .bottom)
-                        .opacity(beat >= 1 ? 1 : 0).allowsHitTesting(beat >= 1).accessibilityHidden(beat < 1)
+                        .padding(.horizontal, 24)
+                        .offset(y: l.controls)
+                        .opacity(beat >= 1 ? 1 : 0).allowsHitTesting(beat >= 1 && !busy).accessibilityHidden(beat < 1)
                         .accessibilitySortPriority(2)
                         .id(screen)
                         .transition(.opacity)
                 }
-                .dynamicTypeSize(...(screen == 2 || screen == 6 ? (f.short ? .xLarge : .xxxLarge) : .accessibility1))     // the two fullest screens
-                .animation(still ? nil : .easeInOut(duration: 0.4), value: up)
-                notes(f, up: up)
-                bottom(f)
+                .dynamicTypeSize(...(screen == 2 || screen == 6 ? (l.short ? .xLarge : .xxxLarge) : .accessibility1))     // the two fullest screens
+                bottom(l)
             }
         }
-        .environment(\.slo, c)
+        .animation(still ? nil : .easeInOut(duration: 0.4), value: screen)
     }
 
-    private var announcement: Int { screen == 0 ? min(beat, 3) : 0 }
-
-    private func header(_ f: Frame) -> some View {
-        HStack {
-            HStack(spacing: 6) {
-                ForEach(1...path.dashes, id: \.self) { i in
-                    let on = i <= path.dash(screen)
-                    RoundedRectangle(cornerRadius: 3.5)
-                        .fill(on ? AnyShapeStyle(LinearGradient(colors: [SloPalette.barTop, SloPalette.barLow], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(c.empty))
-                        .overlay(RoundedRectangle(cornerRadius: 3.5).strokeBorder(c.ink, lineWidth: 1.6))
-                        .frame(width: 19, height: 7)
+    private func header(_ l: Layout) -> some View {
+        let red = path.dash(screen), all = path.dashes, size = min(letters, 26), written = screen == 1 && keyboard > 0
+        return ZStack(alignment: .topLeading) {
+            ComicCanvas(area: CGRect(x: 10, y: 62, width: 200, height: 28), u: 1) { cg in
+                for i in 0..<all {
+                    let x = 20 + CGFloat(i) * 25
+                    cg.ink(.polygon([CGPoint(x: x, y: 72), CGPoint(x: x + 20, y: 72), CGPoint(x: x + 17, y: 81), CGPoint(x: x - 3, y: 81)]), i < red ? Comic.red : Comic.white, 2.4)
                 }
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Schermata \(path.dash(screen)) di \(path.dashes)")
-            .opacity(entering ? 0 : 1)
-            Spacer()
+            Color.clear.frame(width: 180, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
+                .accessibilityElement().accessibilityLabel("Schermata \(red) di \(all)")
+        }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .opacity(entering || !present ? 0 : 1)
+        .overlay(alignment: .topTrailing) {
             if screen <= 2 {
-                Button("Salta") { skip() }
-                    .slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.onSkyMuted)
-                    .padding(.vertical, 12).padding(.leading, 20).contentShape(Rectangle()).padding(.vertical, -12)
-                    .buttonStyle(.plain)
-                    .disabled((scene.rive == nil || scene.waiting) && !scene.failed)      // too early: the scene would stay a screen behind
+                Button { skip() } label: {
+                    ComicCanvas(area: CGRect(x: 0, y: 0, width: ComicType.width("Salta", size, rounded: true) + 8, height: size * 1.5), u: 1) { cg in
+                        cg.letters("Salta", 4, size * 1.1, size, edge: 4, rounded: true)
+                    }
+                    .padding(.vertical, 12).padding(.leading, 20).padding(.trailing, 16).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).accessibilityLabel("Salta")
+                .offset(y: 83 - size * 1.1 - 12)
             }
         }
-        .padding(.horizontal, 22)
-        .padding(.top, f.dashes - 6)
+        .offset(y: l.up)
+        .opacity(written || gone ? 0 : 1).allowsHitTesting(!written && !gone && !busy)
     }
 
     // MARK: bubble
 
-    @ViewBuilder private func bubble(tail: CGFloat, short: Bool) -> some View {
+    private var announcement: Int { screen == 0 ? min(beat, 3) : 0 }
+
+    /// Over her head, it grows upwards; when it has no more room it scrolls.
+    private func bubble(_ l: Layout) -> some View {
+        let words = words(short: l.short)
+        return ZStack(alignment: .bottomLeading) {
+            if let words {
+                Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
+                    ViewThatFits(in: .vertical) { words; ScrollView { words } }
+                }
+                .background {
+                    // its whole height
+                    Bubble(tight: l.short) { words.fixedSize(horizontal: false, vertical: true) }.fixedSize(horizontal: false, vertical: true).hidden().accessibilityHidden(true)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in bubbles[screen] = max(bubbles[screen] ?? 0, $0) }
+                }
+                .id("\(screen)-\(announcement)")
+                .transition(still ? .opacity : .asymmetric(insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .opacity), removal: .opacity))
+            }
+        }
+        .padding(.horizontal, 16)
+        .frame(height: max(60, l.bubble - l.roof), alignment: .bottom)
+        .offset(y: min(l.roof, l.bubble - 60))
+    }
+
+    private func words(short: Bool) -> AnyView? {
         switch screen {
         case 0:
-            if beat == 1 { announce("Dalla versione 2.0\nNEAT cambia faccia.") }
-            else if beat == 2 { announce("La nuova faccia\nsi chiama *Slo*.") }
-            else if beat >= 3 {
-                Bubble(radius: 26, tail: tail, tight: short) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        heading("Ciao, sono *Slo*!", short: short)
-                        Text("Ti guido io, solo per questa prima volta: poche schermate per conoscerci.")
-                            .slo(17, .medium).foregroundStyle(c.ink)
-                        DashedLine().padding(.horizontal, -3)
-                        Text("Obiettivo, serie e storico restano come sono.").slo(14, .medium, relativeTo: .footnote).foregroundStyle(c.muted)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
+            // the app speaks of itself, then she does
+            if beat == 1 { return say("Dalla versione 2.0\nNEAT cambia faccia.", nil, short) }
+            if beat == 2 { return say("La nuova faccia\nsi chiama *Slo*.", nil, short) }
+            guard beat >= 3 else { return nil }
+            return say("Ciao, sono *Slo*!", "Ti guido io, solo per questa prima volta: poche schermate per conoscerci.", short, foot: "Obiettivo, serie e storico restano come sono.")
         case 1:
-            say(path == .existing ? "E tu, come ti chiami?" : "Ciao, sono *Slo*.\nE tu come ti chiami?",
-                "Ti chiamo così quando camminiamo insieme.", tail: tail, short: short)
+            return say(path == .existing ? "E tu, come ti chiami?" : "Ciao, sono *Slo*.\nE tu come ti chiami?", "Ti chiamo così quando camminiamo insieme.", short)
         case 2:
-            say(SloVoice.cleanName(name).map { "Piacere, *\($0)*!\nCome preferisci che ti parli?" } ?? "Piacere!\nCome preferisci che ti parli?",
-                "Così so come dirti le cose.", tail: tail, short: short)
+            return say(SloVoice.cleanName(name).map { "Piacere, *\($0)*!\nCome preferisci che ti parli?" } ?? "Piacere!\nCome preferisci che ti parli?",
+                       "Così so come dirti le cose.", short)
         case 3:
-            say("Tu cammini, io vado avanti.",
-                "Ogni giorno una strada nuova: con i tuoi passi arrivo alle tappe e alla bandierina.", tail: tail, short: short)
+            return say("Tu cammini, io vado avanti.", "Ogni giorno una strada nuova: con i tuoi passi arrivo alle tappe e alla bandierina.", short)
         case 4:
-            say("Mi fai vedere\ni tuoi passi?",
-                "Li leggo da Salute per sapere quanta strada fare. *Leggo e basta*: non scrivo niente e i dati restano nel tuo account Apple.", tail: tail, short: short)
+            return say("Mi fai vedere\ni tuoi passi?",
+                       "Li leggo da Salute per sapere quanta strada fare. *Leggo e basta*: non scrivo niente e i dati restano nel tuo account Apple.", short)
         case 5:
             if let average {
-                say("Di solito fai *\(number(average))* passi.\nPartiamo da *\(number(suggested(average)))*?",
-                    "Un po' più di adesso: la strada si allunga piano piano.", tail: tail, short: short)
-            } else {
-                say("Quanti passi al giorno\nproviamo a fare?", "Scegli tu da dove partire. Lo cambi quando vuoi.", tail: tail, short: short)
+                return say("Di solito fai *\(number(average))* passi.\nPartiamo da *\(number(suggested(average)))*?", "Un po' più di adesso: la strada si allunga piano piano.", short)
             }
+            return say("Quanti passi al giorno\nproviamo a fare?", "Scegli tu da dove partire. Lo cambi quando vuoi.", short)
         case 6:
-            say("La sera ti dico\nquanto manca?",
-                "Una notifica sola, all'ora che vuoi tu. Se hai già fatto, festeggiamo. Se no, ti dico quanto manca.", tail: tail, short: short)
+            return say("La sera ti dico\nquanto manca?", "Una notifica sola, all'ora che vuoi tu. Se hai già fatto, festeggiamo. Se no, ti dico quanto manca.", short)
         default:
-            let stop = Road(goal: goalInForce).stops.first?.steps ?? 0
-            say(SloVoice.ready(name: name, address: address ?? .neutral),
-                "La prima tappa è a \(number(stop)) passi. Io sono già sulla strada.", tail: tail, short: short)
+            return say(SloVoice.ready(name: name, address: address ?? .neutral), "La prima tappa è a \(number(firstStop)) passi. Io sono già sulla strada.", short)
         }
     }
 
-    /// The app speaks, not Slo yet: no tail.
-    private func announce(_ text: String) -> some View {
-        SloWords(text).slo(28, .heavy, relativeTo: .title).multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity).padding(.horizontal, 18).padding(.vertical, 22)
-            .paperCard(26)
-            .accessibilityFocused($reading)
-    }
-
-    private func heading(_ text: String, short: Bool) -> some View {
-        SloWords(text).slo(short ? 22 : 25, .heavy, relativeTo: .title2)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
-    }
-
-    private func say(_ title: String, _ sub: String, tail: CGFloat, short: Bool) -> some View {
-        Bubble(radius: 26, tail: tail, tight: short) {
-            VStack(alignment: .leading, spacing: short ? 5 : 8) {
-                heading(title, short: short)
+    private func say(_ title: String, _ sub: String?, _ short: Bool, foot: String? = nil) -> AnyView {
+        AnyView(VStack(alignment: .leading, spacing: 4) {
+            SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
+            if let sub {
                 // «*…*» in the small text is only bolder
                 sub.split(separator: "*", omittingEmptySubsequences: false).enumerated().reduce(Text("")) { text, part in
-                    text + (part.offset % 2 == 1 ? Text(String(part.element)).foregroundColor(c.ink).bold() : Text(String(part.element)))
+                    text + (part.offset % 2 == 1 ? Text(String(part.element)).foregroundColor(c.ink).fontWeight(.heavy) : Text(String(part.element)))
                 }
-                .slo(short ? 14 : 15.5, .medium, relativeTo: .subheadline).foregroundStyle(c.muted)
+                .slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words)
                 .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            if let foot {
+                DashedLine().padding(.top, 5)
+                Text(foot).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading))
     }
 
-    // MARK: cards
+    // MARK: controls
 
-    @ViewBuilder private func panel(_ f: Frame) -> some View {
+    @ViewBuilder private func panel(_ l: Layout) -> some View {
         switch screen {
         case 1:
             HStack(spacing: 8) {
-                TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.muted))
+                TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.ink.opacity(0.62)))
                     .slo(24, .heavy, relativeTo: .title2).foregroundStyle(c.ink).tint(c.redText)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($typing)
                     .onSubmit { answerName() }
                     .accessibilityLabel("Il tuo nome")
                 if SloVoice.cleanName(name) != nil {
-                    Button { answerName() } label: {
-                        Image(systemName: "arrow.right").font(.system(size: 20, weight: .heavy)).foregroundStyle(SloPalette.onRed)
-                            .frame(width: 48, height: 48)
-                    }
-                    .buttonStyle(GlossStyle(shape: Circle()))
-                    .accessibilityLabel("Avanti")
-                    .transition(.scale.combined(with: .opacity))
+                    RoundButton(sign: Sign.next, label: "Avanti", red: true) { answerName() }
+                        .transition(still ? .opacity : .scale.combined(with: .opacity))
                 }
             }
-            .padding(.leading, 20).padding(.trailing, 6)
-            .frame(minHeight: 60)
-            .paperCard(30)
+            .padding(.leading, 18).padding(.trailing, 5)
+            .frame(minHeight: 57)
+            .paperCard().padding(.bottom, 3)
             .animation(.spring(duration: 0.3), value: name.isEmpty)
         case 2:
             VStack(spacing: 0) {
-                choice(.masculine, "Al maschile", "Slo: «Sei arrivato!»")
+                choice(.masculine, "Al maschile", "Slo: «Sei arrivato!»", l)
                 DashedLine()
-                choice(.feminine, "Al femminile", "Slo: «Sei arrivata!»")
+                choice(.feminine, "Al femminile", "Slo: «Sei arrivata!»", l)
                 DashedLine()
-                choice(.neutral, "Senza genere", "Slo: «Ce l'hai fatta!»")
+                choice(.neutral, "Senza genere", "Slo: «Ce l'hai fatta!»", l)
             }
-            .paperCard()
+            .paperCard().padding(.bottom, 3)
+        case 3: ribbons(l)
         case 4:
-            HStack(spacing: 14) {
-                Image(systemName: "heart.fill").font(.system(size: 20)).foregroundStyle(c.redText)
-                    .frame(width: 44, height: 44)
-                    .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(c.paperLight)
-                        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(c.ink, lineWidth: 2)))
+            HStack(spacing: 13) {
+                Image(systemName: "heart.fill").font(.system(size: 23)).foregroundStyle(Comic.redLow)
+                    .frame(width: 43, height: 43)
+                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Comic.white)
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(c.ink, lineWidth: 2.6)))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 0) {
                     Text("Passi, distanza e allenamenti").slo(17, .heavy).foregroundStyle(c.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("solo lettura · niente in rete").slo(14.5, .medium, relativeTo: .footnote).foregroundStyle(c.muted)
+                    Text("solo lettura · niente in rete").slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(14).paperCard()
+            .padding(.horizontal, 14).padding(.vertical, 12).frame(minHeight: 69)
+            .paperCard().padding(.bottom, 3)
             .accessibilityElement(children: .combine)
         case 5:
-            VStack(spacing: 4) {
+            VStack(spacing: 12) {
                 SloStepper(minus: L10n.text("goal.minus.vo"), plus: L10n.text("goal.plus.vo"),
                            step: { goal = min(50_000, max(1_000, goal + $0 * 500)) }) {
                     VStack(spacing: 0) {
-                        Text(number(goal)).slo(38, .heavy, relativeTo: .largeTitle).monospacedDigit().foregroundStyle(c.ink)
+                        Text(number(goal)).anton(40).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.7)
                             .contentTransition(.numericText())
                         Text("passi al giorno").slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                     }
                     .accessibilityElement(children: .combine)
                 }
+                .paperCard()
                 if let average {
-                    Text("la tua media degli ultimi 30 giorni: \(number(average))").slo(14.5, .medium, relativeTo: .footnote)
-                        .foregroundStyle(c.muted).multilineTextAlignment(.center).padding(.horizontal, 12).padding(.bottom, 14)
+                    Text("la tua media degli ultimi 30 giorni: \(number(average))").slo(14.5, .semibold, relativeTo: .footnote)
+                        .foregroundStyle(c.onSky).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 } else {
-                    HStack(spacing: 10) {
-                        ForEach([5_000, 7_000, 10_000], id: \.self) { n in
-                            SmallButton(title: number(n)) { goal = n }
-                                .accessibilityAddTraits(goal == n ? [.isSelected] : [])
-                        }
-                    }
-                    .padding(.bottom, 16)
+                    HStack(spacing: 10) { ForEach([5_000, 7_000, 10_000], id: \.self) { n in NumberChip(title: number(n), on: goal == n) { goal = n } } }
+                        .padding(.bottom, 3)
                 }
             }
-            .paperCard()
             .animation(.snappy(duration: 0.2), value: goal)
         case 6:
-            VStack(spacing: 8) {
+            VStack(spacing: l.short ? 12 : 13) {
                 HStack {
                     Text("Ogni sera alle").slo(17, .heavy).foregroundStyle(c.ink).accessibilityHidden(true)
                     Spacer()
                     DatePicker("Ogni sera alle", selection: .reminderTime($minutes), displayedComponents: .hourAndMinute)
                         .labelsHidden().tint(c.redText).environment(\.colorScheme, .light)
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(c.empty))
                 }
-                .padding(.horizontal, 18).padding(.vertical, 13).paperCard()
-                preview.offset(y: beat >= 2 || still ? 0 : -20).opacity(beat >= 2 ? 1 : 0)
+                .padding(.leading, 16).padding(.trailing, 13).padding(.vertical, 6).frame(minHeight: 46).paperCard()
+                preview(l).padding(.bottom, 3)
             }
         default: EmptyView()
         }
     }
 
-    private func choice(_ value: Address, _ title: String, _ example: String) -> some View {
-        ChoiceRow(title: title, detail: example, on: address == value) { address = value; scene.nod() }
+    private func choice(_ value: Address, _ title: String, _ example: String, _ l: Layout) -> some View {
+        ChoiceRow(title: title, detail: example, least: l.short ? 55 : 56, on: address == value) { address = value; remote.gesture(.nods) }
+    }
+
+    /// The road of the day as it is in the Home, a quarter done, with two ribbons.
+    private func ribbons(_ l: Layout) -> some View {
+        let u = l.u, size: CGFloat = l.short ? 12 : 13, stop = "una tappa a \(number(firstStop)) passi", flag = "la bandierina: il tuo obiettivo"
+        // the panel starts 24 from the edge of the screen
+        let end = l.size.width - 38 - ComicType.width(flag.uppercased(), size)
+        return Color.clear.frame(height: (l.short ? 130 : 136) * u)
+            .overlay(alignment: .topLeading) {
+                ZStack(alignment: .topLeading) {
+                    DayStripView(look: DayStrip.Look(light: light, still: still, u: u), start: still ? 0.25 : 0, remote: remote)
+                        .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
+                        .offset(y: (l.short ? 86 : 90) + (DayStrip.area.minY - 798) * u)
+                    if beat >= 2 { ribbon(stop, l.short ? 20 : 28, l.short ? 102 : 113, size, red: false, l) }
+                    if beat >= 3 { ribbon(flag, end, l.short ? 99 : 108, size, red: true, l) }
+                }
+                .offset(x: -24)
+            }
+            .allowsHitTesting(false)
+            .accessibilityElement(children: .ignore).accessibilityLabel(stop.prefix(1).uppercased() + stop.dropFirst() + ", " + flag)
+    }
+    private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, red: Bool, _ l: Layout) -> some View {
+        ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: red) }
+            .transition(still ? .opacity : .scale(scale: 0.8, anchor: red ? .trailing : .leading).combined(with: .opacity))
     }
 
     /// How the notification will look.
-    private var preview: some View {
+    private func preview(_ l: Layout) -> some View {
         let who = SloVoice.cleanName(name).map { ", \($0)" } ?? ""
-        return HStack(alignment: .top, spacing: 12) {
+        return HStack(alignment: .top, spacing: 11) {
             Image(uiImage: WorldArt.image("icona.webp") ?? UIImage()).resizable().frame(width: 38, height: 38)
-                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous)).accessibilityHidden(true)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous)).padding(.top, 1).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text("NEAT").slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.ink)
                     Spacer()
-                    Text(String(format: "%d:%02d", minutes / 60, minutes % 60)).slo(13, .semibold, relativeTo: .caption).foregroundStyle(c.muted)
+                    Text(String(format: "%d:%02d", minutes / 60, minutes % 60)).slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.muted)
                 }
                 Text("Slo: mancano 1.800 passi\(who). Un giretto dopo cena e ci siamo!")
-                    .slo(14.5, .medium, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
+                    .slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.horizontal, 14).padding(.vertical, 11).paperCard(20, line: 2)
+        .padding(.horizontal, 13).padding(.vertical, l.short ? 9 : 11).paperCard()
         .accessibilityElement(children: .combine)
-    }
-
-    // MARK: notes by hand
-
-    /// Beside her head, 12 under the bubble; the arrows are fixed to the drawing and go up with it.
-    @ViewBuilder private func notes(_ f: Frame, up: CGFloat) -> some View {
-        let high = f.y(stand.top) - up - f.gap + 12
-        let red = c.isNight ? c.selection : c.redText, line = StrokeStyle(lineWidth: 2.8, lineCap: .round)
-        if screen == 3 {
-            if beat >= 2 {
-                handwriting("una tappa\na \(number(Road(goal: goalInForce).stops.first?.steps ?? 2_500)) passi", 18 * f.k, tilt: -4)
-                    .offset(x: f.x(207), y: f.y(478) - up)        // under the line of the hill, over the bench
-                NoteArrow(down: true).stroke(red, style: line).frame(width: 26 * f.k, height: 22 * f.k)
-                    .offset(x: f.x(176), y: f.y(510) - up).transition(.opacity).accessibilityHidden(true)
-            }
-            if beat >= 3 {
-                // between the road and the button
-                handwriting("la bandierina:\nil tuo obiettivo", 20 * f.k, tilt: 3).offset(x: f.x(188), y: f.y(664) - up)
-                NoteArrow(down: false).stroke(red, style: line).frame(width: 40 * f.k, height: 58 * f.k)
-                    .offset(x: f.x(316), y: f.y(622) - up).transition(.opacity).accessibilityHidden(true)
-            }
-        } else if screen == 4, beat >= 2 {
-            handwriting("poi te lo\nchiede l'iPhone", (f.short ? 16 : 17) * f.k, tilt: -4).offset(x: f.x(248), y: high)
-        }
-    }
-
-    private func handwriting(_ text: String, _ size: CGFloat, tilt: Double) -> some View {
-        Text(text).font(.custom("BradleyHandITCTT-Bold", fixedSize: size)).foregroundStyle(c.isNight ? c.selection : c.redText)
-            .shadow(color: c.isNight ? c.skyBottom : c.paperLight, radius: 3).shadow(color: c.isNight ? c.skyBottom : c.paperLight, radius: 3)
-            .fixedSize().rotationEffect(.degrees(tilt))
-            .accessibilityLabel(text.replacingOccurrences(of: "\n", with: " "))
-            .transition(.opacity)
-    }
-
-    private struct NoteArrow: Shape {
-        let down: Bool
-        func path(in r: CGRect) -> Path {
-            var p = Path()
-            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * r.width / (down ? 26 : 40), y: y * r.height / (down ? 22 : 58)) }
-            if down {
-                p.move(to: pt(26, 0)); p.addQuadCurve(to: pt(7, 22), control: pt(11, 3))
-                p.move(to: pt(0, 14)); p.addLine(to: pt(7, 22)); p.addLine(to: pt(15, 15))
-            } else {
-                p.move(to: pt(10, 56)); p.addCurve(to: pt(24, 4), control1: pt(22, 40), control2: pt(26, 22))
-                p.move(to: pt(15, 13)); p.addLine(to: pt(24, 4)); p.addLine(to: pt(33, 12))
-            }
-            return p
-        }
     }
 
     // MARK: buttons
 
-    @ViewBuilder private func bottom(_ f: Frame) -> some View {
+    private func bottom(_ l: Layout) -> some View {
         Group {
             switch screen {
-            case 0 where beat >= 4: RedButton("Conosciamoci", u: f.u) { next() }
-            case 2 where beat >= 2: RedButton("Avanti", u: f.u) { answerAddress() }.disabled(address == nil)
-            case 3 where beat >= 1: RedButton("Ho capito", u: f.u) { next() }
-            case 4 where beat >= 1: RedButton("Va bene", u: f.u) { askHealth() }
-            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))", u: f.u) { store.goal = goal; scene.cheer(); next() }
+            case 0 where beat >= 3: RedButton("Conosciamoci", u: l.u) { next() }
+            case 2 where beat >= 1: RedButton("Avanti", u: l.u) { answerAddress() }.disabled(address == nil)
+            case 3 where beat >= 1: RedButton("Ho capito", u: l.u) { next() }
+            case 4 where beat >= 1: RedButton("Va bene", u: l.u) { askHealth() }
+            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))", u: l.u) { store.goal = goal; next() }
             case 6 where beat >= 1:
-                VStack(spacing: 4) {
-                    RedButton("Sì, avvisami", u: f.u) { answerReminder(true) }
-                    Button("No, grazie") { answerReminder(false) }
-                        .slo(16, .heavy).foregroundStyle(c.isNight ? c.ink : c.muted).buttonStyle(.plain)
-                        .frame(minHeight: 32).contentShape(Rectangle())
+                VStack(spacing: 8 * l.u) {
+                    RedButton("Sì, avvisami", u: l.u) { answerReminder(true) }
+                    RedButton("No, grazie", height: 42, u: l.u, secondary: true) { answerReminder(false) }
                 }
-            case 7 where beat >= 1: RedButton("Andiamo!", u: f.u) { finish() }
+            case 7 where beat >= 1: RedButton("Andiamo!", u: l.u) { finish() }
             default: EmptyView()
             }
         }
         .allowsHitTesting(!busy)          // not disabled: the plate would turn grey under the finger
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in if $0 > 0 { buttons[screen] = $0 } }
-        .padding(.horizontal, 24 * f.u)
-        .frame(height: f.size.height - f.foot, alignment: .bottom)
+        .padding(.horizontal, 24 * l.u)
+        .offset(y: l.button)
         .transition(.opacity)
     }
 
     // MARK: story
 
-    /// When the pieces of each screen come in, in seconds.
-    private static let entries: [Int: [Double]] = [
-        0: [0.1, 2.35, 4.55, 5.7], 1: [0.3], 2: [0.15, 0.35], 3: [0.5, 4.4, 5.3], 4: [0.2, 2.1], 5: [0.15], 6: [0.15, 0.9], 7: [0.6],
-    ]
+    /// When the pieces of each screen come in, in seconds. After a cut the first are already there.
+    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2, 2.7], 4: [0.15], 5: [0.15]]
 
-    private func play() {
+    private func play(cut: Bool = false) {
         beats?.cancel()
-        beat = 0
-        let times = Self.entries[screen] ?? [0.2]
-        if screen == 6, !still { withAnimation(.easeInOut(duration: 3.2).delay(0.5)) { dusk = 1 } } else { dusk = screen >= 6 ? 1 : 0 }
-        following = !still
+        let times = Self.entries[screen] ?? [0]
+        if !cut { beat = 0 }
+        if !present { appears = 0.3; present = true }
+        if screen == 3 { remote.stroll(to: place, for: Self.stroll) }
+        if screen == 7 { remote.gesture(.waves) }
         beats = Task {
+            if cut { speak(); reading = true }
             var last = 0.0
-            for (i, t) in times.enumerated() {
-                let wait = still ? 0.1 : t - last
+            for (i, t) in times.enumerated() where !cut || i > 0 {
+                // the announcements are to be read, also without movement
+                let wait = still && screen != 0 ? 0.1 : t - last
                 last = t
-                try? await Task.sleep(for: .seconds(max(0.05, wait)))
+                try? await Task.sleep(for: .seconds(max(0.02, wait)))
                 if Task.isCancelled { return }
                 withAnimation(.easeOut(duration: 0.3)) { beat = i + 1 }
-                if i == 0 { reading = true }
+                if screen == 0 {
+                    speak()
+                    if i == 2 { remote.gesture(.waves) }
+                    if i != 1 { reading = true }
+                } else if i == 0 { speak(); reading = true }
             }
-            // her animation over, the bubble stops following
-            let end = (FaceTrack.of(screen, existing: path != .new)?.duration ?? 0) + 0.3
-            while scene.elapsed < end, !Task.isCancelled { try? await Task.sleep(for: .seconds(min(1, max(0.05, end - scene.elapsed)))) }
-            if !Task.isCancelled { following = false }
+            guard screen == 6, !c.isNight else { return }
+            try? await Task.sleep(for: .seconds(still ? 0.1 : 0.4))
+            if !Task.isCancelled { dusk = true }
         }
     }
 
-    /// Loads the scene and starts it once it has drawn, with the app on screen.
+    /// Her mouth moves for as long as one reads.
+    private func speak() {
+        talking?.cancel()
+        talking = Task {
+            try? await Task.sleep(for: .seconds(0.2))
+            if !Task.isCancelled { remote.talk(true) }
+            try? await Task.sleep(for: .seconds(2.6))
+            if !Task.isCancelled { remote.talk(false) }
+        }
+    }
+
+    // MARK: entrance
+
+    /// Loads the close-up and starts it, with the app on screen; without an entrance the story starts at once.
     private func open() {
         opening?.cancel()
-        patience?.cancel()
-        let patience = Task { await losePatience() }
-        self.patience = patience
         opening = Task {
-            let enters = await scene.start(from: screen, entrance: entering)
-            patience.cancel()
-            guard !Task.isCancelled else { return }
-            if entering, !enters {                      // she cannot come in: not a reason to show the path again and again
-                UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
-                entering = false
+            if entering {
+                scene.load(night: c.isNight)
+                // ten seconds on screen without an answer from the engine: the story starts without it
+                var waited = 0
+                while scene.state == .loading, waited < 200 {
+                    try? await Task.sleep(for: .milliseconds(50))
+                    if Task.isCancelled { return }
+                    if UIApplication.shared.applicationState == .active { waited += 1 }
+                }
             }
-            await scene.drawn()
-            // on a slow launch the scene is ready before the app is on screen: nobody would see her come in
-            while UIApplication.shared.applicationState != .active, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.05)) }
-            guard !Task.isCancelled else { return }
+            // on a slow launch all is ready before the app is on screen: nobody would see her come in
+            while !launched || UIApplication.shared.applicationState != .active {
+                try? await Task.sleep(for: .milliseconds(50))
+                if Task.isCancelled { return }
+            }
+            guard entering else { play(); return }
+            // she cannot come in: not a reason to try again and again
+            guard scene.state == .ready, !UIAccessibility.isVoiceOverRunning, !still else { endEntrance(); return }
             scene.go()
-            if entering { enter() } else { play() }
-            if UIAccessibility.isVoiceOverRunning { endEntrance() }
+            enter()
         }
     }
-
-    /// Ten seconds on screen without an answer from the engine: the story starts without the scene.
-    private func losePatience() async {
-        var waited = 0
-        while waited < 100 {
-            try? await Task.sleep(for: .milliseconds(100))
-            if Task.isCancelled { return }
-            if UIApplication.shared.applicationState == .active { waited += 1 }
-        }
-        guard scene.rive == nil, !scene.failed else { return }
-        opening?.cancel()
-        scene.giveUp()
-        if entering { UserDefaults.standard.set(true, forKey: Onboarding.enteredKey); entering = false }
-        scene.go()
-        play()
-    }
-
-    private func covered() {
-        guard entering, scene.rive != nil, !scene.waiting, scene.elapsed < IntroScene.head else { return }
-        beats?.cancel()
-        scene.hold(true)
-        frozen = true
-        scene.view?.isPaused = true                     // at once: the views may not be updated before the app stops
-        scene.closeUp?.isPaused = true
-    }
-
-    /// Left during the entrance: on return she is already in her place. Before it, she has yet to come in.
-    private func left() {
-        guard entering, !scene.failed else { return }
-        // also while it loads: iOS may refuse the graphics' work of an app in the background
-        if scene.rive == nil || frozen || scene.waiting { away = true } else { endEntrance() }
-    }
-
-    private func back() {
-        defer { frozen = false; away = false }
-        guard entering else { return }
-        if away { scene.reset(); open() }
-        else if frozen { scene.hold(false); enter() }
-    }
-
     /// Slo's entrance, once on this phone, for who installs and for who updates; not with Reduce Motion, not in the replay.
     private func enter() {
         beats?.cancel()
         beats = Task {
-            try? await Task.sleep(for: .seconds(IntroScene.swap - scene.elapsed))
+            // the Slo of the road is under the other, still, some frames before the exchange
+            try? await Task.sleep(for: .seconds(max(0, IntroScene.under - scene.elapsed)))
             if Task.isCancelled { return }
-            scene.dropCloseUp()
-            try? await Task.sleep(for: .seconds(IntroScene.entrance - scene.elapsed))
+            appears = 0
+            present = true
+            try? await Task.sleep(for: .seconds(max(0.05, IntroScene.swap - scene.elapsed)))
+            if Task.isCancelled { return }
+            UIView.animate(withDuration: 0.12) { scene.closeUp?.alpha = 0 }
+            try? await Task.sleep(for: .seconds(max(0.12, IntroScene.entrance - scene.elapsed)))
             if !Task.isCancelled { endEntrance(early: false) }
         }
     }
 
+    /// She has been seen, or whoever reads has skipped her: only now it is written.
     private func endEntrance(early: Bool = true) {
-        guard entering, scene.rive != nil, !scene.waiting else { return }           // while it loads a touch comes too early
+        guard entering else { return }
+        opening?.cancel()
         UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
-        if early { scene.endEntrance() } else { scene.entranceEnded() }
+        if early { appears = still ? 0.3 : 0.15; scene.fade(0.15) } else { scene.drop() }
+        frozen = false
+        away = false
+        present = true
         withAnimation(.easeOut(duration: 0.3)) { entering = false }
         play()
     }
+
+    /// Only covered: the entrance stops where it is, at any moment, and goes on from there.
+    private func covered() {
+        guard entering, scene.running else { return }
+        beats?.cancel()
+        scene.hold(true)
+        frozen = true
+    }
+
+    /// Left before its end: it has not been seen. The empty world is what iOS takes for the app switcher, and what is there on return.
+    private func left() {
+        guard entering else { return }
+        away = true
+        opening?.cancel()
+        beats?.cancel()
+        scene.closeUp?.isHidden = true
+        remote.hide()
+        present = false
+    }
+
+    private func back() {
+        guard entering else { return }
+        if away {
+            away = false
+            frozen = false
+            scene.drop()
+            open()
+        } else if frozen {
+            frozen = false
+            scene.hold(false)
+            enter()
+        }
+    }
+
+    // MARK: from a screen to the next
 
     private func next() {
         guard !busy, let i = path.screens.firstIndex(of: screen) else { return }
@@ -721,14 +673,29 @@ struct IntroView: View {
         go(to: path.screens[i + 1])
     }
 
+    /// In the same place the world slides to its new height; to another place, a new panel.
     private func go(to target: Int) {
         busy = true
         typing = false
-        Task {
-            beats?.cancel()
-            await scene.advance(to: target)
-            withAnimation(.easeInOut(duration: 0.3)) { screen = target; beat = 0 }
+        beats?.cancel()
+        guard (Self.places[target] ?? 0) != place else {
+            withAnimation(.easeInOut(duration: still ? 0.3 : 0.4)) { screen = target; beat = 0 }
             play()
+            // the touches of the old screen are over
+            Task { try? await Task.sleep(for: .seconds(0.4)); busy = false }
+            return
+        }
+        Task {
+            let cut = PanelCut()
+            var now = Transaction()
+            now.disablesAnimations = true
+            withTransaction(now) { screen = target; beat = 1; dusk = false }
+            // SwiftUI tells the world of the new screen, then everything is where it goes, with its measures
+            try? await Task.sleep(for: .milliseconds(50))
+            remote.stand(at: target == 3 && !still ? remote.before(place, Self.stroll) : place)
+            try? await Task.sleep(for: .milliseconds(70))
+            play(cut: true)
+            await cut?.run(still: still)
             busy = false
         }
     }
@@ -738,15 +705,14 @@ struct IntroView: View {
         guard !busy, Date().timeIntervalSince(skipped) > 0.6 else { return }
         skipped = Date()
         if entering { endEntrance(); return }        // the entrance only: the screen after it is still to be read
-        if screen == 1 { typing = false }
         next()
     }
 
     private func answerName() {
-        guard screen == 1 else { return }
+        guard screen == 1, !busy else { return }
         let clean = SloVoice.cleanName(name)
         store.userName = clean
-        if clean != nil { scene.nod() }
+        if clean != nil { remote.gesture(.nods) }
         next()
     }
 
@@ -765,7 +731,6 @@ struct IntroView: View {
             average = found
             goal = found.map(suggested) ?? 7_000
             if store.hasGoal { restoredGoal() }
-            scene.set(noData: found == nil)
             busy = false
             next()
         }
@@ -783,25 +748,33 @@ struct IntroView: View {
         Task {
             UserDefaults.standard.set(!yes, forKey: Onboarding.declinedKey)
             if store.reminderMinutes != minutes { store.reminderMinutes = minutes }
-            if yes { await store.requestReminderPermission(); scene.cheer() } else { await store.declineNotifications() }
+            if yes { await store.requestReminderPermission() } else { await store.declineNotifications() }
             if store.reminderEnabled != yes { store.reminderEnabled = yes }
             busy = false
             next()
         }
     }
 
+    /// Everything goes but her: she runs off, and the next panel is the Home.
     private func finish() {
         guard !busy else { return }
         busy = true
         beats?.cancel()
-        withAnimation(.easeOut(duration: 0.25)) { gone = true }
+        talking?.cancel()
+        remote.talk(false)
+        withAnimation(.easeOut(duration: 0.2)) { gone = true }
         Task {
-            await scene.leave()
+            if !still, phase == .active {
+                try? await Task.sleep(for: .seconds(0.15))
+                remote.runOff(in: 1.1)
+                try? await Task.sleep(for: .seconds(1.1))
+            }
             onFinish()
         }
     }
 
     private var goalInForce: Int { path == .new && screen < 5 ? 10_000 : store.goal }
+    private var firstStop: Int { Road(goal: goalInForce).stops.first?.steps ?? 2_500 }
     /// A little more than now, to the next 500.
     private func suggested(_ average: Int) -> Int { max(2_000, Int((Double(average) * 1.1 / 500).rounded(.up)) * 500) }
     private func number(_ n: Int) -> String { ItalianFormat.integer(n) }

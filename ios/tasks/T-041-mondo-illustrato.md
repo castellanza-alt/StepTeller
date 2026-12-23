@@ -86,9 +86,25 @@ stile per tutta l'app e pulsante a targa al posto del guscio. Ora la specifica, 
   Schizzi con semi 57 e 58 al posto di 21 e 24: il generatore dell'app dà altre forme, questi somigliano di più al fermo. Su SE lo schizzo in alto a
   destra può toccare di qualche punto la scheda sopra, nel primo avvio: da guardare.
 - **Festa** con un orologio solo (`PartyShow`); mondo, raggi, carta e passi di Slo in `RoadWorld`; scritte in `PartyView`; coda in `RootView`.
-- **Ordine delle feste:** quello consigliato dal Designer (usato, regalo, camminata, bandierina, guadagnato oggi). **Da confermare dal Director.** Una carta che
+- **Ordine delle feste:** quello consigliato dal Designer (usato, regalo, camminata, bandierina, guadagnato oggi). **Confermato dal Director il 23/12.** Una carta che
   arriva a camminata iniziata aspetta che Slo si fermi.
 - **Se la lettura dei Jolly non è finita all'arrivo**, il grido aspetta fino a 3 secondi: così non si vede due volte.
 - **Scelte mie, da giudicare a schermo:** tornando dall'asta Slo si gira, cammina circa 2 secondi e si rigira; dopo la bandierina, il Jolly la trova ancora
   vicino all'asta (su SE e col testo grande passa in dissolvenza).
 **Da provare:** tempi, vibrazioni, nitidezza del paesaggio ingrandito su Pro Max, SE, testo grande, Riduci movimento, VoiceOver, uscita a metà festa, 15° giorno, regalo.
+
+### Developer, 23/12/2026: M4, pezzi 3–6 (ramo task/T-041-m4b, da task/T-041-m4)
+**Non ancora visti nell'app: il simulatore era del QA.** Storico (SE, 393, Pro Max, giorno e notte), Impostazioni e widget disegnati fuori dall'app col codice
+vero e confrontati coi fermi; il primo avvio no, è solo compilato. 180 test, Debug e Release riuscite, revisione indipendente.
+- **Primo avvio:** sul mondo della Home (`RoadWorldView`), cambio di vignetta a taglio (`PanelCut`). Uscita prima della fine dell'entrata: riparte da capo; schermo
+  solo coperto: riprende. Tolta la nota «poi te lo chiede l'iPhone». Via `primo-avvio.riv`, `FaceTrack` e i due mondi dipinti.
+- **Storico:** `DaysLayout` mette un numero intero di giorni nello schermo, almeno 48 punti l'uno: su SE il più vecchio (28 punti dal bordo) si vede intero, e quello
+  prima sfuma invece di mostrare la punta della bandierina. Il disegno è uguale al fermo nelle tre larghezze.
+- **Impostazioni:** testata, carte, segni e interruttori nuovi; testi e comportamento invariati.
+- **Widget:** colori, versione semplice e schermata di blocco. L'estensione apre **un fondale alla volta**, già ridotto alla misura del widget.
+  **Peso: 30 fondali, 2.277.574 byte (2,3 MB), da 37 a 122 KB l'uno**; niente piani della Home. Tolti 2,4 MB di disegni della prima versione. Estensione
+  in Release: 4,8 MB. La memoria usata su un iPhone vero non è misurata.
+- **Luce dei widget:** segue il tema scelto nell'app; la linea del tempo ha già il prossimo cambio di luce e la mezzanotte (0 passi).
+- **Scelta mia:** se chi usa il telefono nasconde i dati a schermo bloccato, il widget mostra «—» e la strada vuota.
+**Da provare a schermo:** primo avvio per intero, entrata interrotta, scatto dei giorni e fumetto dello Storico, colore dell'orologio, tastiera e ora in
+Impostazioni, widget colorati, trasparenti e in StandBy, SE, Pro Max, testo grande, Riduci movimento, VoiceOver.

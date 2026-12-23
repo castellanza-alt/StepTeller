@@ -16,45 +16,6 @@ final class DayStrip: UIView {
     /// What of the 393 × 852 drawing this view covers.
     static let area = CGRect(x: 0, y: 690, width: 393, height: 130)
 
-    /// The road's line, by length: 0 the house, 1 the flag.
-    static let line: [CGPoint] = {
-        let p = [(28, 784), (68, 792), (112, 782), (154, 770), (198, 780), (240, 794), (282, 786), (320, 766), (358, 758)].map { CGPoint(x: $0.0, y: $0.1) }
-        let gaps = zip(p, p.dropFirst()).map { hypot($1.x - $0.x, $1.y - $0.y) }
-        func slope(_ i: Int, _ v: (CGPoint) -> CGFloat) -> CGFloat {
-            if i == 0 { return (v(p[1]) - v(p[0])) / gaps[0] }
-            if i == p.count - 1 { return (v(p[i]) - v(p[i - 1])) / gaps[i - 1] }
-            let a = gaps[i - 1], b = gaps[i]
-            return ((v(p[i]) - v(p[i - 1])) / a * b + (v(p[i + 1]) - v(p[i])) / b * a) / (a + b)
-        }
-        var fine: [CGPoint] = []
-        for i in 0..<p.count - 1 { for step in 0..<60 {
-            let s = CGFloat(step) / 60, h = gaps[i]
-            func f(_ v: (CGPoint) -> CGFloat) -> CGFloat {
-                (2 * s * s * s - 3 * s * s + 1) * v(p[i]) + (s * s * s - 2 * s * s + s) * h * slope(i, v)
-                    + (3 * s * s - 2 * s * s * s) * v(p[i + 1]) + (s * s * s - s * s) * h * slope(i + 1, v)
-            }
-            fine.append(CGPoint(x: f(\.x), y: f(\.y)))
-        } }
-        fine.append(p[p.count - 1])
-        // the same points again, at equal distances
-        var at: [CGFloat] = [0]
-        for (a, b) in zip(fine, fine.dropFirst()) { at.append(at.last! + hypot(b.x - a.x, b.y - a.y)) }
-        length = at.last!
-        var j = 0
-        return (0...240).map { i in
-            let want = length * CGFloat(i) / 240
-            while j < at.count - 2, at[j + 1] < want { j += 1 }
-            let t = min(1, max(0, (want - at[j]) / max(0.001, at[j + 1] - at[j])))
-            return CGPoint(x: fine[j].x + (fine[j + 1].x - fine[j].x) * t, y: fine[j].y + (fine[j + 1].y - fine[j].y) * t)
-        }
-    }()
-    private(set) static var length: CGFloat = 346
-
-    static func point(_ f: Double) -> CGPoint {
-        let x = min(1, max(0, f)) * Double(line.count - 1), i = min(line.count - 2, Int(x)), t = CGFloat(x) - CGFloat(i)
-        return CGPoint(x: line[i].x + (line[i + 1].x - line[i].x) * t, y: line[i].y + (line[i + 1].y - line[i].y) * t)
-    }
-
     private struct Stop { let fraction: Double; let picture, star: CALayer; let ring: CALayer?; let off, on: CGImage?; var taken: Bool }
     private var look: Look?
     private var stops: [Stop] = []
@@ -125,7 +86,7 @@ final class DayStrip: UIView {
     }
     private func ellipse(_ r: CGFloat) -> CGPath { CGPath(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r), transform: nil) }
 
-    private static let wide: CGFloat = 17, placeScale: CGFloat = 0.98, flagScale: CGFloat = 0.98 * 1.22
+    private static let wide = DayLine.wide, placeScale = DayLine.placeScale, flagScale = DayLine.flagScale
 
     private func build() {
         guard let look else { return }
@@ -134,7 +95,7 @@ final class DayStrip: UIView {
         defer { CATransaction.commit() }
         layer.sublayers?.forEach { $0.removeFromSuperlayer() }
         let path = CGMutablePath()
-        path.addLines(between: Self.line.map(spot))
+        path.addLines(between: DayLine.points.map(spot))
         func stroke(_ color: Color, _ width: CGFloat, down: CGFloat = 0, on l: CAShapeLayer = CAShapeLayer()) -> CAShapeLayer {
             l.path = path
             l.fillColor = nil
@@ -158,15 +119,12 @@ final class DayStrip: UIView {
 
         let foot = CGRect(x: -4, y: -4, width: 10, height: 8)
         let print = picture(foot) { cg in
-            let p = CGMutablePath()
-            p.addEllipse(in: CGRect(x: -2.5, y: -1.9, width: 5, height: 3.8))
-            for (x, y) in [(3.3, -1.7), (3.9, 0), (3.3, 1.7)] { p.addEllipse(in: CGRect(x: x - 0.95, y: y - 0.95, width: 1.9, height: 1.9)) }
-            cg.ink(p, Comic.white)
+            cg.footprint()
         }
         prints = []
         var side: CGFloat = 1
-        for at in stride(from: CGFloat(12), to: Self.length - 13, by: 8.5) {
-            let f = Double(at / Self.length), a = Self.point(f - 0.01), b = Self.point(f + 0.01), p = Self.point(f), turn = atan2(b.y - a.y, b.x - a.x)
+        for at in stride(from: CGFloat(12), to: DayLine.length - 13, by: 8.5) {
+            let f = Double(at / DayLine.length), a = DayLine.point(f - 0.01), b = DayLine.point(f + 0.01), p = DayLine.point(f), turn = atan2(b.y - a.y, b.x - a.x)
             let l = sprite(print, foot, at: CGPoint(x: p.x - sin(turn) * 3.4 * side, y: p.y + cos(turn) * 3.4 * side))
             l.setAffineTransform(CGAffineTransform(rotationAngle: turn))
             l.opacity = 0
@@ -180,7 +138,7 @@ final class DayStrip: UIView {
         let small = star(7.4), ring = picture(starBox) { [self] in $0.ink(ellipse(4.4), Comic.white, 2) }
 
         // the flag is always in colour: the goal is seen from the first step
-        let flagBox = CGRect(x: -4, y: -45, width: 34, height: 48), end = Self.point(1)
+        let flagBox = CGRect(x: -4, y: -45, width: 34, height: 48), end = DayLine.point(1)
         waves = look.still ? [] : (0..<24).compactMap { i in
             picture(flagBox, scale: Self.flagScale) { $0.flag(0, 0, height: 40, cloth: CGSize(width: 25, height: 17), phase: CGFloat(i) / 24 * 2 * .pi) }
         }
@@ -197,7 +155,7 @@ final class DayStrip: UIView {
         stops = []
         let box = CGRect(x: -22, y: -46, width: 44, height: 48)
         for (n, f) in [(2, 0.5), (1, 0.25), (0, 0.0), (3, 0.75)] {          // from the farthest to the nearest
-            let p = Self.point(f)
+            let p = DayLine.point(f)
             func image(_ off: Bool) -> CGImage? { picture(box, scale: Self.placeScale) { cg in cg.placed(-20, -39) { cg.place(n, off: off) } } }
             let off = image(true), on = image(false)
             let house = sprite(off, box, at: CGPoint(x: p.x, y: p.y - Self.wide / 2 + 1), scale: Self.placeScale)
@@ -233,7 +191,7 @@ final class DayStrip: UIView {
         red.isHidden = !started
         red.strokeEnd = value
         for (l, at) in prints {
-            let on: Float = at < CGFloat(value) * Self.length - 13 ? 1 : 0
+            let on: Float = at < CGFloat(value) * DayLine.length - 13 ? 1 : 0
             guard l.opacity != on else { continue }
             l.opacity = on
             if pops, on == 1 { l.add(change("opacity", [0, 1], 0.12), forKey: "in") }
@@ -278,7 +236,7 @@ final class DayStrip: UIView {
             } else { flag.removeAnimation(forKey: "wave") }
         }
         // she stands on the house at first, and beside the flag's pole at the end
-        var p = Self.point(min(value, 0.925))
+        var p = DayLine.point(min(value, 0.925))
         if !started { p.x += 4 }
         p.y -= bob
         head.position = spot(p)

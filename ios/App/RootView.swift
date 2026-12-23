@@ -1,5 +1,6 @@
 import StepTellerCore
 import SwiftUI
+import WidgetKit
 
 enum AppPage { case history, settings }
 
@@ -9,6 +10,7 @@ struct RootView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(ThemeMode.storageKey) private var themeModeRaw = ThemeMode.system.rawValue
     @State private var page: AppPage?
     /// Day (yyyy-MM-dd) of the last «Goal reached» celebration: one per day.
@@ -33,6 +35,8 @@ struct RootView: View {
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
+    /// History or Settings have scrolled: the clock is on their own ground.
+    @State private var clockOnPage = false
     /// The launch screen's blue, until the first frame is drawn: then it fades.
     @State private var launching = true
     /// The blue is gone: Slo may go.
@@ -65,7 +69,7 @@ struct RootView: View {
         skipIntro = skip
         debugPath = path
         debugScreen = screen
-        if introPath != nil { IntroScene.prepare(entrance: path != .replay && (screen ?? 0) <= 1 && Onboarding.entranceDue) }
+        if introPath != nil { if path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue { IntroScene.prepare() } }
     }
 
     private var introPath: Onboarding.Path? {
@@ -83,11 +87,11 @@ struct RootView: View {
     var body: some View {
         TimelineView(.everyMinute) { _ in
             let light = Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark)
-            let palette = SloPalette.of(light)
+            let palette = SloPalette.of(light, strong: contrast == .increased)
             ZStack {
                 palette.sky.ignoresSafeArea()
                 if let introPath {
-                    IntroView(path: introPath, startAt: debugScreen) { introDone() }.transition(.opacity).zIndex(4)
+                    IntroView(path: introPath, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
                     HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
@@ -114,9 +118,15 @@ struct RootView: View {
                 if launching { Color(.launchBackground).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true).transition(.opacity).zIndex(9) }
             }
             .environment(\.slo, palette)
-            .animation(.easeInOut(duration: 0.8), value: light)
-            // the Home has a dark shade behind the clock in every light: white signs
-            .preferredColorScheme(page == nil && introPath == nil ? .dark : palette.colorScheme)
+            .animation(.easeInOut(duration: page == nil ? 0.8 : 0.3), value: light)
+            .onPreferenceChange(ClockOnPage.self) { clockOnPage = $0 }
+            // a dark shade is behind the clock over every landscape: white signs
+            .preferredColorScheme(page != nil && clockOnPage ? palette.colorScheme : .dark)
+        }
+        .onChange(of: themeModeRaw, initial: true) { _, _ in
+            guard SharedStore.theme != themeMode else { return }
+            SharedStore.theme = themeMode
+            WidgetCenter.shared.reloadAllTimelines()
         }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
@@ -188,20 +198,25 @@ struct RootView: View {
         withAnimation(.easeInOut(duration: 0.3)) { replaying = true }
     }
 
+    /// Slo has run off the road of the introduction: the next panel is the Home, with her in her place.
     private func introDone() {
         guard !leavingIntro else { return }
         leavingIntro = true
+        let cut = PanelCut()
+        var now = Transaction()
+        now.disablesAnimations = true
+        withTransaction(now) {
+            onboardingDone = true
+            sloMet = true
+            replaying = false
+            meetingAgain = false
+        }
+        // also when she could not come in: the introduction is not shown again for this
+        UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
         Task {
-            // time to draw the first frame of the road: the two scenes blend, no empty sky in between
+            // time to draw the Home behind the picture
             try? await Task.sleep(for: .seconds(0.25))
-            withAnimation(.easeInOut(duration: 0.45)) {
-                onboardingDone = true
-                sloMet = true
-                replaying = false
-                meetingAgain = false
-            }
-            // also when she could not come in: the introduction is not shown again for this
-            UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
+            await cut?.run(still: still)
             activeSince = Date()
             leavingIntro = false
             OldVoice.retireIcon()

@@ -1,7 +1,18 @@
 # T-041 M4 · Il mondo illustrato nel resto dell'app (Designer, 23/12/2026)
 
-**Approvati da William il 23/12 (D-065).** Specifica a pezzi: **1** `M4-1-pulsante.md` e **2** `M4-2-feste.md` pronti; Storico, Impostazioni,
-primo avvio e widget seguono. Dove i pezzi e questo foglio non vanno d'accordo, valgono i pezzi.
+**Approvati da William il 23/12 (D-065).** Specifica in sei pezzi, tutti pronti, nell'ordine in cui conviene costruirli:
+
+| | Specifica | Immagini definitive (`t041/m4/consegna/`) |
+| --- | --- | --- |
+| 1 | `M4-1-pulsante.md` | nessuna |
+| 2 | `M4-2-feste.md` | nessuna |
+| 3 | `M4-3-storico.md` | `pagine/storico-*` |
+| 4 | `M4-4-impostazioni.md` | `pagine/impostazioni-*` |
+| 5 | `M4-5-primo-avvio.md` | nessuna |
+| 6 | `M4-6-widget.md` | `widget/`, 30 fondali |
+
+**Dove i pezzi e questo foglio non vanno d'accordo, valgono i pezzi.** Cambia rispetto ai fermi approvati: nel primo avvio Slo sta a x 158 e non 124, perché lì finisce l'entrata;
+nello Storico il giorno scelto ha la targhetta rossa; nel widget medio il fondale segue l'ultima tappa raggiunta.
 
 **I fermi.** 14 immagini su 393 × 852 in `/Volumes/SSD/Temp/NEAT/t041/m4/`; tutte insieme in `M4-tutto.png`.
 Solo immagini che avevamo già e disegno vettoriale: niente crediti, niente acquisti. Nessun testo nuovo, nessun nome di posto.
@@ -35,14 +46,11 @@ Nelle pagine da leggere la stessa forma, piccola, segna la voce scelta (Settiman
 **Contrasti misurati.** Bianco sul pulsante da 4,0 in alto a 5,5 in basso, più il bordo nero; voce scelta 5,8; note su crema 6,5; rosso su carta 5,7
 di giorno e 4,9 di notte; giorni sul prato 6,0 e 12,3 di notte; titoli di notte 12,5. Pulsante spento 3,3, voluto.
 
-## Da decidere
-1. Il pulsante nuovo al posto del guscio: William.
-2. **Widget:** oggi le immagini stanno solo nell'app. Bastano 30 fondali già ritagliati (due misure, cinque tratti, tre luci), circa 2,1 MB in WebP.
-3. **Widget piccolo:** la parola «passi» non si vede più, la dice VoiceOver.
+## Da decidere (Director)
+1. Pezzo 2: il Jolly guadagnato oggi, dopo la festa della bandierina che l'ha fatto vincere? Consigliato: sì.
+2. Pezzo 5: la nota a mano «poi te lo chiede l'iPhone» non ha più posto. Consigliato: toglierla, iOS lo chiede un attimo dopo.
 
-## Non fatto
-- Impostazioni di notte, sera nelle feste, altre sei schermate del primo avvio: derivano da queste.
-- SE, Pro Max, testo grande e altre lingue: con la specifica. Movimenti, schermata di blocco e widget colorati da iOS: non disegnati.
-- I dati sono di esempio.
+## Non provato
+Niente nell'app, in nessuno dei sei pezzi. Altre lingue: misurato solo il tedesco delle feste. I dati dei fermi sono di esempio.
 
-Sorgenti: `m4.py` (pulsante, festa, Jolly), `m4_pagine.py` (Storico, Impostazioni, primo avvio, widget).
+Sorgenti: `m4.py` (forme, pulsante), `m4_feste.py`, `m4_pezzi.py` (Storico, Impostazioni), `m4_avvio.py`, `m4_widget.py`, `m4_widget_fermi.py`; `m4_pagine.py` ha i primi fermi approvati.

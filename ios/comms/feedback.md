@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **23/12/2026**, icona: due immagini (Slo di profilo che sale su una roccia; il muso enorme con l'occhio stretto): «Una cosa così» → T-043
 - **23/12/2026**, dopo il sì allo stile: «Ottimo. Poi mi fai delle proposte per l'icona?» → T-043
 - **23/12/2026**, fermi del resto dell'app (T-041 M4) in chat; alla domanda «va bene quello stile per tutta l'app col pulsante a targa rossa, o
   preferisci tenere il guscio?»: «Va bene». → D-065

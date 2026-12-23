@@ -19,8 +19,8 @@
   "coda_x": 160.7,
   "comandi": null,
   "posto_bottone": [
-   654.0,
-   750.0
+   736,
+   832
   ]
  },
  "iphone-1": {
@@ -99,8 +99,8 @@
   "coda_x": 98.7,
   "comandi": null,
   "posto_bottone": [
-   736.0,
-   832.0
+   736,
+   832
   ]
  },
  "iphone-4": {
@@ -204,8 +204,8 @@
   "coda_x": 133.7,
   "comandi": null,
   "posto_bottone": [
-   654.0,
-   750.0
+   736,
+   832
   ]
  },
  "se-0": {
@@ -228,8 +228,8 @@
   "coda_x": 156.3,
   "comandi": null,
   "posto_bottone": [
-   551.5,
-   627.5
+   583,
+   659
   ]
  },
  "se-1": {
@@ -308,8 +308,8 @@
   "coda_x": 97.1,
   "comandi": null,
   "posto_bottone": [
-   583.0,
-   659.0
+   583,
+   659
   ]
  },
  "se-4": {
@@ -413,8 +413,8 @@
   "coda_x": 130.5,
   "comandi": null,
   "posto_bottone": [
-   551.5,
-   627.5
+   583,
+   659
   ]
  },
  "promax-0": {
@@ -437,8 +437,8 @@
   "coda_x": 182.6,
   "comandi": null,
   "posto_bottone": [
-   732.6,
-   828.6
+   840,
+   936
   ]
  },
  "promax-1": {
@@ -517,8 +517,8 @@
   "coda_x": 113.0,
   "comandi": null,
   "posto_bottone": [
-   840.0,
-   936.0
+   840,
+   936
   ]
  },
  "promax-4": {
@@ -622,8 +622,8 @@
   "coda_x": 152.3,
   "comandi": null,
   "posto_bottone": [
-   732.6,
-   828.6
+   840,
+   936
   ]
  },
  "iphone-1-senza-tastiera": {

@@ -74,7 +74,7 @@ SF Rounded heavy. In ordine, si prende il primo che ci sta:
 3. solo se ancora non basta, le due righe si stringono fino a 0,8. Mai i puntini.
 
 - **Dieci lingue.** Le scritte nuove non sono ancora tradotte: ho misurato traduzioni mie, solo per la lunghezza. A 22 punti l'italiano più lungo, «Partiamo da 10.000», è 211.
-  Tedesco, francese, spagnolo, giapponese e coreano arrivano a 235-265: una riga a 18-20, su SE a 16-19. Solo il portoghese, «Vamos começar com 10.000» (305), va su due righe; su SE sta in una riga a 15.
+  Tedesco, francese, spagnolo, giapponese e coreano arrivano a 235-265: una riga a 18-20, su SE a 17-19. Solo il portoghese, «Vamos começar com 10.000» (305), va su due righe; su SE sta in una riga a 15.
   Per chi traduce: **meglio non oltre 20 lettere** (10 in giapponese, coreano e cinese).
 - **Testo grande.** La scritta segue «Testo più grande» (`title3`) fino a **xxxLarge**, sempre dentro il campo; il guscio non cresce, così le misure del § 3 restano vere.
   Oltre, tenendo premuto compare la scritta ingrandita di sistema (`accessibilityShowsLargeContentViewer`).
@@ -95,6 +95,51 @@ Pietra chiara con la scritta scura, invece della scritta chiara sul grigio: **co
 - **Grigio solo quando manca una risposta** (la 2, finché non si sceglie). Mentre l'app lavora (`busy`) il guscio non risponde ma **resta rosso**, se no lampeggia.
 - Contrasto da acceso: scritta crema su rosso 3,5 nel punto più chiaro, 4,3 al centro; sopra il 3 richiesto per scritte grandi e pesanti.
 
+### 2.5 Dove non c'è l'introduzione
+| Posto | Come sta | Misure |
+|---|---|---|
+| **Feste** («Evviva!», «Grazie, Slo!») | guscio **intero, con erba e ombra**: sotto Slo c'è già il prato | stessa cornice e stesso posto dell'introduzione: margini 24, fondo a **20 dal bordo dello schermo** (SE 8, o l'area di sicurezza se è di più), alto 96 (76). In `PartyView` l'altezza massima della scheda toglie 96 (76) al posto di 58. I piedi di Slo restano sopra il guscio, anche con il testo molto grande |
+| **Home, «Apri Impostazioni»** | **versione bassa, senza erba né ombra a terra**: dentro la carta il prato non c'è. Sotto ha il fondo nero degli altri bottoni | larga quanto la scheda dentro, alta **56**; il margine sotto della scheda scende da 18 a **14**, così la scheda resta alta uguale |
+
+**Versione bassa**, cornice **321 × 56**, stesse regole di § 2.1 (in `guscio.json` è `bassa`):
+
+- cupola `M13,43 C11,17 34,3 120,2 C270,2 310,14 308,43 Z`, contorno 2,5 · orlo `M8,42 C70,38 250,38.5 313,42 C318,43 317,52 307,52 C240,54 80,54 14,52 C4,52 3,43 8,42 Z`, contorno 2,4
+- righe `M40,-1 L52,22 L43,44` · `M52,22 L8,25` · `M281,-1 L269,22 L278,44` · `M269,22 L313,25`, spessore 1,9
+- ombre: sinistra `M0,46 L0,25 L52,22 L43,46 Z` nero 13%, destra `M321,46 L321,25 L269,22 L278,46 Z` nero 15% · luce (104, 8), raggi 52 × 5,5
+- tacche, 1,5: `M50,41 L48,52.5` · `M104,39.5 L103,53` · `M160,39.3 L160,53.3` · `M216,39.5 L217,53` · `M270,41 L272,52.5`
+- fondo nero: l'orlo stesso, `#141414`, 3 punti più giù, disegnato per primo; sparisce da premuto
+- scritta: campo x 56 – 265, y 6 – 38; una riga da **19** fino a **15**, poi due righe a **14**
+- terra `y = 53`; premuto: si allarga di 0,02 e si abbassa di 0,14 (al posto di 0,037 e 0,205). **Niente salita dal prato**: compare con la scheda.
+
+### 2.6 I piccoli
+**Freccia rossa accanto al nome: guscio visto dall'alto.** Resta tonda, 48 × 48, stesso posto. Cerchio con la sfumatura della cupola e contorno 2,6; dentro un esagono coricato (punte a sinistra e destra)
+di raggio **15,5** e sei righe dalle punte al bordo, `#141414` 1,8. La freccia di oggi, larga 16, sta tutta nell'esagono. Fondo nero 3,5; premuto scende di 3 come oggi, senza schiacciarsi.
+
+**Bottoni di carta: una scaglia**, cioè un esagono coricato con gli angoli morbidi. **Stesso ingombro di oggi**, quindi nessuna schermata si muove. **Si tocca tutto il quadrato**, non la sagoma: `contentShape(Rectangle())`.
+
+| Bottone | Cornice | Scaglia | Punta | Angolo | Contorno · fondo |
+|---|---|---|---|---|---|
+| `RoundButton` 44 (Storico, Impostazioni, Indietro) | 44 × 44 | 44 × 42, 1 punto più su | 10,5 | 6 | 2,5 · 2,5 |
+| `RoundButton` 48 (− e +) | 48 × 48 | 48 × 45, 1,5 più su | 11 | 6 | 2,5 · 3 |
+| `SmallButton` (Guarda avanti, 5.000, Fine…) | come oggi, alto 36, tocco 44 | tutta la cornice | 10 | 5 | 2 · 2,5 |
+
+- Scaglia larga L e alta A: vertici (0, A/2) · (punta, 0) · (L − punta, 0) · (L, A/2) · (L − punta, A) · (punta, A). A ogni vertice ci si ferma «angolo» punti prima e si curva fino ad «angolo» punti dopo, col vertice come punto di controllo.
+  Il contorno sta dentro la cornice.
+- Colori, disegni interni, margini della scritta (14) e tocco restano quelli di oggi. `SmallButton` ha oggi un'area di 44 in altezza: tenerla.
+- **Provate e scartate** le righe del guscio dentro i bottoni di carta: dietro le barrette e i cursori fanno confusione.
+- **Restano tondi:** targhette della serie e dei Jolly (non si toccano: ora la forma dice cosa si tocca e cosa no), interruttori, pallini delle scelte, tappe della barra, selettore dell'ora di sistema, «Salta» e «No, grazie».
+
+### 2.7 Il posto
+**Nessuna scheda e nessun comando si sposta:** le misure del § 3 contavano già 96 punti (76 su SE). Ho rifatto tutte le schermate col guscio vero.
+
+- Cornice del guscio = posto del bottone, bordo per bordo: **736–832** su iPhone, **583–659** su SE, **840–936** su Pro Max, in 0, 2, 3, 4, 5 e 7. Nella 6: **704–800**, **551–627**, **808–904**.
+  Nel codice di oggi il bottone alto 58 è centrato lì dentro: lo scarto `(slotHeight − 62) / 2` va tolto.
+- Su SE tra scheda e guscio restano 8 punti, nella 2, nella 5 e nella 6; e la cupola è curva, quindi agli angoli sembrano di più. Nella 6 «No, grazie» sta 5 punti sotto l'orlo.
+- Nella 3 su SE «la bandierina: il tuo obiettivo» finisce appena sopra la cupola, senza toccarla. È il punto più stretto.
+
+**Tavola unica:** `/Volumes/SSD/Temp/NEAT/t040/D3-guscio.png`. Sorgenti: `guscio.json`, `guscio.py`, `piccoli.py`, `foglio_guscio.py`; schermate da `fermi.py`.
+**Non provato:** dentro l'app e su un telefono vero. Le molle le ho disegnate a pose ferme, non in movimento.
+
 ## 3. Fumetto e comandi: `D1-b-iphone.png`, `D1-b-se.png`, fermi singoli in `fermi/`
 Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La scena sale di **S** quanto serve.
 
@@ -111,7 +156,7 @@ Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La
 
 | Schermata | S | cima della testa | fondo del fumetto | fumetto, altezza massima | coda (dal bordo del fumetto) | comandi | posto del bottone |
 |---|---|---|---|---|---|---|---|
-| 0 | 0 | 451 | 431 | 350 | 161 | – | 654–750 |
+| 0 | 0 | 451 | 431 | 350 | 161 | – | 736–832 |
 | 1, tastiera chiusa | 0 | 451 | 431 | 350 | 161 | 658–718 | – |
 | 1, tastiera aperta | 210 | 241 | 221 | 140 | 161 | 446–506 | – |
 | 2 | 108 | 343 | 323 | 242 | 161 | 548–724 | 736–832 |
@@ -119,13 +164,13 @@ Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La
 | 4 | 18 | 432 | 412 | 332 | 184 | 652–724 | 736–832 |
 | 5 | 92 | 358 | 338 | 258 | 184 | 578–724 | 736–832 |
 | 6 | 116 | 334 | 314 | 234 | 184 | 554–692 | 704–800 |
-| 7 | 0 | 451 | 431 | 350 | 134 | – | 654–750 |
+| 7 | 0 | 451 | 431 | 350 | 134 | – | 736–832 |
 
 **iPhone SE 375 × 667** (titolo 22, frase 14, margini del fumetto 11 e 15)
 
 | Schermata | S | cima della testa | fondo del fumetto | fumetto, altezza massima | coda (dal bordo del fumetto) | comandi | posto del bottone |
 |---|---|---|---|---|---|---|---|
-| 0 | 0 | 357 | 343 | 304 | 156 | – | 552–628 |
+| 0 | 0 | 357 | 343 | 304 | 156 | – | 583–659 |
 | 1, tastiera chiusa | 0 | 357 | 343 | 304 | 156 | 556–608 | – |
 | 1, tastiera aperta | 198 | 159 | 145 | 106 | 156 | 351–403 | – |
 | 2 | 130 | 227 | 213 | 174 | 156 | 419–575 | 583–659 |
@@ -133,13 +178,13 @@ Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La
 | 4 | 60 | 297 | 283 | 244 | 179 | 503–575 | 583–659 |
 | 5 | 126 | 231 | 217 | 178 | 179 | 437–575 | 583–659 |
 | 6 | 142 | 215 | 201 | 162 | 179 | 421–543 | 551–627 |
-| 7 | 0 | 357 | 343 | 304 | 130 | – | 552–628 |
+| 7 | 0 | 357 | 343 | 304 | 130 | – | 583–659 |
 
 **Pro Max 440 × 956**
 
 | Schermata | S | cima della testa | fondo del fumetto | fumetto, altezza massima | coda (dal bordo del fumetto) | comandi | posto del bottone |
 |---|---|---|---|---|---|---|---|
-| 0 | 0 | 506 | 486 | 397 | 183 | – | 733–829 |
+| 0 | 0 | 506 | 486 | 397 | 183 | – | 840–936 |
 | 1, tastiera chiusa | 0 | 506 | 486 | 397 | 183 | 737–797 | – |
 | 1, tastiera aperta | 195 | 311 | 291 | 202 | 183 | 540–600 | – |
 | 2 | 83 | 423 | 403 | 314 | 183 | 652–828 | 840–936 |
@@ -147,7 +192,7 @@ Una regola sola, **dal basso in su**: bottone, comandi, strada, Slo, fumetto. La
 | 4 | 0 | 506 | 486 | 396 | 209 | 756–828 | 840–936 |
 | 5 | 68 | 437 | 417 | 328 | 209 | 682–828 | 840–936 |
 | 6 | 92 | 413 | 393 | 304 | 209 | 658–796 | 808–904 |
-| 7 | 0 | 506 | 486 | 397 | 152 | – | 733–829 |
+| 7 | 0 | 506 | 486 | 397 | 152 | – | 840–936 |
 
 Tutti i numeri, con testa e bocca, sono in `T-040-primo-piano/misure.json`. Altezza dei comandi: nome 60 (SE 52), scelte 176 (156), Salute 72, obiettivo 146 (138),
 ora e notifica 138 (122). La tastiera è contata alta 336 su 393 × 852 e 260 su SE: usare quella vera.

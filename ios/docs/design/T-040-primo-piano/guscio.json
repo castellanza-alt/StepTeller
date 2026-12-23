@@ -24,4 +24,6 @@
   "spento": {"cupola": [[0, "#D9D0C3"], [1, "#C2B7A8"]],
   "orlo": ["#EDE6D8", "#D6CCBA"], "contorno": "#6B6257", "scaglie": "#A3988A", "tacche": "#A99E8E", "testo": "#4A4238"},
   "erba": {"giorno": {"filo": "#7DB04A", "ombra": "#3C4A1C", "ombra_alfa": 0.22},
-  "notte": {"filo": "#597553", "ombra": "#141A44", "ombra_alfa": 0.28}}}}
+  "notte": {"filo": "#597553", "ombra": "#141A44", "ombra_alfa": 0.28}}},
+"piccoli": {"44": {"alto": 42, "punta": 10.5, "angolo": 6, "fondo": 2.5, "giu": -1}, "48": {"alto": 45, "punta": 11, "angolo": 6, "fondo": 3, "giu": -1.5}, "36": {"alto": 36, "punta": 10, "angolo": 5, "fondo": 2.5},
+  "freccia": {"lato": 48, "esagono": 15.5}}}

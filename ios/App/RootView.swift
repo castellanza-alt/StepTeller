@@ -112,7 +112,8 @@ struct RootView: View {
             }
             .environment(\.slo, palette)
             .animation(.easeInOut(duration: 0.8), value: light)
-            .preferredColorScheme(palette.colorScheme)
+            // the Home has a dark shade behind the clock in every light: white signs
+            .preferredColorScheme(page == nil && introPath == nil ? .dark : palette.colorScheme)
         }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
@@ -246,7 +247,10 @@ extension RootView {
         // Slo first gets to the flag
         Task {
             try? await Task.sleep(for: .seconds(still ? 0.3 : 1.2))
+            let walks = remote.isWalking
             while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
+            // time for her shout
+            if walks { try? await Task.sleep(for: .seconds(1.2)) }
             goalPartyDay = Date()
             withAnimation(.easeOut(duration: 0.25)) {
                 goalParty = .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak)

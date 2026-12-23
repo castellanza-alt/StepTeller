@@ -75,6 +75,37 @@ struct SloPalette: Equatable {
         dashes: Color(hex: 0xC9B998), empty: Color(hex: 0xD3C5A9), road: Color(hex: 0x8D93A8), selection: Color(hex: 0xFFD9C8))
 }
 
+/// Colours of the comic interface (T-042): the same in the three lights, except the meadow under the road.
+enum Comic {
+    static let ink = SloPalette.inkColor, paper = Color(hex: 0xFFFEF9), white = Color(hex: 0xFFFFFF)
+    static let red = Color(hex: 0xE5231B), redLow = Color(hex: 0xC81B14), redBack = Color(hex: 0x8E100B)
+    static let yellow = Color(hex: 0xFFC629), paperBack = Color(hex: 0xD9D0BF), cream = Color(hex: 0xFFF3DA), pole = Color(hex: 0xF3D9A4)
+    static let goldTop = Color(hex: 0xFFDB57), goldLow = Color(hex: 0xFFB01F), goldDots = Color(hex: 0xF08A12)
+    static let orangeLeft = Color(hex: 0xFF8A3C), orangeRight = Color(hex: 0xFFB52E)
+    static let numberDots = Color(hex: 0xA9ACB8), bubbleDots = Color(hex: 0xD9D6CE)
+    /// No Jolly left.
+    static let grey = Color(hex: 0x8E8A93), greyCard = Color(hex: 0x6B6773), greyStar = Color(hex: 0xD9D5DE)
+    /// Places on the road: roof, wood, glass; then the same not reached yet.
+    static let roof = Color(hex: 0x59657C), wood = Color(hex: 0x8A5A34), glass = Color(hex: 0x7FC4F2)
+    static let offRed = Color(hex: 0xBFB9B4), offRoof = Color(hex: 0x8F9097), offCream = Color(hex: 0xE9E5DE), offWood = Color(hex: 0xA39C95), offGlass = Color(hex: 0xD5D9DE)
+    /// Outside the black edge at night, when black on the dark meadow is lost.
+    static let thread = Color(hex: 0xC9D1EA)
+    /// Behind the clock and the battery.
+    static let shade = Color(hex: 0x051233)
+
+    /// Over what is drawn by the app and stands in the painted world.
+    static let eveningTint = Color(hex: 0xE07A4A, opacity: 0.2), nightTint = Color(hex: 0x16255C, opacity: 0.5)
+
+    struct Meadow { let near, far, dots, road: Color }
+    static func meadow(_ light: SloLight) -> Meadow {
+        switch light {
+        case .day: Meadow(near: Color(hex: 0x7DBE66), far: Color(hex: 0x5FA355), dots: Color(hex: 0x3E7F42), road: Color(hex: 0xFFF3DA))
+        case .evening: Meadow(near: Color(hex: 0x9BA05C), far: Color(hex: 0x7A834E), dots: Color(hex: 0x535C3A), road: Color(hex: 0xFFE9C9))
+        case .night: Meadow(near: Color(hex: 0x2B4470), far: Color(hex: 0x20345C), dots: Color(hex: 0x15244A), road: Color(hex: 0xC9D1EA))
+        }
+    }
+}
+
 extension EnvironmentValues {
     @Entry var slo = SloPalette.day
 }

@@ -32,3 +32,11 @@ enum SloTexts {
     /// Slo's shout at the flag.
     static let shout = "Bandierina!"
 }
+
+/// The words of the comic Home (T-042), Italian only for now.
+public enum HomeTexts {
+    public static let jolly = "Jolly", back = "Torna da Slo", ahead = "Guarda avanti", done = "Obiettivo raggiunto!"
+    public static func word(_ steps: Int) -> String { steps == 1 ? "passo" : "passi" }
+    public static func goal(_ n: String) -> String { "su \(n)" }
+    public static func left(_ minutes: String) -> String { "\(minutes) min alla bandierina" }
+}

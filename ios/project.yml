@@ -31,6 +31,11 @@ targets:
           - Info.plist
           - StepTeller.entitlements
           - PrivacyInfo.xcprivacy
+          - Strada
+      # The Home's illustrated world (T-042), made by `scripts/strada.py`: only in the app, copied as a folder.
+      - path: App/Strada
+        type: folder
+        buildPhase: resources
       # Privacy manifest (App Store): no tracking, no data collected, UserDefaults and App Group.
       - path: App/PrivacyInfo.xcprivacy
         buildPhase: resources

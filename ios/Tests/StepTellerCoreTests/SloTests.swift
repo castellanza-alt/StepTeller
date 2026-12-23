@@ -10,9 +10,10 @@ final class SloTests: XCTestCase {
 
     func testStops() {
         XCTAssertEqual(Road(goal: 10_000).stops.map(\.steps), [2_500, 5_000, 7_500])
-        XCTAssertEqual(Road(goal: 4_000).stops.map(\.place), [.bench, .fountain, .bridge])
-        XCTAssertEqual(Road(goal: 3_999).stops.map(\.steps), [1_333, 2_666])
-        XCTAssertEqual(Road(goal: 3_500).stops.map(\.steps), [1_167, 2_334])
+        // always three, also with a short goal (D-064)
+        XCTAssertEqual(Road(goal: 3_999).stops.map(\.steps), [1_000, 2_000, 3_000])
+        XCTAssertEqual(Road(goal: 3_500).stops.map(\.steps), [875, 1_750, 2_625])
+        XCTAssertEqual(Road(goal: 3_500).stops.map(\.fraction), [0.25, 0.5, 0.75])
         XCTAssertTrue(Road(goal: 0).stops.isEmpty)
     }
 
@@ -22,11 +23,29 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(r.position(steps: 2_000), 0.25)
         XCTAssertEqual(r.position(steps: 20_000), 1)
         XCTAssertEqual(Road(goal: 0).position(steps: 0), 1)
-        XCTAssertEqual(r.next(steps: 2_000)?.place, .fountain)
+        XCTAssertEqual(r.next(steps: 2_000)?.index, 1)
         XCTAssertNil(r.next(steps: 6_000))
-        XCTAssertEqual(r.lastPlace(steps: 1_999), .house)
-        XCTAssertEqual(r.lastPlace(steps: 6_500), .bridge)
-        XCTAssertEqual(r.lastPlace(steps: 8_000), .flag)
+    }
+
+    /// How much is done, in words: each limit belongs to the next stretch, and agrees with the stops.
+    func testWhereNow() {
+        let r = Road(goal: 10_000)
+        let words: [(Int, String)] = [(0, "Si parte"), (99, "Si parte"), (100, "Ancora all'inizio"), (1_499, "Ancora all'inizio"), (1_500, "Quasi a un quarto"),
+            (2_499, "Quasi a un quarto"), (2_500, "Un quarto è fatto"), (4_000, "Quasi a metà"), (5_000, "Metà è fatta"), (6_500, "Quasi a tre quarti"),
+            (7_500, "Tre quarti fatti"), (9_000, "Quasi finito"), (9_999, "Quasi finito"), (10_000, "Bandierina presa"), (30_000, "Bandierina presa")]
+        for (steps, text) in words { XCTAssertEqual(r.whereNow(steps: steps), text, "\(steps)") }
+        XCTAssertEqual(Road(goal: 0).whereNow(steps: 0), "Bandierina presa")
+        for goal in [1, 7, 3_333, 9_999] {
+            let done = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
+            for stop in Road(goal: goal).stops where goal > 100 {
+                XCTAssertEqual(Road(goal: goal).whereNow(steps: stop.steps), done[stop.index])
+                XCTAssertNotEqual(Road(goal: goal).whereNow(steps: stop.steps - 1), done[stop.index])
+            }
+        }
+        XCTAssertNil(r.whereEnded(steps: 1_499))
+        XCTAssertEqual([1_500, 2_500, 4_000, 5_000, 6_500, 7_500, 9_000].map { r.whereEnded(steps: $0) },
+                       ["quasi un quarto di strada", "più di un quarto di strada", "quasi metà strada", "più di metà strada", "quasi tre quarti di strada",
+                        "più di tre quarti di strada", "quasi alla bandierina"])
     }
 
     func testSituations() {
@@ -62,20 +81,26 @@ final class SloTests: XCTestCase {
         func line(_ d: SloDay, _ n: Int, name: String? = "Marta", _ a: Address = .feminine) -> String {
             SloVoice.lines(d, name: name, address: a)[n].replacingOccurrences(of: "*", with: "")
         }
-        XCTAssertEqual(line(day(0, at: 8), 0), "Buongiorno, Marta! La prima tappa è la panchina, a 2.500 passi.")
-        XCTAssertEqual(line(day(0, at: 8), 0, name: " "), "Buongiorno! La prima tappa è la panchina, a 2.500 passi.")
-        XCTAssertEqual(line(day(3_800, at: 11), 0), "La fontana: mancano 1.200 passi.")
-        XCTAssertEqual(line(day(6_000, at: 15), 1), "Si cammina bene, oggi. Ancora 1.500 passi e siamo al ponte.")
-        XCTAssertEqual(line(day(3_800, at: 11), 2), "Circa 12 minuti e arriviamo alla fontana.")
-        XCTAssertEqual(line(day(7_499, at: 15), 0), "Lo vedo! 1 passo e ci siamo.")
+        XCTAssertEqual(line(day(0, at: 8), 0), "Buongiorno, Marta! Siamo ancora all'inizio.")
+        XCTAssertEqual(line(day(0, at: 8), 0, name: " "), "Buongiorno! Siamo ancora all'inizio.")
+        XCTAssertEqual(line(day(3_800, at: 11), 0), "Ancora 1.200 passi e siamo a metà.")
+        XCTAssertEqual(line(day(6_000, at: 15), 1), "Si cammina bene, oggi. Circa 15 minuti e siamo a tre quarti.")
+        XCTAssertEqual(line(day(7_499, at: 15), 0), "Quasi a tre quarti: ancora 1 passo.")
+        XCTAssertEqual(line(day(2_100, at: 15), 1), "Ci siamo quasi: ancora 400 passi.")
+        XCTAssertEqual(line(day(8_000, at: 15), 0), "Ultimo tratto: 2.000 passi alla bandierina.")
+        XCTAssertEqual(line(day(8_000, at: 15), 1), "Laggiù c'è la bandierina. Circa 20 minuti.")
+        XCTAssertEqual(SloVoice.lines(day(9_000, at: 15), name: nil, address: .neutral), ["Quasi finito! Ancora *1.000* passi."])
+        XCTAssertEqual(line(day(1_500, at: 16), 0), "C'è ancora tempo. Con 10 minuti siamo a un quarto.")
+        XCTAssertEqual(line(day(1_500, at: 16), 1), "Due passi insieme? Ancora 1.000 e siamo a un quarto.")
         // after midnight the new day has begun: nothing about tomorrow
         XCTAssertEqual(SloVoice.lines(day(0, at: 0), name: nil, address: .neutral), ["Strada nuova, oggi. Quando vuoi, io ci sono."])
         XCTAssertEqual(SloVoice.lines(day(10_000, at: 5), name: nil, address: .neutral), ["Ci siamo! Da qui in poi è tutto regalo."])
         XCTAssertEqual(line(day(3_000, at: 23), 0), "Io dormo qui. Domani strada nuova.")
         XCTAssertEqual(line(day(3_000, at: 23), 1), "Buonanotte, Marta. A domani.")
         XCTAssertNil(SloVoice.refreshed("night.1", day(0, at: 1), name: nil, address: .neutral))
-        XCTAssertEqual(line(day(5_000, at: 15), 0), "La fontana! Siamo a metà strada.")
-        XCTAssertEqual(line(day(2_700, at: 15, goal: 3_900), 0), "La fontana! Due terzi: manca solo la bandierina.")
+        XCTAssertEqual(line(day(5_000, at: 15), 0), "Siamo a metà! Il più è partire.")
+        XCTAssertEqual(line(day(2_550, at: 15), 0), "Un quarto è fatto! Avanti così.")
+        XCTAssertEqual(line(day(2_950, at: 15, goal: 3_900), 0), "Tre quarti fatti! Manca l'ultimo tratto.")
         XCTAssertEqual(line(day(10_000, at: 15), 0), "Bandierina presa! Sei stata brava, Marta.")
         XCTAssertEqual(line(day(10_000, at: 15), 0, .masculine), "Bandierina presa! Sei stato bravo, Marta.")
         XCTAssertEqual(line(day(10_000, at: 15), 0, name: nil, .neutral), "Bandierina presa! Che giornata.")
@@ -97,7 +122,7 @@ final class SloTests: XCTestCase {
         var last: String?
         for d in 0..<40 {
             for hour in [6, 9, 13, 16, 19, 21, 23] {
-                for steps in [0, 90, 2_200, 2_550, 4_000, 7_600, 9_990, 10_000, 12_000] {
+                for steps in [0, 90, 2_200, 2_550, 4_000, 7_600, 8_400, 9_990, 10_000, 12_000] {
                     for name in [nil, "Marta"] {
                         let line = SloVoice.home(day(steps, at: hour), name: name, address: .neutral, day: d, avoiding: last)
                         if SloVoice.lines(day(steps, at: hour), name: nil, address: .neutral).count > 1 { XCTAssertNotEqual(line.id, last) }
@@ -118,9 +143,9 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(SloVoice.historyDay(name: "Oggi", steps: 7_200, goal: 10_500, status: .inProgress, isToday: true).plain,
                        "Oggi siamo a 7.200. La strada è ancora aperta.")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 8_120, goal: 10_000, status: .missed, isToday: false).plain,
-                       "Sabato: 8.120 passi, fino al ponte.")
+                       "Sabato: 8.120 passi, più di tre quarti di strada.")
         XCTAssertEqual(SloVoice.historyDay(name: "Sabato", steps: 900, goal: 10_000, status: .missed, isToday: false).plain,
-                       "Sabato: 900 passi, fino a casa.")
+                       "Sabato: 900 passi.")
         XCTAssertEqual(SloVoice.historyDay(name: "Lunedì", steps: nil, goal: 10_000, status: .saved, isToday: false).plain,
                        "Lunedì: ci ha pensato un Jolly.")
         XCTAssertEqual(SloVoice.historyDay(name: "Lunedì", steps: nil, goal: 10_000, status: nil, isToday: false).plain,

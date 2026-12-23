@@ -1,0 +1,34 @@
+import Foundation
+
+/// Italian words on how much of the road is done (T-042-testi.md, D-064): no names of places. All here, to change them at once.
+/// Red parts between asterisks; `{nome}`, `{n}` (steps), `{passi}` («passo», «passi»), `{min}`, `{minuti}`, `{dove}` are filled by `SloVoice`.
+enum SloTexts {
+    /// «a un quarto», for each stop.
+    static let stopWhere = ["a un quarto", "a metà", "a tre quarti"]
+    static let stopTaken = ["*Un quarto è fatto!* Avanti così.", "*Siamo a metà!* Il più è partire.", "*Tre quarti fatti!* Manca l'ultimo tratto."]
+
+    static let morning = ["Buongiorno, {nome}! Siamo ancora all'inizio.", newRoad, "Mi sono appena stiracchiata. Facciamo due passi?"]
+    static let towards = ["Ancora {n} {passi} e siamo {dove}.", "Si cammina bene, oggi. Circa {min} {minuti} e siamo {dove}."]
+    static let near = ["Quasi {dove}: ancora {n} {passi}.", "Ci siamo quasi: ancora {n} {passi}."]
+    static let lastStretch = ["Ultimo tratto: {n} {passi} alla bandierina.", "Laggiù c'è la bandierina. Circa {min} {minuti}."]
+    static let almostDone = ["Quasi finito! Ancora {n} {passi}."]
+    static let behind = ["C'è ancora tempo. Con {min} {minuti} siamo {dove}.", "Due passi insieme? Ancora {n} e siamo {dove}."]
+    static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono."
+
+    /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the flag
+    /// in the History (nil: only the steps).
+    static let stretches: [(below: Int, now: String, history: String?)] = [
+        (1, "Si parte", nil),
+        (15, "Ancora all'inizio", nil),
+        (25, "Quasi a un quarto", "quasi un quarto di strada"),
+        (40, "Un quarto è fatto", "più di un quarto di strada"),
+        (50, "Quasi a metà", "quasi metà strada"),
+        (65, "Metà è fatta", "più di metà strada"),
+        (75, "Quasi a tre quarti", "quasi tre quarti di strada"),
+        (90, "Tre quarti fatti", "più di tre quarti di strada"),
+        (100, "Quasi finito", "quasi alla bandierina"),
+    ]
+    static let flagTaken = "Bandierina presa"
+    /// Slo's shout at the flag.
+    static let shout = "Bandierina!"
+}

@@ -127,43 +127,30 @@ public enum SloVoice {
         return SloLine(id: "\(key).\(i)", marked: all[i])
     }
 
-    private static let newRoad = "Strada nuova, oggi. Quando vuoi, io ci sono.", gift = "Ci siamo! Da qui in poi è tutto regalo."
+    private static let gift = "Ci siamo! Da qui in poi è tutto regalo."
 
     static func lines(_ d: SloDay, name: String?, address: Address) -> [String] {
         let next = d.road.next(steps: d.steps)
-        let place = next?.place ?? .flag
         let toNext = (next?.steps ?? d.goal) - d.steps
         let left = max(0, d.goal - d.steps)
         let n = red(toNext), g = red(left)
         let min = d.minutes(for: toNext), minLeft = d.minutes(for: left)
         func t(_ s: String) -> String { named(s, name) }
+        /// The lines of `SloTexts` with the numbers of the next stop, or of the flag on the last stretch.
+        func fill(_ all: [String]) -> [String] {
+            let place = next.map { SloTexts.stopWhere[$0.index] } ?? ""
+            let values = ["{passi}": steps(toNext), "{minuti}": minutes(min), "{min}": red(min), "{n}": n, "{dove}": place]
+            return all.map { line in values.reduce(t(line)) { $0.replacingOccurrences(of: $1.key, with: $1.value) } }
+        }
         switch d.situation {
         case .noData:
             return ["Non riesco a vedere i tuoi passi."]
-        case .morning:
-            return [t("Buongiorno, {nome}! La prima tappa è \(place.italian), a \(n) \(steps(toNext))."),
-                    newRoad,
-                    "Mi sono appena stiracchiata. Andiamo a vedere \(place.italian)?"]
-        case .towards:
-            return ["\(place.italianCapitalized): \(missing(toNext)) \(n) \(steps(toNext)).",
-                    "Si cammina bene, oggi. Ancora \(n) \(steps(toNext)) e siamo \(place.italianTo).",
-                    "Circa \(red(min)) \(minutes(min)) e arriviamo \(place.italianTo)."]
-        case .near:
-            return ["La vedo! \(n) \(steps(toNext)) e ci siamo.", "Ci siamo quasi: ancora \(n) \(steps(toNext))."]
-                .map { place == .bridge ? $0.replacingOccurrences(of: "La vedo!", with: "Lo vedo!") : $0 }
-        case .stopTaken:
-            let stop = d.justTaken ?? d.road.stops[0]
-            let i = d.road.stops.firstIndex(of: stop) ?? 0
-            let what = d.road.stops.count == 2
-                ? ["Un terzo di strada è fatto.", "Due terzi: manca solo la bandierina."]
-                : ["Un quarto di strada è fatto.", "Siamo a metà strada.", "Manca solo la bandierina."]
-            return ["*\(stop.place.italianCapitalized)!* \(what[i])"]
-        case .lastStretch:
-            return ["Ultimo tratto: \(g) \(steps(left)) alla bandierina.",
-                    "Laggiù c'è la bandierina. Circa \(red(minLeft)) \(minutes(minLeft))."]
-        case .behind:
-            return ["C'è ancora tempo. Con \(red(min)) \(minutes(min)) arriviamo \(place.italianTo).",
-                    "Due passi insieme? \(place.italianCapitalized) è a \(n) \(steps(toNext))."]
+        case .morning: return fill(SloTexts.morning)
+        case .towards: return fill(SloTexts.towards)
+        case .near: return fill(SloTexts.near)
+        case .stopTaken: return [SloTexts.stopTaken[d.justTaken?.index ?? 0]]
+        case .lastStretch: return fill(d.road.has(90, steps: d.steps) ? SloTexts.almostDone : SloTexts.lastStretch)
+        case .behind: return fill(SloTexts.behind)
         case .eveningNear:
             let calm = "\(missing(left).capitalized) \(g) \(steps(left)): li facciamo con calma?"
             if d.minuteOfDay >= 20 * 60 { return [calm] }           // dinner is over
@@ -177,7 +164,7 @@ public enum SloVoice {
             return [here, "Io mi siedo un po'. Se ti va, facciamo ancora due passi."]
         case .night:
             // after midnight the new day has begun: nothing about tomorrow
-            if d.minuteOfDay < 12 * 60 { return [d.steps >= d.goal ? gift : newRoad] }
+            if d.minuteOfDay < 12 * 60 { return [d.steps >= d.goal ? gift : SloTexts.newRoad] }
             return ["Io dormo qui. Domani strada nuova.", t("Buonanotte, {nome}. A domani.")]
         case .done:
             let taken = switch address {
@@ -225,12 +212,15 @@ public enum SloVoice {
             case .reached: text = "\(day): \(red(n)) \(steps(n)). Bandierina presa!"
             case .saved: text = "\(day): \(red(n)) \(steps(n)). Ci ha pensato un Jolly."
             case .missed, .inProgress:
-                text = "\(day): \(red(n)) \(steps(n)), fino \(Road(goal: goal).lastPlace(steps: n).italianTo)."
+                text = "\(day): \(red(n)) \(steps(n))" + (Road(goal: goal).whereEnded(steps: n).map { ", \($0)." } ?? ".")
             }
         } else if status == .saved { text = "\(day): ci ha pensato un Jolly."      // the phone stayed home
         } else { text = "\(day): di quel giorno non so niente." }
         return SloLine(id: "history", marked: text)
     }
+
+    /// At the flag, in the pointed bubble.
+    public static let flagShout = SloTexts.shout
 
     /// Last screen of the first launch.
     public static func ready(name: String?, address: Address) -> String {

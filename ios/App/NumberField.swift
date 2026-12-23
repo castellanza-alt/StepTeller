@@ -18,6 +18,7 @@ struct NumberField: View {
 
     var body: some View {
         TextField("", text: $text, prompt: Text(placeholder).foregroundColor(c.muted))
+            .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
             .keyboardType(.numberPad)
             .multilineTextAlignment(alignment)
             .focused(isFocused)

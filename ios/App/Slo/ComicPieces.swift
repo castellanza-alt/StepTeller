@@ -109,7 +109,7 @@ extension CGContext {
         ink(.polygon([CGPoint(x: -5, y: left + 4), CGPoint(x: 398, y: right + 4), CGPoint(x: 398, y: bottom), CGPoint(x: -5, y: bottom)]), c.near)
         let hill = CGPath.drawing("M-5,756 Q48,727 100,734 Q145,739 190,746 Q262,755 325,722 Q362,709 398,716 V\(bottom) H-5 Z")
         ink(hill, c.far)
-        if halftone { dots(hill, c.dots, top: 716, height: 130, step: 6, strength: 0.3, more: 100) }
+        if halftone { dots(hill, c.dots, top: 716, height: 130, step: 6, strength: 0.3, more: max(100, bottom - 846)) }
         for (x, y) in [(250, 694), (285, 710), (18, 746), (374, 684), (226, 724)] as [(CGFloat, CGFloat)] {
             let grass = CGPath.drawing("M\(x),\(y) L\(x - 3),\(y - 7) M\(x + 2),\(y) V\(y - 9) M\(x + 4),\(y) L\(x + 8),\(y - 7)")
             ink(grass, nil, 1.8, c.dots.opacity(0.75))

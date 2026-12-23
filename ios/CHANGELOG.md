@@ -57,6 +57,11 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Widget nuovi (T-041 M4): il tratto di strada dell'ultima tappa, di giorno, di sera e di notte come l'app, con Slo e i passi grandi; versione
   semplice per icone colorate o trasparenti, StandBy e «Aumenta contrasto»; schermata di blocco con bandierina e tappe. A mezzanotte
   e al cambio di luce si aggiornano da soli. Trenta sfondi piccoli, 2,3 MB in tutto; via 2,4 MB di disegni della prima versione.
+- Dal collaudo e dalle prove a schermo (T-041 M4): la carta «Un Jolly per te!» dice i giorni di fila del giorno in cui il Jolly è arrivato, non
+  quelli di oggi; per chi aggiorna, «Salta» su «Conosciamoci» porta dritto alla Home; l'ultima schermata del primo avvio non dice più «La prima
+  tappa è a…» a chi ha già camminato; su iPhone SE e con il testo grande Slo si fa più piccola e il fumetto si legge intero (la misura era
+  sbagliata); lo Storico si apre su oggi; tastiera chiara di giorno; il prato ha i puntini fino in fondo. Widget: dopo mezzanotte resta a 0 anche
+  a telefono bloccato; a dati nascosti anche il paesaggio non dice più a che punto si è.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
 

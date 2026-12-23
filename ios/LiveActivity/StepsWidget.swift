@@ -92,7 +92,8 @@ struct StepsTimelineProvider: TimelineProvider {
             await WidgetReminder.update(freshSteps: s, now: now)     // tonight's notification follows the count
             await WidgetEvents.update(freshSteps: s, now: now)       // «goal reached» as soon as the count says so
         } else {
-            steps = SharedStore.cachedStepsToday(now: now)
+            // past midnight a locked phone (or a day without a step yet) says nothing: the road starts again from 0
+            steps = SharedStore.cachedStepsToday(now: now) ?? (SharedStore.isNewDay(now: now) ? 0 : nil)
         }
         let plan = steps.map {
             // same speed as the Home slider and the same calibrated cadence model as the app

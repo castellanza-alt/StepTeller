@@ -30,6 +30,7 @@ struct SettingsView: View {
             SectionTitle("Tu")
             row("Come ti chiami") {
                 TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.muted))
+                    .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
                     .slo(17, .bold).foregroundStyle(c.ink).tint(c.redText)
                     .multilineTextAlignment(type.isAccessibilitySize ? .leading : .trailing)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()

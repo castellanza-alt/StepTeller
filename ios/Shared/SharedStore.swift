@@ -150,6 +150,12 @@ enum SharedStore {
         defaults.set(calendar.startOfDay(for: now), forKey: Keys.lastStepsDay)
     }
 
+    /// A count of an earlier day: today has begun, and nobody has walked yet as far as one knows.
+    static func isNewDay(now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        guard let day = defaults.object(forKey: Keys.lastStepsDay) as? Date else { return false }
+        return day < calendar.startOfDay(for: now) && !calendar.isDate(day, inSameDayAs: now)
+    }
+
     /// The last count, only if it is today's.
     static func cachedStepsToday(now: Date = Date(), calendar: Calendar = .current) -> Int? {
         guard let day = defaults.object(forKey: Keys.lastStepsDay) as? Date,

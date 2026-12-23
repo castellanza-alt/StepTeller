@@ -39,6 +39,8 @@ struct IntroView: View {
     @State private var address: Address?
     @State private var goal = 7_000
     @State private var average: Int?
+    /// Steps of today, once Health may be read.
+    @State private var walked = 0
     @State private var minutes = 20 * 60 + 30
     @State private var busy = false
     @State private var loaded = false
@@ -116,6 +118,7 @@ struct IntroView: View {
             address = store.hasAddress ? store.address : nil
             minutes = store.reminderMinutes
             open()
+            if healthAsked { walked = await store.stepsSoFar() ?? 0 }
         }
         // iCloud may answer while the introduction is on screen
         .onChange(of: store.reminderMinutes) { _, now in minutes = now }
@@ -301,13 +304,14 @@ struct IntroView: View {
         let words = words(short: l.short)
         return ZStack(alignment: .bottomLeading) {
             if let words {
-                Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
-                    ViewThatFits(in: .vertical) { words; ScrollView { words } }
-                }
-                .background {
-                    // its whole height
-                    Bubble(tight: l.short) { words.fixedSize(horizontal: false, vertical: true) }.fixedSize(horizontal: false, vertical: true).hidden().accessibilityHidden(true)
+                // its whole height, whatever room there is
+                Color.clear.frame(height: 0).overlay(alignment: .bottom) {
+                    Bubble(tight: l.short) { words }.frame(width: max(1, l.size.width - 32)).fixedSize()
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in bubbles[screen] = max(bubbles[screen] ?? 0, $0) }
+                }
+                .hidden().accessibilityHidden(true).allowsHitTesting(false)
+                Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
+                    ViewThatFits(in: .vertical) { words.reading($reading); ScrollView { words.reading($reading) } }
                 }
                 .id("\(screen)-\(announcement)")
                 .transition(still ? .opacity : .asymmetric(insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .opacity), removal: .opacity))
@@ -318,7 +322,7 @@ struct IntroView: View {
         .offset(y: min(l.roof, l.bubble - 60))
     }
 
-    private func words(short: Bool) -> AnyView? {
+    private func words(short: Bool) -> BubbleWords? {
         switch screen {
         case 0:
             // the app speaks of itself, then she does
@@ -344,30 +348,12 @@ struct IntroView: View {
         case 6:
             return say("La sera ti dico\nquanto manca?", "Una notifica sola, all'ora che vuoi tu. Se hai già fatto, festeggiamo. Se no, ti dico quanto manca.", short)
         default:
-            return say(SloVoice.ready(name: name, address: address ?? .neutral), "La prima tappa è a \(number(firstStop)) passi. Io sono già sulla strada.", short)
+            return say(SloVoice.ready(name: name, address: address ?? .neutral), soFar, short)
         }
     }
 
-    private func say(_ title: String, _ sub: String?, _ short: Bool, foot: String? = nil) -> AnyView {
-        AnyView(VStack(alignment: .leading, spacing: 4) {
-            SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
-            if let sub {
-                // «*…*» in the small text is only bolder
-                sub.split(separator: "*", omittingEmptySubsequences: false).enumerated().reduce(Text("")) { text, part in
-                    text + (part.offset % 2 == 1 ? Text(String(part.element)).foregroundColor(c.ink).fontWeight(.heavy) : Text(String(part.element)))
-                }
-                .slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words)
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            if let foot {
-                DashedLine().padding(.top, 5)
-                Text(foot).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading))
+    private func say(_ title: String, _ sub: String?, _ short: Bool, foot: String? = nil) -> BubbleWords {
+        BubbleWords(title: title, sub: sub, foot: foot, short: short)
     }
 
     // MARK: controls
@@ -377,6 +363,7 @@ struct IntroView: View {
         case 1:
             HStack(spacing: 8) {
                 TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.ink.opacity(0.62)))
+                    .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
                     .slo(24, .heavy, relativeTo: .title2).foregroundStyle(c.ink).tint(c.redText)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($typing)
@@ -705,6 +692,8 @@ struct IntroView: View {
         guard !busy, Date().timeIntervalSince(skipped) > 0.6 else { return }
         skipped = Date()
         if entering { endEntrance(); return }        // the entrance only: the screen after it is still to be read
+        // who already uses NEAT may leave it all for later: name and gender are also in Settings (D-059)
+        if path == .existing, screen == 0 { finish(); return }
         next()
     }
 
@@ -731,6 +720,7 @@ struct IntroView: View {
             average = found
             goal = found.map(suggested) ?? 7_000
             if store.hasGoal { restoredGoal() }
+            walked = await store.stepsSoFar() ?? 0
             busy = false
             next()
         }
@@ -773,9 +763,56 @@ struct IntroView: View {
         }
     }
 
+    /// The last words before the road, true also for who has already walked today.
+    private var soFar: String {
+        switch Road(goal: store.goal).along(steps: walked) {
+        case .beforeFirst(let stop): "La prima tappa è a \(number(stop.steps)) passi. Io sono già sulla strada."
+        // waiting for William's words, one for each case: until then only what is always true
+        case .between, .lastStretch, .flag: "Io sono già sulla strada."
+        }
+    }
     private var goalInForce: Int { path == .new && screen < 5 ? 10_000 : store.goal }
     private var firstStop: Int { Road(goal: goalInForce).stops.first?.steps ?? 2_500 }
     /// A little more than now, to the next 500.
     private func suggested(_ average: Int) -> Int { max(2_000, Int((Double(average) * 1.1 / 500).rounded(.up)) * 500) }
     private func number(_ n: Int) -> String { ItalianFormat.integer(n) }
+}
+
+/// The words of a bubble. The focus of VoiceOver is only on the one that is read: on two at once the title would have no height.
+private struct BubbleWords: View {
+    let title: String, sub: String?, foot: String?, short: Bool
+    private var focus: AccessibilityFocusState<Bool>.Binding?
+    @Environment(\.slo) private var c
+
+    init(title: String, sub: String?, foot: String?, short: Bool) {
+        self.title = title; self.sub = sub; self.foot = foot; self.short = short
+    }
+    func reading(_ focus: AccessibilityFocusState<Bool>.Binding) -> BubbleWords {
+        var new = self
+        new.focus = focus
+        return new
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let focus { heading.accessibilityAddTraits(.isHeader).accessibilityFocused(focus) } else { heading }
+            if let sub {
+                // «*…*» in the small text is only bolder
+                sub.split(separator: "*", omittingEmptySubsequences: false).enumerated().reduce(Text("")) { text, part in
+                    text + (part.offset % 2 == 1 ? Text(String(part.element)).foregroundColor(c.ink).fontWeight(.heavy) : Text(String(part.element)))
+                }
+                .slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            if let foot {
+                DashedLine().padding(.top, 5)
+                Text(foot).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    private var heading: some View {
+        SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2).fixedSize(horizontal: false, vertical: true)
+    }
 }

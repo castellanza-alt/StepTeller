@@ -306,6 +306,7 @@ private struct DaysRoad: View {
             }
             .scrollTargetBehavior(DayByDay(step: l.step, rest: l.rest))
             .defaultScrollAnchor(.trailing)
+            .id(l.count)            // the days known may come after the page: from today again
             .frame(width: width, height: Self.tall)
             .offset(y: Self.top)
             if let day = days.first(where: { $0.date == chosen }) ?? days.last {
@@ -353,12 +354,12 @@ private struct DaysRoad: View {
                     .foregroundStyle(on || c.isNight ? Comic.white : c.ink).fixedSize()
                     .position(x: max(wide, 72) / 2, y: 349 - Self.top)          // the drawings are 72 wide
             }
-            .frame(width: wide, height: 130)
+            .frame(width: wide, height: 130, alignment: .top)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        // gone before its flag is cut by the edge
-        .visualEffect { view, geo in view.opacity(Double(min(1, max(0, (geo.frame(in: .scrollView).midX + 20) / 12)))) }
+        // gone before its flag is cut by the edge; not quite 0, or VoiceOver would lose the older days
+        .visualEffect { view, geo in view.opacity(Double(min(1, max(0.02, (geo.frame(in: .scrollView).midX + 20) / 12)))) }
         .offset(x: day.x - wide / 2)
         .accessibilityLabel(line(day).plain)
         .accessibilityAddTraits(on ? [.isSelected] : [])

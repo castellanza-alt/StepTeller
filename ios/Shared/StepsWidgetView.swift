@@ -51,13 +51,14 @@ struct WidgetWorld: View {
     let medium: Bool
     let light: SloLight
     @Environment(\.displayScale) private var scale
+    @Environment(\.redactionReasons) private var reasons
     @Environment(\.colorSchemeContrast) private var contrast
     var body: some View {
         if contrast == .increased { Comic.nightPage } else {
             GeometryReader { geo in
                 let f = WidgetFrame(size: geo.size, medium: medium)
                 ZStack(alignment: .topLeading) {
-                    if let image = WidgetArt.landscape(medium: medium, plan, light, height: geo.size.height, scale: scale) {
+                    if let image = WidgetArt.landscape(medium: medium, reasons.contains(.privacy) ? nil : plan, light, height: geo.size.height, scale: scale) {
                         Image(uiImage: image).resizable().scaledToFill().frame(width: geo.size.width, height: geo.size.height).clipped()
                     }
                     WidgetDrawing(f: f) { cg in cg.widgetMeadow(light, width: f.width, medium: medium) }
@@ -116,7 +117,7 @@ struct WidgetRoadView: View {
         .privacySensitive()
         .contentTransition(.opacity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(WidgetText.summary(data))
+        .accessibilityLabel(hidden ? "NEAT" : WidgetText.summary(data))
     }
 
     private func comic(_ f: WidgetFrame, _ hidden: Bool) -> some View {

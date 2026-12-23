@@ -315,6 +315,12 @@ final class StepsStore {
         }
     }
 
+    /// Today's steps for the introduction, before the app starts: only a number, nothing is announced nor saved.
+    func stepsSoFar() async -> Int? {
+        let known = lastUpdate == nil ? SharedStore.cachedStepsToday(now: Date(), calendar: controller.calendar) : steps
+        return [await controller.read(now: Date()), known].compactMap { $0 }.max()
+    }
+
     /// Rereads Health. Three separate steps: no state stays «taken» while waiting.
     func refresh() async {
         let now = Date()

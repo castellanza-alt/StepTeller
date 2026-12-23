@@ -32,14 +32,18 @@ Slo (ma la forma della testa di questo mi piace). Poi metteremo altri item sul p
 - Sopra la testa di Slo ci vuole posto per il fumetto (D-061): davanti a uno sfondo fitto deve leggersi bene.
 - Riduci movimento, testo grande, VoiceOver, SE e Pro Max come oggi. Dati, serie, Jolly e avvisi non cambiano.
 - Oggetti nuovi sul percorso e frasi durante la giornata: secondo momento, i testi li approva William. Qui si lascia il posto.
-- Nessuna spesa né crediti. Il video e le immagini di William restano sull'SSD.
+- Nessun acquisto (D-035). Canva sì, per le immagini del paesaggio (William, 23/12: «Usa ciò che vuoi: canva o higg»); Higgsfield
+  ha 0 crediti. Il video e le immagini di William restano sull'SSD.
 
 ## Consegne del Designer (`design/T-041-mondo`, da `design/T-040-primo-piano`), in `t041/`
 - **M1 Testa:** Slo di oggi e Slo con la testa nuova, affiancate: ferma, che cammina, che parla, occhi chiusi. Una proposta sola,
   più un fermo della Home. Consegnare subito.
 - **M2 Prova animata:** video a 60 fps, 12–15 s, sotto i 25 MB: Slo con la testa nuova cammina nel mondo a più piani, si ferma a
   una tappa e parla; poi sera e notte. Con barra, pannello e bottone.
-- **M3 Che cosa serve per farla davvero:** misure e piani delle immagini definitive, e il testo da dare a ChatGPT per averle.
+- **M3 Le immagini definitive, fatte da noi** (William: «No fai tu»): misure, piani separati, tratti che si attaccano senza
+  salto, giorno, sera e notte. Il testo usato per generarle va nella specifica.
+- **M4 Tutta l'app** (William: «Tutta la app»): dopo il suo sì alla prova della Home, lo stesso mondo nel primo avvio, Storico,
+  Impostazioni, feste e widget. Prima della prova non si comincia.
 
 ## Developer
 Dopo le tre correzioni di T-040: prova tecnica dietro un interruttore solo Debug, con la striscia di prova divisa in piani. Quanto

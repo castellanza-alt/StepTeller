@@ -29,6 +29,11 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-068 Slo cammina in piano verso destra, dal letto al traguardo (23/12/2026, William).** Sulle tre Home in stile stampa (T-044): «A ma fammi vedere i 9
+  mockup. ricordati comunque sempre che poi slow dovrà muoversi camminando verso destra dal letto al traguardo, quindi non facciamo grafiche strane in cui
+  lei va in salita piuttosto che va in 3 dimensioni, perché poi diventa un casino animarle e fare l'app.» Vale per ogni grafica futura: strada piatta, vista di
+  lato, mondo che scorre solo in orizzontale, Slo e paesaggio livelli separati. Scelta la composizione A; B, C e la pendenza che cresce coi passi sono chiuse. Lo
+  stile non è ancora scelto: prima i nove.
 - **D-067 «Obiettivo», mai «bandierina»; dal letto al traguardo, niente simboli in mezzo (23/12/2026, William).** «non usiamo bandierina, è Obiettivo.
   E anche i simboli intermdi non hanno senso (ponte, tram, ecc) Si parte dal letto e si arriva al traguardo o obiettivo. nel mezzo nessuna cosa così
   infantile.» Cambia D-064 (dove «bandierina» restava) e la strada in basso di D-063. **Letture del Director, ribaltabili:** vale per la strada piccola, il

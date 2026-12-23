@@ -70,3 +70,6 @@ In `/Volumes/SSD/Temp/NEAT/t044/`: una tavola sola con A, B, C e il confronto co
 Note brevi in `ios/docs/design/T-044-stampa/T-044-stampa.md` sul ramo `design/T-044-stampa`: versione consigliata e perché, che cosa si riusa, che cosa va rifatto, rischi.
 
 ## Esito
+
+23/12: A, B e C pronte e mandate a William. **Scelta la A, in piano (D-068).** I nove stili si fanno tutti sulla A, strada a 0 gradi; B, C e la pendenza sono chiuse. Dove questo
+compito parla di diagonali, tagli e profondità, vale D-068.

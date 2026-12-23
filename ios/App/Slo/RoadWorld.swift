@@ -43,7 +43,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var k: CGFloat { max(bounds.width, 1) / 393 }
     private var z: CGFloat { k * PaintedRoad.zoom }
     /// In a celebration Slo stands at the centre and the road moves under her; for the goal the flag stays beside her.
-    private var partyShift: CGFloat { !scene.party ? 0 : scene.partyAtFlag ? -40 : (screenX - 196.5) / PaintedRoad.zoom }
+    private var partyShift: CGFloat { !scene.party ? 0 : scene.partyAtFlag ? -7 : (screenX - 196.5) / PaintedRoad.zoom }
     private var road: CGFloat { painted?.map.road ?? 2107 }
     private var screenX: CGFloat { painted?.map.slo ?? 112 }
     /// The view ends where the world is painted: at home on one side, with Slo beside the flag on the other.

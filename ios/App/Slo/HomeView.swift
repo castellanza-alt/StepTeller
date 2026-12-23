@@ -51,10 +51,13 @@ struct HomeView: View {
     private var large: Bool { type.isAccessibilitySize }
     private var halftone: Bool { contrast != .increased && !large }
 
+    /// Where the card of the missing data ends: over the strip, or, with very large text, in its place (it has nothing to say).
+    private var cardFoot: CGFloat { large ? 820 : 724 }
+
     private func layout(_ geo: GeometryProxy) -> Layout {
         var l = Layout(size: CGSize(width: geo.size.width, height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom), safeTop: geo.safeAreaInsets.top)
         if party != nil { l.drop = large ? 55 : 0 }          // in a celebration with very large text the card is tall
-        else if store.lacksData { l.raised = 724 - cardHeight / l.u - 14 }
+        else if store.lacksData { l.raised = cardFoot - cardHeight / l.u - 14 }
         else if large { l.raised = 542 }
         return l
     }
@@ -78,7 +81,7 @@ struct HomeView: View {
             .ignoresSafeArea()
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .onAppear { if ready { opened() } }
+        .onAppear { startCount(); if ready { opened() } }
         .onChange(of: ready) { _, now in if now { opened() } else { leave() } }
         .onChange(of: store.roadPosition) { _, _ in if ready { walk() } }
         .onChange(of: store.plan) { _, _ in remote.count.show(remote.count.steps, share: nil) }
@@ -118,13 +121,18 @@ struct HomeView: View {
 
     // MARK: story
 
-    private func opened() {
-        // a stop reached under a celebration has not been told yet
-        store.openedHome(keepingStop: owesCheer)
+    /// The numbers start from where Slo was left, even while something covers the Home and she cannot walk yet.
+    private func startCount() {
         remote.count.read = { [store] n in
             let plan = Plan(goal: store.goal, steps: n, speed: store.speed, model: store.model)
             return DayCount.Words(place: store.road.whereNow(steps: n), left: plan.isDone ? HomeTexts.done : HomeTexts.left(LocalFormat.integer(plan.minutes)), done: plan.isDone)
         }
+        remote.count.show(store.walkedSteps, share: nil)
+    }
+
+    private func opened() {
+        // a stop reached under a celebration has not been told yet
+        store.openedHome(keepingStop: owesCheer)
         store.updateSloLine()
         walkedTo = nil
         walk()
@@ -248,13 +256,14 @@ struct HomeView: View {
 
         DayStripView(look: DayStrip.Look(light: c.light, unknown: store.lacksData, still: still, u: u), start: min(store.road.position(steps: store.walkedSteps), 1), remote: remote)
             .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
+            .opacity(large && store.lacksData ? 0 : 1)
             .offset(y: l.base + (DayStrip.area.minY + (large && !store.lacksData ? 12 : 0)) * u)
             .allowsHitTesting(false).accessibilityHidden(true)
         if store.lacksData {
             healthCard
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
                 .padding(.horizontal, 16)
-                .frame(height: l.base + 724 * u, alignment: .bottom)
+                .frame(height: l.base + cardFoot * u, alignment: .bottom)
         } else {
             DayNumber(goal: HomeTexts.goal(LocalFormat.integer(store.goal)), large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), u: u, count: remote.count)
                 .offset(y: l.base)
@@ -376,7 +385,7 @@ private struct DayNumber: View {
                     .padding(.horizontal, 14).padding(.vertical, 6)
                     .frame(width: 361 * u, height: 88 * u, alignment: .leading)
                     .background { RoundedRectangle(cornerRadius: 16 * u).fill(Comic.paper).strokeBorder(Comic.ink, lineWidth: 2.6 * u) }
-                    .offset(x: 16 * u, y: 636 * u)
+                    .offset(x: 16 * u, y: 631 * u)
                     .accessibilityHidden(true)
             } else {
                 ComicCanvas(area: CGRect(x: 0, y: 795, width: 393, height: 57), u: u) { [ribbonScale] cg in

@@ -5,18 +5,27 @@ import numpy as np
 from PIL import ImageFont
 QUI = os.path.dirname(os.path.abspath(__file__))
 ANTON = os.path.normpath(os.path.join(QUI, "../../../App/Fonts/Anton-Regular.ttf"))
+FONT = os.path.dirname(ANTON) + "/"
+# dopo Anton, il carattere della lingua: le cifre restano sempre di Anton
+ALTRI = dict(ja=("JA", "DelaGothicOne-NEAT.ttf"), ko=("KO", "BlackHanSans-NEAT.ttf"))
+LINGUA = "it"
 INK, CARTA, ROSSO, ROSSO_S, GIALLO = "#141414", "#FFFEF9", "#E5231B", "#C81B14", "#FFC629"
-CSS = "@font-face{font-family:AN;src:url('file://%s')} svg text{font-family:AN} " % ANTON
+CSS = "@font-face{font-family:AN;src:url('file://%s')} svg text{font-family:AN,JA,KO} " % ANTON + "".join("@font-face{font-family:%s;src:url('file://%s%s')} " % (n, FONT, f) for n, f in ALTRI.values())
 LUCI = {"giorno": dict(prato="#7DBE66", colle="#5FA355", punti="#3E7F42", strada="#FFF3DA"),
         "sera": dict(prato="#9BA05C", colle="#7A834E", punti="#535C3A", strada="#FFE9C9"),
         "notte": dict(prato="#2B4470", colle="#20345C", punti="#15244A", strada="#C9D1EA")}
 
 
 def largo(s, c):
-    return ImageFont.truetype(ANTON, 200).getlength(s) * c / 200
+    a = ImageFont.truetype(ANTON, 200); b = ImageFont.truetype(FONT + ALTRI[LINGUA][1], 200) if LINGUA in ALTRI else a
+    return sum((b if ord(z) > 0x2E7F else a).getlength(z) for z in s) * c / 200
 
 
 def testo(x, y, s, c, col="#fff", bordo=0, ancora="start", altro="", bc=INK):
+    if LINGUA in ALTRI:                                # ideogrammi: bordo piu' sottile; sotto i 20 punti il carattere di sistema, che non si impasta
+        bordo = min(bordo, c * .16)
+        if c < 20:
+            altro += ' style="font-family:AN,\'Hiragino Sans\',\'Apple SD Gothic Neo\';font-weight:800"'
     b = 'stroke="%s" stroke-width="%g" stroke-linejoin="round" paint-order="stroke"' % (bc, bordo) if bordo else ""
     return '<text x="%g" y="%g" font-size="%g" fill="%s" text-anchor="%s" %s %s>%s</text>' % (x, y, c, col, ancora, b, altro, s)
 
@@ -61,7 +70,7 @@ def titolo(giorni, capitolo, seme=3):
 
 
 def jolly(n):
-    t = "JOLLY %d" % n; c = 18.5; w = largo(t, c) + 50; pieno = n > 0
+    t = "%s %d" % (JOLLY, n); c = 18.5; w = largo(t, c) + 50; pieno = n > 0
     d = "M4,0 H%g L%g,8 L%g,14 L%g,20 L%g,30 H2 L6,22 L0,15 L6,8 Z" % (w, w - 5, w, w - 5, w - 1)
     s = '<path d="%s" fill="%s" stroke="%s" stroke-width="2.6" stroke-linejoin="round" transform="translate(2.5,3.5)"/>' % (d, INK, INK)
     s += '<path d="%s" fill="%s" stroke="%s" stroke-width="2.6" stroke-linejoin="round"/>' % (d, "url(#arancio)" if pieno else "#8E8A93", INK)
@@ -92,11 +101,14 @@ def nastro(x, y, t, c=14.5, col=CARTA, tc=INK, rot=-3, coda=10):
     return '<g transform="translate(%g,%g) rotate(%g)">%s</g>' % (x, y, rot, s)
 
 
+PASSI, JOLLY = "PASSI", "JOLLY"
+
+
 def numero(passi, obiettivo):
-    c = 80; w = largo(passi, c); al = 'letter-spacing="1"'
+    c = min(80, 80 * 200 / largo(passi, 80)); w = largo(passi, c); al = 'letter-spacing="1"'
     s = testo(3, 5, passi, c, INK, 10, altro=al) + testo(0, 0, passi, c, "#fff", 9, altro=al) + testo(0, 0, passi, c, "url(#rn)", altro=al)
-    x = w + 14
-    s += testo(x + 2, -31, "PASSI", 27, INK, 7) + testo(x, -34, "PASSI", 27, "#fff", 6.5)
+    x = w + 14; cp = min(27, 27 * (393 - 22 - 16 - x) / largo(PASSI, 27))
+    s += testo(x + 2, -31, PASSI, cp, INK, 7) + testo(x, -34, PASSI, cp, "#fff", 6.5)
     return '<g transform="translate(22,735) rotate(-4) skewX(-6)">%s</g>' % s + nastro(22 + x + 7, 735 - (x + 40) * .07 - 24, obiettivo, 14.5, rot=-4)
 
 
@@ -152,11 +164,17 @@ def testina(slo_png):
     return "data:image/png;base64," + base64.b64encode(open(slo_png, "rb").read()).decode()
 
 
-def strada(v, avanti, luce, slo_png):
+def tappe(obiettivo):
+    """I posti del giorno, dal modello (Road.swift): sotto i 4.000 passi il ponte non e' una tappa."""
+    return [(0, 0), (1, 1 / 3), (3, 2 / 3), (4, 1)] if obiettivo < 4000 else [(0, 0), (1, .25), (2, .5), (3, .75), (4, 1)]
+
+
+def strada(v, avanti, luce, slo_png, posti=((0, 0), (1, .25), (2, .5), (3, .75), (4, 1))):
     p, L = curva(TRACCIA[v]); n = len(p); q = LUCI[luce]; i1 = max(1, int(avanti * (n - 1)))
     d = lambda a: "M" + " L".join("%.1f,%.1f" % tuple(z) for z in a)
     g = {"A": 15.0, "B": 17.0}[v]; k = {"A": .80, "B": .98}[v]
-    s = '<path d="%s" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="%g" stroke-linecap="round" transform="translate(0,4)"/>' % (d(p), g + 5)
+    s = '<path d="%s" fill="none" stroke="#C9D1EA" stroke-width="%g" stroke-linecap="round"/>' % (d(p), g + 9) if luce == "notte" else ""
+    s += '<path d="%s" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="%g" stroke-linecap="round" transform="translate(0,4)"/>' % (d(p), g + 5)
     s += '<path d="%s" fill="none" stroke="%s" stroke-width="%g" stroke-linecap="round"/><path d="%s" fill="none" stroke="%s" stroke-width="%g" stroke-linecap="round"/>' % (d(p), INK, g + 5, d(p), q["strada"], g)
     s += '<path d="%s" fill="none" stroke="%s" stroke-opacity=".38" stroke-width="1.8" stroke-dasharray="6 7"/>' % (d(p[i1:]), INK)
     if avanti > .002:
@@ -166,16 +184,17 @@ def strada(v, avanti, luce, slo_png):
             j = int(c / L * (n - 1)); t = p[min(j + 4, n - 1)] - p[max(j - 4, 0)]; a = np.degrees(np.arctan2(t[1], t[0]))
             s += '<g transform="translate(%.1f,%.1f) rotate(%.0f) translate(0,%.1f)" fill="#fff"><ellipse rx="2.5" ry="1.9"/><circle cx="3.3" cy="-1.7" r=".95"/><circle cx="3.9" cy="0" r=".95"/><circle cx="3.3" cy="1.7" r=".95"/></g>' % (*p[j], a, 3.4 * lato)
             c += 8.5; lato = -lato
-    ordine = sorted(range(5), key=lambda m: p[int(m / 4 * (n - 1))][1])
-    for m in ordine:
-        x, y = p[int(m / 4 * (n - 1))]; preso = avanti >= m / 4 - 1e-6; kk = k * (1.22 if m == 4 else 1)
+    for m, f in sorted(posti, key=lambda q: p[int(q[1] * (n - 1))][1]):
+        x, y = p[int(f * (n - 1))]; preso = avanti >= f - 1e-6; kk = k * (1.22 if m == 4 else 1)
         if m == 4:
             s += '<g transform="translate(%.1f,%.1f) scale(%g)">%s</g>' % (x - 9 * kk, y - 39 * kk, kk, posto(4, False))       # la meta si vede sempre
+            if preso:
+                s += stella(x, y, 9, GIALLO, 1.9)
         else:
             s += '<g transform="translate(%.1f,%.1f) scale(%g)">%s</g>' % (x - 20 * kk, y - 39 * kk - g / 2 + 1, kk, posto(m, not preso))
             s += stella(x, y, 7.4, GIALLO, 1.9) if preso and avanti > .002 else '<circle cx="%.1f" cy="%.1f" r="4.4" fill="#fff" stroke="%s" stroke-width="2"/>' % (x, y, INK)
-    x, y = p[i1 if avanti > .002 else 0]
-    if avanti < 1:                                       # dove sei: la testa di Slo in un tondo bianco
+    x, y = p[min(i1, int(.925 * (n - 1))) if avanti > .002 else 0]       # alla bandierina si ferma accanto all'asta
+    if v == "B" or avanti < 1:                           # dove sei: la testa di Slo in un tondo bianco
         r = 13.5; x += 0 if avanti > .002 else 4
         s += '<circle cx="%.1f" cy="%.1f" r="%g" fill="%s"/><circle cx="%.1f" cy="%.1f" r="%g" fill="#fff" stroke="%s" stroke-width="2.8"/>' % (x + 1.5, y + 3, r, INK, x, y, r, INK)
         s += '<image href="%s" x="%.1f" y="%.1f" width="25" height="25"/>' % (testina(slo_png), x - 12.7, y - 12.8)

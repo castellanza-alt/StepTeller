@@ -123,6 +123,8 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 - **Linux / cloud:** `swift test` del core (`Sources/StepTellerCore`).
 - **Mac mini:** Xcode, Simulatore, screenshot (`scripts/screenshots.sh`).
 - **Telefono di William:** TestFlight, Salute vera, widget, notifiche, Apple Watch.
+- **Che cosa vede chi prova su TestFlight:** ramo `task/T-055-stato-testflight` (sola lettura, `asc.py stato`, si avvia con un push su quel ramo; non in `main`). Il 24/12 alle 10 la 1.264.1 risultava disponibile ai
+  collaudatori interni (`IN_BETA_TESTING`), mentre William scriveva «non è ancora in testfight»: causa da trovare sul telefono.
 
 ## 6b. Team
 Tre sessioni, ognuna nel suo worktree: Designer `~/Developer/neat-design`, Developer `~/Developer/neat-dev`,

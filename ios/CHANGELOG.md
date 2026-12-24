@@ -106,6 +106,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   senza parole, grigie a zero; via targa, bandiera e fascetta. In basso «N minuti di camminata all'obiettivo». Widget piccolo e medio su
   fondo blu, blu notte col telefono scuro: passi, una riga («700 meno del solito», «Obiettivo raggiunto!») e Slo da vicino; via i paesaggi
   dei widget, 1,9 MB. Quattro testi nuovi in dieci lingue.
+- Ritocchi, terza parte (T-057): il confronto col solito resta sul widget anche a telefono bloccato, per 2 ore al massimo e mai oltre
+  mezzanotte: accanto all'ultimo conteggio si salva solo il risultato, il solito ora per ora resta protetto. Francese più corto nel widget.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

@@ -33,6 +33,11 @@ Bozze in `/Volumes/SSD/Temp/NEAT/t056/`, specifica in `ios/docs/design/T-056-rit
 
 **Prove:** iPhone e SE, tre luci, italiano, tedesco e giapponese, testo grande; widget veri sulla Home del telefono, chiaro, scuro, trasparente e colorato. Immagini in `t057/`: una della Home e una dei widget pronte per William.
 
+## C. Deciso dal Director il 24/12, dopo la parte B (49438e9)
+1. **Il confronto a telefono bloccato: sì, si salva il solo risultato.** Il telefono sta quasi sempre in tasca bloccato: senza, William non troverebbe la riga che ha chiesto. Si salva accanto all'ultimo conteggio dei passi: stesso momento, stessa
+   durata (2 ore, e mai oltre la mezzanotte), stessa protezione; si toglie quando non vale più. Il solito ora per ora resta protetto e fuori dai backup. Il numero dei passi e il confronto sono sempre della stessa lettura.
+2. **Francese più corto** in `w.usual.less`: il Traduttore lo cambia su `lang/T-057-testi`, il Developer lo unisce.
+
 ## Consegna
 PR in bozza sopra la #86, riga nel CHANGELOG, `swift test`, Debug e Release. Un video dell'apertura rivista due volte di seguito in `/Volumes/SSD/Temp/NEAT/t057/`. Dire che cosa si potrà vedere solo nella build di TestFlight.
 Un simulatore alla volta, spento a fine turno. Nessuna unione, nessuna build.
@@ -113,3 +118,17 @@ all'aggiornamento dopo: chi sblocca può non trovarla, e in StandBy non ci sarà
 **Non provati da me:** i punti 1, 3, 4, 8 e 9 sui widget veri; versioni di iOS prima della 27.
 
 **In `/Volumes/SSD/Temp/NEAT/t057/`:** `T-057-home.jpg` e `T-057-widget.jpg` pronte per William; `T-057-prove-home.jpg`, le altre prove della Home (iPhone sopra, SE sotto).
+
+### Parte C
+Developer, 24/12/2026. **Fatta**, tutti e due i punti. 220 test; Debug e Release compilano. Nessuna prova sul simulatore e nessuna revisione indipendente in questo giro.
+
+1. **Confronto a telefono bloccato.** Accanto all'ultimo conteggio si salva solo il risultato («700 in meno»), insieme ai passi e all'ora a cui si riferisce: se i passi mostrati non sono quelli, non si usa.
+   Vale 2 ore e mai oltre mezzanotte, anche cambiando fuso; il widget lo cancella quando lo trova scaduto. Stessa protezione dell'ultimo conteggio, quindi come quello può finire nel backup del telefono. Il solito ora per ora resta com'era.
+   **Resta un caso senza riga:** appena bloccato, per qualche minuto Salute risponde ancora ma il solito no. Se in quel momento i passi sono cambiati, il widget mostra i passi nuovi senza confronto, perché quello vecchio è di un'altra lettura.
+   Regola e test in `Sources/StepTellerCore/UsualComparison.swift`. Sostituisce il «da decidere» della parte B.
+2. **Francese:** «{n} de moins que d'hab» e «{n} de plus que d'hab» (c2fae95), uniti e cataloghi rigenerati. Con quattro cifre sono al massimo 24 caratteri, sotto i 26 della specifica.
+
+**Per il QA, sui widget:**
+- Come provarlo nel simulatore (strada non provata da me): se lì Salute non risponde al widget è come a telefono bloccato. Con passi e solito finti (`-stepteller.debugSteps`, `-stepteller.debugSolito`) e senza `debugWidgetSteps`, il widget usa il risultato salvato dall'app. Il confronto si fa all'ora vera del Mac.
+- Da vedere: la riga c'è; dopo 2 ore sparisce e i passi restano; a mezzanotte 0 passi e nessuna riga; francese nel widget piccolo.
+- Su un iPhone vero: riga presente col widget aggiornato a telefono bloccato, e in StandBy.

@@ -13,7 +13,7 @@ enum SharedStore {
         static let calibration = "calibration"
         static let lastSteps = "lastSteps"
         static let lastStepsDay = "lastStepsDay"
-        static let lastStepsAt = "lastStepsAt"
+        static let lastComparison = "lastComparison"
         static let speed = "speed"
         static let streak = "streak"
         static let jolly = "jolly"
@@ -138,14 +138,28 @@ enum SharedStore {
         set { defaults.set(newValue.days, forKey: Keys.jollyGifts) }
     }
 
-    /// Last count read from Health, with the day it refers to.
-    static func saveSteps(_ steps: Int, now: Date = Date(), calendar: Calendar = .current) {
+    /// Last count read from Health, with the day it refers to, and how it compares with the usual (`nil` if it cannot be read now).
+    @discardableResult
+    static func saveSteps(_ steps: Int, usual: Usual?, now: Date = Date(), calendar: Calendar = .current) -> UsualComparison? {
+        let comparison = UsualComparison.after(steps: steps, now: now, usual: usual, saved: savedComparison, calendar: calendar)
         defaults.set(steps, forKey: Keys.lastSteps)
         defaults.set(calendar.startOfDay(for: now), forKey: Keys.lastStepsDay)
-        defaults.set(now, forKey: Keys.lastStepsAt)
+        savedComparison = comparison
+        return comparison
     }
-    /// The moment of the last count.
-    static var stepsSavedAt: Date? { defaults.object(forKey: Keys.lastStepsAt) as? Date }
+
+    /// Next to the last count and protected like it; the usual itself stays in `UsualFile`.
+    private static var savedComparison: UsualComparison? {
+        get { defaults.data(forKey: Keys.lastComparison).flatMap { try? JSONDecoder().decode(UsualComparison.self, from: $0) } }
+        set { defaults.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: Keys.lastComparison) }
+    }
+
+    /// The comparison of these steps, the last ones counted; taken away once it no longer holds.
+    static func comparison(of steps: Int, now: Date = Date(), calendar: Calendar = .current) -> UsualComparison? {
+        guard let saved = savedComparison else { return nil }
+        if !saved.holds(steps: saved.steps, now: now, calendar: calendar) { savedComparison = nil }
+        return saved.holds(steps: steps, now: now, calendar: calendar) ? saved : nil
+    }
 
     /// A count of an earlier day: today has begun, and nobody has walked yet as far as one knows.
     static func isNewDay(now: Date = Date(), calendar: Calendar = .current) -> Bool {

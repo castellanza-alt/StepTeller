@@ -347,7 +347,7 @@ final class StepsStore {
         if let value {
             // copy for the widget with the phone locked; the widget reloads only if the number changed
             let changed = SharedStore.cachedStepsToday(now: now) != value
-            SharedStore.saveSteps(value, now: now)
+            SharedStore.saveSteps(value, usual: usual?.usual, now: now)
             if changed { WidgetCenter.shared.reloadAllTimelines() }
             history.updateToday(steps: value)             // the streak updates now, not at the history reread
         }

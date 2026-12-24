@@ -47,6 +47,8 @@ struct StepsWidgetEntryView: View {
 struct StepsEntry: TimelineEntry {
     let date: Date
     let data: WidgetSnapshot
+    /// The moment of the count compared with the usual.
+    var counted: Date? = nil
 }
 
 struct StepsTimelineProvider: TimelineProvider {
@@ -72,7 +74,7 @@ struct StepsTimelineProvider: TimelineProvider {
     private func later(_ now: StepsEntry) -> [StepsEntry] {
         guard now.data.plan != nil else { return [] }
         var out: [StepsEntry] = []
-        if now.data.standing != nil, let end = WidgetMoments.comparisonEnds(counted: SharedStore.stepsSavedAt ?? now.date, now: now.date, calendar: .current) {
+        if let counted = now.counted, let end = WidgetMoments.comparisonEnds(counted: counted, now: now.date, calendar: .current) {
             var data = now.data
             data.standing = nil
             out.append(StepsEntry(date: end, data: data))
@@ -85,26 +87,22 @@ struct StepsTimelineProvider: TimelineProvider {
     private func entry() async -> StepsEntry {
         let now = Date()
         SloNote.retireRoasts()                                       // of 1.3, also before the app is opened
-        var steps = await WidgetHealth.todaySteps(now: now), standing: Usual.Standing?
+        var steps = await WidgetHealth.todaySteps(now: now), comparison: UsualComparison?
         if let s = steps {
-            standing = UsualFile.load()?.usual.standing(steps: s, at: now, calendar: .current)
-            SharedStore.saveSteps(s, now: now)
+            comparison = SharedStore.saveSteps(s, usual: UsualFile.load()?.usual, now: now)
             await WidgetReminder.update(freshSteps: s, now: now)     // tonight's notification follows the count
             await WidgetEvents.update(freshSteps: s, now: now)       // «goal reached» as soon as the count says so
         } else {
             // past midnight a locked phone (or a day without a step yet) says nothing: the road starts again from 0
             steps = SharedStore.cachedStepsToday(now: now) ?? (SharedStore.isNewDay(now: now) ? 0 : nil)
-            // Health silent, but the phone unlocked: with the phone locked the usual cannot be read either, and there is no comparison
-            if let s = SharedStore.cachedStepsToday(now: now), let at = SharedStore.stepsSavedAt, WidgetMoments.canCompare(counted: at, now: now) {
-                standing = UsualFile.load()?.usual.standing(steps: s, at: at, calendar: .current)
-            }
+            comparison = steps.flatMap { SharedStore.comparison(of: $0, now: now) }
         }
         let plan = steps.map {
             // same speed as the Home slider and the same calibrated cadence model as the app
             Plan(goal: SharedStore.goal, steps: $0, speed: SharedStore.speed, model: SharedStore.calibration.model)
         }
         return StepsEntry(date: now, data: WidgetSnapshot(plan: plan, streak: SharedStore.streak, jolly: SharedStore.jolly,
-                                                          unit: Units.current, standing: standing))
+                                                          unit: Units.current, standing: comparison?.standing), counted: comparison?.counted)
     }
 }
 

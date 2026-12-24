@@ -18,7 +18,7 @@ public struct Usual: Codable, Equatable, Sendable {
     }
 
     /// Compared with the usual at this time; the steps are the distance from the median, to the hundred.
-    public enum Standing: Equatable, Sendable { case ahead(Int), level, behind(Int) }
+    public enum Standing: Codable, Equatable, Sendable { case ahead(Int), level, behind(Int) }
 
     /// The last eight weeks.
     public static let window = 56

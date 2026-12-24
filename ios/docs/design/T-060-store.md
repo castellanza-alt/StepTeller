@@ -45,4 +45,4 @@ Telefono con cornice nera, filo bianco e ombra dura. Un solo pezzo per immagine 
 
 ## Esito
 Bozza pronta il 24/12/2026. Riguardate una per una: nessuna scritta tagliata o coperta. Mancano: scelte di William, schermate definitive, altre nove lingue.
-**Fuori da questo compito:** descrizione e testo promozionale in `store/metadata.json` parlano ancora della voce cattiva, che nella 2.0 non c'è più. Vanno riscritti prima dell'invio ad Apple.
+Le parole nuove sono in linea coi testi dello store già approvati (`T-048-store.md`): Slo «cammina con te», «settimane, mesi e record».

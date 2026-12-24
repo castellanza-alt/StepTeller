@@ -1,5 +1,5 @@
 """T-060: le sei immagini dello store per la 2.0, 1320 x 2868 (440 x 956 punti, 3 pixel per punto). Definitive in italiano (D-078).
-python store.py [1 2 ...]  -> t060/pezzi/N.png     |  python store.py foglio  -> t060/T-060-*.jpg     |  python store.py lingue -> t060/T-060-titoli-lingue.png
+python store.py [1 2 ...]  -> t060/pezzi/N.png     |  python store.py foglio  -> t060/T-060-definitive*.jpg     |  python store.py lingue -> t060/T-060-titoli-lingue.png
 Usa i disegni gia' fatti: citta' e Slo con la sciarpa (T-046), scritte della Home (T-042), widget (T-056). Dentro i telefoni ci sono schermate vere: scatta.sh le mette
 in t060/schermate; finche' una manca si usa quella provvisoria di SCHERMATE, e lo si dice. I segni di tutte le lingue li controlla caratteri.py.
 SORGENTI: la cartella docs/design che contiene T-036 ... T-056 (finche' quei rami non sono uniti, una copia in t060/sorgenti)."""
@@ -40,7 +40,7 @@ def pezzi_grandi():
 SCHERMATE = dict(
     notte=(T + "t057/T-057-home.jpg", (676, 64, 620, 1348)), festa=(T + "t052/iphone-pagine-feste.png", (732, 789, 361, 783)), storico=(T + "t052/iphone-pagine-feste.png", (0, 0, 361, 783)),
     grafico=(OUT + "lavoro/grafico.png", (26, 226, 388, 386)), salute=(T + "t052/iphone-primo-avvio.png", (1464, 1577, 361, 783)), blocco=(T + "t052/iphone-widget-anteprima.png", (733, 0, 360, 783)))
-GRAFICO = None                                             # riquadro del grafico in schermate/grafico.png (x, y, w, h in pixel): si misura quando c'e'
+GRAFICO = (58, 1396, 1204, 1106)                           # riquadro del grafico in schermate/grafico.png (x, y, w, h in pixel), dentro il bordo della carta
 LINGUA = "it"
 TITOLI = {
     "it": {"1": (("Tu cammini,", "Slo va avanti"), "Il contapassi che cammina con te"), "2": (("Quanti te ne", "mancano?"), "Te lo dice Slo, in minuti di camminata"),
@@ -191,6 +191,22 @@ def stacca(o, a, cx, cy, w, gradi, r=12):
     gira(o, f, cx, cy, gradi)
 
 
+def fumetto(a, x, punta, gradi):
+    """Il fumetto vero, ritagliato dalla schermata: stesse parole, stesso a capo, in qualunque lingua. A grandezza naturale e' gia' una volta e mezza quello nel telefono.
+    Restituisce (immagine, cx, cy, gradi) per gira: x = centro, punta = dove arriva la punta, in punti."""
+    m = ((a[..., 0] > .78) & (a[..., 1] > .72) & (a[..., 2] > .62) & (a[..., 0] - a[..., 2] > .05)).astype(np.uint8); m[:900] = 0; n, l, st, _ = cv2.connectedComponentsWithStats(m, connectivity=4)
+    c, _ = cv2.findContours((l == 1 + st[1:, 2].argmax()).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = cv2.drawContours(np.zeros_like(m), c, -1, 1, -1)       # dentro, lettere comprese
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))).astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), .8)      # col filo d'inchiostro
+    y0, y1 = np.where(m.max(1) > .5)[0][[0, -1]]; x0, x1 = np.where(m.max(0) > .5)[0][[0, -1]]; b = 40; m = np.pad(m[y0:y1 + 1, x0:x1 + 1], b); z = np.pad(a[y0:y1 + 1, x0:x1 + 1], ((b, b), (b, b), (0, 0)))
+    om = .30 * cv2.GaussianBlur(np.roll(m, (14, 4), (0, 1)), (0, 0), 9)[..., None]; m = m[..., None]; f = np.dstack([z * m, m + om * (1 - m)])
+    return f, x, punta - (y1 - y0) / 2 / P, gradi
+
+
+def aria(a, x=36, y=22):
+    """Un po' di carta in piu' attorno al grafico: nell'app il margine e' quello della carta, tagliato qui dal riquadro."""
+    c = a[24, 42].copy(); a = a.copy(); a[-30:, :30] = a[-30:, -30:] = c; o = np.zeros((a.shape[0] + 2 * y, a.shape[1] + 2 * x, 3), np.float32) + c; o[y:y + a.shape[0], x:x + a.shape[1]] = a; return o
+
+
 def targhe(voci, x1, y, c=25, passo=47):
     """Le tre etichette dei dati: carta bianca storta, allineate a destra e un po' a scala."""
     s = ""
@@ -201,7 +217,6 @@ def targhe(voci, x1, y, c=25, passo=47):
 
 
 ETICHETTE = {"it": ("NIENTE ACCOUNT", "NIENTE PUBBLICITÀ", "NIENTE TRACCIAMENTO")}
-DETTO = {"it": "Dai, ti mancano <b>2.700</b> passi,<br>bastano <b>27</b> minuti."}
 
 
 # --- le sei -----------------------------------------------------------------------------------------------------------------------
@@ -211,16 +226,16 @@ def una(q):
     if q == "1":                                           # solo il faccione, coi passi come nella Home
         o = sfondo(luce, t, 800, 1.3, (220, 470)); slo(o, luce, 196, 930, 3.55, PARLA); strato(o, tit)
         b = M.basso(luce, 6240, "38 minuti di camminata all'obiettivo"); b = cv2.resize(b, (W * P, round(b.shape[0] * W / 393)), interpolation=cv2.INTER_CUBIC); V.sopra(o, b, 0, H * P - b.shape[0])
-    elif q == "2":                                         # il fumetto esce dallo schermo, stesso posto e stesse parole
-        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("notte"), 220, 612, 292, -2.5); u = P * 1.3; f = I.fumetto(DETTO[LINGUA], luce, u, round(393 * u)); gira(o, f, 20 + 393 * .65, 506 + 120 * .65, -2.5); strato(o, tit, luce)
+    elif q == "2":                                         # il fumetto vero esce dallo schermo, stesso posto
+        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("notte"), 220, 612, 292, -2.5); gira(o, *fumetto(leggi("notte"), 226, 637, -2.5)); strato(o, tit, luce)
     elif q == "3":                                         # i widget veri su uno sfondo nostro, e Slo che saluta
         o = sfondo(luce, t, 800, 1.3, (220, 560)); telefono(o, schermata_widget(), 220, 706, 372, 2); slo(o, luce, 350, 940, .92, ESULTA); strato(o, tit)
     elif q == "4":
         o = sfondo(luce, t, 800, 1.3, (220, 520)); telefono(o, leggi("festa"), 212, 612, 292, -2.5); strato(o, A.carta_jolly(349, 470, .92, 12) + tit, luce)
     elif q == "5":
-        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("storico"), 206, 612, 292, 2.5); stacca(o, leggi("grafico"), 312, 833, 212, -3); strato(o, tit)
+        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("storico"), 206, 612, 292, 2.5); stacca(o, aria(leggi("grafico")), 309, 831, 220, -3); strato(o, tit)
     elif q == "6":
-        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("salute"), 206, 612, 292, -2.5); strato(o, targhe(ETICHETTE[LINGUA], 434, 338, passo=42) + tit, luce)
+        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("salute"), 206, 612, 292, -2.5); strato(o, targhe(ETICHETTE[LINGUA], 428, 338, passo=42) + tit, luce)
     cv2.imwrite(OUT + "pezzi/%s.png" % q, (np.clip(o, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8)); print(q, o.shape, flush=True)
 
 
@@ -260,10 +275,11 @@ def schermata_widget():
     if os.path.exists(VERE + "blocco.png"):
         m = trova(a)[1]; k = m[2] / 338; x, y = m[0] + m[2] / 2 - 147 * k, m[1] + m[3] + 28 * k
     o = np.zeros((H * P, W * P, 3), np.float32); strato(o, neve()); alto = 76
-    def posa(z, y, w, h):
-        z = cv2.resize(np.clip(z, 0, 1), (w * P, h * P), interpolation=cv2.INTER_CUBIC); f = WG.forma(h * P, w * P, 27 * P); x0, y0 = (W - w) * P // 2, y * P; c = np.zeros((H * P, W * P), np.float32); c[y0 + 8 * P:y0 + 8 * P + h * P, x0:x0 + w * P] = f[..., 0]
+    def posa(z, y, w, h, r=27):
+        z = cv2.resize(np.clip(z, 0, 1), (w * P, h * P), interpolation=cv2.INTER_CUBIC); f = WG.forma(h * P, w * P, r * P); x0, y0 = (W - w) * P // 2, y * P; c = np.zeros((H * P, W * P), np.float32); c[y0 + 8 * P:y0 + 8 * P + h * P, x0:x0 + w * P] = f[..., 0]
         om = cv2.GaussianBlur(c, (0, 0), 9 * P)[..., None] * .26; o[:] = o * (1 - om) + WG.hx("#0B1B3A") * om; t = o[y0:y0 + h * P, x0:x0 + w * P]; t[:] = np.clip(z, 0, 1) * f + t * (1 - f)
-    posa(piccolo, alto, 170, 170); posa(medio, alto + 192, 364, 170); b = cv2.resize(blocco(a, k, x, y), (316 * P, 116 * P), interpolation=cv2.INTER_CUBIC)[..., None].clip(0, 1); posa(WG.hx("#26406B") * (1 - b) + b, alto + 384, 316, 116)
+    posa(piccolo, alto, 170, 170, 33); posa(medio, alto + 192, 364, 170, 33);      # piu' tondi del ritaglio di iOS: agli angoli non resta lo sfondo della Home
+    b = cv2.resize(blocco(a, k, x, y), (316 * P, 116 * P), interpolation=cv2.INTER_CUBIC)[..., None].clip(0, 1); posa(WG.hx("#26406B") * (1 - b) + b, alto + 384, 316, 116)
     strato(o, '<g transform="scale(%g)">%s</g>' % (W / 393, F.stato("09:41").replace("#fff", INK))); return o
 
 
@@ -276,7 +292,7 @@ def riga(nomi, w, m=26, colonne=6):
 
 def foglio():
     jpg = lambda n, o: (cv2.imwrite(OUT + n, o, [cv2.IMWRITE_JPEG_QUALITY, 90]), print(n, o.shape, os.path.getsize(OUT + n) // 1024, "KB"))
-    jpg("T-060-store.jpg", riga("123456", 660, 26, 3)); jpg("T-060-store-in-fila.jpg", riga("123456", 520, 22)); jpg("T-060-prima.jpg", cv2.imread(OUT + "pezzi/1.png"))
+    jpg("T-060-definitive.jpg", riga("123456", 660, 26, 3)); jpg("T-060-definitive-in-fila.jpg", riga("123456", 520, 22)); jpg("T-060-prima.jpg", cv2.imread(OUT + "pezzi/1.png"))
 
 
 def lingue():

@@ -1,7 +1,6 @@
 # T-060 · Immagini dello store per la 2.0
 
-Designer, 24/12/2026. **Italiano, verso le definitive.** William ha scelto la prima immagine **A, solo il faccione (D-078)**; la B non si fa più. I titoli nuovi li rivede nelle immagini finite, prima di tradurre.
-**La prima è finita. Le altre cinque aspettano le schermate vere** (dopo T-059 e il collaudo T-061): impaginazione, titoli e sfondi sono quelli definitivi, dentro i telefoni ci sono ancora schermate di prova.
+Designer, 24/12/2026. **Le sei definitive in italiano sono finite**, tutte con schermate vere del codice 61856bb. Prima immagine **A, solo il faccione (D-078)**. Aspettano il sì di William, titoli compresi, prima di tradurre.
 
 ## I titoli
 | | Oggi (1.3) | 2.0 | Che cosa si vede |
@@ -20,27 +19,31 @@ In grassetto le parole nuove, da far rivedere a William. Perché cambiano: nella
 |---|---|---|---|---|
 | 1 faccione | nessuna (non c'è telefono) | giorno | 6.240, 38 minuti | |
 | 2 Home | 20:41 | notte | 7.300, mancano 2.700 e 27 minuti | 22 · 3 |
-| 3 widget | 09:41 | giorno | 6.240, 38 minuti | |
+| 3 widget | 09:41 | giorno | 6.240, 38 minuti, 2.400 più del solito | |
 | 4 festa | **19:41** | sera | 10.400 | 23 giorni |
-| 5 Storico | 09:41 | giorno | 6.240 | 22 · 3, prossimo tra 8 giorni |
+| 5 Storico | 09:41 | giorno | 6.240; settimana 40.170, media 11.310 | 22 · 3, prossimo tra 8 giorni |
 | 6 Salute | 20:41 | notte | | |
 
 **La festa è alle 19:41, non alle 20:41:** nell'app la sera finisce alle 20:30. Alle 20:41 sarebbe già notte e, con l'obiettivo raggiunto, Slo dorme. La frase dei minuti della 2 si dice dalle 20 alle 22: lì 20:41 va bene.
 
+**Controllati uno per uno nelle immagini finite:** 10.000 − 6.240 = 3.760 passi, 38 minuti (1 e 3); 10.000 − 7.300 = 2.700 passi, 27 minuti (2). La settimana è la stessa nello Storico e nel grafico: lunedì, martedì e mercoledì fanno 33.930, cioè 11.310 di media, più i 6.240 di oggi fanno 40.170. La serie è 22, e 23 a obiettivo raggiunto; 22 è 15 + 7, quindi il prossimo Jolly è tra 8 giorni.
+
 ## L'immagine 3
 Via le icone delle altre app. Lo sfondo del telefono è nostro, disegnato: cielo chiaro, neve, tre colline col bordo d'inchiostro e la bandiera del traguardo. È chiaro perché i widget blu si stacchino. Sopra, solo NEAT, nell'ordine dell'immagine approvata della 1.3: piccolo, medio, blocco schermo.
-- I due widget si ritagliano da una schermata vera; lo script li trova da solo. Oggi sono i disegni di T-056.
-- Del blocco schermo si prendono solo i segni bianchi, su una targhetta blu scuro nostra: non è la foto di un blocco schermo vero.
-- **«800 più del solito» è un numero di prova.** Se i widget si prendono dalla pagina di prova dell'app diranno «1.200 meno del solito»: per lo store meglio un confronto in positivo, quindi widget veri sulla Home con uno storico finto adatto.
+- I due widget sono quelli veri, messi sulla Home del simulatore e ritagliati: lo script li trova da solo.
+- Del blocco schermo si prendono solo i segni bianchi, dalla pagina di prova dell'app, su una targhetta blu scuro nostra: non è la foto di un blocco schermo vero.
+- **«2.400 più del solito» l'ha calcolato l'app**, alle 9:41 con 6.240 passi e il solito finto «ufficio» (chi va al lavoro a piedi verso le 8).
 
 ## Come si fanno le schermate vere
-1. `T-060-store/scatta.sh APP` (build Debug): fa Home di notte, festa, Storico, grafico, Salute e pagina dei widget. Usa un simulatore suo («T060», iPhone 17 Pro Max), lo spegne alla fine e non cancella niente. **Mai eseguito:** controllate solo la sintassi e le opzioni.
-2. A mano, `widget.png`: la schermata Home coi due widget NEAT, 6.240 passi.
-3. Misurare il riquadro del grafico e scriverlo in `GRAFICO`, in `store.py`: finché manca, lo script si ferma e lo dice.
-4. `store.py`, poi `store.py foglio`. Per ogni telefono scrive «schermata vera» o «PROVVISORIA»; se una schermata non è 1320 × 2868 si ferma.
+1. `T-060-store/scatta.sh APP` (build Debug): Home di giorno e di notte, festa, Storico, grafico, Salute, pagina dei widget. Usa un simulatore suo («T060», iPhone 17 Pro Max), lo spegne alla fine e non cancella niente. Non usa `debugTestFlight`.
+2. **L'ora è vera per tutta l'app**, non solo per Slo: si lancia con un fuso orario per cui adesso sono le 9:41, o le 20:41. Serve al confronto col solito, che l'app fa con l'orologio vero.
+3. Festa e Salute: con `T060_RAFFICA=cartella` si fanno più scatti e si sceglie (Slo che esulta, occhi aperti).
+4. `T060_ACCESO=1 scatta.sh APP solito`, poi a mano i due widget sulla Home: tenere premuto, Modifica, Aggiungi widget, NEAT. Si salva `widget.png` entro due ore, finché il confronto vale. Poi spegnere il simulatore.
+5. `store.py`, poi `store.py foglio`. Se una schermata non è 1320 × 2868 si ferma. `GRAFICO`, in `store.py`, è il riquadro del grafico: da rimisurare se la pagina cambia.
 
-Non di lunedì: il grafico della settimana usa i giorni veri e avrebbe una barra sola.
-Da guardare quando arrivano: la frase di Slo nella 2 (il fumetto grande è ridisegnato, deve dire le stesse parole), la fascia bassa della 1 contro la Home vera, i passi della settimana uguali fra Storico e grafico.
+Non di lunedì: il grafico della settimana usa i giorni veri e avrebbe una barra sola. Dal 25/12 al 6/1 dare `T060_GIORNO=2026-12-20`, se no arriva il regalo di Natale. Dopo, la data nel grafico cambia («21 – 27 dicembre»): per le altre lingue, tutte le schermate nello stesso giorno.
+
+**Il fumetto della 2 è ritagliato dalla schermata**, non più ridisegnato: stesse parole e stesso a capo dell'app, in qualunque lingua.
 
 ## Caratteri e altre lingue
 **Con i caratteri interi non manca nessun segno** in giapponese, coreano, cinese semplificato e tradizionale: né nei testi dello store già approvati, né in quelli dell'app. Con quelli ridotti dell'app ne mancano 10, 8, 13 e 16. Per lo store quindi si usano gli interi: Dela Gothic One, Black Han Sans, Noto Sans SC e TC, gli stessi file da cui nascono quelli dell'app. Italiano, inglese, spagnolo, francese, tedesco e portoghese: Anton ha tutto.
@@ -49,16 +52,13 @@ Il controllo è `T-060-store/caratteri.py`; **va rifatto dopo la traduzione**, p
 `T-060-titoli-lingue.png` mostra i titoli in francese, tedesco, giapponese, coreano e cinese: stanno tutti su due righe e nessuno esce. I riquadri vuoti sono i titoli nuovi non tradotti. Le parole nuove in francese, tedesco e giapponese le ho tradotte io solo per misurarle: le rifà il Traduttore. Inglese, spagnolo e portoghese non provati.
 Corretto anche l'accento sulle maiuscole della seconda riga («QU'À», «GEHÖREN»), che toccava la riga sopra.
 
-## Che cosa è provvisorio
-| | Adesso | Manca |
-|---|---|---|
-| 1 | finita; la fascia bassa è disegnata dai miei script, confrontata con la Home vera di T-057: stesse parole, stessi numeri | solo un ultimo confronto con la build finale |
-| 2 | Home vera di T-057, piccola, segna le 09:41 | Home di notte alle 20:41 |
-| 3 | sfondo finito; widget disegnati, blocco schermo vero ma piccolo | i widget veri |
-| 4, 6 | vere ma di prima dei ritocchi, piccole, segnano le 09:41 | festa alle 19:41, Salute alle 20:41 |
-| 5 | Storico e grafico di prove diverse: i passi non coincidono (7.600, 41 mila e 38.130) | Storico e grafico con gli stessi dati |
+## Che cosa resta provvisorio
+- **Titoli nuovi** (1, 5 e il sottotitolo della 2): li deve vedere William.
+- **Altre nove lingue:** traduzione, schermate e controllo dei segni, dopo il suo sì.
+- **Nella 1 la fascia bassa è disegnata dai miei script**, non fotografata. Confrontata con la Home vera a 6.240 passi: stesse parole, numeri e forme, 2 punti più in alto.
+- **Da decidere, nella 6:** la targhetta dice «Niente account» (già nella 1.3) e poco sotto Slo dice «i dati restano nel tuo account Apple». È vero tutto e due, ma si leggono insieme. Se disturba: «Niente registrazione».
 
-**Regola di Apple, le immagini devono mostrare l'app in uso:** con D-078 il faccione si vede davvero a ogni avvio, quindi la A mostra una cosa che nell'app c'è. Le altre cinque hanno schermate intere.
+**Regola di Apple, le immagini devono mostrare l'app in uso:** con D-078 il faccione si vede davvero a ogni avvio, quindi la A mostra una cosa che nell'app c'è. La 2, la 4, la 5 e la 6 hanno schermate intere; la 3 ha i widget veri su uno sfondo nostro, come quella approvata della 1.3.
 
 ## Come sono fatte
 Tela 440 × 956 punti a 3 pixel. Titolo come le feste dell'app: Anton, prima riga d'oro e seconda bianca col retino, bordo e ombra d'inchiostro, girato di 4°; sotto la targa rossa. Dietro, la città di T-046 che va avanti da un'immagine all'altra, dalla casa al parco, con le tre luci e la neve.
@@ -66,10 +66,12 @@ Telefono con cornice nera, filo bianco e ombra dura. Un solo pezzo per immagine 
 
 In `T-060-store/`: `store.py` rifà le immagini, `store.py foglio` i fogli, `store.py lingue` la prova dei titoli; `scatta.sh` le schermate; `caratteri.py` i segni. Finché T-041…T-056 non sono uniti legge una copia dei loro script in `t060/sorgenti`.
 
-**In `/Volumes/SSD/Temp/NEAT/t060/`:** `pezzi/1.png`…`6.png` (1320 × 2868), `T-060-store.jpg` (le sei, tre per riga), `T-060-store-in-fila.jpg` (come nello store), `T-060-prima.jpg`, `T-060-titoli-lingue.png`; `schermate/` è vuota e aspetta quelle vere; `caratteri/` ha i quattro caratteri interi.
+**In `/Volumes/SSD/Temp/NEAT/t060/`:** **`definitive/1.png`…`6.png`: le sei da consegnare, 1320 × 2868**; `T-060-definitive.jpg` (tre per riga), `T-060-definitive-in-fila.jpg` (come nello store), `T-060-prima.jpg`, `T-060-titoli-lingue.png`; `schermate/` ha quelle vere; `build/` è l'app compilata da 61856bb; `T-060-store*.jpg` e `pezzi/1B.png` sono della bozza, superati; `caratteri/` ha i quattro caratteri interi.
 
 ## Esito
 24/12/2026, parte senza simulatore finita: prima immagine A definitiva, sfondo della 3, `store.py` pronto per le schermate vere, controllo dei caratteri.
 Provato che `store.py` riceva bene le schermate con immagini finte a grandezza piena: trova i widget al pixel, si ferma se manca una misura o se la grandezza è sbagliata.
 Nella prima, rispetto a quella scelta da William, sono spariti due trattini scuri sul ciglio del prato; il resto è uguale.
-Mancano: schermate vere, sì di William sulle sei finite, altre nove lingue. Nessuna spesa, niente su App Store Connect.
+
+24/12/2026, **sei definitive in italiano finite** con le schermate vere di 61856bb, compilato da un'esportazione del commit. Numeri, ore e frasi controllati uno per uno. Simulatore spento.
+Mancano il sì di William e poi le altre nove lingue. Nessuna spesa, niente su App Store Connect, nessun file cancellato.

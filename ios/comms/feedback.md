@@ -8,6 +8,7 @@ parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogn
   niente»; i Jolly «un qualcosa di più grafico, di più piccolino»; in basso «bisogna scrivere meglio 113 minuti di cosa. Potrebbe essere di camminata. Però se Slow lo dice […] non serve»; Storico e Impostazioni: «Non mi
   fanno impazzire tutti quei box a livello grafico, ma […] mi interessa oggettivamente molto poco»; widget «molto bello, ma forse lo farei graficamente più semplice, con la mascotte, i passi e al massimo un'indicazione di
   quanto siamo avanti o indietro rispetto alla nostra normalità, ma non metterei sfondi» → D-076, T-056, T-057
+- **24/12/2026**, build coi ritocchi su TestFlight a collaudo finito: «Sì, mandala» → D-077
 - **24/12/2026**, bozze di T-056 (Home A, B, C; widget 1, 2): «home farei B, widget farei 2»; sulla scritta in basso proposta, niente da dire → T-057 B
 - **24/12/2026**, immagini nuove per lo store: «Dopo la mia prova» → dopo T-057
 - **24/12/2026**, sette correzioni alla pagina di supporto: «Vanno bene» → T-048

@@ -29,6 +29,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-077 Sì alla build coi ritocchi (24/12/2026, William).** «Sì, mandala», alla domanda se mandarla subito su TestFlight a collaudo finito e senza difetti gravi. Vale per **una** build con T-054 e T-057, a CI verde.
+  Non vale per lo store né per l'unione in `main`. → T-057
 - **D-076 Ritocchi dopo la 1.264.1 (24/12/2026, William).** «va molto bene, onestamente». Cambia: serie senza bandiera, con un'icona che si capisca; via la fascetta sotto la serie; Jolly più piccoli e più grafici;
   in basso si dice minuti di che cosa, e non serve se lo dice già Slo; widget «molto semplice e leggibile»: Slo, passi e al massimo quanto siamo avanti o indietro rispetto al solito, senza sfondi; l'apertura con
   Slo a ogni avvio finché si è in TestFlight, nello store solo la prima volta. Storico e Impostazioni restano come sono: i riquadri non lo entusiasmano, ma gli interessano poco. Il confronto col solito può quindi stare nel

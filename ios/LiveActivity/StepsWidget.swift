@@ -3,12 +3,11 @@ import SwiftUI
 import WidgetKit
 import StepTellerCore
 
-/// «Today's steps» widget with Slo on her road (T-039): small and medium on the Home Screen (in the light
-/// of the app at that hour) and, on the lock screen, circular, rectangular and inline. A tap opens Home.
+/// «Today's steps» widget with Slo (T-057): small and medium on the Home Screen and, on the lock screen, circular, rectangular and inline. A tap opens Home.
 struct StepsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "StepsWidget", provider: StepsTimelineProvider()) { entry in
-            StepsWidgetEntryView(data: entry.data, date: entry.date)
+            StepsWidgetEntryView(data: entry.data)
                 .widgetURL(URL(string: "stepteller://oggi"))
         }
         .configurationDisplayName(L10n.text("w.gallery.name"))
@@ -22,8 +21,6 @@ struct StepsWidget: Widget {
 struct StepsWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
     let data: WidgetSnapshot
-    let date: Date
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         switch family {
@@ -36,28 +33,28 @@ struct StepsWidgetEntryView: View {
                   ?? L10n.text("w.inline.none"), systemImage: "flag.fill")
                 .containerBackground(for: .widget) { Color.clear }
         case .systemMedium:
-            road(medium: true)
+            home(medium: true)
         default:
-            road(medium: false)
+            home(medium: false)
         }
     }
 
-    private func road(medium: Bool) -> some View {
-        let light = SharedStore.theme.light(now: date, phoneIsDark: scheme == .dark)
-        return WidgetRoadView(data: data, medium: medium, light: light)
-            .containerBackground(for: .widget) { WidgetWorld(plan: data.plan, medium: medium, light: light) }
+    private func home(medium: Bool) -> some View {
+        WidgetHomeView(data: data, medium: medium).containerBackground(for: .widget) { WidgetSky() }
     }
 }
 
 struct StepsEntry: TimelineEntry {
     let date: Date
     let data: WidgetSnapshot
+    /// The moment of the count compared with the usual.
+    var counted: Date? = nil
 }
 
 struct StepsTimelineProvider: TimelineProvider {
     func placeholder(in context: Context) -> StepsEntry {
         StepsEntry(date: Date(), data: WidgetSnapshot(plan: Plan(goal: 10_000, steps: 3_465, speed: SpeedTrack.defaultSpeed),
-                                                      streak: 14, jolly: 2, unit: Units.current))
+                                                      streak: 14, jolly: 2, unit: Units.current, standing: .ahead(600)))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (StepsEntry) -> Void) {
@@ -73,34 +70,39 @@ struct StepsTimelineProvider: TimelineProvider {
         }
     }
 
-    /// The same steps in the next light, and none after midnight, also if iOS does not call again.
+    /// What changes also if iOS does not call again: the comparison with the usual grows old, and after midnight there are no steps.
     private func later(_ now: StepsEntry) -> [StepsEntry] {
-        SloLight.turns(SharedStore.theme.theme, after: now.date, calendar: .current).map { date in
-            guard !Calendar.current.isDate(date, inSameDayAs: now.date), now.data.plan != nil else { return StepsEntry(date: date, data: now.data) }
-            let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
-            return StepsEntry(date: date, data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))
+        guard now.data.plan != nil else { return [] }
+        var out: [StepsEntry] = []
+        if let counted = now.counted, let end = WidgetMoments.comparisonEnds(counted: counted, now: now.date, calendar: .current) {
+            var data = now.data
+            data.standing = nil
+            out.append(StepsEntry(date: end, data: data))
         }
+        let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
+        return out + [StepsEntry(date: WidgetMoments.midnight(after: now.date, calendar: .current), data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))]
     }
 
     /// Steps from Health; with the phone locked Health does not answer and the last value saved by the app is used.
     private func entry() async -> StepsEntry {
         let now = Date()
         SloNote.retireRoasts()                                       // of 1.3, also before the app is opened
-        var steps = await WidgetHealth.todaySteps(now: now)
+        var steps = await WidgetHealth.todaySteps(now: now), comparison: UsualComparison?
         if let s = steps {
-            SharedStore.saveSteps(s, now: now)
+            comparison = SharedStore.saveSteps(s, usual: UsualFile.load()?.usual, now: now)
             await WidgetReminder.update(freshSteps: s, now: now)     // tonight's notification follows the count
             await WidgetEvents.update(freshSteps: s, now: now)       // «goal reached» as soon as the count says so
         } else {
             // past midnight a locked phone (or a day without a step yet) says nothing: the road starts again from 0
             steps = SharedStore.cachedStepsToday(now: now) ?? (SharedStore.isNewDay(now: now) ? 0 : nil)
+            comparison = steps.flatMap { SharedStore.comparison(of: $0, now: now) }
         }
         let plan = steps.map {
             // same speed as the Home slider and the same calibrated cadence model as the app
             Plan(goal: SharedStore.goal, steps: $0, speed: SharedStore.speed, model: SharedStore.calibration.model)
         }
         return StepsEntry(date: now, data: WidgetSnapshot(plan: plan, streak: SharedStore.streak, jolly: SharedStore.jolly,
-                                                          unit: Units.current))
+                                                          unit: Units.current, standing: comparison?.standing), counted: comparison?.counted)
     }
 }
 

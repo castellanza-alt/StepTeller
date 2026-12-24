@@ -118,7 +118,7 @@ struct HomeView: View {
     private func numbers(_ view: some View) -> some View {
         view
         .onChange(of: store.roadPosition) { _, _ in if ready { walk() } }
-        .onChange(of: store.plan) { _, _ in remote.count.show(remote.count.steps, share: nil) }
+        .onChange(of: store.plan) { _, _ in store.updateSloLine(); remote.count.show(remote.count.steps, share: nil) }
         .onChange(of: store.knowsToday) { _, now in if now, ready { walk(); welcome() } }
         .onChange(of: store.steps) { _, _ in store.updateSloLine(); if ready { walk() } }
         .onChange(of: store.goal) { _, _ in store.updateSloLine() }
@@ -158,6 +158,9 @@ struct HomeView: View {
         }
     }
 
+    /// Her words are there: not on her way, nor with the road moved or a celebration.
+    private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
+
     /// Until Slo gets to the flag today does not count: it would tell the ending.
     private var streak: Int {
         store.history.streak.shownStreak(arrived: store.walkedSteps >= store.goal && !untoldFlag, today: Calendar.current.startOfDay(for: Date()))
@@ -175,7 +178,8 @@ struct HomeView: View {
         // where Slo stands higher the mountain goes up with her
         s.moon = l.raised == nil && !l.short && !open
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits
-        s.ticket = CGPoint(x: 80 * l.u, y: l.top + 163 * l.u)
+        let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle
+        s.ticket = CGPoint(x: card.x * l.u, y: l.top + card.y * l.u)
         if let party {
             let score = show.score, still = large || (l.short && !party.isGoal), zoom: CGFloat = still ? 1 : l.short ? 1.08 : 1.18
             if party.isGoal {
@@ -204,7 +208,7 @@ struct HomeView: View {
     private func startCount() {
         remote.count.read = { [store] n in
             let plan = Plan(goal: store.goal, steps: n, speed: store.speed, model: store.model)
-            return DayCount.Words(place: L10n.text(store.road.whereNow(steps: n)), left: L10n.text(HomeTexts.left(plan)), done: plan.isDone)
+            return DayCount.Words(left: L10n.text(HomeTexts.walk(plan)), short: L10n.text(HomeTexts.left(plan)), done: plan.isDone)
         }
         remote.count.show(store.walkedSteps, share: nil)
     }
@@ -352,16 +356,16 @@ struct HomeView: View {
     }
 
     @ViewBuilder private func interface(_ l: HomeLayout) -> some View {
-        let u = l.u, known = store.knowsToday, asleep = store.isSloAsleep()
-        // what is over the bubble: the plates, the ticket or the two buttons
-        let over = l.top + (large || !store.knowsStreak ? 122 : 186) * u, room = max(70, l.head - 20 - over)
+        let u = l.u, asleep = store.isSloAsleep()
+        // what is over the bubble: the signs and the two buttons
+        let over = l.top + 122 * u, room = max(70, l.head - 20 - over)
         if away {
             backButton(l).transition(.opacity).accessibilitySortPriority(10)
         } else {
             if shouting {
                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
-            } else if let line = store.sloLine, met, !walking, party == nil, !backing, !flagWaits {
+            } else if let line = store.sloLine, speaking {
                 // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
                 let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
@@ -383,7 +387,7 @@ struct HomeView: View {
                 .offset(x: 52 * u, y: l.head)
         }
         // without Health, or before it is read for the first time, the streak is not known: no «0 days»
-        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, halftone: halftone, known: known, hold: untoldFlag ? L10n.text(store.road.whereNow(steps: max(0, store.goal - 1))) : nil, u: u, count: remote.count).offset(y: l.top) }
+        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, u: u).offset(y: l.top) }
         SignButton(sign: .bars, label: L10n.text("top.storico.vo"), center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
         SignButton(sign: .sliders, label: L10n.text("set.title"), center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
 
@@ -403,7 +407,7 @@ struct HomeView: View {
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
         let u = l.u, known = store.knowsToday
         if !store.lacksData {
-            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, u: u, count: remote.count)
+            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, told: speaking && store.sloLine?.tellsGoalMinutes == true, u: u, count: remote.count)
                 .offset(y: l.base)
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
@@ -494,47 +498,49 @@ struct HomeLayout {
 
 // MARK: pieces
 
-/// The days with how much of the road is done, and the Jolly days.
+/// The days in a row and the Jolly days: only signs and numbers. VoiceOver says the words.
 private struct TopSigns: View {
-    let streak, jumps, jolly, jollyJumps: Int
-    let large, halftone, known: Bool
-    /// Her shout is on: the line of before.
-    let hold: String?
-    let u: CGFloat
-    let count: DayCount
-    var body: some View {
-        let place = !known ? "" : count.words.done ? hold ?? count.words.place : count.words.place
-        ZStack(alignment: .topLeading) {
-            if large {
-                let a = LocalFormat.integer(streak), b = LocalFormat.integer(jolly)
-                let w = [a, b].map { 60 + ComicType.width($0, 32, rounded: true) }
-                ComicCanvas(area: CGRect(x: 0, y: 55, width: 281, height: 70), u: u) { cg in
-                    cg.plate(a, x: 16, width: w[0], size: 32, jolly: false)
-                    cg.plate(b, x: 26 + w[0], width: w[1], size: 32, jolly: true, full: jolly > 0)
-                }
-                .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.2, y: 0.5)))
-            } else {
-                ZStack(alignment: .topLeading) {
-                    ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { [halftone] cg in
-                        cg.title(L10n.text(HomeTexts.days(streak)).uppercased(), place.uppercased(), dots: halftone)
-                    }
-                    .id(place).transition(.opacity)
-                }
-                .animation(.easeInOut(duration: 0.2), value: place)
-                .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
-                ComicCanvas(area: CGRect(x: 0, y: 120, width: 240, height: 75), u: u) { cg in
-                    cg.ticket(L10n.text(Phrase("home.jolly", .number(jolly), plural: jolly)).uppercased(), full: jolly > 0)
-                }
-                .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
-            }
-            Color.clear.frame(width: (large ? 104 : 200) * u, height: 60 * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilityValue(place).accessibilitySortPriority(6)
-                .offset(x: 16 * u, y: 60 * u)
-            Color.clear.frame(width: 110 * u, height: (large ? 60 : 44) * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
-                .offset(x: (large ? 130 : 20) * u, y: (large ? 60 : 138) * u)
+    /// Where the two signs are, in the measures of the drawing.
+    struct Places {
+        let days, jolly: String
+        let large: Bool
+        /// Of the days, and where the card begins.
+        let width, card: CGFloat, scale: CGFloat
+        init(streak: Int, jolly n: Int, large: Bool) {
+            self.large = large
+            days = LocalFormat.integer(streak); jolly = LocalFormat.integer(n)
+            width = ComicType.width(days, large ? 44 : 38)
+            card = width + (large ? 70 : 64)
+            // the buttons begin at 279
+            scale = min(1, 255 / (card + (large ? 35.5 : 31) + ComicType.width(jolly, large ? 36 : 29)))
+        }
+        /// The middle of the Jolly card, where an earned one flies.
+        var middle: CGPoint { large ? CGPoint(x: 18 + (84 + width) * scale, y: 60 + 28.5 * scale) : CGPoint(x: 20 + (73.5 + width) * scale, y: 60 + (20 - 0.07 * width) * scale) }
+        func placed(_ cg: CGContext, _ draw: () -> Void) {
+            if large { cg.placed(18, 60, scale: scale, draw) } else { cg.placed(20, 60, turn: -4, slant: -5, scale: scale, draw) }
         }
     }
+    let streak, jumps, jolly, jollyJumps: Int
+    let large: Bool
+    let u: CGFloat
+    private static let area = CGRect(x: 0, y: 25, width: 290, height: 125)
+
+    var body: some View {
+        let p = Places(streak: streak, jolly: jolly, large: large), card = p.middle
+        ZStack(alignment: .topLeading) {
+            ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.daysSign(p.days, lit: streak > 0, large: large) } }
+                .modifier(Jump(times: jumps, anchor: anchor(CGPoint(x: 39, y: 106))))
+            ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.jollySign(p.jolly, full: jolly > 0, x: p.card, large: large) } }
+                .modifier(Jump(times: jollyJumps, anchor: anchor(card)))
+            Color.clear.frame(width: (card.x - 43.5) * u, height: 50 * u).allowsHitTesting(false)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilitySortPriority(6)
+                .offset(x: 16 * u, y: 60 * u)
+            Color.clear.frame(width: 64 * u, height: 50 * u).allowsHitTesting(false)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
+                .offset(x: (card.x - 17) * u, y: 60 * u)
+        }
+    }
+    private func anchor(_ p: CGPoint) -> UnitPoint { UnitPoint(x: p.x / Self.area.width, y: (p.y - Self.area.minY) / Self.area.height) }
 }
 
 /// A small jump, when the streak goes up.
@@ -560,6 +566,8 @@ private struct DayNumber: View {
     let ribbonScale: CGFloat
     /// Whether the ribbon with the minutes, or «Obiettivo raggiunto!», is there.
     let left: Bool
+    /// Slo is saying the same minutes: they go, and nothing else moves.
+    let told: Bool
     let u: CGFloat
     let count: DayCount
     var body: some View {
@@ -574,7 +582,7 @@ private struct DayNumber: View {
             }
             .animation(count.fades ? .easeInOut(duration: 0.3) : nil, value: steps)
             if large {
-                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.left) }
+                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.short).opacity(told && !words.done ? 0 : 1) }
                     .slo(15, .heavy).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Comic.ink)
                     .padding(.horizontal, 14).padding(.vertical, 6)
                     .frame(width: 361 * u, height: 88 * u, alignment: .leading)
@@ -585,9 +593,10 @@ private struct DayNumber: View {
                 ComicCanvas(area: CGRect(x: 0, y: 795, width: 393, height: 57), u: u) { [ribbonScale] cg in
                     cg.ribbon(words.left, 24, 812, size: 12.5 * ribbonScale, turn: -1.5, red: words.done)
                 }
-                .opacity(left || !words.done ? 1 : 0)
+                .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
             }
         }
+        .animation(.easeOut(duration: 0.2), value: told)
         .opacity(untrue ? 0 : 1)
     }
 }

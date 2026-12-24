@@ -64,6 +64,17 @@ final class UsualTests: XCTestCase {
         XCTAssertEqual(u.days.filter(\.weekend).count, 16)
     }
 
+    /// The day and the minute are the phone's: Slo and the widget ask in the same way.
+    func testAtAMoment() {
+        let u = Usual(days: flat(40) + flat(10, weekend: true, times: 2))
+        // Thursday 24 and Saturday 26 December 2026, at half past twelve
+        for (day, weekend) in [(24, false), (26, true)] {
+            for steps in stride(from: 0, through: 9_000, by: 450) {
+                XCTAssertEqual(u.standing(steps: steps, at: date(12, day, 12, 30), calendar: calendar), u.standing(steps: steps, minuteOfDay: 750, weekend: weekend))
+            }
+        }
+    }
+
     func testOnlyTheWindowAndNotToday() {
         let now = date(12, 23, 15)
         XCTAssertEqual(Usual.start(now: now, calendar: calendar), date(10, 28))

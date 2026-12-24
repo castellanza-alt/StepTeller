@@ -1,6 +1,5 @@
 import StepTellerCore
 import SwiftUI
-import WidgetKit
 
 enum AppPage { case history, settings }
 
@@ -32,6 +31,10 @@ struct RootView: View {
     @State private var replaying = false
     /// The introduction was done before Slo had an entrance: once more, once only. Decided at launch.
     @State private var meetingAgain = false
+    /// In TestFlight, at every launch from nothing: the opening once more, for who has nothing left to see (D-076). It changes nothing.
+    @State private var seeingAgain = false
+    /// This launch has decided already: a window that iOS makes again is not a new launch.
+    private static var opened = false
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
@@ -60,23 +63,27 @@ struct RootView: View {
             screen = n
             path = n == 0 || d.bool(forKey: "stepteller.debugExisting") ? .existing : .new
         } else if ProcessInfo.processInfo.arguments.contains("-stepteller.debugSteps") {
-            skip = true                    // also with `-1`, which UserDefaults does not read as a value
+            skip = d.object(forKey: "stepteller.debugTestFlight") == nil          // also with `-1`, which UserDefaults does not read as a value
         }
         #endif
         _page = State(initialValue: first)
         _replaying = State(initialValue: path != nil)
-        _meetingAgain = State(initialValue: !skip && path == nil && Onboarding.meetsAgain())
+        let meets = !skip && path == nil && Onboarding.meetsAgain(), saved = UserDefaults.standard
+        let again = !skip && path == nil && !Self.opened && Opening.comesAgain(testFlight: Onboarding.isTestFlight, introDone: saved.bool(forKey: Onboarding.doneKey),
+                                                               sloMet: saved.bool(forKey: Onboarding.sloKey), meetsAgain: meets)
+        _meetingAgain = State(initialValue: meets)
+        _seeingAgain = State(initialValue: again)
         skipIntro = skip
         debugPath = path
         debugScreen = screen
-        if introPath != nil { if path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue { IntroScene.prepare() } }
+        if introPath != nil, path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue(again: again) { IntroScene.prepare() }
     }
 
     private var introPath: Onboarding.Path? {
         if replaying { return debugPath ?? .replay }
         if skipIntro { return nil }
         if !onboardingDone { return .new }
-        return sloMet && !meetingAgain ? nil : .existing
+        return sloMet && !meetingAgain && !seeingAgain ? nil : .existing
     }
     private var showsIntro: Bool { introPath != nil }
     private var themeMode: ThemeMode { ThemeMode(rawValue: themeModeRaw) ?? .system }
@@ -91,7 +98,7 @@ struct RootView: View {
             ZStack {
                 palette.sky.ignoresSafeArea()
                 if let introPath {
-                    IntroView(path: introPath, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
+                    IntroView(path: introPath, again: seeingAgain, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
                     HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
@@ -123,25 +130,26 @@ struct RootView: View {
             // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
             .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
         }
-        .onChange(of: themeModeRaw, initial: true) { _, _ in
-            guard SharedStore.theme != themeMode else { return }
-            SharedStore.theme = themeMode
-            WidgetCenter.shared.reloadAllTimelines()
-        }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
-            if url.scheme == "stepteller", url.host == "oggi" { show(nil) }
+            if url.scheme == "stepteller", url.host == "oggi" { openHome() }
         }
-        // Health, observation and reminders start only once the introduction is done.
+        // Health, observation and reminders start only once the introduction is done; seen again, they do not wait for it.
         .task(id: showsIntro) {
             // Health does not wait for it: just switched on, iOS may take many seconds to answer
             Task { await store.retireOldVoice() }
-            if !showsIntro { await store.start() }
+            if seeingAgain { Task { await store.start() } } else if !showsIntro { await store.start() }
             // and its first answer may be an empty list: once more, later
             try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled { await store.retireOldVoice() }
         }
-        .onAppear { callParty() }
+        .onAppear {
+            Self.opened = true
+            store.holdsCards = seeingAgain
+            // the notification that launched the app may have been told before this view was there
+            if store.homeRequests > 0 { openHome() }
+            callParty()
+        }
         .onChange(of: store.popups.first) { _, _ in callParty() }
         .onChange(of: store.walkedSteps) { _, _ in callParty() }
         .onChange(of: show.now) { _, _ in markSeen() }
@@ -153,7 +161,7 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             Task {
-                if phase == .active { if !showsIntro { await store.becameActive() } }
+                if phase == .active { if !showsIntro || seeingAgain { await store.becameActive() } }
                 else if phase == .background { await store.becameInactive() }
             }
             if phase != .inactive { Task { await store.retireOldVoice() } }
@@ -170,7 +178,7 @@ struct RootView: View {
         .onChange(of: store.lastUpdate) { _, _ in callParty() }
         .onChange(of: store.history.refreshedAt) { _, _ in callParty() }
         .onChange(of: store.eventsCheckedAt) { _, _ in callParty() }
-        .onChange(of: store.homeRequests) { _, _ in show(nil) }      // a notification was tapped
+        .onChange(of: store.homeRequests) { _, _ in openHome() }      // a notification was tapped
         .onChange(of: page) { _, now in
             if now == nil { markSeen(); callParty() } else if onStage != nil { show.finish() }
         }
@@ -193,6 +201,23 @@ struct RootView: View {
         withAnimation(still ? .easeOut(duration: 0.2) : .spring(duration: 0.38, bounce: 0)) { page = new }
     }
 
+    /// From a widget or a notification one wants the Home: Slo's opening seen again gives way.
+    private func openHome() {
+        if seeingAgain, !leavingIntro {
+            endSeeingAgain()
+            IntroScene.drop()
+            callParty()
+        }
+        show(nil)
+    }
+
+    /// What was held is told by the check that `task(id: showsIntro)` makes now; the goal waits for it, to come after the Jolly cards.
+    private func endSeeingAgain() {
+        store.holdsCards = false
+        activeSince = Date()
+        seeingAgain = false
+    }
+
     private func replay() {
         page = nil
         withAnimation(.easeInOut(duration: 0.3)) { replaying = true }
@@ -200,7 +225,7 @@ struct RootView: View {
 
     /// Slo has run off the road of the introduction: the next panel is the Home, with her in her place.
     private func introDone() {
-        guard !leavingIntro else { return }
+        guard showsIntro, !leavingIntro else { return }
         leavingIntro = true
         let cut = PanelCut()
         var now = Transaction()
@@ -210,6 +235,8 @@ struct RootView: View {
             sloMet = true
             replaying = false
             meetingAgain = false
+            // before Health is reread for the Home: with a quick answer, afterwards that reading would seem an old one
+            endSeeingAgain()
         }
         // also when she could not come in: the introduction is not shown again for this
         UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
@@ -217,8 +244,8 @@ struct RootView: View {
             // time to draw the Home behind the picture
             try? await Task.sleep(for: .seconds(0.25))
             await cut?.run(still: still)
-            activeSince = Date()
             leavingIntro = false
+            callParty()
             OldVoice.retireIcon()
         }
     }
@@ -231,7 +258,7 @@ extension RootView {
     /// with it, whose card would tell the ending. `queued`: the reading that queued the cards is the one the flag waits for.
     private func nextParty(queued: Bool = false) -> PartyItem? {
         // live state, not `scenePhase`: this also runs from tasks started earlier
-        guard UIApplication.shared.applicationState == .active, page == nil, !showsIntro else { return nil }
+        guard UIApplication.shared.applicationState == .active, page == nil, !showsIntro, !leavingIntro else { return nil }
         let card = store.popups.first, lastly = card.map(isEarnedToday) ?? false
         if let card, !lastly { return .jolly(card) }
         if goalDue(queued: queued) { return .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak) }

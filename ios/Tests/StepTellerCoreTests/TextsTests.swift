@@ -16,18 +16,18 @@ final class TextsTests: XCTestCase {
         // the core and the app underneath: names of states, prefixes, files, formats
         "SloVoice.swift": ["touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
         "RoastPlan.swift": ["roast.", "stepteller.roast."], "StreakEvents.swift": ["earned", "goal", "used", "stepteller.event."],
-        "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"],
-        "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "theme", "units"],
+        "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"], "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"],
+        "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "units"],
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
-        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta"],
+        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
         "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "light", "luna"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
         "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["fall", "lands", "opacity", "sway"],
-        "DayStrip.swift": ["testina", "contents", "fade", "hop", "in", "opacity", "wave"], "StepsWidgetView.swift": ["Sfondi", "medio", "piccolo", "testina"],
+        "DayStrip.swift": ["testina", "contents", "fade", "hop", "in", "opacity", "wave"],
         "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],
@@ -182,13 +182,14 @@ final class TextsTests: XCTestCase {
         for goal in [500, 10_000] {
             for percent in stride(from: 0.0, through: 112, by: 0.5) {
                 let steps = Int(Double(goal) * percent / 100), road = Road(goal: goal), plan = Plan(goal: goal, steps: steps, speed: 5)
-                say(road.whereNow(steps: steps)); say(HomeTexts.left(plan)); say(HomeTexts.spoken(plan)); say(HomeTexts.goal(goal))
-                say(HomeTexts.word(steps)); say(HomeTexts.days(steps)); say(SloVoice.readyRoad(goal: goal, steps: steps))
+                say(HomeTexts.left(plan)); say(HomeTexts.walk(plan)); say(HomeTexts.spoken(plan)); say(HomeTexts.goal(goal))
+                say(HomeTexts.word(steps)); say(SloVoice.readyRoad(goal: goal, steps: steps))
                 for status in [nil, DayStatus.reached, .saved, .missed] {
                     for today in [true, false] { for n in [nil, steps] {
                         say(SloVoice.historyDay(.day(Date(), dated: today), steps: n, goal: goal, status: status, isToday: today))
                     } }
                 }
+                for standing in [Usual.Standing.level, .ahead(600), .behind(600)] { if let line = HomeTexts.widgetLine(plan, standing) { say(line) } }
                 for hour in [0, 8, 14, 18, 20, 21, 23] { for standing in [nil, Usual.Standing.level, .ahead(300), .behind(300)] { for risk in 0..<4 { for name in [nil, "Marta"] {
                     let day = SloDay(steps: steps, goal: goal, stepsPerMinute: 100, minuteOfDay: hour * 60, streak: 5, willUseJolly: risk == 1, willBreak: risk == 2,
                                      hasData: risk < 3, stepsBefore: percent == 26 || percent == 51 || percent == 76 ? 0 : steps, standing: standing)

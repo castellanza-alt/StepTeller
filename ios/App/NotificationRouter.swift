@@ -7,7 +7,12 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate, @unc
     static let shared = NotificationRouter()
     @MainActor var onOpen: (() -> Void)?
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        await MainActor.run { onOpen?() }
+    /// Not the `async` form: that one answers iOS from another thread, and iOS closes an app that was starting from the tap (T-057).
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        Task { @MainActor in
+            onOpen?()
+            completionHandler()
+        }
     }
 }

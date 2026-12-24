@@ -19,6 +19,9 @@ enum WorldArt {
         return image
     }
 
-    enum Pose: String { case still = "ferma", walking = "cammina", asleep = "dorme", happy = "felice", cheering = "esulta", waving = "saluta" }
+    enum Pose: String { case still = "ferma", walking = "cammina", asleep = "dorme", happy = "felice", cheering = "esulta", waving = "saluta"
+        /// For the widgets: larger, only the part that is seen, only by day.
+        case close = "vicino", closeCheering = "vicino-festa"
+    }
     static func slo(_ pose: Pose, _ light: SloLight) -> UIImage? { image("slo/\(pose.rawValue)_\(light.rawValue).webp") }
 }

@@ -82,14 +82,7 @@ targets:
           - Info.plist
           - StepTellerWidgets.entitlements
           - PrivacyInfo.xcprivacy
-          - Sfondi
-      # Landscapes of the widgets (T-041 M4-6), already small: the extension opens one at a time.
-      - path: LiveActivity/Sfondi
-        type: folder
-        buildPhase: resources
       - path: App/Fonts/Anton-Regular.ttf
-        buildPhase: resources
-      - path: App/Assets.xcassets/testina.imageset/testina.png
         buildPhase: resources
       - path: LiveActivity/PrivacyInfo.xcprivacy
         buildPhase: resources

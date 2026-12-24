@@ -48,9 +48,9 @@ struct IntroView: View {
     /// As `launching`, for the tasks: they keep the view of when they began.
     @State private var launched = false
     /// Heights of the bubble, of the controls and of the button of each screen: from them comes where the road is.
-    @State private var bubbles: [Int: CGFloat] = [:]
-    @State private var panels: [Int: CGFloat] = [:]
-    @State private var buttons: [Int: CGFloat] = [:]
+    @State private var bubbles: [Page: CGFloat] = [:]
+    @State private var panels: [Page: CGFloat] = [:]
+    @State private var buttons: [Page: CGFloat] = [:]
     @State private var keyboard: CGFloat = 0
     /// The evening has fallen, on the reminder's screen.
     @State private var dusk = false
@@ -61,14 +61,15 @@ struct IntroView: View {
     @FocusState private var typing: Bool
     @AccessibilityFocusState private var reading: Bool
 
-    init(path: Onboarding.Path, startAt: Int? = nil, launching: Bool, onFinish: @escaping () -> Void) {
+    /// `again`: she comes in also for who has already seen her.
+    init(path: Onboarding.Path, again: Bool = false, startAt: Int? = nil, launching: Bool, onFinish: @escaping () -> Void) {
         self.path = path
         self.launching = launching
         self.onFinish = onFinish
         let first = startAt.flatMap { path.screens.contains($0) ? $0 : nil } ?? path.screens[0]
         _screen = State(initialValue: first)
         // known before the first frame, so that nobody shows before the entrance
-        let enters = path != .replay && first == path.screens[0] && Onboarding.entranceDue
+        let enters = path != .replay && first == path.screens[0] && Onboarding.entranceDue(again: again)
         _entering = State(initialValue: enters)
         _present = State(initialValue: !enters && !UIAccessibility.isReduceMotionEnabled)
     }
@@ -85,6 +86,12 @@ struct IntroView: View {
     private var light: SloLight { home.isNight ? .night : dusk ? .evening : .day }
     private var c: SloPalette { .of(home.isNight ? .night : .day, strong: contrast == .increased) }
     private var large: Bool { type.isAccessibilitySize }
+
+    /// A screen, in the letters of now.
+    private struct Page: Hashable { let screen: Int, type: DynamicTypeSize }
+    private var page: Page { Page(screen: screen, type: type) }
+    /// A height goes with its page: as tall as the one before it is still another, and SwiftUI tells only what changes.
+    private struct Tall: Equatable { let page: Page, height: CGFloat }
 
     var body: some View {
         GeometryReader { geo in
@@ -111,7 +118,6 @@ struct IntroView: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onChange(of: launching, initial: true) { _, now in launched = !now }
-        .onChange(of: type) { _, _ in bubbles = [:]; panels = [:]; buttons = [:] }
         .task {
             guard !loaded else { return }
             loaded = true
@@ -171,9 +177,9 @@ struct IntroView: View {
 
     private func layout(_ geo: GeometryProxy) -> Layout {
         var l = Layout(size: CGSize(width: geo.size.width, height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom), safeTop: geo.safeAreaInsets.top)
-        let u = l.u, usual: CGFloat = (screen == 6 ? 120 : 64) * u, panel = panels[screen] ?? Self.usual[screen] ?? 0
+        let u = l.u, usual: CGFloat = (screen == 6 ? 120 : 64) * u, panel = panels[page] ?? Self.usual[screen] ?? 0
         // a taller button grows upwards
-        l.button = l.base + (screen == 6 ? 700 : 762) * u - max(0, (buttons[screen] ?? usual) - usual)
+        l.button = l.base + (screen == 6 ? 700 : 762) * u - max(0, (buttons[page] ?? usual) - usual)
         let written = screen == 1 && keyboard > 0
         if written {
             l.controls = l.size.height - keyboard - 12 - panel
@@ -186,7 +192,7 @@ struct IntroView: View {
             l.edge = l.controls - l.grass
         }
         l.roof = written ? max(l.safeTop, 20) + 4 : 72 + l.up + 17
-        let k = (l.feet - l.gap - (bubbles[screen] ?? 0) - l.roof) / (187 * u)
+        let k = (l.feet - l.gap - (bubbles[page] ?? 0) - l.roof) / (187 * u)
         l.k = min(1, max(0.62, k))
         // very large letters: smaller still, and lower, before the words have to scroll
         let less = min(1, max(0, (0.62 - k) * 187 / (0.22 * 187 + 28)))
@@ -260,7 +266,7 @@ struct IntroView: View {
                 Group {
                     bubble(l).accessibilitySortPriority(3)
                     panel(l)
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in panels[screen] = $0 }
+                        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { panels[$0.page] = $0.height }
                         .padding(.horizontal, 24)
                         .offset(y: l.controls)
                         .opacity(beat >= 1 ? 1 : 0).allowsHitTesting(beat >= 1 && !busy).accessibilityHidden(beat < 1)
@@ -324,7 +330,7 @@ struct IntroView: View {
                 // its whole height, whatever room there is
                 Color.clear.frame(height: 0).overlay(alignment: .bottom) {
                     Bubble(tight: l.short) { words }.frame(width: max(1, l.size.width - 32)).fixedSize()
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in bubbles[screen] = max(bubbles[screen] ?? 0, $0) }
+                        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { bubbles[$0.page] = max(bubbles[$0.page] ?? 0, $0.height) }
                 }
                 .hidden().accessibilityHidden(true).allowsHitTesting(false)
                 Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
@@ -530,7 +536,7 @@ struct IntroView: View {
             }
         }
         .allowsHitTesting(!busy)          // not disabled: the plate would turn grey under the finger
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [screen] in if $0 > 0 { buttons[screen] = $0 } }
+        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { if $0.height > 0 { buttons[$0.page] = $0.height } }
         .padding(.horizontal, 24 * l.u)
         .offset(y: l.button)
         .transition(.opacity)
@@ -588,6 +594,11 @@ struct IntroView: View {
         opening?.cancel()
         opening = Task {
             if entering {
+                // woken up in the background: nothing is loaded for nobody
+                while UIApplication.shared.applicationState == .background {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    if Task.isCancelled { return }
+                }
                 scene.load(night: c.isNight)
                 // ten seconds on screen without an answer from the engine: the story starts without it
                 var waited = 0
@@ -609,7 +620,7 @@ struct IntroView: View {
             enter()
         }
     }
-    /// Slo's entrance, once on this phone, for who installs and for who updates; not with Reduce Motion, not in the replay.
+    /// Slo's entrance, once on this phone (in TestFlight at every launch), for who installs and for who updates; not with Reduce Motion, not in the replay.
     private func enter() {
         beats?.cancel()
         beats = Task {

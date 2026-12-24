@@ -96,6 +96,18 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   sciarpa, che si muove con lei, anche nel primo piano dell'avvio. La città è anche in primo avvio, Storico, Impostazioni, feste e widget: del
   paesaggio giapponese non resta niente. Solo file nuovi, 996 KB in meno. `scripts/strada.py` si ferma, senza toccare
   la cartella, se un pezzo non è alto un numero intero di punti.
+- Primo avvio, due minori dal collaudo (T-054): con l'obiettivo di oggi già raggiunto la festa parte da sola appena Slo arriva alla
+  bandiera, una volta sola e mai sopra la presentazione; su SE la spiegazione dell'avviso serale si legge intera anche arrivando
+  dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
+- Ritocchi, prima parte (T-057, D-076): nell'app installata da TestFlight l'apertura con Slo torna a ogni avvio da zero, senza cambiare
+  niente; nello store resta una volta sola. Non torna aprendo da una notifica o da un widget. La fascetta con i minuti in basso manca
+  quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget, sul telefono e fuori dai backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
+- Ritocchi, seconda parte (T-057, D-076, Home B e widget 2 di T-056): in alto nella Home una fiamma coi giorni di fila e una carta coi Jolly,
+  senza parole, grigie a zero; via targa, bandiera e fascetta. In basso «N minuti di camminata all'obiettivo». Widget piccolo e medio su
+  fondo blu, blu notte col telefono scuro: passi, una riga («700 meno del solito», «Obiettivo raggiunto!») e Slo da vicino; via i paesaggi
+  dei widget, 1,9 MB. Quattro testi nuovi in dieci lingue.
+- Ritocchi, terza parte (T-057): il confronto col solito resta sul widget anche a telefono bloccato, per 2 ore al massimo e mai oltre
+  mezzanotte: accanto all'ultimo conteggio si salva solo il risultato, il solito ora per ora resta protetto. Francese più corto nel widget.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

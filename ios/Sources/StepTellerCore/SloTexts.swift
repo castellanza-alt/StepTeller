@@ -10,26 +10,23 @@ enum SloTexts {
     /// Only where a stop is still ahead.
     static let near = ["slo.near.quarter", "slo.near.half", "slo.near.three"]
     static let thereIsTime = ["slo.time.quarter", "slo.time.half", "slo.time.three"]
+    /// Lines with the minutes to the goal, the same count as `HomeTexts.walk` and `left`.
+    static let goalMinutes: Set = [walk[3], "slo.evening.near", "slo.push", "slo.push.last"]
     static let touch = ["slo.touch.slow", "slo.touch.step"]
 
-    /// The red line before and after each stop: Slo's own phrases on the stops go with these.
-    static let stopNear = ["road.quarter.near", "road.half.near", "road.three.near"]
-    static let stopDone = ["road.quarter", "road.half", "road.three"]
-
-    /// Where the road is, from the first percent that is no longer inside: the red line under the days, and the end of a day without the goal
-    /// in the History (nil: only the steps).
-    static let stretches: [(below: Int, now: String, history: String?)] = [
-        (1, "road.start", nil),
-        (15, "road.beginning", nil),
-        (25, stopNear[0], "history.missed.quarter.near"),
-        (40, stopDone[0], "history.missed.quarter"),
-        (50, stopNear[1], "history.missed.half.near"),
-        (65, stopDone[1], "history.missed.half"),
-        (75, stopNear[2], "history.missed.three.near"),
-        (90, stopDone[2], "history.missed.three"),
-        (100, "road.almost", "history.missed.almost"),
+    /// The road in stretches, from the first percent that is no longer inside: the stop that is near or just done (0 … 2), for Slo's phrases,
+    /// and the end of a day without the goal in the History (nil: only the steps).
+    static let stretches: [(below: Int, stop: Stretch, history: String?)] = [
+        (15, .none, nil),
+        (25, .near(0), "history.missed.quarter.near"),
+        (40, .past(0), "history.missed.quarter"),
+        (50, .near(1), "history.missed.half.near"),
+        (65, .past(1), "history.missed.half"),
+        (75, .near(2), "history.missed.three.near"),
+        (90, .past(2), "history.missed.three"),
+        (100, .none, "history.missed.almost"),
     ]
-    static let flagTaken = "home.done.vo"
+    enum Stretch: Equatable { case none, near(Int), past(Int) }
 }
 
 /// The words of the comic Home (T-042) and of the widgets.
@@ -38,9 +35,20 @@ public enum HomeTexts {
     /// «passi», beside the number.
     public static func word(_ steps: Int) -> Phrase { Phrase("unit.steps", plural: steps) }
     public static func goal(_ n: Int) -> Phrase { Phrase("w.of", .number(n)) }
-    public static func days(_ n: Int) -> Phrase { Phrase("home.days", .number(n), plural: n) }
-    /// Under the road, and in the widgets.
+    /// Under the road.
+    public static func walk(_ p: Plan) -> Phrase { p.isDone ? done : Phrase("home.togo.walk", .number(p.minutes), plural: p.minutes) }
+    /// In the widgets of the lock screen and with very large text, where there is less room.
     public static func left(_ p: Plan) -> Phrase { p.isDone ? done : Phrase("w.togo", .number(p.minutes)) }
+    /// The only line of the widgets of the Home Screen: the goal once reached, else the comparison with the usual; nil where there is no usual.
+    public static func widgetLine(_ p: Plan, _ standing: Usual.Standing?) -> Phrase? {
+        if p.isDone { return done }
+        return switch standing {
+        case .behind(let n)?: Phrase("w.usual.less", .number(n))
+        case .ahead(let n)?: Phrase("w.usual.more", .number(n))
+        case .level?: Phrase("w.usual.level")
+        case nil: nil
+        }
+    }
     /// The whole count for VoiceOver.
     public static func spoken(_ p: Plan) -> Phrase {
         if p.isDone { return Phrase("w.vo.reached", .number(p.steps), .number(p.goal)) }

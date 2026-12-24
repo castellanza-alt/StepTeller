@@ -72,9 +72,8 @@ Corretto l'accento sulle maiuscole della seconda riga («QU'À», «GEHÖREN»),
 ## Che cosa non convince
 Niente impedisce di usarle. In ordine di peso:
 1. **Widget in giapponese, coreano e cinese (la 3): accanto al numero c'è «numero di passi», non «passi»** («6,240 歩数», «걸음 수», «步数», «步數»). Sulla Home l'app scrive giusto («歩», «걸음», «步»). È un testo dell'app, `w.lock.steps` in `Shared/Widget.xcstrings`: basta usare le parole di `goal.unit`. Poi si rifà solo la 3 in quelle quattro lingue: `T060_NOMI="blocco widget" scatta.sh APP ja ko zh-Hans zh-Hant`, circa 5 minuti.
-2. **Cinese tradizionale, titolo della 2:** «還差幾步？» di solito si dice per pochi passi, e sotto ce ne sono 2.700. Il semplificato dice «多少步». Dubbio per il Traduttore.
-3. Nella 6 due a capo dell'app lasciano una parola da sola a fine riga: inglese «I / only read», cinese semplificato «我 / 不写入». Si nota solo ingrandendo.
-4. Nella 5 titolo e targa dell'app si somigliano in quasi tutte le lingue, di più in francese («Que de chemin parcouru !» e «Le chemin parcouru»). È così anche in italiano, già approvato.
+2. Nella 6 due a capo dell'app lasciano una parola da sola a fine riga: inglese «I / only read», cinese semplificato «我 / 不写入». Si nota solo ingrandendo.
+3. Nella 5 titolo e targa dell'app si somigliano in quasi tutte le lingue, di più in francese («Que de chemin parcouru !» e «Le chemin parcouru»). È così anche in italiano, già approvato.
 
 «Niente account» nella 6 resta (deciso).
 
@@ -101,3 +100,4 @@ Mancano il sì di William e poi le altre nove lingue. Nessuna spesa, niente su A
 24/12/2026, sera, **sessanta immagini finite**, tutte dello stesso giorno (scatti 18:43–19:19) e dello stesso codice, 962905c compilato da un'esportazione del commit; titoli del commit 920d098. Totale della settimana 40.170, come nell'italiano approvato.
 Guardate tutte: nessuna parola tagliata, fumetto della 2 con a capo buoni in ogni lingua, numeri scritti nel modo del paese (6.240, 6,240, 6240, 6 240), niente fuori dalle targhe dell'app, widget tradotti davvero. Rifatta la festa in giapponese e cinese semplificato, dove Slo non esultava; corretta l'ora dello spagnolo nella 3 (il telefono scrive 09:41).
 Simulatore «T060» spento. Nessuna spesa, niente su App Store Connect, nessun file cancellato.
+Poi, col commit 5ca221c del Traduttore, rimontata solo la 2 nei due cinesi: «quanti» ora è quello dei numeri grandi («多少»), nel titolo tradizionale e nelle due targhe. Segni ricontrollati, nessuno manca; foglio unico rifatto.

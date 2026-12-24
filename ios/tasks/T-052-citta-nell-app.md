@@ -25,7 +25,8 @@ Specifica: «Seconda consegna · B» in `T-046-citta.md`. Guardati dal Director;
 4. Una passata a schermo: nessun pezzo del paesaggio giapponese, nessuna Slo senza sciarpa, tranne l'icona e il volto nelle notifiche, che restano quelli di D-066.
 
 ## C. Dopo B (aggiunto il 24/12 dal Director)
-1. **Lanterna sotto l'arco:** il quadrato giallo dietro il cappello, di sera e di notte. Lo corregge il Designer (`case_sera_6`, `case_notte_6`, e i fondali dei widget se si vede anche lì): copiarli quando arrivano.
+1. **Lanterna sotto l'arco:** il quadrato giallo dietro il cappello, di sera e di notte. **Corretta dal Designer (bc9d4d9), guardata dal Director:** 38 file da ricopiare da `t046/consegna/`, i 18 `case_sera_*` e `case_notte_*` di `Strada/` e i 20 `*-sera` e `*-notte` di `Sfondi/`. Stesse misure; corretti
+   anche i lampioni e l'ombra dietro la fontana.
 2. **Pause nella camminata:** due o tre di circa 170 millesimi a ogni giro, sempre negli stessi punti, già in T-051. William chiede un movimento «fluidissimo (60 fps)», quindi si cerca la causa adesso. Per prima cosa
    capire se è l'app o la registrazione del Simulatore (stessa corsa con Instruments, che vede anche il processo di disegno di iOS e non solo il thread principale). Le immagini sono già decodificate fuori dal thread
    principale: guardare che cosa succede in quei punti (pezzo nuovo che entra, treno, acqua, tappa presa, fumetto). Se la correzione è piccola si fa; se è grande o la causa è solo del Simulatore, si scrive nell'Esito e

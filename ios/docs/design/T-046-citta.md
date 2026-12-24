@@ -14,7 +14,7 @@ Tutto in `/Volumes/SSD/Temp/NEAT/t046/consegna/`. Nomi, misure e formato sono qu
 | `Intro/slo-entrata.riv` | `App/Intro/slo-entrata.riv` | idem; `volto.json` resta quello di oggi |
 | `Mondo/slo/` (18 pose) | `Shared/Mondo/slo/` | servono già ora: sono l'immagine che si vede prima che Slo si animi. Senza, la sciarpa comparirebbe di colpo |
 
-**`scripts/strada.py`: tre valori da cambiare**, altrimenti alla prossima volta riscrive un `mondo.json` sbagliato (quello consegnato è già giusto).
+**`scripts/strada.py`: quattro valori da cambiare**, altrimenti alla prossima volta riscrive un `mondo.json` sbagliato (quello consegnato è già giusto).
 I piani interi da cui ripartire sono in `consegna/piani/`.
 
 | Valore | Oggi | Nuovo | Perché |
@@ -22,6 +22,9 @@ I piani interi da cui ripartire sono in `consegna/piani/`.
 | `train` | `from 250, to 688` | `from 150, to 700` | esce da dietro la casa gialla, sparisce dietro il palazzo color cotto |
 | `water` | `q(925, 505, 290, 77)` | `q(1058, 505, 290, 77)` | il torrente ora passa sotto il ponte |
 | `lamps` | `[1292, 508], [1717, 492]` | `[1582.7, 535.3]` | trema solo la lanterna sotto l'arco dell'orologio; i lampioni hanno la luce ferma, già dipinta |
+
+**Corretto il 24/12 dopo la consegna:** i 18 pezzi di `citta` erano alti un pixel più del dichiarato, perché l'ultima riga del piano (1810) non è multiplo di 3. In `PIANI` il quarto valore da
+cambiare è `("citta", .45, 1810)` → `("citta", .45, 1809)`. Rifatti solo quei 18; `mondo.json` è rimasto uguale. Ora tutti i 99 pezzi misurano `h × 3`: chi ha copiato la cartella prima li ricopi.
 
 **Da cancellare per il pezzo A: niente.** L'elenco dei file giapponesi da togliere arriva col pezzo B; della strada non ne resta nessuno, sono tutti sovrascritti.
 Fino al pezzo B restano col paesaggio vecchio: Storico, Impostazioni, widget.
@@ -32,11 +35,11 @@ dall'immagine ferma a Slo animata (sciarpa nella stessa posa), il passaggio dal 
 ## Peso
 | | Oggi | Nuovo |
 |---|---|---|
-| Strada | 5.956.393 | 5.169.269 |
+| Strada | 5.956.393 | 5.169.257 |
 | `slo.riv` | 262.878 | 319.508 |
 | `slo-entrata.riv` | 544.583 | 594.596 |
 | Pose (18) | 351.540 | 373.882 |
-| **In tutto** | **7.115.394** | **6.457.255 byte: 658 KB in meno** |
+| **In tutto** | **7.115.394** | **6.457.243 byte: 658 KB in meno** |
 
 ## La strada, dalla casa al traguardo
 Il tratto del video approvato è rimasto com'era. Dopo i palazzi: palazzo rosa con la libreria → **ponte di pietra** sul torrente → **piazzetta con l'orologio**

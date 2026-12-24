@@ -39,6 +39,7 @@ def piani(luci):
 def webp():
     s = open(T + "lavoro/strada_app.py").read()
     for a, b in (('"from": 250, "to": 688', '"from": %d, "to": %d' % TRENO), ("box=q(925, 505, 290, 77)", "box=q(%d, %d, %d, %d)" % ACQUA), ("lamps=[[1292, 488 + SOPRA], [1717, 472 + SOPRA]]", "lamps=[%r]" % lanterna()),
+                 ('("citta", .45, 1810)', '("citta", .45, 1809)'),          # 1810 non e' multiplo di 3: i pezzi uscivano alti un pixel piu' del dichiarato
                  ("    for f in os.listdir(a):\n        os.remove(os.path.join(a, f))\n", "")):
         assert a in s, a; s = s.replace(a, b)
     g = {"__name__": "strada_app", "__file__": T + "lavoro/strada_app.py"}; exec(compile(s, "strada_app", "exec"), g); g["main"](PIANI, STRADA)

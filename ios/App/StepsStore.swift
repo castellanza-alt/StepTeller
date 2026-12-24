@@ -79,9 +79,6 @@ final class StepsStore {
     private(set) var asksHealth = false
     /// A notification was tapped: the Home opens (see `NotificationRouter`).
     var homeRequests = 0
-    /// Slo's opening is being seen again: the gift and the Jolly cards stay unclaimed until its end, so closing the app before
-    /// loses none (T-057).
-    @ObservationIgnored var holdsCards = false
     /// Jolly pop-ups waiting to be shown (first opening after the event, never repeated), oldest first.
     private(set) var popups: [JollyPopupItem] = []
     var reminderMinutes: Int {
@@ -372,7 +369,7 @@ final class StepsStore {
         // the known count (T-033): not the 0 of a failed read
         await EventNotifier.notify(due, steps: knownStepsToday() ?? steps, goal: goal, appActive: active, now: now,
                                    calendar: calendar)
-        guard active, !holdsCards else { return }
+        guard active else { return }
         // after a real Health read, with the app on screen, together with the Jolly events of this same check (one
         // reading of «active»: the gift is never left for a later check while the events go in the queue now)
         let gift = started ? claimGift() : nil

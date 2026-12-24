@@ -99,8 +99,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Primo avvio, due minori dal collaudo (T-054): con l'obiettivo di oggi già raggiunto la festa parte da sola appena Slo arriva alla
   bandiera, una volta sola e mai sopra la presentazione; su SE la spiegazione dell'avviso serale si legge intera anche arrivando
   dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
-- Ritocchi, prima parte (T-057, D-076): nell'app installata da TestFlight l'apertura con Slo torna a ogni avvio da zero, senza cambiare
-  niente; nello store resta una volta sola. Non torna aprendo da una notifica o da un widget. La fascetta con i minuti in basso manca
+- Ritocchi, prima parte (T-057, D-076): la fascetta con i minuti in basso manca
   quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget, sul telefono e fuori dai backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
 - Ritocchi, seconda parte (T-057, D-076, Home B e widget 2 di T-056): in alto nella Home una fiamma coi giorni di fila e una carta coi Jolly,
   senza parole, grigie a zero; via targa, bandiera e fascetta. In basso «N minuti di camminata all'obiettivo». Widget piccolo e medio su
@@ -110,7 +109,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   mezzanotte: accanto all'ultimo conteggio si salva solo il risultato, il solito ora per ora resta protetto. Francese più corto nel widget.
 - Il faccione di Slo a ogni avvio da zero (T-059): dal blu si passa alla sua faccia, ride, indietreggia e in meno di 2 secondi è al suo posto
   nella Home; un tocco lo chiude. Non compare da widget o notifica, al ritorno nell'app, con Riduci movimento, con VoiceOver o se non è pronto
-  in tempo. In TestFlight resta l'apertura intera (D-076). «Siamo a metà!» e le altre due tappe solo entro il 5% dell'obiettivo oltre la tappa.
+  in tempo: 0,35 s al massimo, 1 s al primo avvio dopo un'installazione o un aggiornamento. In TestFlight come nello store: apertura intera
+  solo la prima volta (D-078). «Siamo a metà!» e le altre due tappe solo entro il 5% dell'obiettivo oltre la tappa.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

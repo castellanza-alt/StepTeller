@@ -17,8 +17,6 @@ final class OpeningFace {
     private(set) var cut = false
     let scene = IntroScene()
 
-    /// Seconds she may ask for after the Home's first frame; later than this there is no face.
-    static let patience = 0.35
     /// The blue goes.
     static let melts = 0.25
 
@@ -48,12 +46,14 @@ final class OpeningFace {
         scene.load(night: night, from: FaceFilm.starts)
     }
 
-    /// Drawn and with the app in front, in time.
+    /// Drawn and with the app in front, in time (`Opening.patience`).
     func isReady() async -> Bool {
-        let limit = CACurrentMediaTime() + Self.patience
-        while stage == .waiting, scene.state != .failed, CACurrentMediaTime() < limit {
+        let limit = CACurrentMediaTime() + Opening.patience(firstLaunch: Onboarding.isFirstLaunch)
+        while stage == .waiting, scene.state != .failed {
             load(night: night)
             if scene.state == .ready, UIApplication.shared.applicationState == .active { return true }
+            // after the look: with the phone busy a turn may be long, and she may have become ready in it
+            if CACurrentMediaTime() >= limit { break }
             try? await Task.sleep(for: .milliseconds(16))
         }
         return false

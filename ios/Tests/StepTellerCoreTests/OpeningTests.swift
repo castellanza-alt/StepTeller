@@ -1,37 +1,19 @@
 import XCTest
 @testable import StepTellerCore
 
-/// Slo's opening again in TestFlight, once in the store (D-076).
+/// The whole opening the first time, then only the face, in TestFlight as in the store (T-059, D-078).
 final class OpeningTests: XCTestCase {
-    func testTestFlight() {
-        XCTAssertTrue(Opening.isTestFlight(receipt: "sandboxReceipt", hasProfile: false))
-        // the store; from Xcode; no answer, or one never seen: as in the store
-        XCTAssertFalse(Opening.isTestFlight(receipt: "receipt", hasProfile: false))
-        XCTAssertFalse(Opening.isTestFlight(receipt: "sandboxReceipt", hasProfile: true))
-        for name in [nil, "", "SandboxReceipt", "testFlightReceipt"] { XCTAssertFalse(Opening.isTestFlight(receipt: name, hasProfile: false)) }
-    }
-
-    func testAgain() {
-        func again(_ testFlight: Bool, done: Bool = true, met: Bool = true, meets: Bool = false) -> Bool {
-            Opening.comesAgain(testFlight: testFlight, introDone: done, sloMet: met, meetsAgain: meets)
-        }
-        XCTAssertTrue(again(true))
-        XCTAssertFalse(again(false))
-        // the first time is the same in both: who installs, who updates, who met her before her entrance
-        for testFlight in [true, false] {
-            XCTAssertFalse(again(testFlight, done: false, met: false))
-            XCTAssertFalse(again(testFlight, met: false))
-            XCTAssertFalse(again(testFlight, meets: true))
-        }
-    }
-
-    /// The short face at every launch without an opening of its own (T-059): never both, never at the first time.
+    /// Never at the first time: who installs, who updates, who met her before her entrance.
     func testFace() {
-        XCTAssertTrue(Opening.showsFace(testFlight: false, introDone: true, sloMet: true, meetsAgain: false))
-        for t in [true, false] { for done in [true, false] { for met in [true, false] { for meets in [true, false] {
-            let face = Opening.showsFace(testFlight: t, introDone: done, sloMet: met, meetsAgain: meets)
-            XCTAssertEqual(face, !t && done && met && !meets, "\(t) \(done) \(met) \(meets)")
-        } } } }
+        for done in [true, false] { for met in [true, false] { for meets in [true, false] {
+            XCTAssertEqual(Opening.showsFace(introDone: done, sloMet: met, meetsAgain: meets), done && met && !meets, "\(done) \(met) \(meets)")
+        } } }
+    }
+
+    /// The Home is late by a second at most, and only at the first launch of an app just installed or updated.
+    func testPatience() {
+        XCTAssertEqual(Opening.patience(firstLaunch: true), 1)
+        XCTAssertEqual(Opening.patience(firstLaunch: false), 0.35)
     }
 
     /// Two seconds at most from the face to the Home, never back and never a jump (T-059).

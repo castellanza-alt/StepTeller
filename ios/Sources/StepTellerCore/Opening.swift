@@ -1,22 +1,14 @@
 import Foundation
 
-/// Slo's opening again (D-076): in TestFlight at every launch from nothing, in the store only the first time. The build is the same, so it
-/// is known while the app runs. In doubt the app is the one of the store.
+/// How the app opens: Slo's whole opening the first time, then only her big face over the Home (T-059). The same in TestFlight and in the
+/// store (D-078).
 public enum Opening {
-    /// From the name of the App Store's receipt, known at once, without network and without asking anything. Apple does not write the name down
-    /// and calls the property old since iOS 18, but what it offers instead answers later and may need the network. A build from Xcode has the
-    /// same name, and a profile inside that TestFlight and the store take away.
-    public static func isTestFlight(receipt: String?, hasProfile: Bool) -> Bool { receipt == "sandboxReceipt" && !hasProfile }
+    /// Only her face: a launch from nothing with no opening of its own.
+    public static func showsFace(introDone: Bool, sloMet: Bool, meetsAgain: Bool) -> Bool { introDone && sloMet && !meetsAgain }
 
-    /// Only for who has nothing left to see for the first time.
-    public static func comesAgain(testFlight: Bool, introDone: Bool, sloMet: Bool, meetsAgain: Bool) -> Bool {
-        testFlight && introDone && sloMet && !meetsAgain
-    }
-
-    /// Only Slo's big face over the Home (T-059): a launch from nothing with no opening of its own, neither the first nor the one seen again.
-    public static func showsFace(testFlight: Bool, introDone: Bool, sloMet: Bool, meetsAgain: Bool) -> Bool {
-        introDone && sloMet && !meetsAgain && !comesAgain(testFlight: testFlight, introDone: introDone, sloMet: sloMet, meetsAgain: meetsAgain)
-    }
+    /// Seconds her face may ask for after the Home's first frame; later than this there is no face. More at the first launch of an app just
+    /// installed or updated, when iOS has nothing ready yet.
+    public static func patience(firstLaunch: Bool) -> Double { firstLaunch ? 1 : 0.35 }
 }
 
 /// The time of Slo's big face (T-059), in the seconds of `slo-entrata.riv`.

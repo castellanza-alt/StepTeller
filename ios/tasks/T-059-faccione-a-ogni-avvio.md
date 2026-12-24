@@ -20,11 +20,20 @@ Come farlo lo scegli tu: tratto di `slo-entrata.riv` o immagine animata dall'app
 1. **«Siamo a metà!»** solo a chi è davvero lì: dal 50% al 55% dell'obiettivo; più avanti si passa alla frase che verrebbe dopo. Controlla che le altre tappe abbiano lo stesso limite. Test.
 2. **Descrizione dei widget nella galleria:** non cambiarla ancora. Il testo nuovo lo approva William, poi lo traduce il Traduttore. Proposta: «I passi di oggi e quanto sei avanti o indietro rispetto al solito. Sul blocco schermo, minuti e serie.»
 
+## C. Dopo il sì di William (D-078)
+Sullo stesso ramo, sopra c9679bf. Deve restare un cambio piccolo: dopo viene solo un collaudo breve.
+1. **In TestFlight come nello store:** apertura intera la prima volta, poi il faccione corto. La regola speciale di TestFlight non serve più a nessuno: toglila (`isTestFlight`, `comesAgain`, `seeingAgain` e quello che vive solo per loro), se il risultato è
+   un taglio pulito. Se toglierla obbliga a riscrivere l'avvio, spegnila soltanto e scrivi perché. L'argomento di prova per vedere l'avvio vero coi passi finti deve restare, anche con un altro nome: scrivilo nell'Esito.
+2. **Primo avvio dopo l'installazione o l'aggiornamento:** nelle tue prove l'animazione non era pronta e la faccia non si vedeva. È proprio l'avvio che William guarda. Solo lì, l'attesa può arrivare a **1 secondo** in più; negli altri resta 0,35. Se nemmeno così
+   è pronta, Home subito. Misura e scrivi i tempi.
+3. Test, Debug e Release, revisione indipendente del solo cambio, CHANGELOG aggiornato, push. Poi scrivi al Director il commit.
+
 ## Regole
 Stesse di T-057: test, Debug e Release, revisione indipendente, riga nel CHANGELOG, PR in bozza sopra la #88. Un simulatore alla volta: **il simulatore ora è tuo**, spegnilo appena hai finito, poi lo usa il Designer. Niente unito, nessuna build.
 
 ## Esito
-**24/12/2026, Developer.** Fatto. Ramo `task/T-059-faccione`, PR in bozza sopra la #88. Niente unito, nessuna build.
+### A e B
+**24/12/2026, Developer.** Fatto. La regola di TestFlight descritta qui sotto è stata tolta nella parte C. Ramo `task/T-059-faccione`, PR in bozza sopra la #88. Niente unito, nessuna build.
 
 **A. Il faccione**
 - Dal blu si passa direttamente alla faccia. Slo ride, strizza gli occhi, indietreggia e si ferma dove sta la Slo della Home: 1,8 s da quando
@@ -70,3 +79,33 @@ la soglia di 0,35 s e il numero che alla prima apertura del giorno arriva dopo.
 
 **Consegna:** `/Volumes/SSD/Temp/NEAT/t059/faccione.mp4` (giorno e sera, 60 fps) e `faccione-fotogrammi.jpg`. Il video è di poco precedente agli
 ultimi ritocchi, che non cambiano quello che si vede in quei due avvii.
+
+### C
+**24/12/2026, Developer.** Fatto, sulla stessa PR #90. Niente unito, nessuna build.
+
+1. **TestFlight come lo store.** La regola è tolta del tutto, con un taglio pulito: `isTestFlight`, `comesAgain`, `seeingAgain`, `holdsCards` e i loro test.
+   L'avvio non è stato riscritto. Restano le correzioni di T-057 che servono a tutti (notifica con l'app chiusa, attesa in background).
+   **Argomento di prova:** `-stepteller.debugLaunch 1` insieme a `-stepteller.debugSteps`, al posto di `debugTestFlight`. È scritto nel README.
+2. **Primo avvio dopo installazione o aggiornamento:** attesa fino a 1 s, negli altri 0,35 s. L'app riconosce il primo avvio da una nota sul telefono con
+   numero di build e cartella in cui iOS l'ha installata; la nota non va in iCloud né nel Backup.
+   Corretto anche un difetto: la faccia pronta proprio allo scadere del tempo veniva scartata.
+
+**Tempi** (simulatore iPhone; attesa in più sul blu, dal primo fotogramma della Home; faccia comparsa sempre)
+
+| | Avvii | Attesa al primo avvio | Attesa al secondo |
+|---|---|---|---|
+| Release, installazione da zero | 6 + 6 | 0,58–0,84 s | 0,10–0,21 s |
+| Release, installata sopra | 6 + 6 | 0,09–0,15 s | 0,11–0,21 s |
+| Debug, installazione da zero | 3 + 3 | 0,59–0,87 s | 0,09–0,12 s |
+| Debug, installata sopra | 2 + 2 | 0,12 s | 0,11–0,12 s |
+
+La Home è pronta 1,8 s dopo la fine dell'attesa. Il tempo se ne va nel primo disegno del motore dopo l'installazione; far aspettare la Slo della Home non lo
+accorcia. **Il margine è stretto:** nelle prove precedenti alla correzione, 3 primi avvii in Release su 11 hanno passato 1 secondo, uno appena dopo l'accensione
+del simulatore. Lì la Home compare senza faccia, come chiesto. L'installazione «sopra» è della stessa build, non un vero aggiornamento da TestFlight.
+
+**Prove.** 222 test, Debug e Release. Registrati: installazione nuova e aggiornamento (apertura intera), primo e secondo avvio col faccione, apertura saltata,
+chiusa e riaperta (faccione), collegamento del widget (niente faccia). **Non provati:** iPhone vero, vero aggiornamento da TestFlight, notifica, VoiceOver,
+app già svegliata da Salute. Memoria e fluidità non rimisurate: il film non è cambiato.
+
+**Revisione indipendente** (Opus) del solo cambio: niente di grave. Restano due casi piccoli: se il primo avvio viene da widget o notifica, quello dopo ha 0,35 s;
+chiudendo l'app mentre c'è il faccione, la carta di un Jolly o del regalo può non vedersi più (il Jolly resta). Il secondo c'era già con la faccia corta.

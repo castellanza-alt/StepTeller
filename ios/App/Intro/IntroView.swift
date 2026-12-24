@@ -61,15 +61,14 @@ struct IntroView: View {
     @FocusState private var typing: Bool
     @AccessibilityFocusState private var reading: Bool
 
-    /// `again`: she comes in also for who has already seen her.
-    init(path: Onboarding.Path, again: Bool = false, startAt: Int? = nil, launching: Bool, onFinish: @escaping () -> Void) {
+    init(path: Onboarding.Path, startAt: Int? = nil, launching: Bool, onFinish: @escaping () -> Void) {
         self.path = path
         self.launching = launching
         self.onFinish = onFinish
         let first = startAt.flatMap { path.screens.contains($0) ? $0 : nil } ?? path.screens[0]
         _screen = State(initialValue: first)
         // known before the first frame, so that nobody shows before the entrance
-        let enters = path != .replay && first == path.screens[0] && Onboarding.entranceDue(again: again)
+        let enters = path != .replay && first == path.screens[0] && Onboarding.entranceDue
         _entering = State(initialValue: enters)
         _present = State(initialValue: !enters && !UIAccessibility.isReduceMotionEnabled)
     }
@@ -620,7 +619,7 @@ struct IntroView: View {
             enter()
         }
     }
-    /// Slo's entrance, once on this phone (in TestFlight at every launch), for who installs and for who updates; not with Reduce Motion, not in the replay.
+    /// Slo's entrance, once on this phone, for who installs and for who updates; not with Reduce Motion, not in the replay.
     private func enter() {
         beats?.cancel()
         beats = Task {

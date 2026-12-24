@@ -40,3 +40,17 @@ Da ritoccare anche la frase «I dati di Salute restano in Salute: NEAT li rilegg
 
 ## Non cambiano
 Nome, sottotitolo, parole chiave. Le note per il revisore di Apple vanno riscritte dal Director: descrivono ancora la 1.3 con la voce cattiva, che nella 2.0 non c'è; anche l'età consigliata va rivista.
+
+## 5. Pagina della privacy, correzioni (**da approvare da William**)
+Trovate dal Traduttore confrontando la pagina col codice della 2.0; iCloud riscontrato dal Director in `CloudBackup.swift`. Servono prima dello store, non della build di TestFlight.
+
+| Dove | Oggi | Nuovo |
+|---|---|---|
+| sotto l'elenco dei dati | Come gli altri dati delle app, possono finire nel backup di iCloud o del computer se li hai attivati | **Tranne il tuo solito, questi dati** possono finire nel backup di iCloud o del computer se li hai attivati |
+| elenco dei dati, prima voce | …tema, velocità scelta | …tema, velocità scelta**, notifiche accese o spente e il punto della strada a cui è arrivata Slo** |
+| copia in iCloud | …tema e taratura della cadenza | …tema**, notifiche accese o spente, Jolly ricevuti in regalo** e taratura della cadenza. **Se usavi la 1.3, restano lì anche le scelte sulla voce e sui temi stagionali.** |
+| notifiche | Il promemoria serale è una notifica locale: viene calcolata e programmata sul telefono […] Puoi spegnerla in NEAT (Impostazioni → Promemoria serale) | **L'avviso della sera e quelli di obiettivo e Jolly sono notifiche locali: vengono calcolate e programmate** sul telefono […] Puoi **spegnerle** in NEAT (Impostazioni → **Notifiche**) |
+| togliere l'accesso a Salute | Impostazioni → Salute → Accesso ai dati e dispositivi → NEAT […] nell'app Salute: Condivisione → App → NEAT | Impostazioni → **Privacy e sicurezza → Salute → NEAT** (una strada sola, quella che dice l'app) |
+| senza accesso | NEAT mostra 0 passi e un avviso con il collegamento alle Impostazioni | NEAT **non può contare i passi e ti dice dove riattivarlo** |
+
+Pagina di supporto: la sezione si chiama «Notifiche», non «Promemoria serale». In inglese le stesse correzioni, e «Joker» come nell'app, non «Jolly».

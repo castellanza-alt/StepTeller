@@ -44,6 +44,8 @@ struct RootView: View {
     @State private var launching = true
     /// The blue is gone: Slo may go.
     @State private var launched = false
+    /// Slo's big face over the Home, from the second launch on (T-059).
+    @State private var face: OpeningFace?
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
     private let skipIntro: Bool
     private let debugPath: Onboarding.Path?
@@ -69,13 +71,18 @@ struct RootView: View {
         _page = State(initialValue: first)
         _replaying = State(initialValue: path != nil)
         let meets = !skip && path == nil && Onboarding.meetsAgain(), saved = UserDefaults.standard
-        let again = !skip && path == nil && !Self.opened && Opening.comesAgain(testFlight: Onboarding.isTestFlight, introDone: saved.bool(forKey: Onboarding.doneKey),
-                                                               sloMet: saved.bool(forKey: Onboarding.sloKey), meetsAgain: meets)
+        let launches = !skip && path == nil && !Self.opened, done = saved.bool(forKey: Onboarding.doneKey), met = saved.bool(forKey: Onboarding.sloKey)
+        let again = launches && Opening.comesAgain(testFlight: Onboarding.isTestFlight, introDone: done, sloMet: met, meetsAgain: meets)
         _meetingAgain = State(initialValue: meets)
         _seeingAgain = State(initialValue: again)
         skipIntro = skip
         debugPath = path
         debugScreen = screen
+        if launches, Opening.showsFace(testFlight: Onboarding.isTestFlight, introDone: done, sloMet: met, meetsAgain: meets),
+           Onboarding.entranceDue(again: true), UIApplication.shared.applicationState != .background {
+            _face = State(initialValue: OpeningFace())
+            IntroScene.prepare()
+        }
         if introPath != nil, path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue(again: again) { IntroScene.prepare() }
     }
 
@@ -93,7 +100,7 @@ struct RootView: View {
 
     var body: some View {
         TimelineView(.everyMinute) { _ in
-            let light = Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark)
+            let light = light
             let palette = SloPalette.of(light, strong: contrast == .increased)
             ZStack {
                 palette.sky.ignoresSafeArea()
@@ -101,7 +108,7 @@ struct RootView: View {
                     IntroView(path: introPath, again: seeingAgain, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
-                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
+                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, face: face, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
                              onHistory: { show(.history) }, onSettings: { show(.settings) })
                         .accessibilityHidden(page != nil || party != nil)
                     if let party {
@@ -130,6 +137,12 @@ struct RootView: View {
             // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
             .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
         }
+        // covered or left, she does not wait: the Home is there
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in face?.end() }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) { _ in
+            if UIAccessibility.isVoiceOverRunning { face?.end() }
+        }
+        .onChange(of: still) { _, now in if now { face?.end() } }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
             if url.scheme == "stepteller", url.host == "oggi" { openHome() }
@@ -148,6 +161,7 @@ struct RootView: View {
             store.holdsCards = seeingAgain
             // the notification that launched the app may have been told before this view was there
             if store.homeRequests > 0 { openHome() }
+            face?.load(night: light == .night)
             callParty()
         }
         .onChange(of: store.popups.first) { _, _ in callParty() }
@@ -155,8 +169,14 @@ struct RootView: View {
         .onChange(of: show.now) { _, _ in markSeen() }
         .task {
             await FirstFrame.drawn()
-            withAnimation(.easeOut(duration: 0.4)) { launching = false }
-            try? await Task.sleep(for: .seconds(0.45))
+            if let face, await face.isReady() {
+                withAnimation(.easeOut(duration: OpeningFace.melts)) { launching = false }
+                await face.play()
+            } else {
+                face?.end()
+                withAnimation(.easeOut(duration: 0.4)) { launching = false }
+                try? await Task.sleep(for: .seconds(0.45))
+            }
             launched = true
         }
         .onChange(of: scenePhase) { _, phase in
@@ -184,6 +204,8 @@ struct RootView: View {
         }
     }
 
+    private var light: SloLight { Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark) }
+
     /// The phone's own appearance: the app's window follows Slo's light instead.
     private static var phoneIsDark: Bool { UIScreen.main.traitCollection.userInterfaceStyle == .dark }
 
@@ -203,6 +225,7 @@ struct RootView: View {
 
     /// From a widget or a notification one wants the Home: Slo's opening seen again gives way.
     private func openHome() {
+        face?.end()
         if seeingAgain, !leavingIntro {
             endSeeingAgain()
             IntroScene.drop()

@@ -17,6 +17,7 @@ final class IntroScene {
     private(set) var closeUp: RiveUIView?
     private(set) var running = false
     @ObservationIgnored private var inputs: ViewModelInstance?
+    @ObservationIgnored private var machine: StateMachine?
     /// Restarts in order: one overtaken by a later one gives up.
     @ObservationIgnored private var turn = 0
 
@@ -61,8 +62,8 @@ final class IntroScene {
         return try await File(source: .data(Data(contentsOf: url)), worker: Worker())
     }
 
-    /// Loads and draws the first frame, with nobody in it yet: then `state` is `ready`.
-    func load(night: Bool) {
+    /// Loads and draws the first frame: then `state` is `ready`. At the beginning there is nobody in it yet; `from`: that many seconds later.
+    func load(night: Bool, from: Double = 0) {
         turn += 1
         let mine = turn
         state = .loading
@@ -78,11 +79,13 @@ final class IntroScene {
                 let machine = try await board.createStateMachine("Entrata", binding: model)
                 let view = RiveUIView(rive: try await Rive(file: file, artboard: board, stateMachine: machine, fit: .contain(alignment: .center)))
                 guard mine == turn else { return }
+                if from > 0 { machine.advance(by: 0); machine.advance(by: from) }
                 view.isOpaque = false
                 view.backgroundColor = .clear
                 view.frameRate = .fps(60)
                 view.isPaused = true
                 inputs = model
+                self.machine = machine
                 closeUp = view
                 // no pixels to look for: the engine's answers are enough
                 await view.firstFrame(answers: 5, asking: { _ = try await model.value(of: BoolProperty(path: "notte")) }) { mine == self.turn }
@@ -99,6 +102,7 @@ final class IntroScene {
         turn += 1
         closeUp = nil
         inputs = nil
+        machine = nil
         running = false
         left = nil
         state = .empty
@@ -111,6 +115,9 @@ final class IntroScene {
             Task { @MainActor in if self.closeUp === going { self.drop() } }
         }
     }
+
+    /// Further on than the time that goes by.
+    func advance(by time: Double) { machine?.advance(by: time) }
 
     func set(night: Bool) { inputs?.setValue(of: BoolProperty(path: "notte"), to: night) }
 }

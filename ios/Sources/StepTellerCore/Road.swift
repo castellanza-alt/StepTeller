@@ -45,6 +45,8 @@ public struct Road: Sendable, Equatable {
     }
     /// This stop is done, and the next one is not near yet.
     func isPast(_ stop: RoadStop, steps: Int) -> Bool { stretch(steps: steps)?.stop == .past(stop.index) }
+    /// She is still there: up to 5% of the goal beyond it.
+    func isAt(_ stop: RoadStop, steps: Int) -> Bool { steps >= stop.steps && steps * 100 <= goal * (25 * (stop.index + 1) + 5) }
     func isNear(_ stop: RoadStop, steps: Int) -> Bool { stretch(steps: steps)?.stop == .near(stop.index) }
     /// The key of «{giorno}: {n} passi, più di metà strada.», for a past day without the flag; nil when little was done.
     func whereEnded(steps: Int) -> String? { stretch(steps: steps)?.history }

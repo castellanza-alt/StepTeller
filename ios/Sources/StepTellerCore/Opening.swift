@@ -12,4 +12,9 @@ public enum Opening {
     public static func comesAgain(testFlight: Bool, introDone: Bool, sloMet: Bool, meetsAgain: Bool) -> Bool {
         testFlight && introDone && sloMet && !meetsAgain
     }
+
+    /// Only Slo's big face over the Home (T-059): a launch from nothing with no opening of its own, neither the first nor the one seen again.
+    public static func showsFace(testFlight: Bool, introDone: Bool, sloMet: Bool, meetsAgain: Bool) -> Bool {
+        introDone && sloMet && !meetsAgain && !comesAgain(testFlight: testFlight, introDone: introDone, sloMet: sloMet, meetsAgain: meetsAgain)
+    }
 }

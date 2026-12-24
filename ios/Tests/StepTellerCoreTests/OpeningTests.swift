@@ -24,4 +24,13 @@ final class OpeningTests: XCTestCase {
             XCTAssertFalse(again(testFlight, meets: true))
         }
     }
+
+    /// The short face at every launch without an opening of its own (T-059): never both, never at the first time.
+    func testFace() {
+        XCTAssertTrue(Opening.showsFace(testFlight: false, introDone: true, sloMet: true, meetsAgain: false))
+        for t in [true, false] { for done in [true, false] { for met in [true, false] { for meets in [true, false] {
+            let face = Opening.showsFace(testFlight: t, introDone: done, sloMet: met, meetsAgain: meets)
+            XCTAssertEqual(face, !t && done && met && !meets, "\(t) \(done) \(met) \(meets)")
+        } } } }
+    }
 }

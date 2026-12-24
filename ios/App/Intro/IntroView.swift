@@ -211,7 +211,7 @@ struct IntroView: View {
         s.stops = [0.25, 0.5, 0.75]
         s.feet = l.restFeet
         s.moon = false
-        s.forward = Self.x - (PaintedRoad.map?.slo ?? 112)
+        s.forward = Self.x - RoadWorld.sloX
         s.size = l.k
         s.hidden = !present
         s.appears = appears

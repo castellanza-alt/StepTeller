@@ -59,9 +59,10 @@ public struct SloDay: Sendable, Equatable {
     public static func inTenMinutes(stepsPerMinute: Double) -> Int { max(1, Int((stepsPerMinute / 10).rounded())) * 100 }
 
     /// The stop just taken: passed since the last opening, so its line is said at one opening only; without knowing the
-    /// last opening, a few steps ago. Only as long as the red line says the same.
+    /// last opening, a few steps ago. Only as long as the red line says the same, and only near the stop: «Siamo a metà!» from
+    /// 50% to 55% of the goal, further on it is no longer true (T-059).
     public var justTaken: RoadStop? {
-        guard let stop = road.reached(steps: steps).last, road.isPast(stop, steps: steps) else { return nil }
+        guard let stop = road.reached(steps: steps).last, road.isPast(stop, steps: steps), road.isAt(stop, steps: steps) else { return nil }
         if let stepsBefore { return stepsBefore < stop.steps ? stop : nil }
         return steps - stop.steps <= 150 ? stop : nil
     }

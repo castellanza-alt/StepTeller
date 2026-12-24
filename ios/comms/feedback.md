@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **24/12/2026**, sei correzioni alla pagina della privacy e una a quella di supporto: «Vanno bene» → T-048
 - **24/12/2026**, video della città con neve e sciarpa (f64f88b), testi dello store e della privacy per la 2.0: «Sì ok tutto. Ma non pubblichiamo, prima nei su TestFlight.» → D-075, T-046, T-048
 - **23/12/2026**, avvisi, carte e Storico (A–H): «Va bene tutto»; «ricordati di usare l'icona nuova» → T-048
 - **23/12/2026**, frase 28, avviso della sera e regola delle 20: «Va tutto bene. Procedi» → T-049

@@ -41,7 +41,7 @@ Da ritoccare anche la frase «I dati di Salute restano in Salute: NEAT li rilegg
 ## Non cambiano
 Nome, sottotitolo, parole chiave. Le note per il revisore di Apple vanno riscritte dal Director: descrivono ancora la 1.3 con la voce cattiva, che nella 2.0 non c'è; anche l'età consigliata va rivista.
 
-## 5. Pagina della privacy, correzioni (**da approvare da William**)
+## 5. Pagina della privacy, correzioni (**approvate da William il 24/12/2026**, «Vanno bene»)
 Trovate dal Traduttore confrontando la pagina col codice della 2.0; iCloud riscontrato dal Director in `CloudBackup.swift`. Servono prima dello store, non della build di TestFlight.
 
 | Dove | Oggi | Nuovo |

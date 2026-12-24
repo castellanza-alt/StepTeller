@@ -202,6 +202,8 @@ struct RootView: View {
     private func introDone() {
         guard !leavingIntro else { return }
         leavingIntro = true
+        // before Health is reread for the Home: with a quick answer, afterwards that reading would seem an old one
+        activeSince = Date()
         let cut = PanelCut()
         var now = Transaction()
         now.disablesAnimations = true
@@ -217,8 +219,8 @@ struct RootView: View {
             // time to draw the Home behind the picture
             try? await Task.sleep(for: .seconds(0.25))
             await cut?.run(still: still)
-            activeSince = Date()
             leavingIntro = false
+            callParty()
             OldVoice.retireIcon()
         }
     }
@@ -231,7 +233,7 @@ extension RootView {
     /// with it, whose card would tell the ending. `queued`: the reading that queued the cards is the one the flag waits for.
     private func nextParty(queued: Bool = false) -> PartyItem? {
         // live state, not `scenePhase`: this also runs from tasks started earlier
-        guard UIApplication.shared.applicationState == .active, page == nil, !showsIntro else { return nil }
+        guard UIApplication.shared.applicationState == .active, page == nil, !showsIntro, !leavingIntro else { return nil }
         let card = store.popups.first, lastly = card.map(isEarnedToday) ?? false
         if let card, !lastly { return .jolly(card) }
         if goalDue(queued: queued) { return .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak) }

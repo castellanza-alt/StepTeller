@@ -96,6 +96,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   sciarpa, che si muove con lei, anche nel primo piano dell'avvio. La città è anche in primo avvio, Storico, Impostazioni, feste e widget: del
   paesaggio giapponese non resta niente. Solo file nuovi, 996 KB in meno. `scripts/strada.py` si ferma, senza toccare
   la cartella, se un pezzo non è alto un numero intero di punti.
+- Primo avvio, due minori dal collaudo (T-054): con l'obiettivo di oggi già raggiunto la festa parte da sola appena Slo arriva alla
+  bandiera, una volta sola e mai sopra la presentazione; su SE la spiegazione dell'avviso serale si legge intera anche arrivando
+  dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

@@ -1,668 +1,140 @@
 {
   "sourceLanguage" : "it",
   "strings" : {
-    "n.body" : {
-      "comment" : "Corpo. {min} = minuti, {velocita} = km/h, {obiettivo} = passi obiettivo, {mancano} = passi mancanti. Limite: ≤ 140.",
+    "n.far" : {
+      "comment" : "Notifica della sera. Testo: mancano più di 45 minuti. {n} è a centinaia. Segnaposto: %1$@ = n. Limite: ≤ 110.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du brauchst %1$@ min bei %2$@ km/h für %3$@ Schritte (noch %4$@)."
+            "value" : "Auch 10 Minuten zählen: Das sind %1$@ Schritte mehr."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You need %1$@ min at %2$@ km/h to reach %3$@ steps (%4$@ left)."
+            "value" : "Even 10 minutes count: that's %1$@ more steps."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesitas %1$@ min a %2$@ km/h para alcanzar %3$@ pasos (faltan %4$@)."
+            "value" : "10 minutos también cuentan: son %1$@ pasos más."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il te faut %1$@ min à %2$@ km/h pour atteindre %3$@ pas (il en manque %4$@)."
+            "value" : "Même 10 minutes comptent : c’est %1$@ pas de plus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ti servono %1$@ min a %2$@ km/h per chiudere i %3$@ passi (mancano %4$@)."
+            "value" : "Anche 10 minuti contano: sono %1$@ passi in più."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標の%3$@歩まで、あと%4$@歩。%2$@ km/hで%1$@分必要だよ。"
+            "value" : "10分だけでも違うよ。%1$@歩増えるから。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목표 %3$@걸음까지 %4$@걸음 남았어요. %2$@ km/h로 %1$@분이 필요해요."
+            "value" : "10분이라도 좋아요. %1$@걸음이 늘어나요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você precisa de %1$@ min a %2$@ km/h para atingir %3$@ passos (faltam %4$@)."
+            "value" : "10 minutos já contam: são %1$@ passos a mais."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "还差%4$@步即可达到%3$@步。以%2$@ km/h的速度，需要%1$@分钟。"
+            "value" : "10分钟也算数：能多走%1$@步。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "還差%4$@步即可達到%3$@步。以%2$@ km/h的速度，需要%1$@分鐘。"
+            "value" : "10分鐘也算數：能多走%1$@步。"
           }
         }
       }
     },
-    "n.body.jolly" : {
-      "comment" : "Corpo della notifica con l'avviso sul Jolly (n.body + n.jolly).",
+    "n.far.jolly" : {
+      "comment" : "Notifica della sera. Come n.far, con un Jolly da usare. Segnaposto: %1$@ = n. Limite: ≤ 110.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du brauchst %1$@ min bei %2$@ km/h für %3$@ Schritte (noch %4$@). Erreichst du dein Ziel nicht, wird heute ein Joker genutzt (%5$@ übrig)."
+            "value" : "Auch 10 Minuten zählen: Das sind %1$@ Schritte mehr. Wenn du hier aufhörst, rettet ein Joker deine Serie."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You need %1$@ min at %2$@ km/h to reach %3$@ steps (%4$@ left). Miss your goal tonight and a Joker will be used (%5$@ left)."
+            "value" : "Even 10 minutes count: that's %1$@ more steps. If you stop here, a Joker saves your streak."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesitas %1$@ min a %2$@ km/h para alcanzar %3$@ pasos (faltan %4$@). Si no alcanzas tu objetivo, esta noche se usará un Comodín (quedarán %5$@)."
+            "value" : "10 minutos también cuentan: son %1$@ pasos más. Si lo dejas aquí, un Comodín salva tu racha."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il te faut %1$@ min à %2$@ km/h pour atteindre %3$@ pas (il en manque %4$@). Sans atteindre ton objectif, un Joker sera utilisé ce soir (il en restera %5$@)."
+            "value" : "Même 10 minutes comptent : c’est %1$@ pas de plus. Si tu t’arrêtes là, un Joker sauve ta série."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ti servono %1$@ min a %2$@ km/h per chiudere i %3$@ passi (mancano %4$@). Se non chiudi, stasera usi un Jolly (ne restano %5$@)."
+            "value" : "Anche 10 minuti contano: sono %1$@ passi in più. Se ti fermi qui, un Jolly salva la serie."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標の%3$@歩まで、あと%4$@歩。%2$@ km/hで%1$@分必要だよ。目標未達成なら今夜おまもりを1個使うよ（残り%5$@個）。"
+            "value" : "10分だけでも違うよ。%1$@歩増えるから。ここでやめても、おまもりが連続記録を守るよ。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목표 %3$@걸음까지 %4$@걸음 남았어요. %2$@ km/h로 %1$@분이 필요해요. 목표를 달성하지 못하면 오늘 밤 지킴이 1개가 사용돼요. %5$@개가 남아요."
+            "value" : "10분이라도 좋아요. %1$@걸음이 늘어나요. 여기서 멈춰도 지킴이가 연속 기록을 지켜줘요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você precisa de %1$@ min a %2$@ km/h para atingir %3$@ passos (faltam %4$@). Se não atingir sua meta, um Coringa será usado esta noite (restarão %5$@)."
+            "value" : "10 minutos já contam: são %1$@ passos a mais. Se você parar aqui, um Coringa salva sua sequência."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "还差%4$@步即可达到%3$@步。以%2$@ km/h的速度，需要%1$@分钟。若未达成目标，今晚将使用1枚护身符（剩余%5$@枚）。"
+            "value" : "10分钟也算数：能多走%1$@步。如果就停在这里，护身符会保住连续记录。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "還差%4$@步即可達到%3$@步。以%2$@ km/h的速度，需要%1$@分鐘。若未達成目標，今晚將使用1枚護身符（剩餘%5$@枚）。"
+            "value" : "10分鐘也算數：能多走%1$@步。如果就停在這裡，護身符會保住連續紀錄。"
           }
         }
       }
     },
-    "n.body.jolly.mi" : {
-      "comment" : "Come n.body.jolly, con la velocità in mph (n.body.mi + n.jolly).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du brauchst %1$@ min bei %2$@ mph für %3$@ Schritte (noch %4$@). Erreichst du dein Ziel nicht, wird heute ein Joker genutzt (%5$@ übrig)."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You need %1$@ min at %2$@ mph to reach %3$@ steps (%4$@ left). Miss your goal tonight and a Joker will be used (%5$@ left)."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Necesitas %1$@ min a %2$@ mph para alcanzar %3$@ pasos (faltan %4$@). Si no alcanzas tu objetivo, esta noche se usará un Comodín (quedarán %5$@)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il te faut %1$@ min à %2$@ mph pour atteindre %3$@ pas (il en manque %4$@). Sans atteindre ton objectif, un Joker sera utilisé ce soir (il en restera %5$@)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ti servono %1$@ min a %2$@ mph per chiudere i %3$@ passi (mancano %4$@). Se non chiudi, stasera usi un Jolly (ne restano %5$@)."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標の%3$@歩まで、あと%4$@歩。%2$@ mphで%1$@分必要だよ。目標未達成なら今夜おまもりを1個使うよ（残り%5$@個）。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 %3$@걸음까지 %4$@걸음 남았어요. %2$@ mph로 %1$@분이 필요해요. 목표를 달성하지 못하면 오늘 밤 지킴이 1개가 사용돼요. %5$@개가 남아요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você precisa de %1$@ min a %2$@ mph para atingir %3$@ passos (faltam %4$@). Se não atingir sua meta, um Coringa será usado esta noite (restarão %5$@)."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还差%4$@步即可达到%3$@步。以%2$@ mph的速度，需要%1$@分钟。若未达成目标，今晚将使用1枚护身符（剩余%5$@枚）。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還差%4$@步即可達到%3$@步。以%2$@ mph的速度，需要%1$@分鐘。若未達成目標，今晚將使用1枚護身符（剩餘%5$@枚）。"
-          }
-        }
-      }
-    },
-    "n.body.lose" : {
-      "comment" : "Corpo della notifica con l'avviso sulla serie (n.body + n.lose).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du brauchst %1$@ min bei %2$@ km/h für %3$@ Schritte (noch %4$@). Ohne Joker endet deine Serie von %5$@ Tagen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You need %1$@ min at %2$@ km/h to reach %3$@ steps (%4$@ left). Without a Joker, your %5$@-day streak ends."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Necesitas %1$@ min a %2$@ km/h para alcanzar %3$@ pasos (faltan %4$@). Sin Comodines, tu racha de %5$@ días se interrumpe."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il te faut %1$@ min à %2$@ km/h pour atteindre %3$@ pas (il en manque %4$@). Sans Joker, ta série de %5$@ jours s’arrête."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ti servono %1$@ min a %2$@ km/h per chiudere i %3$@ passi (mancano %4$@). Senza Jolly, la streak di %5$@ giorni si interrompe."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標の%3$@歩まで、あと%4$@歩。%2$@ km/hで%1$@分必要だよ。おまもりがないため、%5$@日間の連続記録が途切れるよ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 %3$@걸음까지 %4$@걸음 남았어요. %2$@ km/h로 %1$@분이 필요해요. 지킴이가 없으면 %5$@일의 연속 기록이 끊겨요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você precisa de %1$@ min a %2$@ km/h para atingir %3$@ passos (faltam %4$@). Sem Coringas, sua sequência de %5$@ dias será interrompida."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还差%4$@步即可达到%3$@步。以%2$@ km/h的速度，需要%1$@分钟。没有护身符，%5$@天的连续记录将中断。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還差%4$@步即可達到%3$@步。以%2$@ km/h的速度，需要%1$@分鐘。沒有護身符，%5$@天的連續紀錄將中斷。"
-          }
-        }
-      }
-    },
-    "n.body.lose.mi" : {
-      "comment" : "Come n.body.lose, con la velocità in mph (n.body.mi + n.lose).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du brauchst %1$@ min bei %2$@ mph für %3$@ Schritte (noch %4$@). Ohne Joker endet deine Serie von %5$@ Tagen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You need %1$@ min at %2$@ mph to reach %3$@ steps (%4$@ left). Without a Joker, your %5$@-day streak ends."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Necesitas %1$@ min a %2$@ mph para alcanzar %3$@ pasos (faltan %4$@). Sin Comodines, tu racha de %5$@ días se interrumpe."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il te faut %1$@ min à %2$@ mph pour atteindre %3$@ pas (il en manque %4$@). Sans Joker, ta série de %5$@ jours s’arrête."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ti servono %1$@ min a %2$@ mph per chiudere i %3$@ passi (mancano %4$@). Senza Jolly, la streak di %5$@ giorni si interrompe."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標の%3$@歩まで、あと%4$@歩。%2$@ mphで%1$@分必要だよ。おまもりがないため、%5$@日間の連続記録が途切れるよ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 %3$@걸음까지 %4$@걸음 남았어요. %2$@ mph로 %1$@분이 필요해요. 지킴이가 없으면 %5$@일의 연속 기록이 끊겨요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você precisa de %1$@ min a %2$@ mph para atingir %3$@ passos (faltam %4$@). Sem Coringas, sua sequência de %5$@ dias será interrompida."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还差%4$@步即可达到%3$@步。以%2$@ mph的速度，需要%1$@分钟。没有护身符，%5$@天的连续记录将中断。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還差%4$@步即可達到%3$@步。以%2$@ mph的速度，需要%1$@分鐘。沒有護身符，%5$@天的連續紀錄將中斷。"
-          }
-        }
-      }
-    },
-    "n.body.mi" : {
-      "comment" : "Come n.body, con la velocità in mph. {min} = minuti, {velocita} = mph, {obiettivo} = passi obiettivo, {mancano} = passi mancanti. Limite: ≤ 140.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du brauchst %1$@ min bei %2$@ mph für %3$@ Schritte (noch %4$@)."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You need %1$@ min at %2$@ mph to reach %3$@ steps (%4$@ left)."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Necesitas %1$@ min a %2$@ mph para alcanzar %3$@ pasos (faltan %4$@)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il te faut %1$@ min à %2$@ mph pour atteindre %3$@ pas (il en manque %4$@)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ti servono %1$@ min a %2$@ mph per chiudere i %3$@ passi (mancano %4$@)."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標の%3$@歩まで、あと%4$@歩。%2$@ mphで%1$@分必要だよ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 %3$@걸음까지 %4$@걸음 남았어요. %2$@ mph로 %1$@분이 필요해요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você precisa de %1$@ min a %2$@ mph para atingir %3$@ passos (faltam %4$@)."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还差%4$@步即可达到%3$@步。以%2$@ mph的速度，需要%1$@分钟。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還差%4$@步即可達到%3$@步。以%2$@ mph的速度，需要%1$@分鐘。"
-          }
-        }
-      }
-    },
-    "n.generic.body" : {
-      "comment" : "Corpo per i giorni futuri. Limite: ≤ 80.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffne NEAT und sieh, wie viele Minuten du heute Abend brauchst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open NEAT to see how many minutes you need tonight."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre NEAT para ver cuántos minutos necesitas esta noche."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre NEAT pour voir combien de minutes il te faut ce soir."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri NEAT per vedere quanti minuti ti servono stasera."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NEATを開いて、今夜あと何分必要か見てみよう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NEAT를 열어 오늘 저녁 몇 분이 필요한지 확인해 보세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abra o NEAT para ver quantos minutos você precisa esta noite."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开NEAT，看看今晚还需要多少分钟。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開NEAT，看看今晚還需要幾分鐘。"
-          }
-        }
-      }
-    },
-    "n.generic.title" : {
-      "comment" : "Titolo per i giorni futuri (passi non ancora noti). Limite: ≤ 30.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeit fürs Laufband?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time for the treadmill?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Hora de la cinta de correr?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’heure du tapis de course ?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "È ora del tappeto?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "トレッドミルの時間？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "러닝머신 탈 시간인가요?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hora da esteira?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "该上跑步机了吗？"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "該上跑步機了嗎？"
-          }
-        }
-      }
-    },
-    "n.title" : {
-      "comment" : "Titolo della notifica del promemoria (giorno di oggi). Limite: ≤ 30.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minuten auf dem Laufband"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minutes on the treadmill"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minutos en la cinta de correr"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minutes sur tapis de course"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minuti sul tappeto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "トレッドミルの時間"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "러닝머신에서 필요한 시간"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minutos na esteira"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑步机所需分钟数"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑步機所需分鐘數"
-          }
-        }
-      }
-    },
-    "notif.goal.body" : {
-      "comment" : "Prima frase del corpo. {passi} = passi di oggi, {obiettivo} = obiettivo. Segue notif.goal.streak. Limite: ≤ 60.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ von %2$@ Schritten."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ of %2$@ steps."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ de %2$@ pasos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ pas sur %2$@."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ passi su %2$@."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@歩（目標%2$@歩）。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 %2$@걸음 중 %1$@걸음."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ de %2$@ passos."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已走%1$@步，目标%2$@步。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已走%1$@步，目標%2$@步。"
-          }
-        }
-      }
-    },
-    "notif.goal.streak" : {
-      "comment" : "Seconda frase del corpo, streak di 1 giorno. Limite: ≤ 40. Plurale (notif.goal.streak.one / notif.goal.streak.other).",
+    "n.little" : {
+      "comment" : "Notifica della sera. Testo: mancano al massimo 45 minuti. Segnaposto: %1$@ = min. Limite: ≤ 110.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -672,20 +144,20 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Serie: %arg Tag."
+                      "value" : "%1$@ Minute reicht."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Serie: %arg Tage in Folge."
+                      "value" : "%1$@ Minuten reichen."
                     }
                   }
                 }
@@ -700,20 +172,20 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Streak: %arg day."
+                      "value" : "Just %1$@ minute will do it."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Streak: %arg days in a row."
+                      "value" : "Just %1$@ minutes will do it."
                     }
                   }
                 }
@@ -728,20 +200,20 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Racha: %arg día."
+                      "value" : "Basta con %1$@ minuto."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Racha: %arg días seguidos."
+                      "value" : "Basta con %1$@ minutos."
                     }
                   }
                 }
@@ -756,20 +228,20 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Série : %arg jour."
+                      "value" : "%1$@ minute suffit."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Série : %arg jours d’affilée."
+                      "value" : "%1$@ minutes suffisent."
                     }
                   }
                 }
@@ -784,20 +256,20 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Streak: %arg giorno."
+                      "value" : "Basta %1$@ minuto."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Streak: %arg giorni di fila."
+                      "value" : "Bastano %1$@ minuti."
                     }
                   }
                 }
@@ -812,14 +284,14 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "連続記録：%arg日連続。"
+                      "value" : "%1$@分あれば足りるよ。"
                     }
                   }
                 }
@@ -834,14 +306,14 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "연속 기록: %arg일 연속."
+                      "value" : "%1$@분이면 돼요."
                     }
                   }
                 }
@@ -856,20 +328,20 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Sequência: %arg dia."
+                      "value" : "%1$@ minuto já basta."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Sequência: %arg dias seguidos."
+                      "value" : "%1$@ minutos já bastam."
                     }
                   }
                 }
@@ -884,14 +356,14 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "连续记录：连续%arg天。"
+                      "value" : "%1$@分钟就够。"
                     }
                   }
                 }
@@ -906,14 +378,1850 @@
           },
           "substitutions" : {
             "n" : {
-              "argNum" : 1,
+              "argNum" : 2,
               "formatSpecifier" : "lld",
               "variations" : {
                 "plural" : {
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "連續紀錄：連續%arg天。"
+                      "value" : "%1$@分鐘就夠。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n.little.jolly" : {
+      "comment" : "Notifica della sera. Come n.little, con un Jolly da usare. Segnaposto: %1$@ = min. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Minute reicht. Wenn du hier aufhörst, rettet ein Joker deine Serie."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Minuten reichen. Wenn du hier aufhörst, rettet ein Joker deine Serie."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Just %1$@ minute will do it. If you stop here, a Joker saves your streak."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Just %1$@ minutes will do it. If you stop here, a Joker saves your streak."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta con %1$@ minuto. Si lo dejas aquí, un Comodín salva tu racha."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta con %1$@ minutos. Si lo dejas aquí, un Comodín salva tu racha."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minute suffit. Si tu t’arrêtes là, un Joker sauve ta série."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minutes suffisent. Si tu t’arrêtes là, un Joker sauve ta série."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta %1$@ minuto. Se ti fermi qui, un Jolly salva la serie."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Bastano %1$@ minuti. Se ti fermi qui, un Jolly salva la serie."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@分あれば足りるよ。ここでやめても、おまもりが連続記録を守るよ。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@분이면 돼요. 여기서 멈춰도 지킴이가 연속 기록을 지켜줘요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minuto já basta. Se você parar aqui, um Coringa salva sua sequência."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minutos já bastam. Se você parar aqui, um Coringa salva sua sequência."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@分钟就够。如果就停在这里，护身符会保住连续记录。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@分鐘就夠。如果就停在這裡，護身符會保住連續紀錄。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n.little.streak" : {
+      "comment" : "Notifica della sera. Come n.little, serie in pericolo senza Jolly. Il plurale segue i giorni; {min} è sempre più di 1. Segnaposto: %1$@ = min, %2$@ = serie. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Minuten reichen. So geht deine Serie von %2$@ Tag weiter."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Minuten reichen. So geht deine Serie von %2$@ Tagen weiter."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Just %1$@ minutes will do it. That keeps your %2$@-day streak going."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Just %1$@ minutes will do it. That keeps your %2$@-day streak going."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta con %1$@ minutos. Así sigue tu racha de %2$@ día."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta con %1$@ minutos. Así sigue tu racha de %2$@ días."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minutes suffisent. Et ta série de %2$@ jour continue."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minutes suffisent. Et ta série de %2$@ jours continue."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Bastano %1$@ minuti. Così la serie di %2$@ giorno continua."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Bastano %1$@ minuti. Così la serie di %2$@ giorni continua."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@分あれば足りるよ。%2$@日の連続記録が続くよ。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@분이면 돼요. %2$@일 연속 기록이 이어져요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minutos já bastam. Assim sua sequência de %2$@ dia continua."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ minutos já bastam. Assim sua sequência de %2$@ dias continua."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@分钟就够。这样%2$@天的连续记录就能继续。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@分鐘就夠。這樣%2$@天的連續紀錄就能繼續。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n.little.streak.minute" : {
+      "comment" : "Notifica della sera. Come n.little.streak, con un minuto solo. Il plurale segue i giorni. Segnaposto: %1$@ = serie. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 Minute reicht. So geht deine Serie von %1$@ Tag weiter."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 Minute reicht. So geht deine Serie von %1$@ Tagen weiter."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Just 1 minute will do it. That keeps your %1$@-day streak going."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Just 1 minute will do it. That keeps your %1$@-day streak going."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta con 1 minuto. Así sigue tu racha de %1$@ día."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta con 1 minuto. Así sigue tu racha de %1$@ días."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 minute suffit. Et ta série de %1$@ jour continue."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 minute suffit. Et ta série de %1$@ jours continue."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta 1 minuto. Così la serie di %1$@ giorno continua."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Basta 1 minuto. Così la serie di %1$@ giorni continua."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1分あれば足りるよ。%1$@日の連続記録が続くよ。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1분이면 돼요. %1$@일 연속 기록이 이어져요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 minuto já basta. Assim sua sequência de %1$@ dia continua."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 minuto já basta. Assim sua sequência de %1$@ dias continua."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1分钟就够。这样%1$@天的连续记录就能继续。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1分鐘就夠。這樣%1$@天的連續紀錄就能繼續。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n.push" : {
+      "comment" : "Notifica della sera. Titolo. Segnaposto: %1$@ = n. Limite: ≤ 40.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Komm, dir fehlt %1$@ Schritt"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Komm, dir fehlen %1$@ Schritte"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Come on, %1$@ step to go"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Come on, %1$@ steps to go"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Vamos, te falta %1$@ paso"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Vamos, te faltan %1$@ pasos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Allez, il te reste %1$@ pas"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Allez, il te reste %1$@ pas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Dai, ti manca %1$@ passo"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Dai, ti mancano %1$@ passi"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "さあ、あと%1$@歩"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "자, %1$@걸음 남았어요"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Vai, falta %1$@ passo"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Vai, faltam %1$@ passos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "来吧，还差%1$@步"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "來吧，還差%1$@步"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n.unknown" : {
+      "comment" : "Notifica della sera. Titolo, quando i passi non si conoscono. Limite: ≤ 40.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit ist es noch bis zum Ziel?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How far to your goal?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuánto falta para el objetivo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combien reste-t-il jusqu’à l’objectif ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto manca all'obiettivo?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標まであとどれくらい？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표까지 얼마나 남았을까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto falta para a meta?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "离目标还有多远？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "離目標還有多遠？"
+          }
+        }
+      }
+    },
+    "n.unknown.body" : {
+      "comment" : "Notifica della sera. Testo, quando i passi non si conoscono. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm und sieh nach."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come and see."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ven a verlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viens voir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vieni a vedere."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見に来てね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보러 오세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vem ver."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来看看吧。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "來看看吧。"
+          }
+        }
+      }
+    },
+    "notif.earned" : {
+      "comment" : "Notifica di obiettivo e Jolly. Titolo: Jolly guadagnato. Limite: ≤ 40.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Joker für dich!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Joker for you!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Un Comodín para ti!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Joker pour toi !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Jolly per te!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おまもりをどうぞ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지킴이를 받았어요!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um Coringa para você!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送你一枚护身符！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送你一枚護身符！"
+          }
+        }
+      }
+    },
+    "notif.earned.body" : {
+      "comment" : "Notifica di obiettivo e Jolly. Testo: Jolly guadagnato. «Ne» = Jolly. Il plurale segue i giorni. Segnaposto: %1$@ = serie, %2$@ = jolly. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Tag Serie. Jetzt hast du %2$@ Joker."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Tage in Folge. Jetzt hast du %2$@ Joker."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@-day streak. Jokers: %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ days in a row. Jokers: %2$@."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ día seguido. Comodines: %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ días seguidos. Comodines: %2$@."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ jour d’affilée. Tu en as maintenant %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ jours d’affilée. Tu en as maintenant %2$@."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ giorno di fila. Ora ne hai %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ giorni di fila. Ora ne hai %2$@."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@日連続。おまもりは%2$@個になったよ。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@일 연속. 이제 지킴이가 %2$@개예요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ dia seguido. Coringas: %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ dias seguidos. Coringas: %2$@."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "连续%1$@天。现在你有%2$@枚。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "連續%1$@天。現在你有%2$@枚。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notif.goal.party" : {
+      "comment" : "Notifica di obiettivo e Jolly. Come sopra, senza i passi. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm, feier mit mir."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come celebrate with me."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ven a celebrarlo conmigo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viens fêter ça avec moi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vieni a festeggiare con me."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いっしょにお祝いしよう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저랑 같이 축하해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vem comemorar comigo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来和我一起庆祝吧。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "來和我一起慶祝吧。"
+          }
+        }
+      }
+    },
+    "notif.goal.steps" : {
+      "comment" : "Notifica di obiettivo e Jolly. Testo sotto «Obiettivo raggiunto!» (notif.goal.title). Parla Slo. Segnaposto: %1$@ = n. Limite: ≤ 110.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Schritt. Komm, feier mit mir."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ Schritte. Komm, feier mit mir."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ step. Come celebrate with me."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ steps. Come celebrate with me."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ paso. Ven a celebrarlo conmigo."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pasos. Ven a celebrarlo conmigo."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pas. Viens fêter ça avec moi."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pas. Viens fêter ça avec moi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passo. Vieni a festeggiare con me."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passi. Vieni a festeggiare con me."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@歩。いっしょにお祝いしよう。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@걸음. 저랑 같이 축하해요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passo. Vem comemorar comigo."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passos. Vem comemorar comigo."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@步。来和我一起庆祝吧。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@步。來和我一起慶祝吧。"
                     }
                   }
                 }
@@ -924,7 +2232,7 @@
       }
     },
     "notif.goal.title" : {
-      "comment" : "Titolo della notifica a obiettivo raggiunto. Limite: ≤ 30.",
+      "comment" : "Notifica obiettivo e Jolly. Titolo della notifica a obiettivo raggiunto. Limite: ≤ 30.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -989,404 +2297,860 @@
         }
       }
     },
-    "notif.jollyEarned.body" : {
-      "comment" : "Corpo. {serie} = giorni di fila, {n} = Jolly disponibili ora. Limite: ≤ 110.",
+    "notif.used" : {
+      "comment" : "Notifica di obiettivo e Jolly. Titolo: ieri un Jolly ha salvato la serie. Limite: ≤ 40.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ Tage in Folge! Verfügbare Joker: %2$@. Verpasst du einen Tag, rettet einer deine Serie."
+            "value" : "Ein Joker hat geholfen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ days in a row! Jokers available: %2$@. If you miss a day, one saves your streak."
+            "value" : "A Joker had your back"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¡%1$@ días seguidos! Comodines disponibles: %2$@. Si fallas un día, uno salva tu racha."
+            "value" : "Un Comodín al rescate"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ jours d’affilée ! Jokers disponibles : %2$@. Si tu manques un jour, un Joker sauve ta série."
+            "value" : "Un Joker a assuré"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ giorni di fila: ora hai %2$@ Jolly. Se salti un giorno, salva la streak."
+            "value" : "Ci ha pensato un Jolly"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@日連続！使えるおまもり：%2$@個。1日休んでも、連続記録を守ってくれるよ。"
+            "value" : "おまもりが守ったよ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@일 연속! 사용 가능한 지킴이: %2$@개. 하루를 놓쳐도 연속 기록을 지켜줘요."
+            "value" : "지킴이가 지켜줬어요"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ dias seguidos! Coringas disponíveis: %2$@. Se pular um dia, um deles salva sua sequência."
+            "value" : "Um Coringa resolveu"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "连续%1$@天！可用护身符：%2$@枚。漏掉一天时，它会保住你的连续记录。"
+            "value" : "护身符帮了忙"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連續%1$@天！可用護身符：%2$@枚。漏掉一天時，它會保住你的連續紀錄。"
+            "value" : "護身符幫了忙"
           }
         }
       }
     },
-    "notif.jollyEarned.title" : {
-      "comment" : "Titolo quando si guadagna un Jolly. Limite: ≤ 30.",
+    "notif.used.body" : {
+      "comment" : "Notifica di obiettivo e Jolly. Testo: Jolly usato. Il plurale segue i Jolly rimasti; {serie} è sempre più di 1. Segnaposto: %1$@ = serie, %2$@ = jolly. Limite: ≤ 110.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neuer Joker!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Deine Serie von %1$@ Tagen ist gerettet. Dir bleibt noch %2$@ Joker."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Deine Serie von %1$@ Tagen ist gerettet. Dir bleiben noch %2$@ Joker."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You earned a Joker!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Your %1$@-day streak is safe. You have %2$@ Joker left."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Your %1$@-day streak is safe. You have %2$@ Jokers left."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¡Has ganado un Comodín!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Tu racha de %1$@ días está a salvo. Te queda %2$@ Comodín."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Tu racha de %1$@ días está a salvo. Te quedan %2$@ Comodines."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu as gagné un Joker !"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ta série de %1$@ jours est sauvée. Il t’en reste %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ta série de %1$@ jours est sauvée. Il t’en reste %2$@."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hai guadagnato un Jolly!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "La serie di %1$@ giorni è salva. Te ne resta %2$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "La serie di %1$@ giorni è salva. Te ne restano %2$@."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "おまもりをゲット！"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@日の連続記録は無事だよ。残りは%2$@個。"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지킴이를 받았어요!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@일 연속 기록은 무사해요. %2$@개 남았어요."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você ganhou um Coringa!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sua sequência de %1$@ dias está salva. Resta %2$@ Coringa."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sua sequência de %1$@ dias está salva. Restam %2$@ Coringas."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你获得了一枚护身符！"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@天的连续记录保住了。还剩%2$@枚。"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你獲得了一枚護身符！"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@天的連續紀錄保住了。還剩%2$@枚。"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
-    "notif.jollyUsed.body" : {
-      "comment" : "Corpo. {serie} = giorni di streak salvati, {n} = Jolly rimasti (almeno 1). Limite: ≤ 120.",
+    "notif.used.last" : {
+      "comment" : "Notifica di obiettivo e Jolly. Jolly usato, ed era l'ultimo. Segnaposto: %1$@ = serie. Limite: ≤ 110.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestern hast du dein Ziel verpasst: Deine Serie von %1$@ Tagen ist gerettet. Übrige Joker: %2$@."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Deine Serie von %1$@ Tag ist gerettet."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Deine Serie von %1$@ Tagen ist gerettet."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You missed your goal yesterday: your %1$@-day streak is safe. Jokers left: %2$@."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Your %1$@-day streak is safe."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Your %1$@-day streak is safe."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayer no alcanzaste tu objetivo: tu racha de %1$@ días está a salvo. Comodines restantes: %2$@."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Tu racha de %1$@ día está a salvo."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Tu racha de %1$@ días está a salvo."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier, tu n’as pas atteint ton objectif : ta série de %1$@ jours est sauvée. Jokers restants : %2$@."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ta série de %1$@ jour est sauvée."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ta série de %1$@ jours est sauvée."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ieri non hai chiuso l'obiettivo: la streak di %1$@ giorni è salva. Ti restano %2$@ Jolly."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "La serie di %1$@ giorno è salva."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "La serie di %1$@ giorni è salva."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昨日は目標に届かなかったけど、%1$@日の連続記録は守られたよ。残りのおまもり：%2$@個。"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@日の連続記録は無事だよ。"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "어제는 목표를 달성하지 못했지만 %1$@일 연속 기록을 지켰어요. 남은 지킴이: %2$@개."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@일 연속 기록은 무사해요."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ontem você não atingiu sua meta: sua sequência de %1$@ dias está salva. Coringas restantes: %2$@."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sua sequência de %1$@ dia está salva."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sua sequência de %1$@ dias está salva."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昨天没有达成目标，但%1$@天的连续记录保住了。剩余护身符：%2$@枚。"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@天的连续记录保住了。"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昨天沒有達成目標，但%1$@天的連續紀錄保住了。剩餘護身符：%2$@枚。"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@天的連續紀錄保住了。"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
-    "notif.jollyUsed.body.none" : {
-      "comment" : "Corpo quando non restano Jolly. {serie} = giorni di streak salvati. Limite: ≤ 120.",
+    "notif.used.oneDay" : {
+      "comment" : "Notifica di obiettivo e Jolly. Come notif.used.body, con la serie di un giorno. Segnaposto: %1$@ = jolly. Limite: ≤ 110.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestern hast du dein Ziel verpasst: Deine Serie von %@ Tagen ist gerettet. Keine Joker mehr: heute dranbleiben!"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Deine Serie von 1 Tag ist gerettet. Dir bleibt noch %1$@ Joker."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Deine Serie von 1 Tag ist gerettet. Dir bleiben noch %1$@ Joker."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You missed your goal yesterday: your %@-day streak is safe. Out of Jokers: don't quit today."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Your 1-day streak is safe. You have %1$@ Joker left."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Your 1-day streak is safe. You have %1$@ Jokers left."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayer no alcanzaste tu objetivo: tu racha de %@ días está a salvo. Sin Comodines: hoy no te rindas."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Tu racha de 1 día está a salvo. Te queda %1$@ Comodín."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Tu racha de 1 día está a salvo. Te quedan %1$@ Comodines."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier, tu n’as pas atteint ton objectif : ta série de %@ jours est sauvée. Plus de Jokers : ne lâche rien."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ta série de 1 jour est sauvée. Il t’en reste %1$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ta série de 1 jour est sauvée. Il t’en reste %1$@."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ieri non hai chiuso l'obiettivo: la streak di %@ giorni è salva. Jolly finiti: oggi non mollare."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "La serie di 1 giorno è salva. Te ne resta %1$@."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "La serie di 1 giorno è salva. Te ne restano %1$@."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昨日は目標に届かなかったけど、%@日の連続記録は守られたよ。おまもりはもうないから、今日はがんばろう。"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1日の連続記録は無事だよ。残りは%1$@個。"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "어제는 목표를 달성하지 못했지만 %@일 연속 기록을 지켰어요. 지킴이를 다 썼으니 오늘은 꼭 해내요."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1일 연속 기록은 무사해요. %1$@개 남았어요."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ontem você não atingiu sua meta: sua sequência de %@ dias está salva. Sem Coringas: hoje não desista."
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sua sequência de 1 dia está salva. Resta %1$@ Coringa."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sua sequência de 1 dia está salva. Restam %1$@ Coringas."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昨天没有达成目标，但%@天的连续记录保住了。护身符用完了：今天别放弃。"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1天的连续记录保住了。还剩%1$@枚。"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昨天沒有達成目標，但%@天的連續紀錄保住了。護身符用完了：今天別放棄。"
-          }
-        }
-      }
-    },
-    "notif.jollyUsed.title" : {
-      "comment" : "Titolo quando un Jolly salva la streak. Limite: ≤ 30.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Joker eingesetzt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Joker used"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comodín usado"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Joker utilisé"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jolly usato"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "おまもりを使用"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지킴이 사용"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coringa usado"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已使用护身符"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已使用護身符"
-          }
-        }
-      }
-    },
-    "w.done" : {
-      "comment" : "Seconda riga, MAIUSCOLO. Limite: ≤ 8.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FERTIG!"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DONE!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¡LISTO!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAIT !"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FATTO!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "やった！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "해냈다!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FEITO!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搞定！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搞定！"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1天的連續紀錄保住了。還剩%1$@枚。"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
     "w.gallery.desc" : {
-      "comment" : "Descrizione nella galleria dei widget. Limite: ≤ 70.",
+      "comment" : "Widget. Descrizione nella galleria dei widget. Limite: ≤ 70.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1452,7 +3216,7 @@
       }
     },
     "w.gallery.name" : {
-      "comment" : "Nome del widget nella galleria dei widget di iOS. Limite: ≤ 24.",
+      "comment" : "Widget. Nome del widget nella galleria dei widget di iOS. Limite: ≤ 24.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1517,140 +3281,74 @@
         }
       }
     },
-    "w.goal" : {
-      "comment" : "Widget medio a obiettivo chiuso, prima riga, MAIUSCOLO. Limite: ≤ 10.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZIEL"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GOAL"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBJETIVO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBJECTIF"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBIETTIVO"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "META"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目标"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標"
-          }
-        }
-      }
-    },
     "w.inline" : {
-      "comment" : "Widget in linea sopra l'ora del blocco schermo. {passi} = numero. Limite: ≤ 14.",
+      "comment" : "Widget. Widget in linea sopra l'ora del blocco schermo. {passi} = numero. Segnaposto: %1$@ = passi. Limite: ≤ 14.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Schr."
+            "value" : "%1$@ Schr."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ steps"
+            "value" : "%1$@ steps"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ pasos"
+            "value" : "%1$@ pasos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ pas"
+            "value" : "%1$@ pas"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ passi"
+            "value" : "%1$@ passi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@歩"
+            "value" : "%1$@歩"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@걸음"
+            "value" : "%1$@걸음"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ passos"
+            "value" : "%1$@ passos"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@步"
+            "value" : "%1$@步"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@步"
+            "value" : "%1$@步"
           }
         }
       }
     },
     "w.inline.none" : {
-      "comment" : "Widget in linea senza dati. Limite: ≤ 10.",
+      "comment" : "Widget. Widget in linea senza dati. Limite: ≤ 10.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1715,272 +3413,8 @@
         }
       }
     },
-    "w.left" : {
-      "comment" : "Widget medio: etichetta sopra i minuti che mancano, MAIUSCOLO. Limite: ≤ 10.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ÜBRIG"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LEFT"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FALTAN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IL RESTE"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MANCANO"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あと"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "남은 시간"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FALTAM"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还需"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還需"
-          }
-        }
-      }
-    },
-    "w.lock.goalDone" : {
-      "comment" : "Blocco schermo: obiettivo raggiunto, MAIUSCOLO. Limite: ≤ 20.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZIEL ERREICHT"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GOAL REACHED"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBJETIVO ALCANZADO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBJECTIF ATTEINT"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBIETTIVO RAGGIUNTO"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標達成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 달성"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "META ATINGIDA"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目标达成"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標達成"
-          }
-        }
-      }
-    },
-    "w.lock.left" : {
-      "comment" : "Blocco schermo: quanto manca. {min}, {km} = numeri. Limite: ≤ 24.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NOCH %1$@ MIN · %2$@ KM"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ MIN LEFT · %2$@ KM"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FALTAN %1$@ MIN · %2$@ KM"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RESTE %1$@ MIN · %2$@ KM"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ANCORA %1$@ MIN · %2$@ KM"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あと%1$@分・%2$@ KM"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앞으로 %1$@분 · %2$@ KM"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FALTAM %1$@ MIN · %2$@ KM"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还需%1$@分钟 · %2$@ KM"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還需%1$@分鐘 · %2$@ KM"
-          }
-        }
-      }
-    },
-    "w.lock.left.mi" : {
-      "comment" : "Come w.lock.left, in miglia. {min}, {mi} = numeri. Limite: ≤ 24.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NOCH %1$@ MIN · %2$@ MI"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ MIN LEFT · %2$@ MI"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FALTAN %1$@ MIN · %2$@ MI"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RESTE %1$@ MIN · %2$@ MI"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ANCORA %1$@ MIN · %2$@ MI"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あと%1$@分・%2$@ MI"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앞으로 %1$@분 · %2$@ MI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FALTAM %1$@ MIN · %2$@ MI"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还需%1$@分钟 · %2$@ MI"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "還需%1$@分鐘 · %2$@ MI"
-          }
-        }
-      }
-    },
     "w.lock.steps" : {
-      "comment" : "Blocco schermo rettangolare: etichetta piccola, MAIUSCOLO. Limite: ≤ 8.",
+      "comment" : "Widget. Blocco schermo rettangolare: etichetta piccola, MAIUSCOLO. Limite: ≤ 8.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2045,600 +3479,206 @@
         }
       }
     },
-    "w.lock.streak" : {
-      "comment" : "Blocco schermo rettangolare: serie, singolare. Limite: ≤ 18. Plurale (w.lock.streak.one / w.lock.streak.other).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg TAG IN FOLGE"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg TAGE IN FOLGE"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg DAY IN A ROW"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg DAYS IN A ROW"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg DÍA SEGUIDO"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg DÍAS SEGUIDOS"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg J. D’AFFILÉE"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg J. D’AFFILÉE"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg GIORNO DI FILA"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg GIORNI DI FILA"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg日連続"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg일 연속"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg DIA SEGUIDO"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg DIAS SEGUIDOS"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "连续%arg天"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@n@"
-          },
-          "substitutions" : {
-            "n" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "連續%arg天"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "w.minKm" : {
-      "comment" : "Sotto il numero dei minuti. {km} = numero. Limite: ≤ 16.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ KM"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ KM"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ KM"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ KM"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ KM"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分・%@ KM"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "분 · %@ KM"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ KM"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分钟 · %@ KM"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分鐘 · %@ KM"
-          }
-        }
-      }
-    },
-    "w.minMi" : {
-      "comment" : "Come w.minKm, in miglia. {mi} = numero. Limite: ≤ 16.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ MI"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ MI"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ MI"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ MI"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ MI"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分・%@ MI"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "분 · %@ MI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIN · %@ MI"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分钟 · %@ MI"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分鐘 · %@ MI"
-          }
-        }
-      }
-    },
     "w.of" : {
-      "comment" : "Widget piccolo: sotto il numero. {obiettivo} = numero. Limite: ≤ 12.",
+      "comment" : "Widget. Widget piccolo: sotto il numero. {obiettivo} = numero. Segnaposto: %1$@ = obiettivo. Limite: ≤ 12.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VON %@"
+            "value" : "von %1$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OF %@"
+            "value" : "of %1$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DE %@"
+            "value" : "de %1$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SUR %@"
+            "value" : "sur %1$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SU %@"
+            "value" : "su %1$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標 %@"
+            "value" : "目標 %1$@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목표 %@"
+            "value" : "목표 %1$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DE %@"
+            "value" : "de %1$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目标 %@"
+            "value" : "目标 %1$@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標 %@"
+            "value" : "目標 %1$@"
           }
         }
       }
     },
-    "w.openApp" : {
-      "comment" : "Quando mancano i dati: invito ad aprire l'app, MAIUSCOLO. Limite: ≤ 14.",
+    "w.open" : {
+      "comment" : "Widget. Quando i passi non ci sono. In MAIUSCOLO lo mette l'app. Limite: ≤ 14.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APP ÖFFNEN"
+            "value" : "NEAT öffnen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OPEN APP"
+            "value" : "Open NEAT"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ABRIR APP"
+            "value" : "Abre NEAT"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OUVRIR L’APP"
+            "value" : "Ouvre NEAT"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APRI L'APP"
+            "value" : "Apri NEAT"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリを開く"
+            "value" : "NEATを開く"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱 열기"
+            "value" : "NEAT 열기"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ABRIR APP"
+            "value" : "Abra o NEAT"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开App"
+            "value" : "打开NEAT"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開App"
+            "value" : "打開NEAT"
           }
         }
       }
     },
-    "w.stepsToday" : {
-      "comment" : "Widget medio: etichetta sopra il numero dei passi, MAIUSCOLO. Limite: ≤ 16.",
+    "w.open.vo" : {
+      "comment" : "Widget. Quando i passi non ci sono.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HEUTIGE SCHRITTE"
+            "value" : "Öffne NEAT, um deine heutigen Schritte zu sehen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TODAY’S STEPS"
+            "value" : "Open NEAT to see today's steps"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PASOS DE HOY"
+            "value" : "Abre NEAT para ver los pasos de hoy"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PAS DU JOUR"
+            "value" : "Ouvre NEAT pour voir tes pas du jour"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PASSI DI OGGI"
+            "value" : "Apri NEAT per vedere i passi di oggi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日の歩数"
+            "value" : "NEATを開いて今日の歩数を見る"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘 걸음 수"
+            "value" : "NEAT를 열어 오늘 걸음 수 보기"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PASSOS DE HOJE"
+            "value" : "Abra o NEAT para ver os passos de hoje"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日步数"
+            "value" : "打开NEAT查看今日步数"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日步數"
+            "value" : "打開NEAT查看今日步數"
           }
         }
       }
     },
     "w.thousands" : {
-      "comment" : "Suffisso «migliaia» nel tondo del blocco schermo: 10.400 → 10,4K. Una lettera. Limite: ≤ 2.",
+      "comment" : "Widget. Suffisso «migliaia» nel tondo del blocco schermo: 10.400 → 10,4K. Una lettera. Limite: ≤ 2.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2703,74 +3743,336 @@
         }
       }
     },
-    "w.vo.none" : {
-      "comment" : "Descrizione del widget senza dati.",
+    "w.togo" : {
+      "comment" : "Home e widget. Nastro in basso: minuti che mancano. «min» abbreviato. Segnaposto: %1$@ = min. Limite: ≤ 24.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Schrittdaten verfügbar. Öffne die App"
+            "value" : "%1$@ Min. bis zum Ziel"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Steps unavailable: open the app"
+            "value" : "%1$@ min to your goal"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pasos no disponibles: abre la app"
+            "value" : "%1$@ min al objetivo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas indisponibles : ouvre l’app"
+            "value" : "À %1$@ min de l’objectif"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passi non disponibili: apri l'app"
+            "value" : "%1$@ min all'obiettivo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歩数を取得できません。アプリを開いてください"
+            "value" : "目標まで%1$@分"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "걸음 수를 확인할 수 없습니다. 앱을 열어 주세요"
+            "value" : "목표까지 %1$@분"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passos indisponíveis: abra o app"
+            "value" : "%1$@ min até a meta"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步数不可用，请打开App"
+            "value" : "距目标%1$@分钟"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步數無法取得，請打開App"
+            "value" : "距目標%1$@分鐘"
+          }
+        }
+      }
+    },
+    "w.vo.days" : {
+      "comment" : "Widget. Letto dopo il conto del giorno. Il plurale segue i giorni; {jolly} può essere 0, 1 o più: usare una forma che va sempre bene, come «Jokers: {jolly}». Segnaposto: %1$@ = n, %2$@ = jolly.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Serie: %1$@ Tag, Joker: %2$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Serie: %1$@ Tage, Joker: %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Streak: %1$@ day, Jokers: %2$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Streak: %1$@ days, Jokers: %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Racha: %1$@ día, Comodines: %2$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Racha: %1$@ días, Comodines: %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Série : %1$@ jour, Jokers : %2$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Série : %1$@ jours, Jokers : %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Serie: %1$@ giorno, Jolly %2$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Serie: %1$@ giorni, Jolly %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "連続記録：%1$@日、おまもり：%2$@個"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "연속 기록: %1$@일, 지킴이: %2$@개"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sequência: %1$@ dia, Coringas: %2$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sequência: %1$@ dias, Coringas: %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "连续记录：%1$@天，护身符：%2$@枚"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "連續紀錄：%1$@天，護身符：%2$@枚"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
     "w.vo.none.short" : {
-      "comment" : "Descrizione breve senza dati.",
+      "comment" : "Widget. Descrizione breve senza dati.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2835,8 +4137,74 @@
         }
       }
     },
+    "w.vo.reached" : {
+      "comment" : "Home e widget. Il conto del giorno. Segnaposto: %1$@ = passi, %2$@ = obiettivo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ Schritten, Ziel erreicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@ steps, goal reached"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pasos de %2$@, objetivo alcanzado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pas sur %2$@, objectif atteint"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ passi su %2$@, obiettivo raggiunto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標%2$@歩に対して%1$@歩、目標達成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@걸음, 목표 %2$@걸음 달성"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ passos de %2$@, meta atingida"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已走%1$@步，目标%2$@步，目标达成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已走%1$@步，目標%2$@步，目標達成"
+          }
+        }
+      }
+    },
     "w.vo.steps" : {
-      "comment" : "{passi}, {obiettivo} = numeri.",
+      "comment" : "Widget. {passi}, {obiettivo} = numeri. Segnaposto: %1$@ = passi, %2$@ = obiettivo.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2901,200 +4269,526 @@
         }
       }
     },
-    "w.vo.summary.done" : {
-      "comment" : "VoiceOver del widget a obiettivo raggiunto (w.vo.steps + w.vo.done + w.vo.streak).",
+    "w.vo.togo" : {
+      "comment" : "Home e widget. Il conto del giorno. Il plurale segue i minuti. Segnaposto: %1$@ = passi, %2$@ = obiettivo, %3$@ = min.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ Schritte von %2$@, Ziel erreicht. Serie: %3$@ Tage, Joker: %4$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ von %2$@ Schritten, noch %3$@ Minute bis zum Ziel"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ von %2$@ Schritten, noch %3$@ Minuten bis zum Ziel"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ steps of %2$@, goal reached. Streak: %3$@ days, Jokers: %4$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ of %2$@ steps, %3$@ minute to your goal"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ of %2$@ steps, %3$@ minutes to your goal"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ pasos de %2$@, objetivo alcanzado. Racha: %3$@ días, Comodines: %4$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pasos de %2$@, %3$@ minuto para el objetivo"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pasos de %2$@, %3$@ minutos para el objetivo"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ pas sur %2$@, objectif atteint. Série : %3$@ jours, Jokers : %4$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pas sur %2$@, encore %3$@ minute jusqu’à l’objectif"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ pas sur %2$@, encore %3$@ minutes jusqu’à l’objectif"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ passi su %2$@, obiettivo raggiunto. Serie: %3$@ giorni, Jolly: %4$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passi su %2$@, %3$@ minuto all'obiettivo"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passi su %2$@, %3$@ minuti all'obiettivo"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標%2$@歩に対して%1$@歩、目標達成。連続記録：%3$@日、おまもり：%4$@個"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "目標%2$@歩に対して%1$@歩、目標まであと%3$@分"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목표 %2$@걸음 중 %1$@걸음, 목표 달성. 연속 기록: %3$@일, 지킴이: %4$@개"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "목표 %2$@걸음 중 %1$@걸음, 목표까지 %3$@분"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ passos de %2$@, meta atingida. Sequência: %3$@ dias, Coringas: %4$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passos de %2$@, %3$@ minuto até a meta"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ passos de %2$@, %3$@ minutos até a meta"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已走%1$@步，目标%2$@步，目标达成。连续记录：%3$@天，护身符：%4$@枚"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "已走%1$@步，目标%2$@步，距目标%3$@分钟"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已走%1$@步，目標%2$@步，目標達成。連續紀錄：%3$@天，護身符：%4$@枚"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "已走%1$@步，目標%2$@步，距目標%3$@分鐘"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
-    "w.vo.summary.left" : {
-      "comment" : "VoiceOver del widget con minuti e km che mancano (w.vo.steps + w.vo.left + w.vo.streak).",
+    "w.vo.togo.step" : {
+      "comment" : "Home e widget. Come w.vo.togo, con un passo solo. Segnaposto: %1$@ = obiettivo, %2$@ = min.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ Schritte von %2$@, noch %3$@ Minuten, %4$@ Kilometer. Serie: %5$@ Tage, Joker: %6$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 von %1$@ Schritten, noch %2$@ Minute bis zum Ziel"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 von %1$@ Schritten, noch %2$@ Minuten bis zum Ziel"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ steps of %2$@, %3$@ minutes left, %4$@ kilometers. Streak: %5$@ days, Jokers: %6$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 of %1$@ steps, %2$@ minute to your goal"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 of %1$@ steps, %2$@ minutes to your goal"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ pasos de %2$@, faltan %3$@ minutos, %4$@ kilómetros. Racha: %5$@ días, Comodines: %6$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 paso de %1$@, %2$@ minuto para el objetivo"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 paso de %1$@, %2$@ minutos para el objetivo"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ pas sur %2$@, il reste %3$@ minutes, %4$@ kilomètres. Série : %5$@ jours, Jokers : %6$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 pas sur %1$@, encore %2$@ minute jusqu’à l’objectif"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 pas sur %1$@, encore %2$@ minutes jusqu’à l’objectif"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ passi su %2$@, mancano %3$@ minuti, %4$@ chilometri. Serie: %5$@ giorni, Jolly: %6$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 passo su %1$@, %2$@ minuto all'obiettivo"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 passo su %1$@, %2$@ minuti all'obiettivo"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目標%2$@歩に対して%1$@歩、あと%3$@分、%4$@キロメートル。連続記録：%5$@日、おまもり：%6$@個"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "目標%1$@歩に対して1歩、目標まであと%2$@分"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "목표 %2$@걸음 중 %1$@걸음, 남은 시간 %3$@분, 거리 %4$@킬로미터. 연속 기록: %5$@일, 지킴이: %6$@개"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "목표 %1$@걸음 중 1걸음, 목표까지 %2$@분"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ passos de %2$@, faltam %3$@ minutos, %4$@ quilômetros. Sequência: %5$@ dias, Coringas: %6$@"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 passo de %1$@, %2$@ minuto até a meta"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "1 passo de %1$@, %2$@ minutos até a meta"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已走%1$@步，目标%2$@步，还需%3$@分钟，%4$@公里。连续记录：%5$@天，护身符：%6$@枚"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "已走1步，目标%1$@步，距目标%2$@分钟"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已走%1$@步，目標%2$@步，還需%3$@分鐘，%4$@公里。連續紀錄：%5$@天，護身符：%6$@枚"
-          }
-        }
-      }
-    },
-    "w.vo.summary.left.mi" : {
-      "comment" : "VoiceOver del widget con minuti e miglia che mancano (w.vo.steps + w.vo.left.mi + w.vo.streak).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ Schritte von %2$@, noch %3$@ Minuten, %4$@ Meilen. Serie: %5$@ Tage, Joker: %6$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ steps of %2$@, %3$@ minutes left, %4$@ miles. Streak: %5$@ days, Jokers: %6$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ pasos de %2$@, faltan %3$@ minutos, %4$@ millas. Racha: %5$@ días, Comodines: %6$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ pas sur %2$@, il reste %3$@ minutes, %4$@ miles. Série : %5$@ jours, Jokers : %6$@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ passi su %2$@, mancano %3$@ minuti, %4$@ miglia. Serie: %5$@ giorni, Jolly: %6$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目標%2$@歩に対して%1$@歩、あと%3$@分、%4$@マイル。連続記録：%5$@日、おまもり：%6$@個"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "목표 %2$@걸음 중 %1$@걸음, 남은 시간 %3$@분, 거리 %4$@마일. 연속 기록: %5$@일, 지킴이: %6$@개"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ passos de %2$@, faltam %3$@ minutos, %4$@ milhas. Sequência: %5$@ dias, Coringas: %6$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已走%1$@步，目标%2$@步，还需%3$@分钟，%4$@英里。连续记录：%5$@天，护身符：%6$@枚"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已走%1$@步，目標%2$@步，還需%3$@分鐘，%4$@英里。連續紀錄：%5$@天，護身符：%6$@枚"
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "已走1步，目標%1$@步，距目標%2$@分鐘"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

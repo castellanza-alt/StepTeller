@@ -318,9 +318,10 @@ struct PartyTitle: Equatable {
     /// Increase Contrast: no dots.
     var halftone = true
 
-    static func goal(halftone: Bool) -> PartyTitle { PartyTitle(["Bandierina", "presa!"], y: 166, halftone: halftone) }
-    init(_ lines: [String], y: CGFloat, size: CGFloat = 74, halftone: Bool) {
-        self.lines = lines.map { $0.uppercased() }
+    /// The two lines are in the text itself; a language may use one.
+    init(_ text: String, y: CGFloat, size: CGFloat = 74, halftone: Bool) {
+        let lines = text.split(separator: "\n")
+        self.lines = lines.prefix(2).map { $0.uppercased() }
         self.y = lines.count > 1 ? y : 205
         self.size = size
         self.halftone = halftone

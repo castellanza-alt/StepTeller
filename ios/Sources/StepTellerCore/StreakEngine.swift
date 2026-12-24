@@ -35,7 +35,7 @@ public struct StreakState: Sendable, Equatable {
     /// Days on which a Jolly was earned (start of day, oldest first). The days a Jolly was spent are the
     /// `.saved` ones in `statuses`. Used to announce the events once (`StreakEvents`).
     public var jollyEarnedDays: [Date] = []
-    /// The streak on each of those days: the card tells that one, whenever it is seen.
+    /// The streak on the days a Jolly was earned or spent: the card tells that one, whenever it is seen.
     public var streakAtJolly: [Date: Int] = [:]
 
     public var daysToNextJolly: Int { StreakEngine.jollyEvery - counter }
@@ -104,6 +104,7 @@ public enum StreakEngine {
                 s.jollyUsed += 1
                 s.counter = 0
                 s.statuses[day] = .saved
+                s.streakAtJolly[day] = s.streak
             } else {
                 s.streak = 0
                 s.counter = 0

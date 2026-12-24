@@ -20,6 +20,7 @@ final class PaintedRoad {
         let moon: RoadLife.Box
         /// What moves by itself, on the plane of the houses.
         let train: RoadLife.Train, water: RoadLife.Water, lamps: [[CGFloat]]
+        let falls: RoadLife.Falls?
         let planes: [Plane]
     }
 
@@ -56,7 +57,8 @@ final class PaintedRoad {
     /// Water, train, petals…; `alive` false: all still.
     private var life: RoadLife?
     private let houses: Int?
-    var alive = false { didSet { life?.alive = alive && !asleep; look() } }
+    private let snow = Snow()
+    var alive = false { didSet { stir(); look() } }
     private var light = SloLight.day
     private var here = Place()
     private var generation = 0, camera: CGFloat = 0
@@ -88,8 +90,11 @@ final class PaintedRoad {
                 }
             }
             layer.insertSublayer(life.under, below: groups[houses])
+            layer.insertSublayer(snow.far, below: life.under)
             self.life = life
         }
+        layer.addSublayer(snow.middle)
+        layer.addSublayer(snow.near)
         let center = NotificationCenter.default
         for (name, does) in [(UIApplication.didReceiveMemoryWarningNotification, PaintedRoad.lighten), (UIApplication.didEnterBackgroundNotification, PaintedRoad.sleep),
                              (UIApplication.willEnterForegroundNotification, PaintedRoad.wake)] {
@@ -99,7 +104,10 @@ final class PaintedRoad {
 
     deinit { observers.forEach(NotificationCenter.default.removeObserver) }
 
-    func lay(light: SloLight, at new: Place, camera: CGFloat) {
+    private func stir() { life?.alive = alive && !asleep; snow.moving = alive && !asleep }
+
+    /// `still`: Reduce Motion, nothing falls.
+    func lay(light: SloLight, still: Bool, at new: Place, camera: CGFloat) {
         let first = here.size == .zero, relit = light != self.light, moved = new != here
         self.light = light
         here = new
@@ -110,6 +118,7 @@ final class PaintedRoad {
             if relit { ask(p, i, tile) }            // the old light stays until the new one is ready
         } }
         if moved || relit { hangMoon() }
+        snow.lay(light: map.falls?.what == .snow && !still ? light : nil, width: new.size.width, z: z, feet: new.feet)
         life?.lay(light: light, z: z, top: here.feet - map.feet * z)
         // the first frame is whole
         place(camera, now: first)
@@ -120,6 +129,7 @@ final class PaintedRoad {
     func place(_ camera: CGFloat, now: Bool = false) {
         guard here.size.width > 0 else { return }
         self.camera = camera
+        snow.look(camera)
         for (p, plane) in map.planes.enumerated() {
             let (left, right) = seen(p)
             groups[p].position = CGPoint(x: map.slo * here.k - (map.slo + camera * plane.speed) * z, y: 0)
@@ -257,7 +267,7 @@ final class PaintedRoad {
 
     private func sleep() {
         asleep = true
-        life?.alive = false
+        stir()
         generation += 1                                 // what is being read is not wanted any more
         lighten()
         // the rest after the picture that iOS takes for the app switcher
@@ -271,7 +281,7 @@ final class PaintedRoad {
     private func wake() {
         guard asleep else { return }
         asleep = false
-        life?.alive = alive
+        stir()
         // a light that was changing when the app went away: read again whole
         if relighting || isWaiting { relighting = false; for p in tiles.indices { tiles[p].values.forEach { $0.layer.removeFromSuperlayer() }; tiles[p] = [:] } }
         place(camera, now: true)

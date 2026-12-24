@@ -17,6 +17,12 @@ public struct DayRecord: Sendable, Equatable {
 public protocol HistoryProvider: Sendable {
     /// Every day with data, from the first available to `now`.
     func dailyRecords(until now: Date) async -> [DayRecord]
+    /// Steps by the start of their hour, only the hours with some (`Usual`).
+    func hourlySteps(from start: Date, to end: Date) async -> [Date: Double]
+}
+
+extension HistoryProvider {
+    public func hourlySteps(from start: Date, to end: Date) async -> [Date: Double] { [:] }
 }
 
 /// Daily goal over time: changing the goal applies **from today**; past days

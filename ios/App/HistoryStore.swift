@@ -36,6 +36,8 @@ final class HistoryStore {
     /// Until the first read from Health the streak shown is the one saved by the previous launch: computing
     /// it from an empty history would flash 0 (and push 0 to the widget).
     private(set) var showsCachedStreak = false
+    /// Health has given the days at least once: an empty answer after that does not take back what was counted.
+    private(set) var counted = false
 
     private enum Keys {
         static let goals = "stepteller.goalHistory"
@@ -106,10 +108,18 @@ final class HistoryStore {
             lastRefresh = nil
         } else {
             records = result
+            counted = true
             showsCachedStreak = false
         }
         recompute()
         refreshedAt = Date()
+    }
+
+    /// The steps hour by hour of the last weeks, only to know the usual (T-049): nothing is kept here.
+    func readUsual(now: Date) async -> Usual? {
+        guard let provider else { return nil }
+        let hourly = await provider.hourlySteps(from: Usual.start(now: now, calendar: calendar), to: calendar.startOfDay(for: now))
+        return hourly.isEmpty ? nil : Usual(hourly: hourly, now: now, calendar: calendar)
     }
 
     /// Today's steps already read by the app: the streak updates as soon as the goal is passed, without

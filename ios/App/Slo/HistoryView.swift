@@ -30,26 +30,14 @@ struct HistoryView: View {
     }
 
     var body: some View {
-        ScrollViewReader { proxy in
-            SloPage(title: "La strada fatta", art: "storico", picture: 262, plate: 61, start: 384, onBack: onBack) { width in
-                DaysRoad(width: width)
-            } content: {
-                streaks
-                SectionTitle("I tuoi passi").id("steps")
-                stepsCard
-                SectionTitle("Il tuo meglio").id("best")
-                bestCard
-            }
-            .onAppear {
-                #if DEBUG
-                // screenshots: `-stepteller.debugScroll 0…1`
-                let d = UserDefaults.standard
-                if d.object(forKey: "stepteller.debugScroll") != nil {
-                    let v = d.double(forKey: "stepteller.debugScroll")
-                    if v > 0 { proxy.scrollTo(v > 0.8 ? "best" : "steps", anchor: UnitPoint(x: 0.5, y: 0.09)) }       // under the clock
-                }
-                #endif
-            }
+        SloPage(title: L10n.text("history.title"), art: "storico", picture: 262, plate: 61, start: 384, onBack: onBack) { width in
+            DaysRoad(width: width)
+        } content: {
+            streaks
+            SectionTitle(L10n.text("history.steps"))
+            stepsCard
+            SectionTitle(L10n.text("history.best"))
+            bestCard
         }
         .onChange(of: period) { _, _ in offset = 0; bar = nil }
         .onChange(of: offset) { _, _ in bar = nil }
@@ -59,19 +47,21 @@ struct HistoryView: View {
     // MARK: streak and Jolly
 
     @ViewBuilder private var streaks: some View {
-        let s = store.history.streak
+        let s = store.history.streak, counted = store.knowsDays
+        let ready = L10n.text(Phrase("st.jolly.vo", store.knowsStreak ? .number(s.jolly) : .text(Self.unknown)))
+        let next: Phrase.Value = counted ? .number(s.daysToNextJolly) : .text(Self.unknown)
         let pair = type.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
         pair {
-            number("Serie", s.streak, red: true)
-            number("Serie più lunga", s.longest, red: false)
+            number(L10n.text("history.streak"), store.knowsStreak ? s.streak : nil, red: true)
+            number(L10n.text("history.longest"), counted ? s.longest : nil, red: false)
         }
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 13) {
                 ComicCanvas(area: CGRect(x: -2, y: -2, width: 34, height: 46), u: 1) { $0.smallJolly(CGSize(width: 29, height: 41), star: 9, inset: 4) }
                     .offset(x: 2, y: 2)
                 VStack(alignment: .leading, spacing: 1) {
-                    SloWords("Prossimo Jolly tra *\(s.daysToNextJolly)* \(s.daysToNextJolly == 1 ? "giorno" : "giorni")").slo(18, .heavy)
-                    Text("Jolly pronti: \(s.jolly)").slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
+                    SloWords(Phrase("history.nextJolly", next, plural: s.daysToNextJolly)).slo(18, .heavy)
+                    Text(ready).slo(15, .semibold, relativeTo: .subheadline).foregroundStyle(c.muted)
                 }
                 Spacer(minLength: 0)
             }
@@ -86,15 +76,19 @@ struct HistoryView: View {
         .paperCard()
         .padding(.top, 14)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Prossimo Jolly tra \(SloVoice.days(s.daysToNextJolly)): \(s.counter) su \(StreakEngine.jollyEvery). Jolly pronti: \(s.jolly)")
+        .accessibilityLabel(L10n.plain(Phrase("history.nextJolly.vo", next, counted ? .number(s.counter) : .text(Self.unknown), .number(StreakEngine.jollyEvery), plural: s.daysToNextJolly)))
+        .accessibilityValue(ready)
     }
 
-    private func number(_ title: String, _ n: Int, red: Bool) -> some View {
+    /// In place of a number still to be read, or that Health does not give: never a 0 that is not true.
+    private static let unknown = "—"
+
+    private func number(_ title: String, _ n: Int?, red: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(title).slo(15, .bold, relativeTo: .subheadline).foregroundStyle(c.muted).lineLimit(1).minimumScaleFactor(0.7)
             HStack(alignment: .firstTextBaseline, spacing: 5) {
-                Text(LocalFormat.integer(n)).anton(43).foregroundStyle(red ? c.redText : c.ink)
-                Text(n == 1 ? "giorno" : "giorni").slo(17, .bold).foregroundStyle(c.ink)
+                Text(n.map(LocalFormat.integer) ?? Self.unknown).anton(43).foregroundStyle(red ? c.redText : c.ink)
+                Text(L10n.text(Phrase("unit.days", plural: n ?? 0))).slo(17, .bold).foregroundStyle(c.ink)
             }
             .lineLimit(1).minimumScaleFactor(0.5)
         }
@@ -109,11 +103,11 @@ struct HistoryView: View {
     private var stepsCard: some View {
         let stats = store.history.stats
         return VStack(spacing: 0) {
-            SloTabs(items: [(HistoryPeriod.week, "Settimana"), (.month, "Mese"), (.year, "Anno"), (.all, "Sempre")], selection: $period)
-            SloTabs(items: [(StepsMetric.steps, "Passi"), (.distance, unit == .miles ? "Miglia" : "Chilometri")], selection: $metric).padding(.top, 9 + 3)
+            SloTabs(items: [(HistoryPeriod.week, L10n.text("st.tab.week")), (.month, L10n.text("st.tab.month")), (.year, L10n.text("st.tab.year")), (.all, L10n.text("st.tab.all"))], selection: $period)
+            SloTabs(items: [(StepsMetric.steps, L10n.text("st.metric.steps")), (.distance, L10n.text(unit == .miles ? "set.units.mi" : "set.units.km"))], selection: $metric).padding(.top, 9 + 3)
             HStack {
                 arrow(Sign.left, L10n.text("st.prev.vo"), on: offset < stats.maxOffset(period)) { offset += 1 }
-                Text(stats.title(period, offset: offset)).slo(18, .bold).foregroundStyle(c.ink)
+                WholeText(LineRule.date(stats.title(period, offset: offset)), 18, .bold).foregroundStyle(c.ink)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 arrow(Sign.right, L10n.text("st.next.vo"), on: offset > 0) { offset -= 1 }
             }
@@ -138,15 +132,18 @@ struct HistoryView: View {
         .buttonStyle(.plain).disabled(!on).opacity(on ? 1 : 0.3).accessibilityLabel(label)
     }
 
+    /// The days have been read: until then there is no total, not even 0.
+    private func known(_ stats: HistoryStats) -> Bool { !stats.byDay.isEmpty }
+
     /// Week: the sum; month, year and all: the daily average.
     private func total(_ stats: HistoryStats) -> some View {
         let sum = stats.summary(period, offset: offset), avg = stats.dailyAverage(period, offset: offset)
         let week = period == .week
-        let value = metric == .steps ? LocalFormat.integer(week ? sum.steps : avg.steps) : distance(week ? sum.km : avg.km)
+        let value = !known(stats) ? Self.unknown : metric == .steps ? LocalFormat.integer(week ? sum.steps : avg.steps) : distance(week ? sum.km : avg.km)
         return VStack(spacing: 0) {
-            Text(value).anton(52).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.4)
+            Text(value).anton(52).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.4).fixedSize(horizontal: false, vertical: true)
                 .contentTransition(still ? .opacity : .numericText())
-            Text(unitName + (week ? "" : " al giorno, in media")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.muted)
+            WholeText(week ? unitName : averageName, 16, .bold, relativeTo: .callout).foregroundStyle(c.muted).multilineTextAlignment(.center)
         }
         .accessibilityElement(children: .combine)
     }
@@ -154,7 +151,7 @@ struct HistoryView: View {
     private func second(_ stats: HistoryStats) -> some View {
         let week = period == .week
         let avg = stats.dailyAverage(.week, offset: offset), sum = stats.summary(period, offset: offset)
-        let value = metric == .steps ? LocalFormat.integer(week ? avg.steps : sum.steps) : distance(week ? avg.km : sum.km)
+        let value = !known(stats) ? amount(Self.unknown) : week ? amount(avg.steps, avg.km) : amount(sum.steps, sum.km)
         return ViewThatFits(in: .horizontal) {
             HStack { secondTitle(week); Spacer(); secondValue(value) }
             VStack(alignment: .leading) { secondTitle(week); secondValue(value) }.frame(maxWidth: .infinity, alignment: .leading)
@@ -162,15 +159,26 @@ struct HistoryView: View {
         .accessibilityElement(children: .combine)
     }
     private func secondTitle(_ week: Bool) -> some View {
-        Text(week ? "Media al giorno" : "Totale nel periodo").slo(17, .bold).foregroundStyle(c.muted)
+        Text(L10n.text(week ? "history.daily" : "history.total")).slo(17, .bold).foregroundStyle(c.muted)
     }
-    private func secondValue(_ v: String) -> some View { Text("\(v) \(unitName)").slo(17, .bold).monospacedDigit().foregroundStyle(c.ink) }
+    private func secondValue(_ v: String) -> some View { Text(v).slo(17, .bold).monospacedDigit().foregroundStyle(c.ink) }
 
-    private var unitName: String { metric == .steps ? "passi" : unit == .miles ? "miglia" : "km" }
+    /// Under the large number, on a line of its own.
+    private var unitName: String { L10n.text(metric == .steps ? "goal.unit" : unit == .miles ? "history.unit.mi" : "history.unit.km") }
+    private var averageName: String { L10n.text(metric == .steps ? "history.average.steps" : unit == .miles ? "history.average.mi" : "history.average.km") }
+    /// «8.120 passi», «5,3 km».
+    private func amount(_ steps: Int, _ km: Double) -> String { amount(metric == .steps ? LocalFormat.integer(steps) : distance(km)) }
+    private func amount(_ written: String) -> String {
+        switch metric {
+        case .steps: L10n.text(Phrase("history.value.steps", .text(written)))
+        case .distance: unit == .miles ? L10n.text(Phrase("history.value.mi", .text(written))) : L10n.text(Phrase("history.value.km", .text(written)))
+        }
+    }
 
     /// Year and all: the daily average of each month or year, so the goal means the same everywhere.
     private func bars(_ stats: HistoryStats) -> [ChartBar] {
         var bars = stats.averageBars(period, offset: offset)
+        let known = known(stats)
         if offset == 0 && period != .week { bars = bars.filter { !$0.isFuture } }
         return bars.enumerated().map { i, b in
             let target = b.goal > 0 ? b.goal : store.goal
@@ -178,7 +186,7 @@ struct HistoryView: View {
                             // read aloud «M» would be both Tuesday and Wednesday
                             name: period == .week && bars.count == 7 ? Calendar.current.standaloneWeekdaySymbols[(i + 1) % 7] : b.label,
                             value: metric == .steps ? Double(b.steps) : unit.value(fromKm: b.km),
-                            display: metric == .steps ? LocalFormat.integer(b.steps) : distance(b.km) + " " + unitName,
+                            display: !known ? Self.unknown : metric == .steps ? LocalFormat.integer(b.steps) : amount(b.steps, b.km),
                             hit: target > 0 && b.steps >= target, current: b.isCurrent, future: b.isFuture)
         }
     }
@@ -193,29 +201,40 @@ struct HistoryView: View {
     private var bestCard: some View {
         let b = bestValue
         return VStack(spacing: 0) {
-            SloTabs(items: [(BestTab.day, "Giorno"), (.week, "Settim."), (.month, "Mese"), (.year, "Anno"), (.streak, "Serie")], selection: $best)
+            SloTabs(items: [(BestTab.day, L10n.text("st.best.tab.day")), (.week, L10n.text("st.best.tab.week")), (.month, L10n.text("st.best.tab.month")), (.year, L10n.text("st.best.tab.year")),
+                            (.streak, L10n.text("st.best.tab.streak"))], selection: $best)
             HStack(spacing: 20) {
                 ComicCanvas(area: CGRect(x: 0, y: 0, width: 54, height: 62), u: 1) { cg in cg.placed(-3, -6, scale: 1.45) { cg.dayPennant(8, 45, taken: b.known) } }
                 VStack(spacing: 0) {
                     Text(b.value).anton(50).foregroundStyle(c.redText).lineLimit(1).minimumScaleFactor(0.4)
-                    (Text(b.unit).foregroundColor(c.ink) + Text(b.when.isEmpty ? "" : " · \(b.when)").foregroundColor(c.ink)).slo(17, .bold)
-                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Group {
+                        if type.isAccessibilitySize, !b.when.isEmpty {
+                            // on a line of its own, the date is not broken after its first number
+                            WholeText(b.unit, 17, .bold)
+                            WholeText(LineRule.date(b.when), 17, .bold)
+                        } else {
+                            WholeText(b.when.isEmpty ? b.unit : b.unit + L10n.dot + LineRule.date(b.when), 17, .bold)
+                        }
+                    }
+                    .foregroundStyle(c.ink).multilineTextAlignment(.center)
                 }
             }
             .padding(.top, 15)
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Il tuo meglio: \(b.value) \(b.unit), \(b.when)")
+            .accessibilityLabel(L10n.plain(b.known ? Phrase("history.best.vo", .text(b.whole), .text(b.when)) : Phrase("history.best.none.vo", .text(b.whole))))
         }
         .padding(EdgeInsets(top: 12, leading: 12, bottom: 16, trailing: 12))
         .paperCard()
     }
 
-    private var bestValue: (value: String, unit: String, when: String, known: Bool) {
+    /// `whole`: the value with its unit, for VoiceOver.
+    private var bestValue: (value: String, unit: String, whole: String, when: String, known: Bool) {
         let r = store.history.personalRecords, s = store.history.streak
-        func entry(_ e: RecordEntry?) -> (String, String, String, Bool) {
-            guard let e else { return ("—", unitName, "", false) }
-            return (metric == .steps ? LocalFormat.integer(e.steps) : distance(e.km), unitName, e.label, true)
+        func entry(_ e: RecordEntry?) -> (String, String, String, String, Bool) {
+            guard let e else { return (Self.unknown, unitName, amount(Self.unknown), "", false) }
+            return (metric == .steps ? LocalFormat.integer(e.steps) : distance(e.km), unitName, amount(e.steps, e.km), e.label, true)
         }
         switch best {
         case .day: return entry(r.day)
@@ -223,8 +242,11 @@ struct HistoryView: View {
         case .month: return entry(r.month)
         case .year: return entry(r.year)
         case .streak:
+            let name = L10n.text(Phrase("st.best.streak", plural: s.longest))
+            guard store.knowsDays else { return (Self.unknown, name, L10n.plain(Phrase("party.days", .text(Self.unknown), plural: 0)), "", false) }
             let when = s.longestStart.flatMap { a in s.longestEnd.map { store.history.stats.rangeLabel(from: a, to: $0) } } ?? ""
-            return (LocalFormat.integer(s.longest), s.longest == 1 ? "giorno di fila" : "giorni di fila", when, s.longest > 0)
+            return (LocalFormat.integer(s.longest), name,
+                    L10n.plain(Phrase("party.days", .number(s.longest), plural: s.longest)), when, s.longest > 0)
         }
     }
 
@@ -265,13 +287,11 @@ private struct DaysRoad: View {
     }
 
     private static let top: CGFloat = 230, tall: CGFloat = 142, tile: CGFloat = 208
-    private static let short = formatter("EEE"), full = formatter("EEEE"), dated = formatter("EEEE d MMMM")
-    private static func formatter(_ f: String) -> DateFormatter {
+    private static let short: DateFormatter = {
         let d = DateFormatter()
-        d.locale = Locale(identifier: "it_IT")
-        d.dateFormat = f
+        d.setLocalizedDateFormatFromTemplate("EEE")
         return d
-    }
+    }()
 
     private func days() -> (DaysLayout, [Day]) {
         let cal = Calendar.current, today = cal.startOfDay(for: Date()), h = store.history
@@ -309,8 +329,8 @@ private struct DaysRoad: View {
             .id(l.count)            // the days known may come after the page: from today again
             .frame(width: width, height: Self.tall)
             .offset(y: Self.top)
-            if let day = days.first(where: { $0.date == chosen }) ?? days.last {
-                DayBubble(line: line(day), day: day.x, bottom: day.today ? 236 : 250, scroll: scroll, width: width)
+            if let day = days.first(where: { $0.date == chosen }) ?? days.last, let line = words(day) {
+                DayBubble(line: line, day: day.x, bottom: day.today ? 236 : 250, scroll: scroll, width: width)
                     .id(still ? day.date : nil).transition(.opacity)
             }
         }
@@ -332,7 +352,7 @@ private struct DaysRoad: View {
 
     private func cell(_ day: Day, _ l: DaysLayout, _ days: [Day]) -> some View {
         let on = day.date == (chosen ?? days.last?.date), wide = max(48, l.step), y = l.y(day.x) - 4
-        let name = day.today ? "Oggi" : Self.short.string(from: day.date).capitalized
+        let name = day.today ? L10n.text("history.now") : Self.short.string(from: day.date).capitalized
         return Button { Haptic.light(); withAnimation(.easeOut(duration: 0.2)) { chosen = day.today ? nil : day.date } } label: {
             ZStack {
                 Color.clear
@@ -361,24 +381,26 @@ private struct DaysRoad: View {
         // gone before its flag is cut by the edge; not quite 0, or VoiceOver would lose the older days
         .visualEffect { view, geo in view.opacity(Double(min(1, max(0.02, (geo.frame(in: .scrollView).midX + 20) / 12)))) }
         .offset(x: day.x - wide / 2)
-        .accessibilityLabel(line(day).plain)
+        .accessibilityLabel(words(day).map(L10n.plain) ?? name)
         .accessibilityAddTraits(on ? [.isSelected] : [])
     }
 
-    private func line(_ day: Day) -> SloLine {
-        let near = Date().timeIntervalSince(day.date) < 7 * 86_400
-        let name = (near ? Self.full : Self.dated).string(from: day.date)
-        return SloVoice.historyDay(name: name.prefix(1).uppercased() + name.dropFirst(), steps: day.steps,
-                                   goal: store.history.goals.goal(on: day.date), status: day.status, isToday: day.today)
+    /// Today as in the Home: she says it when she does not see the steps, and nothing before they are read.
+    private func words(_ day: Day) -> Phrase? {
+        if day.today, store.lacksData { return SloVoice.noData }
+        if day.today, !store.knowsToday { return nil }
+        return SloVoice.historyDay(.day(day.date, dated: Date().timeIntervalSince(day.date) >= 7 * 86_400), steps: day.steps,
+                            goal: store.history.goals.goal(on: day.date), status: day.status, isToday: day.today)
     }
 
     private struct DayBubble: View {
-        let line: SloLine, day, bottom: CGFloat, scroll: Scroll, width: CGFloat
+        let line: Phrase
+        let day, bottom: CGFloat, scroll: Scroll, width: CGFloat
         private static let wide: CGFloat = 259
         var body: some View {
             let x = day + scroll.shift, left = min(max(16, x - Self.wide / 2), width - 16 - Self.wide)
             Bubble(tail: min(max(14, x - left - 8), Self.wide - 46)) {
-                SloWords(line).slo(18, .bold).lineLimit(3).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
+                SloWords(line).slo(18, .bold).lineLimit(4).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -431,14 +453,14 @@ private struct BarChart: View {
                     }
                     .buttonStyle(.plain).disabled(b.future)
                     .offset(x: slot * CGFloat(i))
-                    .accessibilityLabel(L10n.format("st.chart.bar.vo", b.name, b.display))
+                    .accessibilityLabel(L10n.plain(Phrase("st.chart.bar.vo", .text(b.name), .text(b.display))))
                     .accessibilityHidden(b.future)
                 }
                 if let goal, goal > 0, top > 0 {
                     let y = Self.base - goal / top * Self.tall
                     Path { $0.move(to: CGPoint(x: 2, y: y)); $0.addLine(to: CGPoint(x: geo.size.width, y: y)) }
                         .stroke(c.ink, style: StrokeStyle(lineWidth: 2.6, lineCap: .round, dash: [0.1, 6.5])).allowsHitTesting(false)
-                        .accessibilityElement().accessibilityLabel(L10n.format("st.chart.goal.vo", goalLabel))
+                        .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.chart.goal.vo", .text(goalLabel))))
                     if selected == nil {
                         Text(goalLabel).font(.system(size: 14, weight: .heavy, design: .rounded)).foregroundStyle(c.ink).fixedSize()
                             .padding(.horizontal, 8).frame(minWidth: 58, minHeight: 24)

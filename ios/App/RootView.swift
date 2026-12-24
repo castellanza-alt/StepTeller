@@ -120,8 +120,8 @@ struct RootView: View {
             .environment(\.slo, palette)
             .animation(.easeInOut(duration: page == nil ? 0.8 : 0.3), value: light)
             .onPreferenceChange(ClockOnPage.self) { clockOnPage = $0 }
-            // a dark shade is behind the clock over every landscape: white signs
-            .preferredColorScheme(page != nil && clockOnPage ? palette.colorScheme : .dark)
+            // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
+            .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
         }
         .onChange(of: themeModeRaw, initial: true) { _, _ in
             guard SharedStore.theme != themeMode else { return }
@@ -266,8 +266,15 @@ extension RootView {
     /// Something changed: if a celebration is due, it comes when Slo has stopped.
     private func callParty() {
         #if DEBUG
-        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, onStage == nil, store.steps > 0, page == nil {
-            raise(.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak))
+        // `-stepteller.debugCelebrate goal|used|last|earned|gift`: that card, at once
+        if let card = UserDefaults.standard.string(forKey: "stepteller.debugCelebrate"), onStage == nil, store.steps > 0, page == nil {
+            let day = DayKey.of(AppClock.now(), minusDays: card == "used" ? 9 : 1, calendar: .current)
+            switch card {
+            case "used", "last": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyUsed, day: day, streak: 22, jolly: card == "used" ? 2 : 0), count: 1)))
+            case "earned": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyEarned, day: day, streak: 15, jolly: 3), count: 1)))
+            case "gift": raise(.jolly(.gift(streak: 22, jolly: 4)))
+            default: raise(.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak))
+            }
             return
         }
         #endif
@@ -327,7 +334,10 @@ extension RootView {
     private func markSeen() {
         guard let party, show.past(show.score.button), UIApplication.shared.applicationState == .active else { return }
         switch party {
-        case .goal: celebratedDay = Self.dayName(stageDay)
+        case .goal:
+            celebratedDay = Self.dayName(stageDay)
+            // taken at night with the app away, its notification waits for 08:00: she has just told it
+            EventNotifier.withdraw([StreakEvent(kind: .goalReached, day: DayKey.of(stageDay, calendar: .current), streak: 0, jolly: 0)])
         case .jolly(let card): store.sawPopup(card)
         }
     }

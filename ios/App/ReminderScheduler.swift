@@ -38,7 +38,7 @@ struct ReminderScheduler {
         let settings = await center.notificationSettings()
         guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
         for r in requests {
-            let text = SloVoice.reminder(r.message)
+            let text = L10n.text(SloVoice.reminder(r.message))
             let trigger = UNCalendarNotificationTrigger(dateMatching: r.fire, repeats: false)
             try? await center.add(UNNotificationRequest(identifier: r.id, content: SloNote.content(text), trigger: trigger))
         }

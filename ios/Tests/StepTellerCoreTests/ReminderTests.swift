@@ -6,14 +6,16 @@ final class ReminderTests: XCTestCase {
     override func setUp() { cal.timeZone = TimeZone(identifier: "Europe/Rome")! }
     func date(_ d: Int, _ h: Int, _ m: Int = 0) -> Date { cal.date(from: DateComponents(year: 2026, month: 10, day: d, hour: h, minute: m))! }
 
+    private func content(_ plan: Plan, _ streak: StreakState? = nil) -> ReminderContent? { ReminderPlanner.message(for: plan, streak: streak).map { it(SloVoice.reminder($0)) } }
+
     func testPreciseTextTodayGenericAfter() {
         let plan = Plan(goal: 10_000, steps: 7_200, speed: 8.3)
         let r = ReminderPlanner.schedule(now: date(8, 18), minutesFromMidnight: 20 * 60 + 30, plan: plan, calendar: cal)
         XCTAssertEqual(r.count, 7)
         XCTAssertEqual(r[0].id, "stepteller.reminder.2026-10-08")
-        XCTAssertEqual(r[0].content.body, "Mancano 2.800 passi: circa 19 minuti. Io ti aspetto.")
+        XCTAssertEqual(it(SloVoice.reminder(r[0].message)), ReminderContent(title: "Dai, ti mancano 2.800 passi", body: "Bastano 19 minuti."))
         XCTAssertEqual(r[0].fire.hour, 20); XCTAssertEqual(r[0].fire.minute, 30)
-        XCTAssertEqual(r[1].content, ReminderPlanner.genericContent())
+        XCTAssertEqual(r[1].message, .generic)
     }
 
     func testTodaySkippedWhenGoalDoneOrTimePassed() {
@@ -28,9 +30,23 @@ final class ReminderTests: XCTestCase {
     func testStreakWarningsInText() {
         let plan = Plan(goal: 10_000, steps: 7_200, speed: 6)
         var st = StreakState(); st.streak = 22; st.jolly = 3; st.todayWouldUseJolly = true
-        XCTAssertTrue(ReminderPlanner.content(for: plan, streak: st)!.body.hasSuffix("Se oggi riposi, ci pensa un Jolly: ne hai 3."))
+        XCTAssertTrue(content(plan, st)!.body.hasSuffix(" minuti. Se ti fermi qui, un Jolly salva la serie."))
         st.todayWouldUseJolly = false; st.jolly = 0; st.todayWouldBreak = true
-        XCTAssertTrue(ReminderPlanner.content(for: plan, streak: st)!.body.hasSuffix("la serie di 22 giorni continua."))
+        XCTAssertTrue(content(plan, st)!.body.hasSuffix(" minuti. Così la serie di 22 giorni continua."))
+        // more than 45 minutes: ten of them, and the streak without a Jolly is not named
+        let far = Plan(goal: 10_000, steps: 1_000, speed: 4), ten = SloDay.inTenMinutes(stepsPerMinute: far.cadence)
+        XCTAssertGreaterThan(far.minutes, 45)
+        let body = "Anche 10 minuti contano: sono \(ItalianFormat.integer(ten)) passi in più."
+        XCTAssertEqual(content(far, st), ReminderContent(title: "Dai, ti mancano 9.000 passi", body: body))
+        // more steps, same body: only the title tells them apart (`WidgetReminder` compares both)
+        let later = content(Plan(goal: 10_000, steps: 3_000, speed: 4), st)
+        XCTAssertEqual(later, ReminderContent(title: "Dai, ti mancano 7.000 passi", body: body))
+        st.todayWouldBreak = false; st.jolly = 1; st.todayWouldUseJolly = true
+        XCTAssertEqual(content(far, st)?.body, body + " Se ti fermi qui, un Jolly salva la serie.")
+        XCTAssertEqual(content(Plan(goal: 10_000, steps: 9_999, speed: 4)), ReminderContent(title: "Dai, ti manca 1 passo", body: "Basta 1 minuto."))
+        st.todayWouldUseJolly = false; st.todayWouldBreak = true; st.streak = 1
+        XCTAssertEqual(content(Plan(goal: 10_000, steps: 9_999, speed: 4), st)?.body, "Basta 1 minuto. Così la serie di 1 giorno continua.")
+        XCTAssertTrue(content(plan, st)!.body.hasSuffix(" minuti. Così la serie di 1 giorno continua."))
     }
 
     /// The core gives case and numbers: the app composes the text in the phone's language.
@@ -38,10 +54,10 @@ final class ReminderTests: XCTestCase {
         let plan = Plan(goal: 10_000, steps: 7_200, speed: 8.3)
         var st = StreakState(); st.streak = 22; st.jolly = 3; st.todayWouldUseJolly = true
         XCTAssertEqual(ReminderPlanner.message(for: plan, streak: st),
-                       .precise(minutes: 19, speed: 8.3, goal: 10_000, remaining: 2_800, warning: .wouldUseJolly(jollyLeft: 2)))
+                       .precise(minutes: 19, speed: 8.3, goal: 10_000, remaining: 2_800, inTenMinutes: 1_500, warning: .wouldUseJolly(jollyLeft: 2)))
         st.todayWouldUseJolly = false; st.jolly = 0; st.todayWouldBreak = true
-        XCTAssertEqual(ReminderPlanner.message(for: plan, streak: st)?.italian.body,
-                       "Mancano 2.800 passi: circa 19 minuti. Io ti aspetto. Con 2.800 passi la serie di 22 giorni continua.")
+        XCTAssertEqual(content(plan, st)?.body,
+                       "Bastano 19 minuti. Così la serie di 22 giorni continua.")
         XCTAssertNil(ReminderPlanner.message(for: Plan(goal: 10_000, steps: 10_500, speed: 6)))
     }
 
@@ -61,7 +77,8 @@ final class ReminderTests: XCTestCase {
         XCTAssertEqual(ReminderPlanner.warning(for: st), .wouldBreak(streak: 22))
         let plan = Plan(goal: 10_000, steps: 9_000, speed: 4)
         XCTAssertEqual(ReminderPlanner.message(for: plan, warning: nil),
-                       .precise(minutes: plan.minutes, speed: 4, goal: 10_000, remaining: 1_000, warning: nil))
+                       .precise(minutes: plan.minutes, speed: 4, goal: 10_000, remaining: 1_000,
+                                inTenMinutes: SloDay.inTenMinutes(stepsPerMinute: plan.cadence), warning: nil))
     }
 
     // MARK: T-033, count not known
@@ -108,6 +125,7 @@ final class ReminderTests: XCTestCase {
         XCTAssertEqual(known.requests, ReminderPlanner.schedule(now: date(8, 20, 5), minutesFromMidnight: 20 * 60 + 30,
                                                                 plan: open, calendar: cal))
         XCTAssertEqual(known.requests.first?.message,
-                       .precise(minutes: open.minutes, speed: 4, goal: 10_000, remaining: 2_800, warning: nil))
+                       .precise(minutes: open.minutes, speed: 4, goal: 10_000, remaining: 2_800,
+                                inTenMinutes: SloDay.inTenMinutes(stepsPerMinute: open.cadence), warning: nil))
     }
 }

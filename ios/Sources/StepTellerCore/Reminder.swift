@@ -7,8 +7,7 @@ public struct ReminderContent: Sendable, Equatable {
     public init(title: String, body: String) { self.title = title; self.body = body }
 }
 
-/// What a notification says, without text: the case and the numbers. The app composes the text in the phone's
-/// language from the catalog (`ReminderScheduler`); `italian` gives the Italian one, used by the tests.
+/// What a notification says, without text: the case and the numbers. `SloVoice.reminder` chooses the phrases.
 public enum ReminderMessage: Sendable, Equatable {
     /// Streak warning appended to the precise text.
     public enum Warning: Sendable, Equatable {
@@ -18,13 +17,10 @@ public enum ReminderMessage: Sendable, Equatable {
         case wouldBreak(streak: Int)
     }
 
-    /// Today: minutes at the chosen speed to reach the goal.
-    case precise(minutes: Int, speed: Double, goal: Int, remaining: Int, warning: Warning?)
+    /// Today: minutes at the chosen speed to reach the goal; `inTenMinutes`, the steps of ten minutes at that speed.
+    case precise(minutes: Int, speed: Double, goal: Int, remaining: Int, inTenMinutes: Int, warning: Warning?)
     /// Future days, when the steps are not known yet.
     case generic
-
-    /// Italian text, Slo's (T-039): the one the app shows, for now in every language.
-    public var italian: ReminderContent { SloVoice.reminder(self) }
 }
 
 /// A notification to schedule.
@@ -32,8 +28,6 @@ public struct ReminderRequest: Sendable, Equatable {
     public let id: String          // one identifier per day: `stepteller.reminder.2026-10-08`
     public let fire: DateComponents
     public let message: ReminderMessage
-    /// Italian text.
-    public var content: ReminderContent { message.italian }
 }
 
 /// Evening reminder: decides what to schedule. No dependency on UserNotifications (testable).
@@ -47,7 +41,8 @@ public enum ReminderPlanner {
     /// the past days, not on today's count).
     public static func message(for plan: Plan, warning: ReminderMessage.Warning?) -> ReminderMessage? {
         guard !plan.isDone else { return nil }
-        return .precise(minutes: plan.minutes, speed: plan.speed, goal: plan.goal, remaining: plan.remaining, warning: warning)
+        return .precise(minutes: plan.minutes, speed: plan.speed, goal: plan.goal, remaining: plan.remaining,
+                        inTenMinutes: SloDay.inTenMinutes(stepsPerMinute: plan.cadence), warning: warning)
     }
 
     /// Streak warning for tonight, if any.
@@ -75,14 +70,6 @@ public enum ReminderPlanner {
         }
         return nil
     }
-
-    /// Precise Italian text; `nil` if the goal is already reached.
-    public static func content(for plan: Plan, streak: StreakState? = nil) -> ReminderContent? {
-        message(for: plan, streak: streak)?.italian
-    }
-
-    /// Italian text for future days, when the steps are not known yet.
-    public static func genericContent() -> ReminderContent { ReminderMessage.generic.italian }
 
     /// Notifications to schedule for the next `days` days (today included).
     /// - Today: precise message, only if the time is still ahead and the goal is not reached.

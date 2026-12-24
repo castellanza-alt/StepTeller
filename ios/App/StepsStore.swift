@@ -70,9 +70,13 @@ final class StepsStore {
     /// Today's steps at the previous opening: a stop passed since then is «just taken».
     @ObservationIgnored var stepsBefore: Int?
     @ObservationIgnored var touchLineUntil: Date?
+    /// How the person usually walks (T-049), and the day it was counted on; nil: not known.
+    @ObservationIgnored var usual: UsualFile?
     /// End of the last check of the events (`announceEvents`): the goal celebration waits for it, so the Jolly
     /// pop-ups of the same reading come first (T-005 §1.1).
     private(set) var eventsCheckedAt: Date?
+    /// The Health sheet is on screen: it takes light or dark from the app's window, which is dark over the landscapes for the clock.
+    private(set) var asksHealth = false
     /// A notification was tapped: the Home opens (see `NotificationRouter`).
     var homeRequests = 0
     /// Jolly pop-ups waiting to be shown (first opening after the event, never repeated), oldest first.
@@ -172,6 +176,7 @@ final class StepsStore {
             state.seed(cachedSteps: cached)
             seededAt = Date()
         }
+        usual = savedUsual()
         SharedStore.goal = goal              // the widget reads goal, calibration, speed and units from the App Group
         SharedStore.speed = speed
         SharedStore.unitPreference = unitPreference
@@ -215,7 +220,7 @@ final class StepsStore {
         // back from a replay of the introduction: what was put off while it was on screen
         guard !started else { await becameActive(); return }
         started = true
-        await controller.provider.requestAccess()
+        await requestHealthAccess()
         await activate()
         await startObserving()
         await refreshCalibration(force: true)
@@ -251,9 +256,11 @@ final class StepsStore {
     /// Whole history reread first (the celebration waits for a history read after activation), then
     /// today's steps: the 20 s-limited reread inside `refresh()` is skipped, one read per activation.
     private func activate() async {
+        if usual == nil { usual = savedUsual() }
         await history.refresh()
         await refresh()
         startDayWatcher()
+        await refreshUsual()
     }
 
     /// App in the background: the deferred work runs now (whoever drags the slider and closes the app must
@@ -500,7 +507,17 @@ final class StepsStore {
 
     /// System prompt for Health (read only). iOS shows it once.
     func requestHealthAccess() async {
+        if await controller.provider.wouldAsk() {
+            asksHealth = true
+            try? await Task.sleep(for: .seconds(0.1))          // the window changes before the sheet copies it
+        }
         await controller.provider.requestAccess()
+        guard asksHealth else { return }
+        // the sheet is still going down: it keeps its light until it is gone
+        Task {
+            try? await Task.sleep(for: .seconds(0.6))
+            asksHealth = false
+        }
     }
 
     /// System prompt for notifications, only if never asked.

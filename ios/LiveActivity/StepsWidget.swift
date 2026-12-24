@@ -11,8 +11,8 @@ struct StepsWidget: Widget {
             StepsWidgetEntryView(data: entry.data, date: entry.date)
                 .widgetURL(URL(string: "stepteller://oggi"))
         }
-        .configurationDisplayName(L10n.text("w.gallery.name", table: L10n.widget))
-        .description(L10n.text("w.gallery.desc", table: L10n.widget))
+        .configurationDisplayName(L10n.text("w.gallery.name"))
+        .description(L10n.text("w.gallery.desc"))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
         .contentMarginsDisabled()
     }
@@ -32,8 +32,8 @@ struct StepsWidgetEntryView: View {
         case .accessoryRectangular:
             LockRectangular(data: data).containerBackground(for: .widget) { Color.clear }
         case .accessoryInline:
-            Label(data.plan.map { L10n.format("w.inline", table: L10n.widget, LocalFormat.integer($0.steps)) }
-                  ?? L10n.text("w.inline.none", table: L10n.widget), systemImage: "flag.fill")
+            Label(data.plan.map { L10n.text(Phrase("w.inline", .number($0.steps))) }
+                  ?? L10n.text("w.inline.none"), systemImage: "flag.fill")
                 .containerBackground(for: .widget) { Color.clear }
         case .systemMedium:
             road(medium: true)

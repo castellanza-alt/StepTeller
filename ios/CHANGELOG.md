@@ -64,6 +64,38 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   a telefono bloccato; a dati nascosti anche il paesaggio non dice più a che punto si è.
 - Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
   versioni scura, colorata e trasparente di iOS (Icon Composer).
+- «Obiettivo» al posto di «bandierina», e niente più «tappe» (T-045, D-067): in Home, feste, Storico, widget, notifiche, primo avvio e VoiceOver; le
+  notifiche già in attesa cambiano parole quando si apre NEAT. La strada piccola va dal letto al traguardo: via treno, ponte, tempio e stelle, restano le orme,
+  Slo e tre tacche sui quarti, anche nella schermata di blocco. L'ultima schermata del primo avvio ha due frasi: quanto è l'obiettivo di oggi, o che è già raggiunto.
+- Dal collaudo di M4 (T-045): la carta e la notifica del Jolly usato dicono la serie del giorno salvato, senza l'obiettivo di oggi, e non compaiono se la serie
+  si è persa comunque; alla fine del primo avvio
+  la Home non mostra più «0 passi» né un fumetto che sparisce, numero e parole arrivano con Slo; nella festa VoiceOver legge il pulsante per ultimo; il foglio del
+  permesso di Salute segue la luce, chiaro di giorno.
+- Inverno nella 2.0 (T-047, D-070 e D-071): nel mondo di Slo nevica, pochi fiocchi lenti, piccoli e morbidi, di tre grandezze, tutti dietro Slo (T-048), mai
+  sopra scritte e pulsanti; niente petali né lucciole; con «Riduci movimento» nessun fiocco. Una stagione è un pacchetto di file che si sostituisce:
+  `mondo.json` dice anche che cosa scende (neve, foglie, niente). Tolte le date e la regola dei temi stagionali di prima; il Jolly in regalo non cambia.
+- Il tuo solito (T-049, D-072, D-073): Slo sa com'è di solito la giornata di chi cammina, ora per ora (ultimi 56 giorni di Salute,
+  feriali e fine settimana separati), e dice se è avanti, in linea o indietro; via la regola uguale per tutti dalle 7 alle 21. Dalle
+  20 alle 22, se manca l'obiettivo, spinge comunque. Frasi di Slo e avviso della sera nuovi (T-048-testi). Nessun permesso in più,
+  niente da vedere; i dati del solito restano sul telefono, fuori da iCloud e dai backup.
+- Tutti i testi nei cataloghi, pronti per nove lingue (T-048): Slo, Home, Storico, Impostazioni, primo avvio, feste, widget, notifiche e VoiceOver, una
+  frase una voce, con plurali, forme col genere e parti in rosso. Italiano invariato; nelle altre lingue i testi nuovi restano in italiano finché non sono
+  tradotti. Tolte le chiavi non più usate; una prova ferma ogni testo rimasto fuori o senza una lingua.
+- La 2.0 in nove lingue (T-048): 263 testi nuovi tradotti e riletti, compreso il permesso di Salute. Glossario aggiornato con Slo.
+- Le nove lingue viste nell'app (T-048): l'esempio dell'avviso nel primo avvio è l'avviso vero; la scelta femminile, maschile o senza genere c'è solo
+  dove cambia le parole (D-074); titoli giapponesi, coreani e cinesi con tutti i segni nel loro carattere, e una prova che nessuno manchi; percorso di
+  Impostazioni come lo scrive iOS. Corretti: i numeri della schermata dell'obiettivo, scritti all'italiana in ogni lingua; «Iniziata il», tagliata in tedesco,
+  spagnolo e portoghese; «passi» troppo sottile nel widget in giapponese, coreano e cinese; «Schritte» per intero nello Storico in tedesco.
+- Difetti minori del collaudo (T-051): vista la festa, la notifica «Obiettivo raggiunto!» di quel giorno si toglie; «passi meno del solito» non chiede mai
+  più passi di quanti ne mancano all'obiettivo; numero e parola restano insieme a fine riga in ogni lingua, e in giapponese si va a capo tra le parole. Col
+  testo ingrandito: nel primo avvio la domanda è sempre intera e il resto scorre a righe intere, con una freccia che dice che c'è altro; in Storico,
+  Impostazioni e Home niente puntini né parole spezzate. Storico: senza i dati di Salute Slo dice che non vede i passi, e finché i dati non sono arrivati
+  c'è un trattino al posto dello 0.
+- La città d'inverno e la sciarpa (T-052, D-070 e D-071): la strada della giornata passa per una città con la neve, dalla casa gialla al
+  ponte, alla piazza con l'orologio e al parco del traguardo, di giorno, di sera e di notte; il treno passa dietro i palazzi e l'acqua sotto il ponte. Slo ha la
+  sciarpa, che si muove con lei, anche nel primo piano dell'avvio. La città è anche in primo avvio, Storico, Impostazioni, feste e widget: del
+  paesaggio giapponese non resta niente. Solo file nuovi, 996 KB in meno. `scripts/strada.py` si ferma, senza toccare
+  la cartella, se un pezzo non è alto un numero intero di punti.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

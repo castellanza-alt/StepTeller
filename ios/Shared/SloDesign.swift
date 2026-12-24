@@ -87,9 +87,9 @@ enum Comic {
     static let numberDots = Color(hex: 0xA9ACB8), bubbleDots = Color(hex: 0xD9D6CE)
     /// No Jolly left.
     static let grey = Color(hex: 0x8E8A93), greyCard = Color(hex: 0x6B6773), greyStar = Color(hex: 0xD9D5DE)
-    /// Places on the road: roof, wood, glass; then the same not reached yet.
-    static let roof = Color(hex: 0x59657C), wood = Color(hex: 0x8A5A34), glass = Color(hex: 0x7FC4F2)
-    static let offRed = Color(hex: 0xBFB9B4), offRoof = Color(hex: 0x8F9097), offCream = Color(hex: 0xE9E5DE), offWood = Color(hex: 0xA39C95), offGlass = Color(hex: 0xD5D9DE)
+    /// The bed; then the same, and the road, when nothing is known of the day.
+    static let wood = Color(hex: 0x8A5A34)
+    static let offRed = Color(hex: 0xBFB9B4), offCream = Color(hex: 0xE9E5DE), offWood = Color(hex: 0xA39C95), offRoad = Color(hex: 0xD5D9DE)
     /// Outside the black edge at night, when black on the dark meadow is lost.
     static let thread = Color(hex: 0xC9D1EA)
     /// The button (T-041 M4): red from top to bottom, its dots, pressed; then switched off, plate and letters.
@@ -157,15 +157,14 @@ extension View {
 
 /// Slo's words with the red parts («*1.200*»).
 struct SloWords: View {
-    let marked: String
+    let text: MarkedText
     @Environment(\.slo) private var c
-    init(_ line: SloLine) { marked = line.marked }
-    init(_ marked: String) { self.marked = marked }
+    init(_ phrase: Phrase) { text = MarkedText(L10n.text(phrase)) }
     var body: some View {
-        SloLine(id: "", marked: marked).runs.reduce(Text("")) { text, run in
+        text.runs.reduce(Text("")) { text, run in
             text + Text(run.text).foregroundColor(run.red ? c.redText : c.ink)
         }
-        .accessibilityLabel(SloLine(id: "", marked: marked).plain.replacingOccurrences(of: "\n", with: " "))
+        .accessibilityLabel(LineRule.spoken(text.plain).replacingOccurrences(of: "\n", with: " "))
     }
 }
 

@@ -46,6 +46,7 @@ struct SloPage<Head: View, Content: View>: View {
                     withAnimation(still ? nil : .easeInOut(duration: 0.25)) { reader.scrollTo(id, anchor: .center) }
                 }
             }
+            .defaultScrollAnchor(Self.debugScroll)
             .scrollIndicators(.hidden)
             .plainTopEdge()
             .scrollDismissesKeyboard(.interactively)
@@ -57,6 +58,15 @@ struct SloPage<Head: View, Content: View>: View {
         .accessibilityAction(.escape) { onBack() }
         .onAppear { reading = true }
         .preference(key: ClockOnPage.self, value: scroll.away)
+    }
+
+    /// Debug only, for the screenshots: `-stepteller.debugScroll 0…1`.
+    private static var debugScroll: UnitPoint? {
+        #if DEBUG
+        UserDefaults.standard.object(forKey: "stepteller.debugScroll").map { _ in UnitPoint(x: 0.5, y: UserDefaults.standard.double(forKey: "stepteller.debugScroll")) }
+        #else
+        nil
+        #endif
     }
 
     private func landscape(_ width: CGFloat, _ up: CGFloat) -> some View {
@@ -76,7 +86,7 @@ struct SloPage<Head: View, Content: View>: View {
             Color.clear.frame(width: width - 88, height: 44).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel(title).accessibilityAddTraits(.isHeader).accessibilityFocused($reading)
                 .offset(x: 72, y: plate)
-            SignButton(sign: .back, label: "Indietro", center: CGPoint(x: 38, y: 82), u: 1, action: onBack)
+            SignButton(sign: .back, label: L10n.text("page.back.vo"), center: CGPoint(x: 38, y: 82), u: 1, action: onBack)
         }
         .offset(y: up)
     }
@@ -149,7 +159,7 @@ struct SectionTitle: View {
     init(_ text: String) { self.text = text }
     @Environment(\.slo) private var c
     var body: some View {
-        Text(text).slo(20, .heavy, relativeTo: .title3).foregroundStyle(c.onSky)
+        WholeText(text, 20, .heavy, relativeTo: .title3).foregroundStyle(c.onSky)
             .accessibilityAddTraits(.isHeader)
             .padding(.top, 24).padding(.bottom, 9).padding(.leading, 4)
     }

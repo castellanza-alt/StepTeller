@@ -2,7 +2,8 @@ import RiveRuntime
 import StepTellerCore
 import SwiftUI
 
-/// First launch with Slo (T-037, T-041 M4-5): seven screens for a new user, five for who already uses NEAT (D-059), on the road
+/// First launch with Slo (T-037, T-041 M4-5): seven screens for a new user, five for who already uses NEAT (D-059),
+/// one less where the language has nothing to ask about the gender (D-074), on the road
 /// and with the Slo of the Home. Everything one reads or touches is native; the system prompts come from here, at their moment.
 struct IntroView: View {
     let path: Onboarding.Path
@@ -119,6 +120,10 @@ struct IntroView: View {
             minutes = store.reminderMinutes
             open()
             if healthAsked { walked = await store.stepsSoFar() ?? 0 }
+            #if DEBUG
+            // opened here by `debugOnboarding 5`: as after the question about Health
+            if screen == 5, let found = await store.usualSteps() { average = found; goal = suggested(found) }
+            #endif
         }
         // iCloud may answer while the introduction is on screen
         .onChange(of: store.reminderMinutes) { _, now in minutes = now }
@@ -143,8 +148,8 @@ struct IntroView: View {
         let size: CGSize, safeTop: CGFloat
         /// Top of the button; the controls; the white edge of the meadow on the left; her feet.
         var button: CGFloat = 0, controls: CGFloat = 0, edge: CGFloat = 0
-        /// How large she is.
-        var k: CGFloat = 1
+        /// How large she is, and how far over the edge she stands.
+        var k: CGFloat = 1, foot: CGFloat = 44
         /// Nothing over the bubble above this.
         var roof: CGFloat = 0
 
@@ -160,7 +165,7 @@ struct IntroView: View {
         /// The meadow without controls, and her feet there: the world is laid here, and goes up.
         var restEdge: CGFloat { base + 694 * u }
         var restFeet: CGFloat { restEdge - 44 * u }
-        var feet: CGFloat { edge - 44 * u }
+        var feet: CGFloat { edge - foot * u }
         var bubble: CGFloat { feet - 187 * u * k - gap }
     }
 
@@ -181,7 +186,12 @@ struct IntroView: View {
             l.edge = l.controls - l.grass
         }
         l.roof = written ? max(l.safeTop, 20) + 4 : 72 + l.up + 17
-        l.k = min(1, max(0.62, (l.feet - l.gap - (bubbles[screen] ?? 0) - l.roof) / (187 * u)))
+        let k = (l.feet - l.gap - (bubbles[screen] ?? 0) - l.roof) / (187 * u)
+        l.k = min(1, max(0.62, k))
+        // very large letters: smaller still, and lower, before the words have to scroll
+        let less = min(1, max(0, (0.62 - k) * 187 / (0.22 * 187 + 28)))
+        l.k -= 0.22 * less
+        l.foot -= 28 * less
         return l
     }
     /// Until they are measured.
@@ -258,7 +268,7 @@ struct IntroView: View {
                         .id(screen)
                         .transition(.opacity)
                 }
-                .dynamicTypeSize(...(screen == 2 || screen == 6 ? (l.short ? .xLarge : .xxxLarge) : .accessibility1))     // the two fullest screens
+                .dynamicTypeSize(...largest(l))
                 bottom(l)
             }
         }
@@ -275,19 +285,20 @@ struct IntroView: View {
                 }
             }
             Color.clear.frame(width: 180, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
-                .accessibilityElement().accessibilityLabel("Schermata \(red) di \(all)")
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("first.page.vo", .number(red), .number(all))))
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .opacity(entering || !present ? 0 : 1)
         .overlay(alignment: .topTrailing) {
             if screen <= 2 {
+                let title = L10n.text("first.skip")
                 Button { skip() } label: {
-                    ComicCanvas(area: CGRect(x: 0, y: 0, width: ComicType.width("Salta", size, rounded: true) + 8, height: size * 1.5), u: 1) { cg in
-                        cg.letters("Salta", 4, size * 1.1, size, edge: 4, rounded: true)
+                    ComicCanvas(area: CGRect(x: 0, y: 0, width: ComicType.width(title, size, rounded: true) + 8, height: size * 1.5), u: 1) { cg in
+                        cg.letters(title, 4, size * 1.1, size, edge: 4, rounded: true)
                     }
                     .padding(.vertical, 12).padding(.leading, 20).padding(.trailing, 16).contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).accessibilityLabel("Salta")
+                .buttonStyle(.plain).accessibilityLabel(title)
                 .offset(y: 83 - size * 1.1 - 12)
             }
         }
@@ -299,7 +310,13 @@ struct IntroView: View {
 
     private var announcement: Int { screen == 0 ? min(beat, 3) : 0 }
 
-    /// Over her head, it grows upwards; when it has no more room it scrolls.
+    /// The letters of the screen, up to the largest its bubble and its controls take. Screens 2 and 6 are the fullest.
+    private func largest(_ l: Layout) -> DynamicTypeSize {
+        screen == 2 || screen == 6 ? (l.short ? .xLarge : .xxxLarge) : .accessibility1
+    }
+
+    /// Over her head, it grows upwards; when it has no more room the question stays and what is under it scrolls, in smaller letters only
+    /// if two of its lines would not be seen.
     private func bubble(_ l: Layout) -> some View {
         let words = words(short: l.short)
         return ZStack(alignment: .bottomLeading) {
@@ -311,7 +328,12 @@ struct IntroView: View {
                 }
                 .hidden().accessibilityHidden(true).allowsHitTesting(false)
                 Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
-                    ViewThatFits(in: .vertical) { words.reading($reading); ScrollView { words.reading($reading) } }
+                    ViewThatFits(in: .vertical) {
+                        words.reading($reading)
+                        ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small, .xSmall].filter { $0 <= min(type, largest(l)) }, id: \.self) { size in
+                            ReadOn(words: words.reading($reading), tight: l.short).dynamicTypeSize(size)
+                        }
+                    }
                 }
                 .id("\(screen)-\(announcement)")
                 .transition(still ? .opacity : .asymmetric(insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .opacity), removal: .opacity))
@@ -326,33 +348,31 @@ struct IntroView: View {
         switch screen {
         case 0:
             // the app speaks of itself, then she does
-            if beat == 1 { return say("Dalla versione 2.0\nNEAT cambia faccia.", nil, short) }
-            if beat == 2 { return say("La nuova faccia\nsi chiama *Slo*.", nil, short) }
+            if beat == 1 { return say(Phrase("first.new"), nil, short) }
+            if beat == 2 { return say(Phrase("first.new.name"), nil, short) }
             guard beat >= 3 else { return nil }
-            return say("Ciao, sono *Slo*!", "Ti guido io, solo per questa prima volta: poche schermate per conoscerci.", short, foot: "Obiettivo, serie e storico restano come sono.")
+            return say(Phrase("first.hello"), Phrase("first.hello.guide"), short, foot: Phrase("first.hello.kept"))
         case 1:
-            return say(path == .existing ? "E tu, come ti chiami?" : "Ciao, sono *Slo*.\nE tu come ti chiami?", "Ti chiamo così quando camminiamo insieme.", short)
+            return say(Phrase(path == .existing ? "first.name" : "first.name.hello"), Phrase("first.name.why"), short)
         case 2:
-            return say(SloVoice.cleanName(name).map { "Piacere, *\($0)*!\nCome preferisci che ti parli?" } ?? "Piacere!\nCome preferisci che ti parli?",
-                       "Così so come dirti le cose.", short)
+            return say(SloVoice.named(name, Phrase("first.address")) { Phrase("first.address.name", $0) }, Phrase("first.address.why"), short)
         case 3:
-            return say("Tu cammini, io vado avanti.", "Ogni giorno una strada nuova: con i tuoi passi arrivo alle tappe e alla bandierina.", short)
+            return say(Phrase("first.road"), Phrase("first.road.how"), short)
         case 4:
-            return say("Mi fai vedere\ni tuoi passi?",
-                       "Li leggo da Salute per sapere quanta strada fare. *Leggo e basta*: non scrivo niente e i dati restano nel tuo account Apple.", short)
+            return say(Phrase("first.health"), Phrase("first.health.why"), short)
         case 5:
             if let average {
-                return say("Di solito fai *\(number(average))* passi.\nPartiamo da *\(number(suggested(average)))*?", "Un po' più di adesso: la strada si allunga piano piano.", short)
+                return say(Phrase("first.goal.usual", .number(average), .number(suggested(average))), Phrase("first.goal.usual.why"), short)
             }
-            return say("Quanti passi al giorno\nproviamo a fare?", "Scegli tu da dove partire. Lo cambi quando vuoi.", short)
+            return say(Phrase("first.goal"), Phrase("first.goal.why"), short)
         case 6:
-            return say("La sera ti dico\nquanto manca?", "Una notifica sola, all'ora che vuoi tu. Se hai già fatto, festeggiamo. Se no, ti dico quanto manca.", short)
+            return say(Phrase("first.reminder"), Phrase("first.reminder.why"), short)
         default:
-            return say(SloVoice.ready(name: name, address: address ?? .neutral), soFar, short)
+            return say(SloVoice.ready(name: name, address: address ?? .neutral), SloVoice.readyRoad(goal: store.goal, steps: walked), short)
         }
     }
 
-    private func say(_ title: String, _ sub: String?, _ short: Bool, foot: String? = nil) -> BubbleWords {
+    private func say(_ title: Phrase, _ sub: Phrase?, _ short: Bool, foot: Phrase? = nil) -> BubbleWords {
         BubbleWords(title: title, sub: sub, foot: foot, short: short)
     }
 
@@ -362,15 +382,15 @@ struct IntroView: View {
         switch screen {
         case 1:
             HStack(spacing: 8) {
-                TextField("", text: $name, prompt: Text("Il tuo nome").foregroundColor(c.ink.opacity(0.62)))
+                TextField("", text: $name, prompt: Text(L10n.text("set.name.field")).foregroundColor(c.ink.opacity(0.62)))
                     .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
                     .slo(24, .heavy, relativeTo: .title2).foregroundStyle(c.ink).tint(c.redText)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($typing)
                     .onSubmit { answerName() }
-                    .accessibilityLabel("Il tuo nome")
+                    .accessibilityLabel(L10n.plain("set.name.field"))
                 if SloVoice.cleanName(name) != nil {
-                    RoundButton(sign: Sign.next, label: "Avanti", red: true) { answerName() }
+                    RoundButton(sign: Sign.next, label: L10n.text("first.next"), red: true) { answerName() }
                         .transition(still ? .opacity : .scale.combined(with: .opacity))
                 }
             }
@@ -380,11 +400,11 @@ struct IntroView: View {
             .animation(.spring(duration: 0.3), value: name.isEmpty)
         case 2:
             VStack(spacing: 0) {
-                choice(.masculine, "Al maschile", "Slo: «Sei arrivato!»", l)
+                choice(.masculine, L10n.text("set.address.m"), L10n.text("first.address.m"), l)
                 DashedLine()
-                choice(.feminine, "Al femminile", "Slo: «Sei arrivata!»", l)
+                choice(.feminine, L10n.text("set.address.f"), L10n.text("first.address.f"), l)
                 DashedLine()
-                choice(.neutral, "Senza genere", "Slo: «Ce l'hai fatta!»", l)
+                choice(.neutral, L10n.text("set.address.n"), L10n.text("first.address.n"), l)
             }
             .paperCard().padding(.bottom, 3)
         case 3: ribbons(l)
@@ -396,9 +416,9 @@ struct IntroView: View {
                         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(c.ink, lineWidth: 2.6)))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Passi, distanza e allenamenti").slo(17, .heavy).foregroundStyle(c.ink)
+                    Text(L10n.text("first.health.what")).slo(17, .heavy).foregroundStyle(c.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("solo lettura · niente in rete").slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
+                    Text(L10n.text("first.health.only")).slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
                 Spacer(minLength: 0)
             }
@@ -412,13 +432,13 @@ struct IntroView: View {
                     VStack(spacing: 0) {
                         Text(number(goal)).anton(40).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.7)
                             .contentTransition(.numericText())
-                        Text("passi al giorno").slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
+                        Text(L10n.text("first.goal.unit")).slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                     }
                     .accessibilityElement(children: .combine)
                 }
                 .paperCard()
                 if let average {
-                    Text("la tua media degli ultimi 30 giorni: \(number(average))").slo(14.5, .semibold, relativeTo: .footnote)
+                    Text(L10n.text(Phrase("first.goal.average", .number(average)))).slo(14.5, .semibold, relativeTo: .footnote)
                         .foregroundStyle(c.onSky).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 } else {
                     HStack(spacing: 10) { ForEach([5_000, 7_000, 10_000], id: \.self) { n in NumberChip(title: number(n), on: goal == n) { goal = n } } }
@@ -429,9 +449,9 @@ struct IntroView: View {
         case 6:
             VStack(spacing: l.short ? 12 : 13) {
                 HStack {
-                    Text("Ogni sera alle").slo(17, .heavy).foregroundStyle(c.ink).accessibilityHidden(true)
+                    Text(L10n.text("first.reminder.at")).slo(17, .heavy).foregroundStyle(c.ink).accessibilityHidden(true)
                     Spacer()
-                    DatePicker("Ogni sera alle", selection: .reminderTime($minutes), displayedComponents: .hourAndMinute)
+                    DatePicker(L10n.text("first.reminder.at"), selection: .reminderTime($minutes), displayedComponents: .hourAndMinute)
                         .labelsHidden().tint(c.redText).environment(\.colorScheme, .light)
                         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(c.empty))
                 }
@@ -446,43 +466,43 @@ struct IntroView: View {
         ChoiceRow(title: title, detail: example, least: l.short ? 55 : 56, on: address == value) { address = value; remote.gesture(.nods) }
     }
 
-    /// The road of the day as it is in the Home, a quarter done, with two ribbons.
+    /// The road of the day as it is in the Home, a quarter done, with the goal's ribbon.
     private func ribbons(_ l: Layout) -> some View {
-        let u = l.u, size: CGFloat = l.short ? 12 : 13, stop = "una tappa a \(number(firstStop)) passi", flag = "la bandierina: il tuo obiettivo"
+        let u = l.u, size: CGFloat = l.short ? 12 : 13, text = L10n.text("first.road.goal")
         // the panel starts 24 from the edge of the screen
-        let end = l.size.width - 38 - ComicType.width(flag.uppercased(), size)
+        let end = l.size.width - 38 - ComicType.width(text.uppercased(), size)
         return Color.clear.frame(height: (l.short ? 130 : 136) * u)
             .overlay(alignment: .topLeading) {
                 ZStack(alignment: .topLeading) {
                     DayStripView(look: DayStrip.Look(light: light, still: still, u: u), start: still ? 0.25 : 0, remote: remote)
                         .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
                         .offset(y: (l.short ? 86 : 90) + (DayStrip.area.minY - 798) * u)
-                    if beat >= 2 { ribbon(stop, l.short ? 20 : 28, l.short ? 102 : 113, size, red: false, l) }
-                    if beat >= 3 { ribbon(flag, end, l.short ? 99 : 108, size, red: true, l) }
+                    if beat >= 2 { ribbon(text, end, l.short ? 99 : 108, size, l) }
                 }
                 .offset(x: -24)
             }
             .allowsHitTesting(false)
-            .accessibilityElement(children: .ignore).accessibilityLabel(stop.prefix(1).uppercased() + stop.dropFirst() + ", " + flag)
+            .accessibilityElement(children: .ignore).accessibilityLabel(L10n.plain("first.road.goal"))
     }
-    private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, red: Bool, _ l: Layout) -> some View {
-        ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: red) }
-            .transition(still ? .opacity : .scale(scale: 0.8, anchor: red ? .trailing : .leading).combined(with: .opacity))
+    private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, _ l: Layout) -> some View {
+        ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: true) }
+            .transition(still ? .opacity : .scale(scale: 0.8, anchor: .trailing).combined(with: .opacity))
     }
 
-    /// How the notification will look.
+    /// How the notification will look: the very words of the evening, with 1.800 steps to go.
     private func preview(_ l: Layout) -> some View {
-        let who = SloVoice.cleanName(name).map { ", \($0)" } ?? ""
+        let evening = ReminderPlanner.message(for: Plan(goal: 10_000, steps: 8_200, speed: store.speed, model: store.model)) ?? .generic
+        let notice = L10n.text(SloVoice.reminder(evening))
         return HStack(alignment: .top, spacing: 11) {
             Image(uiImage: WorldArt.image("icona.webp") ?? UIImage()).resizable().frame(width: 38, height: 38)
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous)).padding(.top, 1).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text("NEAT").slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.ink)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(notice.title).slo(14.5, .heavy, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Text(String(format: "%d:%02d", minutes / 60, minutes % 60)).slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.muted)
+                    Text(LocalFormat.time(minutes)).slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.muted)
                 }
-                Text("Slo: mancano 1.800 passi\(who). Un giretto dopo cena e ci siamo!")
+                Text(notice.body)
                     .slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -495,17 +515,17 @@ struct IntroView: View {
     private func bottom(_ l: Layout) -> some View {
         Group {
             switch screen {
-            case 0 where beat >= 3: RedButton("Conosciamoci", u: l.u) { next() }
-            case 2 where beat >= 1: RedButton("Avanti", u: l.u) { answerAddress() }.disabled(address == nil)
-            case 3 where beat >= 1: RedButton("Ho capito", u: l.u) { next() }
-            case 4 where beat >= 1: RedButton("Va bene", u: l.u) { askHealth() }
-            case 5 where beat >= 1: RedButton(average == nil ? "Va bene così" : "Partiamo da \(number(goal))", u: l.u) { store.goal = goal; next() }
+            case 0 where beat >= 3: RedButton(L10n.text("first.meet"), u: l.u) { next() }
+            case 2 where beat >= 1: RedButton(L10n.text("first.next"), u: l.u) { answerAddress() }.disabled(address == nil)
+            case 3 where beat >= 1: RedButton(L10n.text("first.understood"), u: l.u) { next() }
+            case 4 where beat >= 1: RedButton(L10n.text("first.fine"), u: l.u) { askHealth() }
+            case 5 where beat >= 1: RedButton(L10n.text(average == nil ? Phrase("first.goal.fine") : Phrase("first.goal.start", .number(goal))), u: l.u) { store.goal = goal; next() }
             case 6 where beat >= 1:
                 VStack(spacing: 8 * l.u) {
-                    RedButton("Sì, avvisami", u: l.u) { answerReminder(true) }
-                    RedButton("No, grazie", height: 42, u: l.u, secondary: true) { answerReminder(false) }
+                    RedButton(L10n.text("first.reminder.yes"), u: l.u) { answerReminder(true) }
+                    RedButton(L10n.text("first.reminder.no"), height: 42, u: l.u, secondary: true) { answerReminder(false) }
                 }
-            case 7 where beat >= 1: RedButton("Andiamo!", u: l.u) { finish() }
+            case 7 where beat >= 1: RedButton(L10n.text("first.go"), u: l.u) { finish() }
             default: EmptyView()
             }
         }
@@ -519,7 +539,7 @@ struct IntroView: View {
     // MARK: story
 
     /// When the pieces of each screen come in, in seconds. After a cut the first are already there.
-    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2, 2.7], 4: [0.15], 5: [0.15]]
+    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2], 4: [0.15], 5: [0.15]]
 
     private func play(cut: Bool = false) {
         beats?.cancel()
@@ -763,29 +783,18 @@ struct IntroView: View {
         }
     }
 
-    /// The last words before the road, true also for who has already walked today.
-    private var soFar: String {
-        switch Road(goal: store.goal).along(steps: walked) {
-        case .beforeFirst(let stop): "La prima tappa è a \(number(stop.steps)) passi. Io sono già sulla strada."
-        case .between(let next): "La prossima tappa è a \(number(next.steps)) passi. Io sono già sulla strada."
-        case .lastStretch: "Manca solo la bandierina, a \(number(store.goal)) passi. Io sono già sulla strada."
-        case .flag: "La bandierina di oggi è già presa. Ti aspetto lì."
-        }
-    }
-    private var goalInForce: Int { path == .new && screen < 5 ? 10_000 : store.goal }
-    private var firstStop: Int { Road(goal: goalInForce).stops.first?.steps ?? 2_500 }
     /// A little more than now, to the next 500.
     private func suggested(_ average: Int) -> Int { max(2_000, Int((Double(average) * 1.1 / 500).rounded(.up)) * 500) }
-    private func number(_ n: Int) -> String { ItalianFormat.integer(n) }
+    private func number(_ n: Int) -> String { LocalFormat.integer(n) }
 }
 
 /// The words of a bubble. The focus of VoiceOver is only on the one that is read: on two at once the title would have no height.
 private struct BubbleWords: View {
-    let title: String, sub: String?, foot: String?, short: Bool
+    let title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool
     private var focus: AccessibilityFocusState<Bool>.Binding?
     @Environment(\.slo) private var c
 
-    init(title: String, sub: String?, foot: String?, short: Bool) {
+    init(title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool) {
         self.title = title; self.sub = sub; self.foot = foot; self.short = short
     }
     func reading(_ focus: AccessibilityFocusState<Bool>.Binding) -> BubbleWords {
@@ -795,25 +804,99 @@ private struct BubbleWords: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let focus { heading.accessibilityAddTraits(.isHeader).accessibilityFocused(focus) } else { heading }
-            if let sub {
-                // «*…*» in the small text is only bolder
-                sub.split(separator: "*", omittingEmptySubsequences: false).enumerated().reduce(Text("")) { text, part in
-                    text + (part.offset % 2 == 1 ? Text(String(part.element)).foregroundColor(c.ink).fontWeight(.heavy) : Text(String(part.element)))
-                }
-                .slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words)
+        VStack(alignment: .leading, spacing: 4) { heading; more }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+    @ViewBuilder var heading: some View {
+        let text = SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2).fixedSize(horizontal: false, vertical: true)
+        if let focus { text.accessibilityAddTraits(.isHeader).accessibilityFocused(focus) } else { text }
+    }
+    /// Under the question.
+    @ViewBuilder var more: some View {
+        if let sub {
+            // «*…*» in the small text is only bolder
+            small(MarkedText(L10n.text(sub)).runs.reduce(Text("")) { text, run in
+                text + (run.red ? Text(run.text).foregroundColor(c.ink).fontWeight(.heavy) : Text(run.text))
+            })
+        }
+        if let foot {
+            DashedLine().padding(.top, 5)
+            Text(L10n.text(foot)).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+    func small(_ text: Text) -> some View {
+        text.slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words).fixedSize(horizontal: false, vertical: true)
+    }
+    /// One line of the small text, or two: to know how tall a line is, in the letters of this language.
+    func lines(_ n: Int) -> some View {
+        let sign = sub.map { L10n.text($0).first { $0.isLetter }.map(String.init) ?? "A" } ?? "A"
+        return small(Text(Array(repeating: sign, count: n).joined(separator: "\n"))).hidden().accessibilityHidden(true)
+    }
+}
+
+/// The question whole, and under it the rest that scrolls by whole lines: no line is ever cut, and an arrow on the edge says there is more.
+private struct ReadOn: View {
+    let words: BubbleWords
+    let tight: Bool
+    /// The height of a line; how much of the rest is seen, and where it ends.
+    @State private var line: CGFloat = 0
+    @State private var seen: CGFloat = 0
+    @State private var bottom: CGFloat = 0
+    @Environment(\.slo) private var c
+
+    var body: some View {
+        WholeLines {
+            words.heading.frame(maxWidth: .infinity, alignment: .leading)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 4) { words.more }.frame(maxWidth: .infinity, alignment: .leading)
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).maxY } action: { bottom = $0 }
             }
-            if let foot {
-                DashedLine().padding(.top, 5)
-                Text(foot).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
-                    .fixedSize(horizontal: false, vertical: true)
+            .scrollIndicators(.hidden).scrollTargetBehavior(ByLines(line: line))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { seen = $0 }
+            words.lines(1).onGeometryChange(for: CGFloat.self) { $0.size.height } action: { line = $0 }
+            words.lines(2)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if bottom - seen > 2 {
+                Sign(drawing: Sign.down).ink(3).frame(width: 27, height: 27)
+                    .background(Circle().fill(Comic.white).overlay(Circle().stroke(c.ink, lineWidth: 2.5)))
+                    .offset(x: 12, y: tight ? 27 : 30)          // on the edge of the bubble, past the words
+                    .allowsHitTesting(false).accessibilityHidden(true).transition(.opacity)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(.easeOut(duration: 0.2), value: bottom - seen > 2)
     }
-    private var heading: some View {
-        SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2).fixedSize(horizontal: false, vertical: true)
+
+    /// It stops where a line begins.
+    private struct ByLines: ScrollTargetBehavior {
+        let line: CGFloat
+        func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+            guard line > 0 else { return }
+            let most = max(0, context.contentSize.height - context.containerSize.height)
+            target.rect.origin.y = min(most, max(0, (target.rect.minY / line).rounded() * line))
+        }
+    }
+
+    /// The question, then as many whole lines as there is room for; at least two, or it does not fit.
+    private struct WholeLines: SwiftUI.Layout {
+        private static let gap: CGFloat = 4
+        private func heights(_ proposal: ProposedViewSize, _ subviews: Subviews) -> (question: CGFloat, rest: CGFloat) {
+            let free = ProposedViewSize(width: proposal.width, height: nil)
+            let question = subviews[0].sizeThatFits(free).height, all = subviews[1].sizeThatFits(free).height
+            let one = subviews[2].sizeThatFits(.unspecified).height, line = max(1, subviews[3].sizeThatFits(.unspecified).height - one)
+            guard let room = proposal.height, room.isFinite else { return (question, min(all, one + line)) }
+            let left = room - question - Self.gap
+            return (question, left >= all ? all : max(0, one + ((left - one) / line + 0.01).rounded(.down) * line))
+        }
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            let h = heights(proposal, subviews)
+            return CGSize(width: proposal.width ?? 0, height: h.question + Self.gap + h.rest)
+        }
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+            let h = heights(ProposedViewSize(bounds.size), subviews)
+            subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: h.question))
+            subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + h.question + Self.gap), proposal: ProposedViewSize(width: bounds.width, height: h.rest))
+            for hidden in subviews.dropFirst(2) { hidden.place(at: bounds.origin, proposal: .unspecified) }
+        }
     }
 }

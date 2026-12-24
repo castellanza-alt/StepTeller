@@ -72,6 +72,42 @@ struct DashedLine: View {
     }
 }
 
+// MARK: whole words
+
+/// A text always whole (T-051): as tall as it needs, never with dots; with very large letters, where its longest word is wider than the room,
+/// all of it is a little smaller instead of breaking the word.
+struct WholeText: View {
+    let text: String
+    let weight: Font.Weight
+    let size: CGFloat, style: Font.TextStyle
+    @ScaledMetric private var scaled: CGFloat
+    @Environment(\.dynamicTypeSize) private var type
+    init(_ text: String, _ size: CGFloat, _ weight: Font.Weight, relativeTo style: Font.TextStyle = .body) {
+        self.text = text; self.weight = weight; self.size = size; self.style = style
+        _scaled = ScaledMetric(wrappedValue: size, relativeTo: style)
+    }
+    var body: some View {
+        if type.isAccessibilitySize {
+            let word = longest
+            // the first whose longest word fits
+            ViewThatFits(in: .horizontal) {
+                ForEach([1, 0.94, 0.88, 0.82, 0.76, 0.7, 0.64, 0.58, 0.5], id: \.self) { part in
+                    Text(text).slo(size * part, weight, relativeTo: style).fixedSize(horizontal: false, vertical: true)
+                        .frame(idealWidth: (word * part).rounded(.up))
+                }
+            }
+        } else {
+            Text(text).slo(size, weight, relativeTo: style).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+    /// Measured in the heaviest letters used.
+    private var longest: CGFloat {
+        let system = UIFont.systemFont(ofSize: scaled, weight: .heavy)
+        let font = UIFont(descriptor: system.fontDescriptor.withDesign(.rounded) ?? system.fontDescriptor, size: scaled)
+        return LineRule.pieces(text).map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+    }
+}
+
 // MARK: speech bubble
 
 /// Bubble and tail in one outline. The tail hangs out of the rectangle: `tail` is its left edge.
@@ -306,14 +342,15 @@ struct ChoiceRow: View {
                 Circle().fill(Comic.white).overlay(Circle().strokeBorder(c.ink, lineWidth: 2.8)).frame(width: 25, height: 25)
                     .overlay { if on { Circle().fill(Comic.redLow).frame(width: 12, height: 12).transition(still ? .opacity : .scale) } }
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(title).slo(17, on ? .heavy : .semibold).foregroundStyle(c.ink)
-                    if let detail { Text(detail).slo(14, .medium, relativeTo: .footnote).foregroundStyle(c.muted) }
+                    WholeText(title, 17, on ? .heavy : .semibold).foregroundStyle(c.ink)
+                    if let detail { WholeText(detail, 14, .medium, relativeTo: .footnote).foregroundStyle(c.muted) }
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 15).padding(.vertical, 6)
-            .frame(minHeight: least)
+            // as tall as its words: a list asks for less and they would come out of the row
+            .frame(minHeight: least).fixedSize(horizontal: false, vertical: true)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

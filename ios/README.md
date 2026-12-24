@@ -35,12 +35,13 @@ La Home è un mondo di `CALayer` (`RoadWorld`): livelli con parallasse, una `UIS
 `CADisplayLink` acceso solo mentre qualcosa si sposta; nuvole e mulino sono animazioni di Core Animation, ferme fuori dallo
 schermo e in sottofondo. SwiftUI non si ridisegna a ogni fotogramma. Strada, tappe e frasi sono nel nucleo (`Road`, `SloVoice`).
 Debug: `-stepteller.debugSteps n`, `debugHistory 1`, `debugNow 2026-12-22T14:30`, `debugLight giorno|sera|notte`,
-`debugTab storico`, `debugSheet 1`, `debugScroll 0…1`, `debugCelebrate 1`, `debugWidget 1`.
+`debugTab storico`, `debugSheet 1`, `debugScroll 0…1` (Storico e Impostazioni), `debugCelebrate goal|used|last|earned|gift`, `debugWidget 1`.
 
 ## Introduzione (primo avvio)
 
 `App/Intro/`: sette schermate per chi è nuovo; per chi aveva già l'app cinque (0, 1, 2, 3, 7), una volta sola
-(`stepteller.slo.met`), senza richiedere permessi né toccare obiettivo e promemoria. Chi aveva già l'app si riconosce dalle
+(`stepteller.slo.met`), senza richiedere permessi né toccare obiettivo e promemoria. La 2, come rivolgersi a chi legge, c'è solo
+dove femminile, maschile e senza genere sono parole diverse (D-074): lo dicono i testi stessi (`L10n.addressMatters`), non una lista di lingue. Chi aveva già l'app si riconosce dalle
 chiavi salvate (`Onboarding.resolveAtLaunch`). `StepsStore.start()` parte a presentazione conclusa. Nome e modo di
 rivolgersi restano sul telefono (né iCloud né Backup). Se l'obiettivo torna da iCloud, si parte da quello.
 Si rivede da Impostazioni → «Rivedi la presentazione di Slo». Debug: `-stepteller.debugOnboarding 0…7`, `debugExisting 1`,
@@ -51,16 +52,21 @@ Si rivede da Impostazioni → «Rivedi la presentazione di Slo». Debug: `-stept
 Italiano (lingua di sviluppo) e inglese, spagnolo, francese, tedesco, portoghese (Brasile), giapponese, coreano, cinese
 semplificato e tradizionale: l'app segue la lingua del telefono (o quella scelta per NEAT in Impostazioni di iOS).
 
-- **Fonte dei testi**: `localizzazione/NEAT_testi_tradotti.xlsx`, foglio «Testi» (una riga per testo con ID, contesto,
-  limite e una colonna per lingua; foglio «Glossario» per i termini). I cataloghi **non si modificano a mano**: si
-  correggono le righe del foglio e si rigenerano con `python3 scripts/cataloghi.py` (serve `pip install openpyxl`).
-- **Cataloghi**: `App/Localizable.xcstrings` (app), `Shared/Widget.xcstrings` (tabella `Widget`, compilata nell'app e
-  nell'estensione), `App/InfoPlist.xcstrings` e `LiveActivity/InfoPlist.xcstrings` (permessi di Salute). Le chiavi
-  sono gli ID del foglio, il commento è il contesto. Nel codice: `L10n.text("home.done.1")`,
-  `L10n.format("home.done.extra", numero)`, tabella del widget con `table: L10n.widget` (`Shared/Localization.swift`).
-- **Segnaposto** `{passi}` → `%@`/`%1$@` nell'ordine di `PARAMS` in `scripts/cataloghi.py` (quello del codice; le
-  lingue possono spostarli). Righe `.one`/`.other` → una chiave con plurale. Frasi fatte di più righe (notifica con
-  avviso sul Jolly o sulla serie, VoiceOver del widget) → una stringa intera per lingua (`COMPOSED`).
+- **Fonte dei testi**: due fogli in `localizzazione/`, foglio «Testi», una riga per testo (ID, contesto, limite, una colonna per lingua).
+  `NEAT_2.0_testi_nuovi.xlsx` ha i testi della 2.0; `NEAT_testi_tradotti.xlsx` quelli della 1.x già tradotti, e il foglio «Glossario».
+  I cataloghi **non si modificano a mano**: si correggono le righe del foglio e si rigenerano con `python3 scripts/cataloghi.py`
+  (serve `pip install openpyxl`). Entrano solo le chiavi scritte nel codice.
+- **`in_attesa.txt`**: gli ID ancora senza traduzione, i soli che possono mancare in una lingua (l'app mostra l'italiano). Tradotti, escono dalla
+  lista. Prima di pubblicare deve essere vuota.
+- **Cataloghi**: `App/Localizable.xcstrings` (app), `Shared/Widget.xcstrings` (ID che cominciano per `w.`, `n.`, `notif.`: widget e notifiche,
+  nell'app e nell'estensione), `App/InfoPlist.xcstrings` e `LiveActivity/InfoPlist.xcstrings` (permessi di Salute).
+- **Nel codice nessuna parola**: il nucleo dà una `Phrase` (chiave, valori, numero del plurale), l'app la scrive con
+  `L10n.text(Phrase("w.togo", .number(38)))` o `L10n.text("set.you")`. Una frase è una voce intera: niente pezzi incollati.
+- **A capo**: `LineRule`, dentro `L10n.text`, tiene insieme numero e parola in ogni lingua e in giapponese le parole intere. Nessuno spazio speciale nei fogli.
+- **Segnaposto** `{passi}` → `%1$@` nell'ordine della colonna «Segnaposto», che è quello dei valori di `Phrase`; le lingue possono spostarli.
+  Righe `.one`/`.other` → una chiave con plurale. `*…*` = parte in rosso.
+- **Prova automatica** (`TextsTests`, anche su Linux): fallisce se una parola mostrata è scritta nel codice, se una chiave manca o non si usa, se
+  manca una lingua, se segnaposto, plurali o parti in rosso non tornano. I test leggono l'italiano dagli stessi cataloghi (`Catalogs.swift`).
 - **Numeri e date**: `LocalFormat` e `HistoryLabels.current`. In italiano restano `ItalianFormat` e
   `HistoryLabels.italian` del nucleo (stessi valori dei test golden: iOS scriverebbe «7200» e «19–25 ottobre»); nelle
   altre lingue `NumberFormatter`, `DateFormatter` e `DateIntervalFormatter` con la lingua del telefono. Il campo dei
@@ -73,15 +79,15 @@ semplificato e tradizionale: l'app segue la lingua del telefono (o quella scelta
   più vicino (4 km/h → 2,5 mph). Testi in miglia: righe del foglio con «mi» nell'ID (es. `home.minutes.mi`,
   `n.body.mi`); nel codice `unit.pick("home.minutes.km", "home.minutes.mi")`. L'unità arriva al widget via App Group.
   Debug: `-stepteller.units miles|kilometers|automatic`.
-- **Promemoria**: il nucleo (`ReminderPlanner`) dà il caso e i numeri (`ReminderMessage`), il testo lo compone
-  `ReminderScheduler` con il catalogo.
-- **Testi di Slo**: nuovi nella 2.0, solo in italiano e scritti nel codice (`SloVoice` e le viste); le altre lingue li vedono in
-  italiano finché non sono tradotti.
+- **Promemoria**: il nucleo (`ReminderPlanner`) dà il caso e i numeri (`ReminderMessage`) e `SloVoice.reminder` le frasi; l'esempio
+  nel primo avvio usa le stesse.
 - **Screenshot per lingua**: `scripts/screenshots.sh APP USCITA [lingua] [giorno]` (es. `… build/shots-de de`;
   `giorno` = solo tema giorno). Un altro paese per la stessa lingua con `NEAT_LOCALE` (es. `NEAT_LOCALE=en_GB … en`:
   inglese britannico, in miglia).
 
-I caratteri sono quelli di sistema (tondi): `scripts/font_asia.py` serviva ai titoli della 1.x e non si usa più.
+- **Caratteri**: i testi sono di sistema (tondi). I titoli a fumetto sono in Anton, che ha solo l'alfabeto latino; in giapponese,
+  coreano e cinese li disegna un carattere pesante ridotto ai segni dei cataloghi (`App/Fonts/*-NEAT.ttf`). Cambiati i testi:
+  `python3 scripts/font_asia.py` dopo `cataloghi.py` (serve `pip install fonttools`); `FontTests` fallisce se manca un segno.
 
 **Aggiungere una lingua**: una colonna nel foglio (titolo come le altre, es. «Olandese (NL)») con tutte le righe;
 la coppia colonna → codice (`("Olandese (NL)", "nl")`) in `LANGUAGES` di `scripts/cataloghi.py` (e in

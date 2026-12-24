@@ -22,7 +22,7 @@ enum WidgetArt {
         return Bundle.main.builtInPlugInsURL?.appendingPathComponent("StepTellerLiveActivity.appex/Sfondi")
     }()
 
-    /// The stretch of road of the last place reached: `100` only with the goal.
+    /// The stretch of road of the last quarter reached: `100` only with the goal.
     static func stretch(_ plan: Plan?) -> Int {
         guard let plan else { return 0 }
         return plan.isDone ? 100 : min(3, Int(plan.progress * 4 + 1e-9)) * 25
@@ -117,7 +117,7 @@ struct WidgetRoadView: View {
         .privacySensitive()
         .contentTransition(.opacity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(hidden ? "NEAT" : WidgetText.summary(data))
+        .accessibilityLabel(hidden ? "NEAT" : WidgetText.summary(data)).accessibilityValue(hidden ? "" : WidgetText.streak(data))
     }
 
     private func comic(_ f: WidgetFrame, _ hidden: Bool) -> some View {
@@ -132,10 +132,10 @@ struct WidgetRoadView: View {
                     cg.widgetNumber(14, medium ? 48 : 38, WidgetText.open.uppercased(), medium ? 34 : 27, most: medium ? 110 : f.width - 28)
                     return
                 }
-                let steps = hidden ? "—" : LocalFormat.integer(p.steps), goal = "su \(LocalFormat.integer(p.goal))", share = hidden ? 0 : p.progress
+                let steps = hidden ? "—" : LocalFormat.integer(p.steps), goal = L10n.text(HomeTexts.goal(p.goal)), share = hidden ? 0 : p.progress
                 if medium {
                     cg.placed(-4, -538, scale: 0.85) { cg.dayRoad(light, share, head: UIImage(named: "testina")) }
-                    cg.widgetNumber(15, 50, steps, 43, word: "PASSI", most: 221)
+                    cg.widgetNumber(15, 50, steps, 43, word: WidgetText.steps, most: 221)
                     cg.ribbon(goal, 22, 58, size: 12.5, turn: -2, least: 0.6, tail: 8)
                     let x = 22 + ComicType.width(goal, 12.5) + 24 + 11
                     if !hidden { cg.ribbon(WidgetText.left(p), x, 55, size: 11.5, turn: -2, red: done, most: 236 - x, least: 0.6, tail: 8) }
@@ -158,22 +158,22 @@ struct WidgetRoadView: View {
                       scale: (p == nil || medium ? 0.52 : 0.44) * k, grey: mode != .fullColor)
             if let p {
                 let steps = hidden ? "—" : LocalFormat.integer(p.steps), full: CGFloat = medium ? 42 : 36
-                let room = medium ? 230 : f.width - 30, word = medium ? ComicType.width("PASSI", 19) + 8 : 0
+                let room = medium ? 230 : f.width - 30, word = medium ? ComicType.width(WidgetText.steps, 19) + 8 : 0
                 let size = max(0.6 * full, min(full, full * (room - word) / max(1, ComicType.width(steps, full))))
                 WidgetLine(steps, .custom("Anton-Regular", fixedSize: size * k), 15 * k, 48 * k).widgetAccentable()
-                if medium { WidgetLine("PASSI", .custom("Anton-Regular", fixedSize: 19 * k), (15 + ComicType.width(steps, size) + 8) * k, 48 * k) }
+                if medium { WidgetLine(WidgetText.steps, .title(WidgetText.steps, 19 * k), (15 + ComicType.width(steps, size) + 8) * k, 48 * k) }
                 VStack(alignment: .leading, spacing: 2 * k) {
                     if medium {
-                        Text("su \(LocalFormat.integer(p.goal))")
+                        Text(L10n.text(HomeTexts.goal(p.goal)))
                         if !hidden { Text(WidgetText.left(p)) }
-                    } else { Text(done ? WidgetText.left(p) : "su \(LocalFormat.integer(p.goal))") }
+                    } else { Text(done ? WidgetText.left(p) : L10n.text(HomeTexts.goal(p.goal))) }
                 }
                 .font(.system(size: 15 * k, weight: .bold, design: .rounded)).minimumScaleFactor(0.7).lineLimit(medium || !done ? 1 : 2)
                 .frame(width: (medium ? f.width - 125 : 78) * k, alignment: .leading).offset(x: 16 * k, y: 55 * k)
                 WidgetBar(share: hidden ? 0 : p.progress, width: (end - 16 + 9) * k, height: 9 * k).offset(x: 11.5 * k, y: 134.5 * k)
                 PlainFlag(full: done, line: 2.6 * k).frame(width: 14 * k, height: 22 * k).offset(x: (end + 9) * k, y: 122 * k)
             } else {
-                Text(WidgetText.open.uppercased()).font(.custom("Anton-Regular", fixedSize: 24 * k)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(WidgetText.open.uppercased()).font(.title(WidgetText.open, 24 * k)).lineLimit(1).minimumScaleFactor(0.6)
                     .padding(.horizontal, 12 * k).frame(width: f.size.width, height: 52 * k)
             }
         }
@@ -184,6 +184,13 @@ struct WidgetRoadView: View {
 private extension View {
     /// What it shows with the data hidden is already without them.
     @ViewBuilder func unredacted(when hidden: Bool) -> some View { if hidden { unredacted() } else { self } }
+}
+
+private extension Font {
+    /// Anton, or the heaviest of the system where it has no signs: by itself iOS would take a thin one.
+    static func title(_ text: String, _ size: CGFloat) -> Font {
+        text.unicodeScalars.contains { $0.value > 0x2E7F } ? .system(size: size, weight: .black) : .custom("Anton-Regular", fixedSize: size)
+    }
 }
 
 /// One line with its baseline at `y`. It hangs from a point, so its guides do not move what is around it.
@@ -227,6 +234,20 @@ private struct PlainFlag: View {
     private struct Cloth: Shape {
         func path(in r: CGRect) -> Path {
             Path { $0.addLines([CGPoint(x: r.minX, y: r.minY), CGPoint(x: r.maxX, y: r.minY + r.height * 0.21), CGPoint(x: r.minX, y: r.minY + r.height * 0.43)]); $0.closeSubpath() }
+        }
+    }
+}
+
+/// The bed of one tint: headboard, pillow, blanket, foot.
+private struct PlainBed: Shape {
+    func path(in r: CGRect) -> Path {
+        Path { p in
+            for (x, y, w, h) in [(0, 0, 0.13, 1), (0.87, 0.35, 0.13, 0.65), (0.13, 0.62, 0.74, 0.22)] as [(CGFloat, CGFloat, CGFloat, CGFloat)] {
+                p.addRect(CGRect(x: r.minX + x * r.width, y: r.minY + y * r.height, width: w * r.width, height: h * r.height))
+            }
+            for (x, w) in [(0.18, 0.2), (0.44, 0.43)] as [(CGFloat, CGFloat)] {
+                p.addRoundedRect(in: CGRect(x: r.minX + x * r.width, y: r.minY + 0.3 * r.height, width: w * r.width, height: 0.26 * r.height), cornerSize: CGSize(width: 1, height: 1))
+            }
         }
     }
 }
@@ -286,8 +307,7 @@ struct LockCircular: View {
         .foregroundStyle(.white)
         .privacySensitive()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(plan.map { L10n.format("w.vo.steps", table: L10n.widget, LocalFormat.integer($0.steps), LocalFormat.integer($0.goal)) }
-                            ?? L10n.text("w.vo.none.short", table: L10n.widget))
+        .accessibilityLabel(plan.map { L10n.plain(Phrase("w.vo.steps", .number($0.steps), .number($0.goal))) } ?? L10n.plain("w.vo.none.short"))
     }
 }
 
@@ -296,20 +316,22 @@ struct LockRectangular: View {
     var body: some View {
         GeometryReader { geo in
             if let p = data.plan {
-                let steps = LocalFormat.integer(p.steps), end = geo.size.width - 23, room = geo.size.width - ComicType.width("PASSI", 14) - 8
+                // the bed, the road, the flag
+                let steps = LocalFormat.integer(p.steps), from: CGFloat = 20, end = geo.size.width - 23, road = end - from, room = geo.size.width - ComicType.width(WidgetText.steps, 14) - 8
                 let size = min(27, 27 * room / max(1, ComicType.width(steps, 27)))
                 ZStack(alignment: .topLeading) {
                     WidgetLine(steps, .custom("Anton-Regular", fixedSize: size), 0, 25).widgetAccentable()
-                    WidgetLine("PASSI", .custom("Anton-Regular", fixedSize: 14), ComicType.width(steps, size) + 6, 25)
+                    WidgetLine(WidgetText.steps, .title(WidgetText.steps, 14), ComicType.width(steps, size) + 6, 25)
                     Text(WidgetText.left(p)).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
                         .frame(width: geo.size.width, height: 20, alignment: .leading).offset(y: 30)
-                    // the places are holes in what is done, and points on the rest
-                    WidgetBar(share: p.progress, width: end, height: 9)
+                    // the quarters are notches: holes in what is done, white on the rest
+                    PlainBed().frame(width: 16, height: 11).offset(y: 54)
+                    WidgetBar(share: p.progress, width: road, height: 9)
                         .overlay(alignment: .topLeading) {
-                            ZStack(alignment: .topLeading) { ForEach([0.25, 0.5, 0.75].filter { p.progress > $0 }, id: \.self) { place($0, end).blendMode(.destinationOut) } }
+                            ZStack(alignment: .topLeading) { ForEach(DayLine.quarters.filter { p.progress > $0 }, id: \.self) { notch($0, road).blendMode(.destinationOut) } }
                         }
-                        .compositingGroup().offset(y: 55.5)
-                    ForEach([0.25, 0.5, 0.75].filter { p.progress <= $0 }, id: \.self) { place($0, end).offset(y: 55.5) }
+                        .compositingGroup().offset(x: from, y: 55.5)
+                    ForEach(DayLine.quarters.filter { p.progress <= $0 }, id: \.self) { notch($0, road).offset(x: from, y: 55.5) }
                     PlainFlag(full: p.isDone, line: 2.4).frame(width: 12, height: 16).offset(x: end + 9, y: 51)
                 }
             } else {
@@ -319,28 +341,27 @@ struct LockRectangular: View {
         .foregroundStyle(.white)
         .privacySensitive()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(WidgetText.summary(data))
+        .accessibilityLabel(WidgetText.summary(data)).accessibilityValue(WidgetText.streak(data))
     }
-    private func place(_ f: Double, _ end: CGFloat) -> some View {
-        Circle().frame(width: 4, height: 4).offset(x: 4.5 + (end - 9) * f - 2, y: 2.5)
+    private func notch(_ f: Double, _ road: CGFloat) -> some View {
+        Rectangle().frame(width: 2, height: 9).offset(x: 4.5 + (road - 9) * f - 1)
     }
 }
 
 enum WidgetText {
-    static let open = "Apri NEAT"
-    static func left(_ p: Plan) -> String { p.isDone ? "Bandierina presa!" : "\(LocalFormat.integer(p.minutes)) min alla bandierina" }
+    static let open = L10n.text("w.open"), steps = L10n.text("w.lock.steps")
+    static func left(_ p: Plan) -> String { L10n.text(HomeTexts.left(p)) }
 
     /// Compact steps for the lock-screen circle: from 10.000 up «10,4K» (suffix from the catalog).
     static func compactSteps(_ plan: Plan?) -> String {
         guard let s = plan?.steps else { return "—" }
-        return s >= 10_000 ? LocalFormat.number(Double(s) / 1000, decimals: s >= 100_000 ? 0 : 1) + L10n.text("w.thousands", table: L10n.widget)
+        return s >= 10_000 ? LocalFormat.number(Double(s) / 1000, decimals: s >= 100_000 ? 0 : 1) + L10n.text("w.thousands")
                            : LocalFormat.integer(s)
     }
 
-    /// Whole VoiceOver sentence.
-    static func summary(_ d: WidgetSnapshot) -> String {
-        guard let p = d.plan else { return "Apri NEAT per vedere i passi di oggi" }
-        let start = "\(LocalFormat.integer(p.steps)) passi su \(LocalFormat.integer(p.goal))"
-        return "\(start), \(p.isDone ? "bandierina presa" : "\(p.minutes) minuti alla bandierina"). Serie: \(SloVoice.days(d.streak)), Jolly \(d.jolly)."
+    /// For VoiceOver: the day as the label, the streak as the value.
+    static func summary(_ d: WidgetSnapshot) -> String { d.plan.map { L10n.text(HomeTexts.spoken($0)) } ?? L10n.text("w.open.vo") }
+    static func streak(_ d: WidgetSnapshot) -> String {
+        d.plan == nil ? "" : L10n.text(Phrase("w.vo.days", .number(d.streak), .number(d.jolly), plural: d.streak))
     }
 }

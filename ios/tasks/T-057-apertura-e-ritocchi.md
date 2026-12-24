@@ -14,8 +14,24 @@ Director, 24/12/2026. **Developer**, poi QA. Ramo `task/T-057-ritocchi`, da `tas
 3. **La fascetta in basso manca quando Slo dice già i minuti all'obiettivo** (frasi 11 e 27, e 4 e 5 quando {dove} è «all'obiettivo»). Con le altre frasi resta: Slo di solito parla del prossimo quarto o del solito, non dell'obiettivo.
    Nel fumetto e nella fascetta mai due conti diversi per la stessa cosa. Quando manca, il resto non si sposta.
 
-## B. Dopo la scelta di William su T-056
-Serie, Jolly, via la fascetta in alto, testo nuovo in basso, widget piccolo e medio. Il Director aggiunge qui le misure e i testi, poi il Traduttore le righe nuove.
+## B. Home B e widget 2 (scelti da William il 24/12: «home farei B, widget farei 2»)
+Bozze in `/Volumes/SSD/Temp/NEAT/t056/`, specifica in `ios/docs/design/T-056-ritocchi.md` sul ramo `design/T-056-ritocchi`; i disegni nascono da `home.py` e `widget.py` lì accanto, le misure sono già dentro.
+1. **In alto:** via targa, bandiera e fascetta. Fiamma col numero dei giorni, carta con la stella e numero dei Jolly, solo segni e numeri. A zero, fiamma e carta grigie. Vale anche a 365 giorni e 12 Jolly.
+   Senza parole a schermo, VoiceOver le deve dire: `st.streak.vo` e i Jolly come adesso. Gli stati della fascetta («Ancora all'inizio», «Quasi a metà»…) si tolgono dai testi se non servono altrove.
+2. **In basso:** «{min} minuti di camminata all'obiettivo», con la regola del punto A3. A obiettivo raggiunto resta «Obiettivo raggiunto!».
+3. **Widget piccolo e medio:** fondo blu, blu notte col telefono scuro; numero col bordo; Slo da vicino con la sciarpa; una riga sola. Niente paesaggio, stradina, barra né «su 10.000». Le immagini di `LiveActivity/Sfondi` che non servono più
+   si tolgono dall'app. Versioni trasparente e colorata comprese. I widget della schermata di blocco non cambiano.
+   La riga: raggiunto → «Obiettivo raggiunto!»; altrimenti il confronto; se il solito non c'è, nessuna riga; senza dati «Apri NEAT». «{n} meno del solito» si dice anche quando supera i passi che mancano: qui Slo non chiede di camminare.
+
+**Testi nuovi** (approvati da William con le bozze; il Traduttore li mette nel foglio, ramo `lang/T-057-testi`, il Developer lo unisce nel suo ramo e lancia `cataloghi.py`):
+| Chiave | Italiano | Dove |
+|---|---|---|
+| `home.togo.walk` | {min} minuti di camminata all'obiettivo (1: {min} minuto di camminata all'obiettivo) | Home, in basso |
+| `w.usual.less` | {n} meno del solito | widget |
+| `w.usual.more` | {n} più del solito | widget |
+| `w.usual.level` | Come al solito | widget |
+
+**Prove:** iPhone e SE, tre luci, italiano, tedesco e giapponese, testo grande; widget veri sulla Home del telefono, chiaro, scuro, trasparente e colorato. Immagini in `t057/`: una della Home e una dei widget pronte per William.
 
 ## Consegna
 PR in bozza sopra la #86, riga nel CHANGELOG, `swift test`, Debug e Release. Un video dell'apertura rivista due volte di seguito in `/Volumes/SSD/Temp/NEAT/t057/`. Dire che cosa si potrà vedere solo nella build di TestFlight.

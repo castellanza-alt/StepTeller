@@ -40,3 +40,4 @@ Traduttore, 24/12/2026. Fatto A e B; niente unito.
 3. Tedesco, targa 2: «Gehminuten» (parola dello store), in Home «Minuten Fußweg». Va bene al Director.
 4. Descrizione del widget: in giapponese, coreano e cinese «tempo/minuti rimanenti», perché «minuti» da solo si capirebbe come minuti camminati.
 5. Privacy: la pagina dice che il tuo solito non va nei backup, ma la differenza dal solito è fra i dati del widget, che possono andarci. Controllato dal Director: la pagina è coerente.
+6. Cinese, immagine 2, «quanti»: 幾/几 si usa di norma sotto dieci, e nella targa si può leggere «qualche minuto». Ora 多少: tradizionale «還差 / 多少步？», targhe «…還要走多少分鐘» e «…还要走多少分钟». Allineato il foglio dello store su `task/T-048-store`. Nell'app resta 幾分鐘 nel tradizionale in `set.pace.note`, `p.health.read` e `p.health.widget`: catalogo non toccato.

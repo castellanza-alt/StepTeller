@@ -40,4 +40,9 @@ Traduttore, 24/12/2026. Fatto A e B; niente unito.
 3. Tedesco, targa 2: «Gehminuten» (parola dello store), in Home «Minuten Fußweg». Va bene al Director.
 4. Descrizione del widget: in giapponese, coreano e cinese «tempo/minuti rimanenti», perché «minuti» da solo si capirebbe come minuti camminati.
 5. Privacy: la pagina dice che il tuo solito non va nei backup, ma la differenza dal solito è fra i dati del widget, che possono andarci. Controllato dal Director: la pagina è coerente.
-6. Cinese, immagine 2, «quanti»: 幾/几 si usa di norma sotto dieci, e nella targa si può leggere «qualche minuto». Ora 多少: tradizionale «還差 / 多少步？», targhe «…還要走多少分鐘» e «…还要走多少分钟». Allineato il foglio dello store su `task/T-048-store`. Nell'app resta 幾分鐘 nel tradizionale in `set.pace.note`, `p.health.read` e `p.health.widget`: catalogo non toccato.
+6. Cinese, immagine 2, «quanti»: 幾/几 si usa di norma sotto dieci, e nella targa si può leggere «qualche minuto». Ora 多少: tradizionale «還差 / 多少步？», targhe «…還要走多少分鐘» e «…还要走多少分钟». Allineato il foglio dello store su `task/T-048-store`. Nell'app 幾分鐘 era in tre testi: vedi sotto.
+
+**Dopo, nel foglio dell'app (il catalogo lo rigenera il Developer):**
+- `w.lock.steps`, riga nuova che vince su quella vecchia: 歩, 걸음, 步, 步 (prima «numero di passi»), come `goal.unit`; le altre lingue uguali. Vale nel widget medio e nel blocco schermo rettangolare, sempre dopo il numero; VoiceOver non la legge, usa `w.vo.*`. I segni ci sono nei caratteri ridotti dell'app.
+- Tradizionale: «還差多少分鐘» in `set.pace.note`, `p.health.read`, `p.health.widget`.
+- `cataloghi.py` provato in una copia di `task/T-063-widget` (1808c0d): passa e cambiano solo questi testi.

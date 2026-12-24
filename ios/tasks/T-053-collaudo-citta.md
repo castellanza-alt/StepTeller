@@ -1,6 +1,7 @@
 # T-053 · Collaudo breve della città, prima di TestFlight (2.0)
 
-Director, 24/12/2026. **QA.** Ramo `qa/T-053`, codice da provare: `task/T-052-citta`, **fd6c403** (PR #84, contiene anche T-051). È l'ultimo passo prima della build che William aspetta (D-075): **breve**, si riprova solo quello che è cambiato.
+Director, 24/12/2026. **QA.** Ramo `qa/T-053`, codice da provare: `task/T-052-citta`, **fd6c403** (PR #84, contiene anche T-051). **Dal 24/12 l'ultimo è 440f7e1:** cambiano solo 38 immagini di sera e di notte (luci corrette), nessun codice.
+Chi ha già cominciato su fd6c403 continua, e alla fine riguarda su 440f7e1 solo sera e notte nella Home e nei widget. È l'ultimo passo prima della build che William aspetta (D-075): **breve**, si riprova solo quello che è cambiato.
 
 ## Che cosa provare, in ordine di importanza
 1. **Aggiornamento sopra la 1.263.1**, la build che William ha sul telefono: si apre, conserva obiettivo, serie, Jolly, nome e solito; si vede la città e Slo con la sciarpa, widget compresi.
@@ -13,7 +14,7 @@ Director, 24/12/2026. **QA.** Ramo `qa/T-053`, codice da provare: `task/T-052-ci
 
 ## Già noto, non da riportare
 - Il quadrato giallo dietro la lanterna sotto l'arco, di sera e di notte, anche nei widget a tre quarti: il Designer lo sta correggendo. Arriva in un commit dopo, e si guarda solo quello.
-- Il Developer cerca la causa delle pause mentre collaudi: per il punto 6 basta dire dove le vedi.
+- Le pause nei video dell'iPhone le fa il registratore del Simulatore, non l'app (T-052, C). Per il punto 6 si guarda lo schermo dal vivo, o si registra lo SE, che non le ha.
 
 ## Regole
 - Rapporto in `ios/comms/qa/T-053.md`, stessa forma di T-050, PR in bozza. Niente unito, nessuna build, nessuna correzione al codice.

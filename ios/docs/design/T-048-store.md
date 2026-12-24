@@ -54,3 +54,17 @@ Trovate dal Traduttore confrontando la pagina col codice della 2.0; iCloud risco
 | senza accesso | NEAT mostra 0 passi e un avviso con il collegamento alle Impostazioni | NEAT **non può contare i passi e ti dice dove riattivarlo** |
 
 Pagina di supporto: la sezione si chiama «Notifiche», non «Promemoria serale». In inglese le stesse correzioni, e «Joker» come nell'app, non «Jolly».
+
+## 6. Pagina di supporto, correzioni (**da approvare da William**)
+Trovate dal Traduttore (Esito di T-048), riscontrate dal Director nel codice di T-052. Servono prima dello store, non della build di TestFlight.
+
+| Dove | Oggi | Nuovo |
+|---|---|---|
+| domanda sui passi | Perché vedo 0 passi? […] NEAT mostra 0 passi e l'avviso «Nessun dato da Salute» in tutti questi casi | **Perché Slo non vede i miei passi?** iOS non dice alle app se l'accesso è stato negato o se semplicemente non ci sono dati: **in tutti e due i casi Slo dice «Non riesco a vedere i tuoi passi.»** Controlla, nell'ordine: |
+| stesso elenco, ultima voce | È presto: appena dopo mezzanotte i passi ripartono da zero. | (tolta: Slo lo dice solo se da una settimana non arriva nessun passo) |
+| permesso di Salute, in due risposte | Impostazioni → Salute → Accesso ai dati e dispositivi → NEAT […] | Impostazioni → **Privacy e sicurezza → Salute → NEAT** |
+| regole di serie e Jolly, nome della sezione | Impostazioni → Streak e Jolly → Come funzionano | Impostazioni → **Serie e Jolly** → Come funzionano |
+| regole di serie e Jolly, voce nuova | (manca) | **A Natale c'è un Jolly in regalo: basta aprire NEAT tra il 25 dicembre e il 6 gennaio. Uno per ogni Natale.** |
+| regole di serie e Jolly, in fondo | Serie e Jolly si ricalcolano ogni volta dai passi in Salute: non vengono salvati altrove | Serie e Jolly si ricalcolano ogni volta dai passi in Salute**. NEAT salva solo la data d'inizio, gli obiettivi che hai avuto e i Jolly ricevuti in regalo** |
+| notifiche | Come tolgo (o sposto) il promemoria serale? […] Il promemoria arriva solo se l'obiettivo del giorno non è ancora raggiunto | Come tolgo **le notifiche** (o sposto **quella della sera**)? […] **L'avviso della sera** arriva solo se l'obiettivo del giorno non è ancora raggiunto […] **Quelli di obiettivo e Jolly si spengono nello stesso posto, con «Avvisi di obiettivo e Jolly».** |
+| cambio di iPhone | (manca) | **Il nome e il modo in cui Slo si rivolge a te non sono in questa copia: Slo te li chiede di nuovo.** |

@@ -3834,7 +3834,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de moins que d’habitude"
+            "value" : "%1$@ de moins que d’hab"
           }
         },
         "it" : {
@@ -3966,7 +3966,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de plus que d’habitude"
+            "value" : "%1$@ de plus que d’hab"
           }
         },
         "it" : {

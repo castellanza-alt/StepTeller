@@ -21,6 +21,9 @@ Director, 24/12/2026. **Designer.** Ramo `design/T-060-store`. William: «Dopo l
 6. **Solo italiano, per ora:** le sei definitive in 1320 × 2868, da far vedere a William; le altre lingue dopo il suo sì. Intanto controlla che i caratteri per giapponese, coreano e cinese abbiano tutti i segni.
 7. Le schermate si rifanno dal simulatore col codice finale di `task/T-059-faccione`, **dopo** il collaudo T-061: prima il simulatore serve a Developer e QA.
 
+8. **Dopo la parte senza simulatore (bcf70c4), scelte del Director:** festa alle **19:41** (alle 20:41 è notte e Slo dorme), Home della sera e Salute alle 20:41; nell'immagine 3 widget veri messi sulla Home, con un confronto **in positivo** che l'app
+   dà davvero con quei passi finti; settimana del grafico piena almeno fino a giovedì. Codice delle schermate: 61856bb o quello che esce da T-061.
+
 ## Regole
 Il simulatore ora lo usa il Developer (T-059): comincia da titoli e impaginazione con le schermate già fatte in `/Volumes/SSD/Temp/NEAT/t057/`; quelle definitive quando lui ha spento il suo. Nessuna spesa: niente generatori d'immagini a pagamento. Niente su App Store Connect, nessun commit `[store…]`. File pesanti solo in `t060/`.
 

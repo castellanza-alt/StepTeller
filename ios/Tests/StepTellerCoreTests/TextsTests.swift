@@ -17,7 +17,7 @@ final class TextsTests: XCTestCase {
         "SloVoice.swift": ["touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
         "RoastPlan.swift": ["roast.", "stepteller.roast."], "StreakEvents.swift": ["earned", "goal", "used", "stepteller.event."],
         "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"], "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"],
-        "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "theme", "units"],
+        "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "units"],
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],

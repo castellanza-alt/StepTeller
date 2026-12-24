@@ -346,10 +346,9 @@ final class StepsStore {
         state.applyHealth(value ?? knownStepsToday().flatMap { $0 > 0 ? $0 : nil }, at: Date())
         if let value {
             // copy for the widget with the phone locked; the widget reloads only if the number changed
-            if SharedStore.cachedStepsToday(now: now) != value {
-                SharedStore.saveSteps(value, now: now)
-                WidgetCenter.shared.reloadAllTimelines()
-            }
+            let changed = SharedStore.cachedStepsToday(now: now) != value
+            SharedStore.saveSteps(value, now: now)
+            if changed { WidgetCenter.shared.reloadAllTimelines() }
             history.updateToday(steps: value)             // the streak updates now, not at the history reread
         }
         await history.refresh(minInterval: 20)       // today in the history and in the streak

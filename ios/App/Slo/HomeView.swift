@@ -532,7 +532,7 @@ private struct TopSigns: View {
                 .modifier(Jump(times: jumps, anchor: anchor(CGPoint(x: 39, y: 106))))
             ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.jollySign(p.jolly, full: jolly > 0, x: p.card, large: large) } }
                 .modifier(Jump(times: jollyJumps, anchor: anchor(card)))
-            Color.clear.frame(width: (card.x - 34) * u, height: 50 * u).allowsHitTesting(false)
+            Color.clear.frame(width: (card.x - 43.5) * u, height: 50 * u).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilitySortPriority(6)
                 .offset(x: 16 * u, y: 60 * u)
             Color.clear.frame(width: 64 * u, height: 50 * u).allowsHitTesting(false)

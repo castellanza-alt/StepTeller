@@ -71,20 +71,15 @@ struct StepsTimelineProvider: TimelineProvider {
     /// What changes also if iOS does not call again: the comparison with the usual grows old, and after midnight there are no steps.
     private func later(_ now: StepsEntry) -> [StepsEntry] {
         guard now.data.plan != nil else { return [] }
-        let calendar = Calendar.current, midnight = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now.date) ?? now.date.addingTimeInterval(86_400))
         var out: [StepsEntry] = []
-        if now.data.standing != nil {
+        if now.data.standing != nil, let end = WidgetMoments.comparisonEnds(counted: SharedStore.stepsSavedAt ?? now.date, now: now.date, calendar: .current) {
             var data = now.data
             data.standing = nil
-            let old = (SharedStore.stepsSavedAt ?? now.date).addingTimeInterval(Self.comparisonLasts)
-            if old > now.date, old < midnight { out.append(StepsEntry(date: old, data: data)) }
+            out.append(StepsEntry(date: end, data: data))
         }
         let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
-        return out + [StepsEntry(date: midnight, data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))]
+        return out + [StepsEntry(date: WidgetMoments.midnight(after: now.date, calendar: .current), data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))]
     }
-
-    /// How long a comparison is still said after its count: the steps shown are of that moment too.
-    private static let comparisonLasts: TimeInterval = 2 * 3600
 
     /// Steps from Health; with the phone locked Health does not answer and the last value saved by the app is used.
     private func entry() async -> StepsEntry {
@@ -99,8 +94,8 @@ struct StepsTimelineProvider: TimelineProvider {
         } else {
             // past midnight a locked phone (or a day without a step yet) says nothing: the road starts again from 0
             steps = SharedStore.cachedStepsToday(now: now) ?? (SharedStore.isNewDay(now: now) ? 0 : nil)
-            // the last count is compared with its own time, not with now: it would always seem behind
-            if let s = SharedStore.cachedStepsToday(now: now), let at = SharedStore.stepsSavedAt, at <= now, now.timeIntervalSince(at) < Self.comparisonLasts {
+            // Health silent, but the phone unlocked: with the phone locked the usual cannot be read either, and there is no comparison
+            if let s = SharedStore.cachedStepsToday(now: now), let at = SharedStore.stepsSavedAt, WidgetMoments.canCompare(counted: at, now: now) {
                 standing = UsualFile.load()?.usual.standing(steps: s, at: at, calendar: .current)
             }
         }

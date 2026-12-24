@@ -1,6 +1,5 @@
 import StepTellerCore
 import SwiftUI
-import WidgetKit
 
 enum AppPage { case history, settings }
 
@@ -130,11 +129,6 @@ struct RootView: View {
             .onPreferenceChange(ClockOnPage.self) { clockOnPage = $0 }
             // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
             .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
-        }
-        .onChange(of: themeModeRaw, initial: true) { _, _ in
-            guard SharedStore.theme != themeMode else { return }
-            SharedStore.theme = themeMode
-            WidgetCenter.shared.reloadAllTimelines()
         }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home

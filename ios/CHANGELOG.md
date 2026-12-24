@@ -101,8 +101,11 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
 - Ritocchi, prima parte (T-057, D-076): nell'app installata da TestFlight l'apertura con Slo torna a ogni avvio da zero, senza cambiare
   niente; nello store resta una volta sola. Non torna aprendo da una notifica o da un widget. La fascetta con i minuti in basso manca
-  quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget (solo il dato, ancora non si vede): sul telefono, fuori dai
-  backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
+  quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget, sul telefono e fuori dai backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
+- Ritocchi, seconda parte (T-057, D-076, Home B e widget 2 di T-056): in alto nella Home una fiamma coi giorni di fila e una carta coi Jolly,
+  senza parole, grigie a zero; via targa, bandiera e fascetta. In basso «N minuti di camminata all'obiettivo». Widget piccolo e medio su
+  fondo blu, blu notte col telefono scuro: passi, una riga («700 meno del solito», «Obiettivo raggiunto!») e Slo da vicino; via i paesaggi
+  dei widget, 1,9 MB. Quattro testi nuovi in dieci lingue.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

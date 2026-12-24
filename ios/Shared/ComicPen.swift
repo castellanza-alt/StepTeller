@@ -136,12 +136,12 @@ extension CGContext {
         strokePath()
     }
 
-    func gradient(_ path: CGPath, _ from: Color, _ to: Color, across: Bool = false) {
+    func gradient(_ path: CGPath, _ from: Color, _ to: Color) {
         guard let g = CGGradient(colorsSpace: Self.rgb, colors: [UIColor(from).cgColor, UIColor(to).cgColor] as CFArray, locations: nil) else { return }
         let r = path.boundingBoxOfPath
         saveGState()
         addPath(path); clip()
-        drawLinearGradient(g, start: r.origin, end: across ? CGPoint(x: r.maxX, y: r.minY) : CGPoint(x: r.minX, y: r.maxY), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        drawLinearGradient(g, start: r.origin, end: CGPoint(x: r.minX, y: r.maxY), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
         restoreGState()
     }
 

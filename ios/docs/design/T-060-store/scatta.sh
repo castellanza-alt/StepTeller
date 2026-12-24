@@ -13,7 +13,7 @@
 #   L'ora e' vera per tutta l'app, non solo per Slo: il fuso (TZ) fa si' che adesso siano le 9:41 (o l'ora voluta) di oggi. Serve al confronto col solito. In alto, l'ora come la scrive ogni paese.
 # Giorno: per Slo e' sempre T060_GIORNO, il 24/12/2026 (prima del regalo di Natale). Lo Storico e il confronto usano pero' il giorno vero, che non si puo' fingere: percio' tutte le lingue lo stesso
 #   giorno (si ferma se in schermate/ ce n'e' un altro), di giovedi' o venerdi' (prima la settimana ha poche barre; sabato e domenica il confronto direbbe 5.900 piu' del solito), fra le 9:41 e le 22:30.
-# Slo che esulta, occhi aperti: di notte, festa e salute si fa una raffica in t060/raffica, e store.py sceglie lo scatto piu' vicino a quello italiano approvato.
+# Slo che esulta, occhi aperti: di notte (10 scatti), festa (25, subito: esulta solo nei primi secondi) e salute (12) si fa una raffica in t060/raffica, e store.py sceglie quello piu' vicino all'italiano approvato. Per rifare solo la festa: T060_NOMI="giorno festa", mai la festa per prima (a simulatore appena acceso l'app va a scatti e l'esultanza si perde).
 set -Eeuo pipefail
 APP="$1"; shift; LINGUE="${*:-it en es fr de pt-BR ja ko zh-Hans zh-Hant}"; NOMI="${T060_NOMI:-giorno notte festa storico grafico salute blocco widget}"
 T060=/Volumes/SSD/Temp/NEAT/t060; OUT=$T060/schermate; RAFFICA=$T060/raffica; BID=it.castellanza.stepteller; GIORNO="${T060_GIORNO:-2026-12-24}"
@@ -30,7 +30,7 @@ spegni() { xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true; }
 trap spegni EXIT; trap 'echo "fermo alla riga $LINENO (${L:-})"' ERR; INSTALLATA=
 
 paese() { case "$1" in it) echo it_IT ;; en) echo en_US ;; es) echo es_ES ;; fr) echo fr_FR ;; de) echo de_DE ;; pt-BR) echo pt_BR ;; ja) echo ja_JP ;; ko) echo ko_KR ;; zh-Hans) echo zh_CN ;; zh-Hant) echo zh_TW ;; *) echo "lingua sconosciuta: $1" >&2; exit 1 ;; esac; }
-mostra() { case "$1" in it|fr|de|pt-BR|zh-Hans) echo "$2" ;; es|ja) echo "${2#0}" ;; *) python3 -c "import sys;h,m=sys.argv[1].split(':');print('%d:%s'%((int(h)-1)%12+1,m))" "$2" ;; esac; }      # la stessa di ORE in store.py
+mostra() { case "$1" in it|es|fr|de|pt-BR|zh-Hans) echo "$2" ;; ja) echo "${2#0}" ;; *) python3 -c "import sys;h,m=sys.argv[1].split(':');print('%d:%s'%((int(h)-1)%12+1,m))" "$2" ;; esac; }      # la stessa di ORE in store.py
 fuso() { python3 -c "
 import datetime as d,sys
 u=d.datetime.now(d.timezone.utc); h,m=map(int,sys.argv[1].split(':')); o=d.date.today(); x=round((d.datetime(o.year,o.month,o.day,h,m,30)-u.replace(tzinfo=None)).total_seconds()/60)
@@ -60,7 +60,7 @@ for L in $LINGUE; do
   for n in $NOMI; do case "$n" in
     giorno)  scatto  giorno  09:41 16 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day ;;
     notte)   raffica notte   20:41 16 10 $S.debugSteps 7300 $S.debugHistory 1 $S.themeMode night ;;
-    festa)   raffica festa   19:41 9 20 $S.debugSteps 10400 $S.debugHistory 1 $S.themeMode day $S.debugLight sera $S.debugCelebrate goal ;;
+    festa)   raffica festa   19:41 5 25 $S.debugSteps 10400 $S.debugHistory 1 $S.themeMode day $S.debugLight sera $S.debugCelebrate goal ;;
     storico) scatto  storico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico ;;
     grafico) scatto  grafico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico $S.debugScroll 0.62 ;;
     salute)  raffica salute  20:41 12 12 $S.debugOnboarding 4 $S.themeMode night ;;

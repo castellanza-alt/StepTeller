@@ -53,7 +53,7 @@ def testi_dei_titoli():
 
 TITOLI, ETICHETTE = testi_dei_titoli()
 # L'ora come la scrive l'iPhone in ogni paese (da DateFormatter): 24 ore con o senza zero, 12 ore in inglese, coreano e cinese tradizionale. La stessa tabella e' in scatta.sh.
-ORE = {l: "09:41" if l in ("it", "fr", "de", "pt-BR", "zh-Hans") else "9:41" for l in LINGUE}
+ORE = {l: "09:41" if l in ("it", "es", "fr", "de", "pt-BR", "zh-Hans") else "9:41" for l in LINGUE}
 
 
 # --- scritte --------------------------------------------------------------------------------------------------------------
@@ -84,8 +84,8 @@ F.largo = largo
 
 def titolo(righe, sotto, y=112, corpo=76, largo=388):
     """Come i titoli delle feste: prima riga d'oro, seconda bianca, retino, bordo e ombra dura; sotto, la targa rossa."""
-    righe = [r.upper() for r in righe]; lg = lambda r, c: F.largo(r, c) + SP * c * r.count(" "); c = min(corpo, *(corpo * largo / lg(r, corpo) for r in righe)); s = ""; al = 'style="%sword-spacing:%gpx"' % (famiglia(), SP * c); passo = c * (1.13 + .15 * any(z in "ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜ" for z in righe[-1]))      # posto per gli accenti della seconda riga
-    y -= max(0, y + (len(righe) - 1) * passo + c * .30 + 37 - 260)      # con gli accenti la targa toccherebbe il telefono: tutto un po' piu' su
+    righe = [r.upper() for r in righe]; lg = lambda r, c: F.largo(r, c) + SP * c * r.count(" "); c = min(corpo, *(corpo * largo / lg(r, corpo) for r in righe)); s = ""; al = 'style="%sword-spacing:%gpx"' % (famiglia(), SP * c); passo = c * (1.13 + .15 * any(z in "ÀÁÂÃÄÅÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜ" for z in righe[-1])); giu = c * (.30 + .17 * ("Ç" in righe[-1]))      # posto per gli accenti della seconda riga e, sotto, per la cediglia
+    y -= max(0, y + (len(righe) - 1) * passo + giu + 37 - 260)      # con gli accenti la targa toccherebbe il telefono: tutto un po' piu' su
     for giro in (0, 1):                                    # prima tutte le ombre, poi le lettere: nessuna riga copre l'altra
         for i, r in enumerate(righe):
             yy = y + i * passo
@@ -94,7 +94,7 @@ def titolo(righe, sotto, y=112, corpo=76, largo=388):
             else:
                 q = "o" if i == 0 and len(righe) > 1 else "b"
                 s += '<defs>%s</defs>' % F.retino("r%d" % i, "#F08A12" if q == "o" else "#A9ACB8", c * 1.05, yy - c, 4.6, forza=.46) + F.testo(0, yy, r, c, "url(#oro)" if q == "o" else "#fff", altro=al) + '<clipPath id="t%d"><rect x="-20" y="%g" width="480" height="%g"/></clipPath><g clip-path="url(#t%d)">%s</g>' % (i, yy - c, c * 1.4, i, F.testo(0, yy, r, c, "url(#r%d)" % i, altro=al))      # sopra le maiuscole il retino ricomincerebbe: gli accenti restano lisci
-    y2 = y + (len(righe) - 1) * passo + c * .30; cs = min(23, 23 * (largo - 46) / F.largo(sotto, 23)); w = F.largo(sotto, cs) + 34; h = cs * 1.62; p = [(4, 2), (w, 0), (w - 6, h - 1), (-4, h + 1)]
+    y2 = y + (len(righe) - 1) * passo + giu; cs = min(23, 23 * (largo - 46) / F.largo(sotto, 23)); w = F.largo(sotto, cs) + 34; h = cs * 1.62; p = [(4, 2), (w, 0), (w - 6, h - 1), (-4, h + 1)]
     s += '<g transform="translate(0,%g)">%s</g>' % (y2, F.poli(p, INK, 3, 'transform="translate(3,5)"') + F.poli(p, F.ROSSO_S, 3) + F.testo(w / 2 - 1, h * .74, sotto, cs, "#fff", 0, "middle"))
     return '<g transform="translate(24,0) rotate(-4 200 %g) skewX(-5) translate(%g,0)">%s</g>' % (y, y * .087, s)
 
@@ -356,6 +356,17 @@ def definitive(l, quali):
         jpg("T-060-%s.jpg" % l, fila([d + q + ".png" for q in "123456"], 660, colonne=3))
 
 
+NOMI = dict(zip(LINGUE, ("italiano", "inglese", "spagnolo", "francese", "tedesco", "portoghese (Brasile)", "giapponese", "coreano", "cinese semplificato", "cinese tradizionale")))
+
+
+def tutte():
+    """Il foglio unico, da guardare sul telefono: una riga per lingua, sei immagini, col nome della lingua sopra."""
+    r = []
+    for l in LINGUE:
+        t = np.full((58, 6 * 366 + 26, 3), 243, np.uint8); cv2.putText(t, NOMI[l], (26, 46), cv2.FONT_HERSHEY_DUPLEX, 1.2, (24, 24, 24), 2, cv2.LINE_AA); r += [t, fila([OUT + "definitive/%s/%s.png" % (l, q) for q in "123456"], 340)[18:-8]]
+    jpg("T-060-tutte.jpg", np.vstack(r))
+
+
 def misure(righe, sotto, corpo=76, largo_=388):
     """Altezza delle lettere del titolo e della targa, in punti su 440: le stesse regole di titolo()."""
     righe = [r.upper() for r in righe]; return min(corpo, *(corpo * largo_ / (F.largo(r, corpo) + SP * corpo * r.count(" ")) for r in righe)), min(23, 23 * (largo_ - 46) / F.largo(sotto, 23))
@@ -400,6 +411,8 @@ if __name__ == "__main__":
     q = sys.argv[1:]
     if q[:1] == ["prova"]:
         prova()
+    elif q[:1] == ["tutte"]:
+        tutte()
     elif q[:1] == ["scegli"]:
         scegli(*q[1:])
     elif q[:1] == ["confronta"]:

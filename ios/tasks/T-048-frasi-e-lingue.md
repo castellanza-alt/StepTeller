@@ -164,13 +164,13 @@ copia in iCloud, notifiche, strada per togliere l'accesso a Salute (una sola, qu
 
 **Pagina di supporto, cambiato:** la sezione si chiama «Notifiche». In inglese «Joker», e i nomi delle voci sono quelli dell'app in inglese (prima erano in italiano: «Avvisami la sera», «Streak e Jolly → Come funzionano»).
 
-**Pagina di supporto, non più vero o incompleto nella 2.0** (non cambiato; confrontato col codice)
-1. «Perché vedo 0 passi?»: senza dati la 2.0 non mostra «0 passi» né l'avviso «Nessun dato da Salute»; Slo dice «Non riesco a vedere i tuoi passi.». Vanno riviste domanda e risposta, in italiano e inglese.
-2. Il permesso di Salute ha ancora la strada vecchia, in due risposte: «Impostazioni → Salute → Accesso ai dati e dispositivi → NEAT», e nella prima anche l'app Salute. Nell'app e ora nella privacy è «Impostazioni → Privacy e sicurezza → Salute → NEAT».
-3. In italiano «Impostazioni → Streak e Jolly»: nell'app la sezione è «Serie e Jolly».
-4. «Serie e Jolly […] non vengono salvati altrove»: i Jolly ricevuti in regalo si salvano, sul telefono, in iCloud e nel file di backup. Il regalo di Natale non è nominato.
-5. Si spiega come spegnere l'avviso della sera, non gli avvisi di obiettivo e Jolly.
-6. Cambio di iPhone: nome e modo di rivolgersi non tornano con iCloud né col file di NEAT.
+**Pagina di supporto, correzioni approvate da William il 24/12/2026** («Vanno bene»; tabella al punto 6 di `docs/design/T-048-store.md`): applicate tutte, in italiano parola per parola e in inglese con i nomi
+dell'app e di iOS e la frase di Slo del catalogo («I can't see your steps.»). Tolta anche la strada dall'app Salute, come nella privacy.
+- In inglese, sul cambio di iPhone: «Your name and, in the languages where it changes the words, how Slo talks to you». L'app in inglese non chiede come rivolgersi (D-074): alla lettera sarebbe stato falso.
+
+**Pagina di supporto, impreciso nella 2.0** (non cambiato)
+1. «Dati in Salute: […] guarda se oggi ci sono passi»: Slo dice di non vedere i passi solo se da una settimana non ne arriva nessuno, quindi conta la settimana, non solo oggi.
+2. «Le stesse regole sono nell'app»: il Jolly di Natale, ora nell'elenco della pagina, non è tra le regole di «Come funzionano».
 
 **Fuori dalle pagine:** i testi e le immagini degli screenshot dello store sono ancora quelli della 1.x.
 

@@ -1,6 +1,6 @@
 # T-053 · Collaudo breve della città, prima di TestFlight (2.0)
 
-Director, 24/12/2026. **QA.** Ramo `qa/T-053`, codice da provare: `task/T-052-citta`, al commit che dice il Director. È l'ultimo passo prima della build che William aspetta (D-075): **breve**, si riprova solo quello che è cambiato.
+Director, 24/12/2026. **QA.** Ramo `qa/T-053`, codice da provare: `task/T-052-citta`, **fd6c403** (PR #84, contiene anche T-051). È l'ultimo passo prima della build che William aspetta (D-075): **breve**, si riprova solo quello che è cambiato.
 
 ## Che cosa provare, in ordine di importanza
 1. **Aggiornamento sopra la 1.263.1**, la build che William ha sul telefono: si apre, conserva obiettivo, serie, Jolly, nome e solito; si vede la città e Slo con la sciarpa, widget compresi.
@@ -10,6 +10,10 @@ Director, 24/12/2026. **QA.** Ramo `qa/T-053`, codice da provare: `task/T-052-ci
 4. **I quattro minori di T-050**, corretti in T-051. Per primo quello solo letto nel codice: obiettivo preso di notte ad app in secondo piano, festa vista, la notifica delle 8 non resta in coda.
 5. **Primo avvio** da installazione nuova al maschile e senza genere, che in T-050 mancavano.
 6. **Movimento:** Slo che corre per tutta la strada. Dire se si vedono pause e dove; quelle note sono in T-052.
+
+## Già noto, non da riportare
+- Il quadrato giallo dietro la lanterna sotto l'arco, di sera e di notte, anche nei widget a tre quarti: il Designer lo sta correggendo. Arriva in un commit dopo, e si guarda solo quello.
+- Il Developer cerca la causa delle pause mentre collaudi: per il punto 6 basta dire dove le vedi.
 
 ## Regole
 - Rapporto in `ios/comms/qa/T-053.md`, stessa forma di T-050, PR in bozza. Niente unito, nessuna build, nessuna correzione al codice.

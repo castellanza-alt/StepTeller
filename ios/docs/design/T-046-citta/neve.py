@@ -28,6 +28,14 @@ def cappuccio(o, x0, x1, y, alto, S, seme, scende=.6, passo=9):
     macchia(o, np.concatenate([np.stack([x, su], 1), np.stack([x, giu], 1)[::-1]]), S, ombra=min(2.2, alto / S * .45))
 
 
+def cresta(o, p, alto, S, seme, scende=.7, passo=9):
+    """Neve lungo una linea qualunque (la schiena di un ponte, la gobba di un sasso): p in pixel, da sinistra a destra."""
+    p = np.asarray(p, np.float32); l = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); g = np.random.default_rng(seme); n = max(10, int(l[-1] / 2)); u = np.linspace(0, 1, n); q = np.stack([np.interp(u * l[-1], l, p[:, i]) for i in (0, 1)], 1); b = max(3, int(n / 24)) | 1
+    q[:, 1] = cv2.GaussianBlur(np.pad(q[:, 1], b, mode="edge")[None], (2 * b + 1, 1), b / 2)[0, b:-b]; capo = np.clip(np.minimum(u, 1 - u) * l[-1] / (alto * 1.4), 0, 1) ** .5
+    su = q[:, 1] - alto * capo * liscio(n, passo * S / 2, g, .6, 1.0); giu = q[:, 1] + alto * scende * capo * liscio(n, passo * .7 * S / 2, g, -.1, 1.0) ** 2 * 1.4
+    macchia(o, np.concatenate([np.stack([q[:, 0], su], 1), np.stack([q[:, 0], giu], 1)[::-1]]), S, ombra=min(2.2, alto / S * .45))
+
+
 def falda(o, x0, x1, y0, h, S, seme, svasa=0.0, copre=.46, passo=15, su=2.0, resti=False):
     """Neve su una falda: parte dal colmo e finisce a lembi; `svasa` di quanto i fianchi si aprono in basso."""
     g = np.random.default_rng(seme); n = max(12, int((x1 - x0) / 2)); u = np.linspace(0, 1, n); k = copre * (.55 + .75 * liscio(n, passo * S / 2, g) ** 1.4) * h; f = k / h

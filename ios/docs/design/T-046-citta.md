@@ -1,7 +1,91 @@
 # T-046 · La strada in città, con la neve e la sciarpa
 
-**Stato:** prima consegna, da far giudicare a William in movimento. Il resto (tutta la strada, tre luci, primo avvio, Storico,
-feste, widget, file Rive, specifica per il Developer) si fa dopo il suo sì.
+**Stato:** prima consegna approvata da William (24/12/2026). Seconda consegna: **pezzo A pronto per il Developer**; pezzo B in lavorazione.
+
+# Seconda consegna · A: strada intera, sciarpa, specifica
+
+## Per il Developer: che cosa sostituisce che cosa
+Tutto in `/Volumes/SSD/Temp/NEAT/t046/consegna/`. Nomi, misure e formato sono quelli di oggi: **si copia sopra, il codice non cambia.**
+
+| Da `consegna/` | Va in | Note |
+|---|---|---|
+| `Strada/` (141 file, con `mondo.json`) | `App/Strada/` | stessi 141 nomi: nessuno in più, nessuno da togliere |
+| `Slo/slo.riv` | `App/Slo/slo.riv` | stessa tavola, macchina, modello e ingressi |
+| `Intro/slo-entrata.riv` | `App/Intro/slo-entrata.riv` | idem; `volto.json` resta quello di oggi |
+| `Mondo/slo/` (18 pose) | `Shared/Mondo/slo/` | servono già ora: sono l'immagine che si vede prima che Slo si animi. Senza, la sciarpa comparirebbe di colpo |
+
+**`scripts/strada.py`: tre valori da cambiare**, altrimenti alla prossima volta riscrive un `mondo.json` sbagliato (quello consegnato è già giusto).
+I piani interi da cui ripartire sono in `consegna/piani/`.
+
+| Valore | Oggi | Nuovo | Perché |
+|---|---|---|---|
+| `train` | `from 250, to 688` | `from 150, to 700` | esce da dietro la casa gialla, sparisce dietro il palazzo color cotto |
+| `water` | `q(925, 505, 290, 77)` | `q(1058, 505, 290, 77)` | il torrente ora passa sotto il ponte |
+| `lamps` | `[1292, 508], [1717, 492]` | `[1582.7, 535.3]` | trema solo la lanterna sotto l'arco dell'orologio; i lampioni hanno la luce ferma, già dipinta |
+
+**Da cancellare per il pezzo A: niente.** L'elenco dei file giapponesi da togliere arriva col pezzo B; della strada non ne resta nessuno, sono tutti sovrascritti.
+Fino al pezzo B restano col paesaggio vecchio: Storico, Impostazioni, widget.
+
+**Da provare nell'app:** il treno (il suo viaggio è più lungo di 112 punti nello stesso tempo), l'acqua sotto il ponte senza riquadro visibile, il passaggio
+dall'immagine ferma a Slo animata (sciarpa nella stessa posa), il passaggio dal primo piano dell'avvio a Slo piccola.
+
+## Peso
+| | Oggi | Nuovo |
+|---|---|---|
+| Strada | 5.956.393 | 5.169.269 |
+| `slo.riv` | 262.878 | 319.508 |
+| `slo-entrata.riv` | 544.583 | 594.596 |
+| Pose (18) | 351.540 | 373.882 |
+| **In tutto** | **7.115.394** | **6.457.255 byte: 658 KB in meno** |
+
+## La strada, dalla casa al traguardo
+Il tratto del video approvato è rimasto com'era. Dopo i palazzi: palazzo rosa con la libreria → **ponte di pietra** sul torrente → **piazzetta con l'orologio**
+(portici, torre, caffè, fontana) → **parco** (albero grande, ringhiera, panchine) → palazzo crema. Le tappe cadono così: metà al ponte, tre quarti alla piazza, arrivo
+al parco. Le lancette sono dipinte: segnano sempre le dieci e dieci.
+
+La sera e la notte sono state guardate su tutta la strada. Corrette le finestre della sera (tendevano al verde oliva) e il muro sotto l'arco di notte (era spento).
+
+## La sciarpa nei file Rive
+- **Gruppo suo, due posti:** `sciarpa_capo` fra corpo e braccio davanti, `sciarpa_fascia` fra braccio e testa. Stanno col busto.
+- **Il capo si muove in tutti gli stati**, non solo in quelli del video: fermo, passo, corsa, festa, sonno, saluto, tocco e primo piano dell'avvio. È un'immagine dritta
+  legata a sei ossa; gli angoli sono canali dello stato, quindi si mescolano con le dissolvenze che ci sono già.
+- **Sonno:** pende più dritto e segue il respiro. **Saluto e tocco:** Slo si inclina, il capo resta a piombo e arriva in ritardo. **Primo piano:** oscilla a ogni passo
+  all'indietro e finisce nella posa ferma.
+- **Mento:** oggi il contorno della testa in basso manca, perché continua nel collo; con la sciarpa si vedeva, e in primo piano restavano due punte. Ora è una curva sola.
+- **Sostituibile:** `python slo_rive.py slo <cartella> senza` rifà `slo.riv` di oggi **identico al byte**. `slo-entrata.riv` esce uguale di contenuto e di peso (cambia solo
+  l'ordine di alcune righe). A fine stagione si rifanno così, senza toccare i pezzi di Slo.
+
+## Da guardare
+In `/Volumes/SSD/Temp/NEAT/t046/`:
+
+| File | Che cos'è |
+|---|---|
+| `T-046-A-strada-giorno.mp4` | tutta la strada di corsa, 24 s, 60 fps, montata dai file consegnati |
+| `T-046-A-slo.mp4` | Slo in tutti gli stati e nelle tre luci, 19 s, dal vero `slo.riv` |
+| `T-046-A-tre-luci.jpg` | ponte, piazza e parco di giorno, sera e notte in un foglio |
+| `T-046-A-{ponte,piazza,parco}-{giorno,sera,notte}.jpg` | gli stessi nove fermi, grandi |
+
+## Canva
+Conto finale: **2 immagini generate su 10** (monti e piazza) e **1 ingrandimento su 8** (monti). L'ingrandimento della piazza è stato rifiutato per crediti finiti: la
+piazza è usata alla sua grandezza, che basta. Ponte e parco sono disegnati da `ponte.py` e `parco.py`. Nessun acquisto né prova gratuita.
+
+## Sorgenti nuovi (`T-046-citta/`)
+`piazza.py`, `ponte.py`, `parco.py` i pezzi · `citta.py` i piani · `consegna_citta.py` i file per l'app · `intera.py` rimonta lo schermo da quei file ·
+`slo_rive.py` i due file Rive · `prova_rive.py` prove, pose e video di Slo.
+
+## Esito di A
+Controllato, sui file consegnati e non sulle prove:
+- **strada:** guardata tutta, nelle tre luci, rimontata dai pezzi per l'app; fotogrammi del video ingranditi su ponte, piazza e parco: nessun pezzo tagliato, nessuna giunta;
+- **fumetto, numero, riga rossa, minuti:** si leggono su ponte e piazza di giorno, sera e notte, con l'interfaccia del video approvato;
+- **piedi:** passo, corsa e velocità della strada sono quelli di oggi, non toccati;
+- **file Rive:** `--verify` e `--once` senza errori né avvisi; guardati fermo, passo, corsa, sonno, saluto, festa, tocco e cenno nelle tre luci, il primo piano di giorno e di
+  notte, e i passaggi da uno stato all'altro fotogramma per fotogramma.
+
+**Non controllato:** niente è stato provato nell'app né sul simulatore. Il video della strada è senza interfaccia. La sera nel primo piano dell'avvio non esiste, come oggi.
+
+---
+
+# Prima consegna
 
 ## Che cosa c'è
 In `/Volumes/SSD/Temp/NEAT/t046/`:
@@ -58,7 +142,7 @@ in basso contano con la posizione. Il treno esce da dietro la casa e sparisce di
 `figura_citta.py` Slo dell'app · `sciarpa.py` · `interfaccia.py` la Home di T-045 in SVG · `video.py` video e fermo.
 
 ## Canva
-**1 immagine generata** (i monti) e **1 ingrandimento** (gli stessi monti), su 10 e 8. Il resto viene dal pezzo già pronto
+(Conto della prima consegna; quello finale è sopra.) **1 immagine generata** (i monti) e **1 ingrandimento** (gli stessi monti), su 10 e 8. Il resto viene dal pezzo già pronto
 (casa gialla, panetteria, lampione, albero) e dai pezzi di oggi. Dopo i monti Canva ha rifiutato le altre generazioni per una pausa
 a tempo; palazzi e botteghe sono composti da `kit.py`, quindi non sono servite. Nessun acquisto né prova gratuita.
 

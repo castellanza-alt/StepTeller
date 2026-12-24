@@ -1,6 +1,6 @@
 # T-046 · La strada in città, con la neve e la sciarpa
 
-**Stato:** prima consegna approvata da William (24/12/2026). Seconda consegna: **pezzo A pronto per il Developer**; pezzo B in lavorazione.
+**Stato:** prima consegna approvata da William (24/12/2026). Seconda consegna: **pezzi A e B pronti per il Developer.** Le schermate del pezzo B William non le ha ancora viste.
 
 # Seconda consegna · A: strada intera, sciarpa, specifica
 
@@ -26,8 +26,8 @@ I piani interi da cui ripartire sono in `consegna/piani/`.
 **Corretto il 24/12 dopo la consegna:** i 18 pezzi di `citta` erano alti un pixel più del dichiarato, perché l'ultima riga del piano (1810) non è multiplo di 3. In `PIANI` il quarto valore da
 cambiare è `("citta", .45, 1810)` → `("citta", .45, 1809)`. Rifatti solo quei 18; `mondo.json` è rimasto uguale. Ora tutti i 99 pezzi misurano `h × 3`: chi ha copiato la cartella prima li ricopi.
 
-**Da cancellare per il pezzo A: niente.** L'elenco dei file giapponesi da togliere arriva col pezzo B; della strada non ne resta nessuno, sono tutti sovrascritti.
-Fino al pezzo B restano col paesaggio vecchio: Storico, Impostazioni, widget.
+**Da cancellare per il pezzo A: niente.** L'elenco è nel pezzo B; della strada non ne resta nessuno, sono tutti sovrascritti.
+Storico, Impostazioni e widget li copre il pezzo B, più sotto.
 
 **Da provare nell'app:** il treno (il suo viaggio è più lungo di 112 punti nello stesso tempo), l'acqua sotto il ponte senza riquadro visibile, il passaggio
 dall'immagine ferma a Slo animata (sciarpa nella stessa posa), il passaggio dal primo piano dell'avvio a Slo piccola.
@@ -87,6 +87,62 @@ Controllato, sui file consegnati e non sulle prove:
 **Non controllato:** niente è stato provato nell'app né sul simulatore. Il video della strada è senza interfaccia. La sera nel primo piano dell'avvio non esiste, come oggi.
 
 ---
+
+# Seconda consegna · B: le altre schermate e i widget
+
+## Per il Developer
+Come per A: **si copia sopra, il codice non cambia.** Stessi nomi, stesse misure in pixel, controllati uno per uno contro `task/T-048-rifinitura`.
+
+| Da `consegna/` | Va in | Note |
+|---|---|---|
+| `Pagine/` (6 file) | `App/Pagine/` | testate di Storico e Impostazioni, 1320 × 798 e 1320 × 426 |
+| `Sfondi/` (30 file) | `LiveActivity/Sfondi/` | fondali dei widget, 510 × 510 e 1092 × 510 |
+| `Mondo/slo/` (18 pose) | `Shared/Mondo/slo/` | **le stesse già consegnate con A**: ai widget servono `saluta` ed `esulta` |
+
+**Primo avvio, festa e carta del Jolly non hanno file propri:** girano sulla strada viva, quindi prendono città, neve e sciarpa dal pezzo A. La carta e la bandiera grande le disegna il codice e restano.
+
+## File giapponesi da togliere
+**Nessuno da cancellare: sono 197 file, tutti sovrascritti con lo stesso nome.** Confrontati gli elenchi di cartella: nessun nome in più e nessuno in meno.
+
+| Cartella | File col paesaggio vecchio o senza sciarpa | Li copre |
+|---|---|---|
+| `App/Strada/` | 140 immagini e `mondo.json` | A |
+| `App/Slo/slo.riv`, `App/Intro/slo-entrata.riv` | 2 (Slo senza sciarpa) | A |
+| `Shared/Mondo/slo/` | 18 (Slo senza sciarpa) | A |
+| `App/Pagine/` | 6 | B |
+| `LiveActivity/Sfondi/` | 30 | B |
+
+- `petalo_*` e `lucciola` nell'app non ci sono già più.
+- Nel codice non è rimasto nessun disegno giapponese: pagoda, torii e vagone della strada piccola erano già usciti con T-045.
+- Restano com'erano, perché non mostrano il paesaggio: `testina.png`, `icona.webp`, `volto.json`, l'icona dell'app.
+- Fuori dall'app: gli screenshot dello store sono ancora quelli della 1.3, senza paesaggio. Andranno rifatti per la 2.0, ma non è questo compito.
+
+## Peso
+| | Oggi | Nuovo |
+|---|---|---|
+| Pagine | 364.302 | 403.102 |
+| Sfondi dei widget | 2.277.574 | 1.900.890 |
+| Pezzo A (con le pose) | 7.115.394 | 6.457.243 |
+| **In tutto** | **9.757.270** | **8.761.235 byte: 996 KB in meno** |
+
+## Che cosa si vede
+- **Storico:** la torre dell'orologio col tetto innevato a sinistra, l'angolo che titolo e fumetto lasciano libero; dietro la montagna e le case sulla collina.
+- **Impostazioni:** i tetti con la neve; a destra del titolo spunta la torretta sulla collina (in cima ha una punta con la sfera, non una croce).
+- **Widget:** un luogo per tratto, sempre lo stesso nelle tre luci: `0` casa gialla, `25` botteghe, `50` libreria e ponte, `75` piazzetta, `100` parco. Nel piccolo a tre quarti si vede l'orologio intero.
+- **Niente fiocchi fermi** nelle testate e nei fondali: da fermi sembrerebbero macchie. L'inverno lo dicono neve posata e sciarpa. A schermo intero cadono quelli dell'app, dietro Slo.
+
+## Da guardare
+In `/Volumes/SSD/Temp/NEAT/t046/`: `T-046-B-storico-impostazioni.jpg`, `T-046-B-festa-jolly.jpg`, `T-046-B-primo-avvio.jpg`, `T-046-B-widget.jpg` (i 30 fondali coi numeri). I singoli fermi sono in `B/`.
+Sono montati coi disegni dell'interfaccia di M4 e con le frasi principali di oggi; qualche testo minore può differire dall'app. Vale il paesaggio, non il testo.
+
+## Esito di B
+Controllato: tutti e 30 i fondali dentro il loro widget, nelle tre luci; Storico, Impostazioni e festa nelle tre luci; Storico, festa e «Tu cammini» anche su SE, Storico anche su Pro Max; sei schermate su otto
+del primo avvio; i due Jolly. Numeri, fumetti, titoli e nastri si leggono; nessun pezzo tagliato.
+
+**Non controllato:** niente nell'app né sul simulatore. **Da provare lì:** i widget veri nelle tre luci e alle misure degli altri telefoni; il fumetto dello Storico quando è lungo, che può coprire la torre; la versione
+semplice dei widget (colorati, trasparenti, StandBy). Slo grigia o tinta con la sciarpa l'ho provata sulle pose consegnate, su fondo chiaro, medio, scuro e nero: le righe si leggono; come la tinge iOS va visto dal vero.
+
+Canva: nessuna immagine in più. Sorgente: `schermate.py` (`testate`, `widget`, `fermi`), che rimonta i fermi di `T-041-mondo/m4_*.py` sui piani di A.
 
 # Prima consegna
 

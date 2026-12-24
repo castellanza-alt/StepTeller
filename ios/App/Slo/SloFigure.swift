@@ -37,9 +37,9 @@ final class SloFigure: UIView {
     var asleep = false { didSet { if asleep != oldValue { apply() } } }
     var talking = false { didSet { if talking != oldValue { apply() } } }
     /// Off screen or in the background: nothing moves.
-    var paused = true { didSet { stage?.isPaused = paused; swapIfReady() } }
-    /// Something else is moving in front of her: her engine's start would stop it for some frames, so it waits.
-    var waits = false
+    var paused = true { didSet { rest(); swapIfReady() } }
+    /// Not seen yet, behind the opening face: once ready she keeps still, since two of her moving together make the other one jerk.
+    var waits = false { didSet { if waits != oldValue { rest() } } }
     /// Reduce Motion: she only breathes.
     var calm = false
 
@@ -58,7 +58,6 @@ final class SloFigure: UIView {
 
     private func load() async {
         await FirstFrame.drawn()            // the engine's start keeps the main thread busy: the picture is on screen first
-        while waits { try? await Task.sleep(for: .milliseconds(30)) }
         // the road does not wait for ever, whatever the engine does: she goes on as a picture
         Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
         defer { if stage == nil { loaded() } }
@@ -111,9 +110,12 @@ final class SloFigure: UIView {
             stage.alpha = 1                    // together: one frame with both would show double outlines
             self.still.isHidden = true
             self.shown = true
+            self.rest()
             self.loaded()
         }
     }
+
+    private func rest() { stage?.isPaused = paused || (waits && shown) }
 
     private func loaded() {
         guard isLoading else { return }

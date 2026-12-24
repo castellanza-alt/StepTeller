@@ -87,7 +87,7 @@ struct HomeView: View {
         GeometryReader { geo in
             let l = layout(geo), u = l.u
             ZStack(alignment: .topLeading) {
-                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, behind: face?.isGone == false, remote: remote,
+                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, behind: face?.hidesSlo == true, remote: remote,
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)

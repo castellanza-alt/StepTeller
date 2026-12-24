@@ -29,6 +29,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-080 Una build coi widget corretti (24/12/2026, William).** «1. Si 2. Se non serve ok», alla domanda se mandare su TestFlight una build nuova con i widget corretti. Vale come sì per **una** build con T-063 (3a1bd62), a CI verde: usato, 1.267.1. Non vale per lo store
+  né per l'unione in `main`. Il secondo sì era per cancellare la cartella di lavoro `t060/build`: fatto. → T-063
 - **D-079 Immagini dello store e due testi del widget approvati (24/12/2026, William).** «1. Vanno bene. 2. Vanno bene.» (1) Le sei immagini definitive in italiano (T-060, ad79120), titoli compresi: si traducono e si fanno le altre nove lingue. (2) Descrizione del widget nella
   galleria: «I passi di oggi e quanto sei avanti o indietro rispetto al solito. Sul blocco schermo, minuti e serie.»; pagina della privacy, dati passati al widget: «serie, Jolly, l'ultimo conteggio dei passi di oggi e di quanto sei avanti o indietro rispetto al solito». Non è un sì
   a unire in `main`, a mandare altre build o allo store. **Scelte del Director:** nella sesta resta «Niente account», già approvata; il numero del widget piccolo si stacca dal bordo in alto e poi si rifà lo scatto della terza. → T-060, T-062, T-063

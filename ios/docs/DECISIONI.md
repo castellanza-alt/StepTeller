@@ -29,6 +29,9 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-078 Faccione a ogni avvio, prima immagine A, una build (24/12/2026, William).** «1 a. 2. Si manda.», dopo il video e la bozza delle immagini. (1) Prima immagine dello store: **A**, solo la faccia grande di Slo. Sui titoli
+  nuovi, chiesti nella stessa domanda, non ha obiettato: si usano, e li rivede nelle sei immagini definitive in italiano **prima** di tradurli. (2) Il faccione corto a ogni avvio da zero, **anche in TestFlight**: l'app di prova si comporta come quella
+  dello store, apertura intera solo la prima volta (cambia D-076). Vale come sì per **una** build con T-059, a collaudo finito, senza difetti gravi e a CI verde. Non vale per lo store né per l'unione in `main`. → T-059 C, T-060, T-061
 - **D-077 Sì alla build coi ritocchi (24/12/2026, William).** «Sì, mandala», alla domanda se mandarla subito su TestFlight a collaudo finito e senza difetti gravi. Vale per **una** build con T-054 e T-057, a CI verde.
   Non vale per lo store né per l'unione in `main`. → T-057
 - **D-076 Ritocchi dopo la 1.264.1 (24/12/2026, William).** «va molto bene, onestamente». Cambia: serie senza bandiera, con un'icona che si capisca; via la fascetta sotto la serie; Jolly più piccoli e più grafici;

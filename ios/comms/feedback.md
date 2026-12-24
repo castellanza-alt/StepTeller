@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **24/12/2026**, video del faccione corto e bozza delle immagini dello store: «1 a. 2. Si manda.» → D-078, T-059 C, T-060, T-061
 - **24/12/2026**, **build 1.265.1** (presunta: la prima dopo i ritocchi): «Molto molto bella. Il faccione di Slo è proprio bello, forse lo metterei sempre come splash iniziale.» → T-059 (prima un video, poi decide); immagini dello store → T-060
 - **24/12/2026**, **build 1.264.1 sul suo iPhone** (2.0 completa, TestFlight), schermata della Home alle 9:56: «sto guardando l'app e va molto bene, onestamente»; «Tutto il resto è molto bello». Da cambiare: apertura con
   Slo da vedere a ogni avvio «finché in test flight»; serie: «toglierei la bandiera rossa che non si capisce e metterei o la parola streak oppure meglio ancora un'icona»; «ancora all'inizio» «va tolto e non serve a

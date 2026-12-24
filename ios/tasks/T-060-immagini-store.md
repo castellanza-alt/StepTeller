@@ -17,6 +17,10 @@ Director, 24/12/2026. **Designer.** Ramo `design/T-060-store`. William: «Dopo l
 3. Numeri uguali da un'immagine all'altra e dentro la stessa schermata (serie, Jolly, passi della settimana).
 4. Nella B, a 6.240 passi non si dice più «Siamo a metà!» (T-059): la frase è quella che l'app dice davvero.
 
+5. **William ha scelto la A (D-078)** per la prima immagine. La B non serve più. I titoli nuovi si usano come nella bozza.
+6. **Solo italiano, per ora:** le sei definitive in 1320 × 2868, da far vedere a William; le altre lingue dopo il suo sì. Intanto controlla che i caratteri per giapponese, coreano e cinese abbiano tutti i segni.
+7. Le schermate si rifanno dal simulatore col codice finale di `task/T-059-faccione`, **dopo** il collaudo T-061: prima il simulatore serve a Developer e QA.
+
 ## Regole
 Il simulatore ora lo usa il Developer (T-059): comincia da titoli e impaginazione con le schermate già fatte in `/Volumes/SSD/Temp/NEAT/t057/`; quelle definitive quando lui ha spento il suo. Nessuna spesa: niente generatori d'immagini a pagamento. Niente su App Store Connect, nessun commit `[store…]`. File pesanti solo in `t060/`.
 

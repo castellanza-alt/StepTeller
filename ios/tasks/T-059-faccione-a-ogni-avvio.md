@@ -20,6 +20,14 @@ Come farlo lo scegli tu: tratto di `slo-entrata.riv` o immagine animata dall'app
 1. **«Siamo a metà!»** solo a chi è davvero lì: dal 50% al 55% dell'obiettivo; più avanti si passa alla frase che verrebbe dopo. Controlla che le altre tappe abbiano lo stesso limite. Test.
 2. **Descrizione dei widget nella galleria:** non cambiarla ancora. Il testo nuovo lo approva William, poi lo traduce il Traduttore. Proposta: «I passi di oggi e quanto sei avanti o indietro rispetto al solito. Sul blocco schermo, minuti e serie.»
 
+## C. Dopo il sì di William (D-078)
+Sullo stesso ramo, sopra c9679bf. Deve restare un cambio piccolo: dopo viene solo un collaudo breve.
+1. **In TestFlight come nello store:** apertura intera la prima volta, poi il faccione corto. La regola speciale di TestFlight non serve più a nessuno: toglila (`isTestFlight`, `comesAgain`, `seeingAgain` e quello che vive solo per loro), se il risultato è
+   un taglio pulito. Se toglierla obbliga a riscrivere l'avvio, spegnila soltanto e scrivi perché. L'argomento di prova per vedere l'avvio vero coi passi finti deve restare, anche con un altro nome: scrivilo nell'Esito.
+2. **Primo avvio dopo l'installazione o l'aggiornamento:** nelle tue prove l'animazione non era pronta e la faccia non si vedeva. È proprio l'avvio che William guarda. Solo lì, l'attesa può arrivare a **1 secondo** in più; negli altri resta 0,35. Se nemmeno così
+   è pronta, Home subito. Misura e scrivi i tempi.
+3. Test, Debug e Release, revisione indipendente del solo cambio, CHANGELOG aggiornato, push. Poi scrivi al Director il commit.
+
 ## Regole
 Stesse di T-057: test, Debug e Release, revisione indipendente, riga nel CHANGELOG, PR in bozza sopra la #88. Un simulatore alla volta: **il simulatore ora è tuo**, spegnilo appena hai finito, poi lo usa il Designer. Niente unito, nessuna build.
 

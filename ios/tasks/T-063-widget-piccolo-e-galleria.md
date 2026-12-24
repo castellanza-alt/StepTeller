@@ -27,13 +27,13 @@ Regole di sempre: test, Debug e Release, revisione indipendente del solo cambio,
 | Griglia di prova, SE (148) e Pro Max (170) | gli stessi numeri, italiano e francese, prima di quei ritocchi |
 | Griglia di prova, sfondo nero di StandBy | gli stessi numeri, italiano e francese |
 
-222 test, Debug e Release, revisione indipendente. **Non provato:** widget veri su SE e Pro Max (solo la griglia), StandBy e iPhone veri.
+222 test, Debug e Release, revisione indipendente. Widget veri sull'SE con 6.240 passi e il confronto, piccolo e medio (24/12): numero, riga e Slo interi, niente coperto. **Non provato:** widget veri sul Pro Max (solo griglia e anteprima della galleria), StandBy e iPhone veri.
 
 **Per il Designer:** `design/T-056-ritocchi` riporta ancora le misure vecchie del piccolo (47, 69 e Slo w − 52 / 213 / 0,76). Ora: numero 14 + 0,927 × grandezza, riga 22 sotto, Slo w − 47 / 208 / 0,68.
 
-**Punto 2, Developer, 24/12/2026: testi nell'app, da guardare nella galleria vera.**
+**Punto 2, Developer, 24/12/2026: testi nell'app e guardati nella galleria vera.**
 
 - Preso il foglio del Traduttore (`lang/T-062-testi`, f629b2c), solo quel file: rispetto al nostro cambia una riga. Cataloghi rigenerati con `cataloghi.py`: cambia solo `w.gallery.desc`, dieci lingue, italiano approvato compreso.
-- **Limite nel commento:** da 70 a 130 caratteri. È quello scritto dal Traduttore, non ancora misurato: la più lunga è lo spagnolo, 119; poi tedesco 118, francese 105, italiano 102.
+- **Limite nel commento:** da 70 a 170 caratteri, misurato: un testo di prova di 170 sta in 4 righe sull'SE, si legge intero e l'anteprima non rimpicciolisce. Vale per le lettere latine; in giapponese, cinese e coreano ce ne stanno circa la metà (stima). La più lunga oggi è lo spagnolo, 119.
 - 222 test, Debug e Release; nell'estensione compilata il testo nuovo c'è (controllati italiano, tedesco, giapponese).
-- **Manca:** guardare nella galleria se si legge tutta, su iPhone e SE, almeno in italiano, spagnolo, tedesco e francese, e correggere il limite con quello misurato. Si fa quando il Designer ha spento il simulatore.
+- **Galleria vera:** si legge tutta e non copre né l'anteprima né il pulsante, su SE e Pro Max. SE: italiano, spagnolo, tedesco e francese 3 righe, giapponese 2. Pro Max: spagnolo e tedesco 3, italiano, francese e giapponese 2. iOS non la taglia. Le altre lingue sono più corte e non le ho guardate; tranne l'italiano sull'SE, le ho viste con una build di prova con i testi del catalogo e il telefono in italiano.

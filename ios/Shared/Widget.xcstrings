@@ -3150,7 +3150,7 @@
       }
     },
     "w.gallery.desc" : {
-      "comment" : "Widget. Descrizione nella galleria dei widget di iOS (D-079). Il confronto usa le parole di w.usual.*; sul blocco schermo ci sono i minuti all'obiettivo e la serie. Limite: ≤ 130.",
+      "comment" : "Widget. Descrizione nella galleria dei widget di iOS (D-079). Il confronto usa le parole di w.usual.*; sul blocco schermo ci sono i minuti all'obiettivo e la serie. Limite: ≤ 170 (misurato: 4 righe intere sull'SE, lettere latine).",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {

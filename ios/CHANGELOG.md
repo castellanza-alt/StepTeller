@@ -91,9 +91,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   testo ingrandito: nel primo avvio la domanda è sempre intera e il resto scorre a righe intere, con una freccia che dice che c'è altro; in Storico,
   Impostazioni e Home niente puntini né parole spezzate. Storico: senza i dati di Salute Slo dice che non vede i passi, e finché i dati non sono arrivati
   c'è un trattino al posto dello 0.
-- La città d'inverno e la sciarpa, nella Home (T-052, D-070 e D-071): la strada della giornata passa per una città con la neve, dalla casa gialla al
+- La città d'inverno e la sciarpa (T-052, D-070 e D-071): la strada della giornata passa per una città con la neve, dalla casa gialla al
   ponte, alla piazza con l'orologio e al parco del traguardo, di giorno, di sera e di notte; il treno passa dietro i palazzi e l'acqua sotto il ponte. Slo ha la
-  sciarpa, che si muove con lei, anche nel primo piano dell'avvio. Solo file nuovi, 658 KB in meno. `scripts/strada.py` si ferma, senza toccare
+  sciarpa, che si muove con lei, anche nel primo piano dell'avvio. La città è anche in primo avvio, Storico, Impostazioni, feste e widget: del
+  paesaggio giapponese non resta niente. Solo file nuovi, 996 KB in meno. `scripts/strada.py` si ferma, senza toccare
   la cartella, se un pezzo non è alto un numero intero di punti.
 
 ## 1.3 — su TestFlight, build 1.212.1

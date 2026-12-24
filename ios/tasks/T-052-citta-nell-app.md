@@ -29,8 +29,9 @@ PR in bozza sopra quella di T-051, riga nel CHANGELOG, `swift test`. In `/Volume
 di D-066: controllarla. Un simulatore alla volta, spento a fine turno. Nessuna unione, nessuna build.
 
 ## Esito
-**Developer, 24/12/2026. Parte A fatta**, PR in bozza sopra la #83. La parte B segue in un commit a parte. Provato **solo sul Simulatore** (iPhone e SE).
+**Developer, 24/12/2026. Parti A e B fatte**, in due commit; PR #84 in bozza sopra la #83. Niente unito, nessuna build. Provato **solo sul Simulatore** (iPhone e SE).
 
+### A. La Home
 1. **File e script.** Copiati identici alla consegna; i 99 pezzi della strada sono tutti alti `h × 3`. I quattro valori sono in `scripts/strada.py`, che dai piani interi rifà la cartella uguale al byte. Se
    un'altezza è sbagliata si ferma **prima** di svuotare la cartella: provato rimettendo 1810.
 2. **Nell'app.** Il treno esce da dietro la casa gialla e sparisce dietro il palazzo color cotto (guardato di giorno; di notte si intravede appena, coperto dal fumetto; di sera non seguito per intero). Acqua sotto il ponte senza riquadro visibile, seguita
@@ -40,15 +41,24 @@ di D-066: controllarla. Un simulatore alla volta, spento a fine turno. Nessuna u
    da 125–177 a 128–130 MB.
 
 **Difetto del disegno, per il Designer:** la lanterna sotto l'arco dell'orologio, di sera e di notte, ha un quadrato giallo che sporge dietro il cappello (`difetto-lanterna.png`). È nei piani consegnati
-(`case-sera`, `case-notte`): non l'ho ritoccato. Con la correzione bastano i due pezzi `case_sera_6` e `case_notte_6`.
+(`case-sera`, `case-notte`): non l'ho ritoccato. Da rifare: `case_sera_6` e `case_notte_6` nella strada, e nei widget
+`medio-75` e `piccolo-75`, sera e notte (nel piccolo la copre la testa di Slo). Quando arrivano, si copiano sopra.
 
 **Pause nella camminata, c'erano già.** Registrando lo schermo mentre Slo fa tutta la strada di corsa si vedono due o tre pause di circa 170 millesimi di secondo, in punti simili a ogni giro. Con le immagini e la
 Slo di T-051 sono uguali, quindi non vengono dalla città. Il contatore dell'app non le vede, perché guarda solo il thread principale: lo «zero saltati» qui sopra, e quello dei compiti di prima, vale con questo limite.
 Causa non cercata; va guardato su un iPhone vero. Si vedono anche nel video consegnato.
 
-**Fino alla parte B** i widget mostrano Slo con la sciarpa sui fondi vecchi, perché le pose sono le stesse; anche Storico e Impostazioni hanno ancora i disegni di prima.
+### B. Il resto
+1. **File:** 6 in `App/Pagine/` e 30 in `LiveActivity/Sfondi/`, uguali alla consegna; nessuno da cancellare. In tutto l'app pesa 996 KB in meno.
+2. **Schermate** guardate su iPhone e SE nelle tre luci: Storico, Impostazioni, festa, Jolly guadagnato, Jolly usato. Primo avvio: tutte e otto le schermate su iPhone, cinque su SE.
+   Un fumetto lungo dello Storico, tre righe (giorno salvato dal Jolly, in tedesco), copre la torre e si legge intero.
+3. **Widget piccolo e medio.** Nella schermata di anteprima dell'app: cinque tratti nelle tre luci. **Widget veri** sulla Home del telefono: di giorno a 0, 50 e 100, di notte a 25 e 75; trasparente e con tonalità grigia, la
+   sciarpa si legge. La sera vera no (dipende dall'ora del Mac); non provati una tinta colorata e StandBy.
+4. **Resti del vecchio paesaggio:** nessuno, nei file e a schermo. Nel codice restano petali e lucciole: sono il motore delle stagioni di T-047, spento con la neve.
+   Senza sciarpa ci sono solo l'icona, il volto nelle notifiche e la testina rotonda sulla strada piccola.
 
-**Prove:** 211 test, Debug e Release compilano, icona di D-066 invariata. Revisione indipendente: niente di bloccante; corretti il controllo dello script e due commenti sul treno.
+**Prove:** 211 test, Debug e Release compilano, icona di D-066 invariata. Due revisioni indipendenti, una per parte: niente di bloccante; corretti il controllo dello script e due commenti sul treno.
 **Non provati:** un iPhone vero, l'iPhone grande.
 
-**In `/Volumes/SSD/Temp/NEAT/t052/`:** `home-cammina-60fps.mp4`, `iphone-casa-ponte-piazza-parco.png`, `iphone-tre-luci.png`, `se-tre-luci.png`, `difetto-lanterna.png`.
+**In `/Volumes/SSD/Temp/NEAT/t052/`:** `home-cammina-60fps.mp4`; Home: `iphone-casa-ponte-piazza-parco.png`, `iphone-tre-luci.png`, `se-tre-luci.png`; resto: `iphone-pagine-feste.png`, `iphone-primo-avvio.png`,
+`se-altre-schermate.png`, `iphone-widget-anteprima.png`, `iphone-widget-veri.png`; `difetto-lanterna.png`.

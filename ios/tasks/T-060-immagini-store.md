@@ -24,6 +24,9 @@ Director, 24/12/2026. **Designer.** Ramo `design/T-060-store`. William: «Dopo l
 8. **Dopo la parte senza simulatore (bcf70c4), scelte del Director:** festa alle **19:41** (alle 20:41 è notte e Slo dorme), Home della sera e Salute alle 20:41; nell'immagine 3 widget veri messi sulla Home, con un confronto **in positivo** che l'app
    dà davvero con quei passi finti; settimana del grafico piena almeno fino a giovedì. Codice delle schermate: 61856bb o quello che esce da T-061.
 
+9. **Sì di William alle sei in italiano, titoli compresi (D-079).** Restano le dieci lingue, tutte nello stesso giorno e con lo stesso codice (l'italiano si rifà con loro): titoli da `localizzazione/T-062-titoli.json` (ramo `lang/T-062-testi`), schermate dal commit di T-063, dove il numero del
+   widget piccolo non tocca più il bordo. «Niente account» resta. Consegna: `definitive/<lingua>/1.png`…`6.png`, coi nomi di cartella di `store/screenshots/`, più un foglio per lingua. Parti quando il Director scrive i due commit.
+
 ## Regole
 Il simulatore ora lo usa il Developer (T-059): comincia da titoli e impaginazione con le schermate già fatte in `/Volumes/SSD/Temp/NEAT/t057/`; quelle definitive quando lui ha spento il suo. Nessuna spesa: niente generatori d'immagini a pagamento. Niente su App Store Connect, nessun commit `[store…]`. File pesanti solo in `t060/`.
 

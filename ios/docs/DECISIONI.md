@@ -29,6 +29,9 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-079 Immagini dello store e due testi del widget approvati (24/12/2026, William).** «1. Vanno bene. 2. Vanno bene.» (1) Le sei immagini definitive in italiano (T-060, ad79120), titoli compresi: si traducono e si fanno le altre nove lingue. (2) Descrizione del widget nella
+  galleria: «I passi di oggi e quanto sei avanti o indietro rispetto al solito. Sul blocco schermo, minuti e serie.»; pagina della privacy, dati passati al widget: «serie, Jolly, l'ultimo conteggio dei passi di oggi e di quanto sei avanti o indietro rispetto al solito». Non è un sì
+  a unire in `main`, a mandare altre build o allo store. **Scelte del Director:** nella sesta resta «Niente account», già approvata; il numero del widget piccolo si stacca dal bordo in alto e poi si rifà lo scatto della terza. → T-060, T-062, T-063
 - **D-078 Faccione a ogni avvio, prima immagine A, una build (24/12/2026, William).** «1 a. 2. Si manda.», dopo il video e la bozza delle immagini. (1) Prima immagine dello store: **A**, solo la faccia grande di Slo. Sui titoli
   nuovi, chiesti nella stessa domanda, non ha obiettato: si usano, e li rivede nelle sei immagini definitive in italiano **prima** di tradurli. (2) Il faccione corto a ogni avvio da zero, **anche in TestFlight**: l'app di prova si comporta come quella
   dello store, apertura intera solo la prima volta (cambia D-076). Vale come sì per **una** build con T-059, a collaudo finito, senza difetti gravi e a CI verde. Non vale per lo store né per l'unione in `main`. → T-059 C, T-060, T-061

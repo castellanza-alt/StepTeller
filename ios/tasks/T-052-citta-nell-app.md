@@ -6,7 +6,8 @@ Director, 24/12/2026. **Developer**, subito dopo T-051; poi QA. Ramo `task/T-052
 
 ## A. La Home (disegni pronti)
 Specifica: `ios/docs/design/T-046-citta.md` su `design/T-046-citta` (46e646a), prima sezione. File in `/Volumes/SSD/Temp/NEAT/t046/consegna/`. Il Director ha guardato le tre luci, il video e Slo in tutti gli stati, e ha
-controllato nomi e altezze dei pezzi con `mondo.json`: tornano.
+confrontato i pezzi con `mondo.json`: nomi giusti, ma i 18 pezzi di `citta` sono alti **un pixel più del dichiarato** (988 contro 329 × 3), perché la fine del piano non è un multiplo di 3. Li rifà il Designer: prima di
+copiare, controllare che ogni altezza sia `h × 3`, e in `scripts/strada.py` far fallire il taglio se non torna.
 1. Copiare `Strada/`, `Slo/slo.riv`, `Intro/slo-entrata.riv` e `Mondo/slo/` sopra quelli di oggi. In `scripts/strada.py` i tre valori della specifica (`train`, `water`, `lamps`).
 2. Provare sul simulatore, nelle tre luci: il treno esce da dietro la casa gialla e sparisce dietro il palazzo color cotto; l'acqua sotto il ponte senza riquadro visibile; la lanterna sotto l'arco; il passaggio
    dall'immagine ferma a Slo animata, senza salti della sciarpa; il primo piano dell'avvio che diventa Slo piccola.

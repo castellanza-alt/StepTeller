@@ -34,6 +34,8 @@ struct RootView: View {
     @State private var meetingAgain = false
     /// In TestFlight, at every launch from nothing: the opening once more, for who has nothing left to see (D-076). It changes nothing.
     @State private var seeingAgain = false
+    /// This launch has decided already: a window that iOS makes again is not a new launch.
+    private static var opened = false
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
@@ -68,7 +70,7 @@ struct RootView: View {
         _page = State(initialValue: first)
         _replaying = State(initialValue: path != nil)
         let meets = !skip && path == nil && Onboarding.meetsAgain(), saved = UserDefaults.standard
-        let again = !skip && path == nil && Opening.comesAgain(testFlight: Onboarding.isTestFlight, introDone: saved.bool(forKey: Onboarding.doneKey),
+        let again = !skip && path == nil && !Self.opened && Opening.comesAgain(testFlight: Onboarding.isTestFlight, introDone: saved.bool(forKey: Onboarding.doneKey),
                                                                sloMet: saved.bool(forKey: Onboarding.sloKey), meetsAgain: meets)
         _meetingAgain = State(initialValue: meets)
         _seeingAgain = State(initialValue: again)
@@ -147,7 +149,13 @@ struct RootView: View {
             try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled { await store.retireOldVoice() }
         }
-        .onAppear { callParty() }
+        .onAppear {
+            Self.opened = true
+            store.holdsCards = seeingAgain
+            // the notification that launched the app may have been told before this view was there
+            if store.homeRequests > 0 { openHome() }
+            callParty()
+        }
         .onChange(of: store.popups.first) { _, _ in callParty() }
         .onChange(of: store.walkedSteps) { _, _ in callParty() }
         .onChange(of: show.now) { _, _ in markSeen() }
@@ -201,8 +209,19 @@ struct RootView: View {
 
     /// From a widget or a notification one wants the Home: Slo's opening seen again gives way.
     private func openHome() {
-        if seeingAgain { seeingAgain = false; callParty() }
+        if seeingAgain, !leavingIntro {
+            endSeeingAgain()
+            IntroScene.drop()
+            callParty()
+        }
         show(nil)
+    }
+
+    /// What was held is told by the check that `task(id: showsIntro)` makes now; the goal waits for it, to come after the Jolly cards.
+    private func endSeeingAgain() {
+        store.holdsCards = false
+        activeSince = Date()
+        seeingAgain = false
     }
 
     private func replay() {
@@ -212,10 +231,8 @@ struct RootView: View {
 
     /// Slo has run off the road of the introduction: the next panel is the Home, with her in her place.
     private func introDone() {
-        guard !leavingIntro else { return }
+        guard showsIntro, !leavingIntro else { return }
         leavingIntro = true
-        // before Health is reread for the Home: with a quick answer, afterwards that reading would seem an old one
-        activeSince = Date()
         let cut = PanelCut()
         var now = Transaction()
         now.disablesAnimations = true
@@ -224,7 +241,8 @@ struct RootView: View {
             sloMet = true
             replaying = false
             meetingAgain = false
-            seeingAgain = false
+            // before Health is reread for the Home: with a quick answer, afterwards that reading would seem an old one
+            endSeeingAgain()
         }
         // also when she could not come in: the introduction is not shown again for this
         UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)

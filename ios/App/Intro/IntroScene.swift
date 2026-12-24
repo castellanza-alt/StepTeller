@@ -50,6 +50,11 @@ final class IntroScene {
         prepared = true
         ahead = Task { try await read() }
     }
+    /// Nobody will look at it.
+    static func drop() {
+        ahead?.cancel()
+        ahead = nil
+    }
     /// With an engine of its own, so that letting go of it frees everything.
     private static func read() async throws -> File {
         guard let url = Bundle.main.url(forResource: "slo-entrata", withExtension: "riv") else { throw CocoaError(.fileNoSuchFile) }

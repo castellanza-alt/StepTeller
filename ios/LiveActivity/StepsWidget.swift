@@ -75,10 +75,12 @@ struct StepsTimelineProvider: TimelineProvider {
 
     /// The same steps in the next light, and none after midnight, also if iOS does not call again.
     private func later(_ now: StepsEntry) -> [StepsEntry] {
-        SloLight.turns(SharedStore.theme.theme, after: now.date, calendar: .current).map { date in
-            guard !Calendar.current.isDate(date, inSameDayAs: now.date), now.data.plan != nil else { return StepsEntry(date: date, data: now.data) }
+        var data = now.data
+        data.standing = nil                                          // of that moment only
+        return SloLight.turns(SharedStore.theme.theme, after: now.date, calendar: .current).map { date in
+            guard !Calendar.current.isDate(date, inSameDayAs: now.date), data.plan != nil else { return StepsEntry(date: date, data: data) }
             let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
-            return StepsEntry(date: date, data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))
+            return StepsEntry(date: date, data: WidgetSnapshot(plan: plan, streak: data.streak, jolly: data.jolly, unit: data.unit))
         }
     }
 

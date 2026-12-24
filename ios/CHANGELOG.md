@@ -99,6 +99,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Primo avvio, due minori dal collaudo (T-054): con l'obiettivo di oggi già raggiunto la festa parte da sola appena Slo arriva alla
   bandiera, una volta sola e mai sopra la presentazione; su SE la spiegazione dell'avviso serale si legge intera anche arrivando
   dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
+- Ritocchi, prima parte (T-057, D-076): nell'app installata da TestFlight l'apertura con Slo torna a ogni avvio da zero, senza cambiare
+  niente; nello store resta una volta sola. Non torna aprendo da una notifica o da un widget. La fascetta con i minuti in basso manca
+  quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget (solo il dato, ancora non si vede): sul telefono, fuori dai
+  backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

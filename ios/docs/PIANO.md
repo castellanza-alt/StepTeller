@@ -12,6 +12,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 ## 2. Ultima build
 | Versione | Build | Stato | Provata da William | Note |
 |---|---|---|---|---|
+| 2.0 | 1.264.1 | **partita alle 8:17 del 24/12/2026** (ramo `uscita/2.0-prova`, 8b06e70, codice uguale a 440f7e1: città d'inverno, sciarpa, solito, frasi nuove, dieci lingue; D-075) | da provare | non in `main` |
 | 2.0 | 1.263.1 | su TestFlight, gruppo «Personale», dalle 19:18 del 23/12/2026 (ramo `uscita/2.0-prova`, ef52e55: tutta l'app nello stile di D-065, T-041 M4; ancora «bandierina» e simboli sulla strada) | da provare | non in `main` |
 | 2.0 | 1.262.1 | su TestFlight, gruppo «Personale», dalle 16:00 del 23/12/2026 (ramo `uscita/2.0-prova`, c67d5e8: Home nuova T-042, entrata di Slo T-040, icona T-043) | da provare | non in `main` |
 | 2.0 | 1.261.1 | su TestFlight, gruppo «Personale», dalle 1:42 del 23/12/2026 (ramo `uscita/2.0-prova`, codice 45063ef; T-039). Prima di lei 1.258.1 e 1.260.1, superate | **vista, 23/12** («molto bene, facciamo solo qualche cambiamento» → T-040) | non in `main` |
@@ -114,7 +115,8 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-050 Collaudo di frasi, solito, lingue e strada, prima dei disegni nuovi | QA | `qa/T-050` | **fatto il 24/12 su cae4940, PR #81 in bozza (9de6a1e): nessun bloccante né medio**, quattro minori, solo Simulatore. Aggiornamento da 1.3 e 1.262.1, avviso della sera consegnato, Jolly, backup e primo avvio a posto. I minori sono in T-051; i disegni di T-046 si provano dopo il sì di William |
 | T-051 Difetti minori di T-050, prima dei disegni | Developer, QA | `task/T-051-minori` | **PR #83 in bozza, 7375f52**, 211 test, otto punti su otto, visti solo sul Simulatore; il ritiro della notifica dopo la festa è letto nel codice, non visto. Riprova del QA insieme a T-052 |
 | T-052 La città d'inverno e la sciarpa nell'app | Developer, QA | `task/T-052-citta` | **Fatta, PR #84 in bozza (440f7e1).** Home, altre schermate, widget, luci corrette; 211 test. Le pause viste nei video sono del registratore del Simulatore, non dell'app: la fluidità vera si guarda sull'iPhone di William. Due dettagli minimi del disegno, non urgenti, nell'Esito |
-| T-053 Collaudo breve della città, prima di TestFlight | QA | `qa/T-053` | in corso dal 24/12 su fd6c403 |
+| T-053 Collaudo breve della città, prima di TestFlight | QA | `qa/T-053` | **fatto il 24/12, PR #85 in bozza: nessun bloccante né medio**, solo Simulatore. I quattro minori di T-050 corretti; due minori nuovi nel primo avvio → T-054 |
+| T-054 Due difetti minori del primo avvio | Developer, QA | `task/T-054-primo-avvio` | aperto il 24/12: festa mancata se l'obiettivo è già raggiunto, fumetto dell'avviso tagliato su SE. Prima dello store, non fermano la build di prova |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

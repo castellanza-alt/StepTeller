@@ -22,4 +22,4 @@ Chi ha già cominciato su fd6c403 continua, e alla fine riguarda su 440f7e1 solo
 - Un simulatore alla volta, spento a fine turno. File in `/Volumes/SSD/Temp/NEAT/t053/`. Chiuso questo, si può cancellare `t050/`.
 
 ## Esito
-(QA)
+**24/12/2026, fatto:** nessun bloccante né medio, due minori nuovi passati a T-054. Rapporto in `ios/comms/qa/T-053.md` (PR #85). Provato solo sul Simulatore.

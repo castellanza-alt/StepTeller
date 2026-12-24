@@ -29,4 +29,4 @@ solo quello che cambia: immagini, luci, widget, fluidità. Quindi **qui non si g
 - Se trovi un bloccante, fermati e scrivimi subito: lo passo al Developer mentre continui.
 
 ## Esito
-(QA)
+Fatto il 24/12: `ios/comms/qa/T-050.md` su `qa/T-050`, PR #81. Nessun bloccante né medio, quattro minori passati a T-051. Decisioni del Director in T-051.

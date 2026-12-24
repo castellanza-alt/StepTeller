@@ -20,7 +20,7 @@ Oggi «indietro» vuol dire meno passi di una giornata regolare dalle 7 alle 21,
 ## Che cosa cambia in Slo
 - La regola fissa 7–21 sparisce. Se il solito non si conosce valgono le frasi 3 e 4 di `T-048-testi.md`.
 - Precedenze di prima: nessun dato, obiettivo, notte, quarto appena preso, serie in pericolo, quasi a un quarto, ultimo tratto vengono prima. Poi avanti, in linea, indietro.
-- **In linea** si alterna con le frasi 3 e 4, che restano le più frequenti. **Indietro** alterna la 26 e la 5; mai con la serie in pericolo.
+- **In linea** si alterna con le frasi 3 e 4, che restano le più frequenti. **Indietro** alterna la 26 e la 5; mai con la serie in pericolo, cioè dalle 20 (chiarito in T-051). La 26 solo se non supera i passi che mancano all'obiettivo.
 - Dalle 18 alle 20, se è avanti o indietro, le frasi 24 e 26 si alternano con la 11 e la 12.
 - Frasi 24–26 approvate da William il 23/12.
 

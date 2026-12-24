@@ -6,7 +6,7 @@ import UIKit
 @MainActor
 final class RoadLife {
     struct Box: Decodable { let x, y, w, h: CGFloat }
-    /// The train is seen from the house to the tree the viaduct ends behind.
+    /// The train is seen from the yellow house to the terracotta building the viaduct ends behind.
     struct Train: Decodable { let box: Box; let from, to: CGFloat }
     struct Water: Decodable { let box: Box; let frames: Int; let seconds: Double }
     /// What comes down from the sky in this season (T-047); absent: nothing. The snow is `Snow`; the leaves, or the petals, are the
@@ -124,7 +124,7 @@ final class RoadLife {
         }
     }
 
-    /// It comes out from behind the house, goes behind the tree, and for a while there is no train.
+    /// It comes out from behind the house, goes behind the terracotta building, and for a while there is no train.
     private func depart() {
         get("treno_\(light.rawValue)") { [weak self] image in
             guard let self, self.near.train else { return }

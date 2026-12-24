@@ -14,7 +14,7 @@ LUCI = ("giorno", "sera", "notte")
 P = 3                                        # pixel per punto dei piani interi
 PIEDI, STRADA, SLO, PRIMA, DOPO = 1863, 2107, 112, 100, 60
 # velocita' e ultima riga che serve: cielo e monte sono coperti dalla collina, sotto la strada c'e' il pannello
-PIANI = [("cielo", .10, 1500), ("monte", .20, 1500), ("citta", .45, 1810), ("case", .80, 1940), ("strada", 1.0, 2016)]
+PIANI = [("cielo", .10, 1500), ("monte", .20, 1500), ("citta", .45, 1809), ("case", .80, 1940), ("strada", 1.0, 2016)]
 # che cosa scende: dict(what="snow"), la neve; dict(what="leaves", box=...), foglie o petali da un albero (`petalo-<luce>.png`, e il
 # riquadro della chioma coi punti di `mondo.json`: il ciliegio di T-042 era x=185, y=305, w=190, h=90); None, niente
 CADE = dict(what="snow")
@@ -29,11 +29,8 @@ def salva(im, file):
 
 
 def main(da, a):
-    os.makedirs(a, exist_ok=True)
-    for f in os.listdir(a):
-        os.remove(os.path.join(a, f))
     leggi = lambda n: Image.open(os.path.join(da, n + ".png")).convert("RGBA")
-    piani, peso = [], 0
+    piani, pronti, peso = [], [], 0
     for nome, v, fine in PIANI:
         interi = [leggi("%s-%s" % (nome, l)) for l in LUCI]
         largo = interi[0].width; tagli = []; assert all(i.size == interi[0].size for i in interi), nome
@@ -45,10 +42,19 @@ def main(da, a):
                 tagli.append(dict(y=0, h=0)); continue
             y0 = min(b[1] for b in r) // P * P; y1 = min(fine, -(-max(b[3] for b in r) // P) * P)
             tagli.append(dict(y=y0 // P, h=(y1 - y0) // P))
+            # l'app li stende su un numero intero di punti: un pixel in piu' li schiaccerebbe
+            if (y1 - y0) % P:
+                raise SystemExit("%s %d: alto %d pixel, non un multiplo di %d; correggere l'ultima riga in PIANI" % (nome, n, y1 - y0, P))
             for l, p in zip(LUCI, pezzi):
                 p = p.crop((0, y0, p.width, y1))
-                peso += salva(p.convert("RGB") if p.getchannel("A").getextrema()[0] == 255 else p, os.path.join(a, "%s_%s_%d" % (nome, l, n)))
+                pronti.append((p.convert("RGB") if p.getchannel("A").getextrema()[0] == 255 else p, "%s_%s_%d" % (nome, l, n)))
         piani.append(dict(name=nome, speed=v, width=round(largo / P, 3), tiles=tagli)); print(nome, len(tagli), "pezzi")
+    # solo adesso, coi tagli giusti, si svuota la cartella
+    os.makedirs(a, exist_ok=True)
+    for f in os.listdir(a):
+        os.remove(os.path.join(a, f))
+    for p, nome in pronti:
+        peso += salva(p, os.path.join(a, nome))
     for l in LUCI:
         peso += salva(leggi("treno-" + l), os.path.join(a, "treno_" + l))
         for k in range(12):
@@ -59,8 +65,8 @@ def main(da, a):
         peso += salva(leggi(n), os.path.join(a, n))
     q = lambda x, y, w, h: dict(x=x, y=y + SOPRA, w=w, h=h)
     json.dump(dict(type=TIPO, tile=LATO, road=STRADA, slo=SLO, feet=PIEDI / P, before=PRIMA, after=DOPO, planes=piani, falls=CADE,
-                   moon=q(318 - 90, 126 - 90, 180, 180), train=dict(box=q(0, 293.4, 440, 222), **{"from": 250, "to": 688}),
-                   water=dict(box=q(925, 505, 290, 77), frames=12, seconds=1), lamps=[[1292, 488 + SOPRA], [1717, 472 + SOPRA]]),
+                   moon=q(318 - 90, 126 - 90, 180, 180), train=dict(box=q(0, 293.4, 440, 222), **{"from": 150, "to": 700}),
+                   water=dict(box=q(1058, 505, 290, 77), frames=12, seconds=1), lamps=[[1582.7, 515.3 + SOPRA]]),
               open(os.path.join(a, "mondo.json"), "w"), indent=1)
     print("%.1f MB in %d file" % (peso / 1e6, len(os.listdir(a))))
 

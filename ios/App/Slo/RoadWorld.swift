@@ -72,7 +72,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var z: CGFloat { k * PaintedRoad.zoom }
     private var road: CGFloat { painted?.map.road ?? 2107 }
     var length: CGFloat { road }
-    private var screenX: CGFloat { painted?.map.slo ?? 112 }
+    private var screenX: CGFloat { Self.sloX }
+    /// Where Slo stands on the screen, from the left.
+    static var sloX: CGFloat { PaintedRoad.map?.slo ?? 112 }
     /// The view ends where the world is painted: at home on one side, with Slo beside the flag on the other.
     private var cameras: ClosedRange<CGFloat> { -(painted?.map.before ?? 0)...road + (painted?.map.after ?? 0) }
 
@@ -876,6 +878,8 @@ struct RoadWorldView: UIViewRepresentable {
     let scene: RoadWorld.Scene
     let active: Bool
     var held = false
+    /// The opening face is over it.
+    var behind = false
     let remote: WorldRemote
     let onAway: (Bool) -> Void
     let onTouch: () -> Void
@@ -893,6 +897,7 @@ struct RoadWorldView: UIViewRepresentable {
         world.onWalk = { [remote] share, time in remote.walked(share, time) }
         world.onArrive = { DispatchQueue.main.async { onArrive() } }
         world.held = held
+        world.slo.waits = behind
         world.show(scene)
         world.setActive(active)
     }

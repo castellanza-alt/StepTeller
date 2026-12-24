@@ -54,7 +54,6 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(2_100, at: 10).situation, .near)
         XCTAssertEqual(day(2_600, at: 10).situation, .stopTaken)
         XCTAssertEqual(day(3_500, at: 10).situation, .towards)
-        XCTAssertEqual(day(3_500, at: 10, before: 2_000).situation, .stopTaken)
         // told at one opening only: at the next one she was already past it
         XCTAssertEqual(day(2_600, at: 10, before: 2_000).situation, .stopTaken)
         XCTAssertEqual(day(2_600, at: 10, before: 2_600).situation, .towards)
@@ -82,6 +81,22 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(0, at: 9, goal: 0).situation, .done)
     }
 
+    /// «Siamo a metà!» from 50% to 55% of the goal, whenever the app was last opened; the same for the other two (T-059).
+    func testAStopIsToldOnlyNearIt() {
+        func said(_ steps: Int, goal: Int = 10_000, before: Int? = 0) -> String {
+            plain(SloVoice.lines(day(steps, at: 15, goal: goal, before: before), name: nil, address: .neutral)[0])
+        }
+        let half = "Siamo a metà! L'altra metà è più corta."
+        XCTAssertEqual([4_999, 5_000, 5_500, 5_501, 6_240].map { said($0) == half }, [false, true, true, false, false])
+        XCTAssertEqual(said(5_501), "Ancora 1.999 passi e siamo a tre quarti.")
+        XCTAssertEqual(said(6_240), "Ancora 1.260 passi e siamo a tre quarti.")
+        XCTAssertEqual([4_000, 4_400, 4_401].map { said($0, goal: 8_000) == half }, [true, true, false])
+        XCTAssertEqual([2_499, 2_500, 3_000, 3_001, 3_500].map { said($0) == "Un quarto è fatto! Avanti così." }, [false, true, true, false, false])
+        XCTAssertEqual([7_499, 7_500, 8_000, 8_001, 8_500].map { said($0) == "Tre quarti fatti! Manca l'ultimo tratto." }, [false, true, true, false, false])
+        // a short goal, without knowing the last opening: 150 steps are too many
+        XCTAssertEqual([500, 550, 551, 650].map { said($0, goal: 1_000, before: nil) == half }, [true, true, false, false])
+    }
+
     /// Slo's phrases on the stops only in their stretch of road.
     func testStopWordsFollowTheRoad() {
         XCTAssertEqual(day(4_990, at: 10, before: 0).situation, .near)
@@ -93,7 +108,7 @@ final class SloTests: XCTestCase {
                     for before in [nil, 0, steps] {
                         let d = day(steps, at: hour, goal: goal, before: before), past = road.stops.first { road.isPast($0, steps: steps) }
                         if let stop = d.justTaken { XCTAssertEqual(past, stop, "\(steps)/\(goal)") }
-                        if before == 0, steps > 0, past != nil { XCTAssertNotNil(d.justTaken, "\(steps)/\(goal)") }
+                        if before == 0, steps > 0, let past, road.isAt(past, steps: steps) { XCTAssertNotNil(d.justTaken, "\(steps)/\(goal)") }
                         for line in SloVoice.lines(d, name: nil, address: .neutral).map({ it($0) }) where line.hasPrefix("Quasi a") {
                             let near = road.stops.first { road.isNear($0, steps: steps) }
                             XCTAssertTrue(near.map { line.hasPrefix(nearly[$0.index]) } == true, "\(steps)/\(goal): \(line)")

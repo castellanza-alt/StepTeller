@@ -1,4 +1,3 @@
-import StepTellerCore
 import UIKit
 
 /// State of the introduction (UserDefaults, on this phone only).
@@ -13,29 +12,28 @@ enum Onboarding {
     /// «No, grazie» to the evening reminder: the app does not ask for the notifications by itself.
     static let declinedKey = "stepteller.slo.notificationsDeclined"
 
-    /// Slo has still to come in, and can be seen doing it: not with Reduce Motion, not with VoiceOver.
-    /// `again`: also who has seen her (`Opening`).
-    @MainActor static func entranceDue(again: Bool = false) -> Bool {
-        (again || !UserDefaults.standard.bool(forKey: enteredKey)) && !UIAccessibility.isReduceMotionEnabled && !UIAccessibility.isVoiceOverRunning
-    }
+    /// Slo can be seen in close-up: not with Reduce Motion, not with VoiceOver.
+    @MainActor static var showsCloseUp: Bool { !UIAccessibility.isReduceMotionEnabled && !UIAccessibility.isVoiceOverRunning }
+
+    /// She has still to come in, and can be seen doing it.
+    @MainActor static var entranceDue: Bool { !UserDefaults.standard.bool(forKey: enteredKey) && showsCloseUp }
 
     /// Who finished an introduction from before the entrance (1.261.1) sees the path of who updates once more, only to meet her
     /// (Director, 23/12/2026). If she cannot come in, the matter is closed without showing anything.
     @MainActor static func meetsAgain(_ defaults: UserDefaults = .standard) -> Bool {
         guard defaults.bool(forKey: doneKey), defaults.bool(forKey: sloKey), !defaults.bool(forKey: enteredKey) else { return false }
-        if entranceDue() { return true }
+        if entranceDue { return true }
         defaults.set(true, forKey: enteredKey)
         return false
     }
 
-    /// Installed from TestFlight, known before the first screen (`Opening`). Debug: `-stepteller.debugTestFlight 1` as from TestFlight, `0` as from the store.
-    static let isTestFlight: Bool = {
-        #if DEBUG
-        if UserDefaults.standard.object(forKey: "stepteller.debugTestFlight") != nil { return UserDefaults.standard.bool(forKey: "stepteller.debugTestFlight") }
-        #endif
-        return Opening.isTestFlight(receipt: Bundle.main.appStoreReceiptURL?.lastPathComponent,
-                                    hasProfile: Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") != nil)
-    }()
+    /// The app installed now, as iOS keeps it: another folder at every installation and update, also of the same build.
+    private static let installedKey = "stepteller.installed"
+    private static var installed: String { "\(Bundle.main.object(forInfoDictionaryKey: kCFBundleVersionKey as String) ?? "") \(Bundle.main.bundlePath)" }
+    /// Not opened yet since it was installed or updated.
+    static var isFirstLaunch: Bool { UserDefaults.standard.string(forKey: installedKey) != installed }
+    /// It has been opened, and seen.
+    static func launched() { if isFirstLaunch { UserDefaults.standard.set(installed, forKey: installedKey) } }
 
     /// Keys the app has always saved: if at least one exists, the app was already installed.
     private static let existingUserKeys = [

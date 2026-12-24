@@ -22,23 +22,4 @@ public enum SloLight: String, CaseIterable, Sendable {
     }
 }
 
-extension SloLight {
-    /// Minutes of the day when a theme changes its light by itself.
-    private static func changes(_ theme: SloTheme) -> [Int] {
-        switch theme {
-        case .day, .night: []
-        case .clock: [7 * 60, 18 * 60, 19 * 60]
-        case .system: [6 * 60 + 30, 18 * 60, 20 * 60 + 30]
-        }
-    }
-
-    /// The next moments when the widget changes without new steps: the next light, and midnight if it comes before.
-    /// Hours of the phone, also on the days that have 23 or 25.
-    public static func turns(_ theme: SloTheme, after now: Date, calendar: Calendar) -> [Date] {
-        let midnight = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now.addingTimeInterval(86_400))
-        let next = changes(theme).compactMap { calendar.nextDate(after: now, matching: DateComponents(hour: $0 / 60, minute: $0 % 60, second: 0), matchingPolicy: .nextTime) }.min()
-        return ([midnight] + [next].compactMap { $0 }).sorted()
-    }
-}
-
 public enum SloTheme: Sendable { case system, day, night, clock }

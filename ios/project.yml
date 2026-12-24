@@ -82,23 +82,17 @@ targets:
           - Info.plist
           - StepTellerWidgets.entitlements
           - PrivacyInfo.xcprivacy
-          - Sfondi
-      # Landscapes of the widgets (T-041 M4-6), already small: the extension opens one at a time.
-      - path: LiveActivity/Sfondi
+          - Slo
+      # Slo of the widgets, in two poses (T-057).
+      - path: LiveActivity/Slo
         type: folder
         buildPhase: resources
       - path: App/Fonts/Anton-Regular.ttf
-        buildPhase: resources
-      - path: App/Assets.xcassets/testina.imageset/testina.png
         buildPhase: resources
       - path: LiveActivity/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: Shared
         excludes: [Mondo]
-      # Slo's still poses, copied as a folder.
-      - path: Shared/Mondo
-        type: folder
-        buildPhase: resources
     dependencies:
       - package: StepTellerCore
         product: StepTellerCore

@@ -61,20 +61,23 @@ enum ComicType {
 }
 
 extension CGPath {
-    /// The few commands the drawings use: M L H V Q Z with absolute numbers.
+    /// The few commands the drawings use: M L H V Q C Z with absolute numbers.
     static func drawing(_ text: String) -> CGPath {
         let path = CGMutablePath(), scanner = Scanner(string: text)
         scanner.charactersToBeSkipped = CharacterSet(charactersIn: " ,")
         var command: Character = "M"
         func number() -> CGFloat { CGFloat(scanner.scanDouble() ?? 0) }
         while !scanner.isAtEnd {
-            if let c = scanner.scanCharacters(from: CharacterSet(charactersIn: "MLHVQZ")) { command = c.last! }
+            if let c = scanner.scanCharacters(from: CharacterSet(charactersIn: "MLHVQCZ")) { command = c.last! }
             switch command {
             case "M": path.move(to: CGPoint(x: number(), y: number()))
             case "L": path.addLine(to: CGPoint(x: number(), y: number()))
             case "H": path.addLine(to: CGPoint(x: number(), y: path.currentPoint.y))
             case "V": path.addLine(to: CGPoint(x: path.currentPoint.x, y: number()))
             case "Q": let c = CGPoint(x: number(), y: number()); path.addQuadCurve(to: CGPoint(x: number(), y: number()), control: c)
+            case "C":
+                let a = CGPoint(x: number(), y: number()), b = CGPoint(x: number(), y: number())
+                path.addCurve(to: CGPoint(x: number(), y: number()), control1: a, control2: b)
             default: path.closeSubpath()
             }
         }

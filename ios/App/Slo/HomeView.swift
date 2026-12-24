@@ -178,7 +178,8 @@ struct HomeView: View {
         // where Slo stands higher the mountain goes up with her
         s.moon = l.raised == nil && !l.short && !open
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits
-        s.ticket = CGPoint(x: 80 * l.u, y: l.top + 163 * l.u)
+        let card = TopSigns.card(streak: streak, jolly: jolly, large: large)
+        s.ticket = CGPoint(x: card.x * l.u, y: l.top + card.y * l.u)
         if let party {
             let score = show.score, still = large || (l.short && !party.isGoal), zoom: CGFloat = still ? 1 : l.short ? 1.08 : 1.18
             if party.isGoal {
@@ -207,7 +208,7 @@ struct HomeView: View {
     private func startCount() {
         remote.count.read = { [store] n in
             let plan = Plan(goal: store.goal, steps: n, speed: store.speed, model: store.model)
-            return DayCount.Words(place: L10n.text(store.road.whereNow(steps: n)), left: L10n.text(HomeTexts.left(plan)), done: plan.isDone)
+            return DayCount.Words(left: L10n.text(HomeTexts.walk(plan)), done: plan.isDone)
         }
         remote.count.show(store.walkedSteps, share: nil)
     }
@@ -355,9 +356,9 @@ struct HomeView: View {
     }
 
     @ViewBuilder private func interface(_ l: HomeLayout) -> some View {
-        let u = l.u, known = store.knowsToday, asleep = store.isSloAsleep()
-        // what is over the bubble: the plates, the ticket or the two buttons
-        let over = l.top + (large || !store.knowsStreak ? 122 : 186) * u, room = max(70, l.head - 20 - over)
+        let u = l.u, asleep = store.isSloAsleep()
+        // what is over the bubble: the signs and the two buttons
+        let over = l.top + 122 * u, room = max(70, l.head - 20 - over)
         if away {
             backButton(l).transition(.opacity).accessibilitySortPriority(10)
         } else {
@@ -386,7 +387,7 @@ struct HomeView: View {
                 .offset(x: 52 * u, y: l.head)
         }
         // without Health, or before it is read for the first time, the streak is not known: no «0 days»
-        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, halftone: halftone, known: known, hold: untoldFlag ? L10n.text(store.road.whereNow(steps: max(0, store.goal - 1))) : nil, u: u, count: remote.count).offset(y: l.top) }
+        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, u: u).offset(y: l.top) }
         SignButton(sign: .bars, label: L10n.text("top.storico.vo"), center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
         SignButton(sign: .sliders, label: L10n.text("set.title"), center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
 
@@ -497,45 +498,33 @@ struct HomeLayout {
 
 // MARK: pieces
 
-/// The days with how much of the road is done, and the Jolly days.
+/// The days in a row and the Jolly days: only signs and numbers. VoiceOver says the words.
 private struct TopSigns: View {
     let streak, jumps, jolly, jollyJumps: Int
-    let large, halftone, known: Bool
-    /// Her shout is on: the line of before.
-    let hold: String?
+    let large: Bool
     let u: CGFloat
-    let count: DayCount
+    /// The Jolly card in the measures of the drawing, for the card that flies there after a celebration.
+    static func card(streak: Int, jolly: Int, large: Bool) -> CGPoint {
+        let s = CGContext.signs(days: LocalFormat.integer(streak), jolly: LocalFormat.integer(jolly)), k = scale(s.width, large)
+        // the middle of the card, turned with the rest
+        return CGPoint(x: 20 + (s.card + 10) * k, y: 60 + (24 - (s.card + 12) * 0.07) * k)
+    }
+    /// The buttons begin at 277.
+    private static func scale(_ width: CGFloat, _ large: Bool) -> CGFloat { min(large ? 1.25 : 1, 248 / width) }
+
     var body: some View {
-        let place = !known ? "" : count.words.done ? hold ?? count.words.place : count.words.place
+        let days = LocalFormat.integer(streak), cards = LocalFormat.integer(jolly), s = CGContext.signs(days: days, jolly: cards), k = Self.scale(s.width, large)
         ZStack(alignment: .topLeading) {
-            if large {
-                let a = LocalFormat.integer(streak), b = LocalFormat.integer(jolly)
-                let w = [a, b].map { 60 + ComicType.width($0, 32, rounded: true) }
-                ComicCanvas(area: CGRect(x: 0, y: 55, width: 281, height: 70), u: u) { cg in
-                    cg.plate(a, x: 16, width: w[0], size: 32, jolly: false)
-                    cg.plate(b, x: 26 + w[0], width: w[1], size: 32, jolly: true, full: jolly > 0)
-                }
+            ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { $0.daysSign(days, lit: streak > 0, scale: k) }
                 .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.2, y: 0.5)))
-            } else {
-                ZStack(alignment: .topLeading) {
-                    ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { [halftone] cg in
-                        cg.title(L10n.text(HomeTexts.days(streak)).uppercased(), place.uppercased(), dots: halftone)
-                    }
-                    .id(place).transition(.opacity)
-                }
-                .animation(.easeInOut(duration: 0.2), value: place)
-                .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
-                ComicCanvas(area: CGRect(x: 0, y: 120, width: 240, height: 75), u: u) { cg in
-                    cg.ticket(L10n.text(Phrase("home.jolly", .number(jolly), plural: jolly)).uppercased(), full: jolly > 0)
-                }
-                .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
-            }
-            Color.clear.frame(width: (large ? 104 : 200) * u, height: 60 * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilityValue(place).accessibilitySortPriority(6)
-                .offset(x: 16 * u, y: 60 * u)
-            Color.clear.frame(width: 110 * u, height: (large ? 60 : 44) * u).allowsHitTesting(false)
+            ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { $0.jollySign(cards, full: jolly > 0, x: s.card, scale: k) }
+                .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: (20 + (s.card + 30) * k) / 290, y: 0.4)))
+            Color.clear.frame(width: (s.card - 10) * k * u, height: 60 * k * u).allowsHitTesting(false)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilitySortPriority(6)
+                .offset(x: 16 * u, y: 54 * u)
+            Color.clear.frame(width: (s.width - s.card + 10) * k * u, height: 60 * k * u).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
-                .offset(x: (large ? 130 : 20) * u, y: (large ? 60 : 138) * u)
+                .offset(x: (16 + (s.card - 5) * k) * u, y: 50 * u)
         }
     }
 }

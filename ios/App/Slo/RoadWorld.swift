@@ -25,7 +25,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         /// The big flag would stand behind the Jolly card.
         var flagHidden = false
         var card: Card?
-        /// The Jolly ticket of the Home, where the card flies.
+        /// The Jolly card of the Home, where the earned one flies.
         var ticket = CGPoint.zero
         /// Where she was left and where she is going (0…1): the first frame is already there.
         var start = 0.0, end = 0.0
@@ -633,7 +633,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
     }
 
-    /// Into the ticket of the Home, or away.
+    /// Into the card of the Home, or away.
     private func dismiss(_ old: Scene) {
         let flies = !scene.party && old.card != .used && active && !scene.still
         CATransaction.begin()

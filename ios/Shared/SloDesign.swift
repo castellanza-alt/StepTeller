@@ -85,7 +85,11 @@ enum Comic {
     static let goldTop = Color(hex: 0xFFDB57), goldLow = Color(hex: 0xFFB01F), goldDots = Color(hex: 0xF08A12)
     static let orangeLeft = Color(hex: 0xFF8A3C), orangeRight = Color(hex: 0xFFB52E)
     static let numberDots = Color(hex: 0xA9ACB8), bubbleDots = Color(hex: 0xD9D6CE)
-    /// No Jolly left.
+    /// The flame of the days in a row, which begins with `buttonTop`, and its heart: also the numbers of the widgets.
+    static let flameLow = Color(hex: 0xFF8A1F), flameHeart = Color(hex: 0xFFD23F)
+    /// The widgets of the Home Screen; with the dark phone, `nightPage`.
+    static let widgetSky = Color(hex: 0x1767DE)
+    /// No Jolly left, no days in a row.
     static let grey = Color(hex: 0x8E8A93), greyCard = Color(hex: 0x6B6773), greyStar = Color(hex: 0xD9D5DE)
     /// The bed; then the same, and the road, when nothing is known of the day.
     static let wood = Color(hex: 0x8A5A34)

@@ -1,7 +1,7 @@
 import StepTellerCore
 import SwiftUI
 
-// What the Home and the widgets draw alike: ribbons, the bed, the flag, the day's little road.
+// What the pages draw alike: ribbons, the bed, the flag.
 
 /// The day's road, in points of a 393 × 852 screen.
 enum DayLine {
@@ -102,43 +102,5 @@ extension CGContext {
         p.addEllipse(in: CGRect(x: -2.5, y: side - 1.9, width: 5, height: 3.8))
         for (x, y) in [(3.3, -1.7), (3.9, 0), (3.3, 1.7)] as [(CGFloat, CGFloat)] { p.addEllipse(in: CGRect(x: x - 0.95, y: side + y - 0.95, width: 1.9, height: 1.9)) }
         ink(p, Comic.white)
-    }
-
-    /// The day's road as `DayStrip` shows it, all at once: for the widget.
-    func dayRoad(_ light: SloLight, _ value: Double, head: UIImage?) {
-        typealias L = DayLine
-        let n = L.points.count, to = max(1, Int(value * Double(n - 1))), all = CGPath.polyline(L.points), started = value > 0.002, wide = L.wide
-        if light == .night { ink(all, nil, wide + 9, Comic.thread) }
-        placed(0, 4) { ink(all, nil, wide + 5, Comic.ink.opacity(0.22)) }
-        ink(all, nil, wide + 5)
-        ink(all, nil, wide, Comic.meadow(light).road)
-        saveGState()
-        setLineDash(phase: 0, lengths: [6, 7])
-        setLineCap(.butt)
-        addPath(.polyline(Array(L.points[min(to, n - 2)...])))
-        setStrokeColor(UIColor(Comic.ink.opacity(0.38)).cgColor)
-        setLineWidth(1.8)
-        strokePath()
-        restoreGState()
-        if started {
-            ink(.polyline(Array(L.points[...to])), nil, wide, Comic.red)
-            for (i, at) in stride(from: CGFloat(12), to: CGFloat(value) * L.length - 13, by: 8.5).enumerated() {
-                let f = Double(at / L.length), a = L.point(f - 0.01), b = L.point(f + 0.01), p = L.point(f)
-                placed(p.x, p.y, turn: atan2(b.y - a.y, b.x - a.x) * 180 / .pi) { footprint(i % 2 == 0 ? 3.4 : -3.4) }
-            }
-        }
-        let end = L.point(1)
-        placed(end.x, end.y, scale: L.flagScale) { flag(0, 0, height: 40, cloth: CGSize(width: 25, height: 17)) }
-        for notch in L.notches { ink(.polyline(notch), nil, 2.4) }
-        let start = L.point(0)
-        placed(start.x, start.y - wide / 2 + 1, scale: L.bedScale) { placed(-20, -39) { bed(off: false) } }
-        var p = L.point(min(value, 0.925))
-        if !started { p.x += 4 }
-        func circle(_ x: CGFloat, _ y: CGFloat) -> CGPath { CGPath(ellipseIn: CGRect(x: x - 13.5, y: y - 13.5, width: 27, height: 27), transform: nil) }
-        ink(circle(p.x + 1.5, p.y + 3), Comic.ink)
-        ink(circle(p.x, p.y), Comic.white, 2.8)
-        UIGraphicsPushContext(self)
-        head?.draw(in: CGRect(x: p.x - 12.7, y: p.y - 12.8, width: 25, height: 25))
-        UIGraphicsPopContext()
     }
 }

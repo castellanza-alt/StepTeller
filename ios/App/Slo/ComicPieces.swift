@@ -4,59 +4,42 @@ import SwiftUI
 // The drawings of the Home (T-042 §5), ported from the Designer's `fumetto.py`: measures in points of a 393 × 852 screen.
 
 extension CGContext {
-    /// «22 GIORNI» with the red line under it.
-    func title(_ days: String, _ line: String, dots halftone: Bool) {
-        let w1 = ComicType.width(days, 29) + 56, w2 = ComicType.width(line, 14, spacing: 0.35) + 26
-        placed(20, 70, turn: -5, slant: -7, scale: min(1, max(0.75, 245 / max(w1, w2)))) {
-            ink(.blot(8, 6, 17, seed: 3), Comic.ink)
-            ink(.blot(max(w1, w2) - 6, 44, 16, seed: 4), Comic.ink)
-            let plate = CGPath.polygon([CGPoint(x: 0, y: 3), CGPoint(x: w1, y: 0), CGPoint(x: w1 - 5, y: 39), CGPoint(x: -5, y: 41)])
-            let under = CGPath.polygon([CGPoint(x: -1, y: 38), CGPoint(x: w2 + 4, y: 36), CGPoint(x: w2 - 1, y: 61), CGPoint(x: -7, y: 63)])
-            placed(3, 4) { ink(plate, Comic.ink, 2.6); if !line.isEmpty { ink(under, Comic.ink, 2.6) } }
-            if !line.isEmpty { ink(under, Comic.redLow, 2.6) }          // the count is not known yet: only the days
-            gradient(plate, Comic.goldTop, Comic.goldLow)
-            if halftone { dots(plate, Comic.goldDots, top: 0, height: 40, step: 4, strength: 0.42) }
-            ink(plate, nil, 2.6)
-            pennant()
-            letters(days, 41, 32.5, 29, edge: 6.5)
-            letters(line, 9, 55, 14, spacing: 0.35)
+    /// The days in a row and the Jolly days: a flame and a card with their numbers, no words; grey at zero. `scale`: how much larger with very
+    /// large text, as far as the buttons allow.
+    static func signs(days: String, jolly: String) -> (card: CGFloat, width: CGFloat) {
+        let card = 44 + ComicType.width(days, 38) + 20
+        return (card, card + 33 + ComicType.width(jolly, 29))
+    }
+    private func signsPlaced(_ scale: CGFloat, _ draw: () -> Void) { placed(20, 60, turn: -4, slant: -5, scale: scale, draw) }
+
+    func daysSign(_ days: String, lit: Bool, scale: CGFloat) {
+        signsPlaced(scale) {
+            placed(2.2, 3.2) { ink(Self.flame, Comic.ink, 2.6) }
+            if lit { gradient(Self.flame, Comic.buttonTop, Comic.flameLow) } else { ink(Self.flame, Comic.grey) }
+            ink(Self.flame, nil, 2.6)
+            ink(Self.flameHeart, lit ? Comic.flameHeart : Comic.greyStar)
+            letters(days, 46.5, 43.5, 38, Comic.ink, edge: 8)
+            letters(days, 44, 40, 38, edge: 7.5)
         }
     }
-
-    private func pennant() {
-        ink(.drawing("M13,8 V37"), nil, 5.4)
-        ink(.drawing("M13,8 V36"), nil, 2, Comic.cream)
-        ink(.drawing("M14,9 L32,13 L27,18 L32,24 L14,24 Z"), Comic.red, 2.2)
-    }
-
-    /// The ticket of the Jolly days; grey when none is left.
-    func ticket(_ text: String, full: Bool) {
-        let w = ComicType.width(text, 18.5) + 50
-        placed(23, 146, turn: -4) {
-            let path = CGMutablePath()
-            path.addLines(between: [(4, 0), (w, 0), (w - 5, 8), (w, 14), (w - 5, 20), (w - 1, 30), (2, 30), (6, 22), (0, 15), (6, 8)].map { CGPoint(x: $0.0, y: $0.1) })
-            path.closeSubpath()
-            placed(2.5, 3.5) { ink(path, Comic.ink, 2.6) }
-            if full { gradient(path, Comic.orangeLeft, Comic.orangeRight, across: true) } else { ink(path, Comic.grey) }
-            ink(path, nil, 2.6)
-            placed(12, -4, turn: 4) { jollyCard(full: full) }
-            letters(text, 43, 22, 18.5, edge: 5)
+    func jollySign(_ jolly: String, full: Bool, x: CGFloat, scale: CGFloat) {
+        signsPlaced(scale) {
+            placed(x, 7, turn: 6) {
+                placed(2.5, 3.5) { ink(CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil), Comic.ink, 2.6) }
+                jollyCard(full: full)
+            }
+            letters(jolly, x + 33, 42.5, 29, Comic.ink, edge: 7)
+            letters(jolly, x + 31, 39.5, 29, edge: 6.5)
         }
     }
+    /// In a box of 40 × 48, its foot at (20, 47).
+    private static let flame = CGPath.drawing("M21,1 C22,10 35,14 36,28 C37,39 30,47 20,47 C10,47 3,39.5 4,29.5 C4.5,23 8.5,20 10,13.5 C12.5,15.5 13.7,17.5 14.2,20 C17.5,15.5 20.5,9 21,1 Z")
+    private static let flameHeart = CGPath.drawing("M20.5,21.5 C21.5,27 28.5,29.5 28.5,36.5 C28.5,41.5 25,44.5 20,44.5 C15,44.5 11.5,41.5 11.5,37 C11.5,33 14.5,31 15.5,27.8 C17.2,29 17.9,30 18.3,31.2 C19.6,28.7 20.3,25.5 20.5,21.5 Z")
+
     private func jollyCard(full: Bool) {
         ink(CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil), full ? Comic.red : Comic.greyCard, 2.6)
         ink(CGPath(roundedRect: CGRect(x: 3, y: 3, width: 18, height: 28), cornerWidth: 2, cornerHeight: 2, transform: nil), nil, 1, Comic.white.opacity(0.6))
         ink(.star(12, 17, 7.6), full ? Comic.yellow : Comic.greyStar, 1.8)
-    }
-
-    /// Very large text: the two plates, straight, with the numbers alone. `x` and width come from the caller.
-    func plate(_ text: String, x: CGFloat, width: CGFloat, size: CGFloat, jolly: Bool, full: Bool = true) {
-        ink(CGPath(roundedRect: CGRect(x: x, y: 64, width: width, height: 50), cornerWidth: 12, cornerHeight: 12, transform: nil),
-            jolly ? (full ? Comic.orangeRight : Comic.greyStar) : Comic.goldLow, 2.8)
-        if jolly { placed(x + 11, 72) { jollyCard(full: full) } } else {
-            placed(x + 2, 66) { pennant() }
-        }
-        letters(text, x + 46, 89 + size * 0.36, size, Comic.ink, rounded: true)
     }
 
     enum RoundSign { case bars, sliders, back }

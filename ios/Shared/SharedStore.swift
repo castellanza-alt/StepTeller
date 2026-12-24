@@ -13,6 +13,7 @@ enum SharedStore {
         static let calibration = "calibration"
         static let lastSteps = "lastSteps"
         static let lastStepsDay = "lastStepsDay"
+        static let lastStepsAt = "lastStepsAt"
         static let speed = "speed"
         static let streak = "streak"
         static let jolly = "jolly"
@@ -148,7 +149,10 @@ enum SharedStore {
     static func saveSteps(_ steps: Int, now: Date = Date(), calendar: Calendar = .current) {
         defaults.set(steps, forKey: Keys.lastSteps)
         defaults.set(calendar.startOfDay(for: now), forKey: Keys.lastStepsDay)
+        defaults.set(now, forKey: Keys.lastStepsAt)
     }
+    /// The moment of the last count.
+    static var stepsSavedAt: Date? { defaults.object(forKey: Keys.lastStepsAt) as? Date }
 
     /// A count of an earlier day: today has begun, and nobody has walked yet as far as one knows.
     static func isNewDay(now: Date = Date(), calendar: Calendar = .current) -> Bool {

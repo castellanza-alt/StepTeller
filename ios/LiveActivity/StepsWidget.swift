@@ -3,12 +3,11 @@ import SwiftUI
 import WidgetKit
 import StepTellerCore
 
-/// «Today's steps» widget with Slo on her road (T-039): small and medium on the Home Screen (in the light
-/// of the app at that hour) and, on the lock screen, circular, rectangular and inline. A tap opens Home.
+/// «Today's steps» widget with Slo (T-057): small and medium on the Home Screen and, on the lock screen, circular, rectangular and inline. A tap opens Home.
 struct StepsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "StepsWidget", provider: StepsTimelineProvider()) { entry in
-            StepsWidgetEntryView(data: entry.data, date: entry.date)
+            StepsWidgetEntryView(data: entry.data)
                 .widgetURL(URL(string: "stepteller://oggi"))
         }
         .configurationDisplayName(L10n.text("w.gallery.name"))
@@ -22,8 +21,6 @@ struct StepsWidget: Widget {
 struct StepsWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
     let data: WidgetSnapshot
-    let date: Date
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         switch family {
@@ -36,16 +33,14 @@ struct StepsWidgetEntryView: View {
                   ?? L10n.text("w.inline.none"), systemImage: "flag.fill")
                 .containerBackground(for: .widget) { Color.clear }
         case .systemMedium:
-            road(medium: true)
+            home(medium: true)
         default:
-            road(medium: false)
+            home(medium: false)
         }
     }
 
-    private func road(medium: Bool) -> some View {
-        let light = SharedStore.theme.light(now: date, phoneIsDark: scheme == .dark)
-        return WidgetRoadView(data: data, medium: medium, light: light)
-            .containerBackground(for: .widget) { WidgetWorld(plan: data.plan, medium: medium, light: light) }
+    private func home(medium: Bool) -> some View {
+        WidgetHomeView(data: data, medium: medium).containerBackground(for: .widget) { WidgetSky() }
     }
 }
 
@@ -57,7 +52,7 @@ struct StepsEntry: TimelineEntry {
 struct StepsTimelineProvider: TimelineProvider {
     func placeholder(in context: Context) -> StepsEntry {
         StepsEntry(date: Date(), data: WidgetSnapshot(plan: Plan(goal: 10_000, steps: 3_465, speed: SpeedTrack.defaultSpeed),
-                                                      streak: 14, jolly: 2, unit: Units.current))
+                                                      streak: 14, jolly: 2, unit: Units.current, standing: .ahead(600)))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (StepsEntry) -> Void) {
@@ -73,16 +68,23 @@ struct StepsTimelineProvider: TimelineProvider {
         }
     }
 
-    /// The same steps in the next light, and none after midnight, also if iOS does not call again.
+    /// What changes also if iOS does not call again: the comparison with the usual grows old, and after midnight there are no steps.
     private func later(_ now: StepsEntry) -> [StepsEntry] {
-        var data = now.data
-        data.standing = nil                                          // of that moment only
-        return SloLight.turns(SharedStore.theme.theme, after: now.date, calendar: .current).map { date in
-            guard !Calendar.current.isDate(date, inSameDayAs: now.date), data.plan != nil else { return StepsEntry(date: date, data: data) }
-            let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
-            return StepsEntry(date: date, data: WidgetSnapshot(plan: plan, streak: data.streak, jolly: data.jolly, unit: data.unit))
+        guard now.data.plan != nil else { return [] }
+        let calendar = Calendar.current, midnight = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now.date) ?? now.date.addingTimeInterval(86_400))
+        var out: [StepsEntry] = []
+        if now.data.standing != nil {
+            var data = now.data
+            data.standing = nil
+            let old = (SharedStore.stepsSavedAt ?? now.date).addingTimeInterval(Self.comparisonLasts)
+            if old > now.date, old < midnight { out.append(StepsEntry(date: old, data: data)) }
         }
+        let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
+        return out + [StepsEntry(date: midnight, data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))]
     }
+
+    /// How long a comparison is still said after its count: the steps shown are of that moment too.
+    private static let comparisonLasts: TimeInterval = 2 * 3600
 
     /// Steps from Health; with the phone locked Health does not answer and the last value saved by the app is used.
     private func entry() async -> StepsEntry {
@@ -90,7 +92,6 @@ struct StepsTimelineProvider: TimelineProvider {
         SloNote.retireRoasts()                                       // of 1.3, also before the app is opened
         var steps = await WidgetHealth.todaySteps(now: now), standing: Usual.Standing?
         if let s = steps {
-            // only with a count of now: an older one, or the same later (`later`), would always seem behind
             standing = UsualFile.load()?.usual.standing(steps: s, at: now, calendar: .current)
             SharedStore.saveSteps(s, now: now)
             await WidgetReminder.update(freshSteps: s, now: now)     // tonight's notification follows the count
@@ -98,6 +99,10 @@ struct StepsTimelineProvider: TimelineProvider {
         } else {
             // past midnight a locked phone (or a day without a step yet) says nothing: the road starts again from 0
             steps = SharedStore.cachedStepsToday(now: now) ?? (SharedStore.isNewDay(now: now) ? 0 : nil)
+            // the last count is compared with its own time, not with now: it would always seem behind
+            if let s = SharedStore.cachedStepsToday(now: now), let at = SharedStore.stepsSavedAt, at <= now, now.timeIntervalSince(at) < Self.comparisonLasts {
+                standing = UsualFile.load()?.usual.standing(steps: s, at: at, calendar: .current)
+            }
         }
         let plan = steps.map {
             // same speed as the Home slider and the same calibrated cadence model as the app

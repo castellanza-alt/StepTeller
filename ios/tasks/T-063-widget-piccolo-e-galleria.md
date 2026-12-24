@@ -11,7 +11,7 @@ Director, 24/12/2026. **Developer.** Ramo `task/T-063-widget`, da `task/T-059-fa
 Regole di sempre: test, Debug e Release, revisione indipendente del solo cambio, riga nel CHANGELOG. Niente unito, nessuna build. Il simulatore è tuo per il punto 1, poi **spegnilo e lascialo al Designer**; il punto 2 si guarda quando ha finito lui.
 
 ## Esito
-**Punto 1, Developer, 24/12/2026: fatto.** Il punto 2 aspetta le traduzioni e il simulatore.
+**Punto 1, Developer, 24/12/2026: fatto.**
 
 - **Margine:** il bordo nero delle cifre comincia a 14 punti dall'alto (prima 2,7; 8 con 100.000). A sinistra è a 12, com'era: i 14 erano del bianco. Vale per il widget largo 158: sugli altri telefoni cresce o cala con lui, circa 13 sull'SE e 15 sul Pro Max.
 - **Numero:** stessa grandezza di prima. La riga scende con lui, alla stessa distanza.
@@ -30,3 +30,10 @@ Regole di sempre: test, Debug e Release, revisione indipendente del solo cambio,
 222 test, Debug e Release, revisione indipendente. **Non provato:** widget veri su SE e Pro Max (solo la griglia), StandBy e iPhone veri.
 
 **Per il Designer:** `design/T-056-ritocchi` riporta ancora le misure vecchie del piccolo (47, 69 e Slo w − 52 / 213 / 0,76). Ora: numero 14 + 0,927 × grandezza, riga 22 sotto, Slo w − 47 / 208 / 0,68.
+
+**Punto 2, Developer, 24/12/2026: testi nell'app, da guardare nella galleria vera.**
+
+- Preso il foglio del Traduttore (`lang/T-062-testi`, f629b2c), solo quel file: rispetto al nostro cambia una riga. Cataloghi rigenerati con `cataloghi.py`: cambia solo `w.gallery.desc`, dieci lingue, italiano approvato compreso.
+- **Limite nel commento:** da 70 a 130 caratteri. È quello scritto dal Traduttore, non ancora misurato: la più lunga è lo spagnolo, 119; poi tedesco 118, francese 105, italiano 102.
+- 222 test, Debug e Release; nell'estensione compilata il testo nuovo c'è (controllati italiano, tedesco, giapponese).
+- **Manca:** guardare nella galleria se si legge tutta, su iPhone e SE, almeno in italiano, spagnolo, tedesco e francese, e correggere il limite con quello misurato. Si fa quando il Designer ha spento il simulatore.

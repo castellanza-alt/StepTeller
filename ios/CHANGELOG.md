@@ -112,7 +112,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   in tempo: 0,35 s al massimo, 1 s al primo avvio dopo un'installazione o un aggiornamento. In TestFlight come nello store: apertura intera
   solo la prima volta (D-078). «Siamo a metà!» e le altre due tappe solo entro il 5% dell'obiettivo oltre la tappa.
 - Widget piccolo (T-063): il numero dei passi sta a 14 punti dal bordo in alto, prima 3, senza rimpicciolirsi; la riga scende con lui e Slo è un
-  decimo più piccola per farle posto. Medio, schermata di blocco e StandBy invariati.
+  decimo più piccola per farle posto. Medio, schermata di blocco e StandBy invariati. Descrizione nuova nella galleria, in dieci lingue: i passi
+  di oggi e il confronto col solito.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

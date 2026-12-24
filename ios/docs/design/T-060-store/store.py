@@ -1,6 +1,7 @@
-"""T-060: le sei immagini dello store per la 2.0, 1320 x 2868 (440 x 956 punti, 3 pixel per punto). Bozza in italiano.
-python store.py [1 1B 2 ...]  -> t060/pezzi/NN.png     |  python store.py foglio  -> t060/T-060-*.jpg     |  python store.py lingue -> t060/T-060-titoli-lingue.png
-Usa i disegni gia' fatti: citta' e Slo con la sciarpa (T-046), scritte della Home (T-042), widget (T-056). Dentro i telefoni ci sono schermate vere, vedi SCHERMATE.
+"""T-060: le sei immagini dello store per la 2.0, 1320 x 2868 (440 x 956 punti, 3 pixel per punto). Definitive in italiano (D-078).
+python store.py [1 2 ...]  -> t060/pezzi/N.png     |  python store.py foglio  -> t060/T-060-*.jpg     |  python store.py lingue -> t060/T-060-titoli-lingue.png
+Usa i disegni gia' fatti: citta' e Slo con la sciarpa (T-046), scritte della Home (T-042), widget (T-056). Dentro i telefoni ci sono schermate vere: scatta.sh le mette
+in t060/schermate; finche' una manca si usa quella provvisoria di SCHERMATE, e lo si dice. I segni di tutte le lingue li controlla caratteri.py.
 SORGENTI: la cartella docs/design che contiene T-036 ... T-056 (finche' quei rami non sono uniti, una copia in t060/sorgenti)."""
 import json, os, shutil, sys
 sys.dont_write_bytecode = True
@@ -8,7 +9,7 @@ OUT = "/Volumes/SSD/Temp/NEAT/t060/"; QUI = os.path.dirname(os.path.abspath(__fi
 SORG = os.path.join(QUI, "..") if os.path.isdir(os.path.join(QUI, "../T-056-ritocchi")) else OUT + "sorgenti/ios/docs/design"
 sys.path[:0] = [os.path.join(SORG, d) for d in ("T-056-ritocchi", "T-046-citta", "T-041-mondo", "T-042-interfaccia")]
 import cv2, numpy as np
-from PIL import Image
+from PIL import Image, ImageFont
 import home as M, widget as WG
 from home import S, F, V, I, FC, INK
 import m4 as A, sciarpa as SC
@@ -16,6 +17,9 @@ for d in ("lavoro/", "pezzi/"):
     os.makedirs(OUT + d, exist_ok=True)
 I.L = OUT + "lavoro/"; P, W, H = 3, 440, 956
 T = "/Volumes/SSD/Temp/NEAT/"
+VERE = OUT + "schermate/"                                  # le schermate vere, 1320 x 2868 (scatta.sh)
+CARATTERI = OUT + "caratteri/"                             # interi: quelli dell'app hanno solo i segni dell'app (caratteri.py)
+ASIA = {"ja": ("JI", "DelaGothicOne-Regular.ttf"), "ko": ("KI", "BlackHanSans-Regular.ttf"), "zh-Hans": ("SI", "NotoSansSC.ttf"), "zh-Hant": ("TI", "NotoSansTC.ttf")}
 GRANDE = OUT + "slo-grande"                                # i pezzi di Slo 3,6 volte piu' grandi, quelli dell'entrata, col mento chiuso
 
 
@@ -32,11 +36,11 @@ def pezzi_grandi():
         Image.fromarray((b.clip(0, 1) * 255 + .5).astype(np.uint8)).save(GRANDE + "/testa%s.webp" % suf, lossless=True)
     pz["testa"]["cy"] += (b.shape[0] - a.shape[0]) / 2 * k; json.dump(pz, open(GRANDE + "/pezzi.json", "w"), indent=1)
 
-# Schermate vere: file, riquadro (x, y, w, h) in pixel. Tutte provvisorie: ritagli piccoli da fogli di prova, da rifare a 1320 x 2868.
+# Schermate provvisorie: file, riquadro (x, y, w, h) in pixel. Ritagli piccoli da fogli di prova; quelle vere, intere, stanno in t060/schermate/NOME.png.
 SCHERMATE = dict(
-    giorno=(T + "t057/T-057-home.jpg", (28, 64, 620, 1348)), sera=(T + "t057/T-057-home.jpg", (676, 64, 620, 1348)),
-    storico=(T + "t052/iphone-pagine-feste.png", (0, 0, 361, 783)), jolly=(T + "t052/iphone-pagine-feste.png", (1098, 789, 361, 783)),
-    festa=(T + "t052/iphone-pagine-feste.png", (732, 789, 361, 783)), salute=(T + "t052/iphone-primo-avvio.png", (1464, 1577, 361, 783)))
+    notte=(T + "t057/T-057-home.jpg", (676, 64, 620, 1348)), festa=(T + "t052/iphone-pagine-feste.png", (732, 789, 361, 783)), storico=(T + "t052/iphone-pagine-feste.png", (0, 0, 361, 783)),
+    grafico=(OUT + "lavoro/grafico.png", (26, 226, 388, 386)), salute=(T + "t052/iphone-primo-avvio.png", (1464, 1577, 361, 783)), blocco=(T + "t052/iphone-widget-anteprima.png", (733, 0, 360, 783)))
+GRAFICO = None                                             # riquadro del grafico in schermate/grafico.png (x, y, w, h in pixel): si misura quando c'e'
 LINGUA = "it"
 TITOLI = {
     "it": {"1": (("Tu cammini,", "Slo va avanti"), "Il contapassi che cammina con te"), "2": (("Quanti te ne", "mancano?"), "Te lo dice Slo, in minuti di camminata"),
@@ -51,16 +55,42 @@ TITOLI = {
            "5": (("Schau, wie weit", "du gekommen bist"), "Wochen, Monate, Jahre und Rekorde"), "6": (("Deine Daten", "gehören nur dir"), "Keiner sieht sie, auch wir nicht")},
     "ja": {"1": (("あなたが歩くと、", "Sloが進む"), "いっしょに歩く歩数計"), "2": (("あと", "何歩？"), "Sloが歩く時間で教えてくれる"),
            "3": (("いつでも", "目に入る"), "ホーム画面とロック画面のウィジェット"), "4": (("毎日伸ばそう", "連続記録"), "15日連続達成でおまもりを獲得"),
-           "5": (("歩いてきた道を", "見てみよう"), "週・月・年と自己ベスト"), "6": (("あなたのデータは、", "あなただけのもの"), "誰も見ません。私たち開発者も")}}
+           "5": (("歩いてきた道を", "見てみよう"), "週・月・年と自己ベスト"), "6": (("あなたのデータは、", "あなただけのもの"), "誰も見ません。私たち開発者も")},
+    # coreano e cinese: solo i titoli gia' approvati, col loro sottotitolo della 1.3 (il 2 cambiera')
+    "ko": {"2": (("몇 걸음", "남았나요?"), "남은 걷기 시간(분)과 거리(km)"), "3": (("언제나", "한눈에"), "홈 화면과 잠금 화면 위젯"), "4": (("매일 늘려요", "연속 기록"), "15일 연속 달성할 때마다 지킴이 획득"), "6": (("내 데이터는", "나만의 것"), "아무도 보지 않아요. 저희도요")},
+    "zh-Hans": {"2": (("还差", "多少步？"), "换算成步行分钟数和公里数"), "3": (("随时", "一眼可见"), "主屏幕和锁定屏幕小组件"), "4": (("每天延续", "连续记录"), "每连续达标15天，获得一个护身符"), "6": (("你的数据", "只属于你"), "没人能看到，连我们也不能")},
+    "zh-Hant": {"2": (("還差", "幾步？"), "換算成步行分鐘數和公里數"), "3": (("隨時", "一眼就看到"), "主畫面與鎖定畫面小工具"), "4": (("每天延續", "連續紀錄"), "每連續達標15天，獲得一個護身符"), "6": (("你的資料", "只屬於你"), "沒有人看得到，連我們也不行")}}
 
 
 # --- scritte --------------------------------------------------------------------------------------------------------------
 SP = .07                                                  # un po' d'aria in piu' fra le parole: il bordo grosso le attacca
 
 
+def famiglia():
+    return "font-family:AN%s;font-weight:900;font-synthesis:none;" % "".join("," + v[0] for k, v in ASIA.items() if k == LINGUA)
+
+
+_fonti = {}
+
+
+def largo(s, c):
+    """Al posto di F.largo: le lettere sono di Anton, i segni della lingua del suo carattere intero (cinese: Noto variabile a 900)."""
+    def f(n):
+        if n not in _fonti:
+            _fonti[n] = ImageFont.truetype(n, 200)
+            if "NotoSans" in n:
+                _fonti[n].set_variation_by_axes([900])
+        return _fonti[n]
+    b = CARATTERI + ASIA[LINGUA][1] if LINGUA in ASIA else F.ANTON
+    return sum(f(b if ord(z) > 0x2E7F else F.ANTON).getlength(z) for z in str(s)) * c / 200
+
+
+F.largo = largo
+
+
 def titolo(righe, sotto, y=112, corpo=76, largo=388):
     """Come i titoli delle feste: prima riga d'oro, seconda bianca, retino, bordo e ombra dura; sotto, la targa rossa."""
-    righe = [r.upper() for r in righe]; lg = lambda r, c: F.largo(r, c) + SP * c * r.count(" "); c = min(corpo, *(corpo * largo / lg(r, corpo) for r in righe)); s = ""; al = 'style="font-family:AN,JA,KO,Hiragino Sans;word-spacing:%gpx"' % (SP * c); passo = c * 1.13
+    righe = [r.upper() for r in righe]; lg = lambda r, c: F.largo(r, c) + SP * c * r.count(" "); c = min(corpo, *(corpo * largo / lg(r, corpo) for r in righe)); s = ""; al = 'style="%sword-spacing:%gpx"' % (famiglia(), SP * c); passo = c * (1.13 + .15 * any(z in "ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜ" for z in righe[-1]))      # posto per gli accenti della seconda riga
     for giro in (0, 1):                                    # prima tutte le ombre, poi le lettere: nessuna riga copre l'altra
         for i, r in enumerate(righe):
             yy = y + i * passo
@@ -68,10 +98,14 @@ def titolo(righe, sotto, y=112, corpo=76, largo=388):
                 s += F.testo(5, yy + 7, r, c, INK, c * .20, altro=al) + F.testo(0, yy, r, c, INK, c * .20, altro=al)
             else:
                 q = "o" if i == 0 and len(righe) > 1 else "b"
-                s += '<defs>%s</defs>' % F.retino("r%d" % i, "#F08A12" if q == "o" else "#A9ACB8", c * 1.05, yy - c, 4.6, forza=.46) + F.testo(0, yy, r, c, "url(#oro)" if q == "o" else "#fff", altro=al) + F.testo(0, yy, r, c, "url(#r%d)" % i, altro=al)
+                s += '<defs>%s</defs>' % F.retino("r%d" % i, "#F08A12" if q == "o" else "#A9ACB8", c * 1.05, yy - c, 4.6, forza=.46) + F.testo(0, yy, r, c, "url(#oro)" if q == "o" else "#fff", altro=al) + '<clipPath id="t%d"><rect x="-20" y="%g" width="480" height="%g"/></clipPath><g clip-path="url(#t%d)">%s</g>' % (i, yy - c, c * 1.4, i, F.testo(0, yy, r, c, "url(#r%d)" % i, altro=al))      # sopra le maiuscole il retino ricomincerebbe: gli accenti restano lisci
     y2 = y + (len(righe) - 1) * passo + c * .30; cs = min(23, 23 * (largo - 46) / F.largo(sotto, 23)); w = F.largo(sotto, cs) + 34; h = cs * 1.62; p = [(4, 2), (w, 0), (w - 6, h - 1), (-4, h + 1)]
     s += '<g transform="translate(0,%g)">%s</g>' % (y2, F.poli(p, INK, 3, 'transform="translate(3,5)"') + F.poli(p, F.ROSSO_S, 3) + F.testo(w / 2 - 1, h * .74, sotto, cs, "#fff", 0, "middle"))
     return '<g transform="translate(24,0) rotate(-4 200 %g) skewX(-5) translate(%g,0)">%s</g>' % (y, y * .087, s)
+
+
+_prato = I.prato
+I.prato = lambda luce: _prato(luce).replace('fill="url(#rp)"', 'fill="url(#rp)" clip-path="url(#giu)"') + '<clipPath id="giu"><rect y="722" width="393" height="150"/></clipPath>'      # sul ciglio restavano due trattini
 
 
 def defs(luce):
@@ -79,13 +113,17 @@ def defs(luce):
 
 
 def strato(o, corpo, luce="giorno"):
-    s = '<svg style="position:absolute;left:0;top:0" width="%d" height="%d"><defs>%s</defs>%s</svg>' % (W, H, defs(luce), M.DEFS[M.DEFS.index("<defs>"):M.DEFS.index("</svg>")] + corpo)
-    V.sopra(o, I.premolt(I.scatta(s, "strato", W, H, P)[:, :W * P]), 0, 0)
+    s = "".join("@font-face{font-family:%s;src:url('file://%s');font-weight:100 900} " % (v[0], CARATTERI + v[1]) for k, v in ASIA.items() if k == LINGUA)
+    s = '<style>%ssvg text{%s}</style><svg style="position:absolute;left:0;top:0" width="%d" height="%d"><defs>%s</defs>%s</svg>' % (s, famiglia(), W, H, defs(luce), M.DEFS[M.DEFS.index("<defs>"):M.DEFS.index("</svg>")] + corpo)
+    z = I.scatta(s, "strato", W, H, P)[:, :W * P]; V.sopra(o, I.premolt(z if z.shape[2] == 4 else np.dstack([z, np.full(z.shape[:2], 255, np.uint8)])), 0, 0)      # tutto pieno: Chrome salva senza trasparenza
 
 
 # --- telefono ---------------------------------------------------------------------------------------------------------------
 def leggi(n):
-    f, (x, y, w, h) = SCHERMATE[n]; a = cv2.imread(f)[y:y + h, x:x + w, ::-1].astype(np.float32) / 255; return a
+    """La schermata vera se c'e', se no la provvisoria. Le vere sono intere: 1320 x 2868."""
+    f = VERE + "%s.png" % n; vera = os.path.exists(f); print("   %s: %s" % (n, "schermata vera" if vera else "PROVVISORIA"))
+    f, taglio = (f, GRAFICO if n == "grafico" else (0, 0, W * P, H * P)) if vera else SCHERMATE[n]; a = cv2.imread(f); assert not vera or a.shape[:2] == (H * P, W * P), (f, a.shape)
+    assert taglio, "misura GRAFICO su " + f; x, y, w, h = taglio; return a[y:y + h, x:x + w, ::-1].astype(np.float32) / 255
 
 
 def telefono(o, a, cx, cy, w, gradi, isola=True):
@@ -127,8 +165,9 @@ def sfondo(luce, t, piedi=760, z=1.24, raggi=None, forza=.30):
 
 def slo(o, luce, x, piedi, k, posa, gradi=0, capo=None, filo=5):
     """Slo grande, dai pezzi dell'entrata, con un filo bianco attorno come un adesivo. k = 1: alta come nella Home."""
-    pezzi_grandi(); SC.mento = lambda *a: np.full((2, 2), -9999.0)       # il filo del mento e' gia' nella testa
+    pezzi_grandi(); prima, SC.mento = SC.mento, lambda *a: np.full((2, 2), -9999.0)       # il filo del mento e' gia' nella testa
     ww, hh = round(300 * k) * P, round(330 * k) * P; f = FC.SloCitta(GRANDE, .1375 * 1.06 * k * P, "giorno" if luce == "sera" else luce, ss=1).rendi(posa, ww, hh, ww // 2, round(290 * k * P), SC.capo("fermo", 0) if capo is None else capo)
+    SC.mento = prima
     if filo:
         n = round(filo * P); a = np.pad(f, ((n, n), (n, n), (0, 0))); y, x_ = np.mgrid[-n:n + 1, -n:n + 1]; m = cv2.GaussianBlur(cv2.dilate((a[..., 3] > .75).astype(np.float32), (np.hypot(y, x_) <= n - 1).astype(np.uint8)), (0, 0), 1.1)[..., None]
         f = a + np.dstack([np.repeat(m, 3, 2), m]) * (1 - a[..., 3:])
@@ -167,30 +206,65 @@ DETTO = {"it": "Dai, ti mancano <b>2.700</b> passi,<br>bastano <b>27</b> minuti.
 
 # --- le sei -----------------------------------------------------------------------------------------------------------------------
 def una(q):
-    luce, t = {"1": ("giorno", .02), "1B": ("giorno", .02), "2": ("notte", .30), "3": ("giorno", .50), "4": ("sera", 1.0), "5": ("giorno", .74), "6": ("notte", .02)}[q]
-    tit = titolo(*TITOLI[LINGUA][q[0]])
+    luce, t = {"1": ("giorno", .02), "2": ("notte", .30), "3": ("giorno", .50), "4": ("sera", 1.0), "5": ("giorno", .74), "6": ("notte", .02)}[q]
+    tit = titolo(*TITOLI[LINGUA][q])
     if q == "1":                                           # solo il faccione, coi passi come nella Home
         o = sfondo(luce, t, 800, 1.3, (220, 470)); slo(o, luce, 196, 930, 3.55, PARLA); strato(o, tit)
         b = M.basso(luce, 6240, "38 minuti di camminata all'obiettivo"); b = cv2.resize(b, (W * P, round(b.shape[0] * W / 393)), interpolation=cv2.INTER_CUBIC); V.sopra(o, b, 0, H * P - b.shape[0])
-    elif q == "1B":                                        # il faccione dietro il telefono, la Home intera
-        o = sfondo(luce, t, 800, 1.3, (220, 380)); z = slo(o.copy(), luce, 212, 700, 2.45, PARLA); y = 476 * P; o[:y] = z[:y]; telefono(o, leggi("giorno"), 220, 732, 252, 2); strato(o, tit)
     elif q == "2":                                         # il fumetto esce dallo schermo, stesso posto e stesse parole
-        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("sera"), 220, 612, 292, -2.5); u = P * 1.3; f = I.fumetto(DETTO[LINGUA], luce, u, round(393 * u)); gira(o, f, 20 + 393 * .65, 506 + 120 * .65, -2.5); strato(o, tit, luce)
-    elif q == "3":                                         # i widget veri da vicino, e Slo che saluta
-        o = sfondo(luce, t, 800, 1.3, (220, 560)); telefono(o, schermata_widget(), 220, 712, 372, 2); slo(o, luce, 338, 946, 1.22, ESULTA); strato(o, tit)
+        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("notte"), 220, 612, 292, -2.5); u = P * 1.3; f = I.fumetto(DETTO[LINGUA], luce, u, round(393 * u)); gira(o, f, 20 + 393 * .65, 506 + 120 * .65, -2.5); strato(o, tit, luce)
+    elif q == "3":                                         # i widget veri su uno sfondo nostro, e Slo che saluta
+        o = sfondo(luce, t, 800, 1.3, (220, 560)); telefono(o, schermata_widget(), 220, 706, 372, 2); slo(o, luce, 350, 940, .92, ESULTA); strato(o, tit)
     elif q == "4":
         o = sfondo(luce, t, 800, 1.3, (220, 520)); telefono(o, leggi("festa"), 212, 612, 292, -2.5); strato(o, A.carta_jolly(349, 470, .92, 12) + tit, luce)
     elif q == "5":
-        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("storico"), 206, 612, 292, 2.5); stacca(o, cv2.imread(OUT + "lavoro/grafico.png")[226:612, 26:414, ::-1].astype(np.float32) / 255, 312, 833, 212, -3); strato(o, tit)
+        o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("storico"), 206, 612, 292, 2.5); stacca(o, leggi("grafico"), 312, 833, 212, -3); strato(o, tit)
     elif q == "6":
         o = sfondo(luce, t, 800, 1.3); telefono(o, leggi("salute"), 206, 612, 292, -2.5); strato(o, targhe(ETICHETTE[LINGUA], 434, 338, passo=42) + tit, luce)
     cv2.imwrite(OUT + "pezzi/%s.png" % q, (np.clip(o, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8)); print(q, o.shape, flush=True)
 
 
+# --- immagine 3 ---------------------------------------------------------------------------------------------------------------------
+def trova(a):
+    """I due widget sulla pagina di prova dell'app (o sulla schermata Home): i due riquadri del nostro blu piu' grandi. Restituisce (x, y, w, h), prima il piccolo."""
+    m = ((a[..., 2] > .55) & (a[..., 2] - a[..., 0] > .45) & (a[..., 1] < .62)).astype(np.uint8); n, _, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
+    r = sorted(sorted((tuple(int(v) for v in q[:4]) for q in st[1:]), key=lambda q: -q[2] * q[3])[:2], key=lambda q: q[2])
+    assert len(r) == 2 and abs(r[0][2] / r[0][3] - 1) < .03 and abs(r[1][2] / r[1][3] - 338 / 158) < .05, r; return r
+
+
+def blocco(a, k, x, y):
+    """I widget del blocco schermo, dalla pagina di prova dell'app: li' sono bianchi trasparenti su una targhetta scura. Resta solo il bianco, con la sua trasparenza.
+    k = pixel per punto; x, y = angolo della targhetta (294 x 108)."""
+    z = a[round(y):round(y + 108 * k), round(x):round(x + 294 * k)]; f = np.median(z[round(8 * k):-round(8 * k), round(12 * k):-round(12 * k)].reshape(-1, 3), 0); m = np.clip(((z - f) / (1 - f)).min(2), 0, 1)
+    m = np.clip((m - .03) / .97, 0, 1); b = round(9 * k); m[:b] = m[-b:] = 0; m[:, :b] = m[:, -b:] = 0; return m
+
+
+def neve():
+    """Lo sfondo del telefono: le colline della Home sotto la neve, chiare perche' i widget blu si stacchino, col traguardo in fondo. Punti 440 x 956."""
+    lontana = "M-5,628 Q60,592 150,612 Q250,634 330,604 Q392,582 446,592 V960 H-5 Z"; colle = "M-5,676 Q90,630 200,652 Q300,672 446,640 V960 H-5 Z"; vicina = "M-5,742 Q120,700 236,722 Q340,740 446,706 V960 H-5 Z"; g = np.random.default_rng(5); s = ""
+    for _ in range(46):
+        x, y, q = g.uniform(0, 440), g.uniform(60, 600), g.uniform(1.4, 4.6); s += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" stroke="#8DB9E8" stroke-width=".8" stroke-opacity=".55"/>' % (x, y, q)
+    d = '<linearGradient id="ci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D2FF"/><stop offset=".62" stop-color="#EAF5FF"/></linearGradient>' + F.retino("ne", "#8FBBE8", 320, 640, 6, forza=.42)
+    onda = lambda p, c: '<path d="%s" fill="%s" stroke="%s" stroke-width="3"/>' % (p, c, INK)
+    return '<defs>%s</defs><rect width="440" height="956" fill="url(#ci)"/>%s' % (d, s) + onda(lontana, "#C6DDF6") + F.bandiera(66, 652, 62, 40, 26, sp=2.6) + onda(colle, "#E3F0FD") + onda(vicina, "#FFFFFF") + '<path d="%s" fill="url(#ne)"/>' % vicina
+
+
 def schermata_widget():
-    """La schermata Home vera coi widget nuovi (t057, solo la parte alta) sopra la stessa schermata intera di t052: stesso telefono, stesso sfondo."""
-    b = cv2.imread(T + "t052/iphone-widget-veri.png")[:, 1216:1216 + 594, ::-1].astype(np.float32) / 255; a = cv2.imread(T + "t057/T-057-widget.jpg")[64:64 + 633, 28:648, ::-1].astype(np.float32) / 255
-    k = 602 / 620; a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); y = 111; o = b.copy(); o[y:y + a.shape[0]] = a[:, 4:598]; return o
+    """Solo i widget di NEAT, com'erano disposti nell'immagine approvata della 1.3: piccolo, medio, blocco schermo. Misure di iOS sul telefono grande: 170 e 364 x 170 punti.
+    schermate/widget.png: la schermata Home coi due widget; schermate/blocco.png: la pagina di prova dell'app (debugWidget), da cui viene solo il blocco schermo."""
+    if os.path.exists(VERE + "widget.png"):
+        a = leggi("widget"); b = 4; piccolo, medio = (a[y + b:y + h - b, x + b:x + w - b] for x, y, w, h in trova(a))      # senza il filo di luce che iOS mette sul bordo
+    else:                                                  # i disegni di T-056, uguali all'app
+        print("   widget: PROVVISORIA, disegnata"); st = ("6.240", ("800", "più", "del solito"), 0); piccolo, medio = WG.due(False, st), WG.due(True, st)
+    a = leggi("blocco"); k, x, y = 360 / 402, 47, 521      # della provvisoria
+    if os.path.exists(VERE + "blocco.png"):
+        m = trova(a)[1]; k = m[2] / 338; x, y = m[0] + m[2] / 2 - 147 * k, m[1] + m[3] + 28 * k
+    o = np.zeros((H * P, W * P, 3), np.float32); strato(o, neve()); alto = 76
+    def posa(z, y, w, h):
+        z = cv2.resize(np.clip(z, 0, 1), (w * P, h * P), interpolation=cv2.INTER_CUBIC); f = WG.forma(h * P, w * P, 27 * P); x0, y0 = (W - w) * P // 2, y * P; c = np.zeros((H * P, W * P), np.float32); c[y0 + 8 * P:y0 + 8 * P + h * P, x0:x0 + w * P] = f[..., 0]
+        om = cv2.GaussianBlur(c, (0, 0), 9 * P)[..., None] * .26; o[:] = o * (1 - om) + WG.hx("#0B1B3A") * om; t = o[y0:y0 + h * P, x0:x0 + w * P]; t[:] = np.clip(z, 0, 1) * f + t * (1 - f)
+    posa(piccolo, alto, 170, 170); posa(medio, alto + 192, 364, 170); b = cv2.resize(blocco(a, k, x, y), (316 * P, 116 * P), interpolation=cv2.INTER_CUBIC)[..., None].clip(0, 1); posa(WG.hx("#26406B") * (1 - b) + b, alto + 384, 316, 116)
+    strato(o, '<g transform="scale(%g)">%s</g>' % (W / 393, F.stato("09:41").replace("#fff", INK))); return o
 
 
 def riga(nomi, w, m=26, colonne=6):
@@ -202,22 +276,26 @@ def riga(nomi, w, m=26, colonne=6):
 
 def foglio():
     jpg = lambda n, o: (cv2.imwrite(OUT + n, o, [cv2.IMWRITE_JPEG_QUALITY, 90]), print(n, o.shape, os.path.getsize(OUT + n) // 1024, "KB"))
-    jpg("T-060-store.jpg", riga("123456", 660, 26, 3)); jpg("T-060-store-in-fila.jpg", riga("123456", 520, 22)); jpg("T-060-prima.jpg", cv2.imread(OUT + "pezzi/1.png")); jpg("T-060-prima-A-B.jpg", riga(("1", "1B"), 880, 30, 2))
+    jpg("T-060-store.jpg", riga("123456", 660, 26, 3)); jpg("T-060-store-in-fila.jpg", riga("123456", 520, 22)); jpg("T-060-prima.jpg", cv2.imread(OUT + "pezzi/1.png"))
 
 
 def lingue():
-    """Solo i titoli, su blu, nelle tre lingue piu' difficili: quanto si rimpiccioliscono e se escono dal bordo."""
+    """Solo i titoli, su blu: quanto si rimpiccioliscono, se escono dal bordo, se tutti i segni sono del carattere giusto. Manca il titolo dove non e' ancora tradotto."""
+    global LINGUA
     r = []
-    for l in ("fr", "de", "ja"):
-        F.LINGUA = l if l in F.ALTRI else "it"; z = []
+    for l in [k for k in TITOLI if k != "it"]:
+        LINGUA = l; z = []
         for n in "123456":
-            o = np.zeros((H * P, W * P, 3), np.float32) + WG.hx("#1767DE"); strato(o, titolo(*TITOLI[l][n])); z.append(cv2.resize(o[:300 * P], (560, round(300 * 560 / 440)), interpolation=cv2.INTER_AREA))
+            o = np.zeros((H * P, W * P, 3), np.float32) + WG.hx("#1767DE")
+            if n in TITOLI[l]:
+                strato(o, titolo(*TITOLI[l][n]))
+            z.append(cv2.resize(o[:300 * P], (560, round(300 * 560 / 440)), interpolation=cv2.INTER_AREA))
         r.append(np.hstack([np.pad(q, ((6, 6), (6, 6), (0, 0)), constant_values=1) for q in z]))
-    F.LINGUA = "it"; cv2.imwrite(OUT + "T-060-titoli-lingue.png", (np.clip(np.vstack(r), 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
+    LINGUA = "it"; cv2.imwrite(OUT + "T-060-titoli-lingue.png", (np.clip(np.vstack(r), 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
 
 
 if __name__ == "__main__":
-    q = sys.argv[1:] or ["1", "1B", *"23456"]
+    q = sys.argv[1:] or [*"123456"]
     if q[0] in ("foglio", "lingue"):
         globals()[q[0]]()
     else:

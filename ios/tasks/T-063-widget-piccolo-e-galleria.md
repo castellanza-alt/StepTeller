@@ -37,3 +37,9 @@ Regole di sempre: test, Debug e Release, revisione indipendente del solo cambio,
 - **Limite nel commento:** da 70 a 170 caratteri, misurato: un testo di prova di 170 sta in 4 righe sull'SE, si legge intero e l'anteprima non rimpicciolisce. Vale per le lettere latine; in giapponese, cinese e coreano ce ne stanno circa la metà (stima). La più lunga oggi è lo spagnolo, 119.
 - 222 test, Debug e Release; nell'estensione compilata il testo nuovo c'è (controllati italiano, tedesco, giapponese).
 - **Galleria vera:** si legge tutta e non copre né l'anteprima né il pulsante, su SE e Pro Max. SE: italiano, spagnolo, tedesco e francese 3 righe, giapponese 2. Pro Max: spagnolo e tedesco 3, italiano, francese e giapponese 2. iOS non la taglia. Le altre lingue sono più corte e non le ho guardate; tranne l'italiano sull'SE, le ho viste con una build di prova con i testi del catalogo e il telefono in italiano.
+
+**Punto 3, Developer, 24/12/2026: «passi» accanto al numero, dal foglio di T-062 (da4787d).**
+
+- Nel catalogo cambiano sette valori: `w.lock.steps` in giapponese, coreano e due cinesi (歩, 걸음, 步, 步) e «還差多少分鐘» in tre testi del cinese tradizionale. Più la nota di contesto di `w.lock.steps`. Il limite di 170 caratteri è rimasto.
+- **Widget veri su iPhone, telefono in giapponese e poi in coreano, 6.240 passi:** nel medio e nel blocco schermo rettangolare la parola sta accanto al numero, sulla stessa base, intera e staccata il giusto. Niente coperto.
+- 222 test, Debug e Release. **Non provato:** gli stessi widget in cinese, e su SE e Pro Max.

@@ -1,6 +1,6 @@
 """T-060: i caratteri dei titoli hanno tutti i segni? python caratteri.py
-Legge le righe shot* di localizzazione/NEAT_store_tradotto.xlsx (testi approvati), i titoli di prova di store.py e, come prova piu' larga, tutti i testi dell'app.
-Per ogni lingua dice che cosa manca nel carattere intero (t060/caratteri, stessi file e SHA-256 di scripts/font_asia.py) e in quello ridotto dell'app. Da rifare dopo la traduzione."""
+Legge i titoli e le targhette di localizzazione/T-062-titoli.json (da store.py), la fascia bassa della Home, le righe shot* di NEAT_store_tradotto.xlsx (1.3) e, come prova piu' larga, tutti i testi dell'app.
+Per ogni lingua dice che cosa manca nel carattere intero (t060/caratteri, stessi file e SHA-256 di scripts/font_asia.py) e in quello ridotto dell'app."""
 import json, os, struct, sys, zipfile
 import xml.etree.ElementTree as ET
 sys.dont_write_bytecode = True
@@ -53,8 +53,8 @@ def main():
     anton, tutto = segni(APP + "Anton-Regular.ttf"), approvati(); mal = 0
     print("Anton: %d segni" % len(anton))
     for l in LINGUE:
-        bozze = [x for (r, s) in store.TITOLI.get(l, {}).values() for x in (*r, s)] + list(store.ETICHETTE.get(l, ()))
-        gruppi = (("approvati", tutto[l]), ("prova", bozze), ("tutta l'app", dell_app(l) if l in ASIA else []))
+        store.LINGUA = l; titoli = [x for (r, s) in store.TITOLI[l].values() for x in (*r, s)] + list(store.ETICHETTE[l]) + [store.testo_app(k) for k in ("unit.steps", "w.of", "home.togo.walk")] + [store.numero(12345)]
+        gruppi = (("titoli 2.0", titoli), ("store 1.3", tutto[l]), ("tutta l'app", dell_app(l) if l in ASIA else []))
         if l in ASIA:
             intero, ridotto = segni(INTERI + ASIA[l][0]), segni(APP + ASIA[l][1]); print("%s: %s, %d segni (nell'app %d)" % (l, ASIA[l][0], len(intero), len(ridotto)))
         for nome, testi in gruppi:

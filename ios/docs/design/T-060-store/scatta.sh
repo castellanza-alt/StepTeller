@@ -1,60 +1,74 @@
 #!/bin/bash
-# T-060: le schermate vere per le immagini dello store, in italiano, 1320 x 2868. Build Debug di 61856bb (task/T-059-faccione), dati finti delle prove.
-# Uso: scatta.sh APP [nome...]     APP = .../Debug-iphonesimulator/StepTeller.app     nomi: giorno notte festa storico grafico salute blocco solito (senza nomi: tutte)
-# Scrive t060/schermate/NOME.png, poi `python store.py`. Un simulatore solo, suo («T060»), spento alla fine (T060_ACCESO=1: resta acceso, da spegnere a mano); non cancella niente.
+# T-060: le schermate vere per le immagini dello store, dieci lingue di fila, 1320 x 2868. Build Debug del commit indicato dal Director, dati finti delle prove.
+# Uso: scatta.sh APP [lingua...]     APP = .../Debug-iphonesimulator/StepTeller.app     senza lingue: it en es fr de pt-BR ja ko zh-Hans zh-Hant (circa mezz'ora, in sottofondo)
+#      T060_NOMI="notte festa" scatta.sh APP de      solo quelle schermate; nomi: giorno notte festa storico grafico salute blocco widget
+# Scrive t060/schermate/<lingua>/NOME.png, poi `python store.py`. Un simulatore solo, suo («T060», iPhone 17 Pro Max), spento alla fine; non cancella niente.
+#
+# Lingua: si cambia quella del telefono, a simulatore spento, non solo quella dell'app: cosi' il widget, che e' un programma a parte, parla la stessa lingua. Poi si riaccende.
+# Widget: i due widget NEAT (piccolo e medio) sono gia' sulla schermata Home del simulatore, messi a mano una volta; restano anche dopo il riavvio e il cambio di build.
+#   Se stanno su un'altra pagina, a simulatore spento quella pagina diventa la prima (prima_pagina, con copia di IconState.plist). L'app conta 6.240 passi con un solito finto
+#   («ufficio») e lascia il confronto ai widget, che si ridisegnano perche' un attimo prima i passi erano altri. L'immagine e' la schermata Home vera.
 # Numeri: 6.240 passi alle 9:41 (Home di giorno, Storico, blocco schermo, widget), 7.300 alle 20:41, 10.400 alla festa; serie 22 e Jolly 3, 23 giorni alla festa: li danno gli stessi dati finti.
 # Ore: di notte 20:41 (la notte dell'app comincia alle 20:30, la spinta dei minuti alle 20). La festa e' alle 19:41: luce della sera, e dalle 20:30 con l'obiettivo preso Slo dorme.
-# L'ora e' vera per tutta l'app, non solo per Slo: il fuso (TZ) fa si' che adesso siano le 9:41 (o l'ora voluta) di oggi. Serve al confronto col solito, che l'app fa con l'orologio vero.
-# I giorni dello Storico sono quelli veri di oggi: di lunedi' il grafico ha una barra sola, da giovedi' in poi almeno quattro. Dal 25/12 al 6/1 debugNow al 20/12, se no arriva il regalo di Natale.
-# Attese lunghe: all'apertura il contatore sale da zero, e troppo presto si fotografa un numero a meta'.
-# T060_RAFFICA=cartella: di ogni nome fa una raffica, da cui si sceglie e si copia a mano in schermate/NOME.png (serve a festa e salute).
-# `solito`: niente immagine, l'app conta 6.240 passi con un solito finto («ufficio») e lascia ai widget il confronto, che vale due ore. I due widget si mettono a mano sulla schermata Home
-# (chiara): tenere premuto, Modifica, Aggiungi widget, NEAT; poi si salva widget.png.
-set -euo pipefail
-APP="$1"; shift; NOMI="${*:-giorno notte festa storico grafico salute blocco solito}"
-OUT="${T060_OUT:-/Volumes/SSD/Temp/NEAT/t060/schermate}"; BID=it.castellanza.stepteller; mkdir -p "$OUT"
+#   L'ora e' vera per tutta l'app, non solo per Slo: il fuso (TZ) fa si' che adesso siano le 9:41 (o l'ora voluta) di oggi. Serve al confronto col solito. In alto, l'ora come la scrive ogni paese.
+# Giorno: per Slo e' sempre T060_GIORNO, il 24/12/2026 (prima del regalo di Natale). Lo Storico e il confronto usano pero' il giorno vero, che non si puo' fingere: percio' tutte le lingue lo stesso
+#   giorno (si ferma se in schermate/ ce n'e' un altro), di giovedi' o venerdi' (prima la settimana ha poche barre; sabato e domenica il confronto direbbe 5.900 piu' del solito), fra le 9:41 e le 22:30.
+# Slo che esulta, occhi aperti: di notte, festa e salute si fa una raffica in t060/raffica, e store.py sceglie lo scatto piu' vicino a quello italiano approvato.
+set -Eeuo pipefail
+APP="$1"; shift; LINGUE="${*:-it en es fr de pt-BR ja ko zh-Hans zh-Hant}"; NOMI="${T060_NOMI:-giorno notte festa storico grafico salute blocco widget}"
+T060=/Volumes/SSD/Temp/NEAT/t060; OUT=$T060/schermate; RAFFICA=$T060/raffica; BID=it.castellanza.stepteller; GIORNO="${T060_GIORNO:-2026-12-24}"
+QUI="$(cd "$(dirname "$0")" && pwd)"; PY=/Volumes/SSD/Temp/NEAT/t037-animato/venv/bin/python; export PYTHONDONTWRITEBYTECODE=1; mkdir -p "$OUT" "$RAFFICA"
 [ -d "$APP" ] || { echo "non trovo $APP"; exit 1; }
-UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print(next((d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name']=='T060'),''))")
-if [ -z "$UDID" ]; then
-  RUNTIME=$(xcrun simctl list runtimes available -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS'];print(max(r,key=lambda x:[int(n) for n in x['version'].split('.')])['identifier'])")
-  UDID=$(xcrun simctl create T060 com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max "$RUNTIME")
-fi
-[ -n "${T060_ACCESO:-}" ] || trap 'xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true' EXIT
-xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl bootstatus "$UDID" -b >/dev/null
-xcrun simctl ui "$UDID" appearance light
-xcrun simctl install "$UDID" "$APP"
-xcrun simctl spawn "$UDID" defaults write $BID stepteller.reminder.on -bool NO
+OGGI=$(date +%F); case "$(date +%u)" in 4|5) ;; *) [ -n "${T060_FORZA:-}" ] || { echo "oggi non e' giovedi' o venerdi': vedi «Giorno» (T060_FORZA=1 per farlo lo stesso)"; exit 1; } ;; esac
+if [ -f "$OUT/giorno.txt" ] && [ "$(cat "$OUT/giorno.txt")" != "$OGGI" ] && [ -z "${T060_FORZA:-}" ]; then echo "le schermate sono del $(cat "$OUT/giorno.txt"): rifarle tutte (T060_FORZA=1)"; exit 1; fi
+echo "$OGGI" > "$OUT/giorno.txt"
 
+UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print(next((d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name']=='T060'),''))")
+[ -n "$UDID" ] || { echo "manca il simulatore «T060» (iPhone 17 Pro Max) coi due widget NEAT sulla schermata Home"; exit 1; }
+DATI=$(xcrun simctl list devices -j | python3 -c "import json,sys;print(next(d['dataPath'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['udid']==sys.argv[1]))" "$UDID")
+spegni() { xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true; }
+trap spegni EXIT; trap 'echo "fermo alla riga $LINENO (${L:-})"' ERR; INSTALLATA=
+
+paese() { case "$1" in it) echo it_IT ;; en) echo en_US ;; es) echo es_ES ;; fr) echo fr_FR ;; de) echo de_DE ;; pt-BR) echo pt_BR ;; ja) echo ja_JP ;; ko) echo ko_KR ;; zh-Hans) echo zh_CN ;; zh-Hant) echo zh_TW ;; *) echo "lingua sconosciuta: $1" >&2; exit 1 ;; esac; }
+mostra() { case "$1" in it|fr|de|pt-BR|zh-Hans) echo "$2" ;; es|ja) echo "${2#0}" ;; *) python3 -c "import sys;h,m=sys.argv[1].split(':');print('%d:%s'%((int(h)-1)%12+1,m))" "$2" ;; esac; }      # la stessa di ORE in store.py
 fuso() { python3 -c "
 import datetime as d,sys
 u=d.datetime.now(d.timezone.utc); h,m=map(int,sys.argv[1].split(':')); o=d.date.today(); x=round((d.datetime(o.year,o.month,o.day,h,m,30)-u.replace(tzinfo=None)).total_seconds()/60)
-assert -720<=x<=840,'a quest ora il fuso non basta: riprovare piu tardi'; print('GMT%s%02d%02d'%('+-'[x<0],abs(x)//60,abs(x)%60))" "$1"; }
-GIORNO="${T060_GIORNO:-$(date +%F)}"
+q=d.datetime.now(); assert (9,41)<=(q.hour,q.minute)<=(22,30),'si puo fare solo fra le 9:41 e le 22:30'; print('GMT%s%02d%02d'%('+-'[x<0],abs(x)//60,abs(x)%60))" "$1"; }
 
-scatta() { # nome ora attesa argomenti...
-  local nome=$1 ora=$2 attesa=$3; shift 3
-  xcrun simctl terminate "$UDID" $BID >/dev/null 2>&1 || true
-  xcrun simctl status_bar "$UDID" override --time "$ora" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
-  SIMCTL_CHILD_TZ=$(fuso "$ora") xcrun simctl launch --terminate-running-process "$UDID" $BID "$@" -stepteller.goal 10000 -stepteller.speed 4.0 \
-    -stepteller.debugNow "${GIORNO}T$ora" -AppleLanguages "(it)" -AppleLocale it_IT >/dev/null
-  sleep "$attesa"
-  if [ -n "${T060_RAFFICA:-}" ]; then      # piu' scatti di fila, per scegliere il momento (Slo che esulta, occhi aperti): RAFFICA/nome-01.png ...
-    for i in $(seq -w 1 "${T060_VOLTE:-12}"); do xcrun simctl io "$UDID" screenshot "$T060_RAFFICA/$nome-$i.png" >/dev/null 2>&1; done; echo "$nome: raffica"; return 0
-  fi
-  [ "$nome" != solito ] || { echo "solito: fatto"; return 0; }
-  xcrun simctl io "$UDID" screenshot "$OUT/$nome.png" >/dev/null 2>&1
-  echo "$nome $(sips -g pixelWidth -g pixelHeight "$OUT/$nome.png" | awk '/pixel/{printf "%s ",$2}')"
+telefono_in() { # lingua: a simulatore spento cambia lingua e paese del telefono e mette i widget sulla prima pagina
+  spegni; "$PY" "$QUI/simulatore.py" "$DATI" "$1" "$(paese "$1")" "$BID"
+  xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b >/dev/null
+  xcrun simctl ui "$UDID" appearance light; [ -n "$INSTALLATA" ] || { xcrun simctl install "$UDID" "$APP"; INSTALLATA=1; }; xcrun simctl spawn "$UDID" defaults write $BID stepteller.reminder.on -bool NO
 }
+barra() { xcrun simctl status_bar "$UDID" override --time "$(mostra "$L" "$1")" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100; }
+lancia() { # ora argomenti...
+  local ora=$1; shift; barra "$ora"; local tz; tz=$(fuso "$ora")
+  SIMCTL_CHILD_TZ=$tz xcrun simctl launch --terminate-running-process "$UDID" $BID "$@" -stepteller.goal 10000 -stepteller.speed 4.0 \
+    -stepteller.debugNow "${GIORNO}T$ora" -AppleLanguages "($L)" -AppleLocale "$(paese "$L")" >/dev/null
+}
+foto() { xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; }
+scatto() { # nome ora attesa argomenti...      attese lunghe: all'apertura il contatore sale da zero, e troppo presto si fotografa un numero a meta'
+  local nome=$1 ora=$2 attesa=$3; shift 3; lancia "$ora" "$@"; sleep "$attesa"; foto "$OUT/$L/$nome.png"; }
+raffica() { # nome ora attesa volte argomenti...
+  local nome=$1 ora=$2 attesa=$3 volte=$4; shift 4; lancia "$ora" "$@"; sleep "$attesa"
+  for i in $(seq -w 1 "$volte"); do foto "$RAFFICA/$nome-$i.png"; done; "$PY" "$QUI/store.py" scegli "$L" "$nome"; }
+
 S=-stepteller
-for n in $NOMI; do case "$n" in
-  giorno)  scatta giorno  09:41 16 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day ;;
-  notte)   scatta notte   20:41 16 $S.debugSteps 7300 $S.debugHistory 1 $S.themeMode night ;;
-  festa)   scatta festa   19:41 "${T060_ATTESA:-9}" $S.debugSteps 10400 $S.debugHistory 1 $S.themeMode day $S.debugLight sera $S.debugCelebrate goal ;;
-  storico) scatta storico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico ;;
-  grafico) scatta grafico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico $S.debugScroll 0.62 ;;
-  salute)  scatta salute  20:41 "${T060_ATTESA:-12}" $S.debugOnboarding 4 $S.themeMode night ;;
-  blocco)  scatta blocco  09:41 5 $S.debugSteps 6240 $S.debugWidget 1 $S.themeMode day ;;
-  solito)  xcrun simctl spawn "$UDID" defaults write group.$BID debugWidgetSteps -int 6240
-           scatta solito  09:41 6 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugSolito ufficio ;;
-  *) echo "nome sconosciuto: $n"; exit 1 ;;
-esac; done
+for L in $LINGUE; do
+  echo "== $L ($(date +%H:%M))"; mkdir -p "$OUT/$L"; telefono_in "$L"
+  for n in $NOMI; do case "$n" in
+    giorno)  scatto  giorno  09:41 16 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day ;;
+    notte)   raffica notte   20:41 16 10 $S.debugSteps 7300 $S.debugHistory 1 $S.themeMode night ;;
+    festa)   raffica festa   19:41 9 20 $S.debugSteps 10400 $S.debugHistory 1 $S.themeMode day $S.debugLight sera $S.debugCelebrate goal ;;
+    storico) scatto  storico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico ;;
+    grafico) scatto  grafico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico $S.debugScroll 0.62 ;;
+    salute)  raffica salute  20:41 12 12 $S.debugOnboarding 4 $S.themeMode night ;;
+    blocco)  scatto  blocco  09:41 5 $S.debugSteps 6240 $S.debugWidget 1 $S.themeMode day ;;
+    widget)  lancia 09:41 $S.debugSteps 6000 $S.debugHistory 1 $S.themeMode day; sleep 5
+             lancia 09:41 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugSolito ufficio; sleep 8
+             xcrun simctl terminate "$UDID" $BID >/dev/null 2>&1 || true; sleep 10; foto "$OUT/$L/widget.png" ;;
+    *) echo "nome sconosciuto: $n"; exit 1 ;;
+  esac; echo "   $n"; done
+done
+echo "fatto ($(date +%H:%M))"

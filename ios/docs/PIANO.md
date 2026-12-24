@@ -12,7 +12,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 ## 2. Ultima build
 | Versione | Build | Stato | Provata da William | Note |
 |---|---|---|---|---|
-| 2.0 | 1.264.1 | **partita alle 8:17 del 24/12/2026** (ramo `uscita/2.0-prova`, 8b06e70, codice uguale a 440f7e1: città d'inverno, sciarpa, solito, frasi nuove, dieci lingue; D-075) | da provare | non in `main` |
+| 2.0 | 1.264.1 | su TestFlight, gruppo «Personale», dalle 8:36 del 24/12/2026 (ramo `uscita/2.0-prova`, 8b06e70, codice uguale a 440f7e1: città d'inverno, sciarpa, solito, frasi nuove, dieci lingue; D-075) | da provare | non in `main` |
 | 2.0 | 1.263.1 | su TestFlight, gruppo «Personale», dalle 19:18 del 23/12/2026 (ramo `uscita/2.0-prova`, ef52e55: tutta l'app nello stile di D-065, T-041 M4; ancora «bandierina» e simboli sulla strada) | da provare | non in `main` |
 | 2.0 | 1.262.1 | su TestFlight, gruppo «Personale», dalle 16:00 del 23/12/2026 (ramo `uscita/2.0-prova`, c67d5e8: Home nuova T-042, entrata di Slo T-040, icona T-043) | da provare | non in `main` |
 | 2.0 | 1.261.1 | su TestFlight, gruppo «Personale», dalle 1:42 del 23/12/2026 (ramo `uscita/2.0-prova`, codice 45063ef; T-039). Prima di lei 1.258.1 e 1.260.1, superate | **vista, 23/12** («molto bene, facciamo solo qualche cambiamento» → T-040) | non in `main` |

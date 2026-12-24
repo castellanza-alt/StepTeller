@@ -159,7 +159,7 @@ struct SectionTitle: View {
     init(_ text: String) { self.text = text }
     @Environment(\.slo) private var c
     var body: some View {
-        Text(text).slo(20, .heavy, relativeTo: .title3).foregroundStyle(c.onSky)
+        WholeText(text, 20, .heavy, relativeTo: .title3).foregroundStyle(c.onSky)
             .accessibilityAddTraits(.isHeader)
             .padding(.top, 24).padding(.bottom, 9).padding(.leading, 4)
     }

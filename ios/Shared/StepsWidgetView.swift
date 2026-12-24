@@ -307,7 +307,7 @@ struct LockCircular: View {
         .foregroundStyle(.white)
         .privacySensitive()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(plan.map { L10n.text(Phrase("w.vo.steps", .number($0.steps), .number($0.goal))) } ?? L10n.text("w.vo.none.short"))
+        .accessibilityLabel(plan.map { L10n.plain(Phrase("w.vo.steps", .number($0.steps), .number($0.goal))) } ?? L10n.plain("w.vo.none.short"))
     }
 }
 

@@ -139,12 +139,13 @@ public enum SloVoice {
         let newDay = Phrase("slo.newDay", .number(d.goal)), level = Phrase("slo.level")
         func ahead(_ n: Int) -> Phrase { Phrase("slo.ahead", .number(n)) }
         func behind(_ n: Int) -> Phrase { Phrase("slo.behind", .number(n), .number(d.minutes(for: n)), plural: d.minutes(for: n)) }
-        /// In the evening the usual takes turns with the line of the hour.
+        /// In the evening the usual takes turns with the line of the hour. Never more steps than the goal still asks: whoever usually walks
+        /// far beyond it is not told to.
         func evening(_ line: Phrase) -> [Phrase] {
             switch d.standing {
             case .ahead(let n): [line, ahead(n)]
-            case .behind(let n): [line, behind(n)]
-            case .level, nil: [line]
+            case .behind(let n) where n <= left: [line, behind(n)]
+            case .behind, .level, nil: [line]
             }
         }
         let minutes = d.minutes(for: left)
@@ -152,7 +153,7 @@ public enum SloVoice {
         let push = left == 1 ? Phrase("slo.push.last") : Phrase("slo.push", .number(left), .number(minutes), plural: minutes)
         let ten = Phrase("slo.ten", .number(SloDay.inTenMinutes(stepsPerMinute: d.stepsPerMinute)))
         switch d.situation {
-        case .noData: return [Phrase("slo.noData")]
+        case .noData: return [noData]
         case .morning: return [named(name, Phrase("slo.morning")) { Phrase("slo.morning.name", $0) }, newDay]
         case .towards: return towards + (d.standing == .level ? [level] : [])
         case .near: return [counted(SloTexts.near[min(stop, 2)], toNext)]
@@ -161,7 +162,7 @@ public enum SloVoice {
         case .ahead, .behind:
             switch d.standing {
             case .ahead(let n): return [ahead(n)]
-            case .behind(let n): return [behind(n), counted(SloTexts.thereIsTime[min(stop, 2)], d.minutes(for: toNext))]
+            case .behind(let n): return [counted(SloTexts.thereIsTime[min(stop, 2)], d.minutes(for: toNext))] + (n <= left ? [behind(n)] : [])
             case .level, nil: return towards
             }
         case .eveningNear: return evening(counted("slo.evening.near", minutes))
@@ -194,6 +195,9 @@ public enum SloVoice {
     }
 
     // MARK: the other places
+
+    /// Health gives no steps: the same in the Home and in the History.
+    public static let noData = Phrase("slo.noData")
 
     /// First line of the «Jolly used» card. Who opens NEAT after some days hears the true day, not «Ieri». `day` is a `DayKey`: the name of the
     /// day, from a week ago on also with the date.

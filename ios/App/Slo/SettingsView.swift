@@ -35,7 +35,7 @@ struct SettingsView: View {
                     .multilineTextAlignment(type.isAccessibilitySize ? .leading : .trailing)
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($nameFocused)
-                    .accessibilityLabel(L10n.text("set.name"))
+                    .accessibilityLabel(L10n.plain("set.name"))
             }
             .contentShape(Rectangle()).onTapGesture { nameFocused = true }
             .paperCard()
@@ -60,7 +60,7 @@ struct SettingsView: View {
                     NumberField(value: store.goal, alignment: .center, onEdit: { store.goal = $0 }, isFocused: $goalFocused)
                         .anton(42).foregroundStyle(c.ink).tint(c.redText)
                         .minimumScaleFactor(0.7)
-                        .accessibilityLabel(L10n.text("goal.field.vo"))
+                        .accessibilityLabel(L10n.plain("goal.field.vo"))
                     Text(L10n.text("goal.unit")).slo(14, .bold, relativeTo: .footnote).foregroundStyle(c.muted)
                 }
             }
@@ -116,13 +116,13 @@ struct SettingsView: View {
                     link(L10n.text("set.streak.how"), showRules ? Sign.up : Sign.down)
                 }
                 .buttonStyle(.plain)
-                .accessibilityValue(L10n.text(showRules ? "set.open.vo" : "set.closed.vo"))
+                .accessibilityValue(L10n.plain(showRules ? "set.open.vo" : "set.closed.vo"))
                 if showRules {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(Self.rules, id: \.self) { rule in
                             HStack(alignment: .firstTextBaseline, spacing: 9) {
                                 RuleMark().fill(c.redText).frame(width: 8, height: 8).accessibilityHidden(true)
-                                Text(rule).slo(15, .medium, relativeTo: .subheadline).foregroundStyle(c.ink)
+                                WholeText(rule, 15, .medium, relativeTo: .subheadline).foregroundStyle(c.ink)
                             }
                         }
                     }
@@ -197,6 +197,7 @@ struct SettingsView: View {
         }
         .padding(.horizontal, 15).padding(.vertical, 8)
         .frame(maxWidth: .infinity, minHeight: 51, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func started(_ date: DateFormatter) -> some View {
@@ -208,17 +209,17 @@ struct SettingsView: View {
 
     private func link(_ title: String, _ sign: String) -> some View {
         HStack {
-            Text(title).slo(17, .semibold).multilineTextAlignment(.leading)
+            WholeText(title, 17, .semibold).multilineTextAlignment(.leading)
             Spacer()
             Sign(drawing: sign).ink().frame(width: 20, height: 20)
         }
         .foregroundStyle(c.ink)
-        .padding(.horizontal, 15).padding(.vertical, 8).frame(minHeight: 51).contentShape(Rectangle())
+        .padding(.horizontal, 15).padding(.vertical, 8).frame(minHeight: 51).fixedSize(horizontal: false, vertical: true).contentShape(Rectangle())
     }
 
     private func toggle(_ title: String, _ on: Binding<Bool>) -> some View {
-        Toggle(isOn: on) { Text(title).slo(17, .semibold).foregroundStyle(c.ink) }
-            .toggleStyle(SloToggle()).padding(.horizontal, 15).padding(.vertical, 8).frame(minHeight: 51)
+        Toggle(isOn: on) { WholeText(title, 17, .semibold).multilineTextAlignment(.leading).foregroundStyle(c.ink) }
+            .toggleStyle(SloToggle()).padding(.horizontal, 15).padding(.vertical, 8).frame(minHeight: 51).fixedSize(horizontal: false, vertical: true)
     }
 
     private func address(_ value: Address, _ title: String) -> some View {
@@ -226,7 +227,7 @@ struct SettingsView: View {
     }
 
     private func note(_ text: String) -> some View {
-        Text(text).slo(14, .medium, relativeTo: .footnote).foregroundStyle(c.onSkyMuted).fixedSize(horizontal: false, vertical: true)
+        WholeText(text, 14, .medium, relativeTo: .footnote).foregroundStyle(c.onSkyMuted)
             .padding(.top, 9).padding(.horizontal, 4)
     }
 

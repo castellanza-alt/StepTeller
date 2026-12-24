@@ -164,7 +164,7 @@ struct SloWords: View {
         text.runs.reduce(Text("")) { text, run in
             text + Text(run.text).foregroundColor(run.red ? c.redText : c.ink)
         }
-        .accessibilityLabel(text.plain.replacingOccurrences(of: "\n", with: " "))
+        .accessibilityLabel(LineRule.spoken(text.plain).replacingOccurrences(of: "\n", with: " "))
     }
 }
 

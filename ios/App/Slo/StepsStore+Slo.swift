@@ -21,6 +21,9 @@ extension StepsStore {
     /// The streak on screen is the saved one or a counted one.
     var knowsStreak: Bool { !lacksData && (history.showsCachedStreak || history.refreshedAt != nil) }
 
+    /// The longest streak and the way to the next Jolly come only from a count of the days: the saved streak does not have them.
+    var knowsDays: Bool { knowsStreak && history.counted }
+
     func sloDay(now: Date = AppClock.now()) -> SloDay {
         let t = Calendar.current.dateComponents([.hour, .minute], from: now)
         let streak = history.streak

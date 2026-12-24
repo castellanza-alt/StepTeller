@@ -18,14 +18,29 @@ enum L10n {
         }
         // after the values already written, the number that chooses the plural
         if let n = p.plural { values.append(n) }
-        guard !values.isEmpty else { return words }
-        let text = String(format: words, locale: locale, arguments: values)
+        func kept(_ text: String) -> String { L10n.kept(text, locale) }
+        guard !values.isEmpty else { return kept(words) }
+        let text = kept(String(format: words, locale: locale, arguments: values))
         guard p.values.contains(where: { if case .day = $0 { true } else { false } }) else { return text }
         return text.prefix(1).uppercased(with: locale) + text.dropFirst()
     }
 
+    /// Where a line may end (`LineRule`). Kept in memory: the same few texts are asked again at every drawing, and Japanese is split into words.
+    private static func kept(_ text: String, _ locale: Locale) -> String {
+        if let known = lines.object(forKey: text as NSString) { return known as String }
+        let new = LineRule.kept(text, japanese: locale.language.languageCode == .japanese)
+        lines.setObject(new as NSString, forKey: text as NSString)
+        return new
+    }
+    private static let lines: NSCache<NSString, NSString> = {
+        let cache = NSCache<NSString, NSString>()
+        cache.countLimit = 400
+        return cache
+    }()
+
     /// Without the marks of the red parts, to be read aloud.
-    static func plain(_ p: Phrase) -> String { MarkedText(text(p)).plain }
+    static func plain(_ key: String) -> String { plain(Phrase(key)) }
+    static func plain(_ p: Phrase) -> String { LineRule.spoken(MarkedText(text(p)).plain) }
 
     /// In this language feminine, masculine and neutral are not the same words: only then there is something to choose (D-074).
     static let addressMatters = Set(Address.allCases.map { SloVoice.addressed($0).map(text) }).count > 1
@@ -38,7 +53,7 @@ enum L10n {
         return words.replacingOccurrences(of: "\n", with: ["ja", "zh"].contains(locale.language.languageCode?.identifier ?? "") ? "" : " ")
     }
 
-    static func text(_ n: Notice) -> ReminderContent { ReminderContent(title: text(n.title), body: text(n.body)) }
+    static func text(_ n: Notice) -> ReminderContent { ReminderContent(title: LineRule.spoken(text(n.title)), body: LineRule.spoken(text(n.body))) }
 
     /// A text still without translation is shown in Italian.
     private static func find(_ key: String, _ table: String) -> (String, Locale) {

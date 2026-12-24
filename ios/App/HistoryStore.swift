@@ -36,6 +36,8 @@ final class HistoryStore {
     /// Until the first read from Health the streak shown is the one saved by the previous launch: computing
     /// it from an empty history would flash 0 (and push 0 to the widget).
     private(set) var showsCachedStreak = false
+    /// Health has given the days at least once: an empty answer after that does not take back what was counted.
+    private(set) var counted = false
 
     private enum Keys {
         static let goals = "stepteller.goalHistory"
@@ -106,6 +108,7 @@ final class HistoryStore {
             lastRefresh = nil
         } else {
             records = result
+            counted = true
             showsCachedStreak = false
         }
         recompute()

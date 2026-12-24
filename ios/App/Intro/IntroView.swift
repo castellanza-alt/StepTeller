@@ -148,8 +148,8 @@ struct IntroView: View {
         let size: CGSize, safeTop: CGFloat
         /// Top of the button; the controls; the white edge of the meadow on the left; her feet.
         var button: CGFloat = 0, controls: CGFloat = 0, edge: CGFloat = 0
-        /// How large she is.
-        var k: CGFloat = 1
+        /// How large she is, and how far over the edge she stands.
+        var k: CGFloat = 1, foot: CGFloat = 44
         /// Nothing over the bubble above this.
         var roof: CGFloat = 0
 
@@ -165,7 +165,7 @@ struct IntroView: View {
         /// The meadow without controls, and her feet there: the world is laid here, and goes up.
         var restEdge: CGFloat { base + 694 * u }
         var restFeet: CGFloat { restEdge - 44 * u }
-        var feet: CGFloat { edge - 44 * u }
+        var feet: CGFloat { edge - foot * u }
         var bubble: CGFloat { feet - 187 * u * k - gap }
     }
 
@@ -186,7 +186,12 @@ struct IntroView: View {
             l.edge = l.controls - l.grass
         }
         l.roof = written ? max(l.safeTop, 20) + 4 : 72 + l.up + 17
-        l.k = min(1, max(0.62, (l.feet - l.gap - (bubbles[screen] ?? 0) - l.roof) / (187 * u)))
+        let k = (l.feet - l.gap - (bubbles[screen] ?? 0) - l.roof) / (187 * u)
+        l.k = min(1, max(0.62, k))
+        // very large letters: smaller still, and lower, before the words have to scroll
+        let less = min(1, max(0, (0.62 - k) * 187 / (0.22 * 187 + 28)))
+        l.k -= 0.22 * less
+        l.foot -= 28 * less
         return l
     }
     /// Until they are measured.
@@ -263,7 +268,7 @@ struct IntroView: View {
                         .id(screen)
                         .transition(.opacity)
                 }
-                .dynamicTypeSize(...(screen == 2 || screen == 6 ? (l.short ? .xLarge : .xxxLarge) : .accessibility1))     // the two fullest screens
+                .dynamicTypeSize(...largest(l))
                 bottom(l)
             }
         }
@@ -280,7 +285,7 @@ struct IntroView: View {
                 }
             }
             Color.clear.frame(width: 180, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
-                .accessibilityElement().accessibilityLabel(L10n.text(Phrase("first.page.vo", .number(red), .number(all))))
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("first.page.vo", .number(red), .number(all))))
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .opacity(entering || !present ? 0 : 1)
@@ -305,7 +310,13 @@ struct IntroView: View {
 
     private var announcement: Int { screen == 0 ? min(beat, 3) : 0 }
 
-    /// Over her head, it grows upwards; when it has no more room it scrolls.
+    /// The letters of the screen, up to the largest its bubble and its controls take. Screens 2 and 6 are the fullest.
+    private func largest(_ l: Layout) -> DynamicTypeSize {
+        screen == 2 || screen == 6 ? (l.short ? .xLarge : .xxxLarge) : .accessibility1
+    }
+
+    /// Over her head, it grows upwards; when it has no more room the question stays and what is under it scrolls, in smaller letters only
+    /// if two of its lines would not be seen.
     private func bubble(_ l: Layout) -> some View {
         let words = words(short: l.short)
         return ZStack(alignment: .bottomLeading) {
@@ -317,7 +328,12 @@ struct IntroView: View {
                 }
                 .hidden().accessibilityHidden(true).allowsHitTesting(false)
                 Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
-                    ViewThatFits(in: .vertical) { words.reading($reading); ScrollView { words.reading($reading) } }
+                    ViewThatFits(in: .vertical) {
+                        words.reading($reading)
+                        ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small, .xSmall].filter { $0 <= min(type, largest(l)) }, id: \.self) { size in
+                            ReadOn(words: words.reading($reading), tight: l.short).dynamicTypeSize(size)
+                        }
+                    }
                 }
                 .id("\(screen)-\(announcement)")
                 .transition(still ? .opacity : .asymmetric(insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .opacity), removal: .opacity))
@@ -372,7 +388,7 @@ struct IntroView: View {
                     .textContentType(.givenName).textInputAutocapitalization(.words).autocorrectionDisabled()
                     .submitLabel(.done).focused($typing)
                     .onSubmit { answerName() }
-                    .accessibilityLabel(L10n.text("set.name.field"))
+                    .accessibilityLabel(L10n.plain("set.name.field"))
                 if SloVoice.cleanName(name) != nil {
                     RoundButton(sign: Sign.next, label: L10n.text("first.next"), red: true) { answerName() }
                         .transition(still ? .opacity : .scale.combined(with: .opacity))
@@ -466,7 +482,7 @@ struct IntroView: View {
                 .offset(x: -24)
             }
             .allowsHitTesting(false)
-            .accessibilityElement(children: .ignore).accessibilityLabel(L10n.text("first.road.goal"))
+            .accessibilityElement(children: .ignore).accessibilityLabel(L10n.plain("first.road.goal"))
     }
     private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, _ l: Layout) -> some View {
         ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: true) }
@@ -788,25 +804,99 @@ private struct BubbleWords: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let focus { heading.accessibilityAddTraits(.isHeader).accessibilityFocused(focus) } else { heading }
-            if let sub {
-                // «*…*» in the small text is only bolder
-                MarkedText(L10n.text(sub)).runs.reduce(Text("")) { text, run in
-                    text + (run.red ? Text(run.text).foregroundColor(c.ink).fontWeight(.heavy) : Text(run.text))
-                }
-                .slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words)
+        VStack(alignment: .leading, spacing: 4) { heading; more }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+    @ViewBuilder var heading: some View {
+        let text = SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2).fixedSize(horizontal: false, vertical: true)
+        if let focus { text.accessibilityAddTraits(.isHeader).accessibilityFocused(focus) } else { text }
+    }
+    /// Under the question.
+    @ViewBuilder var more: some View {
+        if let sub {
+            // «*…*» in the small text is only bolder
+            small(MarkedText(L10n.text(sub)).runs.reduce(Text("")) { text, run in
+                text + (run.red ? Text(run.text).foregroundColor(c.ink).fontWeight(.heavy) : Text(run.text))
+            })
+        }
+        if let foot {
+            DashedLine().padding(.top, 5)
+            Text(L10n.text(foot)).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+    func small(_ text: Text) -> some View {
+        text.slo(short ? 14 : 16, .semibold, relativeTo: .callout).foregroundStyle(SloPalette.words).fixedSize(horizontal: false, vertical: true)
+    }
+    /// One line of the small text, or two: to know how tall a line is, in the letters of this language.
+    func lines(_ n: Int) -> some View {
+        let sign = sub.map { L10n.text($0).first { $0.isLetter }.map(String.init) ?? "A" } ?? "A"
+        return small(Text(Array(repeating: sign, count: n).joined(separator: "\n"))).hidden().accessibilityHidden(true)
+    }
+}
+
+/// The question whole, and under it the rest that scrolls by whole lines: no line is ever cut, and an arrow on the edge says there is more.
+private struct ReadOn: View {
+    let words: BubbleWords
+    let tight: Bool
+    /// The height of a line; how much of the rest is seen, and where it ends.
+    @State private var line: CGFloat = 0
+    @State private var seen: CGFloat = 0
+    @State private var bottom: CGFloat = 0
+    @Environment(\.slo) private var c
+
+    var body: some View {
+        WholeLines {
+            words.heading.frame(maxWidth: .infinity, alignment: .leading)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 4) { words.more }.frame(maxWidth: .infinity, alignment: .leading)
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).maxY } action: { bottom = $0 }
             }
-            if let foot {
-                DashedLine().padding(.top, 5)
-                Text(L10n.text(foot)).slo(short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(SloPalette.small)
-                    .fixedSize(horizontal: false, vertical: true)
+            .scrollIndicators(.hidden).scrollTargetBehavior(ByLines(line: line))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { seen = $0 }
+            words.lines(1).onGeometryChange(for: CGFloat.self) { $0.size.height } action: { line = $0 }
+            words.lines(2)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if bottom - seen > 2 {
+                Sign(drawing: Sign.down).ink(3).frame(width: 27, height: 27)
+                    .background(Circle().fill(Comic.white).overlay(Circle().stroke(c.ink, lineWidth: 2.5)))
+                    .offset(x: 12, y: tight ? 27 : 30)          // on the edge of the bubble, past the words
+                    .allowsHitTesting(false).accessibilityHidden(true).transition(.opacity)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(.easeOut(duration: 0.2), value: bottom - seen > 2)
     }
-    private var heading: some View {
-        SloWords(title).slo(short ? 22 : 24, .black, relativeTo: .title2).fixedSize(horizontal: false, vertical: true)
+
+    /// It stops where a line begins.
+    private struct ByLines: ScrollTargetBehavior {
+        let line: CGFloat
+        func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+            guard line > 0 else { return }
+            let most = max(0, context.contentSize.height - context.containerSize.height)
+            target.rect.origin.y = min(most, max(0, (target.rect.minY / line).rounded() * line))
+        }
+    }
+
+    /// The question, then as many whole lines as there is room for; at least two, or it does not fit.
+    private struct WholeLines: SwiftUI.Layout {
+        private static let gap: CGFloat = 4
+        private func heights(_ proposal: ProposedViewSize, _ subviews: Subviews) -> (question: CGFloat, rest: CGFloat) {
+            let free = ProposedViewSize(width: proposal.width, height: nil)
+            let question = subviews[0].sizeThatFits(free).height, all = subviews[1].sizeThatFits(free).height
+            let one = subviews[2].sizeThatFits(.unspecified).height, line = max(1, subviews[3].sizeThatFits(.unspecified).height - one)
+            guard let room = proposal.height, room.isFinite else { return (question, min(all, one + line)) }
+            let left = room - question - Self.gap
+            return (question, left >= all ? all : max(0, one + ((left - one) / line + 0.01).rounded(.down) * line))
+        }
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            let h = heights(proposal, subviews)
+            return CGSize(width: proposal.width ?? 0, height: h.question + Self.gap + h.rest)
+        }
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+            let h = heights(ProposedViewSize(bounds.size), subviews)
+            subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: h.question))
+            subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + h.question + Self.gap), proposal: ProposedViewSize(width: bounds.width, height: h.rest))
+            for hidden in subviews.dropFirst(2) { hidden.place(at: bounds.origin, proposal: .unspecified) }
+        }
     }
 }

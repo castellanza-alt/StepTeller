@@ -1,4 +1,5 @@
 import CoreText
+import StepTellerCore
 import SwiftUI
 import UIKit
 
@@ -33,7 +34,7 @@ enum ComicType {
     /// Outline with the baseline at y 0, starting from x 0, and its width.
     static func outline(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> (path: CGPath, width: CGFloat) {
         let string = NSMutableAttributedString()
-        for character in text {
+        for character in LineRule.spoken(text) {
             string.append(NSAttributedString(string: String(character), attributes: [
                 NSAttributedString.Key(kCTFontAttributeName as String): font(character, size, rounded: rounded),
                 NSAttributedString.Key(kCTKernAttributeName as String): spacing]))

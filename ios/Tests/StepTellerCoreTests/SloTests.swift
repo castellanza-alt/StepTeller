@@ -117,7 +117,7 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(all(day(6_000, at: 15, usual: .level)), two + ["Sei in linea col tuo solito."])
         XCTAssertEqual(all(day(6_000, at: 15, usual: .ahead(1_300))), ["Sei avanti: 1.300 passi più del solito."])
         XCTAssertEqual(all(day(1_500, at: 16, usual: .behind(1_200))),
-                       ["1.200 passi meno del solito. Cammina 12 minuti e sei in pari.", "C'è tempo. Cammina ancora 10 minuti e siamo a un quarto."])
+                       ["C'è tempo. Cammina ancora 10 minuti e siamo a un quarto.", "1.200 passi meno del solito. Cammina 12 minuti e sei in pari."])
         XCTAssertEqual(all(day(7_499, at: 15)), ["Quasi a tre quarti: ancora 1 passo."])
         XCTAssertEqual(all(day(8_000, at: 15)), ["Ancora 2.000 passi e siamo all'obiettivo.", "Cammina ancora 20 minuti e siamo all'obiettivo."])
         XCTAssertEqual(SloVoice.lines(day(9_000, at: 15), name: nil, address: .neutral).map { it($0) }, ["Quasi finito! Ancora *1.000* passi."])
@@ -143,6 +143,24 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(SloVoice.touch.map { it($0) }, ["Vado piano, ma arrivo sempre.", "Un passo tuo, un passo mio.", "Che freddo! Camminando passa.", "Ti piace la sciarpa?"])
         XCTAssertEqual(it(SloVoice.ready(name: "Marta", address: .feminine)), "Pronta, *Marta*?\nSi parte!")
         XCTAssertEqual(it(SloVoice.ready(name: nil, address: .neutral)), "Si parte!")
+    }
+
+    /// A goal much lower than the usual: never more steps than the goal still asks (T-051).
+    func testBehindNeverAsksMoreThanTheGoal() {
+        func all(_ steps: Int, at hour: Int, goal: Int = 3_000, behind n: Int) -> [String] {
+            SloVoice.lines(day(steps, at: hour, goal: goal, before: steps, usual: .behind(n)), name: nil, address: .neutral).map { plain($0) }
+        }
+        let time = "C'è tempo. Cammina ancora 7 minuti e siamo a metà.", evening = "Un giro di 22 minuti e per oggi abbiamo finito."
+        let behind = "2.200 passi meno del solito. Cammina 22 minuti e sei in pari."
+        XCTAssertEqual([2_200, 2_300, 8_500].map { all(800, at: 15, behind: $0) }, [[time, behind], [time], [time]])
+        XCTAssertEqual([2_200, 2_300, 8_500].map { all(800, at: 19, behind: $0) }, [[evening, behind], [evening], [evening]])
+        XCTAssertEqual(all(500, at: 18, goal: 6_000, behind: 5_600), ["Ogni passo conta, anche stasera."])
+        // whatever the hour, the number said never goes past the goal
+        for hour in 0..<24 { for steps in stride(from: 0, to: 3_000, by: 50) { for n in stride(from: 500, through: 9_000, by: 500) {
+            for line in SloVoice.lines(day(steps, at: hour, goal: 3_000, usual: .behind(n)), name: nil, address: .neutral) where line.key == "slo.behind" {
+                XCTAssertLessThanOrEqual(n, 3_000 - steps, "\(steps) \(hour)")
+            }
+        } } }
     }
 
     /// From 20 to 22 she pushes, whatever the usual (D-073).

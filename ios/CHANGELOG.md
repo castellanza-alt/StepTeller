@@ -86,6 +86,11 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   dove cambia le parole (D-074); titoli giapponesi, coreani e cinesi con tutti i segni nel loro carattere, e una prova che nessuno manchi; percorso di
   Impostazioni come lo scrive iOS. Corretti: i numeri della schermata dell'obiettivo, scritti all'italiana in ogni lingua; «Iniziata il», tagliata in tedesco,
   spagnolo e portoghese; «passi» troppo sottile nel widget in giapponese, coreano e cinese; «Schritte» per intero nello Storico in tedesco.
+- Difetti minori del collaudo (T-051): vista la festa, la notifica «Obiettivo raggiunto!» di quel giorno si toglie; «passi meno del solito» non chiede mai
+  più passi di quanti ne mancano all'obiettivo; numero e parola restano insieme a fine riga in ogni lingua, e in giapponese si va a capo tra le parole. Col
+  testo ingrandito: nel primo avvio la domanda è sempre intera e il resto scorre a righe intere, con una freccia che dice che c'è altro; in Storico,
+  Impostazioni e Home niente puntini né parole spezzate. Storico: senza i dati di Salute Slo dice che non vede i passi, e finché i dati non sono arrivati
+  c'è un trattino al posto dello 0.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

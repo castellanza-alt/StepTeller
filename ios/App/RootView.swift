@@ -334,7 +334,10 @@ extension RootView {
     private func markSeen() {
         guard let party, show.past(show.score.button), UIApplication.shared.applicationState == .active else { return }
         switch party {
-        case .goal: celebratedDay = Self.dayName(stageDay)
+        case .goal:
+            celebratedDay = Self.dayName(stageDay)
+            // taken at night with the app away, its notification waits for 08:00: she has just told it
+            EventNotifier.withdraw([StreakEvent(kind: .goalReached, day: DayKey.of(stageDay, calendar: .current), streak: 0, jolly: 0)])
         case .jolly(let card): store.sawPopup(card)
         }
     }

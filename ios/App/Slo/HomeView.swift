@@ -376,7 +376,7 @@ struct HomeView: View {
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
             Color.clear.frame(width: 120 * u, height: 187 * u)
                 .allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel("Slo").accessibilityHint(L10n.text("home.touch.vo"))
+                .accessibilityElement().accessibilityLabel("Slo").accessibilityHint(L10n.plain("home.touch.vo"))
                 .accessibilityAddTraits(.isButton).accessibilityAction { touch() }
                 .accessibilityAction(named: Text(verbatim: L10n.text(HomeTexts.ahead))) { lookAhead() }
                 .accessibilitySortPriority(8)
@@ -408,22 +408,36 @@ struct HomeView: View {
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
                 .accessibilityElement()
-                .accessibilityLabel(L10n.text(HomeTexts.spoken(store.plan))).accessibilitySortPriority(9).accessibilityHidden(!known)
+                .accessibilityLabel(L10n.plain(HomeTexts.spoken(store.plan))).accessibilitySortPriority(9).accessibilityHidden(!known)
                 .offset(x: 16, y: l.base + (large ? 560 : 665) * u)
         }
     }
 
     /// `largest`: how far the words follow «Larger Text»; less where they would not fit whole.
     private func bubble(_ line: SloLine, u: CGFloat, short: Bool, largest: DynamicTypeSize) -> some View {
-        Bubble(tail: 112 * u - 16 - 6, tight: short) {
-            SloWords(line.phrase).slo(short ? 19 : 20, .bold, relativeTo: .title3).lineLimit(short ? 3 : 4).minimumScaleFactor(0.7)
-                .fixedSize(horizontal: false, vertical: !large)
-                .frame(minWidth: 112 * u)
+        Group {
+            if large {
+                // the largest letters with which the sentence is whole
+                ViewThatFits(in: .vertical) {
+                    ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small].filter { $0 <= largest }, id: \.self) { size in
+                        said(line, u: u, short: short).fixedSize(horizontal: false, vertical: true).dynamicTypeSize(size)
+                    }
+                }
+            } else {
+                said(line, u: u, short: short).dynamicTypeSize(...largest)
+            }
         }
-        .dynamicTypeSize(...largest)
         .id(line.id)
         .transition(still ? .opacity : .scale(scale: 0.9, anchor: .bottomLeading).combined(with: .opacity))
         .animation(.spring(duration: 0.35, bounce: 0.25), value: line.id)
+    }
+
+    private func said(_ line: SloLine, u: CGFloat, short: Bool) -> some View {
+        Bubble(tail: 112 * u - 16 - 6, tight: short) {
+            SloWords(line.phrase).slo(short ? 19 : 20, .bold, relativeTo: .title3).lineLimit(large ? nil : short ? 3 : 4).minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 112 * u)
+        }
     }
 
     private func lookAhead() { remote.ahead(to: store.plan.isDone ? nil : store.road.next(steps: store.steps)?.fraction ?? 1) }
@@ -434,7 +448,7 @@ struct HomeView: View {
             Color.clear.frame(width: 184 * l.u, height: 50 * l.u).contentShape(Capsule())
         }
         .buttonStyle(BackStyle(u: l.u, large: large))
-        .accessibilityLabel(L10n.text(HomeTexts.back))
+        .accessibilityLabel(L10n.plain(HomeTexts.back))
         .offset(x: 16 * l.u, y: l.feet - 64 * l.u)
     }
 
@@ -514,10 +528,10 @@ private struct TopSigns: View {
                 .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: 0.35, y: 0.5)))
             }
             Color.clear.frame(width: (large ? 104 : 200) * u, height: 60 * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel(L10n.text(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilityValue(place).accessibilitySortPriority(6)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilityValue(place).accessibilitySortPriority(6)
                 .offset(x: 16 * u, y: 60 * u)
             Color.clear.frame(width: 110 * u, height: (large ? 60 : 44) * u).allowsHitTesting(false)
-                .accessibilityElement().accessibilityLabel(L10n.text(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
                 .offset(x: (large ? 130 : 20) * u, y: (large ? 60 : 138) * u)
         }
     }

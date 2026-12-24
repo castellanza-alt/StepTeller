@@ -3,8 +3,9 @@ import StepTellerCore
 import SwiftUI
 
 /// Slo's big face at every launch from nothing (T-059), over the Home: the launch screen's blue melts onto it, she laughs, steps back and is
-/// in her place, two seconds in all. It is the close-up of her first entrance (`IntroScene`), from where the face is already there, a little faster
-/// on the way back; under it the Home gets ready, and the days, the steps and her words come in while she goes.
+/// in her place, two seconds in all (`FaceFilm`). It is the close-up of her first entrance (`IntroScene`), from where the face is already there, a
+/// little faster on the way back. The Home is under it: the days in a row and the steps come in while she goes, her words when she is there. New
+/// steps are counted from there, as at every opening.
 @MainActor
 @Observable
 final class OpeningFace {
@@ -20,14 +21,11 @@ final class OpeningFace {
     static let patience = 0.35
     /// The blue goes.
     static let melts = 0.25
-    /// Of `slo-entrata.riv`, in its seconds: the face is there, about to laugh; she is about to step back; she stands in her place.
-    private static let starts = 1.45, leaves = 2.07, stands = 3.76
-    /// How much faster on the way back, and how long to get there.
-    private static let faster = 0.5, ramp = 0.15
 
     @ObservationIgnored private var link: CADisplayLink?
     /// Seconds of the film gone by more than the usual ones.
     @ObservationIgnored private var ahead = 0.0
+    @ObservationIgnored private var night = false
     @ObservationIgnored private var ending: CheckedContinuation<Void, Never>?
     /// 0 while she is close, 1 in her place: told at every frame.
     @ObservationIgnored var moved: (Double) -> Void = { _ in }
@@ -43,21 +41,18 @@ final class OpeningFace {
     /// The Slo of the Home is not there yet.
     var hidesSlo: Bool { stage.rawValue < Stage.under.rawValue }
 
-    /// Where the film is, `t` seconds after the start.
-    private static func film(_ t: Double) -> Double {
-        let u = max(0, t - (leaves - starts))
-        return starts + t + faster * (u < ramp ? u * u / (2 * ramp) : u - ramp / 2)
-    }
-
+    /// Not for an app woken up in the background, where nobody sees anything: then `isReady` asks again.
     func load(night: Bool) {
-        guard stage == .waiting, scene.state == .empty else { return }
-        scene.load(night: night, from: Self.starts)
+        self.night = night
+        guard stage == .waiting, scene.state == .empty, UIApplication.shared.applicationState != .background else { return }
+        scene.load(night: night, from: FaceFilm.starts)
     }
 
     /// Drawn and with the app in front, in time.
     func isReady() async -> Bool {
         let limit = CACurrentMediaTime() + Self.patience
         while stage == .waiting, scene.state != .failed, CACurrentMediaTime() < limit {
+            load(night: night)
             if scene.state == .ready, UIApplication.shared.applicationState == .active { return true }
             try? await Task.sleep(for: .milliseconds(16))
         }
@@ -78,23 +73,23 @@ final class OpeningFace {
     }
 
     private func tick() {
-        let t = scene.elapsed, film = Self.film(t), extra = film - Self.starts - t
+        let t = scene.elapsed, film = FaceFilm.at(t), extra = film - FaceFilm.starts - t
         // the view goes on by itself at the usual pace: only what is more
         if extra > ahead { scene.advance(by: extra - ahead); ahead = extra }
-        let way = min(1, max(0, (film - Self.leaves) / (Self.stands - 0.3 - Self.leaves)))
+        let way = min(1, max(0, (film - FaceFilm.leaves) / (FaceFilm.stands - 0.3 - FaceFilm.leaves)))
         moved(way * way * (3 - 2 * way))
-        if stage == .big, film > Self.leaves + 0.2 { withAnimation(.easeOut(duration: 0.4)) { stage = .back } }
-        if stage == .back, film > Self.stands - 0.6 { stage = .near }
+        if stage == .big, film > FaceFilm.leaves + 0.2 { withAnimation(.easeOut(duration: 0.4)) { stage = .back } }
+        if stage == .back, film > FaceFilm.stands - 0.6 { stage = .near }
         // some frames before the other goes
-        if stage == .near, film > Self.stands - 0.06 { stage = .under }
-        if stage == .under, film > Self.stands { finish(0.12) }
+        if stage == .near, film > FaceFilm.stands - 0.06 { stage = .under }
+        if stage == .under, film > FaceFilm.stands { finish(0.12) }
     }
 
     /// At once: a touch, a widget, the app covered. The Home is ready under it.
     func end() {
         guard isOn else { return }
         cut = true
-        if stage == .waiting { scene.drop() }
+        if stage == .waiting { scene.drop(); IntroScene.drop() }          // also what was read ahead and nobody took
         finish(0.15)
     }
 
@@ -139,7 +134,7 @@ struct OpeningFaceView: View {
                     // the film has no evening: the light of the evening over the day
                     .colorMultiply(light == .evening ? Comic.eveningOverDay : .white)
             }
-            Color.clear.contentShape(Rectangle()).onTapGesture { face.end() }.allowsHitTesting(face.isOn)
+            Color.clear.contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 0).onChanged { _ in face.end() }).allowsHitTesting(face.isOn)
         }
         .frame(width: l.size.width, height: l.size.height, alignment: .topLeading)
         .accessibilityHidden(true)

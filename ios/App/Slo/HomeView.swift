@@ -5,7 +5,7 @@ import SwiftUI
 struct HomeView: View {
     /// Settings, History or a celebration over it.
     let covered: Bool
-    /// The launch screen is still fading: she waits for it.
+    /// The launch screen is still fading, or Slo's big face is over her: she waits.
     var launching = false
     /// Slo's big face, at a launch from nothing (T-059).
     var face: OpeningFace?
@@ -97,7 +97,7 @@ struct HomeView: View {
                 meadow(c.light, l).id(c.light).transition(.asymmetric(insertion: .opacity, removal: .identity))
                 Group {
                     if party == nil ? !closing : !open { interface(l).transition(.opacity) }
-                // the number stays through the celebration of the goal
+                    // the number stays through the celebration of the goal
                     if party == nil ? !closing || (fromGoal && !large) : !open || (party?.isGoal == true && !large) { number(l).transition(.opacity) }
                 }
                 .opacity(face?.showsSigns == false ? 0.01 : 1)          // drawn, not seen: nothing left to prepare while she moves

@@ -33,4 +33,18 @@ final class OpeningTests: XCTestCase {
             XCTAssertEqual(face, !t && done && met && !meets, "\(t) \(done) \(met) \(meets)")
         } } } }
     }
+
+    /// Two seconds at most from the face to the Home, never back and never a jump (T-059).
+    func testFaceFilm() {
+        XCTAssertEqual(FaceFilm.at(0), FaceFilm.starts)
+        XCTAssertGreaterThan(FaceFilm.at(1.85), FaceFilm.stands)
+        XCTAssertLessThan(FaceFilm.at(1.7), FaceFilm.stands)
+        for i in 0..<240 {
+            let step = (FaceFilm.at(Double(i + 1) / 120) - FaceFilm.at(Double(i) / 120)) * 120
+            XCTAssertGreaterThan(step, 0.999)
+            XCTAssertLessThan(step, 1 + FaceFilm.faster + 0.001)
+        }
+        // she laughs at her own pace
+        XCTAssertEqual(FaceFilm.at(0.6), FaceFilm.starts + 0.6, accuracy: 1e-9)
+    }
 }

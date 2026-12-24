@@ -4,7 +4,7 @@ import SwiftUI
 enum AppPage { case history, settings }
 
 /// Root of the app: the light (day, evening, night), Slo's introduction or the Home with History and Settings over it,
-/// the celebrations. At a cold launch the Home is there from the first frame: no letters falling over it.
+/// the celebrations. At a cold launch the Home is there from the first frame, under Slo's big face when it comes (`OpeningFace`).
 struct RootView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
@@ -42,7 +42,7 @@ struct RootView: View {
     @State private var clockOnPage = false
     /// The launch screen's blue, until the first frame is drawn: then it fades.
     @State private var launching = true
-    /// The blue is gone: Slo may go.
+    /// The blue is gone, and Slo's big face with it: she may go.
     @State private var launched = false
     /// Slo's big face over the Home, from the second launch on (T-059).
     @State private var face: OpeningFace?
@@ -79,7 +79,7 @@ struct RootView: View {
         debugPath = path
         debugScreen = screen
         if launches, Opening.showsFace(testFlight: Onboarding.isTestFlight, introDone: done, sloMet: met, meetsAgain: meets),
-           Onboarding.entranceDue(again: true), UIApplication.shared.applicationState != .background {
+           Onboarding.entranceDue(again: true) {
             _face = State(initialValue: OpeningFace())
             IntroScene.prepare()
         }

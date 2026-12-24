@@ -18,3 +18,17 @@ public enum Opening {
         introDone && sloMet && !meetsAgain && !comesAgain(testFlight: testFlight, introDone: introDone, sloMet: sloMet, meetsAgain: meetsAgain)
     }
 }
+
+/// The time of Slo's big face (T-059), in the seconds of `slo-entrata.riv`.
+public enum FaceFilm {
+    /// The face is there, about to laugh; she is about to step back; she stands in her place.
+    public static let starts = 1.45, leaves = 2.07, stands = 3.76
+    /// How much faster on the way back, and how long to get there.
+    static let faster = 0.5, ramp = 0.15
+
+    /// Where the film is, `t` seconds after the face is seen: at its own pace while she laughs, then faster, without a jerk.
+    public static func at(_ t: Double) -> Double {
+        let u = max(0, t - (leaves - starts))
+        return starts + t + faster * (u < ramp ? u * u / (2 * ramp) : u - ramp / 2)
+    }
+}

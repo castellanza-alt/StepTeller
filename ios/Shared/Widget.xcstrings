@@ -3150,67 +3150,67 @@
       }
     },
     "w.gallery.desc" : {
-      "comment" : "Widget. Descrizione nella galleria dei widget. Limite: ≤ 70.",
+      "comment" : "Widget. Descrizione nella galleria dei widget di iOS (D-079). Il confronto usa le parole di w.usual.*; sul blocco schermo ci sono i minuti all'obiettivo e la serie. Limite: ≤ 170 (misurato: 4 righe intere sull'SE, lettere latine).",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schritte, übrige Minuten und Serie, auch auf dem Sperrbildschirm."
+            "value" : "Deine heutigen Schritte und wie viele es mehr oder weniger sind als sonst. Auf dem Sperrbildschirm: Minuten und Serie."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Steps, minutes left and your streak, even on the Lock Screen."
+            "value" : "Today's steps, and how many more or fewer than usual. On the Lock Screen, minutes and streak."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pasos, minutos restantes y racha, también en la pantalla de bloqueo."
+            "value" : "Los pasos de hoy y cuántos llevas de más o de menos respecto a lo habitual. En la pantalla de bloqueo, minutos y racha."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pas, minutes restantes et série, même sur l’écran verrouillé."
+            "value" : "Tes pas du jour, et combien de plus ou de moins que d’habitude. Sur l’écran verrouillé, minutes et série."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passi, minuti che mancano e serie, anche sul blocco schermo."
+            "value" : "I passi di oggi e quanto sei avanti o indietro rispetto al solito. Sul blocco schermo, minuti e serie."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歩数、残り時間、連続記録をロック画面でもチェック。"
+            "value" : "今日の歩数と、いつもより何歩多いか少ないか。ロック画面には残り時間と連続記録。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "잠금 화면에서도 걸음 수, 남은 시간, 연속 기록을 확인해요."
+            "value" : "오늘 걸음 수와 평소보다 몇 걸음 많거나 적은지 보여줘요. 잠금 화면에는 남은 시간과 연속 기록."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passos, minutos restantes e sequência, até na Tela Bloqueada."
+            "value" : "Os passos de hoje e quantos a mais ou a menos que o normal. Na Tela Bloqueada, minutos e sequência."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步数、剩余分钟数和连续记录，锁定屏幕上也能看。"
+            "value" : "今日步数，以及比平时多走或少走了多少步。锁定屏幕上显示剩余分钟数和连续记录。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步數、剩餘分鐘數和連續紀錄，鎖定畫面上也能看。"
+            "value" : "今日步數，以及比平時多走或少走了多少步。鎖定畫面上顯示剩餘分鐘數和連續紀錄。"
           }
         }
       }
@@ -3414,7 +3414,7 @@
       }
     },
     "w.lock.steps" : {
-      "comment" : "Widget. Blocco schermo rettangolare: etichetta piccola, MAIUSCOLO. Limite: ≤ 8.",
+      "comment" : "Widget. Parola accanto al numero dei passi, MAIUSCOLO: widget medio e blocco schermo rettangolare («6.240 PASSI»). È l'unità dopo un numero, come goal.unit, non «numero di passi». Limite: ≤ 8.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3450,13 +3450,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歩数"
+            "value" : "歩"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "걸음 수"
+            "value" : "걸음"
           }
         },
         "pt-BR" : {
@@ -3468,13 +3468,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步数"
+            "value" : "步"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步數"
+            "value" : "步"
           }
         }
       }

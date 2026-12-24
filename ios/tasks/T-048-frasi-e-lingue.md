@@ -60,6 +60,8 @@ Ramo `task/T-048-store` da `origin/task/T-048-rifinitura` (PR #80, cae4940), PR 
 4. Rilettura da capo di ogni lingua, senza guardare la prima stesura. Riga nel CHANGELOG se la CI la chiede.
 5. **Aggiunto il 24/12:** le correzioni del punto 5 di `T-048-store.md`, approvate da William, nella pagina della privacy (`neat/privacy/index.html`) e in quella di supporto (`neat/supporto/index.html`), italiano e inglese.
    L'italiano è quello della tabella. In inglese «Joker», come nell'app. Nella pagina di supporto solo il nome della sezione e del comando; se altro lì non è più vero nella 2.0, nell'Esito.
+6. **Aggiunto il 24/12:** le correzioni del punto 6 di `T-048-store.md`, approvate da William, nella pagina di supporto (`neat/supporto/index.html`), italiano e inglese, nella PR #82. In inglese i nomi delle voci sono quelli
+   dell'app e di iOS in inglese, e la frase di Slo è quella già tradotta nel catalogo.
 6. Nei messaggi dei commit **niente** `[store]`, `[store-prova]`, `[store-invio]`, `[testflight]`.
 
 ## Esito

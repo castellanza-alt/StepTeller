@@ -55,7 +55,7 @@ Trovate dal Traduttore confrontando la pagina col codice della 2.0; iCloud risco
 
 Pagina di supporto: la sezione si chiama «Notifiche», non «Promemoria serale». In inglese le stesse correzioni, e «Joker» come nell'app, non «Jolly».
 
-## 6. Pagina di supporto, correzioni (**da approvare da William**)
+## 6. Pagina di supporto, correzioni (**approvate da William il 24/12/2026**, «Vanno bene»)
 Trovate dal Traduttore (Esito di T-048), riscontrate dal Director nel codice di T-052. Servono prima dello store, non della build di TestFlight.
 
 | Dove | Oggi | Nuovo |

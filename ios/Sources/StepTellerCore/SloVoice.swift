@@ -6,6 +6,8 @@ public struct SloLine: Sendable, Equatable {
     public let id: String
     public let phrase: Phrase
     public init(id: String, phrase: Phrase) { self.id = id; self.phrase = phrase }
+    /// She says how many minutes are left to the goal: the ribbon under the road does not say it again (D-076).
+    public var tellsGoalMinutes: Bool { SloTexts.goalMinutes.contains(phrase.key) }
 }
 
 /// What Slo can talk about in the Home (T-048-testi).

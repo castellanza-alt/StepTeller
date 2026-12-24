@@ -10,6 +10,8 @@ struct WidgetSnapshot {
     let streak: Int
     let jolly: Int
     let unit: DistanceUnit
+    /// Ahead or behind the usual, for a count read now; nil: not known, and nothing is said (T-057; not drawn yet).
+    var standing: Usual.Standing? = nil
 }
 
 /// Pictures of the widget, one at a time and already as large as they are shown: an extension has little memory.

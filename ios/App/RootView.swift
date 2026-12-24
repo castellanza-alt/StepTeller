@@ -32,6 +32,8 @@ struct RootView: View {
     @State private var replaying = false
     /// The introduction was done before Slo had an entrance: once more, once only. Decided at launch.
     @State private var meetingAgain = false
+    /// In TestFlight, at every launch from nothing: the opening once more, for who has nothing left to see (D-076). It changes nothing.
+    @State private var seeingAgain = false
     /// The introduction is over: the Home is already under it, drawn, while it fades.
     @State private var leavingIntro = false
     @State private var remote = WorldRemote()
@@ -60,23 +62,27 @@ struct RootView: View {
             screen = n
             path = n == 0 || d.bool(forKey: "stepteller.debugExisting") ? .existing : .new
         } else if ProcessInfo.processInfo.arguments.contains("-stepteller.debugSteps") {
-            skip = true                    // also with `-1`, which UserDefaults does not read as a value
+            skip = d.object(forKey: "stepteller.debugTestFlight") == nil          // also with `-1`, which UserDefaults does not read as a value
         }
         #endif
         _page = State(initialValue: first)
         _replaying = State(initialValue: path != nil)
-        _meetingAgain = State(initialValue: !skip && path == nil && Onboarding.meetsAgain())
+        let meets = !skip && path == nil && Onboarding.meetsAgain(), saved = UserDefaults.standard
+        let again = !skip && path == nil && Opening.comesAgain(testFlight: Onboarding.isTestFlight, introDone: saved.bool(forKey: Onboarding.doneKey),
+                                                               sloMet: saved.bool(forKey: Onboarding.sloKey), meetsAgain: meets)
+        _meetingAgain = State(initialValue: meets)
+        _seeingAgain = State(initialValue: again)
         skipIntro = skip
         debugPath = path
         debugScreen = screen
-        if introPath != nil { if path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue { IntroScene.prepare() } }
+        if introPath != nil, path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue(again: again) { IntroScene.prepare() }
     }
 
     private var introPath: Onboarding.Path? {
         if replaying { return debugPath ?? .replay }
         if skipIntro { return nil }
         if !onboardingDone { return .new }
-        return sloMet && !meetingAgain ? nil : .existing
+        return sloMet && !meetingAgain && !seeingAgain ? nil : .existing
     }
     private var showsIntro: Bool { introPath != nil }
     private var themeMode: ThemeMode { ThemeMode(rawValue: themeModeRaw) ?? .system }
@@ -91,7 +97,7 @@ struct RootView: View {
             ZStack {
                 palette.sky.ignoresSafeArea()
                 if let introPath {
-                    IntroView(path: introPath, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
+                    IntroView(path: introPath, again: seeingAgain, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
                 }
                 if introPath == nil || leavingIntro {
                     HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
@@ -130,13 +136,13 @@ struct RootView: View {
         }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
-            if url.scheme == "stepteller", url.host == "oggi" { show(nil) }
+            if url.scheme == "stepteller", url.host == "oggi" { openHome() }
         }
-        // Health, observation and reminders start only once the introduction is done.
+        // Health, observation and reminders start only once the introduction is done; seen again, they do not wait for it.
         .task(id: showsIntro) {
             // Health does not wait for it: just switched on, iOS may take many seconds to answer
             Task { await store.retireOldVoice() }
-            if !showsIntro { await store.start() }
+            if seeingAgain { Task { await store.start() } } else if !showsIntro { await store.start() }
             // and its first answer may be an empty list: once more, later
             try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled { await store.retireOldVoice() }
@@ -153,7 +159,7 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             Task {
-                if phase == .active { if !showsIntro { await store.becameActive() } }
+                if phase == .active { if !showsIntro || seeingAgain { await store.becameActive() } }
                 else if phase == .background { await store.becameInactive() }
             }
             if phase != .inactive { Task { await store.retireOldVoice() } }
@@ -170,7 +176,7 @@ struct RootView: View {
         .onChange(of: store.lastUpdate) { _, _ in callParty() }
         .onChange(of: store.history.refreshedAt) { _, _ in callParty() }
         .onChange(of: store.eventsCheckedAt) { _, _ in callParty() }
-        .onChange(of: store.homeRequests) { _, _ in show(nil) }      // a notification was tapped
+        .onChange(of: store.homeRequests) { _, _ in openHome() }      // a notification was tapped
         .onChange(of: page) { _, now in
             if now == nil { markSeen(); callParty() } else if onStage != nil { show.finish() }
         }
@@ -193,6 +199,12 @@ struct RootView: View {
         withAnimation(still ? .easeOut(duration: 0.2) : .spring(duration: 0.38, bounce: 0)) { page = new }
     }
 
+    /// From a widget or a notification one wants the Home: Slo's opening seen again gives way.
+    private func openHome() {
+        if seeingAgain { seeingAgain = false; callParty() }
+        show(nil)
+    }
+
     private func replay() {
         page = nil
         withAnimation(.easeInOut(duration: 0.3)) { replaying = true }
@@ -212,6 +224,7 @@ struct RootView: View {
             sloMet = true
             replaying = false
             meetingAgain = false
+            seeingAgain = false
         }
         // also when she could not come in: the introduction is not shown again for this
         UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)

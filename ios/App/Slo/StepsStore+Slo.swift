@@ -31,7 +31,7 @@ extension StepsStore {
         return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: minute,
                       streak: streak.streak, willUseJolly: streak.todayWouldUseJolly, willBreak: streak.todayWouldBreak,
                       hasData: !lacksData, stepsBefore: stepsBefore,
-                      standing: usual?.usual.standing(steps: steps, minuteOfDay: minute, weekend: Calendar.current.isDateInWeekend(now)))
+                      standing: usual?.usual.standing(steps: steps, at: now, calendar: .current))
     }
 
     /// With made-up steps (Debug) the usual is made up too, and never saved.

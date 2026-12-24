@@ -1,7 +1,7 @@
 import Foundation
 
-/// How the person usually walks during the day, hour by hour (T-049, D-072): so Slo knows whether they are ahead or behind. Never
-/// shown, never out of the phone. Pure: the steps come from Health (`HistoryProvider.hourlySteps`).
+/// How the person usually walks during the day, hour by hour (T-049, D-072): so Slo and the widget know whether they are ahead or
+/// behind. Never out of the phone. Pure: the steps come from Health (`HistoryProvider.hourlySteps`).
 public struct Usual: Codable, Equatable, Sendable {
     /// A past day: the steps of its 24 hours by the phone's clock.
     public struct Day: Codable, Equatable, Sendable {
@@ -43,6 +43,12 @@ public struct Usual: Codable, Equatable, Sendable {
         self.init(days: byDay.sorted { $0.key < $1.key }.map { day, hours in
             Day(weekend: calendar.isDateInWeekend(day), hours: hours.map { Int($0.rounded()) })
         })
+    }
+
+    /// The same for Slo and for the widget: at this minute of the phone's clock.
+    public func standing(steps: Int, at now: Date, calendar: Calendar) -> Standing? {
+        let t = calendar.dateComponents([.hour, .minute], from: now)
+        return standing(steps: steps, minuteOfDay: (t.hour ?? 0) * 60 + (t.minute ?? 0), weekend: calendar.isDateInWeekend(now))
     }
 
     /// First day of the window.

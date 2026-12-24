@@ -86,8 +86,10 @@ struct StepsTimelineProvider: TimelineProvider {
     private func entry() async -> StepsEntry {
         let now = Date()
         SloNote.retireRoasts()                                       // of 1.3, also before the app is opened
-        var steps = await WidgetHealth.todaySteps(now: now)
+        var steps = await WidgetHealth.todaySteps(now: now), standing: Usual.Standing?
         if let s = steps {
+            // only with a count of now: an older one, or the same later (`later`), would always seem behind
+            standing = UsualFile.load()?.usual.standing(steps: s, at: now, calendar: .current)
             SharedStore.saveSteps(s, now: now)
             await WidgetReminder.update(freshSteps: s, now: now)     // tonight's notification follows the count
             await WidgetEvents.update(freshSteps: s, now: now)       // «goal reached» as soon as the count says so
@@ -100,7 +102,7 @@ struct StepsTimelineProvider: TimelineProvider {
             Plan(goal: SharedStore.goal, steps: $0, speed: SharedStore.speed, model: SharedStore.calibration.model)
         }
         return StepsEntry(date: now, data: WidgetSnapshot(plan: plan, streak: SharedStore.streak, jolly: SharedStore.jolly,
-                                                          unit: Units.current))
+                                                          unit: Units.current, standing: standing))
     }
 }
 

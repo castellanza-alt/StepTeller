@@ -210,6 +210,33 @@ final class SloTests: XCTestCase {
         }
     }
 
+    /// The ribbon under the road goes when Slo says the minutes to the goal, and only then; they are the same it would say (D-076).
+    func testMinutesToTheGoalAreSaidOnce() {
+        var telling: Set<String> = []
+        for hour in 0..<24 {
+            for steps in stride(from: 0, through: 10_500, by: 70) + [9_999] {
+                for speed in [3.0, 5.5, 10] {
+                    let plan = Plan(goal: 10_000, steps: steps, speed: speed)
+                    for usual in [nil, .level, .ahead(600), .behind(1_100)] as [Usual.Standing?] {
+                        for streak in [0, 5] {
+                            let now = SloDay(steps: steps, goal: 10_000, stepsPerMinute: plan.cadence, minuteOfDay: hour * 60, streak: streak, willBreak: streak > 0, stepsBefore: steps, standing: usual)
+                            for (i, phrase) in SloVoice.lines(now, name: nil, address: .neutral).enumerated() where SloLine(id: "\(i)", phrase: phrase).tellsGoalMinutes {
+                                telling.insert(phrase.key)
+                                XCTAssertFalse(plan.isDone)
+                                XCTAssertTrue(phrase.key == "slo.push.last" ? plan.minutes == 1 : phrase.values.contains(.number(plan.minutes)), "\(phrase) \(plan.minutes)")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        XCTAssertEqual(telling, SloTexts.goalMinutes)
+        // steps to the goal, minutes to a stop or to the usual: another count
+        for key in ["slo.steps.goal", "slo.walk.three", "slo.time.three", "slo.almost", "slo.behind", "slo.risk", "slo.ten"] {
+            XCTAssertFalse(SloLine(id: "", phrase: Phrase(key)).tellsGoalMinutes, key)
+        }
+    }
+
     func testHistoryAndNotifications() {
         XCTAssertEqual(plain(SloVoice.historyDay(.text("Oggi"), steps: 11_000, goal: 10_500, status: .reached, isToday: true)),
                        "Oggi obiettivo raggiunto: 11.000 passi.")

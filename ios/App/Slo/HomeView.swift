@@ -118,7 +118,7 @@ struct HomeView: View {
     private func numbers(_ view: some View) -> some View {
         view
         .onChange(of: store.roadPosition) { _, _ in if ready { walk() } }
-        .onChange(of: store.plan) { _, _ in remote.count.show(remote.count.steps, share: nil) }
+        .onChange(of: store.plan) { _, _ in store.updateSloLine(); remote.count.show(remote.count.steps, share: nil) }
         .onChange(of: store.knowsToday) { _, now in if now, ready { walk(); welcome() } }
         .onChange(of: store.steps) { _, _ in store.updateSloLine(); if ready { walk() } }
         .onChange(of: store.goal) { _, _ in store.updateSloLine() }
@@ -157,6 +157,9 @@ struct HomeView: View {
             }
         }
     }
+
+    /// Her words are there: not on her way, nor with the road moved or a celebration.
+    private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
 
     /// Until Slo gets to the flag today does not count: it would tell the ending.
     private var streak: Int {
@@ -361,7 +364,7 @@ struct HomeView: View {
             if shouting {
                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
-            } else if let line = store.sloLine, met, !walking, party == nil, !backing, !flagWaits {
+            } else if let line = store.sloLine, speaking {
                 // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
                 let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
@@ -403,7 +406,7 @@ struct HomeView: View {
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
         let u = l.u, known = store.knowsToday
         if !store.lacksData {
-            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, u: u, count: remote.count)
+            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, told: speaking && store.sloLine?.tellsGoalMinutes == true, u: u, count: remote.count)
                 .offset(y: l.base)
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
@@ -560,6 +563,8 @@ private struct DayNumber: View {
     let ribbonScale: CGFloat
     /// Whether the ribbon with the minutes, or «Obiettivo raggiunto!», is there.
     let left: Bool
+    /// Slo is saying the same minutes: they go, and nothing else moves.
+    let told: Bool
     let u: CGFloat
     let count: DayCount
     var body: some View {
@@ -574,7 +579,7 @@ private struct DayNumber: View {
             }
             .animation(count.fades ? .easeInOut(duration: 0.3) : nil, value: steps)
             if large {
-                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.left) }
+                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.left).opacity(told && !words.done ? 0 : 1) }
                     .slo(15, .heavy).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Comic.ink)
                     .padding(.horizontal, 14).padding(.vertical, 6)
                     .frame(width: 361 * u, height: 88 * u, alignment: .leading)
@@ -585,9 +590,10 @@ private struct DayNumber: View {
                 ComicCanvas(area: CGRect(x: 0, y: 795, width: 393, height: 57), u: u) { [ribbonScale] cg in
                     cg.ribbon(words.left, 24, 812, size: 12.5 * ribbonScale, turn: -1.5, red: words.done)
                 }
-                .opacity(left || !words.done ? 1 : 0)
+                .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
             }
         }
+        .animation(.easeOut(duration: 0.2), value: told)
         .opacity(untrue ? 0 : 1)
     }
 }

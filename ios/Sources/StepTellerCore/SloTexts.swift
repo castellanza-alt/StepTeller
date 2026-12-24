@@ -10,6 +10,8 @@ enum SloTexts {
     /// Only where a stop is still ahead.
     static let near = ["slo.near.quarter", "slo.near.half", "slo.near.three"]
     static let thereIsTime = ["slo.time.quarter", "slo.time.half", "slo.time.three"]
+    /// Lines with the minutes to the goal, the same count as `HomeTexts.left`.
+    static let goalMinutes: Set = [walk[3], "slo.evening.near", "slo.push", "slo.push.last"]
     static let touch = ["slo.touch.slow", "slo.touch.step"]
 
     /// The red line before and after each stop: Slo's own phrases on the stops go with these.

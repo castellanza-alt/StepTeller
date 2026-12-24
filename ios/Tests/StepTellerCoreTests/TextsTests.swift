@@ -16,7 +16,7 @@ final class TextsTests: XCTestCase {
         // the core and the app underneath: names of states, prefixes, files, formats
         "SloVoice.swift": ["touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
         "RoastPlan.swift": ["roast.", "stepteller.roast."], "StreakEvents.swift": ["earned", "goal", "used", "stepteller.event."],
-        "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"],
+        "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"], "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"],
         "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "theme", "units"],
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",

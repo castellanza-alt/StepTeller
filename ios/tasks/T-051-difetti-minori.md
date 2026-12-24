@@ -49,7 +49,7 @@ del QA sono in `/Volumes/SSD/Temp/NEAT/t050/difetti/`. Un simulatore alla volta,
 
 **Prove:** 211 test; Debug e Release compilano; revisione indipendente, nessun difetto bloccante, sei piccoli corretti (i più utili: in giapponese la frase nuova restava attaccata alla precedente; una risposta vuota
 di Salute cancellava numeri già contati). Caricamento lento provato con un ritardo finto di 40 secondi, poi tolto.
-**Non provati:** un iPhone vero, VoiceOver ascoltato, testo ingrandito nelle altre sei lingue.
+**Non provati:** un iPhone vero, VoiceOver ascoltato, testo ingrandito nelle altre sette lingue.
 
 **Schermate** in `/Volumes/SSD/Temp/NEAT/t051/`: cartelle `prima` e `dopo` con gli stessi nomi (`se-medio`, `se-massimo`, `se-ja`, `ip-medio`, `ip-massimo`, `ip-ja`; sopra italiano, sotto tedesco), più
 `salute-negata-prima-dopo.png` e `dati-in-arrivo-dopo.png`.

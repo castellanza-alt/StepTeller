@@ -142,3 +142,34 @@ non c'è; un commento e una riga del registro).
 - Il titolo dei fumetti in coreano è meno nero che nelle altre lingue: iOS non ha un coreano più pesante.
 - Il widget si è visto nell'anteprima dell'app, non sulla Home vera: lì i titoli asiatici usano il carattere di iOS, non i nostri.
 - Non provato: il testo ingrandito nelle nove lingue, un iPhone vero, una lettura di persone madrelingua.
+
+**Passo 6, Traduttore, 24/12/2026**
+Fatto: Novità 2.0, frase in cima e descrizione in nove lingue, nei due fogli e in `store/metadata.json` (generato dallo script); pagina della privacy in italiano e inglese. PR in bozza sopra la 80; niente unito, niente
+pubblicato, nessuna build. L'italiano dello store è quello approvato, copiato dal documento. Nome, sottotitolo, parole chiave e Novità delle versioni vecchie non cambiano.
+
+**Lunghezze:** frase in cima al massimo 130 caratteri su 170 (francese); descrizione 1.115 e Novità 635 su 4.000.
+
+**Rilettura:** ogni lingua riletta da capo da un lettore che non aveva visto la prima stesura (tre agenti, non persone di madrelingua). Corretti gli errori veri: in francese «ti dice cosa ti resta da fare» invece di quanto manca;
+in giapponese «come cammini» invece di quanto; in coreano la «spinta» era quella di chi strofina la schiena; in cinese «bastano pochi minuti» prometteva troppo; il Jolly «se ne salti uno» sembrava saltare il Jolly.
+
+**Lontane dall'italiano, e perché**
+- «NEAT cambia faccia. Si chiama Slo»: il FR dice «Voici Slo» e il JA «le è nata una faccia nuova», perché alla lettera il soggetto non si capiva.
+- «Cambia luce»: ES, FR, DE e PT dicono «una luce diversa di giorno, di sera e di notte»; alla lettera sembrava che cambiasse durante il giorno.
+- In giapponese Slo è «una tartaruga femmina» (女の子): lì il genere non si vede dal pronome.
+
+**Privacy, cambiato:** le due voci nuove, la data, e la frase su Salute: «NEAT li rilegge quando serve, li elabora sul telefono e ne conserva solo quello che trovi in questo elenco».
+
+**Privacy, non più vero o incompleto nella 2.0** (non cambiato; confrontato col codice)
+1. **Da sistemare prima di pubblicare:** sotto l'elenco c'è ancora «Come gli altri dati delle app, possono finire nel backup di iCloud o del computer». Ora contraddice la voce del solito, che nei backup non va.
+   Proposta: «Tranne il tuo solito, questi dati possono finire…» / «Except for your usual day, these may be included…».
+2. «Senza accesso NEAT mostra 0 passi e un avviso»: la 2.0 non scrive mai «0 passi» finché non ha un numero vero.
+3. Percorso per togliere l'accesso: la pagina dice «Impostazioni → Salute → Accesso ai dati e dispositivi», l'app «Impostazioni → Privacy e sicurezza → Salute → NEAT» (provato dal Developer su iOS 27, che
+   nell'app Salute non ha trovato NEAT, sul simulatore).
+4. Notifiche: la sezione di Impostazioni si chiama «Notifiche», non «Promemoria serale», e la pagina non nomina gli avvisi di obiettivo e Jolly.
+5. Copia in iCloud e file di backup: mancano dall'elenco gli avvisi di obiettivo e Jolly accesi o spenti e i Jolly ricevuti in regalo; chi viene dalla 1.3 ha ancora lì livello della voce, frequenza e temi stagionali.
+6. NEAT tiene anche i passi fin dove Slo era arrivata l'ultima volta (`stepteller.slo.walked`): un solo numero col suo giorno, che la pagina non dice.
+7. In inglese la pagina scrive «Jolly», l'app «Joker».
+
+**Fuori dalla pagina:** anche `neat/supporto/` parla della sezione «Promemoria serale». I testi e le immagini degli screenshot dello store sono ancora quelli della 1.x.
+
+**Non provato:** lo store vero e una lettura di persone madrelingua.

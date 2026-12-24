@@ -1,5 +1,5 @@
 """T-056: i widget piccolo e medio, com'e' oggi e due varianti (1, 2): solo Slo con la sciarpa, i passi e il confronto col solito, su tinta unita.
-python widget.py       -> t056/T-056-widget.png (da mandare in chat)   |   python widget.py casi -> t056/T-056-widget-casi.png (tutti gli stati, chiaro, scuro, trasparente, colorato, tedesco)
+python widget.py       -> t056/T-056-widget.png (da mandare in chat)   |   python widget.py casi [due] -> t056/T-056-widget-casi-{piccolo,medio}.png (tutti gli stati, chiaro, scuro, trasparente, colorato, tedesco)
 La schermata Home e' una vera del simulatore (t041/m4/app/widget-piccolo-sulla-home.png); sopra si incollano i widget, 158 e 338 x 158 punti."""
 import os, sys
 sys.dont_write_bytecode = True
@@ -59,14 +59,14 @@ def uno(medio, stato, scuro=False, fondo=None, col=None):
 def due(medio, stato, scuro=False, fondo=None, col=None):
     """2: il blu del cielo (blu notte col telefono scuro), numero bianco col bordo come nella Home, la riga in Anton, Slo da vicino che esce dal bordo."""
     n, (q, a, b), festa = stato; w = 338 if medio else 158; o = tela(medio, "#1B2C50" if scuro else "#1767DE") if fondo is None else fondo.copy()
-    giallo = col or ("#FFD23F" if fondo is None else "#FFFFFF"); posa = A.ESULTA if festa else A.PARLA; grigia = fondo is not None; bordo = 0 if grigia else 1
+    giallo = "#FFC629" if fondo is None else "#FFFFFF"; posa = A.ESULTA if festa else A.PARLA; grigia = fondo is not None; bordo = 0 if grigia else 1
     def slo(x, y, k):
         WF_tinta(o, x, y, k, posa) if grigia else S.slo(o, "giorno", x, y, posa, k)
     riga = lambda x, y, c: "" if not (q or a) else (F.testo(x, y, q, c, giallo, bordo * c * .30) + F.testo(x + (F.largo(q + " ", c) if q else 0), y, a + " " + b, c, "#fff", bordo * c * .30))
     if not n:
         slo(w / 2, 214, .98); s = F.testo(w / 2, 34, "APRI NEAT", 25, "#fff", bordo * 6, "middle")
     elif medio:
-        slo(274, 213, 1.05); c = min(62, 62 * 144 / F.largo(n, 62)); t = (q + " " if q else "") + a + " " + b; cr = min(21, 21 * 192 / F.largo(t, 21)); x = 20 + F.largo(n, c) + 9
+        slo(*((270, 209, 1) if festa else (274, 213, 1.05))); c = min(62, 62 * 144 / F.largo(n, 62)); t = (q + " " if q else "") + a + " " + b; cr = min(21, 21 * 192 / F.largo(t, 21)); x = 20 + F.largo(n, c) + 9
         s = (F.testo(22, 86, n, c, INK, c * .13) + F.testo(20, 82, n, c, "#fff", c * .125) if bordo else F.testo(20, 82, n, c, col or "#fff")) + F.testo(x, 82, "PASSI", 22, "#fff", bordo * 5.5) + riga(21, 118, cr)
     else:
         slo(106, 213, .76); c = min(48, 48 * 128 / F.largo(n, 48)); cr = min(15.5, 15.5 * 132 / F.largo((q + " " if q else "") + a + " " + b, 15.5))
@@ -133,11 +133,11 @@ def foglio():
     salva(o, "T-056-widget.png")
 
 
-def casi():
+def casi(*quali):
     """Tutti gli stati, per il controllo: righe = varianti e versioni di iOS, colonne = indietro, avanti, in linea, obiettivo, nessun dato, tedesco con sei cifre."""
     stati = (INDIETRO, AVANTI, PARI, FATTO, VUOTO, TEDESCO); sf = cv2.GaussianBlur(schermo()[1450:1924, 100:1114], (0, 0), 14); r = []
     versioni = [dict(scuro=False), dict(scuro=True), dict(fondo=0, tipo="vetro"), dict(fondo=0, tipo="tinta", col="#FF9E4D")]
-    for f in (uno, due):
+    for f in [globals()[q] for q in quali or ("uno", "due")]:
         for v in versioni:
             for medio in (False, True):
                 fila = []
@@ -152,4 +152,4 @@ def casi():
 
 
 if __name__ == "__main__":
-    foglio() if len(sys.argv) < 2 else globals()[sys.argv[1]]()
+    foglio() if len(sys.argv) < 2 else globals()[sys.argv[1]](*sys.argv[2:])

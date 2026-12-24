@@ -16,7 +16,7 @@ def fiamma(accesa=True, sp=2.6):
     """In un riquadro 40 x 48, col piede in (20, 47)."""
     fuori = "M21,1 C22,10 35,14 36,28 C37,39 30,47 20,47 C10,47 3,39.500 4,29.500 C4.500,23 8.500,20 10,13.500 C12.500,15.500 13.700,17.500 14.200,20 C17.500,15.500 20.500,9 21,1 Z"
     dentro = "M20.500,21.500 C21.500,27 28.500,29.500 28.500,36.500 C28.500,41.500 25,44.500 20,44.500 C15,44.500 11.500,41.500 11.500,37 C11.500,33 14.500,31 15.500,27.800 C17.200,29 17.900,30 18.300,31.200 C19.600,28.700 20.300,25.500 20.500,21.500 Z"
-    a, b = ("url(#fu)", "#FFD23F") if accesa else ("#8E8A93", "#D9D5DE")
+    a, b = ("url(#fu)", "#FFC629") if accesa else ("#8E8A93", "#D9D5DE")
     return '<path d="%s" fill="%s" stroke="%s" stroke-width="%g" stroke-linejoin="round"/><path d="%s" fill="%s"/>' % (fuori, a, INK, sp, dentro, b)
 
 
@@ -49,7 +49,7 @@ def alto_A(n, jolly, parole):
 
 def alto_B(n, jolly, parole):
     """Solo segni e numeri, sulla riga dei due tondi: niente targa e niente parole."""
-    a = F.largo(str(n), 38); s = ombra(fiamma(n > 0), 2.2, 3.2) + F.testo(46.5, 43.5, n, 38, INK, 8) + F.testo(44, 40, n, 38, "#fff", 7.5)
+    a = F.largo(str(n), 38); s = ombra(fiamma(n != 0), 2.2, 3.2) + F.testo(46.5, 43.5, n, 38, INK, 8) + F.testo(44, 40, n, 38, "#fff", 7.5)
     x = 44 + a + 20; s += g(ombra(carta(jolly > 0)), x, 7, 6) + F.testo(x + 33, 42.5, jolly, 29, INK, 7) + F.testo(x + 31, 39.500, jolly, 29, "#fff", 6.5)
     return '<g transform="translate(20,60) rotate(-4) skewX(-5)">%s</g>' % s
 
@@ -73,7 +73,7 @@ def alto_oggi(n, jolly, parole, riga="ANCORA ALL'INIZIO"):
 
 
 VARIANTI = dict(OGGI=alto_oggi, A=alto_A, B=alto_B, C=alto_C)
-DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="fu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0372B"/><stop offset="1" stop-color="#FF8A1F"/></linearGradient></defs></svg>'
+DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="fu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0372B"/><stop offset="1" stop-color="#FF8A3C"/></linearGradient></defs></svg>'
 
 
 def alto(chiave, luce, ora, n, jolly, parole=("giorni", "di fila"), **k):

@@ -16,9 +16,13 @@ tornano (99 pezzi). I 18 pezzi di `citta` avevano un pixel di troppo: **corretti
 4. Fotogrammi al secondo e memoria, prima e dopo.
 Un commit a parte per A, spinto appena va.
 
-## B. Tutto il resto (disegni in arrivo dal Designer)
-Primo avvio, Storico, Impostazioni, festa, carta del Jolly, widget, e l'elenco dei file vecchi da togliere. Te lo dico quando arriva. Alla fine nell'app non deve restare nessun pezzo del paesaggio giapponese: una
-ricerca nei file e una passata a schermo.
+## B. Tutto il resto (disegni pronti, 9e8db3d)
+Specifica: «Seconda consegna · B» in `T-046-citta.md`. Guardati dal Director; nomi, misure e formato uguali a quelli di oggi.
+1. `Pagine/` (6 file) in `App/Pagine/` e `Sfondi/` (30 file) in `LiveActivity/Sfondi/`. Primo avvio, festa e carta del Jolly prendono la città da A. File da cancellare: nessuno, sono tutti sovrascritti.
+2. Guardare sul simulatore: primo avvio completo, Storico col fumetto più lungo (può coprire la torre: va bene se il testo si legge), Impostazioni, festa, i due Jolly; widget piccolo e medio nelle tre luci e ai
+   cinque tratti, anche colorati e trasparenti, StandBy se il simulatore lo permette.
+3. **I testi dei fermi del Designer non valgono** (alcuni sono frasi vecchie): valgono quelli dei cataloghi.
+4. Una passata a schermo: nessun pezzo del paesaggio giapponese, nessuna Slo senza sciarpa, tranne l'icona e il volto nelle notifiche, che restano quelli di D-066.
 
 ## Consegna
 PR in bozza sopra quella di T-051, riga nel CHANGELOG, `swift test`. In `/Volumes/SSD/Temp/NEAT/t052/`: un video della Home dall'app vera (Slo cammina, 60 fps), e schermate di casa, ponte, piazza e parco nelle tre luci. L'icona resta quella

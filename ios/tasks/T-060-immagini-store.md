@@ -1,0 +1,18 @@
+# T-060 · Immagini dello store per la 2.0
+
+Director, 24/12/2026. **Designer.** Ramo `design/T-060-store`. William: «Dopo la mia prova»; la prova l'ha fatta («Molto molto bella», 1.265.1). Le immagini di oggi (`store/screenshots/`) sono della 1.3: scarpa, cuore, bianco e rosso.
+
+## Che cosa serve adesso
+**Una bozza in italiano da far scegliere a William**, non ancora le dieci lingue.
+1. Sei immagini 1320 × 2868, nello stile dell'app 2.0 (mondo a fumetti, scritte Anton col bordo), con Slo protagonista. La prima deve bastare da sola: la faccia grande di Slo gli è piaciuta molto.
+2. Dentro i telefoni **solo schermate vere** del codice fd9c032, con i dati finti delle prove: Home di giorno, sera con Slo che dice i minuti, widget nuovi, serie e Jolly, Storico, dati solo tuoi. Niente che l'app non faccia.
+3. I titoli di oggi erano approvati: si tengono dove sono ancora veri, si cambiano dove Slo dice meglio. Titoli nuovi: proposta, li approva William. Mai il genere di chi legge. Devono stare anche in francese, tedesco e giapponese.
+4. Neve e sciarpa ci sono, come nell'app di adesso (D-071). Icona, se compare, solo quella nuova (D-066).
+
+**Consegna:** `/Volumes/SSD/Temp/NEAT/t060/T-060-store.jpg`, le sei affiancate, leggibili sul telefono; la prima anche da sola; l'elenco dei titoli in `docs/design/T-060-store.md`, vecchi e nuovi, con le due o tre scelte che servono da William.
+
+## Regole
+Il simulatore ora lo usa il Developer (T-059): comincia da titoli e impaginazione con le schermate già fatte in `/Volumes/SSD/Temp/NEAT/t057/`; quelle definitive quando lui ha spento il suo. Nessuna spesa: niente generatori d'immagini a pagamento. Niente su App Store Connect, nessun commit `[store…]`. File pesanti solo in `t060/`.
+
+## Esito
+(Designer)

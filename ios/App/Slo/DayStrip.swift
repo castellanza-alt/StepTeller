@@ -233,7 +233,8 @@ struct DayStripView: UIViewRepresentable {
 /// pieces that show it are drawn again.
 @MainActor @Observable
 final class DayCount {
-    struct Words: Equatable { var left = "", done = false }
+    /// `short`: with very large text.
+    struct Words: Equatable { var left = "", short = "", done = false }
     private(set) var steps = 0
     private(set) var words = Words()
     /// Changes with a fade instead of counting (Reduce Motion).

@@ -178,7 +178,7 @@ struct HomeView: View {
         // where Slo stands higher the mountain goes up with her
         s.moon = l.raised == nil && !l.short && !open
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits
-        let card = TopSigns.card(streak: streak, jolly: jolly, large: large)
+        let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle
         s.ticket = CGPoint(x: card.x * l.u, y: l.top + card.y * l.u)
         if let party {
             let score = show.score, still = large || (l.short && !party.isGoal), zoom: CGFloat = still ? 1 : l.short ? 1.08 : 1.18
@@ -208,7 +208,7 @@ struct HomeView: View {
     private func startCount() {
         remote.count.read = { [store] n in
             let plan = Plan(goal: store.goal, steps: n, speed: store.speed, model: store.model)
-            return DayCount.Words(left: L10n.text(HomeTexts.walk(plan)), done: plan.isDone)
+            return DayCount.Words(left: L10n.text(HomeTexts.walk(plan)), short: L10n.text(HomeTexts.left(plan)), done: plan.isDone)
         }
         remote.count.show(store.walkedSteps, share: nil)
     }
@@ -500,33 +500,47 @@ struct HomeLayout {
 
 /// The days in a row and the Jolly days: only signs and numbers. VoiceOver says the words.
 private struct TopSigns: View {
+    /// Where the two signs are, in the measures of the drawing.
+    struct Places {
+        let days, jolly: String
+        let large: Bool
+        /// Of the days, and where the card begins.
+        let width, card: CGFloat, scale: CGFloat
+        init(streak: Int, jolly n: Int, large: Bool) {
+            self.large = large
+            days = LocalFormat.integer(streak); jolly = LocalFormat.integer(n)
+            width = ComicType.width(days, large ? 44 : 38)
+            card = width + (large ? 70 : 64)
+            // the buttons begin at 279
+            scale = min(1, 255 / (card + (large ? 35.5 : 31) + ComicType.width(jolly, large ? 36 : 29)))
+        }
+        /// The middle of the Jolly card, where an earned one flies.
+        var middle: CGPoint { large ? CGPoint(x: 18 + (84 + width) * scale, y: 60 + 28.5 * scale) : CGPoint(x: 20 + (73.5 + width) * scale, y: 60 + (20 - 0.07 * width) * scale) }
+        func placed(_ cg: CGContext, _ draw: () -> Void) {
+            if large { cg.placed(18, 60, scale: scale, draw) } else { cg.placed(20, 60, turn: -4, slant: -5, scale: scale, draw) }
+        }
+    }
     let streak, jumps, jolly, jollyJumps: Int
     let large: Bool
     let u: CGFloat
-    /// The Jolly card in the measures of the drawing, for the card that flies there after a celebration.
-    static func card(streak: Int, jolly: Int, large: Bool) -> CGPoint {
-        let s = CGContext.signs(days: LocalFormat.integer(streak), jolly: LocalFormat.integer(jolly)), k = scale(s.width, large)
-        // the middle of the card, turned with the rest
-        return CGPoint(x: 20 + (s.card + 10) * k, y: 60 + (24 - (s.card + 12) * 0.07) * k)
-    }
-    /// The buttons begin at 277.
-    private static func scale(_ width: CGFloat, _ large: Bool) -> CGFloat { min(large ? 1.25 : 1, 248 / width) }
+    private static let area = CGRect(x: 0, y: 25, width: 290, height: 125)
 
     var body: some View {
-        let days = LocalFormat.integer(streak), cards = LocalFormat.integer(jolly), s = CGContext.signs(days: days, jolly: cards), k = Self.scale(s.width, large)
+        let p = Places(streak: streak, jolly: jolly, large: large), card = p.middle
         ZStack(alignment: .topLeading) {
-            ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { $0.daysSign(days, lit: streak > 0, scale: k) }
-                .modifier(Jump(times: jumps, anchor: UnitPoint(x: 0.2, y: 0.5)))
-            ComicCanvas(area: CGRect(x: 0, y: 25, width: 290, height: 125), u: u) { $0.jollySign(cards, full: jolly > 0, x: s.card, scale: k) }
-                .modifier(Jump(times: jollyJumps, anchor: UnitPoint(x: (20 + (s.card + 30) * k) / 290, y: 0.4)))
-            Color.clear.frame(width: (s.card - 10) * k * u, height: 60 * k * u).allowsHitTesting(false)
+            ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.daysSign(p.days, lit: streak > 0, large: large) } }
+                .modifier(Jump(times: jumps, anchor: anchor(CGPoint(x: 39, y: 106))))
+            ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.jollySign(p.jolly, full: jolly > 0, x: p.card, large: large) } }
+                .modifier(Jump(times: jollyJumps, anchor: anchor(card)))
+            Color.clear.frame(width: (card.x - 34) * u, height: 50 * u).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilitySortPriority(6)
-                .offset(x: 16 * u, y: 54 * u)
-            Color.clear.frame(width: (s.width - s.card + 10) * k * u, height: 60 * k * u).allowsHitTesting(false)
+                .offset(x: 16 * u, y: 60 * u)
+            Color.clear.frame(width: 64 * u, height: 50 * u).allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
-                .offset(x: (16 + (s.card - 5) * k) * u, y: 50 * u)
+                .offset(x: (card.x - 17) * u, y: 60 * u)
         }
     }
+    private func anchor(_ p: CGPoint) -> UnitPoint { UnitPoint(x: p.x / Self.area.width, y: (p.y - Self.area.minY) / Self.area.height) }
 }
 
 /// A small jump, when the streak goes up.
@@ -568,7 +582,7 @@ private struct DayNumber: View {
             }
             .animation(count.fades ? .easeInOut(duration: 0.3) : nil, value: steps)
             if large {
-                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.left).opacity(told && !words.done ? 0 : 1) }
+                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.short).opacity(told && !words.done ? 0 : 1) }
                     .slo(15, .heavy).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Comic.ink)
                     .padding(.horizontal, 14).padding(.vertical, 6)
                     .frame(width: 361 * u, height: 88 * u, alignment: .leading)

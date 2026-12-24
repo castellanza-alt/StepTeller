@@ -10,7 +10,7 @@ enum SloTexts {
     /// Only where a stop is still ahead.
     static let near = ["slo.near.quarter", "slo.near.half", "slo.near.three"]
     static let thereIsTime = ["slo.time.quarter", "slo.time.half", "slo.time.three"]
-    /// Lines with the minutes to the goal, the same count as `HomeTexts.walk`.
+    /// Lines with the minutes to the goal, the same count as `HomeTexts.walk` and `left`.
     static let goalMinutes: Set = [walk[3], "slo.evening.near", "slo.push", "slo.push.last"]
     static let touch = ["slo.touch.slow", "slo.touch.step"]
 
@@ -37,7 +37,7 @@ public enum HomeTexts {
     public static func goal(_ n: Int) -> Phrase { Phrase("w.of", .number(n)) }
     /// Under the road.
     public static func walk(_ p: Plan) -> Phrase { p.isDone ? done : Phrase("home.togo.walk", .number(p.minutes), plural: p.minutes) }
-    /// In the widgets of the lock screen, where there is less room.
+    /// In the widgets of the lock screen and with very large text, where there is less room.
     public static func left(_ p: Plan) -> Phrase { p.isDone ? done : Phrase("w.togo", .number(p.minutes)) }
     /// The only line of the widgets of the Home Screen: the goal once reached, else the comparison with the usual; nil where there is no usual.
     public static func widgetLine(_ p: Plan, _ standing: Usual.Standing?) -> Phrase? {

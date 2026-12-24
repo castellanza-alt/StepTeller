@@ -27,20 +27,18 @@ final class SloTests: XCTestCase {
         XCTAssertNil(r.next(steps: 6_000))
     }
 
-    /// How much is done, in words: each limit belongs to the next stretch, and agrees with the stops.
-    func testWhereNow() {
+    /// Which stop is near or just done: each limit belongs to the next stretch, and agrees with the stops.
+    func testStretches() {
         let r = Road(goal: 10_000)
-        let words: [(Int, String)] = [(0, "Si parte"), (99, "Si parte"), (100, "Ancora all'inizio"), (1_499, "Ancora all'inizio"), (1_500, "Quasi a un quarto"),
-            (2_499, "Quasi a un quarto"), (2_500, "Un quarto è fatto"), (4_000, "Quasi a metà"), (5_000, "Metà è fatta"), (6_500, "Quasi a tre quarti"),
-            (7_500, "Tre quarti fatti"), (9_000, "Quasi finito"), (9_999, "Quasi finito"), (10_000, "Obiettivo raggiunto"), (30_000, "Obiettivo raggiunto")]
-        for (steps, text) in words { XCTAssertEqual(it(r.whereNow(steps: steps)), text, "\(steps)") }
-        XCTAssertEqual(it(Road(goal: 0).whereNow(steps: 0)), "Obiettivo raggiunto")
-        for goal in [1, 7, 3_333, 9_999] {
-            let done = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
-            for stop in Road(goal: goal).stops where goal > 100 {
-                XCTAssertEqual(it(Road(goal: goal).whereNow(steps: stop.steps)), done[stop.index])
-                XCTAssertNotEqual(it(Road(goal: goal).whereNow(steps: stop.steps - 1)), done[stop.index])
-            }
+        func at(_ steps: Int, of road: Road) -> String {
+            road.stops.map { road.isNear($0, steps: steps) ? "near \($0.index)" : road.isPast($0, steps: steps) ? "past \($0.index)" : "" }.joined()
+        }
+        let stretches: [(Int, String)] = [(0, ""), (1_499, ""), (1_500, "near 0"), (2_499, "near 0"), (2_500, "past 0"), (4_000, "near 1"), (5_000, "past 1"),
+                                          (6_500, "near 2"), (7_500, "past 2"), (9_000, ""), (9_999, ""), (10_000, ""), (30_000, "")]
+        for (steps, stretch) in stretches { XCTAssertEqual(at(steps, of: r), stretch, "\(steps)") }
+        for goal in [3_333, 9_999] {
+            let road = Road(goal: goal)
+            for stop in road.stops { XCTAssertEqual([at(stop.steps, of: road), at(stop.steps - 1, of: road)], ["past \(stop.index)", "near \(stop.index)"]) }
         }
         XCTAssertNil(r.whereEnded(steps: 1_499))
         let day = Phrase.Value.text("Sabato")
@@ -84,20 +82,21 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(0, at: 9, goal: 0).situation, .done)
     }
 
-    /// Slo's phrases on the stops only where the red line says the same.
-    func testStopWordsFollowTheRedLine() {
+    /// Slo's phrases on the stops only in their stretch of road.
+    func testStopWordsFollowTheRoad() {
         XCTAssertEqual(day(4_990, at: 10, before: 0).situation, .near)
         XCTAssertEqual(day(20, at: 10, goal: 2_000).situation, .towards)
         for goal in [150, 1_000, 2_000, 3_333, 10_000, 30_000] {
-            let road = Road(goal: goal), done = ["Un quarto è fatto", "Metà è fatta", "Tre quarti fatti"]
+            let road = Road(goal: goal), nearly = ["Quasi a un quarto", "Quasi a metà", "Quasi a tre quarti"]
             for steps in stride(from: 0, to: goal, by: max(1, goal / 400)) {
                 for hour in [8, 13, 17] {
                     for before in [nil, 0, steps] {
-                        let d = day(steps, at: hour, goal: goal, before: before), red = it(road.whereNow(steps: steps))
-                        if let stop = d.justTaken { XCTAssertEqual(red, done[stop.index], "\(steps)/\(goal)") }
-                        if before == 0, steps > 0, done.contains(red) { XCTAssertNotNil(d.justTaken, "\(steps)/\(goal)") }
+                        let d = day(steps, at: hour, goal: goal, before: before), past = road.stops.first { road.isPast($0, steps: steps) }
+                        if let stop = d.justTaken { XCTAssertEqual(past, stop, "\(steps)/\(goal)") }
+                        if before == 0, steps > 0, past != nil { XCTAssertNotNil(d.justTaken, "\(steps)/\(goal)") }
                         for line in SloVoice.lines(d, name: nil, address: .neutral).map({ it($0) }) where line.hasPrefix("Quasi a") {
-                            XCTAssertTrue(line.hasPrefix(red), "\(steps)/\(goal): \(line) · \(red)")
+                            let near = road.stops.first { road.isNear($0, steps: steps) }
+                            XCTAssertTrue(near.map { line.hasPrefix(nearly[$0.index]) } == true, "\(steps)/\(goal): \(line)")
                         }
                     }
                 }

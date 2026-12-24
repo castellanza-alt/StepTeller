@@ -13,16 +13,6 @@ struct WidgetSnapshot {
     var standing: Usual.Standing? = nil
 }
 
-/// Slo of the widgets, seen from close by (T-057): larger than her other stills, and only in the extension; the preview screen of the Debug
-/// app takes her from there.
-private enum WidgetArt {
-    static func slo(done: Bool) -> UIImage? {
-        let name = "Slo/\(done ? "esulta" : "parla").webp"
-        let places = [Bundle.main.resourceURL, Bundle.main.builtInPlugInsURL?.appendingPathComponent("StepTellerLiveActivity.appex")]
-        return places.lazy.compactMap { $0 }.compactMap { UIImage(contentsOfFile: $0.appendingPathComponent(name).path) }.first
-    }
-}
-
 /// How the widget is drawn, in the Designer's measures (T-056, widget 2): 158 high, 158 or 338 wide, larger or smaller with the phone.
 private struct WidgetFrame {
     let size: CGSize, medium: Bool
@@ -48,15 +38,18 @@ private struct WidgetDrawing: View {
     }
 }
 
-/// Slo in a still pose: 280 × 280 points at scale 1, her feet at (140, 256). The widget ends before them.
+/// Slo, her feet at (x, feet) as in her 280 × 280 drawings: seen from close by, only the part that is not cut; or whole.
 private struct WidgetSlo: View {
     let done: Bool
     let x, feet, scale: CGFloat
+    var whole = false
     /// Grey with her outlines, where iOS allows one tint only.
     let grey: Bool
     var body: some View {
-        if let image = WidgetArt.slo(done: done) {
-            picture(Image(uiImage: image).resizable()).frame(width: 280 * scale, height: 280 * scale).offset(x: x - 140 * scale, y: feet - 256 * scale)
+        // in the colours of the day also on the dark blue
+        if let image = WorldArt.slo(whole ? (done ? .cheering : .waving) : done ? .closeCheering : .close, .day) {
+            let r = whole ? CGRect(x: -140, y: -256, width: 280, height: 280) : CGRect(x: -80, y: -186, width: 164, height: 136)
+            picture(Image(uiImage: image).resizable()).frame(width: r.width * scale, height: r.height * scale).offset(x: x + r.minX * scale, y: feet + r.minY * scale)
         }
     }
     @ViewBuilder private func picture(_ image: Image) -> some View {
@@ -66,44 +59,38 @@ private struct WidgetSlo: View {
 
 /// The words of the widget and where they go: the same with the black edges and without.
 private struct WidgetWords {
-    struct Piece { let text: String, size, x, y: CGFloat, lit: Bool }
+    struct Piece { let text: String, size, x, y: CGFloat }
     let steps: Piece, word: Piece?
     /// The line below, whole, and its number again where it is.
     let line: Piece?, number: Piece?
 
-    init(steps text: String, line: String?, counted: String?, medium: Bool) {
-        let full: CGFloat = medium ? 62 : 48, x: CGFloat = medium ? 20 : 14
-        let size = min(full, full * (medium ? 144 : 128) / max(1, ComicType.width(text, full)))
-        steps = Piece(text: text, size: size, x: x, y: medium ? 82 : 47, lit: true)
+    init(steps text: String, line: String?, counted: String?, medium: Bool, width w: CGFloat) {
+        /// `full`, or smaller where the text is wider than `most`.
+        func fit(_ text: String, _ full: CGFloat, _ most: CGFloat) -> CGFloat { min(full, full * most / max(1, ComicType.width(text, full))) }
+        steps = Piece(text: text, size: fit(text, medium ? 62 : 48, medium ? 144 : 128), x: medium ? 20 : 14, y: medium ? 82 : 47)
         if medium {
             // as far as Slo's head
-            let at = x + ComicType.width(text, size) + 9
-            word = Piece(text: WidgetText.steps, size: min(22, 22 * (224 - at) / max(1, ComicType.width(WidgetText.steps, 22))), x: at, y: 82, lit: false)
+            let x = steps.x + ComicType.width(text, steps.size) + 9
+            word = Piece(text: WidgetText.steps, size: fit(WidgetText.steps, 22, w - 119 - x), x: x, y: 82)
         } else { word = nil }
         guard let line else { self.line = nil; number = nil; return }
-        let most: CGFloat = medium ? 21 : 15.5, small = min(most, most * (medium ? 192 : 132) / max(1, ComicType.width(line, most)))
-        let y: CGFloat = medium ? 118 : 69, left: CGFloat = medium ? 21 : 14
-        self.line = Piece(text: line, size: small, x: left, y: y, lit: false)
+        let below = Piece(text: line, size: fit(line, medium ? 21 : 15.5, medium ? 192 : 132), x: medium ? 21 : 14, y: medium ? 118 : 69)
+        self.line = below
+        // in Japanese it is in the middle
         number = counted.flatMap { line.range(of: $0) }.map {
-            Piece(text: String(line[$0]), size: small, x: left + ComicType.width(String(line[..<$0.lowerBound]), small), y: y, lit: true)
+            Piece(text: String(line[$0]), size: below.size, x: below.x + ComicType.width(String(line[..<$0.lowerBound]), below.size), y: below.y)
         }
-    }
-    /// The line in up to three pieces, for the tint.
-    var parts: [Piece] {
-        guard let line else { return [] }
-        guard let number, let r = line.text.range(of: number.text) else { return [line] }
-        let after = String(line.text[r.upperBound...]), before = String(line.text[..<r.lowerBound])
-        return [Piece(text: before, size: line.size, x: line.x, y: line.y, lit: false), number,
-                Piece(text: after, size: line.size, x: number.x + ComicType.width(number.text, line.size), y: line.y, lit: false)].filter { !$0.text.isEmpty }
     }
 }
 
-/// Small and medium: today's steps, one line and Slo. With black edges on the blue, or plain where iOS takes the background away.
+/// Small and medium: today's steps, one line and Slo. With black edges on the blue; plain where iOS takes the background away, and with
+/// increased contrast.
 struct WidgetHomeView: View {
     let data: WidgetSnapshot
     let medium: Bool
     @Environment(\.widgetRenderingMode) private var mode
     @Environment(\.showsWidgetContainerBackground) private var background
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.redactionReasons) private var reasons
 
     var body: some View {
@@ -113,7 +100,7 @@ struct WidgetHomeView: View {
             let f = WidgetFrame(size: geo.size, medium: medium)
             ZStack(alignment: .topLeading) {
                 slo(f, done)
-                if mode == .fullColor, background { comic(f, hidden) } else { plain(f, hidden) }
+                if mode == .fullColor, background, contrast != .increased { comic(f, hidden) } else { plain(f, hidden) }
             }
         }
         .unredacted(when: hidden)
@@ -124,46 +111,48 @@ struct WidgetHomeView: View {
     }
 
     private func slo(_ f: WidgetFrame, _ done: Bool) -> some View {
-        let (x, feet, scale): (CGFloat, CGFloat, CGFloat) = data.plan == nil ? (f.width / 2, 214, 0.98) : medium ? (f.width - 64, 213, 1.05) : (f.width - 52, 213, 0.76)
-        return WidgetSlo(done: done, x: x * f.k, feet: feet * f.k, scale: scale * f.k, grey: mode != .fullColor)
+        // StandBy: on black she would look cut. She cheers in the air, and would cover the line
+        let whole = mode == .fullColor && !background, w = f.width
+        let (x, feet, scale): (CGFloat, CGFloat, CGFloat) = whole ? (data.plan == nil ? (w / 2, 150, 0.5) : (w - 52, done ? 163 : 152, 0.42)) : data.plan == nil ? (w / 2, 214, 0.98)
+            : !medium ? (w - 52, 213, 0.76) : done ? (w - 68, 209, 1) : (w - 64, 213, 1.05)
+        return WidgetSlo(done: done, x: x * f.k, feet: feet * f.k, scale: scale * f.k, whole: whole, grey: mode != .fullColor)
     }
 
-    private func words(_ p: Plan, _ hidden: Bool) -> WidgetWords {
-        WidgetWords(steps: hidden ? "—" : LocalFormat.integer(p.steps), line: hidden ? nil : WidgetText.line(data), counted: WidgetText.counted(data), medium: medium)
+    private func words(_ f: WidgetFrame, _ p: Plan, _ hidden: Bool) -> WidgetWords {
+        WidgetWords(steps: hidden ? "—" : LocalFormat.integer(p.steps), line: hidden ? nil : WidgetText.line(data), counted: WidgetText.counted(data), medium: medium, width: f.width)
     }
 
     private func comic(_ f: WidgetFrame, _ hidden: Bool) -> some View {
         WidgetDrawing(f: f) { cg in
             guard let p = data.plan else {
-                let text = WidgetText.open.uppercased(), size = min(25, 25 * (f.width - 24) / max(1, ComicType.width(text, 25)))
-                cg.letters(text, f.width / 2, 34, size, edge: 6, anchor: .middle)
+                let text = WidgetText.open.uppercased()
+                cg.letters(text, f.width / 2, 34, min(25, 25 * (f.width - 28) / max(1, ComicType.width(text, 25))), edge: 6, anchor: .middle)
                 return
             }
-            let w = words(p, hidden)
-            cg.letters(w.steps.text, w.steps.x + (medium ? 2 : 1.5), w.steps.y + (medium ? 4 : 3), w.steps.size, Comic.ink, edge: w.steps.size * 0.13)
-            cg.letters(w.steps.text, w.steps.x, w.steps.y, w.steps.size, edge: w.steps.size * 0.125)
+            let w = words(f, p, hidden), n = w.steps
+            cg.letters(n.text, n.x + (medium ? 2 : 1.5), n.y + (medium ? 4 : 3), n.size, Comic.ink, edge: n.size * 0.13)
+            cg.letters(n.text, n.x, n.y, n.size, edge: n.size * 0.125)
             if let word = w.word { cg.letters(word.text, word.x, word.y, word.size, edge: word.size * 0.25) }
             if let line = w.line { cg.letters(line.text, line.x, line.y, line.size, edge: line.size * 0.3) }
-            if let number = w.number { cg.letters(number.text, number.x, number.y, number.size, Comic.flameHeart) }
+            if let number = w.number { cg.letters(number.text, number.x, number.y, number.size, Comic.yellow) }
         }
     }
 
-    /// One tint, or the black of StandBy: the same words without edges.
+    /// One tint, or the black of StandBy: the same words, white and without edges.
     private func plain(_ f: WidgetFrame, _ hidden: Bool) -> some View {
-        let k = f.k, w = data.plan.map { words($0, hidden) }
+        let k = f.k, w = data.plan.map { words(f, $0, hidden) }
+        func line(_ p: WidgetWords.Piece) -> some View { WidgetLine(.mixed(p.text, p.size * k), p.x * k, p.y * k) }
         return ZStack(alignment: .topLeading) {
             if let w {
-                let all = [w.steps] + [w.word].compactMap { $0 } + w.parts
-                ForEach(all.indices, id: \.self) { i in
-                    let p = all[i]
-                    WidgetLine(p.text, .title(p.text, p.size * k), p.x * k, p.y * k)
-                        .foregroundStyle(p.lit && i > 0 && mode == .fullColor ? Comic.flameHeart : Comic.white).widgetAccentable(p.lit)
-                }
+                line(w.steps).widgetAccentable()
+                if let word = w.word { line(word) }
+                if let below = w.line { line(below) }
             } else {
                 Text(WidgetText.open.uppercased()).font(.title(WidgetText.open, 25 * k)).lineLimit(1).minimumScaleFactor(0.6)
-                    .foregroundStyle(Comic.white).padding(.horizontal, 12 * k).frame(width: f.size.width, height: 48 * k)
+                    .padding(.horizontal, 14 * k).frame(width: f.size.width, height: 48 * k)
             }
         }
+        .foregroundStyle(.white)
     }
 }
 
@@ -179,15 +168,29 @@ private extension Font {
     }
 }
 
+private extension Text {
+    /// Each sign in its font, as `ComicType` draws and measures it: in Japanese the numbers too are Anton's.
+    static func mixed(_ text: String, _ size: CGFloat) -> Text {
+        var all = AttributedString()
+        for sign in text {
+            var one = AttributedString(String(sign))
+            one.font = .title(String(sign), size)
+            all += one
+        }
+        return Text(all)
+    }
+}
+
 /// One line with its baseline at `y`. It hangs from a point, so its guides do not move what is around it.
 private struct WidgetLine: View {
-    let text: String, font: Font, x, y: CGFloat, centred: Bool
-    init(_ text: String, _ font: Font, _ x: CGFloat, _ y: CGFloat, centred: Bool = false) {
-        self.text = text; self.font = font; self.x = x; self.y = y; self.centred = centred
+    let text: Text, x, y: CGFloat, centred: Bool
+    init(_ text: Text, _ x: CGFloat, _ y: CGFloat, centred: Bool = false) {
+        self.text = text; self.x = x; self.y = y; self.centred = centred
     }
+    init(_ text: String, _ font: Font, _ x: CGFloat, _ y: CGFloat, centred: Bool = false) { self.init(Text(text).font(font), x, y, centred: centred) }
     var body: some View {
         Color.clear.frame(width: 0, height: 0).overlay(alignment: .topLeading) {
-            Text(text).font(font).fixedSize().alignmentGuide(.top) { $0[.firstTextBaseline] }.alignmentGuide(.leading) { centred ? $0.width / 2 : 0 }
+            text.fixedSize().alignmentGuide(.top) { $0[.firstTextBaseline] }.alignmentGuide(.leading) { centred ? $0.width / 2 : 0 }
         }
         .offset(x: x, y: y)
     }

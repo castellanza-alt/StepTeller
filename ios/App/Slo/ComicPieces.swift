@@ -4,40 +4,41 @@ import SwiftUI
 // The drawings of the Home (T-042 §5), ported from the Designer's `fumetto.py`: measures in points of a 393 × 852 screen.
 
 extension CGContext {
-    /// The days in a row and the Jolly days: a flame and a card with their numbers, no words; grey at zero. `scale`: how much larger with very
-    /// large text, as far as the buttons allow.
-    static func signs(days: String, jolly: String) -> (card: CGFloat, width: CGFloat) {
-        let card = 44 + ComicType.width(days, 38) + 20
-        return (card, card + 33 + ComicType.width(jolly, 29))
-    }
-    private func signsPlaced(_ scale: CGFloat, _ draw: () -> Void) { placed(20, 60, turn: -4, slant: -5, scale: scale, draw) }
+    // The signs of the Home (T-056, Home B): the days in a row and the Jolly days, a flame and a card with their numbers, no words; grey at
+    // zero. `x` of the card comes from the caller. `large`: very large text, straight and larger.
 
-    func daysSign(_ days: String, lit: Bool, scale: CGFloat) {
-        signsPlaced(scale) {
-            placed(2.2, 3.2) { ink(Self.flame, Comic.ink, 2.6) }
+    func daysSign(_ days: String, lit: Bool, large: Bool) {
+        placed(0, 0, scale: large ? 1.15 : 1) {
+            placed(large ? 2 / 1.15 : 2.2, large ? 3 / 1.15 : 3.2) { ink(Self.flame, Comic.ink, 2.6) }
             if lit { gradient(Self.flame, Comic.buttonTop, Comic.flameLow) } else { ink(Self.flame, Comic.grey) }
             ink(Self.flame, nil, 2.6)
-            ink(Self.flameHeart, lit ? Comic.flameHeart : Comic.greyStar)
-            letters(days, 46.5, 43.5, 38, Comic.ink, edge: 8)
-            letters(days, 44, 40, 38, edge: 7.5)
+            ink(Self.flameHeart, lit ? Comic.yellow : Comic.greyStar)
         }
+        letters(days, large ? 54.5 : 46.5, large ? 47.5 : 43.5, large ? 44 : 38, Comic.ink, edge: large ? 8.5 : 8)
+        letters(days, large ? 52 : 44, large ? 44 : 40, large ? 44 : 38, edge: large ? 8 : 7.5)
     }
-    func jollySign(_ jolly: String, full: Bool, x: CGFloat, scale: CGFloat) {
-        signsPlaced(scale) {
-            placed(x, 7, turn: 6) {
-                placed(2.5, 3.5) { ink(CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil), Comic.ink, 2.6) }
-                jollyCard(full: full)
-            }
-            letters(jolly, x + 33, 42.5, 29, Comic.ink, edge: 7)
-            letters(jolly, x + 31, 39.5, 29, edge: 6.5)
+    func jollySign(_ jolly: String, full: Bool, x: CGFloat, large: Bool) {
+        placed(x, large ? 9 : 7, turn: large ? 0 : 6, scale: large ? 1.15 : 1) {
+            placed(large ? 2 / 1.15 : 2.5, large ? 3 / 1.15 : 3.5) { ink(Self.card, Comic.ink, 2.6) }
+            jollyCard(full: full)
         }
+        letters(jolly, x + (large ? 37.5 : 33), large ? 45 : 42.5, large ? 36 : 29, Comic.ink, edge: large ? 8 : 7)
+        letters(jolly, x + (large ? 35.5 : 31), large ? 42 : 39.5, large ? 36 : 29, edge: large ? 7.5 : 6.5)
     }
     /// In a box of 40 × 48, its foot at (20, 47).
-    private static let flame = CGPath.drawing("M21,1 C22,10 35,14 36,28 C37,39 30,47 20,47 C10,47 3,39.5 4,29.5 C4.5,23 8.5,20 10,13.5 C12.5,15.5 13.7,17.5 14.2,20 C17.5,15.5 20.5,9 21,1 Z")
-    private static let flameHeart = CGPath.drawing("M20.5,21.5 C21.5,27 28.5,29.5 28.5,36.5 C28.5,41.5 25,44.5 20,44.5 C15,44.5 11.5,41.5 11.5,37 C11.5,33 14.5,31 15.5,27.8 C17.2,29 17.9,30 18.3,31.2 C19.6,28.7 20.3,25.5 20.5,21.5 Z")
+    private static let flame = CGPath.drawing("M21,1 Q21.72,5.36 25.11,8.89 Q28.50,12.42 31.89,16.78 Q35.28,21.14 36.00,28.00 Q36.45,33.55 34.52,37.81 "
+        + "Q32.58,42.08 28.81,44.52 Q25.05,46.95 20.00,47.00 Q14.95,46.95 11.19,44.69 Q7.42,42.42 5.48,38.48 Q3.55,34.55 4.00,29.50 "
+        + "Q4.31,26.31 5.44,23.91 Q6.58,21.50 7.89,19.09 Q9.19,16.69 10.00,13.50 Q11.24,14.50 12.09,15.52 Q12.93,16.54 13.44,17.65 "
+        + "Q13.96,18.75 14.20,20.00 Q15.87,17.75 17.32,14.85 Q18.77,11.96 19.75,8.48 Q20.73,5.00 21.00,1.00 Z")
+    private static let flameHeart = CGPath.drawing("M20.5,21.5 Q21.12,24.18 23.02,26.28 Q24.92,28.38 26.65,30.72 Q28.38,33.07 28.50,36.50 Q28.48,39.01 27.41,40.80 "
+        + "Q26.33,42.58 24.43,43.54 Q22.52,44.49 20.00,44.50 Q17.48,44.49 15.57,43.56 Q13.67,42.62 12.59,40.94 "
+        + "Q11.52,39.26 11.50,37.00 Q11.55,35.03 12.31,33.55 Q13.08,32.07 14.02,30.72 Q14.95,29.37 15.50,27.80 "
+        + "Q16.34,28.40 16.89,28.95 Q17.44,29.50 17.77,30.05 Q18.11,30.60 18.30,31.20 Q18.95,29.95 19.40,28.46 "
+        + "Q19.86,26.98 20.13,25.24 Q20.40,23.50 20.50,21.50 Z")
+    private static let card = CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil)
 
     private func jollyCard(full: Bool) {
-        ink(CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil), full ? Comic.red : Comic.greyCard, 2.6)
+        ink(Self.card, full ? Comic.red : Comic.greyCard, 2.6)
         ink(CGPath(roundedRect: CGRect(x: 3, y: 3, width: 18, height: 28), cornerWidth: 2, cornerHeight: 2, transform: nil), nil, 1, Comic.white.opacity(0.6))
         ink(.star(12, 17, 7.6), full ? Comic.yellow : Comic.greyStar, 1.8)
     }

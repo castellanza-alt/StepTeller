@@ -23,13 +23,23 @@ final class WordsTests: XCTestCase {
         XCTAssertTrue(it(HomeTexts.spoken(Plan(goal: 10_000, steps: 1, speed: 4))).hasPrefix("1 passo su 10.000, "))
         XCTAssertEqual(it(HomeTexts.spoken(Plan(goal: 10_000, steps: 11_000, speed: 4))), "11.000 passi su 10.000, obiettivo raggiunto")
         XCTAssertEqual([0, 1, 2].map { it(HomeTexts.word($0)) }, ["passi", "passo", "passi"])
-        XCTAssertEqual([1, 1_200].map { it(HomeTexts.days($0)) }, ["1 giorno", "1.200 giorni"])
+        XCTAssertEqual(it(HomeTexts.walk(plan)), "19 minuti di camminata all'obiettivo")
+        XCTAssertEqual(it(HomeTexts.walk(Plan(goal: 10_000, steps: 9_999, speed: 4))), "1 minuto di camminata all'obiettivo")
+        XCTAssertEqual(it(HomeTexts.walk(Plan(goal: 10_000, steps: 11_000, speed: 4))), "Obiettivo raggiunto!")
         XCTAssertEqual([it(HomeTexts.goal(9_000)), it(HomeTexts.back), it(HomeTexts.ahead), it(HomeTexts.done)], ["su 9.000", "Torna da Slo", "Guarda avanti", "Obiettivo raggiunto!"])
         XCTAssertEqual(plain(SloVoice.historyDay(.text("Sabato"), steps: 11_000, goal: 10_000, status: .reached, isToday: false)), "Sabato: 11.000 passi. Obiettivo raggiunto!")
         XCTAssertEqual(it(SloVoice.reminder(.generic)), ReminderContent(title: "Quanto manca all'obiettivo?", body: "Vieni a vedere."))
         XCTAssertEqual(it(SloVoice.goalNotice), ReminderContent(title: "Obiettivo raggiunto!", body: "Vieni a festeggiare con me."))
         XCTAssertEqual(it(SloVoice.event(StreakEvent(kind: .goalReached, day: "2026-12-23", streak: 3, jolly: 0), steps: 10_240)),
                        ReminderContent(title: "Obiettivo raggiunto!", body: "10.240 passi. Vieni a festeggiare con me."))
+    }
+
+    /// The only line of the widgets: also when the difference is more than the steps still to do.
+    func testWidgetLine() {
+        func line(_ steps: Int, _ standing: Usual.Standing?) -> String? { HomeTexts.widgetLine(Plan(goal: 10_000, steps: steps, speed: 4), standing).map { it($0) } }
+        XCTAssertEqual([line(328, .behind(2_300)), line(9_500, .behind(1_200)), line(6_240, .ahead(800)), line(3_465, .level), line(3_465, nil)],
+                       ["2.300 meno del solito", "1.200 meno del solito", "800 più del solito", "Come al solito", nil])
+        for standing in [nil, Usual.Standing.level, .behind(600)] { XCTAssertEqual(line(10_000, standing), "Obiettivo raggiunto!") }
     }
 
     /// Notifications already waiting, written by the first builds of 2.0.

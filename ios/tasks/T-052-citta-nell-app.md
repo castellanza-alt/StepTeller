@@ -40,9 +40,7 @@ di D-066: controllarla. Un simulatore alla volta, spento a fine turno. Nessuna u
 4. **Prestazioni, prima e dopo.** Contatore dell'app: 60 fotogrammi al secondo e nessuno saltato, sia prima sia dopo. Memoria correndo tutta la strada: da 102–107 a 101–103 MB; al cambio di luce il massimo va
    da 125–177 a 128–130 MB.
 
-**Difetto del disegno, per il Designer:** la lanterna sotto l'arco dell'orologio, di sera e di notte, ha un quadrato giallo che sporge dietro il cappello (`difetto-lanterna.png`). È nei piani consegnati
-(`case-sera`, `case-notte`): non l'ho ritoccato. Da rifare: `case_sera_6` e `case_notte_6` nella strada, e nei widget
-`medio-75` e `piccolo-75`, sera e notte (nel piccolo la copre la testa di Slo). Quando arrivano, si copiano sopra.
+**Lanterna sotto l'arco:** aveva un quadrato giallo dietro il cappello, di sera e di notte. Corretta dal Designer, vedi C.
 
 **Pause nella camminata:** sono della registrazione del Simulatore, non dell'app. Vedi C.
 
@@ -56,7 +54,11 @@ di D-066: controllarla. Un simulatore alla volta, spento a fine turno. Nessuna u
    Senza sciarpa ci sono solo l'icona, il volto nelle notifiche e la testina rotonda sulla strada piccola.
 
 ### C. Lanterna e pause
-1. **Lanterna:** aspetto i file del Designer.
+1. **Lanterna: corretta.** Copiati i 38 file del Designer (`bc9d4d9`), identici alla consegna: le case della strada e i fondali dei widget, sera e notte. Con la lanterna sono a posto anche i sei lampioni e la
+   fontana del caffè. Stesse misure. Guardati nell'app su iPhone, sera e notte: Home in sei punti della strada, widget ai cinque tratti.
+   `scripts/strada.py` dai piani nuovi rifà il pezzo 5 delle case alto un punto in meno, e un `mondo.json` che gli corrisponde: è una riga vuota in cima, a schermo non cambia niente.
+   **Due dettagli per il Designer, non urgenti,** visti solo ingrandendo: attorno alla fontana il contorno è un po' più spesso che di giorno (spalla destra della colonna e sopra le due cannelle); di notte il
+   bordo del tavolino di destra è grigio freddo. Stanno in `case_*_6`, `medio-100` e `piccolo-100`.
 2. **Pause: le fa il registratore del Simulatore (`simctl … recordVideo`) sullo schermo grande.** Nell'app non c'è niente da correggere; nessun file di codice toccato. Come si è visto, con lo stesso giro della strada:
    - Le pause non stanno in punti fissi, come avevo scritto nella parte A: arrivano a tempo, ogni 1,4 secondi circa (0,55 con Instruments acceso), uguali camminando e correndo.
    - Con Instruments acceso insieme alla registrazione, il video dell'iPhone ha 102 buchi, fino a 258 ms. Nello stesso giro l'app ha saltato **zero** fotogrammi (il peggiore 23 ms), e nei 30 secondi di traccia, tra camminata
@@ -65,8 +67,9 @@ di D-066: controllarla. Un simulatore alla volta, spento a fine turno. Nessuna u
    - Senza la Slo animata di Rive i buchi nella corsa sono 3, contro 23 e 9 in due giri normali: ci sono meno fotogrammi da registrare. Prova meno solida, il Mac era molto carico.
    Quindi per i video di movimento conviene lo SE. Resta da guardare la camminata su un iPhone vero, con la build: il Simulatore non dice quanto regge il telefono.
 
-**Prove:** 211 test, Debug e Release compilano, icona di D-066 invariata. Due revisioni indipendenti, una per parte: niente di bloccante; corretti il controllo dello script e due commenti sul treno.
+**Prove:** 211 test, Debug e Release compilano, icona di D-066 invariata. Tre revisioni indipendenti (A, B e luci corrette): niente di bloccante; corretti il controllo dello script e due commenti sul treno.
 **Non provati:** un iPhone vero, l'iPhone grande.
 
 **In `/Volumes/SSD/Temp/NEAT/t052/`:** `home-cammina-60fps.mp4` (iPhone, con le pause della registrazione), `se-corsa-60fps.mp4` (SE, senza); Home: `iphone-casa-ponte-piazza-parco.png`, `iphone-tre-luci.png`, `se-tre-luci.png`; resto: `iphone-pagine-feste.png`, `iphone-primo-avvio.png`,
-`se-altre-schermate.png`, `iphone-widget-anteprima.png`, `iphone-widget-veri.png`; `difetto-lanterna.png`.
+`se-altre-schermate.png`, `iphone-widget-anteprima.png`, `iphone-widget-veri.png`;
+luci corrette: `iphone-luci-corrette.png`, `iphone-widget-luci-corrette.png` (le altre immagini di sera e di notte hanno ancora le luci di prima).

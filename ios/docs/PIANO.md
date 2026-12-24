@@ -12,7 +12,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 ## 2. Ultima build
 | Versione | Build | Stato | Provata da William | Note |
 |---|---|---|---|---|
-| 2.0 | 1.266.1 | **in costruzione** dalle 18:08 del 24/12/2026 (ramo `uscita/2.0-prova`, c32ec64, codice uguale a 61856bb: faccione corto a ogni avvio anche in TestFlight, tappe entro il 5%; D-078). Icona D-066 ricontrollata | da provare | non in `main` |
+| 2.0 | 1.266.1 | accettata da Apple alle 18:29 del 24/12/2026, gruppo «Personale»; sul telefono di William può comparire anche più di un'ora dopo (ramo `uscita/2.0-prova`, c32ec64, codice uguale a 61856bb: faccione corto a ogni avvio anche in TestFlight, tappe entro il 5%; D-078). Icona D-066 ricontrollata | da provare | non in `main` |
 | 2.0 | 1.264.1 | su TestFlight, gruppo «Personale», dalle 8:36 del 24/12/2026 (ramo `uscita/2.0-prova`, 8b06e70, codice uguale a 440f7e1: città d'inverno, sciarpa, solito, frasi nuove, dieci lingue; D-075) | **sì, 24/12** («va molto bene, onestamente», con ritocchi → D-076, T-056, T-057) | non in `main` |
 | 2.0 | 1.265.1 | accettata da Apple alle 13:23 del 24/12/2026, gruppo «Personale»; sul telefono di William può comparire anche più di un'ora dopo (ramo `uscita/2.0-prova`, 0010139, codice uguale a fd9c032: ritocchi di D-076, primo avvio corretto, notifica ad app chiusa; D-077). Icona D-066 ricontrollata | **sì, 24/12** («Molto molto bella») | non in `main` |
 | 2.0 | 1.263.1 | su TestFlight, gruppo «Personale», dalle 19:18 del 23/12/2026 (ramo `uscita/2.0-prova`, ef52e55: tutta l'app nello stile di D-065, T-041 M4; ancora «bandierina» e simboli sulla strada) | da provare | non in `main` |
@@ -59,7 +59,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
   avvisi; Backup senza tema; etichette VoiceOver. Elenco in `comms/qa/T-039-collaudo-indipendente.md` (ramo T-039).
 - **Mai provato:** iPhone vero (60 fps, memoria, apertura); «Salta» dopo l'aggiornamento (il QA, sospeso tra le 23:20 e le 3:51, lo prova
   adesso su `45063ef`); serie dal Backup senza copia iCloud; Salute con soli 30 giorni (iOS 27); widget sulla Home vera.
-- **Build:** i Mac `macos-15` di GitHub non si liberavano (22/12), `macos-15-intel` sì. La scelta del Mac e i tre tentativi di
+- **Build:** i Mac `macos-15` di GitHub non si liberavano (22/12), `macos-15-intel` sì. Avviso nella build del 24/12: GitHub toglie i Mac Intel nel 2027, da quel momento serve un altro Mac. La scelta del Mac e i tre tentativi di
   esportazione sono solo in `uscita/2.0-prova`: portarli in T-039 prima del merge.
 - **Poi:** altre nove lingue, stadi di crescita (servono i disegni), licenza Rive da chiarire prima dello store.
 

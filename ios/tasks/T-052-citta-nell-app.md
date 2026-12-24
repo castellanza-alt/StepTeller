@@ -44,9 +44,7 @@ di D-066: controllarla. Un simulatore alla volta, spento a fine turno. Nessuna u
 (`case-sera`, `case-notte`): non l'ho ritoccato. Da rifare: `case_sera_6` e `case_notte_6` nella strada, e nei widget
 `medio-75` e `piccolo-75`, sera e notte (nel piccolo la copre la testa di Slo). Quando arrivano, si copiano sopra.
 
-**Pause nella camminata, c'erano già.** Registrando lo schermo mentre Slo fa tutta la strada di corsa si vedono due o tre pause di circa 170 millesimi di secondo, in punti simili a ogni giro. Con le immagini e la
-Slo di T-051 sono uguali, quindi non vengono dalla città. Il contatore dell'app non le vede, perché guarda solo il thread principale: lo «zero saltati» qui sopra, e quello dei compiti di prima, vale con questo limite.
-Causa non cercata; va guardato su un iPhone vero. Si vedono anche nel video consegnato.
+**Pause nella camminata:** sono della registrazione del Simulatore, non dell'app. Vedi C.
 
 ### B. Il resto
 1. **File:** 6 in `App/Pagine/` e 30 in `LiveActivity/Sfondi/`, uguali alla consegna; nessuno da cancellare. In tutto l'app pesa 996 KB in meno.
@@ -57,8 +55,18 @@ Causa non cercata; va guardato su un iPhone vero. Si vedono anche nel video cons
 4. **Resti del vecchio paesaggio:** nessuno, nei file e a schermo. Nel codice restano petali e lucciole: sono il motore delle stagioni di T-047, spento con la neve.
    Senza sciarpa ci sono solo l'icona, il volto nelle notifiche e la testina rotonda sulla strada piccola.
 
+### C. Lanterna e pause
+1. **Lanterna:** aspetto i file del Designer.
+2. **Pause: le fa il registratore del Simulatore (`simctl … recordVideo`) sullo schermo grande.** Nell'app non c'è niente da correggere; nessun file di codice toccato. Come si è visto, con lo stesso giro della strada:
+   - Le pause non stanno in punti fissi, come avevo scritto nella parte A: arrivano a tempo, ogni 1,4 secondi circa (0,55 con Instruments acceso), uguali camminando e correndo.
+   - Con Instruments acceso insieme alla registrazione, il video dell'iPhone ha 102 buchi, fino a 258 ms. Nello stesso giro l'app ha saltato **zero** fotogrammi (il peggiore 23 ms), e nei 30 secondi di traccia, tra camminata
+     e corsa, `backboardd`, il processo che disegna, non si è mai fermato per più di 50 ms. Senza registrare, la traccia di `backboardd` è uguale.
+   - Sullo SE, che ha un terzo dei pixel, lo stesso giro registrato non ha **nessun** buco: `se-corsa-60fps.mp4`. Lì l'app ha saltato 9 fotogrammi nella corsa, col Mac molto carico per altri lavori; a Mac libero, sull'iPhone, zero.
+   - Senza la Slo animata di Rive i buchi nella corsa sono 3, contro 23 e 9 in due giri normali: ci sono meno fotogrammi da registrare. Prova meno solida, il Mac era molto carico.
+   Quindi per i video di movimento conviene lo SE. Resta da guardare la camminata su un iPhone vero, con la build: il Simulatore non dice quanto regge il telefono.
+
 **Prove:** 211 test, Debug e Release compilano, icona di D-066 invariata. Due revisioni indipendenti, una per parte: niente di bloccante; corretti il controllo dello script e due commenti sul treno.
 **Non provati:** un iPhone vero, l'iPhone grande.
 
-**In `/Volumes/SSD/Temp/NEAT/t052/`:** `home-cammina-60fps.mp4`; Home: `iphone-casa-ponte-piazza-parco.png`, `iphone-tre-luci.png`, `se-tre-luci.png`; resto: `iphone-pagine-feste.png`, `iphone-primo-avvio.png`,
+**In `/Volumes/SSD/Temp/NEAT/t052/`:** `home-cammina-60fps.mp4` (iPhone, con le pause della registrazione), `se-corsa-60fps.mp4` (SE, senza); Home: `iphone-casa-ponte-piazza-parco.png`, `iphone-tre-luci.png`, `se-tre-luci.png`; resto: `iphone-pagine-feste.png`, `iphone-primo-avvio.png`,
 `se-altre-schermate.png`, `iphone-widget-anteprima.png`, `iphone-widget-veri.png`; `difetto-lanterna.png`.

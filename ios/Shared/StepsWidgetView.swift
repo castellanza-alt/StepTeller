@@ -161,7 +161,7 @@ struct WidgetRoadView: View {
                 let room = medium ? 230 : f.width - 30, word = medium ? ComicType.width(WidgetText.steps, 19) + 8 : 0
                 let size = max(0.6 * full, min(full, full * (room - word) / max(1, ComicType.width(steps, full))))
                 WidgetLine(steps, .custom("Anton-Regular", fixedSize: size * k), 15 * k, 48 * k).widgetAccentable()
-                if medium { WidgetLine(WidgetText.steps, .custom("Anton-Regular", fixedSize: 19 * k), (15 + ComicType.width(steps, size) + 8) * k, 48 * k) }
+                if medium { WidgetLine(WidgetText.steps, .title(WidgetText.steps, 19 * k), (15 + ComicType.width(steps, size) + 8) * k, 48 * k) }
                 VStack(alignment: .leading, spacing: 2 * k) {
                     if medium {
                         Text(L10n.text(HomeTexts.goal(p.goal)))
@@ -173,7 +173,7 @@ struct WidgetRoadView: View {
                 WidgetBar(share: hidden ? 0 : p.progress, width: (end - 16 + 9) * k, height: 9 * k).offset(x: 11.5 * k, y: 134.5 * k)
                 PlainFlag(full: done, line: 2.6 * k).frame(width: 14 * k, height: 22 * k).offset(x: (end + 9) * k, y: 122 * k)
             } else {
-                Text(WidgetText.open.uppercased()).font(.custom("Anton-Regular", fixedSize: 24 * k)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(WidgetText.open.uppercased()).font(.title(WidgetText.open, 24 * k)).lineLimit(1).minimumScaleFactor(0.6)
                     .padding(.horizontal, 12 * k).frame(width: f.size.width, height: 52 * k)
             }
         }
@@ -184,6 +184,13 @@ struct WidgetRoadView: View {
 private extension View {
     /// What it shows with the data hidden is already without them.
     @ViewBuilder func unredacted(when hidden: Bool) -> some View { if hidden { unredacted() } else { self } }
+}
+
+private extension Font {
+    /// Anton, or the heaviest of the system where it has no signs: by itself iOS would take a thin one.
+    static func title(_ text: String, _ size: CGFloat) -> Font {
+        text.unicodeScalars.contains { $0.value > 0x2E7F } ? .system(size: size, weight: .black) : .custom("Anton-Regular", fixedSize: size)
+    }
 }
 
 /// One line with its baseline at `y`. It hangs from a point, so its guides do not move what is around it.
@@ -314,7 +321,7 @@ struct LockRectangular: View {
                 let size = min(27, 27 * room / max(1, ComicType.width(steps, 27)))
                 ZStack(alignment: .topLeading) {
                     WidgetLine(steps, .custom("Anton-Regular", fixedSize: size), 0, 25).widgetAccentable()
-                    WidgetLine(WidgetText.steps, .custom("Anton-Regular", fixedSize: 14), ComicType.width(steps, size) + 6, 25)
+                    WidgetLine(WidgetText.steps, .title(WidgetText.steps, 14), ComicType.width(steps, size) + 6, 25)
                     Text(WidgetText.left(p)).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
                         .frame(width: geo.size.width, height: 20, alignment: .leading).offset(y: 30)
                     // the quarters are notches: holes in what is done, white on the rest

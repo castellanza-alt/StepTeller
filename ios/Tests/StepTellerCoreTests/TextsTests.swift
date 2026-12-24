@@ -26,7 +26,7 @@ final class TextsTests: XCTestCase {
         "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["fall", "lands", "opacity", "sway"],
         "DayStrip.swift": ["testina", "contents", "fade", "hop", "in", "opacity", "wave"], "StepsWidgetView.swift": ["Sfondi", "medio", "piccolo", "testina"],
         "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
-        "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "best", "steps", "storico"],
+        "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],
         "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
@@ -126,6 +126,29 @@ final class TextsTests: XCTestCase {
         for (table, keys) in Catalogs.shared.texts where table == "Widget" || table == "Localizable" {
             for key in keys.keys { XCTAssertEqual(Phrase.table(of: key), table, key) }
         }
+    }
+
+    /// `ItalianFormat` in the app would write «14.000» in every language: only `LocalFormat` may ask it.
+    func testNumbersAreInTheLanguageOfThePhone() throws {
+        for folder in ["App", "Shared", "LiveActivity"] {
+            for case let file as URL in try XCTUnwrap(FileManager.default.enumerator(at: Catalogs.ios.appendingPathComponent(folder), includingPropertiesForKeys: nil))
+            where file.pathExtension == "swift" && file.lastPathComponent != "Localization.swift" {
+                XCTAssertFalse(try String(contentsOf: file, encoding: .utf8).contains("ItalianFormat."), file.lastPathComponent)
+            }
+        }
+    }
+
+    /// Where the three ways are the same words, the app does not ask how to be addressed (D-074): `addressed` must know them all.
+    func testAddressIsAskedOnlyWhereItChangesSomething() {
+        let three = [".f", ".m", ".n"]
+        let families = Set(app.keys.filter { key in three.contains { key.hasSuffix($0) || key.hasSuffix($0 + ".name") } }
+            .map { $0.replacingOccurrences(of: "\\.[fmn](\\.name)?$", with: "", options: .regularExpression) }).subtracting(["set.address", "first.address"])
+        XCTAssertEqual(Set(Address.allCases.flatMap(SloVoice.addressed).map(\.key)),
+                       Set(families.flatMap { family in three.flatMap { [family + $0, family + $0 + ".name"] } }))
+        let asked = Catalogs.languages.filter { language in
+            Set(Address.allCases.map { SloVoice.addressed($0).map { app[$0.key]?[language]?.forms } }).count > 1
+        }
+        XCTAssertEqual(asked, ["it", "es", "fr", "pt-BR"])
     }
 
     /// As many values as placeholders, and a number for each plural.

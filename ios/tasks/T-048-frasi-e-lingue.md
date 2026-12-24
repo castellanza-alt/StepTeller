@@ -18,7 +18,8 @@ sta già nei cataloghi in dieci lingue e si riusa. La voce cattiva non si traduc
    nessuna icona vecchia rimasta. Da ricontrollare in ogni build e nelle immagini dello store.
 6. **Pagina della privacy** (`neat/privacy/index.html`, italiano e inglese), prima di pubblicare la 2.0: oggi dice che i dati di Salute restano solo in Salute. Con la 2.0 sul telefono restano anche i passi
    ora per ora degli ultimi 56 giorni (T-049), il nome e come rivolgersi. Testo al Director, poi a William: è una pagina pubblica.
-7. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
+7. **Testi dello store e della privacy in italiano:** `docs/design/T-048-store.md`, mandati a William il 24/12.
+8. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
 
 ## Passo 3 nel dettaglio (Developer)
 Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
@@ -29,6 +30,25 @@ Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
 3. **Una prova automatica** che fallisce se un testo mostrato resta fuori o manca in una lingua.
 4. **Per il Traduttore, un file unico** in `localizzazione/`: chiave, italiano, dove appare, segnaposto, spazio massimo, plurali, forme col genere. Solo i testi nuovi: quelli già tradotti si riusano.
 5. La voce cattiva non si tocca.
+
+## Passo 4 nel dettaglio (Traduttore)
+Ramo `task/T-048-lingue` da `origin/task/T-048-cataloghi` (PR #78, ec7e619), PR in bozza sopra la #78. L'italiano del foglio è approvato: non si cambia.
+1. `localizzazione/NEAT_2.0_testi_nuovi.xlsx`: 265 righe in nove lingue, più le 22 di «Da ricontrollare». Glossario e tono come in `GLOSSARIO.md`, col suo aggiornamento (Slo, traguardo, avanti e indietro rispetto al solito).
+2. **Slo è femmina** in ogni lingua che lo dice («Io sono pronta»). Chi legge ha tre forme: f, m, n; la n non deve far capire nessun genere.
+3. Frasi da fumetto: corte, parlate, come le direbbe chi è nato in quella lingua. Se una traduzione fedele suona da manuale, si riscrive tenendo il senso.
+4. **Saltare** `first.reminder.example` e `first.reminder.example.name`: l'esempio nel primo avvio deve essere uguale all'avviso vero, approvato il 23/12 («Dai, ti mancano 1.800 passi» · «Bastano 18 minuti.»),
+   e userà quei testi. Lo cambia il Developer dopo le traduzioni.
+5. Poi `python3 scripts/cataloghi.py`, `in_attesa.txt` con solo quelle due righe, `swift test`. Rilettura finale di ogni lingua, fatta da capo e senza guardare la prima stesura.
+6. In Esito: le frasi più lontane dall'italiano con il perché, e quelle vicine al limite di lunghezza.
+
+## Passo 5 nel dettaglio (Developer, dopo il 4)
+Ramo `task/T-048-rifinitura` da `origin/task/T-048-lingue` (PR #79, 0778b03), PR in bozza sopra la #79.
+1. Esempio dell'avviso nel primo avvio uguale a quello vero, con gli stessi testi; via le due chiavi `first.reminder.example*`; `in_attesa.txt` vuoto.
+2. La scelta f, m, n nascosta dove non cambia nulla (D-074), decisa dalla lingua dell'app e non da un elenco sparso nel codice; il primo avvio salta quella schermata e il conto delle schermate torna.
+3. Caratteri dei titoli rifatti per giapponese, coreano e cinesi, con tutti i segni nuovi; prova automatica che nessun segno manchi.
+4. Schermate nelle nove lingue: Home, primo avvio, festa, carta del Jolly, Storico, Impostazioni, widget. Prima le righe che il Traduttore segna vicine al limite. Se un testo non ci sta, si adatta lo spazio;
+   se non basta, la riga torna al Traduttore: niente testi tagliati né rimpiccioliti fino a non leggersi.
+5. `home.health.path`: controllare sul simulatore i nomi veri delle voci di iOS in ogni lingua.
 
 ## Esito
 **Passo 3, Developer, 24/12/2026**
@@ -93,3 +113,32 @@ diceva il contrario), frasi tradotte alla lettera e modi di dire solo spagnoli.
 - In America Latina iOS chiama l'app «Configuración», non «Ajustes». Con un solo spagnolo resta «Ajustes», come già nella 1.x.
 
 **Non provato:** le schermate nelle nove lingue (passo 5) e una lettura di persone madrelingua. I percorsi di iOS (`home.health.path`) sono scritti a memoria, non controllati su un telefono.
+
+**Passo 5, Developer, 24/12/2026**
+Fatto: la 2.0 vista schermata per schermata in nove lingue e rifinita. PR in bozza sopra la 79; niente unito, nessuna build. Italiano non toccato. **Nessuna riga torna al Traduttore.**
+
+- **Esempio dell'avviso:** è l'avviso vero (stesso codice, stessi testi); via le due chiavi di prova, `in_attesa.txt` vuoto.
+- **Femminile, maschile o senza genere (D-074):** l'app confronta le tre forme nella sua lingua e chiede solo se sono diverse. Resta in italiano, spagnolo, francese e portoghese; in inglese, tedesco,
+  giapponese, coreano e cinese spariscono la schermata del primo avvio (sei trattini invece di sette) e la voce in Impostazioni. La scelta già fatta si conserva.
+- **Caratteri dei titoli:** rifatti con tutti i segni dei testi, da 289 a 372 per lingua. `FontTests` legge i caratteri e fallisce se ne manca uno (provata con quelli vecchi: 22–34 mancanti per lingua).
+- **Voci di iOS:** confrontate con i testi di iOS 27.0. Sbagliato solo il cinese semplificato: ora «隐私与安全».
+
+**Difetti trovati guardando, corretti**
+- Nella schermata dell'obiettivo i numeri erano scritti all'italiana in ogni lingua («14.000» anche in inglese). Ora una prova vieta il formato italiano fuori da `Localization.swift`.
+- Impostazioni, «Iniziata il»: in tedesco, spagnolo e portoghese finiva in «3 Jok…». Dove non ci sta, il mese si scrive corto.
+- Widget: «passi» sottile in giapponese, coreano e cinese; ora nel carattere più pesante di iOS.
+- Storico in tedesco: «Schritte» per intero al posto di «Schr.», lo spazio c'è.
+
+**Ritocchi miei a tre traduzioni:** `set.you.note` in inglese e tedesco (lì resta solo il nome: «Stays on this iPhone.», «Bleibt auf diesem iPhone.») e `st.metric.steps` in tedesco.
+
+**Schermate:** `/Volumes/SSD/Temp/NEAT/t048/lingue/`, un foglio per schermata con le nove lingue: `_home1…3`, `_sera`, `_vuoto`, `_p0…7` (primo avvio), `_f-*` (feste e carte), `_storico1…2`, `_imp1…3`, `_w1…3` (widget).
+In `lingue-se/` le più strette su iPhone SE in tedesco, francese, spagnolo, portoghese e coreano. Le righe vicine al limite che si vedono nelle schermate ci stanno tutte. Le frasi dei fumetti di Home e Storico, che sono tante,
+sono state misurate tutte in ogni lingua: massimo tre righe, anche col 6% di spazio in meno.
+
+**Prove:** 206 test, Debug e Release compilano. Revisione indipendente: quattro rilievi, corretti (l'esempio dell'avviso ora conta i minuti col passo tarato, come l'avviso vero; `screenshots.sh` salta la schermata che
+non c'è; un commento e una riga del registro).
+
+**Da sapere**
+- Il titolo dei fumetti in coreano è meno nero che nelle altre lingue: iOS non ha un coreano più pesante.
+- Il widget si è visto nell'anteprima dell'app, non sulla Home vera: lì i titoli asiatici usano il carattere di iOS, non i nostri.
+- Non provato: il testo ingrandito nelle nove lingue, un iPhone vero, una lettura di persone madrelingua.

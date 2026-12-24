@@ -266,8 +266,15 @@ extension RootView {
     /// Something changed: if a celebration is due, it comes when Slo has stopped.
     private func callParty() {
         #if DEBUG
-        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, onStage == nil, store.steps > 0, page == nil {
-            raise(.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak))
+        // `-stepteller.debugCelebrate goal|used|last|earned|gift`: that card, at once
+        if let card = UserDefaults.standard.string(forKey: "stepteller.debugCelebrate"), onStage == nil, store.steps > 0, page == nil {
+            let day = DayKey.of(AppClock.now(), minusDays: card == "used" ? 9 : 1, calendar: .current)
+            switch card {
+            case "used", "last": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyUsed, day: day, streak: 22, jolly: card == "used" ? 2 : 0), count: 1)))
+            case "earned": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyEarned, day: day, streak: 15, jolly: 3), count: 1)))
+            case "gift": raise(.jolly(.gift(streak: 22, jolly: 4)))
+            default: raise(.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak))
+            }
             return
         }
         #endif

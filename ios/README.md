@@ -35,12 +35,13 @@ La Home è un mondo di `CALayer` (`RoadWorld`): livelli con parallasse, una `UIS
 `CADisplayLink` acceso solo mentre qualcosa si sposta; nuvole e mulino sono animazioni di Core Animation, ferme fuori dallo
 schermo e in sottofondo. SwiftUI non si ridisegna a ogni fotogramma. Strada, tappe e frasi sono nel nucleo (`Road`, `SloVoice`).
 Debug: `-stepteller.debugSteps n`, `debugHistory 1`, `debugNow 2026-12-22T14:30`, `debugLight giorno|sera|notte`,
-`debugTab storico`, `debugSheet 1`, `debugScroll 0…1`, `debugCelebrate 1`, `debugWidget 1`.
+`debugTab storico`, `debugSheet 1`, `debugScroll 0…1` (Storico e Impostazioni), `debugCelebrate goal|used|last|earned|gift`, `debugWidget 1`.
 
 ## Introduzione (primo avvio)
 
 `App/Intro/`: sette schermate per chi è nuovo; per chi aveva già l'app cinque (0, 1, 2, 3, 7), una volta sola
-(`stepteller.slo.met`), senza richiedere permessi né toccare obiettivo e promemoria. Chi aveva già l'app si riconosce dalle
+(`stepteller.slo.met`), senza richiedere permessi né toccare obiettivo e promemoria. La 2, come rivolgersi a chi legge, c'è solo
+dove femminile, maschile e senza genere sono parole diverse (D-074): lo dicono i testi stessi (`L10n.addressMatters`), non una lista di lingue. Chi aveva già l'app si riconosce dalle
 chiavi salvate (`Onboarding.resolveAtLaunch`). `StepsStore.start()` parte a presentazione conclusa. Nome e modo di
 rivolgersi restano sul telefono (né iCloud né Backup). Se l'obiettivo torna da iCloud, si parte da quello.
 Si rivede da Impostazioni → «Rivedi la presentazione di Slo». Debug: `-stepteller.debugOnboarding 0…7`, `debugExisting 1`,
@@ -77,15 +78,15 @@ semplificato e tradizionale: l'app segue la lingua del telefono (o quella scelta
   più vicino (4 km/h → 2,5 mph). Testi in miglia: righe del foglio con «mi» nell'ID (es. `home.minutes.mi`,
   `n.body.mi`); nel codice `unit.pick("home.minutes.km", "home.minutes.mi")`. L'unità arriva al widget via App Group.
   Debug: `-stepteller.units miles|kilometers|automatic`.
-- **Promemoria**: il nucleo (`ReminderPlanner`) dà il caso e i numeri (`ReminderMessage`), il testo lo compone
-  `ReminderScheduler` con il catalogo.
-- **Testi di Slo**: nuovi nella 2.0, solo in italiano e scritti nel codice (`SloVoice` e le viste); le altre lingue li vedono in
-  italiano finché non sono tradotti.
+- **Promemoria**: il nucleo (`ReminderPlanner`) dà il caso e i numeri (`ReminderMessage`) e `SloVoice.reminder` le frasi; l'esempio
+  nel primo avvio usa le stesse.
 - **Screenshot per lingua**: `scripts/screenshots.sh APP USCITA [lingua] [giorno]` (es. `… build/shots-de de`;
   `giorno` = solo tema giorno). Un altro paese per la stessa lingua con `NEAT_LOCALE` (es. `NEAT_LOCALE=en_GB … en`:
   inglese britannico, in miglia).
 
-I caratteri sono quelli di sistema (tondi): `scripts/font_asia.py` serviva ai titoli della 1.x e non si usa più.
+- **Caratteri**: i testi sono di sistema (tondi). I titoli a fumetto sono in Anton, che ha solo l'alfabeto latino; in giapponese,
+  coreano e cinese li disegna un carattere pesante ridotto ai segni dei cataloghi (`App/Fonts/*-NEAT.ttf`). Cambiati i testi:
+  `python3 scripts/font_asia.py` dopo `cataloghi.py` (serve `pip install fonttools`); `FontTests` fallisce se manca un segno.
 
 **Aggiungere una lingua**: una colonna nel foglio (titolo come le altre, es. «Olandese (NL)») con tutte le righe;
 la coppia colonna → codice (`("Olandese (NL)", "nl")`) in `LANGUAGES` di `scripts/cataloghi.py` (e in

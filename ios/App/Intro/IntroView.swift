@@ -2,7 +2,8 @@ import RiveRuntime
 import StepTellerCore
 import SwiftUI
 
-/// First launch with Slo (T-037, T-041 M4-5): seven screens for a new user, five for who already uses NEAT (D-059), on the road
+/// First launch with Slo (T-037, T-041 M4-5): seven screens for a new user, five for who already uses NEAT (D-059),
+/// one less where the language has nothing to ask about the gender (D-074), on the road
 /// and with the Slo of the Home. Everything one reads or touches is native; the system prompts come from here, at their moment.
 struct IntroView: View {
     let path: Onboarding.Path
@@ -119,6 +120,10 @@ struct IntroView: View {
             minutes = store.reminderMinutes
             open()
             if healthAsked { walked = await store.stepsSoFar() ?? 0 }
+            #if DEBUG
+            // opened here by `debugOnboarding 5`: as after the question about Health
+            if screen == 5, let found = await store.usualSteps() { average = found; goal = suggested(found) }
+            #endif
         }
         // iCloud may answer while the introduction is on screen
         .onChange(of: store.reminderMinutes) { _, now in minutes = now }
@@ -468,19 +473,20 @@ struct IntroView: View {
             .transition(still ? .opacity : .scale(scale: 0.8, anchor: .trailing).combined(with: .opacity))
     }
 
-    /// How the notification will look.
+    /// How the notification will look: the very words of the evening, with 1.800 steps to go.
     private func preview(_ l: Layout) -> some View {
-        let words = SloVoice.named(name, Phrase("first.reminder.example", .number(1_800))) { Phrase("first.reminder.example.name", .number(1_800), $0) }
+        let evening = ReminderPlanner.message(for: Plan(goal: 10_000, steps: 8_200, speed: store.speed, model: store.model)) ?? .generic
+        let notice = L10n.text(SloVoice.reminder(evening))
         return HStack(alignment: .top, spacing: 11) {
             Image(uiImage: WorldArt.image("icona.webp") ?? UIImage()).resizable().frame(width: 38, height: 38)
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous)).padding(.top, 1).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text("NEAT").slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.ink)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(notice.title).slo(14.5, .heavy, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
                     Spacer()
                     Text(LocalFormat.time(minutes)).slo(13, .heavy, relativeTo: .caption).foregroundStyle(c.muted)
                 }
-                Text(L10n.text(words))
+                Text(notice.body)
                     .slo(14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.ink).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -763,7 +769,7 @@ struct IntroView: View {
 
     /// A little more than now, to the next 500.
     private func suggested(_ average: Int) -> Int { max(2_000, Int((Double(average) * 1.1 / 500).rounded(.up)) * 500) }
-    private func number(_ n: Int) -> String { ItalianFormat.integer(n) }
+    private func number(_ n: Int) -> String { LocalFormat.integer(n) }
 }
 
 /// The words of a bubble. The focus of VoiceOver is only on the one that is read: on two at once the title would have no height.

@@ -2773,30 +2773,6 @@
         }
       }
     },
-    "first.reminder.example" : {
-      "comment" : "Primo avvio. Esempio di notifica; {n} = 1.800. Segnaposto: %1$@ = n. Limite: ≤ 90.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slo: mancano %1$@ passi. Un giretto dopo cena e ci siamo!"
-          }
-        }
-      }
-    },
-    "first.reminder.example.name" : {
-      "comment" : "Primo avvio. Come sopra, col nome. Segnaposto: %1$@ = n, %2$@ = nome. Limite: ≤ 100.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slo: mancano %1$@ passi, %2$@. Un giretto dopo cena e ci siamo!"
-          }
-        }
-      }
-    },
     "first.reminder.no" : {
       "comment" : "Primo avvio. Bottone. Limite: ≤ 20.",
       "extractionState" : "manual",
@@ -9158,7 +9134,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设置 → 隐私与安全性 → 健康 → NEAT"
+            "value" : "设置 → 隐私与安全 → 健康 → NEAT"
           }
         },
         "zh-Hant" : {
@@ -16418,19 +16394,19 @@
       }
     },
     "set.you.note" : {
-      "comment" : "Impostazioni. Nota: il nome e la scelta qui sopra.",
+      "comment" : "Impostazioni. Nota: il nome e la scelta qui sopra. In EN, DE, JA, KO e ZH c'è solo il nome (D-074).",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beides bleibt auf diesem iPhone."
+            "value" : "Bleibt auf diesem iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These stay on this iPhone."
+            "value" : "Stays on this iPhone."
           }
         },
         "es" : {
@@ -23968,13 +23944,13 @@
       }
     },
     "st.metric.steps" : {
-      "comment" : "Storico. Interruttore metrica, MAIUSCOLO. Limite: ≤ 6.",
+      "comment" : "Storico. Interruttore metrica, MAIUSCOLO. Limite: ≤ 12.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schr."
+            "value" : "Schritte"
           }
         },
         "en" : {

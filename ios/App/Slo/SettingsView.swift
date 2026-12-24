@@ -39,16 +39,18 @@ struct SettingsView: View {
             }
             .contentShape(Rectangle()).onTapGesture { nameFocused = true }
             .paperCard()
-            Text(L10n.text("set.address")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.onSky)
-                .padding(.top, 15).padding(.bottom, 8).padding(.leading, 4)
-            VStack(spacing: 0) {
-                address(.feminine, L10n.text("set.address.f"))
-                DashedLine()
-                address(.masculine, L10n.text("set.address.m"))
-                DashedLine()
-                address(.neutral, L10n.text("set.address.n"))
+            if L10n.addressMatters {
+                Text(L10n.text("set.address")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.onSky)
+                    .padding(.top, 15).padding(.bottom, 8).padding(.leading, 4)
+                VStack(spacing: 0) {
+                    address(.feminine, L10n.text("set.address.f"))
+                    DashedLine()
+                    address(.masculine, L10n.text("set.address.m"))
+                    DashedLine()
+                    address(.neutral, L10n.text("set.address.n"))
+                }
+                .paperCard()
             }
-            .paperCard()
             note(L10n.text("set.you.note"))
 
             SectionTitle(L10n.text("set.goal.section"))
@@ -103,9 +105,10 @@ struct SettingsView: View {
 
             SectionTitle(L10n.text("set.streak.section"))
             VStack(spacing: 0) {
-                row(L10n.text("set.streak.started")) {
-                    Text(L10n.text(Phrase("set.streak.startValue", .text(Self.date.string(from: store.history.streakStart)), .number(HistoryStore.initialJolly))))
-                        .slo(17, .semibold).foregroundStyle(c.muted)
+                // «1 de diciembre de 2026 · 3 Comodines» is wider than the row: there the month is written short.
+                ViewThatFits(in: .horizontal) {
+                    started(Self.date)
+                    started(Self.shortDate)
                 }
                 .accessibilityElement(children: .combine)
                 DashedLine()
@@ -196,6 +199,13 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity, minHeight: 51, alignment: .leading)
     }
 
+    private func started(_ date: DateFormatter) -> some View {
+        row(L10n.text("set.streak.started")) {
+            Text(L10n.text(Phrase("set.streak.startValue", .text(date.string(from: store.history.streakStart)), .number(HistoryStore.initialJolly))))
+                .slo(17, .semibold).foregroundStyle(c.muted).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     private func link(_ title: String, _ sign: String) -> some View {
         HStack {
             Text(title).slo(17, .semibold).multilineTextAlignment(.leading)
@@ -252,12 +262,13 @@ struct SettingsView: View {
     }
 
     private static let rules = ["set.rules.1", "set.rules.2", "set.rules.3", "set.rules.4", "set.rules.5"].map { L10n.text($0) }
-    private static let date: DateFormatter = {
+    private static let date = dateFormat("dMMMMyyyy"), shortDate = dateFormat("dMMMyyyy")
+    private static func dateFormat(_ template: String) -> DateFormatter {
         let f = DateFormatter()
         f.locale = .current
-        f.setLocalizedDateFormatFromTemplate("dMMMMyyyy")
+        f.setLocalizedDateFormatFromTemplate(template)
         return f
-    }()
+    }
     private static let privacyURL = URL(string: "https://castellanza-alt.github.io/StepTeller/neat/privacy/")!
     private static let supportURL = URL(string: "https://castellanza-alt.github.io/StepTeller/neat/supporto/")!
 }

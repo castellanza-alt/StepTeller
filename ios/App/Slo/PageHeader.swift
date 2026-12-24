@@ -46,6 +46,7 @@ struct SloPage<Head: View, Content: View>: View {
                     withAnimation(still ? nil : .easeInOut(duration: 0.25)) { reader.scrollTo(id, anchor: .center) }
                 }
             }
+            .defaultScrollAnchor(Self.debugScroll)
             .scrollIndicators(.hidden)
             .plainTopEdge()
             .scrollDismissesKeyboard(.interactively)
@@ -57,6 +58,15 @@ struct SloPage<Head: View, Content: View>: View {
         .accessibilityAction(.escape) { onBack() }
         .onAppear { reading = true }
         .preference(key: ClockOnPage.self, value: scroll.away)
+    }
+
+    /// Debug only, for the screenshots: `-stepteller.debugScroll 0…1`.
+    private static var debugScroll: UnitPoint? {
+        #if DEBUG
+        UserDefaults.standard.object(forKey: "stepteller.debugScroll").map { _ in UnitPoint(x: 0.5, y: UserDefaults.standard.double(forKey: "stepteller.debugScroll")) }
+        #else
+        nil
+        #endif
     }
 
     private func landscape(_ width: CGFloat, _ up: CGFloat) -> some View {

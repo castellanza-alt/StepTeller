@@ -47,12 +47,14 @@ enum Onboarding {
     /// The screens of each path (numbers of the scene).
     enum Path: Equatable {
         case new, existing, replay
+        /// Without the second, how to be addressed, where it changes nothing.
         var screens: [Int] {
-            switch self {
+            let all = switch self {
             case .new: [1, 2, 3, 4, 5, 6, 7]
             case .existing: [0, 1, 2, 3, 7]
             case .replay: [1, 2, 3, 7]
             }
+            return L10n.addressMatters ? all : all.filter { $0 != 2 }
         }
         var dashes: Int { screens.count }
         func dash(_ screen: Int) -> Int { (screens.firstIndex(of: screen) ?? 0) + 1 }

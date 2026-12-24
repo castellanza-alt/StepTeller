@@ -27,6 +27,9 @@ enum L10n {
     /// Without the marks of the red parts, to be read aloud.
     static func plain(_ p: Phrase) -> String { MarkedText(text(p)).plain }
 
+    /// In this language feminine, masculine and neutral are not the same words: only then there is something to choose (D-074).
+    static let addressMatters = Set(Address.allCases.map { SloVoice.addressed($0).map(text) }).count > 1
+
     /// Between two labels side by side («passi · 17 giu 2026»): not a sentence.
     static let dot = " · "
     /// A title of two lines, in one: Japanese and Chinese have no spaces.

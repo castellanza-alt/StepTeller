@@ -30,26 +30,14 @@ struct HistoryView: View {
     }
 
     var body: some View {
-        ScrollViewReader { proxy in
-            SloPage(title: L10n.text("history.title"), art: "storico", picture: 262, plate: 61, start: 384, onBack: onBack) { width in
-                DaysRoad(width: width)
-            } content: {
-                streaks
-                SectionTitle(L10n.text("history.steps")).id("steps")
-                stepsCard
-                SectionTitle(L10n.text("history.best")).id("best")
-                bestCard
-            }
-            .onAppear {
-                #if DEBUG
-                // screenshots: `-stepteller.debugScroll 0…1`
-                let d = UserDefaults.standard
-                if d.object(forKey: "stepteller.debugScroll") != nil {
-                    let v = d.double(forKey: "stepteller.debugScroll")
-                    if v > 0 { proxy.scrollTo(v > 0.8 ? "best" : "steps", anchor: UnitPoint(x: 0.5, y: 0.09)) }       // under the clock
-                }
-                #endif
-            }
+        SloPage(title: L10n.text("history.title"), art: "storico", picture: 262, plate: 61, start: 384, onBack: onBack) { width in
+            DaysRoad(width: width)
+        } content: {
+            streaks
+            SectionTitle(L10n.text("history.steps"))
+            stepsCard
+            SectionTitle(L10n.text("history.best"))
+            bestCard
         }
         .onChange(of: period) { _, _ in offset = 0; bar = nil }
         .onChange(of: offset) { _, _ in bar = nil }

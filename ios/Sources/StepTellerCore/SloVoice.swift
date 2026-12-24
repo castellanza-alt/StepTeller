@@ -175,14 +175,22 @@ public enum SloVoice {
             if d.minuteOfDay < 12 * 60 { return [newDay] }
             return [named(name, Phrase("slo.night")) { Phrase("slo.night.name", $0) }] + (d.steps < d.goal ? [Phrase("slo.night.missed")] : [])
         case .done:
-            let taken = switch address {
-            case .feminine: named(name, Phrase("slo.done.f")) { Phrase("slo.done.f.name", $0) }
-            case .masculine: named(name, Phrase("slo.done.m")) { Phrase("slo.done.m.name", $0) }
-            case .neutral: named(name, Phrase("slo.done.n")) { Phrase("slo.done.n.name", $0) }
-            }
-            return [taken]
+            return [taken(name: name, address: address)]
         case .beyond: return [Phrase("slo.beyond", .number(d.steps - d.goal))]
         }
+    }
+
+    private static func taken(name: String?, address: Address) -> Phrase {
+        switch address {
+        case .feminine: named(name, Phrase("slo.done.f")) { Phrase("slo.done.f.name", $0) }
+        case .masculine: named(name, Phrase("slo.done.m")) { Phrase("slo.done.m.name", $0) }
+        case .neutral: named(name, Phrase("slo.done.n")) { Phrase("slo.done.n.name", $0) }
+        }
+    }
+
+    /// Everything that is said in three ways. Where a language has the same words for all, nobody is asked how to be addressed (D-074).
+    public static func addressed(_ address: Address) -> [Phrase] {
+        [nil, "Slo"].flatMap { [taken(name: $0, address: address), ready(name: $0, address: address)] }
     }
 
     // MARK: the other places

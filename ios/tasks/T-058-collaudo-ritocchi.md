@@ -11,6 +11,8 @@ Director, 24/12/2026. **QA.** Ramo `qa/T-058`. Codice: `task/T-057-ritocchi` (PR
    «Siamo a metà!» detto a 6.240 su 10.000 in una schermata del Developer: dire se con passi veri può capitare a chi la metà l'ha passata da un pezzo.
 5. **Widget veri** piccolo e medio: indietro, avanti, come al solito, raggiunto, senza dati, solito non ancora noto, telefono appena sbloccato; chiaro, scuro, trasparente, colorato. Il numero è quello della Home e il confronto quello di Slo.
    Lingue: italiano, tedesco, giapponese e soprattutto **francese**, la più larga. I widget della schermata di blocco sono quelli di prima.
+   Questo punto **per ultimo**, dopo `git fetch`, sull'ultimo commit di `task/T-057-ritocchi`: il Developer sta aggiungendo il confronto che resta a telefono bloccato e il francese più corto (T-057, C). Provare il blocco del Simulatore, mezzanotte e le 2 ore.
+   Il resto dell'elenco è in fondo all'Esito di T-057 («Da provare»).
 6. **Icona** nuova (D-066) e volto nelle notifiche.
 
 ## Regole

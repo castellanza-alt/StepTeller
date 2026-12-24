@@ -33,6 +33,11 @@ Bozze in `/Volumes/SSD/Temp/NEAT/t056/`, specifica in `ios/docs/design/T-056-rit
 
 **Prove:** iPhone e SE, tre luci, italiano, tedesco e giapponese, testo grande; widget veri sulla Home del telefono, chiaro, scuro, trasparente e colorato. Immagini in `t057/`: una della Home e una dei widget pronte per William.
 
+## C. Deciso dal Director il 24/12, dopo la parte B (49438e9)
+1. **Il confronto a telefono bloccato: sì, si salva il solo risultato.** Il telefono sta quasi sempre in tasca bloccato: senza, William non troverebbe la riga che ha chiesto. Si salva accanto all'ultimo conteggio dei passi: stesso momento, stessa
+   durata (2 ore, e mai oltre la mezzanotte), stessa protezione; si toglie quando non vale più. Il solito ora per ora resta protetto e fuori dai backup. Il numero dei passi e il confronto sono sempre della stessa lettura.
+2. **Francese più corto** in `w.usual.less`: il Traduttore lo cambia su `lang/T-057-testi`, il Developer lo unisce.
+
 ## Consegna
 PR in bozza sopra la #86, riga nel CHANGELOG, `swift test`, Debug e Release. Un video dell'apertura rivista due volte di seguito in `/Volumes/SSD/Temp/NEAT/t057/`. Dire che cosa si potrà vedere solo nella build di TestFlight.
 Un simulatore alla volta, spento a fine turno. Nessuna unione, nessuna build.

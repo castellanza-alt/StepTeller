@@ -70,3 +70,10 @@ Trovate dal Traduttore (Esito di T-048), riscontrate dal Director nel codice di 
 | cambio di iPhone | (manca) | **Il nome e il modo in cui Slo si rivolge a te non sono in questa copia: Slo te li chiede di nuovo.** |
 
 **Deciso dal Director (24/12):** restano come sono «guarda se oggi ci sono passi» (è un consiglio, non una regola dell'app) e «Le stesse regole sono nell'app», anche se il Jolly di Natale lì non c'è: non portano nessuno fuori strada.
+
+## 7. Pagina della privacy, una riga per il widget (**da approvare da William**)
+Con T-057 il widget dice quanto si è avanti o indietro, e quel numero si salva accanto ai passi. Serve prima dello store, non della build di TestFlight.
+
+| Dove | Oggi | Nuovo |
+|---|---|---|
+| dati condivisi col widget | […] serie, Jolly e l'ultimo conteggio dei passi di oggi | […] serie, Jolly, l'ultimo conteggio dei passi di oggi **e di quanto sei avanti o indietro rispetto al solito** |

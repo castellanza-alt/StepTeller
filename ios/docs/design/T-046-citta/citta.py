@@ -52,6 +52,14 @@ def tinge(p, luce, aria=0):
     al = p[..., 3:]; rgb = np.clip(p[..., :3] / np.maximum(al, 1e-3), 0, 1); return np.dstack([M.tinta(rgb, luce, aria) * al, al]).astype(np.float32)
 
 
+def forma(hw, poligoni, k):
+    """Maschera piena di uno o piu' poligoni in quote del pezzo. La luce segue la forma del vetro, mai un riquadro."""
+    u = np.zeros(hw, np.uint8)
+    for q in poligoni:
+        cv2.fillPoly(u, [np.round(np.array(q, float) * k * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+    return u.astype(np.float32) / 255
+
+
 def edificio(n, scala, luce, accese=1.0, seme=1, specchio=False):
     """Pezzo del kit a misura, con le finestre accese di sera e di notte. Rende anche gli appoggi della neve, in punti dal suo angolo."""
     a = leggi(n); d = json.load(open(T + "pezzi/%s.json" % n)); k = scala * S; p = misura(a, round(a.shape[1] * k)); z = tinge(p, luce); f = M.FORZA[luce]
@@ -60,15 +68,14 @@ def edificio(n, scala, luce, accese=1.0, seme=1, specchio=False):
         for i, (x0, y0, x1, y1) in enumerate(d["luci"]):
             if i < 3 or g.random() < accese:
                 m[round(y0 * k):round(y1 * k), round(x0 * k):round(x1 * k)] = 1
-        for q in d.get("ombre", []):
-            u = np.zeros(m.shape, np.uint8); cv2.fillPoly(u, [np.round(np.array(q, float) * k * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); m *= 1 - u / 255.
+        m *= 1 - forma(m.shape, d.get("ombre", []), k)
         L = p[..., :3].max(2); m *= np.clip((L - .16) / .10, 0, 1); vetro = np.clip((p[..., 2] - p[..., 0]) / .06, 0, 1) * np.clip((.62 - L) / .1, 0, 1)
         acceso = p[..., :3] * np.array([1.12, .95, .62]) + np.array([.16, .10, .02]); acceso = acceso * (1 - vetro[..., None]) + M.CALDO * (.82 + .5 * L[..., None]) * vetro[..., None]
         kk = (m * f)[..., None]; c = z[..., :3] * (1 - kk) + np.clip(acceso, 0, 1) * kk; E = M.CALDO * (m * (.35 + .65 * vetro))[..., None]
         for x, y, r in d.get("tondi", []):                 # il quadrante dell'orologio: chiaro da dentro
             yy, xx = np.mgrid[0:p.shape[0], 0:p.shape[1]]; q = np.clip(r * k - np.hypot(xx - x * k, yy - y * k), 0, 1) * np.clip((L - .3) / .3, 0, 1); kk = (q * f * .9)[..., None]; c = c * (1 - kk) + np.array([1., .93, .72]) * L[..., None] * kk; E = np.maximum(E, M.CALDO * q[..., None] * .42)
         for x, y in d.get("lampade", []):                  # la lanterna sotto l'arco: il vetro e un alone sul muro
-            yy, xx = np.mgrid[0:p.shape[0], 0:p.shape[1]]; q = np.exp(-(np.hypot(xx - x * k, (yy - y * k) * .8) / (52 * k)) ** 2) * p[..., 3]; q = (q * .8 * f)[..., None]; c = c * (1 - q) + np.clip(p[..., :3] * np.array([1.18, .98, .62]), 0, 1) * q; v = np.clip(13 * k - np.abs(xx - x * k), 0, 1) * np.clip(19 * k - np.abs(yy - y * k), 0, 1) * np.clip((L - .30) / .15, 0, 1); c = c * (1 - v[..., None]) + np.array([1., .88, .55]) * v[..., None]; E = np.maximum(E, M.CALDO * v[..., None]).astype(np.float32)
+            yy, xx = np.mgrid[0:p.shape[0], 0:p.shape[1]]; q = np.exp(-(np.hypot(xx - x * k, (yy - y * k) * .8) / (52 * k)) ** 2) * p[..., 3]; q = (q * .8 * f)[..., None]; c = c * (1 - q) + np.clip(p[..., :3] * np.array([1.18, .98, .62]), 0, 1) * q; v = forma(p.shape[:2], d["vetri"], k) * np.clip((L - .30) / .15, 0, 1); c = c * (1 - v[..., None]) + np.array([1., .88, .55]) * v[..., None]; E = np.maximum(E, M.CALDO * v[..., None]).astype(np.float32)
         b = round(34 * S / 3); c = cv2.copyMakeBorder(c, b, b, b, b, cv2.BORDER_CONSTANT); E = cv2.copyMakeBorder(E, b, b, b, b, cv2.BORDER_CONSTANT); al = cv2.copyMakeBorder(z[..., 3], b, b, b, b, cv2.BORDER_CONSTANT)
         al_ = MO.alone(E, .30 * f * f); z = np.dstack([c + al_ * (1 - .55 * np.pad(m, b)[..., None]), al]); marg = b / S
     else:
@@ -130,9 +137,12 @@ def cespuglio():
     return (q * cv2.GaussianBlur(a.astype(np.float32), (0, 0), .7)[..., None]).astype(np.float32)
 
 
+VETRO = [(33, 95), (155, 95), (134, 185), (51, 185)]      # il vetro del lampione, nelle quote del disegno; il cappello e' di metallo
+
+
 def lampione():
     """Il lampione col vetro chiaro e pulito: di quel che c'era dentro resta solo l'inchiostro. Senza la striscia di marciapiede sotto."""
-    a = leggi("lampione")[:884]; m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [np.array([(33, 95), (155, 95), (134, 185), (51, 185)])], 255, cv2.LINE_AA); m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), .6)[..., None]
+    a = leggi("lampione")[:884]; m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [np.array(VETRO)], 255, cv2.LINE_AA); m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), .6)[..., None]
     L = a[..., :3].max(2, keepdims=True); ink = np.clip((.66 - L) / .30, 0, 1) * a[..., 3:]; y = np.linspace(0, 1, a.shape[0])[:, None, None]; vetro = np.array([.95, .97, .95]) - np.clip((y - .11) / .1, 0, 1) * np.array([.10, .05, .02]); c = vetro * (1 - ink) + a[..., :3] * ink
     return np.dstack([a[..., :3] * (1 - m) + c * m, a[..., 3:] * (1 - m) + m]).astype(np.float32)
 
@@ -170,8 +180,8 @@ def pezzi_case(luce):
         a = lampione(); p = misura(a, round(a.shape[1] * k * S)); z = tinge(p, luce); y = TERRA + 1 - p.shape[0] / S
         if M.FORZA[luce]:
             f = M.FORZA[luce]; h_, w_ = p.shape[:2]; b = round(60 * S); e = np.zeros((h_ + 2 * b, w_ + 2 * b, 3), np.float32); cy, cx = b + round(.128 * h_), b + w_ // 2; g = np.zeros(e.shape[:2], np.float32)
-            v = np.array([(-.225, .062), (.225, .062), (.135, .178), (-.135, .178)]) * (w_, h_) + (b + w_ / 2, b); cv2.fillPoly(g, [np.round(v).astype(np.int32)], 1.0, cv2.LINE_AA); g = cv2.GaussianBlur(g, (0, 0), .4 * S)
-            z = np.pad(z, ((b, b), (b, b), (0, 0))); L = np.pad(p[..., :3].max(2), b); inch = np.clip((L - .12) / .2, 0, 1) * np.pad(p[..., 3], b) + (1 - np.pad(p[..., 3], b)); g *= inch; e = M.CALDO * g[..., None]
+            q = p.shape[0] / 884; g[b:b + h_, b:b + w_] = forma((h_, w_), [VETRO], q)
+            z = np.pad(z, ((b, b), (b, b), (0, 0))); L = np.pad(p[..., :3].max(2), b); g *= np.clip((L - .38) / .3, 0, 1) * np.pad(p[..., 3], b); e = M.CALDO * g[..., None]
             al = cv2.GaussianBlur(e, (0, 0), 5 * S) * 1.1 + cv2.GaussianBlur(e, (0, 0), 14 * S) * 1.6; z = np.dstack([z[..., :3] * (1 - g[..., None] * f) + np.array([1., .90, .62]) * g[..., None] * f + al * f * (1 - g[..., None]), np.maximum(z[..., 3], g * f)]); x_, y_ = x - b / S, y - b / S
         else:
             x_, y_ = x, y

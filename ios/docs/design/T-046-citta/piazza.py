@@ -37,14 +37,19 @@ if __name__ == "__main__":
     al = a[..., 3:]; z[:H] = np.dstack([z[:H, :, :3] * (1 - al) + a[..., :3] * al, np.maximum(z[:H, :, 3:], al)]); H = z.shape[0]
     p = lambda x_, y_, su=0: (int(x_ - X0), int(y_ + (SU if not su else 0) - Y0))      # dalle quote dell'immagine a quelle del pezzo; su=1 se e' salito con la torre
     R = lambda a_, b_, c_, d_, su=0: list(p(a_, b_, su) + p(c_, d_, su))
-    luci = [R(176, 682, 236, 758), R(353, 682, 412, 758), R(850, 670, 902, 745), R(1032, 670, 1084, 745), R(818, 898, 1020, 1046), R(1028, 898, 1130, 1046)]
+    luci = [R(176, 682, 236, 758), R(353, 682, 412, 758), R(850, 670, 902, 745), R(1032, 670, 1084, 745), R(818, 898, 1020, 1046), R(1028, 898, 1128, 1046)]
     N = lambda k, x_, x2, y_, *r, su=0: [k, p(x_, y_, su)[0], p(x2, y_, su)[0], p(x_, y_, su)[1]] + list(r)
     neve = [N("tetto", 138, 500, 544, 80), N("tetto", 762, 1118, 538, 80), N("punta", 612, 652, 177, 90, 118, su=1), N("bordo", 500, 762, 446, 8, su=1), N("bordo", 500, 762, 768, 8), N("bordo", 78, 500, 824, 8),
             N("davanzale", 164, 244, 664, 11), N("davanzale", 342, 422, 664, 11), N("davanzale", 836, 912, 652, 11), N("davanzale", 1020, 1095, 652, 11),
             N("tenda", 770, 1168, 820, 78), N("comignolo", 1070, 1114, 512, 8), N("comignolo", 140, 184, 514, 8), N("tavolo", 822, 1016, 1006, 6), N("tavolo", 774, 826, 994, 5), N("tavolo", 1074, 1128, 994, 5)]
     cv2.imwrite(T + "pezzi/piazza.png", (np.clip(np.dstack([z[..., 2::-1], z[..., 3]]), 0, 1) * 255 + .5).astype(np.uint8))
-    ombre = [[p(*v) for v in q_] for q_ in ([(893, 898), (945, 898), (952, 1012), (886, 1012)], [(814, 1000), (1024, 1000), (1024, 1068), (814, 1068)])]      # la fontana sta davanti alla luce del caffe'
-    json.dump(dict(luci=luci, neve=neve, ombre=ombre, tondi=[list(p(630, 562, 1)) + [64]], lampade=[list(p(630, 868))], w=W, h=H), open(T + "pezzi/piazza.json", "w")); print("piazza", W, "x", H, "piede", piede)
+    # davanti alla vetrina del caffe': vasca, colonna della fontana con le cannelle e l'acqua, piani dei tavolini. Quote del pezzo, sul filo dell'inchiostro
+    tondo = [(856 + 11 * np.cos(t), 848 + 11 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 24, endpoint=False)]; getto = lambda v: [(x_ - 1.4, y_) for x_, y_ in v] + [(x_ + 1.4, y_) for x_, y_ in v[::-1]]
+    ombre = [[(750, 937), (960, 937), (960, 1005), (750, 1005)], tondo, [(850, 856), (862, 856), (871, 861), (882, 867), (882, 877), (876, 880), (876, 930), (879, 932), (879, 953), (832, 953), (832, 932), (836, 930), (836, 880), (830, 877), (830, 867), (841, 861)],
+             [(824, 893), (841, 890), (841, 903), (826, 902)], [(871, 890), (887, 893), (886, 902), (871, 903)], getto([(823.5, 900), (820.4, 916), (819, 932), (818.4, 951)]), getto([(888, 900), (890.4, 914), (892, 932), (892.6, 951)]),
+             [(708, 929), (766, 929), (766, 941), (708, 941)], [(1010, 929), (1064, 929), (1068, 934), (1064, 940), (1010, 940), (1006, 934)]]
+    vetri = [[(554.3, 807.5), (579.2, 807.5), (575.4, 828.5), (557.6, 828.5)]]      # il vetro della lanterna: e' un trapezio, non un riquadro
+    json.dump(dict(luci=luci, neve=neve, ombre=ombre, tondi=[list(p(630, 562, 1)) + [64]], lampade=[list(p(630, 868))], vetri=vetri, w=W, h=H), open(T + "pezzi/piazza.json", "w")); print("piazza", W, "x", H, "piede", piede)
     k = z[..., 3:]; v = z[..., :3] * k + np.array([.62, .69, .75]) * (1 - k); v = (v * 255).astype(np.uint8).copy()
     for r in luci:
         cv2.rectangle(v, (r[0], r[1]), (r[2], r[3]), (255, 0, 255), 1)

@@ -4,6 +4,19 @@
 
 # Seconda consegna · A: strada intera, sciarpa, specifica
 
+## Correzione del 24/12: le luci seguono la forma del vetro
+Difetto trovato dal Director nell'app: di sera e di notte la lanterna sotto l'arco dell'orologio aveva un quadrato giallo dietro il cappello. La luce riempiva un riquadro, non il vetro. Guardando le altre luci con
+lo stesso occhio ne sono uscite altre due, corrette insieme:
+- **i sei lampioni**: era acceso anche il cappello di metallo, e di notte i vetri ai lati e in basso restavano spenti. Adesso è acceso tutto il vetro e solo il vetro;
+- **la fontana davanti al caffè**: attorno alla colonna c'era un'ombra a trapezio sulla vetrina, e l'acqua delle cannelle e il bordo di due tavolini diventavano gialli. Adesso la vetrina è accesa fin contro la fontana.
+
+**File da ricopiare (38), da `/Volumes/SSD/Temp/NEAT/t046/consegna/`:**
+- `Strada/case_sera_0…8.webp` e `Strada/case_notte_0…8.webp` (18) in `App/Strada/`;
+- `Sfondi/piccolo-{0,25,50,75,100}-{sera,notte}.webp` e `Sfondi/medio-{0,25,50,75,100}-{sera,notte}.webp` (20) in `LiveActivity/Sfondi/`.
+
+Non cambia nient'altro: stesse misure, stesso `mondo.json` (anche `lamps`), pezzi e fondali di giorno, `Pagine/`, Slo e file Rive identici byte per byte. Nella testata dello Storico la lanterna non si vede.
+Prima e dopo: `t046/T-046-lanterna-prima-adesso.jpg`. I fermi e il video consegnati prima mostrano ancora le luci vecchie. Provato montando i pezzi consegnati, non nell'app.
+
 ## Per il Developer: che cosa sostituisce che cosa
 Tutto in `/Volumes/SSD/Temp/NEAT/t046/consegna/`. Nomi, misure e formato sono quelli di oggi: **si copia sopra, il codice non cambia.**
 
@@ -35,11 +48,11 @@ dall'immagine ferma a Slo animata (sciarpa nella stessa posa), il passaggio dal 
 ## Peso
 | | Oggi | Nuovo |
 |---|---|---|
-| Strada | 5.956.393 | 5.169.257 |
+| Strada | 5.956.393 | 5.166.313 |
 | `slo.riv` | 262.878 | 319.508 |
 | `slo-entrata.riv` | 544.583 | 594.596 |
 | Pose (18) | 351.540 | 373.882 |
-| **In tutto** | **7.115.394** | **6.457.243 byte: 658 KB in meno** |
+| **In tutto** | **7.115.394** | **6.454.299 byte: 661 KB in meno** |
 
 ## La strada, dalla casa al traguardo
 Il tratto del video approvato è rimasto com'era. Dopo i palazzi: palazzo rosa con la libreria → **ponte di pietra** sul torrente → **piazzetta con l'orologio**
@@ -121,9 +134,9 @@ Come per A: **si copia sopra, il codice non cambia.** Stessi nomi, stesse misure
 | | Oggi | Nuovo |
 |---|---|---|
 | Pagine | 364.302 | 403.102 |
-| Sfondi dei widget | 2.277.574 | 1.900.890 |
-| Pezzo A (con le pose) | 7.115.394 | 6.457.243 |
-| **In tutto** | **9.757.270** | **8.761.235 byte: 996 KB in meno** |
+| Sfondi dei widget | 2.277.574 | 1.900.736 |
+| Pezzo A (con le pose) | 7.115.394 | 6.454.299 |
+| **In tutto** | **9.757.270** | **8.758.137 byte: 999 KB in meno** |
 
 ## Che cosa si vede
 - **Storico:** la torre dell'orologio col tetto innevato a sinistra, l'angolo che titolo e fumetto lasciano libero; dietro la montagna e le case sulla collina.

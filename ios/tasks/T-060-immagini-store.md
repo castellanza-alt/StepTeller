@@ -11,6 +11,12 @@ Director, 24/12/2026. **Designer.** Ramo `design/T-060-store`. William: «Dopo l
 
 **Consegna:** `/Volumes/SSD/Temp/NEAT/t060/T-060-store.jpg`, le sei affiancate, leggibili sul telefono; la prima anche da sola; l'elenco dei titoli in `docs/design/T-060-store.md`, vecchi e nuovi, con le due o tre scelte che servono da William.
 
+## Per le definitive (Director, dopo la bozza d08fd53)
+1. **Immagine 3:** via le icone delle altre app (Fitness, Watch, Promemoria…): solo i widget di NEAT su uno sfondo nostro, come nell'immagine approvata della 1.3.
+2. **Ora coerente con la luce:** 9:41 di giorno; di sera e di notte un'ora vera (20:41), visto che Slo quella frase la dice solo dalle 20.
+3. Numeri uguali da un'immagine all'altra e dentro la stessa schermata (serie, Jolly, passi della settimana).
+4. Nella B, a 6.240 passi non si dice più «Siamo a metà!» (T-059): la frase è quella che l'app dice davvero.
+
 ## Regole
 Il simulatore ora lo usa il Developer (T-059): comincia da titoli e impaginazione con le schermate già fatte in `/Volumes/SSD/Temp/NEAT/t057/`; quelle definitive quando lui ha spento il suo. Nessuna spesa: niente generatori d'immagini a pagamento. Niente su App Store Connect, nessun commit `[store…]`. File pesanti solo in `t060/`.
 

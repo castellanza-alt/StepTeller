@@ -1,0 +1,496 @@
+{
+ "titoli": {
+  "it": {
+   "1": [
+    [
+     "Tu cammini,",
+     "Slo va avanti"
+    ],
+    "Il contapassi che cammina con te"
+   ],
+   "2": [
+    [
+     "Quanti te ne",
+     "mancano?"
+    ],
+    "Te lo dice Slo, in minuti di camminata"
+   ],
+   "3": [
+    [
+     "Sempre sotto",
+     "gli occhi"
+    ],
+    "Widget per Home e blocco schermo"
+   ],
+   "4": [
+    [
+     "Ogni giorno",
+     "allunga la serie"
+    ],
+    "Ogni 15 giorni di fila arriva un Jolly"
+   ],
+   "5": [
+    [
+     "Guarda quanta",
+     "strada hai fatto"
+    ],
+    "Settimane, mesi, anni e record"
+   ],
+   "6": [
+    [
+     "I tuoi dati",
+     "sono solo tuoi"
+    ],
+    "Nessuno li vede, nemmeno noi"
+   ]
+  },
+  "en": {
+   "1": [
+    [
+     "You walk,",
+     "Slo moves forward"
+    ],
+    "The pedometer that walks with you"
+   ],
+   "2": [
+    [
+     "How many",
+     "left?"
+    ],
+    "Slo tells you, in minutes of walking"
+   ],
+   "3": [
+    [
+     "Always",
+     "in sight"
+    ],
+    "Home and Lock Screen widgets"
+   ],
+   "4": [
+    [
+     "Grow your streak",
+     "every day"
+    ],
+    "A Joker every 15 days in a row"
+   ],
+   "5": [
+    [
+     "See how far",
+     "you've come"
+    ],
+    "Weeks, months, years, personal bests"
+   ],
+   "6": [
+    [
+     "Your data",
+     "is yours alone"
+    ],
+    "No one sees it, not even us"
+   ]
+  },
+  "es": {
+   "1": [
+    [
+     "Tú caminas,",
+     "Slo avanza"
+    ],
+    "El podómetro que camina contigo"
+   ],
+   "2": [
+    [
+     "¿Cuántos",
+     "te faltan?"
+    ],
+    "Te lo dice Slo, en minutos de caminata"
+   ],
+   "3": [
+    [
+     "Siempre",
+     "a la vista"
+    ],
+    "Widgets de inicio y de bloqueo"
+   ],
+   "4": [
+    [
+     "Alarga tu racha",
+     "cada día"
+    ],
+    "Un Comodín cada 15 días seguidos"
+   ],
+   "5": [
+    [
+     "Mira cuánto",
+     "camino has hecho"
+    ],
+    "Semanas, meses, años y récords"
+   ],
+   "6": [
+    [
+     "Tus datos",
+     "son solo tuyos"
+    ],
+    "Nadie los ve, ni siquiera nosotros"
+   ]
+  },
+  "fr": {
+   "1": [
+    [
+     "Tu marches,",
+     "Slo avance"
+    ],
+    "Le podomètre qui marche avec toi"
+   ],
+   "2": [
+    [
+     "Combien",
+     "t’en reste-t-il ?"
+    ],
+    "Slo te le dit, en minutes de marche"
+   ],
+   "3": [
+    [
+     "Toujours",
+     "en vue"
+    ],
+    "Widgets : accueil et verrouillage"
+   ],
+   "4": [
+    [
+     "Prolonge ta série",
+     "chaque jour"
+    ],
+    "Un Joker tous les 15 jours d’affilée"
+   ],
+   "5": [
+    [
+     "Que de chemin",
+     "parcouru !"
+    ],
+    "Semaines, mois, années et records"
+   ],
+   "6": [
+    [
+     "Tes données,",
+     "rien qu’à toi"
+    ],
+    "Personne ne les voit, nous inclus"
+   ]
+  },
+  "de": {
+   "1": [
+    [
+     "Du gehst,",
+     "Slo kommt voran"
+    ],
+    "Der Schrittzähler, der mit dir geht"
+   ],
+   "2": [
+    [
+     "Wie viele",
+     "fehlen noch?"
+    ],
+    "Slo sagt es dir, in Gehminuten"
+   ],
+   "3": [
+    [
+     "Immer",
+     "im Blick"
+    ],
+    "Widgets: Home- und Sperrbildschirm"
+   ],
+   "4": [
+    [
+     "Verlängere deine",
+     "Serie täglich"
+    ],
+    "Ein Joker alle 15 Tage in Folge"
+   ],
+   "5": [
+    [
+     "Schau, wie weit",
+     "du gekommen bist"
+    ],
+    "Wochen, Monate, Jahre und Rekorde"
+   ],
+   "6": [
+    [
+     "Deine Daten",
+     "gehören nur dir"
+    ],
+    "Keiner sieht sie, auch wir nicht"
+   ]
+  },
+  "pt-BR": {
+   "1": [
+    [
+     "Você caminha,",
+     "a Slo avança"
+    ],
+    "O pedômetro que caminha com você"
+   ],
+   "2": [
+    [
+     "Quantos",
+     "faltam?"
+    ],
+    "A Slo diz, em minutos de caminhada"
+   ],
+   "3": [
+    [
+     "Sempre",
+     "à vista"
+    ],
+    "Widgets de Início e Tela Bloqueada"
+   ],
+   "4": [
+    [
+     "Aumente sua",
+     "sequência todo dia"
+    ],
+    "Um Coringa a cada 15 dias seguidos"
+   ],
+   "5": [
+    [
+     "Veja quanto",
+     "você caminhou"
+    ],
+    "Semanas, meses, anos e recordes"
+   ],
+   "6": [
+    [
+     "Seus dados",
+     "são só seus"
+    ],
+    "Ninguém vê, nem mesmo nós"
+   ]
+  },
+  "ja": {
+   "1": [
+    [
+     "あなたが歩くと、",
+     "Sloが進む"
+    ],
+    "いっしょに歩く歩数計"
+   ],
+   "2": [
+    [
+     "あと",
+     "何歩？"
+    ],
+    "歩いてあと何分か、Sloが教えるよ"
+   ],
+   "3": [
+    [
+     "いつでも",
+     "目に入る"
+    ],
+    "ホーム画面とロック画面のウィジェット"
+   ],
+   "4": [
+    [
+     "毎日伸ばそう",
+     "連続記録"
+    ],
+    "15日連続達成でおまもりを獲得"
+   ],
+   "5": [
+    [
+     "見て、こんなに",
+     "歩いてきたよ"
+    ],
+    "週・月・年と自己ベスト"
+   ],
+   "6": [
+    [
+     "あなたのデータは、",
+     "あなただけのもの"
+    ],
+    "誰も見ません。私たち開発者も"
+   ]
+  },
+  "ko": {
+   "1": [
+    [
+     "걷는 만큼",
+     "Slo가 나아가요"
+    ],
+    "함께 걷는 만보기"
+   ],
+   "2": [
+    [
+     "몇 걸음",
+     "남았나요?"
+    ],
+    "걸어서 몇 분인지 Slo가 알려줘요"
+   ],
+   "3": [
+    [
+     "언제나",
+     "한눈에"
+    ],
+    "홈 화면과 잠금 화면 위젯"
+   ],
+   "4": [
+    [
+     "매일 늘려요",
+     "연속 기록"
+    ],
+    "15일 연속 달성할 때마다 지킴이 획득"
+   ],
+   "5": [
+    [
+     "이만큼이나",
+     "걸어왔어요"
+    ],
+    "주·월·연 기록과 최고 기록"
+   ],
+   "6": [
+    [
+     "내 데이터는",
+     "나만의 것"
+    ],
+    "아무도 보지 않아요. 저희도요"
+   ]
+  },
+  "zh-Hans": {
+   "1": [
+    [
+     "你走路，",
+     "Slo前进"
+    ],
+    "陪你一起走的计步器"
+   ],
+   "2": [
+    [
+     "还差",
+     "多少步？"
+    ],
+    "Slo告诉你，还要走几分钟"
+   ],
+   "3": [
+    [
+     "随时",
+     "一眼可见"
+    ],
+    "主屏幕和锁定屏幕小组件"
+   ],
+   "4": [
+    [
+     "每天延续",
+     "连续记录"
+    ],
+    "每连续达标15天，获得一个护身符"
+   ],
+   "5": [
+    [
+     "看看你",
+     "走了多远"
+    ],
+    "周、月、年和最佳纪录"
+   ],
+   "6": [
+    [
+     "你的数据",
+     "只属于你"
+    ],
+    "没人能看到，连我们也不能"
+   ]
+  },
+  "zh-Hant": {
+   "1": [
+    [
+     "你走路，",
+     "Slo前進"
+    ],
+    "陪你一起走的計步器"
+   ],
+   "2": [
+    [
+     "還差",
+     "幾步？"
+    ],
+    "Slo告訴你，還要走幾分鐘"
+   ],
+   "3": [
+    [
+     "隨時",
+     "一眼就看到"
+    ],
+    "主畫面與鎖定畫面小工具"
+   ],
+   "4": [
+    [
+     "每天延續",
+     "連續紀錄"
+    ],
+    "每連續達標15天，獲得一個護身符"
+   ],
+   "5": [
+    [
+     "看看你",
+     "走了多遠"
+    ],
+    "週、月、年和最佳紀錄"
+   ],
+   "6": [
+    [
+     "你的資料",
+     "只屬於你"
+    ],
+    "沒有人看得到，連我們也不行"
+   ]
+  }
+ },
+ "etichette": {
+  "it": [
+   "NIENTE ACCOUNT",
+   "NIENTE PUBBLICITÀ",
+   "NIENTE TRACCIAMENTO"
+  ],
+  "en": [
+   "NO ACCOUNT",
+   "NO ADS",
+   "NO TRACKING"
+  ],
+  "es": [
+   "SIN CUENTA",
+   "SIN ANUNCIOS",
+   "SIN RASTREO"
+  ],
+  "fr": [
+   "SANS COMPTE",
+   "SANS PUB",
+   "SANS SUIVI"
+  ],
+  "de": [
+   "KEIN KONTO",
+   "KEINE WERBUNG",
+   "KEIN TRACKING"
+  ],
+  "pt-BR": [
+   "SEM CONTA",
+   "SEM ANÚNCIOS",
+   "SEM RASTREAMENTO"
+  ],
+  "ja": [
+   "アカウントなし",
+   "広告なし",
+   "トラッキングなし"
+  ],
+  "ko": [
+   "계정 없음",
+   "광고 없음",
+   "추적 없음"
+  ],
+  "zh-Hans": [
+   "无需账号",
+   "没有广告",
+   "没有跟踪"
+  ],
+  "zh-Hant": [
+   "不需帳號",
+   "沒有廣告",
+   "沒有追蹤"
+  ]
+ }
+}

@@ -324,7 +324,9 @@ def neve():
 def schermata_widget():
     """Solo i widget di NEAT, com'erano disposti nell'immagine approvata della 1.3: piccolo, medio, blocco schermo. Misure di iOS sul telefono grande: 170 e 364 x 170 punti.
     widget.png: la schermata Home coi due widget; blocco.png: la pagina di prova dell'app (debugWidget), da cui viene solo il blocco schermo."""
-    a = leggi("widget"); b = 4; piccolo, medio = (a[y + b:y + h - b, x + b:x + w - b] for x, y, w, h in trova(a))      # senza il filo di luce che iOS mette sul bordo
+    a = leggi("widget"); b = 4; piccolo, medio = [a[y + b:y + h - b, x + b:x + w - b] for x, y, w, h in trova(a)]      # senza il filo di luce che iOS mette sul bordo
+    oro = [float(((z[..., 0] > .9) & (z[..., 1] > .6) & (z[..., 1] < .85) & (z[..., 2] < .4)).mean() * 100) for z in (piccolo, medio)]
+    assert min(oro) > .3, "nei widget manca la riga del solito (oro %.2f%% e %.2f%%): rifare gli scatti widget di %s" % (*oro, LINGUA)
     a = leggi("blocco"); m = trova(a)[1]; k = m[2] / 338; x, y = m[0] + m[2] / 2 - 147 * k, m[1] + m[3] + 28 * k
     o = np.zeros((H * P, W * P, 3), np.float32); strato(o, neve()); alto = 76
     def posa(z, y, w, h, r=27):

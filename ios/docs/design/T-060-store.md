@@ -1,6 +1,6 @@
 # T-060 · Immagini dello store per la 2.0
 
-Designer, 24/12/2026. **Le sessanta immagini sono finite: sei per dieci lingue, con le schermate vere di 962905c.** Italiano approvato da William con le schermate di prima, titoli compresi (D-079); le altre nove lingue aspettano il suo sì.
+Designer, 24/12/2026. **Le sessanta immagini sono finite: sei per dieci lingue, con le schermate vere di 962905c (la 3 in giapponese, coreano e nei due cinesi, di 3a1bd62).** Italiano approvato da William con le schermate di prima, titoli compresi (D-079); le altre nove lingue aspettano il suo sì.
 
 ## I titoli
 | | Oggi (1.3) | 2.0 | Che cosa si vede |
@@ -40,7 +40,8 @@ Via le icone delle altre app. Lo sfondo del telefono è nostro, disegnato: cielo
 1. **La lingua si cambia al telefono intero**, a simulatore spento, non solo all'app: così anche il widget parla quella lingua. Poi si riaccende.
 2. **Widget senza rimetterli a mano:** i due widget sono già sulla schermata Home del simulatore «T060» e ci restano. Lo script porta quella pagina per prima, fa contare all'app 6.240 passi col solito finto «ufficio» e fotografa la Home: è l'immagine vera dell'app, in ogni lingua.
 3. **L'ora in alto è scritta come la scrive ogni paese:** 09:41 in italiano, 9:41 in giapponese, 8:41 di sera in inglese, coreano e cinese tradizionale (12 ore).
-4. **Slo con gli occhi aperti e la stessa posa:** per Home di notte, festa e Salute si fa una raffica, e lo script sceglie lo scatto più vicino a quello italiano approvato. **La festa va guardata sempre a occhio:** Slo esulta solo nei primi secondi, e se la raffica la manca resta ferma. Si rifà con `T060_NOMI="giorno festa"`, mai la festa per prima.
+4. **Slo con gli occhi aperti e la stessa posa:** per Home di notte, festa e Salute si fa una raffica, e lo script sceglie lo scatto più vicino a quello italiano approvato. **La festa va guardata sempre a occhio:** Slo esulta solo nei primi secondi, e se la raffica la manca resta ferma. Si rifà con `T060_NOMI=festa`.
+   Se non si comincia dalla Home, lo script prima apre l'app tre volte a vuoto: a simulatore appena acceso la festa perde l'esultanza e i widget restano senza «2.400 più del solito». `store.py` si ferma se nei widget manca quella riga.
 5. Il riquadro del grafico si trova da solo, perché con la lingua può spostarsi.
 
 **Quando farli.** Slo crede sempre che sia il 24/12/2026, prima del regalo di Natale. Il grafico e il confronto col solito usano invece il giorno vero, che non si può fingere:
@@ -71,9 +72,8 @@ Corretto l'accento sulle maiuscole della seconda riga («QU'À», «GEHÖREN»),
 
 ## Che cosa non convince
 Niente impedisce di usarle. In ordine di peso:
-1. **Widget in giapponese, coreano e cinese (la 3): accanto al numero c'è «numero di passi», non «passi»** («6,240 歩数», «걸음 수», «步数», «步數»). Sulla Home l'app scrive giusto («歩», «걸음», «步»). È un testo dell'app, `w.lock.steps` in `Shared/Widget.xcstrings`: basta usare le parole di `goal.unit`. Poi si rifà solo la 3 in quelle quattro lingue: `T060_NOMI="blocco widget" scatta.sh APP ja ko zh-Hans zh-Hant`, circa 5 minuti.
-2. Nella 6 due a capo dell'app lasciano una parola da sola a fine riga: inglese «I / only read», cinese semplificato «我 / 不写入». Si nota solo ingrandendo.
-3. Nella 5 titolo e targa dell'app si somigliano in quasi tutte le lingue, di più in francese («Que de chemin parcouru !» e «Le chemin parcouru»). È così anche in italiano, già approvato.
+1. Nella 6 due a capo dell'app lasciano una parola da sola a fine riga: inglese «I / only read», cinese semplificato «我 / 不写入». Si nota solo ingrandendo.
+2. Nella 5 titolo e targa dell'app si somigliano in quasi tutte le lingue, di più in francese («Que de chemin parcouru !» e «Le chemin parcouru»). È così anche in italiano, già approvato.
 
 «Niente account» nella 6 resta (deciso).
 
@@ -85,7 +85,7 @@ Telefono con cornice nera, filo bianco e ombra dura. Un solo pezzo per immagine 
 
 In `T-060-store/`: `store.py` rifà le immagini (`prova` per i titoli sulle schermate italiane, `confronta` per la fascia bassa); `scatta.sh` le schermate, con `simulatore.py`; `caratteri.py` i segni. Finché T-041…T-056 non sono uniti legge una copia dei loro script in `t060/sorgenti`.
 
-**In `/Volumes/SSD/Temp/NEAT/t060/`:** `definitive/<lingua>/1.png`…`6.png` la consegna, coi nomi di cartella di `store/screenshots/`; `T-060-<lingua>.jpg` un foglio per lingua; `T-060-tutte.jpg` il foglio unico per il telefono (`store.py tutte`). `definitive/1.png`…`6.png`, fuori dalle cartelle, sono le italiane di 61856bb viste da William: non consegnarle. `schermate/<lingua>/` gli scatti veri; `T-060-titoli-*.jpg`, `caratteri/`, `build/`, `collaudo/`, `raffica/`, `prova/` di lavoro.
+**In `/Volumes/SSD/Temp/NEAT/t060/`:** `definitive/<lingua>/1.png`…`6.png` la consegna, coi nomi di cartella di `store/screenshots/`; `T-060-<lingua>.jpg` un foglio per lingua; `T-060-tutte.jpg` il foglio unico per il telefono (`store.py tutte`). `definitive/1.png`…`6.png`, fuori dalle cartelle, sono le italiane di 61856bb viste da William: non consegnarle (non sono doppioni di `it/`: cinque su sei sono diverse). `schermate/<lingua>/` gli scatti veri; `T-060-titoli-*.jpg`, `caratteri/`, `build/`, `collaudo/`, `raffica/`, `prova/` di lavoro.
 
 ## Esito
 24/12/2026, parte senza simulatore finita: prima immagine A definitiva, sfondo della 3, `store.py` pronto per le schermate vere, controllo dei caratteri.
@@ -101,3 +101,4 @@ Mancano il sì di William e poi le altre nove lingue. Nessuna spesa, niente su A
 Guardate tutte: nessuna parola tagliata, fumetto della 2 con a capo buoni in ogni lingua, numeri scritti nel modo del paese (6.240, 6,240, 6240, 6 240), niente fuori dalle targhe dell'app, widget tradotti davvero. Rifatta la festa in giapponese e cinese semplificato, dove Slo non esultava; corretta l'ora dello spagnolo nella 3 (il telefono scrive 09:41).
 Simulatore «T060» spento. Nessuna spesa, niente su App Store Connect, nessun file cancellato.
 Poi, col commit 5ca221c del Traduttore, rimontata solo la 2 nei due cinesi: «quanti» ora è quello dei numeri grandi («多少»), nel titolo tradizionale e nelle due targhe. Segni ricontrollati, nessuno manca; foglio unico rifatto.
+Poi, col commit 3a1bd62 (T-063), rifatta la 3 in giapponese, coreano e nei due cinesi: accanto al numero ora c'è «passi» («歩», «걸음», «步»), nel widget medio e nel blocco schermo, visti tutti e quattro sui widget veri. `p.health.read` è solo il testo della finestra di permesso di Apple e non compare in nessuna delle sei.

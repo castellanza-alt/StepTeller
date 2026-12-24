@@ -13,7 +13,7 @@
 #   L'ora e' vera per tutta l'app, non solo per Slo: il fuso (TZ) fa si' che adesso siano le 9:41 (o l'ora voluta) di oggi. Serve al confronto col solito. In alto, l'ora come la scrive ogni paese.
 # Giorno: per Slo e' sempre T060_GIORNO, il 24/12/2026 (prima del regalo di Natale). Lo Storico e il confronto usano pero' il giorno vero, che non si puo' fingere: percio' tutte le lingue lo stesso
 #   giorno (si ferma se in schermate/ ce n'e' un altro), di giovedi' o venerdi' (prima la settimana ha poche barre; sabato e domenica il confronto direbbe 5.900 piu' del solito), fra le 9:41 e le 22:30.
-# Slo che esulta, occhi aperti: di notte (10 scatti), festa (25, subito: esulta solo nei primi secondi) e salute (12) si fa una raffica in t060/raffica, e store.py sceglie quello piu' vicino all'italiano approvato. Per rifare solo la festa: T060_NOMI="giorno festa", mai la festa per prima (a simulatore appena acceso l'app va a scatti e l'esultanza si perde).
+# Slo che esulta, occhi aperti: di notte (10 scatti), festa (25, subito: esulta solo nei primi secondi) e salute (12) si fa una raffica in t060/raffica, e store.py sceglie quello piu' vicino all'italiano approvato.
 set -Eeuo pipefail
 APP="$1"; shift; LINGUE="${*:-it en es fr de pt-BR ja ko zh-Hans zh-Hant}"; NOMI="${T060_NOMI:-giorno notte festa storico grafico salute blocco widget}"
 T060=/Volumes/SSD/Temp/NEAT/t060; OUT=$T060/schermate; RAFFICA=$T060/raffica; BID=it.castellanza.stepteller; GIORNO="${T060_GIORNO:-2026-12-24}"
@@ -57,6 +57,8 @@ raffica() { # nome ora attesa volte argomenti...
 S=-stepteller
 for L in $LINGUE; do
   echo "== $L ($(date +%H:%M))"; mkdir -p "$OUT/$L"; telefono_in "$L"
+  # a simulatore appena acceso l'app va a scatti: la festa perde l'esultanza e i widget restano senza la riga del solito. Se non si comincia dalla Home, prima la si apre a vuoto
+  case "$NOMI" in giorno*) ;; *) for _ in 1 2 3; do lancia 09:41 -stepteller.debugSteps 6240 -stepteller.debugHistory 1 -stepteller.themeMode day; sleep 9; done ;; esac
   for n in $NOMI; do case "$n" in
     giorno)  scatto  giorno  09:41 16 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day ;;
     notte)   raffica notte   20:41 16 10 $S.debugSteps 7300 $S.debugHistory 1 $S.themeMode night ;;

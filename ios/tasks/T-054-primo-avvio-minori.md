@@ -15,5 +15,12 @@ Director, 24/12/2026. **Developer**, poi QA. Ramo `task/T-054-primo-avvio`, da `
 PR in bozza sopra la #84, riga nel CHANGELOG, `swift test`. Per il punto 1 un video corto, per il 2 le schermate prima e dopo, in `/Volumes/SSD/Temp/NEAT/t054/`. Le immagini del QA sono in `/Volumes/SSD/Temp/NEAT/t053/difetti/`.
 Un simulatore alla volta, spento a fine turno. Nessuna unione, nessuna build.
 
+## Riprova del QA
+Codice 63e32d4 (PR #86). Ramo `qa/T-054`, rapporto breve in `ios/comms/qa/T-054.md`, PR in bozza. Solo questo:
+1. **Il caso originale con Salute vera del Simulatore:** più passi dell'obiettivo, installazione nuova, primo avvio fino ad «Andiamo!». La festa parte da sola, una volta; non torna uscendo e rientrando.
+2. **Lo stesso con pochi passi:** nessuna festa. E con Salute negata: nessuna festa, «Non riesco a vedere i tuoi passi.»
+3. **SE:** la schermata dell'avviso serale dopo quella dell'obiettivo, intera; una volta anche in tedesco.
+4. **Un Jolly da mostrare insieme alla festa** al primo avvio: le due carte una dopo l'altra, nessuna persa.
+
 ## Esito
-(Developer)
+Developer, 24/12/2026: fatti tutti e due, dettagli in questo file sul ramo `task/T-054-primo-avvio`.

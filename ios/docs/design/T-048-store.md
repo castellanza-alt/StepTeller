@@ -68,3 +68,5 @@ Trovate dal Traduttore (Esito di T-048), riscontrate dal Director nel codice di 
 | regole di serie e Jolly, in fondo | Serie e Jolly si ricalcolano ogni volta dai passi in Salute: non vengono salvati altrove | Serie e Jolly si ricalcolano ogni volta dai passi in Salute**. NEAT salva solo la data d'inizio, gli obiettivi che hai avuto e i Jolly ricevuti in regalo** |
 | notifiche | Come tolgo (o sposto) il promemoria serale? […] Il promemoria arriva solo se l'obiettivo del giorno non è ancora raggiunto | Come tolgo **le notifiche** (o sposto **quella della sera**)? […] **L'avviso della sera** arriva solo se l'obiettivo del giorno non è ancora raggiunto […] **Quelli di obiettivo e Jolly si spengono nello stesso posto, con «Avvisi di obiettivo e Jolly».** |
 | cambio di iPhone | (manca) | **Il nome e il modo in cui Slo si rivolge a te non sono in questa copia: Slo te li chiede di nuovo.** |
+
+**Deciso dal Director (24/12):** restano come sono «guarda se oggi ci sono passi» (è un consiglio, non una regola dell'app) e «Le stesse regole sono nell'app», anche se il Jolly di Natale lì non c'è: non portano nessuno fuori strada.

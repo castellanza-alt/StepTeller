@@ -13,7 +13,7 @@ cartella `ios/`; la radice è la web app su GitHub Pages e non si tocca. Bundle 
 | Versione | Build | Stato | Provata da William | Note |
 |---|---|---|---|---|
 | 2.0 | 1.264.1 | su TestFlight, gruppo «Personale», dalle 8:36 del 24/12/2026 (ramo `uscita/2.0-prova`, 8b06e70, codice uguale a 440f7e1: città d'inverno, sciarpa, solito, frasi nuove, dieci lingue; D-075) | **sì, 24/12** («va molto bene, onestamente», con ritocchi → D-076, T-056, T-057) | non in `main` |
-| 2.0 | 1.265.1 (attesa) | **in costruzione dalle 13:02 del 24/12/2026**, run 51580816933 (ramo `uscita/2.0-prova`, 0010139, codice uguale a fd9c032: ritocchi di D-076, primo avvio corretto, notifica ad app chiusa; D-077). Icona D-066 ricontrollata | no | non in `main` |
+| 2.0 | 1.265.1 | accettata da Apple alle 13:23 del 24/12/2026, gruppo «Personale»; sul telefono di William può comparire anche più di un'ora dopo (ramo `uscita/2.0-prova`, 0010139, codice uguale a fd9c032: ritocchi di D-076, primo avvio corretto, notifica ad app chiusa; D-077). Icona D-066 ricontrollata | no | non in `main` |
 | 2.0 | 1.263.1 | su TestFlight, gruppo «Personale», dalle 19:18 del 23/12/2026 (ramo `uscita/2.0-prova`, ef52e55: tutta l'app nello stile di D-065, T-041 M4; ancora «bandierina» e simboli sulla strada) | da provare | non in `main` |
 | 2.0 | 1.262.1 | su TestFlight, gruppo «Personale», dalle 16:00 del 23/12/2026 (ramo `uscita/2.0-prova`, c67d5e8: Home nuova T-042, entrata di Slo T-040, icona T-043) | da provare | non in `main` |
 | 2.0 | 1.261.1 | su TestFlight, gruppo «Personale», dalle 1:42 del 23/12/2026 (ramo `uscita/2.0-prova`, codice 45063ef; T-039). Prima di lei 1.258.1 e 1.260.1, superate | **vista, 23/12** («molto bene, facciamo solo qualche cambiamento» → T-040) | non in `main` |

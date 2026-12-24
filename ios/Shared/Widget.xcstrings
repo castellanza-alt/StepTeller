@@ -3414,7 +3414,7 @@
       }
     },
     "w.lock.steps" : {
-      "comment" : "Widget. Blocco schermo rettangolare: etichetta piccola, MAIUSCOLO. Limite: ≤ 8.",
+      "comment" : "Widget. Parola accanto al numero dei passi, MAIUSCOLO: widget medio e blocco schermo rettangolare («6.240 PASSI»). È l'unità dopo un numero, come goal.unit, non «numero di passi». Limite: ≤ 8.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3450,13 +3450,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歩数"
+            "value" : "歩"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "걸음 수"
+            "value" : "걸음"
           }
         },
         "pt-BR" : {
@@ -3468,13 +3468,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步数"
+            "value" : "步"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "步數"
+            "value" : "步"
           }
         }
       }

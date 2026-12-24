@@ -87,7 +87,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   Impostazioni come lo scrive iOS. Corretti: i numeri della schermata dell'obiettivo, scritti all'italiana in ogni lingua; «Iniziata il», tagliata in tedesco,
   spagnolo e portoghese; «passi» troppo sottile nel widget in giapponese, coreano e cinese; «Schritte» per intero nello Storico in tedesco.
 - Testi dello store e della privacy per la 2.0 (T-048): Novità, frase in cima e descrizione in dieci lingue, con Slo al posto della voce della 1.3; pagina
-  della privacy, in italiano e inglese, con il tuo solito e il nome. Niente ancora pubblicato.
+  della privacy, in italiano e inglese, con il tuo solito, il nome e le correzioni approvate (backup, iCloud, notifiche, accesso a Salute);
+  nella pagina di supporto la sezione «Notifiche». Niente ancora pubblicato.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

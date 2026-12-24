@@ -159,17 +159,19 @@ in giapponese «come cammini» invece di quanto; in coreano la «spinta» era qu
 
 **Privacy, cambiato:** le due voci nuove, la data, e la frase su Salute: «NEAT li rilegge quando serve, li elabora sul telefono e ne conserva solo quello che trovi in questo elenco».
 
-**Privacy, non più vero o incompleto nella 2.0** (non cambiato; confrontato col codice)
-1. **Da sistemare prima di pubblicare:** sotto l'elenco c'è ancora «Come gli altri dati delle app, possono finire nel backup di iCloud o del computer». Ora contraddice la voce del solito, che nei backup non va.
-   Proposta: «Tranne il tuo solito, questi dati possono finire…» / «Except for your usual day, these may be included…».
-2. «Senza accesso NEAT mostra 0 passi e un avviso»: la 2.0 non scrive mai «0 passi» finché non ha un numero vero.
-3. Percorso per togliere l'accesso: la pagina dice «Impostazioni → Salute → Accesso ai dati e dispositivi», l'app «Impostazioni → Privacy e sicurezza → Salute → NEAT» (provato dal Developer su iOS 27, che
-   nell'app Salute non ha trovato NEAT, sul simulatore).
-4. Notifiche: la sezione di Impostazioni si chiama «Notifiche», non «Promemoria serale», e la pagina non nomina gli avvisi di obiettivo e Jolly.
-5. Copia in iCloud e file di backup: mancano dall'elenco gli avvisi di obiettivo e Jolly accesi o spenti e i Jolly ricevuti in regalo; chi viene dalla 1.3 ha ancora lì livello della voce, frequenza e temi stagionali.
-6. NEAT tiene anche i passi fin dove Slo era arrivata l'ultima volta (`stepteller.slo.walked`): un solo numero col suo giorno, che la pagina non dice.
-7. In inglese la pagina scrive «Jolly», l'app «Joker».
+**Privacy, correzioni approvate da William il 24/12/2026** («Vanno bene»; tabella al punto 5 di `docs/design/T-048-store.md`): applicate tutte e sei, in italiano come approvate e in inglese. Sono backup, elenco dei dati,
+copia in iCloud, notifiche, strada per togliere l'accesso a Salute (una sola, quella dell'app), cosa succede senza accesso. In inglese «Joker» al posto di «Jolly».
 
-**Fuori dalla pagina:** anche `neat/supporto/` parla della sezione «Promemoria serale». I testi e le immagini degli screenshot dello store sono ancora quelli della 1.x.
+**Pagina di supporto, cambiato:** la sezione si chiama «Notifiche». In inglese «Joker», e i nomi delle voci sono quelli dell'app in inglese (prima erano in italiano: «Avvisami la sera», «Streak e Jolly → Come funzionano»).
+
+**Pagina di supporto, non più vero o incompleto nella 2.0** (non cambiato; confrontato col codice)
+1. «Perché vedo 0 passi?»: senza dati la 2.0 non mostra «0 passi» né l'avviso «Nessun dato da Salute»; Slo dice «Non riesco a vedere i tuoi passi.». Vanno riviste domanda e risposta, in italiano e inglese.
+2. Il permesso di Salute ha ancora la strada vecchia, in due risposte: «Impostazioni → Salute → Accesso ai dati e dispositivi → NEAT», e nella prima anche l'app Salute. Nell'app e ora nella privacy è «Impostazioni → Privacy e sicurezza → Salute → NEAT».
+3. In italiano «Impostazioni → Streak e Jolly»: nell'app la sezione è «Serie e Jolly».
+4. «Serie e Jolly […] non vengono salvati altrove»: i Jolly ricevuti in regalo si salvano, sul telefono, in iCloud e nel file di backup. Il regalo di Natale non è nominato.
+5. Si spiega come spegnere l'avviso della sera, non gli avvisi di obiettivo e Jolly.
+6. Cambio di iPhone: nome e modo di rivolgersi non tornano con iCloud né col file di NEAT.
+
+**Fuori dalle pagine:** i testi e le immagini degli screenshot dello store sono ancora quelli della 1.x.
 
 **Non provato:** lo store vero e una lettura di persone madrelingua.

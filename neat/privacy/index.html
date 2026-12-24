@@ -63,18 +63,18 @@
   <h2>Dove restano i dati</h2>
   <p>I dati di Salute restano in Salute: NEAT li rilegge quando serve, li elabora sul telefono e ne conserva solo quello che trovi in questo elenco. Sul telefono, nello spazio dell'app, restano solo:</p>
   <ul>
-    <li>le tue <strong>preferenze</strong>: obiettivo giornaliero (con lo storico degli obiettivi, per valutare correttamente i giorni passati), data di inizio della serie, promemoria e orario, tema, velocità scelta;</li>
+    <li>le tue <strong>preferenze</strong>: obiettivo giornaliero (con lo storico degli obiettivi, per valutare correttamente i giorni passati), data di inizio della serie, promemoria e orario, tema, velocità scelta, notifiche accese o spente e il punto della strada a cui è arrivata Slo;</li>
     <li>la <strong>taratura</strong> della cadenza, cioè pochi valori riassuntivi calcolati dagli allenamenti, non i dati grezzi;</li>
     <li>i dati condivisi con il <strong>widget</strong> tramite un App Group (uno spazio comune tra app e widget sullo stesso telefono): obiettivo, taratura, velocità, serie, Jolly e l'ultimo conteggio dei passi di oggi;</li>
     <li><strong>il tuo solito</strong>: i passi ora per ora degli ultimi 56 giorni, letti da Salute, per dirti se oggi sei avanti o indietro. Restano solo su questo iPhone: non vanno in iCloud né nei backup;</li>
     <li><strong>il nome</strong>, se lo scrivi, e come preferisci che ti parli. Non vanno nella copia in iCloud di NEAT.</li>
   </ul>
-  <p>Come gli altri dati delle app, possono finire nel backup di iCloud o del computer se li hai attivati; quei backup sono gestiti da Apple e da te, non dallo sviluppatore.</p>
-  <p><strong>Copia nel tuo iCloud.</strong> Se sull'iPhone è attivo iCloud, NEAT ne salva una copia nel tuo spazio iCloud (il servizio «chiave-valore» di Apple): obiettivo con lo storico degli obiettivi, data di inizio della serie, velocità, unità di misura, promemoria e orario, tema e taratura della cadenza. Serve a ritrovarli se reinstalli l'app o cambi iPhone con lo stesso account Apple. La copia è gestita da Apple e protetta dal tuo account: lo sviluppatore non può leggerla. <strong>I dati di Salute non vanno mai in iCloud</strong> tramite NEAT (Salute ha la sua sincronizzazione, gestita da Apple).</p>
+  <p>Tranne il tuo solito, questi dati possono finire nel backup di iCloud o del computer se li hai attivati; quei backup sono gestiti da Apple e da te, non dallo sviluppatore.</p>
+  <p><strong>Copia nel tuo iCloud.</strong> Se sull'iPhone è attivo iCloud, NEAT ne salva una copia nel tuo spazio iCloud (il servizio «chiave-valore» di Apple): obiettivo con lo storico degli obiettivi, data di inizio della serie, velocità, unità di misura, promemoria e orario, tema, notifiche accese o spente, Jolly ricevuti in regalo e taratura della cadenza. Se usavi la 1.3, restano lì anche le scelte sulla voce e sui temi stagionali. Serve a ritrovarli se reinstalli l'app o cambi iPhone con lo stesso account Apple. La copia è gestita da Apple e protetta dal tuo account: lo sviluppatore non può leggerla. <strong>I dati di Salute non vanno mai in iCloud</strong> tramite NEAT (Salute ha la sua sincronizzazione, gestita da Apple).</p>
   <p><strong>File di backup.</strong> In Impostazioni → Backup puoi esportare gli stessi dati in un file (<code>NEAT-backup-….json</code>) e salvarlo dove vuoi (File, AirDrop, Mail…). Il file lo crei e lo conservi tu; NEAT non lo invia a nessuno.</p>
 
   <h2>Notifiche</h2>
-  <p>Il promemoria serale è una <strong>notifica locale</strong>: viene calcolata e programmata sul telefono, senza alcun server. Puoi spegnerla in NEAT (Impostazioni → Promemoria serale) oppure in Impostazioni di iOS → Notifiche → NEAT.</p>
+  <p>L'avviso della sera e quelli di obiettivo e Jolly sono <strong>notifiche locali</strong>: vengono calcolate e programmate sul telefono, senza alcun server. Puoi spegnerle in NEAT (Impostazioni → Notifiche) oppure in Impostazioni di iOS → Notifiche → NEAT.</p>
 
   <h2>Cosa NEAT non fa</h2>
   <ul>
@@ -85,7 +85,7 @@
   </ul>
 
   <h2>Come revocare l'accesso a Salute</h2>
-  <p>In qualsiasi momento: <strong>Impostazioni → Salute → Accesso ai dati e dispositivi → NEAT</strong>, e spegni le voci che vuoi. In alternativa, nell'app Salute: <strong>Condivisione → App → NEAT</strong>. Senza accesso NEAT mostra 0 passi e un avviso con il collegamento alle Impostazioni.</p>
+  <p>In qualsiasi momento: <strong>Impostazioni → Privacy e sicurezza → Salute → NEAT</strong>, e spegni le voci che vuoi. Senza accesso NEAT non può contare i passi e ti dice dove riattivarlo.</p>
 
   <h2>Come cancellare i dati</h2>
   <p>Disinstalla NEAT (tieni premuta l'icona → Rimuovi app → Elimina app): le preferenze, la taratura e i dati del widget vengono cancellati con l'app. I tuoi dati in Salute non vengono toccati, perché NEAT non li ha mai modificati. Lo sviluppatore non ha copie da cancellare.</p>
@@ -113,7 +113,7 @@
   <h2>What data it reads and why</h2>
   <p>With your permission, NEAT reads only the following from Apple Health (HealthKit):</p>
   <ul>
-    <li><strong>Steps</strong> – to show today's steps, how many are left to your goal, your history, your streak and your Jolly (streak savers).</li>
+    <li><strong>Steps</strong> – to show today's steps, how many are left to your goal, your history, your streak and your Jokers (streak savers).</li>
     <li><strong>Walking + running distance</strong> and walking and running <strong>workouts</strong> (steps, distance, duration) – to calibrate your cadence, i.e. how many steps per minute you take at a given speed, and work out the minutes you need.</li>
   </ul>
   <p>NEAT <strong>never writes</strong> to Health and reads no other data type (no weight, heart rate, sleep or location).</p>
@@ -121,18 +121,18 @@
   <h2>Where the data stays</h2>
   <p>Health data stays in Health: NEAT reads it again when needed, processes it on the phone and keeps only what is in this list. In the app's own storage on the phone, only these are kept:</p>
   <ul>
-    <li>your <strong>preferences</strong>: daily goal (with the history of past goals, so past days are judged fairly), streak start date, reminder on/off and time, theme, chosen speed;</li>
+    <li>your <strong>preferences</strong>: daily goal (with the history of past goals, so past days are judged fairly), streak start date, reminder on/off and time, theme, chosen speed, notifications on/off and the point on the road Slo has reached;</li>
     <li>the cadence <strong>calibration</strong>: a few summary values computed from workouts, not the raw data;</li>
-    <li>the data shared with the <strong>widget</strong> through an App Group (a shared space between the app and its widget on the same phone): goal, calibration, speed, streak, Jolly and today's latest step count;</li>
+    <li>the data shared with the <strong>widget</strong> through an App Group (a shared space between the app and its widget on the same phone): goal, calibration, speed, streak, Jokers and today's latest step count;</li>
     <li><strong>your usual day</strong>: your hour-by-hour steps from the last 56 days, read from Health, to tell you whether you're ahead or behind today. They stay only on this iPhone: they don't go to iCloud or into backups;</li>
     <li><strong>your name</strong>, if you enter it, and how you'd like to be spoken to. They don't go into NEAT's iCloud copy.</li>
   </ul>
-  <p>Like any app data, these may be included in your iCloud or computer backups if you have turned them on; those backups are managed by Apple and by you, not by the developer.</p>
-  <p><strong>Copy in your iCloud.</strong> If iCloud is turned on on your iPhone, NEAT saves a copy of these in your iCloud space (Apple's «key-value» storage): goal with the history of past goals, streak start date, speed, units, reminder on/off and time, theme and cadence calibration. It lets you get them back if you reinstall the app or move to a new iPhone with the same Apple Account. The copy is managed by Apple and protected by your account: the developer cannot read it. <strong>Health data never goes to iCloud</strong> through NEAT (Health has its own sync, managed by Apple).</p>
+  <p>Except for your usual day, these may be included in your iCloud or computer backups if you have turned them on; those backups are managed by Apple and by you, not by the developer.</p>
+  <p><strong>Copy in your iCloud.</strong> If iCloud is turned on on your iPhone, NEAT saves a copy of these in your iCloud space (Apple's «key-value» storage): goal with the history of past goals, streak start date, speed, units, reminder on/off and time, theme, notifications on/off, Jokers received as gifts and cadence calibration. If you used version 1.3, your choices about the voice and seasonal themes stay there too. It lets you get them back if you reinstall the app or move to a new iPhone with the same Apple Account. The copy is managed by Apple and protected by your account: the developer cannot read it. <strong>Health data never goes to iCloud</strong> through NEAT (Health has its own sync, managed by Apple).</p>
   <p><strong>Backup file.</strong> In Settings → Backup you can export the same data to a file (<code>NEAT-backup-….json</code>) and save it wherever you like (Files, AirDrop, Mail…). You create and keep the file; NEAT never sends it to anyone.</p>
 
   <h2>Notifications</h2>
-  <p>The evening reminder is a <strong>local notification</strong>: it is computed and scheduled on the phone, with no server involved. You can turn it off in NEAT (Settings → Evening reminder) or in iOS Settings → Notifications → NEAT.</p>
+  <p>The evening reminder and the goal and Joker alerts are <strong>local notifications</strong>: they are computed and scheduled on the phone, with no server involved. You can turn them off in NEAT (Settings → Notifications) or in iOS Settings → Notifications → NEAT.</p>
 
   <h2>What NEAT does not do</h2>
   <ul>
@@ -143,7 +143,7 @@
   </ul>
 
   <h2>How to revoke access to Health</h2>
-  <p>At any time: <strong>Settings → Health → Data Access &amp; Devices → NEAT</strong>, and turn off what you want. Or, in the Health app: <strong>Sharing → Apps → NEAT</strong>. Without access, NEAT shows 0 steps and a notice with a link to Settings.</p>
+  <p>At any time: <strong>Settings → Privacy &amp; Security → Health → NEAT</strong>, and turn off what you want. Without access, NEAT can't count your steps and tells you where to turn it back on.</p>
 
   <h2>How to delete your data</h2>
   <p>Uninstall NEAT (press and hold the icon → Remove App → Delete App): preferences, calibration and widget data are deleted with the app. Your data in Health is untouched, because NEAT never changed it. The developer holds no copies to delete.</p>

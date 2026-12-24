@@ -29,6 +29,10 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-076 Ritocchi dopo la 1.264.1 (24/12/2026, William).** «va molto bene, onestamente». Cambia: serie senza bandiera, con un'icona che si capisca; via la fascetta sotto la serie; Jolly più piccoli e più grafici;
+  in basso si dice minuti di che cosa, e non serve se lo dice già Slo; widget «molto semplice e leggibile»: Slo, passi e al massimo quanto siamo avanti o indietro rispetto al solito, senza sfondi; l'apertura con
+  Slo a ogni avvio finché si è in TestFlight, nello store solo la prima volta. Storico e Impostazioni restano come sono: i riquadri non lo entusiasmano, ma gli interessano poco. Il confronto col solito può quindi stare nel
+  widget (cambia D-072). **Scelta del Director, ribaltabile:** la fascetta in basso manca solo quando Slo dice i minuti all'obiettivo. → T-056, T-057
 - **D-075 Prima TestFlight, poi lo store (24/12/2026, William).** «Sì ok tutto. Ma non pubblichiamo, prima nei su TestFlight.» Vale come sì per **una** build di prova della 2.0 completa (città, neve, sciarpa,
   T-051, testi in dieci lingue), quando collaudo e CI sono a posto. Niente `[store]` né `[store-invio]`: l'invio ad Apple e l'unione in `main` aspettano la sua prova sul telefono e un altro sì. → T-046, T-048
 - **D-074 Femminile, maschile o senza genere solo dove serve (24/12/2026, Director, ribaltabile).** In inglese, tedesco, giapponese, coreano e nei due cinesi la scelta non cambia nessun testo: lì la domanda

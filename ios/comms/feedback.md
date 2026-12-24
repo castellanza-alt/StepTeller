@@ -3,6 +3,12 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **24/12/2026**, **build 1.264.1 sul suo iPhone** (2.0 completa, TestFlight), schermata della Home alle 9:56: «sto guardando l'app e va molto bene, onestamente»; «Tutto il resto è molto bello». Da cambiare: apertura con
+  Slo da vedere a ogni avvio «finché in test flight»; serie: «toglierei la bandiera rossa che non si capisce e metterei o la parola streak oppure meglio ancora un'icona»; «ancora all'inizio» «va tolto e non serve a
+  niente»; i Jolly «un qualcosa di più grafico, di più piccolino»; in basso «bisogna scrivere meglio 113 minuti di cosa. Potrebbe essere di camminata. Però se Slow lo dice […] non serve»; Storico e Impostazioni: «Non mi
+  fanno impazzire tutti quei box a livello grafico, ma […] mi interessa oggettivamente molto poco»; widget «molto bello, ma forse lo farei graficamente più semplice, con la mascotte, i passi e al massimo un'indicazione di
+  quanto siamo avanti o indietro rispetto alla nostra normalità, ma non metterei sfondi» → D-076, T-056, T-057
+- **24/12/2026**, immagini nuove per lo store: «Dopo la mia prova» → dopo T-057
 - **24/12/2026**, sette correzioni alla pagina di supporto: «Vanno bene» → T-048
 - **24/12/2026**, sei correzioni alla pagina della privacy e una a quella di supporto: «Vanno bene» → T-048
 - **24/12/2026**, video della città con neve e sciarpa (f64f88b), testi dello store e della privacy per la 2.0: «Sì ok tutto. Ma non pubblichiamo, prima nei su TestFlight.» → D-075, T-046, T-048

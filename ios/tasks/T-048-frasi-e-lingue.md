@@ -18,8 +18,8 @@ sta già nei cataloghi in dieci lingue e si riusa. La voce cattiva non si traduc
    nessuna icona vecchia rimasta. Da ricontrollare in ogni build e nelle immagini dello store.
 6. **Pagina della privacy** (`neat/privacy/index.html`, italiano e inglese), prima di pubblicare la 2.0: oggi dice che i dati di Salute restano solo in Salute. Con la 2.0 sul telefono restano anche i passi
    ora per ora degli ultimi 56 giorni (T-049), il nome e come rivolgersi. Testo al Director, poi a William: è una pagina pubblica.
-7. **Testi dello store e della privacy in italiano:** `docs/design/T-048-store.md`, mandati a William il 24/12.
-8. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
+7. **Testi dello store e della privacy in italiano:** `docs/design/T-048-store.md`, **approvati il 24/12**. Traduzione: passo 6 nel dettaglio.
+8. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo dopo la prova su TestFlight e un altro sì di William (D-075).
 
 ## Passo 3 nel dettaglio (Developer)
 Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
@@ -49,5 +49,15 @@ Ramo `task/T-048-rifinitura` da `origin/task/T-048-lingue` (PR #79, 0778b03), PR
 4. Schermate nelle nove lingue: Home, primo avvio, festa, carta del Jolly, Storico, Impostazioni, widget. Prima le righe che il Traduttore segna vicine al limite. Se un testo non ci sta, si adatta lo spazio;
    se non basta, la riga torna al Traduttore: niente testi tagliati né rimpiccioliti fino a non leggersi.
 5. `home.health.path`: controllare sul simulatore i nomi veri delle voci di iOS in ogni lingua.
+
+## Passo 6 nel dettaglio (Traduttore): store e privacy
+Ramo `task/T-048-store` da `origin/task/T-048-rifinitura` (PR #80, cae4940), PR in bozza sopra la #80. L'italiano di `docs/design/T-048-store.md` è approvato: non si cambia.
+1. **Novità 2.0, frase in cima, descrizione** in nove lingue: riga nuova `novita.2.0` in `NEAT_novita.xlsx`, righe `store.promo` e `store.description` in `NEAT_store_tradotto.xlsx`; poi `python3 scripts/store_metadata.py`.
+   `store/metadata.json` non si scrive a mano. Limiti di Apple: frase in cima 170 caratteri, gli altri 4.000. Nome, sottotitolo e parole chiave non cambiano.
+2. Stesse parole dell'app: Slo, traguardo, obiettivo, serie, Jolly e «il tuo solito» come nei cataloghi. Slo è femmina dove la lingua lo dice; chi legge senza genere. Dove l'originale non funziona in una lingua si riscrive tenendo il senso.
+3. **Pagina della privacy**, `neat/privacy/index.html`, italiano e inglese: le due voci del punto 4, la frase «I dati di Salute restano in Salute…» resa vera, la data (in alto, tutte e due le lingue). È pubblica: va online solo
+   quando il Director unisce in `main`. Se altro nella pagina non è più vero nella 2.0, dirlo nell'Esito, senza cambiarlo.
+4. Rilettura da capo di ogni lingua, senza guardare la prima stesura. Riga nel CHANGELOG se la CI la chiede.
+5. Nei messaggi dei commit **niente** `[store]`, `[store-prova]`, `[store-invio]`, `[testflight]`.
 
 ## Esito

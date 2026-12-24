@@ -45,4 +45,23 @@ mandati a Canva niente nome dell'app né di persone. Di sera e di notte si ricol
 Prima di consegnare: guardare i fotogrammi ingranditi, nessun pezzo tagliato né giunta, fumetto e numeri leggibili con la neve, piedi che non scivolano. Dire quante immagini di Canva sono state usate.
 Niente simulatore: è del Developer. Nessun processo lasciato acceso.
 
+## Seconda consegna (24/12/2026)
+**William ha detto sì** al video e alla notte («Sì ok tutto»). Aspetto, neve e sciarpa restano quelli visti: non si ridisegna niente di ciò che c'è nel video. Adesso serve una build di TestFlight, quindi in due pezzi,
+così il Developer comincia col primo mentre finisci il secondo.
+
+**A. La Home intera, da consegnare per prima**
+1. Tutta la strada nelle tre luci (giorno, sera, notte): i pezzi che mancano nella tabella sopra (ponte di pietra, piazzetta con l'orologio, parco di città, palazzi rosa), dalla casa al traguardo. La sera non
+   l'ha ancora guardata nessuno: guardarla per prima.
+2. File per l'app nello stesso formato, coi nomi, le misure e il peso di quelli di oggi; neve posata già dentro; `mondo.json` aggiornato. Se il peso totale cresce, dire di quanto.
+3. Sciarpa nei file Rive: gruppo suo, due posti nell'ordine di disegno, il capo che si muove in tutti gli stati (fermo, passo, corsa, festa, sonno, primo piano dell'avvio). Solo `rive` in locale: niente login, `push`,
+   `publish` né piani a pagamento.
+4. Specifica per il Developer: che cosa sostituisce che cosa, e che cosa si cancella.
+
+**B. Tutto il resto, subito dopo**
+Primo avvio, fondale dello Storico e delle Impostazioni, festa e carta del Jolly, fondali dei widget nelle tre luci, pose dei widget con la sciarpa. Nessun pezzo di paesaggio giapponese deve restare nell'app: elencare
+i file vecchi da togliere.
+
+**Da consegnare in chat al Director:** un fermo per ognuna delle tre luci su ponte, piazza e parco, e un video breve della strada intera di giorno, in `/Volumes/SSD/Temp/NEAT/t046/`. Il tetto di Canva resta quello di prima: usate 1 immagine
+su 10 e 1 ingrandimento su 8; nessun acquisto. Un commit e un messaggio alla fine di A, un altro alla fine di B.
+
 ## Esito

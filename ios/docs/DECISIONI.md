@@ -29,6 +29,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-075 Prima TestFlight, poi lo store (24/12/2026, William).** «Sì ok tutto. Ma non pubblichiamo, prima nei su TestFlight.» Vale come sì per **una** build di prova della 2.0 completa (città, neve, sciarpa,
+  T-051, testi in dieci lingue), quando collaudo e CI sono a posto. Niente `[store]` né `[store-invio]`: l'invio ad Apple e l'unione in `main` aspettano la sua prova sul telefono e un altro sì. → T-046, T-048
 - **D-074 Femminile, maschile o senza genere solo dove serve (24/12/2026, Director, ribaltabile).** In inglese, tedesco, giapponese, coreano e nei due cinesi la scelta non cambia nessun testo: lì la domanda
   del primo avvio e la voce in Impostazioni non compaiono. Restano in italiano, spagnolo, francese e portoghese. La scelta già fatta si conserva se si cambia lingua. → T-048
 - **D-073 Dalle 20 Slo spinge comunque (23/12/2026, William).** «dopo una certa ora deve iniziare comunque a stimolare l'utente. Per esempio dopo le ore 20 devi dirgli qualcosa del tipo: dai, ti

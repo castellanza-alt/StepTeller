@@ -1,6 +1,6 @@
 # T-048 · Testi dello store e della privacy per la 2.0
 
-Director, 24/12/2026. **Da approvare da William.** Si traducono solo dopo il suo sì. Neve, città e sciarpa ci sono solo se William approva T-046.
+Director, 24/12/2026. **Approvati da William il 24/12/2026** («Sì ok tutto»), città, neve e sciarpa comprese. Si traducono così come sono (T-048, passo 6).
 
 ## 1. Novità 2.0
 NEAT cambia faccia. Si chiama Slo: è una tartaruga, va piano e arriva sempre.
@@ -36,7 +36,7 @@ Ogni passo conta.
 - **Il tuo solito:** i passi ora per ora degli ultimi 56 giorni, letti da Salute, per dirti se oggi sei avanti o indietro. Restano solo su questo iPhone: non vanno in iCloud né nei backup.
 - **Il nome,** se lo scrivi, e come preferisci che ti parli. Non vanno nella copia in iCloud di NEAT.
 
-Da ritoccare anche la frase «I dati di Salute restano in Salute: NEAT li rilegge ogni volta che serve» e la data. In inglese dopo il sì.
+Da ritoccare anche la frase «I dati di Salute restano in Salute: NEAT li rilegge ogni volta che serve» e la data. In inglese col passo 6 di T-048.
 
 ## Non cambiano
 Nome, sottotitolo, parole chiave. Le note per il revisore di Apple vanno riscritte dal Director: descrivono ancora la 1.3 con la voce cattiva, che nella 2.0 non c'è; anche l'età consigliata va rivista.

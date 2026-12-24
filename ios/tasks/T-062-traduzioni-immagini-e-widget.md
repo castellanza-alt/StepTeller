@@ -28,14 +28,15 @@ Una seconda lettura indipendente per lingua, come nelle altre traduzioni; scrivi
 
 ## Esito
 Traduttore, 24/12/2026. Fatto A e B; niente unito.
-- **A** (4134759): `localizzazione/T-062-titoli.json`, chiavi `titoli` (forma di `TITOLI`) ed `etichette`. Misurati con i caratteri interi e la formula di `store.py`: nessun segno manca; corpo minimo 46 (giapponese 6, già approvato), poi 48 (inglese 1); in italiano 57.
+- **A** (4134759): `localizzazione/T-062-titoli.json`, chiavi `titoli` (forma di `TITOLI`) ed `etichette`. Misurati con i caratteri interi e la formula di `store.py`: nessun segno manca; corpo minimo 46 (giapponese 6, già approvato), poi 50 (portoghese 4).
+- **Dopo la risposta del Director:** inglese 1 «You walk, / Slo moves» (prima «Slo moves forward», corpo 48); tedesco, targa 1 «Der Schrittzähler, der dich begleitet»; francese «d'affilée» anche in `NEAT_store_tradotto.xlsx` (`shot4.sub`), sul ramo `task/T-048-store`, che ha il foglio più nuovo.
 - **B1**: riga `w.gallery.desc` in fondo a `NEAT_2.0_testi_nuovi.xlsx`. Il foglio parte da quello di `task/T-063-widget` (senza le 13 righe tolte dal Developer), non da `lang/T-057-testi`: unendo può dare conflitto, si tiene **questo**. `cataloghi.py` provato in una copia di quel ramo: passa e cambia solo questo testo. Lunghezze da 38 a 119 caratteri (italiano 102).
 - **B2** (89005d3, `task/T-048-store`): una riga in italiano e una in inglese nella pagina della privacy.
 - Riletto da un agente indipendente, uno per tutte le lingue: nessun errore grave. Nessuna persona madrelingua; niente visto sulle immagini, nell'app o nella pagina aperta.
 
 **Cambi e dubbi**
-1. Francese, targa 4: «d'affilée» al posto di «de suite», già approvato, perché lo dice il glossario. Il foglio dello store ha ancora la versione vecchia.
-2. Tedesco, targa 1: «mit jemandem gehen» vuol dire anche «stare insieme». Lasciato, riprende «Du gehst»; alternativa «der dich begleitet».
-3. Tedesco, targa 2: «Gehminuten» (parola dello store), in Home «Minuten Fußweg».
+1. Francese, targa 4: «d'affilée» al posto di «de suite», già approvato, perché lo dice il glossario. Approvato dal Director, foglio dello store allineato.
+2. Tedesco, targa 1: «mit jemandem gehen» vuol dire anche «stare insieme». Cambiato in «der dich begleitet».
+3. Tedesco, targa 2: «Gehminuten» (parola dello store), in Home «Minuten Fußweg». Va bene al Director.
 4. Descrizione del widget: in giapponese, coreano e cinese «tempo/minuti rimanenti», perché «minuti» da solo si capirebbe come minuti camminati.
-5. Privacy: la pagina dice che il tuo solito non va nei backup, ma la differenza dal solito è fra i dati del widget, che possono andarci. Da controllare nel codice.
+5. Privacy: la pagina dice che il tuo solito non va nei backup, ma la differenza dal solito è fra i dati del widget, che possono andarci. Controllato dal Director: la pagina è coerente.

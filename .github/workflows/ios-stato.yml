@@ -1,0 +1,22 @@
+# Sola lettura: che cosa vede chi prova su TestFlight (ultime cinque build, gruppi). Non costruisce, non carica, non scrive.
+# A mano: gh workflow run "iOS stato TestFlight" (quando il file è in `main`), oppure con un push sul ramo del compito T-055.
+name: iOS stato TestFlight
+on:
+  push:
+    branches: ['task/T-055-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stato:
+    name: Stato su TestFlight (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet cryptography
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: python3 ios/scripts/asc.py stato

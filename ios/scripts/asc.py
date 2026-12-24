@@ -202,9 +202,38 @@ def distribute():
             f"- Scadenza TestFlight: {attrs.get('expirationDate', '?')}\n- Gruppo «{GROUP}»: {note}")
 
 
+def stato():
+    """Read only: what the testers can see. No names or addresses: the logs of this repository are public."""
+    app = app_record()
+    if not app:
+        raise RuntimeError('App non trovata in App Store Connect per ' + BUNDLE)
+    found = call('GET', '/v1/builds', params={'filter[app]': app['id'], 'sort': '-uploadedDate', 'limit': 5,
+                                              'include': 'buildBetaDetail,preReleaseVersion'})
+    extra = {(i['type'], i['id']): i['attributes'] for i in found.get('included', [])}
+
+    def linked(build, name):
+        data = (build['relationships'].get(name) or {}).get('data')
+        return extra.get((data['type'], data['id']), {}) if data else {}
+    lines = ['## Stato su TestFlight']
+    for build in found['data']:
+        a, beta = build['attributes'], linked(build, 'buildBetaDetail')
+        lines.append(f"- {linked(build, 'preReleaseVersion').get('version', '?')} ({a.get('version')}): {a.get('processingState')}, "
+                     f"interni {beta.get('internalBuildState')}, avviso automatico {beta.get('autoNotifyEnabled')}, "
+                     f"crittografia {a.get('usesNonExemptEncryption')}, scaduta {a.get('expired')}, iOS minimo {a.get('minOsVersion')}, "
+                     f"caricata {a.get('uploadedDate')}")
+    for group in call('GET', '/v1/betaGroups', params={'filter[app]': app['id'], 'limit': 50})['data']:
+        a = group['attributes']
+        states = {}
+        for tester in call('GET', f"/v1/betaGroups/{group['id']}/betaTesters", params={'limit': 200})['data']:
+            state = str(tester['attributes'].get('state'))
+            states[state] = states.get(state, 0) + 1
+        lines.append(f"- Gruppo «{a.get('name')}»: interno {a.get('isInternalGroup')}, tutte le build {a.get('hasAccessToAllBuilds')}, persone {states}")
+    summary('\n'.join(lines))
+
+
 if __name__ == '__main__':
     try:
-        commands = {'bootstrap': bootstrap, 'certs': certs, 'distribute': distribute}
+        commands = {'bootstrap': bootstrap, 'certs': certs, 'distribute': distribute, 'stato': stato}
         if sys.argv[1].startswith('store'):
             import asc_store
             commands.update(asc_store.COMMANDS)

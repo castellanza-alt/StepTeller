@@ -9,7 +9,7 @@ La web app resta in radice al repository (non toccata).
 |---|---|
 | `Sources/StepTellerCore/` | Nucleo (solo Foundation): cadenza e taratura, calcolo, formato e date italiane (test golden), testi del promemoria come dati, logica sorgente passi |
 | `Tests/StepTellerCoreTests/` | Test del nucleo (valori golden della web app v4.0) — `swift test` anche su Linux |
-| `App/` | App SwiftUI: `RootView` (luce, percorso, feste), `StepsStore`, `HealthKitStepsProvider`, `OldVoice` (toglie le notifiche della 1.3) |
+| `App/` | App SwiftUI: `RootView` (luce, percorso, feste), `StepsStore`, `HealthKitStepsProvider`, `OldVoice` (toglie le notifiche e l'icona della 1.3) |
 | `App/Slo/` | Le schermate della 2.0: Home (`HomeView`, `RoadWorld`), Storico, Impostazioni, feste, avvio, pezzi comuni (`SloComponents`), Slo in Rive (`SloFigure`, `slo.riv`) |
 | `App/Intro/` | Primo avvio con `primo-avvio.riv` |
 | `Shared/SloDesign.swift`, `Shared/Mondo/` | **Token** delle tre luci (unico posto per i colori) e le immagini del mondo, disposte da `mondo.json` |
@@ -130,10 +130,6 @@ passi resta vuoto. Nel Simulatore iOS ricorda la vecchia schermata di lancio fin
 
 `App/AppIcon.icon` (Icon Composer): Slo sul prato, varianti chiara, scura e colorata del Designer (T-039). `scripts/check_icon.py`
 la verifica in CI.
-
-`App/AppIconNatale.icon` è la stessa icona sotto il nome di quella di Natale della 1.x (T-064): iOS ricorda quel nome sui telefoni che
-l'avevano accesa e nelle notifiche mostrerebbe ancora il disegno vecchio. Se cambia `AppIcon.icon` va ricopiata uguale (lo controlla
-`check_icon.py`). L'app non chiama mai `setAlternateIconName`: iOS mostra un avviso e può ripescare il disegno vecchio anche nella Home.
 
 ## CI
 

@@ -1,10 +1,10 @@
 import Foundation
+import UIKit
 import UserNotifications
 import StepTellerCore
 
-/// What 1.3 left on the phone and 2.0 no longer has (T-039): its voice in the notifications already written. Its Christmas
-/// icon needs no code: `AppIconNatale` is still in the package, drawn as `AppIcon` (T-064). Going back to `AppIcon` would
-/// change nothing on screen and iOS would show its notice.
+/// What 1.3 left on the phone and 2.0 no longer has (T-039): its voice in the notifications already written, and the
+/// Christmas icon.
 enum OldVoice {
     /// At every launch, return and wake-up until nothing of 1.3 can be left (`OldVoicePlan`): the roasts go, waiting or
     /// delivered; the reminders and the events waiting for the morning keep their moment and get Slo's words (the numbers
@@ -56,5 +56,11 @@ enum OldVoice {
         if event.hasPrefix(StreakEvent.Kind.jollyEarned.rawValue) { return make(.jollyEarned) }
         if event.hasPrefix(StreakEvent.Kind.jollyUsed.rawValue) { return make(.jollyUsed) }
         return L10n.text(SloVoice.goalNotice)
+    }
+
+    /// Back to the app's own icon if the Christmas one is still on (iOS shows its notice, once).
+    @MainActor static func retireIcon() {
+        guard UIApplication.shared.alternateIconName != nil else { return }
+        UIApplication.shared.setAlternateIconName(nil) { _ in }
     }
 }

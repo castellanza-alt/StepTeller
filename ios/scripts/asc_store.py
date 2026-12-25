@@ -3,7 +3,8 @@
 store-prova  Reads the current listing and prints, per area and per language, what would change. Writes nothing.
 store        Applies the same changes, then reads everything back and checks that nothing is left to change.
              Idempotent: a second run finds the listing aligned and only reads.
-store-invio  Attaches the build of the current version (latest VALID, or BUILD_NUMBER) and submits it for review.
+store-invio  Attaches the build written in the heading of CHANGELOG.md (or BUILD_NUMBER) and submits it for review:
+             never simply the latest one uploaded, which can be a discarded one (1.268.1, T-066).
              Refuses while the previous version is not published (CHANGELOG.md or App Store Connect, D-046), if the
              listing still differs from the repository, if the «What's New» texts of the version are
              missing (except for the very first version) or if CHANGELOG.md still says «in lavorazione».
@@ -22,6 +23,7 @@ Not available in the API (done by hand on the website): App Privacy labels, EU t
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -727,6 +729,14 @@ def store_applica():
         raise RuntimeError(f'Dopo l\'applicazione restano {len(check.changes)} differenze (vedi rilettura)')
 
 
+def heading_build(heading: str) -> str:
+    """«## 2.0 — su TestFlight, build 1.267.1» → «1.267.1»."""
+    match = re.search(r', build (\d+(?:\.\d+)*)$', heading.strip())
+    if not match:
+        raise Stop(f'CHANGELOG.md, «{heading}»: manca il numero della build da inviare')
+    return match.group(1)
+
+
 def store_invio():
     top = registro.top_section()   # also validates CHANGELOG.md against project.yml
     if top['state'] not in ('testflight', 'inviata'):
@@ -754,7 +764,7 @@ def store_invio():
         raise Stop(f'Versione {VERSION} non trovata')
     version = versions[0]
     lines = ['## Invio in revisione']
-    wanted = os.environ.get('BUILD_NUMBER', '').strip()
+    wanted = os.environ.get('BUILD_NUMBER', '').strip() or heading_build(top['heading'])
     params = {'filter[app]': app['id'], 'filter[preReleaseVersion.version]': VERSION,
               'filter[processingState]': 'VALID', 'filter[expired]': 'false', 'sort': '-uploadedDate', 'limit': 1}
     if wanted:

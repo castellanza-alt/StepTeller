@@ -67,3 +67,7 @@ build lo chiedo io a William.
 ### Per il Director
 - **William:** riavviare l'iPhone e guardare la prossima notifica. Si può fare già con la 1.267.1, senza build nuova.
 - `store/note_revisore.txt` parla ancora del tema di Natale e di `setAlternateIconName`: da riscrivere prima di inviare la 2.0.
+
+### Director, 25/12/2026: tolta dalla 2.0
+Il collaudo T-066 ha trovato che, aggiornando dalla 1.2.1 con l'icona di Natale accesa, con questa correzione la suola di Natale resta sulla **Home** fino al riavvio (3 su 3, iPhone 17 Pro Max, iOS 27); con 3a1bd62 la Home cambia subito. La Home si vede di più:
+si invia la 1.267.1, cioè 3a1bd62, provata da William, e l'icona vecchia nelle notifiche fino al riavvio resta un difetto noto (D-082). Causa probabile, non dimostrata: se il nome dell'icona alternativa non cambia, la Home tiene il disegno vecchio.

@@ -115,8 +115,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Widget piccolo (T-063): il numero dei passi sta a 14 punti dal bordo in alto, prima 3, senza rimpicciolirsi; la riga scende con lui e Slo è un
   decimo più piccola per farle posto. Medio, schermata di blocco e StandBy invariati. Descrizione nuova nella galleria, in dieci lingue: i passi
   di oggi e il confronto col solito. In giapponese, coreano e cinese accanto al numero c'è «passi», non «numero di passi».
-- Icona nelle notifiche (T-064): chi aggiorna dalla 1.x con l'icona di Natale accesa vede Slo anche nelle notifiche, dopo la prima apertura
-  e senza avvisi. Negli altri casi iOS può mostrare lì la vecchia icona fino al riavvio del telefono.
+- Difetto noto (T-064, D-082): dopo l'aggiornamento dalla 1.x iOS può mostrare l'icona vecchia nelle notifiche fino al riavvio del telefono. La
+  correzione provata nella build 1.268.1 è stata tolta: lasciava la vecchia icona di Natale sulla Home (T-066).
 - Testi dello store e della privacy per la 2.0 (T-048): Novità, frase in cima e descrizione in dieci lingue, con Slo al posto della voce della 1.3; pagina
   della privacy, in italiano e inglese, con il tuo solito, il nome e le correzioni approvate (backup, iCloud, notifiche, accesso a Salute);
   pagina di supporto con Slo, notifiche, Jolly di Natale e cambio di iPhone della 2.0.

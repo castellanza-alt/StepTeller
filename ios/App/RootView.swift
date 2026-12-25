@@ -253,6 +253,7 @@ struct RootView: View {
             await cut?.run(still: still)
             leavingIntro = false
             callParty()
+            OldVoice.retireIcon()
         }
     }
 }

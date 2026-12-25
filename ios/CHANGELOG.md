@@ -114,6 +114,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Widget piccolo (T-063): il numero dei passi sta a 14 punti dal bordo in alto, prima 3, senza rimpicciolirsi; la riga scende con lui e Slo è un
   decimo più piccola per farle posto. Medio, schermata di blocco e StandBy invariati. Descrizione nuova nella galleria, in dieci lingue: i passi
   di oggi e il confronto col solito. In giapponese, coreano e cinese accanto al numero c'è «passi», non «numero di passi».
+- Icona nelle notifiche (T-064): chi aggiorna dalla 1.x con l'icona di Natale accesa vede Slo anche nelle notifiche, dopo la prima apertura
+  e senza avvisi. Negli altri casi iOS può mostrare lì la vecchia icona fino al riavvio del telefono.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

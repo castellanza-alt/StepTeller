@@ -160,6 +160,10 @@ struct SettingsSheet: View {
                         .buttonStyle(.plain)
                     }
                     .glassCard()
+                    #if PROVA_RIVE
+                    Button { dismiss(); ProvaRive.shared.aperta = true } label: { row("Prova animazione di Slo", symbol: "play.fill") }
+                        .buttonStyle(.plain).glassCard()
+                    #endif
                     note(L10n.format("set.version", appVersion))
                 }
             }

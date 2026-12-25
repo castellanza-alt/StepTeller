@@ -12,6 +12,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Con la pagina di prova Rive (T-038, project-prova.yml, versione 1.3.99): mai per lo store'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -82,7 +87,7 @@ jobs:
           printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8"
       - name: Genera progetto
         working-directory: ios
-        run: xcodegen generate
+        run: xcodegen generate ${{ inputs.prova && '--spec project-prova.yml' || '' }}
       - name: Archivia (firma automatica via API App Store Connect)
         working-directory: ios
         env:
@@ -93,6 +98,7 @@ jobs:
           xcodebuild -project StepTeller.xcodeproj -scheme StepTeller -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/StepTeller.xcarchive \
             -derivedDataPath build/DerivedData \
+            ${{ inputs.prova && '-packageAuthorizationProvider netrc' || '' }} \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \

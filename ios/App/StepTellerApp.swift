@@ -11,7 +11,10 @@ struct StepTellerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            #if DEBUG
+            #if PROVA_RIVE
+            // T-038: the Rive test page, only in the builds made from project-prova.yml; it replaces the whole app
+            if ProvaRive.shared.aperta { ProvaRiveView { ProvaRive.shared.aperta = false } } else { root }
+            #elseif DEBUG
             if UserDefaults.standard.object(forKey: "stepteller.debugWidget") != nil {
                 WidgetPreviewScreen()          // Debug only: widget preview for the screenshots
             } else {

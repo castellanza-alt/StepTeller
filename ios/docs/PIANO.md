@@ -62,7 +62,16 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
   adesso su `45063ef`); serie dal Backup senza copia iCloud; Salute con soli 30 giorni (iOS 27); widget sulla Home vera.
 - **Build:** i Mac `macos-15` di GitHub non si liberavano (22/12), `macos-15-intel` sì. Avviso nella build del 24/12: GitHub toglie i Mac Intel nel 2027, da quel momento serve un altro Mac. La scelta del Mac e i tre tentativi di
   esportazione sono solo in `uscita/2.0-prova`: portarli in T-039 prima del merge.
-- **Poi:** altre nove lingue, stadi di crescita (servono i disegni), licenza Rive da chiarire prima dello store.
+- **Poi:** stadi di crescita (servono i disegni), dopo la 2.0.
+- **Cosa manca per lo store (verificato il 25/12/2026, elenco dato a William):**
+  1. **Rive, decide William (D-035).** Pagina dei prezzi di Rive: gratis = file con la schermata Rive, Cadet (17 $ al mese o 108 $ l'anno) = senza. I nostri `slo.riv` e `slo-entrata.riv` sono costruiti in locale, senza schermata; che si possano
+     pubblicare così col piano gratuito non è scritto. Strade: un mese di Cadet e file rifatti con `--publish`, oppure chiedere a Rive. L'acquisto lo fa lui.
+  2. **Nostro:** `store/note_revisore.txt` da riscrivere (parla della 1.3: voce, parolacce, Natale); in `asc_store.py` `age_profile` dà 13+ a ogni versione dalla 1.3, la 2.0 non ha parolacce e torna a 4+ (D-007); le sessanta immagini in
+     `store/screenshots/` con `store_screenshots.py`; #82 e #93 insieme (in conflitto solo il CHANGELOG).
+  3. **Build finale** con T-064 e i file Rive definitivi, collaudo breve, prova di William.
+  4. **Unione in `main`** (pubblica privacy e supporto nuovi), poi `[store-prova]`, `[store]`, `[store-invio]`: ognuno col suo sì. Dopo l'approvazione l'app può uscire da sola, come la 1.1.
+  - Già a posto: testi e Novità 2.0 in dieci lingue, CI verde su #82 e #93, condizioni AI di Canva rilette (30/11/2026: l'immagine è di chi la genera, ogni uso lecito).
+  - Mai provati: VoiceOver ascoltato, iPhone vecchi veri, rilettura di un madrelingua. Icona nelle notifiche: William ha riavviato il 25/12, aspetta la prossima notifica.
 
 ## 5b. Compiti
 | Compito | Chi | Ramo | Stato |

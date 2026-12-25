@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **25/12/2026**, elenco di cosa manca per lo store e scelta su Rive: «Non facciamo cadet e non chiediamo. Pubblica» → D-081, T-065, T-066
 - **25/12/2026**, **build 1.267.1 sul suo iPhone** (presunta: risponde alle tre domande su quella build): faccione all'avvio fluido «1. Si»; widget piccolo leggibile «2. Si»; descrizione nella galleria leggibile per intero «3. Si». Sul blu iniziale troppo lungo
   non ha detto niente. Da correggere, con una schermata del Centro Notifiche: «Però l'icona della notifica è ancora vecchia» (suola col cappello di Natale, notifica delle 20:30 del 24/12) → T-064
 - **24/12/2026**, foglio delle sessanta immagini dello store e proposta di una build coi widget corretti: «1. Si» (alla build); sulle immagini nelle altre lingue niente da dire → D-080, T-063

@@ -57,7 +57,8 @@ AGE_NONE = ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulate
             'violenceCartoonOrFantasy', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic']
 AGE_YES: list[str] = []
 AGE_NO = ['healthOrWellnessTopics', 'advertising', 'ageAssurance', 'gambling', 'lootBox', 'messagingAndChat',
-          'parentalControls', 'socialMedia', 'unrestrictedWebAccess', 'userGeneratedContent']
+          'parentalControls', 'socialMedia', 'unrestrictedWebAccess', 'userGeneratedContent',
+          'datingAndRelationships', 'sharedLocation']      # questions added by Apple, seen on 25 December 2026
 # follow-ups of a «yes» (socialMediaAgeRestricted) or set by Apple / per country: left as they are
 # ratings approved by Will: after saving the questionnaire, [store] stops if Apple computes anything else
 AGE_ALLOWED = {'FOUR_PLUS'}

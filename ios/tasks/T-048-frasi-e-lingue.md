@@ -142,3 +142,36 @@ non c'è; un commento e una riga del registro).
 - Il titolo dei fumetti in coreano è meno nero che nelle altre lingue: iOS non ha un coreano più pesante.
 - Il widget si è visto nell'anteprima dell'app, non sulla Home vera: lì i titoli asiatici usano il carattere di iOS, non i nostri.
 - Non provato: il testo ingrandito nelle nove lingue, un iPhone vero, una lettura di persone madrelingua.
+
+**Passo 6, Traduttore, 24/12/2026**
+Fatto: Novità 2.0, frase in cima e descrizione in nove lingue, nei due fogli e in `store/metadata.json` (generato dallo script); pagina della privacy in italiano e inglese. PR in bozza sopra la 80; niente unito, niente
+pubblicato, nessuna build. L'italiano dello store è quello approvato, copiato dal documento. Nome, sottotitolo, parole chiave e Novità delle versioni vecchie non cambiano.
+
+**Lunghezze:** frase in cima al massimo 130 caratteri su 170 (francese); descrizione 1.115 e Novità 635 su 4.000.
+
+**Rilettura:** ogni lingua riletta da capo da un lettore che non aveva visto la prima stesura (tre agenti, non persone di madrelingua). Corretti gli errori veri: in francese «ti dice cosa ti resta da fare» invece di quanto manca;
+in giapponese «come cammini» invece di quanto; in coreano la «spinta» era quella di chi strofina la schiena; in cinese «bastano pochi minuti» prometteva troppo; il Jolly «se ne salti uno» sembrava saltare il Jolly.
+
+**Lontane dall'italiano, e perché**
+- «NEAT cambia faccia. Si chiama Slo»: il FR dice «Voici Slo» e il JA «le è nata una faccia nuova», perché alla lettera il soggetto non si capiva.
+- «Cambia luce»: ES, FR, DE e PT dicono «una luce diversa di giorno, di sera e di notte»; alla lettera sembrava che cambiasse durante il giorno.
+- In giapponese Slo è «una tartaruga femmina» (女の子): lì il genere non si vede dal pronome.
+
+**Privacy, cambiato:** le due voci nuove, la data, e la frase su Salute: «NEAT li rilegge quando serve, li elabora sul telefono e ne conserva solo quello che trovi in questo elenco».
+
+**Privacy, correzioni approvate da William il 24/12/2026** («Vanno bene»; tabella al punto 5 di `docs/design/T-048-store.md`): applicate tutte e sei, in italiano come approvate e in inglese. Sono backup, elenco dei dati,
+copia in iCloud, notifiche, strada per togliere l'accesso a Salute (una sola, quella dell'app), cosa succede senza accesso. In inglese «Joker» al posto di «Jolly».
+
+**Pagina di supporto, cambiato:** la sezione si chiama «Notifiche». In inglese «Joker», e i nomi delle voci sono quelli dell'app in inglese (prima erano in italiano: «Avvisami la sera», «Streak e Jolly → Come funzionano»).
+
+**Pagina di supporto, correzioni approvate da William il 24/12/2026** («Vanno bene»; tabella al punto 6 di `docs/design/T-048-store.md`): applicate tutte, in italiano parola per parola e in inglese con i nomi
+dell'app e di iOS e la frase di Slo del catalogo («I can't see your steps.»). Tolta anche la strada dall'app Salute, come nella privacy.
+- In inglese, sul cambio di iPhone: «Your name and, in the languages where it changes the words, how Slo talks to you». L'app in inglese non chiede come rivolgersi (D-074): alla lettera sarebbe stato falso.
+
+**Pagina di supporto, impreciso nella 2.0** (non cambiato)
+1. «Dati in Salute: […] guarda se oggi ci sono passi»: Slo dice di non vedere i passi solo se da una settimana non ne arriva nessuno, quindi conta la settimana, non solo oggi.
+2. «Le stesse regole sono nell'app»: il Jolly di Natale, ora nell'elenco della pagina, non è tra le regole di «Come funzionano».
+
+**Fuori dalle pagine:** i testi e le immagini degli screenshot dello store sono ancora quelli della 1.x.
+
+**Non provato:** lo store vero e una lettura di persone madrelingua.

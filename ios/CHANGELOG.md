@@ -116,6 +116,9 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   di oggi e il confronto col solito. In giapponese, coreano e cinese accanto al numero c'è «passi», non «numero di passi».
 - Icona nelle notifiche (T-064): chi aggiorna dalla 1.x con l'icona di Natale accesa vede Slo anche nelle notifiche, dopo la prima apertura
   e senza avvisi. Negli altri casi iOS può mostrare lì la vecchia icona fino al riavvio del telefono.
+- Testi dello store e della privacy per la 2.0 (T-048): Novità, frase in cima e descrizione in dieci lingue, con Slo al posto della voce della 1.3; pagina
+  della privacy, in italiano e inglese, con il tuo solito, il nome e le correzioni approvate (backup, iCloud, notifiche, accesso a Salute);
+  pagina di supporto con Slo, notifiche, Jolly di Natale e cambio di iPhone della 2.0.
 
 ## 1.3 — su TestFlight, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),

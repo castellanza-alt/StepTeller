@@ -143,3 +143,15 @@ Regole nate qui:
 - **FR**: nei testi della 2.0 lo spazio prima di `! ? : ;` è fisso (U+00A0), così il segno non va a capo da solo.
 - **Un solo giorno**: «1 day in a row» e «1 Tag in Folge» non si dicono; EN «1-day streak», DE «1 Tag Serie».
 - **Chi legge**: in EN, DE, JA, KO e ZH le tre forme (f, m, n) sono uguali. Cambiano solo in ES, FR e PT-BR.
+
+Testi dello store della 2.0 (24/12/2026, `store.promo`, `store.description`, `novita.2.0`):
+
+| Italiano | EN | ES | FR | DE | PT-BR | JA | KO | ZH-Hans | ZH-Hant |
+|---|---|---|---|---|---|---|---|---|---|
+| tartaruga (Slo) | tortoise | tortuga | tortue | Schildkröte | tartaruga | カメ | 거북이 | 小乌龟 | 小烏龜 |
+| una città a fumetti | a comic-book city | una ciudad de cómic | une ville de bande dessinée | eine Comic-Stadt | uma cidade de quadrinhos | マンガのような街 | 만화 속 도시 | 漫画般的城市 | 漫畫般的城市 |
+| dà una spinta | gives you a nudge | te da un empujoncito | te donne un petit coup de pouce | gibt dir einen kleinen Schubs | dá um empurrãozinho | そっと背中を押す | 살짝 힘을 실어줘요 | 推你一把 | 推你一把 |
+
+- **EN**: «tortoise», non «turtle», che per gli inglesi è quella di mare. **ZH**: sempre «小», perché «乌龟» da solo è anche un insulto.
+- **«Se ne salti uno»**: si scrive «un giorno», se no sembra di saltare un Jolly.
+- **ES**: nello store ora «objetivo», come nell'app; «meta» resta solo per il traguardo e nel sottotitolo, che non cambia.

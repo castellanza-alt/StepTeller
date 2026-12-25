@@ -20,6 +20,7 @@ Oggi «indietro» vuol dire meno passi di una giornata regolare dalle 7 alle 21,
 ## Che cosa cambia in Slo
 - La regola fissa 7–21 sparisce. Se il solito non si conosce valgono le frasi 3 e 4 di `T-048-testi.md`.
 - Precedenze di prima: nessun dato, obiettivo, notte, quarto appena preso, serie in pericolo, quasi a un quarto, ultimo tratto vengono prima. Poi avanti, in linea, indietro.
+- **In linea** si alterna con le frasi 3 e 4, che restano le più frequenti. **Indietro** alterna la 26 e la 5; mai con la serie in pericolo.
 - **In linea** si alterna con le frasi 3 e 4, che restano le più frequenti. **Indietro** alterna la 26 e la 5; mai con la serie in pericolo, cioè dalle 20 (chiarito in T-051). La 26 solo se non supera i passi che mancano all'obiettivo.
 - Dalle 18 alle 20, se è avanti o indietro, le frasi 24 e 26 si alternano con la 11 e la 12.
 - Frasi 24–26 approvate da William il 23/12.
@@ -44,3 +45,34 @@ PR in bozza sopra quella di T-047, riga nel CHANGELOG. Test: i quattro tipi di p
 all'avvio (sera, pranzo, ufficio, nessuno) per vederlo sul simulatore. Schermate dei tre casi in `/Volumes/SSD/Temp/NEAT/t049/`. Nessuna unione, nessuna build.
 
 ## Esito
+Developer, 23/12/2026. Fatto com'è scritto sopra. PR in bozza sopra la 76; niente unito, nessuna build.
+
+**Dove:** regola in `Usual.swift` (core), lettura in `HealthKitHistory.hourlySteps`, stessa query dei giorni con intervallo di un'ora; ultimo calcolo in `UsualFile.swift`: un file nell'app, escluso dal backup
+del telefono e protetto a telefono bloccato, fuori da iCloud e Backup. Si rifà una volta al giorno, alla prima apertura; se Salute non risponde resta quello di prima. Frasi in `SloTexts` e `SloVoice`;
+quelle d'inverno (21 e 22) in `SeasonTexts.swift`, che fa parte del pacchetto della stagione.
+
+**Scelte mie:**
+- Dopo mezzanotte e fino alle 6:30, a obiettivo mancato, solo la 2: è già un giorno nuovo. A obiettivo raggiunto valgono la 15 e la 16.
+- Prima di mezzanotte, a obiettivo raggiunto, la notte dice solo la 14 (la 13 non avrebbe senso).
+- Dalle 20 alle 21 con molto da fare e un Jolly pronto c'è solo la 28; la 18 arriva dalle 21. Senza Jolly e con più di 45 minuti, solo la 28.
+- Un «Quanto manca…» già programmato coi testi vecchi prende quelli nuovi.
+
+**Prove**
+- 194 test: quattro tipi di persona, pochi giorni, fine settimana, cambio dell'ora, mezzanotte, arrotondamento, limite dei 45 minuti, singolari, avviso.
+- Quattro tipi di persona (400 giorni, alle 16): indietro 0% sera, 18% pranzo, 14% ufficio, 17% irregolare. Con la regola vecchia chi cammina la sera era indietro il 100% dei giorni. I miei dati finti
+  non sono quelli del Director, quindi le percentuali non si confrontano con quelle in cima.
+- Salute vera nel simulatore, con campioni scritti da un'app di prova poi tolta: 56 giorni, 16 di fine settimana, passi nell'ora giusta, 130 ms; i totali dello Storico non cambiano. File riletto uguale e fuori
+  dal backup.
+- `-stepteller.debugSolito sera|pranzo|ufficio|irregolare|nessuno`, insieme a `debugSteps`. Schermate in `/Volumes/SSD/Temp/NEAT/t049/`: `avanti`, `in-linea`, `indietro`, più `nessuno` e le ore della sera.
+
+**Revisione indipendente:** un difetto serio, corretto: il widget, quando riscrive l'avviso della sera coi passi freschi, confrontava solo il corpo, ma ora il numero dei passi sta nel titolo e l'avviso
+poteva dire un numero vecchio. Rafforzato un test sul fine settimana. La correzione del widget è compilata e coperta dal test dei testi, non provata dal vivo.
+
+**Da sapere**
+- **Pagina della privacy** (`neat/privacy/index.html`, non toccata: è fuori da `ios/`): dice che i dati di Salute restano in Salute e che sul telefono restano «solo» preferenze, taratura e dati del widget.
+  Con la 2.0 non è più vero: restano anche i passi ora per ora degli ultimi 56 giorni. Va aggiornata, in italiano e in inglese, prima di pubblicare la 2.0.
+- All'apertura, finché Salute non risponde, Slo parla coi passi dell'ultima volta: per un attimo può dire «meno del solito» con un numero vecchio. Succedeva anche con le altre frasi.
+- Dalle 18 alle 20, se un aggiornamento di Salute porta di colpo da indietro ad avanti, il testo cambia ma VoiceOver non lo annuncia. Caso raro, lasciato così.
+- Non provato su un iPhone vero, né la protezione del file a telefono bloccato (il simulatore non la mostra).
+- Su iOS recente chi dà il permesso può condividere solo gli ultimi 30 giorni: il solito funziona lo stesso, ma il fine settimana ha meno di 10 giorni e all'inizio usa tutti i giorni insieme.
+- La 22 («Ti piace la sciarpa?») ha senso solo con la sciarpa di T-046: se T-046 non entra, va tolta da `SeasonTexts.swift`.

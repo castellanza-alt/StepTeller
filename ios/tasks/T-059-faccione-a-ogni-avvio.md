@@ -32,4 +32,80 @@ Sullo stesso ramo, sopra c9679bf. Deve restare un cambio piccolo: dopo viene sol
 Stesse di T-057: test, Debug e Release, revisione indipendente, riga nel CHANGELOG, PR in bozza sopra la #88. Un simulatore alla volta: **il simulatore ora è tuo**, spegnilo appena hai finito, poi lo usa il Designer. Niente unito, nessuna build.
 
 ## Esito
-(Developer)
+### A e B
+**24/12/2026, Developer.** Fatto. La regola di TestFlight descritta qui sotto è stata tolta nella parte C. Ramo `task/T-059-faccione`, PR in bozza sopra la #88. Niente unito, nessuna build.
+
+**A. Il faccione**
+- Dal blu si passa direttamente alla faccia. Slo ride, strizza gli occhi, indietreggia e si ferma dove sta la Slo della Home: 1,8 s da quando
+  il blu comincia a sciogliersi, più una dissolvenza di 0,12 s. È lo stesso film dell'ingresso (`slo-entrata.riv`, non modificato): parte da
+  1,45 s e nel ritorno va una volta e mezza più veloce. Di sera ha la luce della sera, di notte quella della notte.
+- Serie, Jolly e passi entrano mentre indietreggia; il fumetto quando è quasi al suo posto. **Se ci sono passi nuovi**, il conto parte dopo
+  che è arrivata, con la pausa di 0,35 s che c'era già. **Alla prima apertura del giorno** il numero compare solo allora, perché non si mostra mai «0 passi».
+- Un tocco lo chiude subito. Festa, regalo e carta del Jolly vengono dopo, una volta sola.
+- Non c'è da widget o notifica, al ritorno dallo sfondo, con Riduci movimento, con VoiceOver o se Rive non è pronta. In quest'ultimo caso
+  il blu dura al massimo 0,35 s in più.
+- Prima volta e regola di TestFlight invariate: la faccia corta si vede con `-stepteller.debugTestFlight 0`. Su TestFlight oggi non
+  comparirebbe: **decide William col video**.
+
+**Avvio e memoria** (simulatore iPhone, dall'inizio del processo; 3 avvii per caso)
+
+| | Senza faccione | Con il faccione |
+|---|---|---|
+| Debug: il blu comincia a sciogliersi | 1,90–1,91 s | 1,94–2,01 s |
+| Debug: Home pronta | 2,36 s | 3,75–3,80 s |
+| Release: il blu comincia a sciogliersi | 2,01–2,06 s | 2,19–2,23 s |
+| Release: Home pronta | 2,46–2,51 s | 3,98–4,02 s |
+| Memoria dopo 10 s, Debug | 88–90 MB | 88–89 MB |
+| Memoria dopo 10 s, Release | 94–96 MB | 94–95 MB |
+
+In Release sono due avvii col faccione: al primo dopo l'installazione Rive non era pronta in tempo e la Home è comparsa senza.
+Le misure sono precedenti agli ultimi ritocchi (motore della Home caricato prima, attesa massima scesa da 0,5 a 0,35 s) e non sono state rifatte.
+Su un iPhone vero non è stato provato niente.
+
+**Fluidità.** All'inizio c'erano due scatti di circa un decimo mentre indietreggiava: due Slo animate insieme. Ora quella della Home si prepara
+sotto e sta ferma finché non si vede; nelle registrazioni resta al massimo qualche fotogramma isolato.
+
+**B. Due minori**
+1. «Siamo a metà!» solo dal 50% al 55% dell'obiettivo; un quarto e tre quarti avevano lo stesso difetto e ora hanno lo stesso limite. Test ai bordi.
+2. Descrizione dei widget nella galleria: non toccata.
+
+**Prove.** 223 test, Debug e Release. Registrati nel simulatore: giorno, sera, notte, SE, Pro Max, testo molto grande, passi cresciuti, obiettivo
+raggiunto, giorno nuovo, tocco, widget, ritorno dallo sfondo, Riduci movimento, apertura intera di TestFlight. **Non provati a mano:** VoiceOver
+e apertura da notifica (stessa strada del widget, letta nel codice), app già svegliata da Salute in background.
+
+**Revisione indipendente** (Opus): nessun difetto grave. Corretti: il film restava in memoria aprendo da una notifica, il faccione poteva mancare
+se iOS aveva già svegliato l'app, il tocco agiva solo alzando il dito, tempi del film senza test, commenti superati. Restano come scelte
+la soglia di 0,35 s e il numero che alla prima apertura del giorno arriva dopo.
+
+**Consegna:** `/Volumes/SSD/Temp/NEAT/t059/faccione.mp4` (giorno e sera, 60 fps) e `faccione-fotogrammi.jpg`. Il video è di poco precedente agli
+ultimi ritocchi, che non cambiano quello che si vede in quei due avvii.
+
+### C
+**24/12/2026, Developer.** Fatto, sulla stessa PR #90. Niente unito, nessuna build.
+
+1. **TestFlight come lo store.** La regola è tolta del tutto, con un taglio pulito: `isTestFlight`, `comesAgain`, `seeingAgain`, `holdsCards` e i loro test.
+   L'avvio non è stato riscritto. Restano le correzioni di T-057 che servono a tutti (notifica con l'app chiusa, attesa in background).
+   **Argomento di prova:** `-stepteller.debugLaunch 1` insieme a `-stepteller.debugSteps`, al posto di `debugTestFlight`. È scritto nel README.
+2. **Primo avvio dopo installazione o aggiornamento:** attesa fino a 1 s, negli altri 0,35 s. L'app riconosce il primo avvio da una nota sul telefono con
+   numero di build e cartella in cui iOS l'ha installata; la nota non va in iCloud né nel Backup.
+   Corretto anche un difetto: la faccia pronta proprio allo scadere del tempo veniva scartata.
+
+**Tempi** (simulatore iPhone; attesa in più sul blu, dal primo fotogramma della Home; faccia comparsa sempre)
+
+| | Avvii | Attesa al primo avvio | Attesa al secondo |
+|---|---|---|---|
+| Release, installazione da zero | 6 + 6 | 0,58–0,84 s | 0,10–0,21 s |
+| Release, installata sopra | 6 + 6 | 0,09–0,15 s | 0,11–0,21 s |
+| Debug, installazione da zero | 3 + 3 | 0,59–0,87 s | 0,09–0,12 s |
+| Debug, installata sopra | 2 + 2 | 0,12 s | 0,11–0,12 s |
+
+La Home è pronta 1,8 s dopo la fine dell'attesa. Il tempo se ne va nel primo disegno del motore dopo l'installazione; far aspettare la Slo della Home non lo
+accorcia. **Il margine è stretto:** nelle prove precedenti alla correzione, 3 primi avvii in Release su 11 hanno passato 1 secondo, uno appena dopo l'accensione
+del simulatore. Lì la Home compare senza faccia, come chiesto. L'installazione «sopra» è della stessa build, non un vero aggiornamento da TestFlight.
+
+**Prove.** 222 test, Debug e Release. Registrati: installazione nuova e aggiornamento (apertura intera), primo e secondo avvio col faccione, apertura saltata,
+chiusa e riaperta (faccione), collegamento del widget (niente faccia). **Non provati:** iPhone vero, vero aggiornamento da TestFlight, notifica, VoiceOver,
+app già svegliata da Salute. Memoria e fluidità non rimisurate: il film non è cambiato.
+
+**Revisione indipendente** (Opus) del solo cambio: niente di grave. Restano due casi piccoli: se il primo avvio viene da widget o notifica, quello dopo ha 0,35 s;
+chiudendo l'app mentre c'è il faccione, la carta di un Jolly o del regalo può non vedersi più (il Jolly resta). Il secondo c'era già con la faccia corta.

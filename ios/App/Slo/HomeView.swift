@@ -1,0 +1,634 @@
+import StepTellerCore
+import SwiftUI
+
+/// Home (T-042): Slo in the illustrated world, what she says, and the comic interface around her.
+struct HomeView: View {
+    /// Settings, History or a celebration over it.
+    let covered: Bool
+    /// The launch screen is still fading, or Slo's big face is over her: she waits.
+    var launching = false
+    /// Slo's big face, at a launch from nothing (T-059).
+    var face: OpeningFace?
+    let party: PartyItem?
+    let show: PartyShow
+    let remote: WorldRemote
+    /// Slo takes the flag now: true if the celebration starts from here, with her shout.
+    let onFlag: () -> Bool
+    /// It is about to: her shout waits for the last reading.
+    let flagWaits: Bool
+    let onHistory: () -> Void
+    let onSettings: () -> Void
+
+    @Environment(StepsStore.self) private var store
+    @Environment(\.slo) private var c
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.openURL) private var openURL
+    @State private var away = false
+    @State private var cardHeight: CGFloat = 125
+    @ScaledMetric private var textScale: CGFloat = 1
+    @State private var greeted = false
+    /// The Home has been on screen: under the last panel of the introduction Slo has not walked yet, her words would come and go.
+    @State private var met = false
+    /// Said hello at this opening: only once today's number is known.
+    @State private var welcomed = false
+    /// A stop reached under a Jolly card: Slo cheers when it closes.
+    @State private var owesCheer = false
+    /// She has taken the flag now: she shouts it.
+    @State private var shouting = false
+    /// A celebration is open or has just closed: its writing fades, then the Home comes back and Slo walks to her place.
+    @State private var closing = false
+    @State private var backing = false
+    @State private var fromGoal = false
+    @State private var short = false
+    @State private var closed: Task<Void, Never>?
+    /// The streak has just gone up, at the flag.
+    @State private var streakJumps = 0
+    /// And the Jolly earned with it.
+    @State private var jollyJumps = 0
+    @State private var walkedTo: (place: Double, steps: Int)?
+    @State private var minute = 0
+    @State private var jumping = false
+    /// Slo is on her way: her words tell where she has arrived, so they wait for the number.
+    @State private var walking = false
+    /// The line changed on the way: VoiceOver says it when she arrives.
+    @State private var untold = false
+    /// The meadow under the new one, while the light changes.
+    @State private var oldLight: SloLight?
+
+    private var ready: Bool { phase == .active && !covered && face?.covers != true }
+
+    /// Height of the «z» over her head.
+    private static let zeds: CGFloat = 46
+
+    private var large: Bool { type.isAccessibilitySize }
+    private var halftone: Bool { contrast != .increased && !large }
+
+    /// Where the card of the missing data ends: over the strip, or, with very large text, in its place (it has nothing to say).
+    private var cardFoot: CGFloat { large ? 820 : 724 }
+
+    private func layout(_ geo: GeometryProxy) -> HomeLayout {
+        var l = HomeLayout(geo, party: open ? party : nil, large: large)
+        if !open, store.lacksData { l.raised = cardFoot - cardHeight / l.u - 14 }
+        return l
+    }
+
+    /// The celebration has the screen: before, during her shout, the Home is still the one of the walk.
+    private var open: Bool { party != nil && show.past(show.score.open) }
+    /// The flag is taken but the title still tells the day before: it changes while it is hidden.
+    private var untoldFlag: Bool { flagWaits || (party?.isGoal == true && !open) || (store.plan.isDone && store.walkedSteps < store.goal) }
+
+    // in pieces: Xcode 26.3 does not get through it as one expression
+    var body: some View { minutes(numbers(celebrations(scene))) }
+
+    private var scene: some View {
+        GeometryReader { geo in
+            let l = layout(geo), u = l.u
+            ZStack(alignment: .topLeading) {
+                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, behind: face?.hidesSlo == true, remote: remote,
+                              onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
+                              onTouch: touch, onArrive: arrived)
+                    .accessibilityHidden(true)
+                SkyShade(safeTop: l.safeTop, u: u)
+                meadow(oldLight ?? c.light, l)
+                // a new light comes in over the old one, as in the world
+                meadow(c.light, l).id(c.light).transition(.asymmetric(insertion: .opacity, removal: .identity))
+                Group {
+                    if party == nil ? !closing : !open { interface(l).transition(.opacity) }
+                    // the number stays through the celebration of the goal
+                    if party == nil ? !closing || (fromGoal && !large) : !open || (party?.isGoal == true && !large) { number(l).transition(.opacity) }
+                }
+                .opacity(face?.showsSigns == false ? 0.01 : 1)          // drawn, not seen: nothing left to prepare while she moves
+                if let face, !face.isGone { OpeningFaceView(face: face, l: l, x: RoadWorld.sloX, light: c.light) }
+            }
+            .frame(width: l.size.width, height: l.size.height)
+            .ignoresSafeArea()
+            .animation(still ? .easeInOut(duration: 0.3) : .easeInOut(duration: !open ? 0.35 : party?.isGoal != true ? 0.45 : large ? 0.4 : 0.2), value: open)
+        }
+        .allowsHitTesting(party == nil)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    private func celebrations(_ view: some View) -> some View {
+        view
+        .onChange(of: open) { _, now in if now { closed?.cancel(); closing = true; backing = false; fromGoal = party?.isGoal == true } else if party != nil { closing = false } }
+        .onChange(of: party) { _, now in if let now { fromGoal = now.isGoal } }
+        .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.top < 30 } action: { short = $0 }
+        .onChange(of: party) { old, now in if let old, now == nil { comeBack(from: old) } }
+        .onAppear { startCount(); if ready { opened() } }
+        .onChange(of: ready) { _, now in if now { opened() } else { leave() } }
+    }
+
+    private func numbers(_ view: some View) -> some View {
+        view
+        .onChange(of: store.roadPosition) { _, _ in if ready { walk() } }
+        .onChange(of: store.plan) { _, _ in store.updateSloLine(); remote.count.show(remote.count.steps, share: nil) }
+        .onChange(of: store.knowsToday) { _, now in if now, ready { walk(); welcome() } }
+        .onChange(of: store.steps) { _, _ in store.updateSloLine(); if ready { walk() } }
+        .onChange(of: store.goal) { _, _ in store.updateSloLine() }
+        .onChange(of: store.lastUpdate) { _, _ in store.updateSloLine() }
+        .onChange(of: store.history.refreshedAt) { _, _ in store.updateSloLine() }
+    }
+
+    private func minutes(_ view: some View) -> some View {
+        view
+        .onChange(of: store.sloLine) { old, new in
+            guard let new, old != nil, ready, old?.id != new.id else { return }
+            if walking || flagWaits || remote.isWalking { untold = true; return }
+            speak()
+            UIAccessibility.post(notification: .announcement, argument: L10n.plain(new.phrase))
+        }
+        .onChange(of: streak) { old, new in
+            // today's day in a row, just taken: never at the first read, nor with Reduce Motion
+            if ready, !still, new == old + 1, store.history.streak.todayReached, store.walkedSteps >= store.goal { streakJumps += 1 }
+        }
+        .onChange(of: jolly) { old, new in
+            let s = store.history.streak
+            if ready, !still, new == old + 1, s.todayReached, s.jollyEarnedDays.last == s.day, store.walkedSteps >= store.goal { jollyJumps += 1 }
+        }
+        .task(id: c.light) {
+            try? await Task.sleep(for: .seconds(1))
+            if !Task.isCancelled { oldLight = c.light }
+        }
+        .task(id: ready) {
+            // the hour changes the situation (evening, night) with the app open
+            // on the minute, as the light and her sleep
+            while ready, !Task.isCancelled {
+                let gone = AppClock.now().timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 60)
+                try? await Task.sleep(for: .seconds(60.05 - gone))
+                minute += 1
+                store.updateSloLine()
+            }
+        }
+    }
+
+    /// Her words are there: not on her way, nor with the road moved or a celebration.
+    private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
+
+    /// Until Slo gets to the flag today does not count: it would tell the ending.
+    private var streak: Int {
+        store.history.streak.shownStreak(arrived: store.walkedSteps >= store.goal && !untoldFlag, today: Calendar.current.startOfDay(for: Date()))
+    }
+
+    private var jolly: Int {
+        store.history.streak.shownJolly(arrived: store.walkedSteps >= store.goal && !untoldFlag, today: Calendar.current.startOfDay(for: Date()))
+    }
+
+    private func world(_ l: HomeLayout) -> RoadWorld.Scene {
+        var s = RoadWorld.Scene()
+        s.light = c.light
+        s.stops = store.road.stops.map(\.fraction)
+        s.feet = l.feet
+        // where Slo stands higher the mountain goes up with her
+        s.moon = l.raised == nil && !l.short && !open
+        // she lies down again after the face
+        s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+        s.hidden = face?.hidesSlo == true
+        s.appears = face?.cut == true && !still ? 0.15 : 0
+        let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle
+        s.ticket = CGPoint(x: card.x * l.u, y: l.top + card.y * l.u)
+        if let party {
+            let score = show.score, still = large || (l.short && !party.isGoal), zoom: CGFloat = still ? 1 : l.short ? 1.08 : 1.18
+            if party.isGoal {
+                s.forward = show.past(score.leap) ? 70 : 0
+                if open { s.focus = .init(anchor: 182, x: large ? 182 : l.short ? 166 : 150, zoom: zoom) }
+                s.rays = open && contrast != .increased
+            } else if case .jolly(let j) = party {
+                // right after the goal she stays near the pole, as far as the painted world allows
+                s.forward = show.afterGoal ? jollyForward : 0
+                s.focus = .init(anchor: 112 + s.forward, x: still ? 112 : 128, zoom: zoom)
+                s.rays = j.kind != .used && contrast != .increased
+                s.flagHidden = true
+                if show.past(score.card) { s.card = j.kind == .used ? .used : j.kind == .gift ? .gift : .earned }
+            }
+        }
+        s.still = still
+        let left = store.road.position(steps: store.walkedSteps)
+        s.end = store.knowsToday ? store.roadPosition : left
+        s.start = min(left, s.end)
+        return s
+    }
+
+    // MARK: story
+
+    /// The numbers start from where Slo was left, even while something covers the Home and she cannot walk yet.
+    private func startCount() {
+        remote.count.read = { [store] n in
+            let plan = Plan(goal: store.goal, steps: n, speed: store.speed, model: store.model)
+            return DayCount.Words(left: L10n.text(HomeTexts.walk(plan)), short: L10n.text(HomeTexts.left(plan)), done: plan.isDone)
+        }
+        remote.count.show(store.walkedSteps, share: nil)
+    }
+
+    private func opened() {
+        // a stop reached under a celebration has not been told yet
+        store.openedHome(keepingStop: owesCheer)
+        store.updateSloLine()
+        walkedTo = nil
+        // a new day not read yet: the road is not yesterday's any more
+        let left = store.road.position(steps: store.walkedSteps)
+        if !store.knowsToday, let share = remote.count.share, share > left { remote.go(from: left, to: left, steps: store.walkedSteps, store.walkedSteps) }
+        walk()
+        if !met { withAnimation(.easeOut(duration: 0.2)) { met = true } }
+        tell()
+        welcomed = false
+        welcome()
+        if owesCheer {
+            owesCheer = false
+            Task { try? await Task.sleep(for: .seconds(0.5)); if ready { cheer() } }
+        }
+    }
+
+    private func welcome() {
+        guard store.knowsToday, !welcomed else { return }
+        welcomed = true
+        if !greeted, store.roadPosition < 0.01, !store.isSloAsleep() {
+            greeted = true
+            Task { try? await Task.sleep(for: .seconds(0.5)); remote.gesture(.waves) }
+        }
+        if !remote.isWalking, !backing { speak(after: 0.4) }          // else when she arrives
+    }
+
+    /// How far she stays from her place under a Jolly that comes right after the goal: only where the world is enlarged.
+    private var jollyForward: CGFloat { large || short ? 0 : 56 }
+
+    /// The celebration is over: the Home comes back with today's day in a row, and last her words.
+    private func comeBack(from old: PartyItem) {
+        closed?.cancel()
+        guard !still else { closing = false; return }
+        let forward: CGFloat = old.isGoal ? 70 : show.afterGoal ? jollyForward : 0
+        backing = forward > 0
+        closed = Task {
+            try? await Task.sleep(for: .seconds(0.35))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.2)) { closing = false }
+            try? await Task.sleep(for: .seconds(0.1))
+            guard !Task.isCancelled else { return }
+            if case .jolly(let j) = old { if j.kind != .used { jollyJumps += 1 } } else { streakJumps += 1 }
+            guard forward > 0 else { return }
+            try? await Task.sleep(for: .seconds(RoadWorld.backTime(forward)))
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(duration: 0.35, bounce: 0.25)) { backing = false }
+            if ready { speak(after: 0.2) }
+        }
+    }
+
+    private func leave() { remote.talk(false) }
+
+    /// From where she was left (0 on a new day) to now.
+    private func walk() {
+        let to = store.roadPosition, steps = store.steps
+        guard store.knowsToday, walkedTo?.place != to || walkedTo?.steps != steps else { return }
+        let from = walkedTo?.place ?? store.road.position(steps: store.walkedSteps), before = walkedTo?.steps ?? store.walkedSteps
+        walkedTo = (to, steps)
+        remote.go(from: min(from, to), to: to, steps: min(before, steps), steps)
+        if remote.isWalking { walking = true }          // `arrived` ends it, also when she is there at once
+    }
+
+    private func arrived() {
+        guard !remote.isWalking else { return }          // off again meanwhile
+        let last = store.walkedSteps
+        if ready, store.road.isDone(steps: store.steps), !store.road.isDone(steps: last) {
+            store.walkedSteps = store.steps
+            if onFlag() { walking = false; return }
+            store.walkedSteps = last
+        }
+        if walking {
+            withAnimation(still ? .easeOut(duration: 0.2) : .spring(duration: 0.35, bounce: 0.25)) { walking = false }
+            if ready { speak(after: 0.2) }
+            tell()
+        }
+        let before = store.walkedSteps
+        if store.steps != before { store.walkedSteps = store.steps }
+        guard before < store.steps else { return }
+        let road = store.road
+        guard ready else {
+            // interrupted before arriving (a celebration, another page, the app left): told at the next opening
+            owesCheer = !road.isDone(steps: store.steps) && road.stops.contains { $0.steps > before && $0.steps <= store.steps }
+            return
+        }
+        if road.isDone(steps: store.steps), !road.isDone(steps: before) {
+            // already celebrated today, or not a day of Health: only her shout
+            if !still { withAnimation(.spring(duration: 0.3, bounce: 0.4)) { shouting = true } }
+            Task { try? await Task.sleep(for: .seconds(2.1)); withAnimation(.easeOut(duration: 0.2)) { shouting = false } }
+            cheer()          // the confetti fall with the celebration, right after
+        } else if road.stops.contains(where: { $0.steps > before && $0.steps <= store.steps }) {
+            cheer()
+        }
+    }
+
+    /// The line VoiceOver has not said yet; interrupted, at the next opening.
+    private func tell() {
+        guard untold, ready, !remote.isWalking, let line = store.sloLine else { return }
+        untold = false
+        UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase))
+    }
+
+    /// The bubble makes room for the jump.
+    private func cheer() {
+        remote.gesture(.cheers)
+        withAnimation(.easeOut(duration: 0.2)) { jumping = true }
+        Task {
+            try? await Task.sleep(for: .seconds(2.1))
+            withAnimation(.easeInOut(duration: 0.2)) { jumping = false }
+        }
+    }
+
+    private func touch() {
+        Haptic.light()
+        if away { remote.back() }
+        remote.gesture(.touched)
+        store.touchSlo()
+        // asleep her words stay the same: VoiceOver says them again
+        if store.isSloAsleep(), !remote.isWalking, let line = store.sloLine { UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase)) }
+    }
+
+    /// Her mouth moves for as long as one reads.
+    private func speak(after delay: Double = 0) {
+        Task {
+            try? await Task.sleep(for: .seconds(delay))
+            remote.talk(true)
+            try? await Task.sleep(for: .seconds(min(3, 0.6 + Double(store.sloLine.map { L10n.plain($0.phrase).count } ?? 0) * 0.035)))
+            remote.talk(false)
+        }
+    }
+
+    // MARK: pieces
+
+    private func meadow(_ light: SloLight, _ l: HomeLayout) -> some View {
+        ComicCanvas(area: CGRect(x: 0, y: (l.raised ?? 632) - 10, width: 393, height: 960 - (l.raised ?? 632)), u: l.u) { [halftone] cg in
+            cg.meadow(light, top: l.raised, dots: halftone, bottom: 960)
+        }
+        .offset(y: l.base + l.drop * l.u)
+    }
+
+    @ViewBuilder private func interface(_ l: HomeLayout) -> some View {
+        let u = l.u, asleep = store.isSloAsleep()
+        // what is over the bubble: the signs and the two buttons
+        let over = l.top + 122 * u, room = max(70, l.head - 20 - over)
+        if away {
+            backButton(l).transition(.opacity).accessibilitySortPriority(10)
+        } else {
+            if shouting {
+                ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
+                    .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
+            } else if let line = store.sloLine, speaking {
+                // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
+                let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
+                let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
+                bubble(line, u: u, short: l.short, largest: tiny ? .xLarge : .accessibility1)
+                    .frame(maxWidth: l.size.width - 32, maxHeight: room, alignment: .bottomLeading)
+                    .frame(height: room, alignment: .bottomLeading)
+                    .offset(x: 16, y: over - (jumping ? 16 * u : 0))
+                    .allowsHitTesting(false)
+                    .accessibilitySortPriority(10)
+                    .transition(.opacity)
+            }
+            // Slo for VoiceOver: a touch on the drawing speaks to the world itself
+            Color.clear.frame(width: 120 * u, height: 187 * u)
+                .allowsHitTesting(false)
+                .accessibilityElement().accessibilityLabel("Slo").accessibilityHint(L10n.plain("home.touch.vo"))
+                .accessibilityAddTraits(.isButton).accessibilityAction { touch() }
+                .accessibilityAction(named: Text(verbatim: L10n.text(HomeTexts.ahead))) { lookAhead() }
+                .accessibilitySortPriority(8)
+                .offset(x: 52 * u, y: l.head)
+        }
+        // without Health, or before it is read for the first time, the streak is not known: no «0 days»
+        if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, u: u).offset(y: l.top) }
+        SignButton(sign: .bars, label: L10n.text("top.storico.vo"), center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
+        SignButton(sign: .sliders, label: L10n.text("set.title"), center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
+
+        DayStripView(look: DayStrip.Look(light: c.light, unknown: store.lacksData, still: still, u: u), start: min(store.road.position(steps: store.walkedSteps), 1), remote: remote)
+            .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
+            .opacity(large && store.lacksData ? 0 : 1)
+            .offset(y: l.base + (DayStrip.area.minY + (large && !store.lacksData ? 12 : 0)) * u)
+            .allowsHitTesting(false).accessibilityHidden(true)
+        if store.lacksData {
+            healthCard(u)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
+                .padding(.horizontal, 16)
+                .frame(height: l.base + cardFoot * u, alignment: .bottom)
+        }
+    }
+
+    @ViewBuilder private func number(_ l: HomeLayout) -> some View {
+        let u = l.u, known = store.knowsToday
+        if !store.lacksData {
+            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, told: speaking && store.sloLine?.tellsGoalMinutes == true, u: u, count: remote.count)
+                .offset(y: l.base)
+                .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
+            Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
+                .accessibilityElement()
+                .accessibilityLabel(L10n.plain(HomeTexts.spoken(store.plan))).accessibilitySortPriority(9).accessibilityHidden(!known)
+                .offset(x: 16, y: l.base + (large ? 560 : 665) * u)
+        }
+    }
+
+    /// `largest`: how far the words follow «Larger Text»; less where they would not fit whole.
+    private func bubble(_ line: SloLine, u: CGFloat, short: Bool, largest: DynamicTypeSize) -> some View {
+        Group {
+            if large {
+                // the largest letters with which the sentence is whole
+                ViewThatFits(in: .vertical) {
+                    ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small].filter { $0 <= largest }, id: \.self) { size in
+                        said(line, u: u, short: short).fixedSize(horizontal: false, vertical: true).dynamicTypeSize(size)
+                    }
+                }
+            } else {
+                said(line, u: u, short: short).dynamicTypeSize(...largest)
+            }
+        }
+        .id(line.id)
+        .transition(still ? .opacity : .scale(scale: 0.9, anchor: .bottomLeading).combined(with: .opacity))
+        .animation(.spring(duration: 0.35, bounce: 0.25), value: line.id)
+    }
+
+    private func said(_ line: SloLine, u: CGFloat, short: Bool) -> some View {
+        Bubble(tail: 112 * u - 16 - 6, tight: short) {
+            SloWords(line.phrase).slo(short ? 19 : 20, .bold, relativeTo: .title3).lineLimit(large ? nil : short ? 3 : 4).minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 112 * u)
+        }
+    }
+
+    private func lookAhead() { remote.ahead(to: store.plan.isDone ? nil : store.road.next(steps: store.steps)?.fraction ?? 1) }
+
+    /// Only when the finger has gone away from Slo, where she and her bubble were.
+    private func backButton(_ l: HomeLayout) -> some View {
+        Button { Haptic.light(); remote.back() } label: {
+            Color.clear.frame(width: 184 * l.u, height: 50 * l.u).contentShape(Capsule())
+        }
+        .buttonStyle(BackStyle(u: l.u, large: large))
+        .accessibilityLabel(L10n.plain(HomeTexts.back))
+        .offset(x: 16 * l.u, y: l.feet - 64 * l.u)
+    }
+
+    private func healthCard(_ u: CGFloat) -> some View {
+        VStack(spacing: 10) {
+            // tried on iOS 27: from here the permission comes back; the Health app does not list NEAT (simulator)
+            Text(L10n.text("home.health.path")).slo(16, .bold, relativeTo: .callout).foregroundStyle(c.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            RedButton(L10n.text("home.health.button"), height: 52, u: u) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+        }
+        .padding(EdgeInsets(top: 14, leading: 16, bottom: 18, trailing: 16))
+        .paperCard()
+        .accessibilitySortPriority(9)
+    }
+}
+
+/// Where things are: the panel holds to the bottom, the title to the safe area, all in the Designer's measures (points of a
+/// 393 × 852 screen) times `u`; the landscape grows in between.
+struct HomeLayout {
+    let size: CGSize, safeTop: CGFloat
+    /// The meadow starts higher, and straight (very large text, no Health); how much lower than there it is in a celebration.
+    var raised: CGFloat?, drop: CGFloat = 0
+    var u: CGFloat { size.width / 393 }
+    /// An iPhone with the Home button: less height.
+    var short: Bool { safeTop < 30 }
+    var base: CGFloat { size.height - 852 * u + (short ? 11 * u : 0) }
+    var top: CGFloat { safeTop - 59 * u }
+    var feet: CGFloat { base + ((raised.map { $0 - 16 } ?? 631) + drop) * u }
+    var head: CGFloat { feet - 187 * u }
+
+    init(_ geo: GeometryProxy, party: PartyItem?, large: Bool) {
+        size = CGSize(width: geo.size.width, height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom)
+        safeTop = geo.safeAreaInsets.top
+        if large { raised = 542 }
+        guard let party else { return }
+        // very large text: just over the button; the words of a Jolly take the place of the number
+        drop = large ? (short ? 707 : 692) - 542 : party.isGoal ? 0 : -65
+    }
+}
+
+// MARK: pieces
+
+/// The days in a row and the Jolly days: only signs and numbers. VoiceOver says the words.
+private struct TopSigns: View {
+    /// Where the two signs are, in the measures of the drawing.
+    struct Places {
+        let days, jolly: String
+        let large: Bool
+        /// Of the days, and where the card begins.
+        let width, card: CGFloat, scale: CGFloat
+        init(streak: Int, jolly n: Int, large: Bool) {
+            self.large = large
+            days = LocalFormat.integer(streak); jolly = LocalFormat.integer(n)
+            width = ComicType.width(days, large ? 44 : 38)
+            card = width + (large ? 70 : 64)
+            // the buttons begin at 279
+            scale = min(1, 255 / (card + (large ? 35.5 : 31) + ComicType.width(jolly, large ? 36 : 29)))
+        }
+        /// The middle of the Jolly card, where an earned one flies.
+        var middle: CGPoint { large ? CGPoint(x: 18 + (84 + width) * scale, y: 60 + 28.5 * scale) : CGPoint(x: 20 + (73.5 + width) * scale, y: 60 + (20 - 0.07 * width) * scale) }
+        func placed(_ cg: CGContext, _ draw: () -> Void) {
+            if large { cg.placed(18, 60, scale: scale, draw) } else { cg.placed(20, 60, turn: -4, slant: -5, scale: scale, draw) }
+        }
+    }
+    let streak, jumps, jolly, jollyJumps: Int
+    let large: Bool
+    let u: CGFloat
+    private static let area = CGRect(x: 0, y: 25, width: 290, height: 125)
+
+    var body: some View {
+        let p = Places(streak: streak, jolly: jolly, large: large), card = p.middle
+        ZStack(alignment: .topLeading) {
+            ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.daysSign(p.days, lit: streak > 0, large: large) } }
+                .modifier(Jump(times: jumps, anchor: anchor(CGPoint(x: 39, y: 106))))
+            ComicCanvas(area: Self.area, u: u) { cg in p.placed(cg) { cg.jollySign(p.jolly, full: jolly > 0, x: p.card, large: large) } }
+                .modifier(Jump(times: jollyJumps, anchor: anchor(card)))
+            Color.clear.frame(width: (card.x - 43.5) * u, height: 50 * u).allowsHitTesting(false)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.streak.vo", .number(streak), plural: streak))).accessibilitySortPriority(6)
+                .offset(x: 16 * u, y: 60 * u)
+            Color.clear.frame(width: 64 * u, height: 50 * u).allowsHitTesting(false)
+                .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("st.jolly.vo", .number(jolly)))).accessibilitySortPriority(5)
+                .offset(x: (card.x - 17) * u, y: 60 * u)
+        }
+    }
+    private func anchor(_ p: CGPoint) -> UnitPoint { UnitPoint(x: p.x / Self.area.width, y: (p.y - Self.area.minY) / Self.area.height) }
+}
+
+/// A small jump, when the streak goes up.
+private struct Jump: ViewModifier {
+    let times: Int
+    let anchor: UnitPoint
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: 1.0, trigger: times) { view, scale in
+            view.scaleEffect(scale, anchor: anchor)
+        } keyframes: { _ in
+            CubicKeyframe(1.12, duration: 0.12)
+            SpringKeyframe(1, duration: 0.4, spring: .bouncy)
+        }
+    }
+}
+
+/// The number that counts with the road, the goal and the minutes.
+private struct DayNumber: View {
+    let goal: String
+    /// Today's steps: the count starts from 0 with the walk, and before it that 0 is not true.
+    let truth: Int
+    let large, halftone: Bool
+    let ribbonScale: CGFloat
+    /// Whether the ribbon with the minutes, or «Obiettivo raggiunto!», is there.
+    let left: Bool
+    /// Slo is saying the same minutes: they go, and nothing else moves.
+    let told: Bool
+    let u: CGFloat
+    let count: DayCount
+    var body: some View {
+        let steps = LocalFormat.integer(count.steps), word = L10n.text(HomeTexts.word(count.steps)), words = count.words, untrue = count.steps == 0 && truth > 0
+        ZStack(alignment: .topLeading) {
+            ZStack(alignment: .topLeading) {
+                ComicCanvas(area: CGRect(x: 0, y: large ? 540 : 630, width: 393, height: 140), u: u) { [large, halftone, goal, ribbonScale] cg in
+                    if large { cg.largeNumber(steps, word) } else { cg.number(steps, word.uppercased(), goal: goal, dots: halftone, ribbonScale: ribbonScale) }
+                }
+                .opacity(untrue ? 0 : 1)          // here too: with Reduce Motion the old number fades away
+                .id(count.fades ? steps : "").transition(.opacity)
+            }
+            .animation(count.fades ? .easeInOut(duration: 0.3) : nil, value: steps)
+            if large {
+                VStack(alignment: .leading, spacing: 4) { Text(goal); Text(words.short).opacity(told && !words.done ? 0 : 1) }
+                    .slo(15, .heavy).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Comic.ink)
+                    .padding(.horizontal, 14).padding(.vertical, 6)
+                    .frame(width: 361 * u, height: 88 * u, alignment: .leading)
+                    .background { RoundedRectangle(cornerRadius: 16 * u).fill(Comic.paper).strokeBorder(Comic.ink, lineWidth: 2.6 * u) }
+                    .offset(x: 16 * u, y: 631 * u)
+                    .accessibilityHidden(true)
+            } else {
+                ComicCanvas(area: CGRect(x: 0, y: 795, width: 393, height: 57), u: u) { [ribbonScale] cg in
+                    cg.ribbon(words.left, 24, 812, size: 12.5 * ribbonScale, turn: -1.5, red: words.done)
+                }
+                .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: told)
+        .opacity(untrue ? 0 : 1)
+    }
+}
+
+private struct BackStyle: ButtonStyle {
+    let u: CGFloat
+    let large: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        let down = configuration.isPressed
+        configuration.label.background(alignment: .topLeading) {
+            ComicCanvas(area: CGRect(x: -4, y: -4, width: 192, height: 62), u: u) { [large] cg in
+                let pill = CGPath(roundedRect: CGRect(x: 0, y: 0, width: 184, height: 50), cornerWidth: 25, cornerHeight: 25, transform: nil)
+                cg.placed(0, 4) { cg.ink(pill, Comic.ink) }
+                cg.placed(0, down ? 3 : 0) {
+                    cg.ink(pill, Comic.paper, 2.8)
+                    cg.ink(.drawing("M22,17 L14,25 L22,33"), nil, 3.4)
+                    UIGraphicsPushContext(cg)
+                    UIImage(named: "testina")?.draw(in: CGRect(x: 30, y: 9, width: 32, height: 32))
+                    UIGraphicsPopContext()
+                    let back = L10n.text(HomeTexts.back), size = min(large ? 20 : 18, 18 * 104 / ComicType.width(back, 18, rounded: large))
+                    cg.letters(back, 70, 25 + size * 0.38, size, Comic.ink, rounded: large)
+                }
+            }
+        }
+    }
+}

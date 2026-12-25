@@ -2,11 +2,128 @@
 
 Registro interno di NEAT per iOS, in italiano, anche tecnico. Una sezione per versione, la più recente in cima; la prima
 sezione è sempre la versione di `project.yml` e il suo stato dice la verità sul codice: `in lavorazione`,
-`su TestFlight, build N`, `inviata ad Apple il D mese AAAA, build N`, `pubblicata il D mese AAAA, build N`. Ogni PR che
+`su TestFlight, build N`, `inviata ad Apple il D mese AAAA, build N`, `pubblicata il D mese AAAA, build N`,
+`ritirata il D mese AAAA, build N` (mai uscita). Ogni PR che
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 1.3 — su TestFlight, build 1.212.1
+## 2.0 — in lavorazione
+- L'app intera nello stile di Slo (T-039, D-060): primo avvio e apertura per chi usa già NEAT, Home come strada
+  (casa, tappe, bandierina), Storico, Impostazioni, feste, avvio, widget e notifiche; motore Rive 6.32.1 per le
+  animazioni di Slo. Nome e modo di rivolgersi salvati solo sul telefono. Via la voce NASTY (anche dalle notifiche già
+  programmate), il tema e l'icona di Natale; il Jolly in regalo del 25 dicembre resta. Obiettivo, serie, Jolly,
+  storico, iCloud e Backup invariati. Testi nuovi solo in italiano, per ora.
+- Apertura (T-039): la schermata di lancio ha già il mondo, chiaro o scuro; la Home compare subito con Slo ferma e l'ultimo
+  numero noto, poi Slo si anima (Rive parte dopo il primo fotogramma). Via le lettere NEAT dall'apertura normale. Mai
+  «0 passi» o «0 giorni» finché non c'è un numero vero.
+- Collaudo indipendente (T-039): il Jolly usato dice il giorno vero, non sempre «Ieri»; «Fine» sulla tastiera è un bottone
+  di carta e il campo dell'obiettivo sale sopra la tastiera; con il testo molto grande le carte non coprono più Slo; senza
+  dati, la strada per il permesso è quella di Impostazioni; schermata 4 e permesso nominano passi, distanza e
+  allenamenti; Storico a obiettivo raggiunto; nomi dei giorni per VoiceOver; «No, grazie» leggibile di notte.
+- Slo in primo piano, prima parte (T-040, D-061): nel primo avvio il fumetto sta appena sopra la testa di Slo, con la coda
+  verso la bocca, e la segue quando cammina o salta; nome, scelte, obiettivo e ora stanno sotto la strada e la scena sale
+  quanto serve, anche con la tastiera aperta; la scritta a mano della 4 non copre più la scheda. Prima che la scena sia
+  disegnata resta il mondo della schermata di lancio. In Home la frase della tappa si dice una volta sola. Workflow TestFlight: scelta del Mac e tre tentativi.
+- Dal collaudo (T-040): in Home, e nel primo avvio, Slo ferma o il mondo della schermata di lancio restano finché Rive non ha
+  disegnato davvero un fotogramma (alla prima apertura Slo poteva sparire per quasi un secondo); «Un giretto prima di
+  cena?» solo fino alle 20; due tocchi vicini su «Salta» valgono uno.
+- L'entrata di Slo (T-040, D2): al primo avvio della 2.0 spunta dal basso in primo piano e indietreggia fino alla strada, una volta
+  sola, per chi installa, per chi aggiorna e per chi aveva già finito l'introduzione su una build precedente della 2.0 (percorso di chi
+  aggiorna, dati invariati); un tocco la chiude; con «Riduci movimento» non c'è. Le sue immagini si liberano alla fine. Il fumetto
+  segue la testa; bottone alla stessa altezza in tutte le schermate, tranne quella con «No, grazie». Dopo mezzanotte Slo non dice più
+  «Domani strada nuova».
+- Attesa prima dell'entrata (T-040): si vede già il mondo della scena, vuoto, invece di quello della schermata di lancio, e lo scambio
+  con Rive non si nota; le due scene si preparano insieme, circa un quarto di secondo in meno.
+- Dal secondo collaudo (T-040): le battute della 1.3 ancora programmate si tolgono anche se iOS, appena acceso, risponde in ritardo (per
+  identificativo, senza chiedere la lista; controllo ripetuto per una settimana; ciò che scrive Slo ha un segno e non si tocca); chi
+  lascia l'app prima che Slo spunti ritrova l'entrata intera; se il motore delle animazioni non risponde, dopo 10 secondi
+  l'introduzione va avanti con Slo ferma; dopo mezzanotte Slo è sveglia, dorme solo dalle 22 (20:30 a obiettivo raggiunto) a mezzanotte.
+- La Home nuova (T-042, D-062, D-063, D-064): Slo cammina in un mondo illustrato (casa, ferrovia, ponte, tempio, bandierina), di
+  giorno, di sera e di notte, con acqua, treno, petali, lanterne e lucciole; giorni, Jolly, passi e minuti in stile fumetto, e in
+  basso la strada della giornata a onde larghe che si riempie mentre cammina. Le tappe sono sempre tre, a un quarto, metà e tre
+  quarti; niente nomi di posti: Slo dice quanta strada è fatta. Via il bottone «Guarda avanti» (resta per VoiceOver). In secondo
+  piano le immagini si liberano; con «Riduci movimento» tutto fermo. Calcolo, serie, Jolly e storico non cambiano. Slo fa tutta la strada dall'ultimo posto visto,
+  in 5 secondi al massimo, e parla solo quando è arrivata; schermata di lancio blu, senza disegni, che si dissolve nella Home.
+  I giorni di fila salgono quando Slo arriva alla bandierina; quando dorme dice solo le frasi della notte. La festa
+  non va più persa se si chiude NEAT mentre Slo cammina. «Torna da Slo» la segue anche mentre corre; la
+  bandiera sventola quando arriva; le frasi sulle tappe dicono sempre la stessa cosa della riga rossa.
+- Il pulsante a targa (T-041 M4, D-065): una targa rossa storta, a fumetto, al posto della pillola lucida nelle feste, nella scheda
+  di Salute e nel primo avvio; premuto, spento, testo grande e «Aumenta contrasto» hanno il loro disegno.
+- La festa e le carte dei Jolly (T-041 M4, D-065): il grido «BANDIERINA!» vola in alto e diventa il titolo, Slo salta fino all'asta, il
+  mondo si avvicina coi raggi; il Jolly arriva come una carta e chiudendo vola nel biglietto. Un'esultanza sola. Ordine: usati,
+  regalo, bandierina, Jolly guadagnato oggi, che non si perde più se si chiude NEAT prima di vederlo.
+- Il resto dell'app nel mondo illustrato (T-041 M4, D-065). Primo avvio: Slo sta nello stesso mondo della Home, una vignetta alla volta;
+  chi esce prima che l'entrata finisca la rivede da capo, chi copre lo schermo la riprende. Storico: testata col monte, strada dei
+  giorni a passi interi (il più vecchio si vede sempre intero), carte e barre a fumetto. Impostazioni: stessa carta, stessi segni.
+- Widget nuovi (T-041 M4): il tratto di strada dell'ultima tappa, di giorno, di sera e di notte come l'app, con Slo e i passi grandi; versione
+  semplice per icone colorate o trasparenti, StandBy e «Aumenta contrasto»; schermata di blocco con bandierina e tappe. A mezzanotte
+  e al cambio di luce si aggiornano da soli. Trenta sfondi piccoli, 2,3 MB in tutto; via 2,4 MB di disegni della prima versione.
+- Dal collaudo e dalle prove a schermo (T-041 M4): la carta «Un Jolly per te!» dice i giorni di fila del giorno in cui il Jolly è arrivato, non
+  quelli di oggi; per chi aggiorna, «Salta» su «Conosciamoci» porta dritto alla Home; l'ultima schermata del primo avvio non dice più «La prima
+  tappa è a…» a chi ha già camminato; su iPhone SE e con il testo grande Slo si fa più piccola e il fumetto si legge intero (la misura era
+  sbagliata); lo Storico si apre su oggi; tastiera chiara di giorno; il prato ha i puntini fino in fondo. Widget: dopo mezzanotte resta a 0 anche
+  a telefono bloccato; a dati nascosti anche il paesaggio non dice più a che punto si è.
+- Icona nuova (T-043, scelta da William il 23/12): il volto deciso di Slo col guscio rosso e le linee di velocità su blu notte, a vettori, con le
+  versioni scura, colorata e trasparente di iOS (Icon Composer).
+- «Obiettivo» al posto di «bandierina», e niente più «tappe» (T-045, D-067): in Home, feste, Storico, widget, notifiche, primo avvio e VoiceOver; le
+  notifiche già in attesa cambiano parole quando si apre NEAT. La strada piccola va dal letto al traguardo: via treno, ponte, tempio e stelle, restano le orme,
+  Slo e tre tacche sui quarti, anche nella schermata di blocco. L'ultima schermata del primo avvio ha due frasi: quanto è l'obiettivo di oggi, o che è già raggiunto.
+- Dal collaudo di M4 (T-045): la carta e la notifica del Jolly usato dicono la serie del giorno salvato, senza l'obiettivo di oggi, e non compaiono se la serie
+  si è persa comunque; alla fine del primo avvio
+  la Home non mostra più «0 passi» né un fumetto che sparisce, numero e parole arrivano con Slo; nella festa VoiceOver legge il pulsante per ultimo; il foglio del
+  permesso di Salute segue la luce, chiaro di giorno.
+- Inverno nella 2.0 (T-047, D-070 e D-071): nel mondo di Slo nevica, pochi fiocchi lenti, piccoli e morbidi, di tre grandezze, tutti dietro Slo (T-048), mai
+  sopra scritte e pulsanti; niente petali né lucciole; con «Riduci movimento» nessun fiocco. Una stagione è un pacchetto di file che si sostituisce:
+  `mondo.json` dice anche che cosa scende (neve, foglie, niente). Tolte le date e la regola dei temi stagionali di prima; il Jolly in regalo non cambia.
+- Il tuo solito (T-049, D-072, D-073): Slo sa com'è di solito la giornata di chi cammina, ora per ora (ultimi 56 giorni di Salute,
+  feriali e fine settimana separati), e dice se è avanti, in linea o indietro; via la regola uguale per tutti dalle 7 alle 21. Dalle
+  20 alle 22, se manca l'obiettivo, spinge comunque. Frasi di Slo e avviso della sera nuovi (T-048-testi). Nessun permesso in più,
+  niente da vedere; i dati del solito restano sul telefono, fuori da iCloud e dai backup.
+- Tutti i testi nei cataloghi, pronti per nove lingue (T-048): Slo, Home, Storico, Impostazioni, primo avvio, feste, widget, notifiche e VoiceOver, una
+  frase una voce, con plurali, forme col genere e parti in rosso. Italiano invariato; nelle altre lingue i testi nuovi restano in italiano finché non sono
+  tradotti. Tolte le chiavi non più usate; una prova ferma ogni testo rimasto fuori o senza una lingua.
+- La 2.0 in nove lingue (T-048): 263 testi nuovi tradotti e riletti, compreso il permesso di Salute. Glossario aggiornato con Slo.
+- Le nove lingue viste nell'app (T-048): l'esempio dell'avviso nel primo avvio è l'avviso vero; la scelta femminile, maschile o senza genere c'è solo
+  dove cambia le parole (D-074); titoli giapponesi, coreani e cinesi con tutti i segni nel loro carattere, e una prova che nessuno manchi; percorso di
+  Impostazioni come lo scrive iOS. Corretti: i numeri della schermata dell'obiettivo, scritti all'italiana in ogni lingua; «Iniziata il», tagliata in tedesco,
+  spagnolo e portoghese; «passi» troppo sottile nel widget in giapponese, coreano e cinese; «Schritte» per intero nello Storico in tedesco.
+- Difetti minori del collaudo (T-051): vista la festa, la notifica «Obiettivo raggiunto!» di quel giorno si toglie; «passi meno del solito» non chiede mai
+  più passi di quanti ne mancano all'obiettivo; numero e parola restano insieme a fine riga in ogni lingua, e in giapponese si va a capo tra le parole. Col
+  testo ingrandito: nel primo avvio la domanda è sempre intera e il resto scorre a righe intere, con una freccia che dice che c'è altro; in Storico,
+  Impostazioni e Home niente puntini né parole spezzate. Storico: senza i dati di Salute Slo dice che non vede i passi, e finché i dati non sono arrivati
+  c'è un trattino al posto dello 0.
+- La città d'inverno e la sciarpa (T-052, D-070 e D-071): la strada della giornata passa per una città con la neve, dalla casa gialla al
+  ponte, alla piazza con l'orologio e al parco del traguardo, di giorno, di sera e di notte; il treno passa dietro i palazzi e l'acqua sotto il ponte. Slo ha la
+  sciarpa, che si muove con lei, anche nel primo piano dell'avvio. La città è anche in primo avvio, Storico, Impostazioni, feste e widget: del
+  paesaggio giapponese non resta niente. Solo file nuovi, 996 KB in meno. `scripts/strada.py` si ferma, senza toccare
+  la cartella, se un pezzo non è alto un numero intero di punti.
+- Primo avvio, due minori dal collaudo (T-054): con l'obiettivo di oggi già raggiunto la festa parte da sola appena Slo arriva alla
+  bandiera, una volta sola e mai sopra la presentazione; su SE la spiegazione dell'avviso serale si legge intera anche arrivando
+  dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
+- Ritocchi, prima parte (T-057, D-076): la fascetta con i minuti in basso manca
+  quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget, sul telefono e fuori dai backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
+- Ritocchi, seconda parte (T-057, D-076, Home B e widget 2 di T-056): in alto nella Home una fiamma coi giorni di fila e una carta coi Jolly,
+  senza parole, grigie a zero; via targa, bandiera e fascetta. In basso «N minuti di camminata all'obiettivo». Widget piccolo e medio su
+  fondo blu, blu notte col telefono scuro: passi, una riga («700 meno del solito», «Obiettivo raggiunto!») e Slo da vicino; via i paesaggi
+  dei widget, 1,9 MB. Quattro testi nuovi in dieci lingue.
+- Ritocchi, terza parte (T-057): il confronto col solito resta sul widget anche a telefono bloccato, per 2 ore al massimo e mai oltre
+  mezzanotte: accanto all'ultimo conteggio si salva solo il risultato, il solito ora per ora resta protetto. Francese più corto nel widget.
+- Il faccione di Slo a ogni avvio da zero (T-059): dal blu si passa alla sua faccia, ride, indietreggia e in meno di 2 secondi è al suo posto
+  nella Home; un tocco lo chiude. Non compare da widget o notifica, al ritorno nell'app, con Riduci movimento, con VoiceOver o se non è pronto
+  in tempo: 0,35 s al massimo, 1 s al primo avvio dopo un'installazione o un aggiornamento. In TestFlight come nello store: apertura intera
+  solo la prima volta (D-078). «Siamo a metà!» e le altre due tappe solo entro il 5% dell'obiettivo oltre la tappa.
+- Widget piccolo (T-063): il numero dei passi sta a 14 punti dal bordo in alto, prima 3, senza rimpicciolirsi; la riga scende con lui e Slo è un
+  decimo più piccola per farle posto. Medio, schermata di blocco e StandBy invariati. Descrizione nuova nella galleria, in dieci lingue: i passi
+  di oggi e il confronto col solito. In giapponese, coreano e cinese accanto al numero c'è «passi», non «numero di passi».
+- Difetto noto (T-064, D-082): dopo l'aggiornamento dalla 1.x iOS può mostrare l'icona vecchia nelle notifiche fino al riavvio del telefono. La
+  correzione provata nella build 1.268.1 è stata tolta: lasciava la vecchia icona di Natale sulla Home (T-066).
+- Testi dello store e della privacy per la 2.0 (T-048): Novità, frase in cima e descrizione in dieci lingue, con Slo al posto della voce della 1.3; pagina
+  della privacy, in italiano e inglese, con il tuo solito, il nome e le correzioni approvate (backup, iCloud, notifiche, accesso a Salute);
+  pagina di supporto con Slo, notifiche, Jolly di Natale e cambio di iPhone della 2.0.
+- Uscita (T-065, D-081): note per il revisore riscritte per la 2.0; età di nuovo 4+, il 13+ era solo della 1.3; sessanta immagini nuove
+  nella scheda; la 1.3 nel registro è «ritirata» (mai uscita, D-049) e non ferma più l'invio della versione dopo.
+
+## 1.3 — ritirata l'11 dicembre 2026, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),
   generato da `docs/design/T-021-nasty/catalogo/` (catalogo approvato per lingua e `vincoli.json` con ore ed evento per
   id) con `scripts/battute.py`, che scrive anche `neat/nasty/<lingua>/battute.json` per il sito; controllo di ogni

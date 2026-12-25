@@ -15,6 +15,28 @@ Director, 24/12/2026. **Developer**, poi QA. Ramo `task/T-054-primo-avvio`, da `
 PR in bozza sopra la #84, riga nel CHANGELOG, `swift test`. Per il punto 1 un video corto, per il 2 le schermate prima e dopo, in `/Volumes/SSD/Temp/NEAT/t054/`. Le immagini del QA sono in `/Volumes/SSD/Temp/NEAT/t053/difetti/`.
 Un simulatore alla volta, spento a fine turno. Nessuna unione, nessuna build.
 
+## Esito
+Developer, 24/12/2026. **Fatti tutti e due.** Codice: `App/RootView.swift` e `App/Intro/IntroView.swift`. Nessun testo nuovo.
+
+1. **Festa.** La causa era quella scritta sopra. Se Salute risponde prima che finisca il passaggio alla Home (0,7 secondi), quella lettura risultava più vecchia di `activeSince` e la festa restava in attesa.
+   Ora `activeSince` si segna quando finisce la presentazione, prima di rileggere Salute. Finché l'immagine della presentazione è sullo schermo non parte nessuna festa, neanche le carte dei Jolly.
+   | Prova (dati finti dell'app) | Prima | Dopo |
+   |---|---|---|
+   | Primo avvio, obiettivo già raggiunto, SE | nessuna festa in 25 s | parte quando Slo arriva alla bandiera, una volta |
+   | Lo stesso su iPhone, dalla prima schermata | non provato | parte |
+   | Chi arriva da «la nuova faccia si chiama Slo» (`debugOnboarding 0`), con «Salta» | non provato | parte; uscendo e rientrando non torna |
+   | Rivedere la presentazione, festa già vista | non provato | non torna |
+   | Obiettivo abbassato in Impostazioni e subito «Rivedi la presentazione» | non provato | niente sopra la presentazione; parte alla fine, una volta |
+   I passi di ieri: solo letto nel codice, il controllo che la lettura sia di oggi non è cambiato.
+2. **Fumetto.** Le schermate 5 e 6 su SE hanno il fumetto alto uguale (112,5 punti). SwiftUI avvisa solo quando una misura cambia, quindi quella della 6 non arrivava mai. Capitava anche al pulsante dalla 2 alla 3, senza
+   effetti visibili. Ora ogni misura porta con sé la sua schermata. Guardati tutti i passaggi in avanti, dalla 2 alla 7 su SE e dalla 1 alla 7 su iPhone: fumetti interi. Indietro non si può andare.
+   **Stesso difetto, trovato qui e corretto:** cambiando la grandezza del testo con la schermata aperta le misure si perdevano; sullo SE la spiegazione spariva e, col testo molto grande, «No, grazie» finiva in parte fuori schermo.
+
+**Prove:** 211 test, Debug e Release compilano. Revisione indipendente: nessun difetto.
+**Non provati:** Salute vera (il QA ha il caso pronto), iPhone vero, «Riduci movimento», VoiceOver, le altre lingue, versioni di iOS prima della 27.
+**Simulatore:** durante le prove l'app si è chiusa una volta, poi non si apriva più: mancava una libreria di iOS nel Simulatore stesso (`libSystem.B.dylib`). Riavviato il simulatore, non è più successo.
+
+**In `/Volumes/SSD/Temp/NEAT/t054/`:** `festa-dopo.mp4` (SE, dall'obiettivo alla festa chiusa), `festa-prima.mp4`, `festa-prima-25s.png`; `se-avviso-serale-prima-dopo.png`, `se-dopo-giro.png`, `iphone-dopo-giro.png`, `se-testo-cambiato-dopo.png`.
 ## Riprova del QA
 Codice 63e32d4 (PR #86). Ramo `qa/T-054`, rapporto breve in `ios/comms/qa/T-054.md`, PR in bozza. Solo questo:
 1. **Il caso originale con Salute vera del Simulatore:** più passi dell'obiettivo, installazione nuova, primo avvio fino ad «Andiamo!». La festa parte da sola, una volta; non torna uscendo e rientrando.

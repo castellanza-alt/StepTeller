@@ -50,8 +50,9 @@ jobs:
   build:
     name: Build simulatore e screenshot (macOS)
     needs: [registro, nucleo]
-    runs-on: macos-15
-    timeout-minutes: 40
+    # Intel: i macos-15 arm64 a volte non si liberano (23/12/2026) e il lavoro non parte mai. Più lento, da qui il limite più alto
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Seleziona Xcode
@@ -70,7 +71,7 @@ jobs:
           set -o pipefail
           xcodebuild -project StepTeller.xcodeproj -scheme StepTeller -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 \
+            -derivedDataPath build/DerivedData -packageAuthorizationProvider netrc CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 \
             || { echo "::error::Build fallita; errori:"; grep -E "error:" build.log | sort -u | head -30; exit 1; }
       - name: Screenshot chiaro e scuro
         working-directory: ios

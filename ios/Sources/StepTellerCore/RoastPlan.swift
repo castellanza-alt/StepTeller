@@ -11,6 +11,10 @@ public enum RoastPlan {
     /// Identifier prefix: not the reminder's nor the events', so each family is withdrawn on its own.
     public static let notificationPrefix = "stepteller.roast."
 
+    public static func identifier(day: String, minute: Int) -> String {
+        notificationPrefix + day + String(format: ".%02d%02d", minute / 60, minute % 60)
+    }
+
     /// One notification to schedule.
     public struct Item: Equatable, Sendable {
         public let date: Date
@@ -78,7 +82,7 @@ public enum RoastPlan {
                                                allowRecent: false, format: format, using: &rng) else { continue }
             seen.record(quote.id, level: level)
             out.append(Item(date: date, quote: quote,
-                            id: notificationPrefix + dayKey + String(format: ".%02d%02d", minute / 60, minute % 60)))
+                            id: identifier(day: dayKey, minute: minute)))
         }
         return out
     }

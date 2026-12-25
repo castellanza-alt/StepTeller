@@ -3,16 +3,15 @@ import SwiftUI
 import WidgetKit
 import StepTellerCore
 
-/// «Today's steps» widget in the «Dan Dan Dan» style: small and medium on the Home Screen (day/night theme
-/// following the system appearance) and, on the lock screen, circular, rectangular and inline. A tap opens Home.
+/// «Today's steps» widget with Slo (T-057): small and medium on the Home Screen and, on the lock screen, circular, rectangular and inline. A tap opens Home.
 struct StepsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "StepsWidget", provider: StepsTimelineProvider()) { entry in
             StepsWidgetEntryView(data: entry.data)
                 .widgetURL(URL(string: "stepteller://oggi"))
         }
-        .configurationDisplayName(L10n.text("w.gallery.name", table: L10n.widget))
-        .description(L10n.text("w.gallery.desc", table: L10n.widget))
+        .configurationDisplayName(L10n.text("w.gallery.name"))
+        .description(L10n.text("w.gallery.desc"))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
         .contentMarginsDisabled()
     }
@@ -30,26 +29,32 @@ struct StepsWidgetEntryView: View {
         case .accessoryRectangular:
             LockRectangular(data: data).containerBackground(for: .widget) { Color.clear }
         case .accessoryInline:
-            Label(data.plan.map { L10n.format("w.inline", table: L10n.widget, LocalFormat.integer($0.steps)) }
-                  ?? L10n.text("w.inline.none", table: L10n.widget), systemImage: "flame.fill")
+            Label(data.plan.map { L10n.text(Phrase("w.inline", .number($0.steps))) }
+                  ?? L10n.text("w.inline.none"), systemImage: "flag.fill")
                 .containerBackground(for: .widget) { Color.clear }
         case .systemMedium:
-            WidgetThemed { WidgetMediumView(data: data) }.containerBackground(for: .widget) { WidgetPaper() }
+            home(medium: true)
         default:
-            WidgetThemed { WidgetSmallView(data: data) }.containerBackground(for: .widget) { WidgetPaper() }
+            home(medium: false)
         }
+    }
+
+    private func home(medium: Bool) -> some View {
+        WidgetHomeView(data: data, medium: medium).containerBackground(for: .widget) { WidgetSky() }
     }
 }
 
 struct StepsEntry: TimelineEntry {
     let date: Date
     let data: WidgetSnapshot
+    /// The moment of the count compared with the usual.
+    var counted: Date? = nil
 }
 
 struct StepsTimelineProvider: TimelineProvider {
     func placeholder(in context: Context) -> StepsEntry {
         StepsEntry(date: Date(), data: WidgetSnapshot(plan: Plan(goal: 10_000, steps: 3_465, speed: SpeedTrack.defaultSpeed),
-                                                      streak: 14, jolly: 2, unit: Units.current))
+                                                      streak: 14, jolly: 2, unit: Units.current, standing: .ahead(600)))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (StepsEntry) -> Void) {
@@ -61,27 +66,43 @@ struct StepsTimelineProvider: TimelineProvider {
         Task {
             let e = await entry()
             // iOS decides when to really refresh (about every 15–60 minutes): this is only a hint.
-            completion(Timeline(entries: [e], policy: .after(WidgetReminder.nextRefresh(now: Date()))))
+            completion(Timeline(entries: [e] + later(e), policy: .after(WidgetReminder.nextRefresh(now: Date()))))
         }
+    }
+
+    /// What changes also if iOS does not call again: the comparison with the usual grows old, and after midnight there are no steps.
+    private func later(_ now: StepsEntry) -> [StepsEntry] {
+        guard now.data.plan != nil else { return [] }
+        var out: [StepsEntry] = []
+        if let counted = now.counted, let end = WidgetMoments.comparisonEnds(counted: counted, now: now.date, calendar: .current) {
+            var data = now.data
+            data.standing = nil
+            out.append(StepsEntry(date: end, data: data))
+        }
+        let plan = Plan(goal: SharedStore.goal, steps: 0, speed: SharedStore.speed, model: SharedStore.calibration.model)
+        return out + [StepsEntry(date: WidgetMoments.midnight(after: now.date, calendar: .current), data: WidgetSnapshot(plan: plan, streak: now.data.streak, jolly: now.data.jolly, unit: now.data.unit))]
     }
 
     /// Steps from Health; with the phone locked Health does not answer and the last value saved by the app is used.
     private func entry() async -> StepsEntry {
         let now = Date()
-        var steps = await WidgetHealth.todaySteps(now: now)
+        SloNote.retireRoasts()                                       // of 1.3, also before the app is opened
+        var steps = await WidgetHealth.todaySteps(now: now), comparison: UsualComparison?
         if let s = steps {
-            SharedStore.saveSteps(s, now: now)
+            comparison = SharedStore.saveSteps(s, usual: UsualFile.load()?.usual, now: now)
             await WidgetReminder.update(freshSteps: s, now: now)     // tonight's notification follows the count
             await WidgetEvents.update(freshSteps: s, now: now)       // «goal reached» as soon as the count says so
         } else {
-            steps = SharedStore.cachedStepsToday(now: now)
+            // past midnight a locked phone (or a day without a step yet) says nothing: the road starts again from 0
+            steps = SharedStore.cachedStepsToday(now: now) ?? (SharedStore.isNewDay(now: now) ? 0 : nil)
+            comparison = steps.flatMap { SharedStore.comparison(of: $0, now: now) }
         }
         let plan = steps.map {
             // same speed as the Home slider and the same calibrated cadence model as the app
             Plan(goal: SharedStore.goal, steps: $0, speed: SharedStore.speed, model: SharedStore.calibration.model)
         }
         return StepsEntry(date: now, data: WidgetSnapshot(plan: plan, streak: SharedStore.streak, jolly: SharedStore.jolly,
-                                                          unit: Units.current))
+                                                          unit: Units.current, standing: comparison?.standing), counted: comparison?.counted)
     }
 }
 

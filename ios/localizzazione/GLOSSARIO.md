@@ -114,3 +114,44 @@ Tono: NEAT dà del tu come nell'app; in JA e KO le battute usano il registro roz
 Parolacce del livello NASTY: EN fuck/shit; ES puta/mierda/carajo (spagnolo neutro); FR putain/merde/bordel; DE
 Scheiße/verdammt; PT porra/caralho/merda; JA クソ e registro; KO 씨발/존나/좆; ZH-Hans 他妈/操; ZH-Hant 幹/靠 (Taiwan).
 Niente bestemmie e niente insulti a gruppi.
+
+## 6. NEAT 2.0, Slo (T-048)
+
+Italiano approvato da William (23 e 24/12/2026). 263 righe tradotte il 24/12/2026 in `NEAT_2.0_testi_nuovi.xlsx`.
+Slo parla in prima persona ed è **femmina** ovunque la lingua lo dica (ES «lista», FR «prête», «Enchantée», PT «pronta»,
+«a Slo»). Il nome non si traduce e resta in lettere latine. «Noi» = Slo e chi legge, che camminano insieme.
+
+| Italiano | EN | ES | FR | DE | PT-BR | JA | KO | ZH-Hans | ZH-Hant |
+|---|---|---|---|---|---|---|---|---|---|
+| traguardo (il posto dove aspetta Slo) | finish line | meta | ligne d’arrivée | Ziel | linha de chegada | ゴール | 결승선 | 终点 | 終點 |
+| traguardo (i passi del giorno) | goal | objetivo | objectif | Ziel | meta | 目標 | 목표 | 目标 | 目標 |
+| la strada, il cammino | road | camino | chemin | Weg | caminho | 道 | 길 | 路 | 路 |
+| un quarto / metà / tre quarti | a quarter / halfway / three quarters | un cuarto (del camino) / la mitad / tres cuartos | un quart / la moitié / trois quarts | ein Viertel / die Hälfte / drei Viertel | um quarto (do caminho) / metade / três quartos | 4分の1 / 半分 / 4分の3 | 4분의 1 / 절반 / 4분의 3 | 四分之一 / 一半 / 四分之三 | 四分之一 / 一半 / 四分之三 |
+| avanti rispetto al solito | ahead … more than usual | por delante … más que de costumbre | de l’avance … de plus que d’habitude | vorn … mehr als sonst | na frente … a mais que o normal | いつもより…多い | 평소보다 … 많아요 | 比平时多… | 比平時多… |
+| indietro rispetto al solito | behind your usual | menos que de costumbre | de moins que d’habitude | weniger als sonst | a menos que o normal | いつもより…少なめ | 평소보다 … 적어요 | 比平时少… | 比平時少… |
+| Dai, … (la spinta della sera) | Come on, | Vamos, | Allez, | Komm, | Vai, | さあ、 | 자, | 来吧， | 來吧， |
+| bastano {min} minuti | just {min} minutes will do it | basta con {min} minutos | {min} minutes suffisent | {min} Minuten reichen | {min} minutos já bastam | {min}分あれば足りるよ | {min}분이면 돼요 | {min}分钟就够 | {min}分鐘就夠 |
+| ci ha pensato un Jolly | a Joker had your back | un Comodín al rescate | un Joker a assuré | ein Joker hat geholfen | um Coringa resolveu | おまもりが守ったよ | 지킴이가 지켜줬어요 | 护身符帮了忙 | 護身符幫了忙 |
+
+Regole nate qui:
+- **«Ne» dopo un numero** («Te ne restano 2»): dove la lingua non ha «ne» si scrive il nome del Jolly, se no sembrano giorni.
+  In tedesco serve comunque: «2.» a fine frase si legge «secondo».
+- **ES e PT, un quarto**: «cuarto» e «quarto» sono anche una stanza, quindi nelle frasi «del camino», «do caminho».
+- **PT, «anche 10 minuti»**: mai «até 10 minutos», che vuol dire «al massimo 10 minuti».
+- **ES neutro**: «Vamos», «promedio»; non «Venga», «de media», che sono della Spagna.
+- **DE, {giorno}**: due punti («Sonntag, 13. Dezember: Das Ziel…»), perché dopo «Am» la data andrebbe declinata.
+- **FR**: nei testi della 2.0 lo spazio prima di `! ? : ;` è fisso (U+00A0), così il segno non va a capo da solo.
+- **Un solo giorno**: «1 day in a row» e «1 Tag in Folge» non si dicono; EN «1-day streak», DE «1 Tag Serie».
+- **Chi legge**: in EN, DE, JA, KO e ZH le tre forme (f, m, n) sono uguali. Cambiano solo in ES, FR e PT-BR.
+
+Testi dello store della 2.0 (24/12/2026, `store.promo`, `store.description`, `novita.2.0`):
+
+| Italiano | EN | ES | FR | DE | PT-BR | JA | KO | ZH-Hans | ZH-Hant |
+|---|---|---|---|---|---|---|---|---|---|
+| tartaruga (Slo) | tortoise | tortuga | tortue | Schildkröte | tartaruga | カメ | 거북이 | 小乌龟 | 小烏龜 |
+| una città a fumetti | a comic-book city | una ciudad de cómic | une ville de bande dessinée | eine Comic-Stadt | uma cidade de quadrinhos | マンガのような街 | 만화 속 도시 | 漫画般的城市 | 漫畫般的城市 |
+| dà una spinta | gives you a nudge | te da un empujoncito | te donne un petit coup de pouce | gibt dir einen kleinen Schubs | dá um empurrãozinho | そっと背中を押す | 살짝 힘을 실어줘요 | 推你一把 | 推你一把 |
+
+- **EN**: «tortoise», non «turtle», che per gli inglesi è quella di mare. **ZH**: sempre «小», perché «乌龟» da solo è anche un insulto.
+- **«Se ne salti uno»**: si scrive «un giorno», se no sembra di saltare un Jolly.
+- **ES**: nello store ora «objetivo», come nell'app; «meta» resta solo per il traguardo e nel sottotitolo, che non cambia.

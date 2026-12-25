@@ -35,8 +35,21 @@ public struct StreakState: Sendable, Equatable {
     /// Days on which a Jolly was earned (start of day, oldest first). The days a Jolly was spent are the
     /// `.saved` ones in `statuses`. Used to announce the events once (`StreakEvents`).
     public var jollyEarnedDays: [Date] = []
+    /// The streak on the days a Jolly was earned or spent: the card tells that one, whenever it is seen.
+    public var streakAtJolly: [Date: Int] = [:]
 
     public var daysToNextJolly: Int { StreakEngine.jollyEvery - counter }
+    /// The day these numbers were counted on (start of day).
+    public var day: Date?
+    /// What the Home shows: until Slo gets to the flag (`arrived`) today's goal does not count. Numbers of an earlier day
+    /// stay as they are: nothing of today is in them.
+    public func shownStreak(arrived: Bool, today: Date) -> Int {
+        todayReached && !arrived && day == today ? streak - 1 : streak
+    }
+    /// The same for the Jolly that today's goal earns (the 15th day).
+    public func shownJolly(arrived: Bool, today: Date) -> Int {
+        todayReached && !arrived && day == today && jollyEarnedDays.last == today ? jolly - 1 : jolly
+    }
     public init() {}
 }
 
@@ -85,12 +98,13 @@ public enum StreakEngine {
                     s.longestEnd = day
                 }
                 s.statuses[day] = .reached
-                if s.counter == jollyEvery { s.jolly += 1; s.jollyEarned += 1; s.counter = 0; s.jollyEarnedDays.append(day) }
+                if s.counter == jollyEvery { s.jolly += 1; s.jollyEarned += 1; s.counter = 0; s.jollyEarnedDays.append(day); s.streakAtJolly[day] = s.streak }
             } else if s.streak > 0 && s.jolly > 0 {
                 s.jolly -= 1
                 s.jollyUsed += 1
                 s.counter = 0
                 s.statuses[day] = .saved
+                s.streakAtJolly[day] = s.streak
             } else {
                 s.streak = 0
                 s.counter = 0
@@ -106,6 +120,7 @@ public enum StreakEngine {
             day = next
         }
         // today: provisional
+        s.day = today
         receiveGifts(today)
         if (steps[today] ?? 0) >= goals.goal(on: today) {
             apply(reached: true, day: today)

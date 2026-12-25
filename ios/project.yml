@@ -8,12 +8,17 @@ options:
 packages:
   StepTellerCore:
     path: .
+  # Slo's animations (T-038, T-039). Exact: a new engine is tried on purpose, not by chance. Without a screen the binary
+  # resolves only with `-packageAuthorizationProvider netrc` (the keychain asks and nobody answers).
+  RiveRuntime:
+    url: https://github.com/rive-app/rive-ios
+    exactVersion: 6.32.1
 settings:
   base:
     # The core is Swift 6; the app stays in language mode 5 because HealthKit and SwiftUI in Xcode 26
     # raise concurrency warnings that are not needed here.
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.3"
+    MARKETING_VERSION: "2.0"
     CURRENT_PROJECT_VERSION: "1"
     COMMIT_SHA: ""
 targets:
@@ -26,13 +31,24 @@ targets:
           - Info.plist
           - StepTeller.entitlements
           - PrivacyInfo.xcprivacy
+          - Strada
+      # The Home's illustrated world (T-042), made by `scripts/strada.py`: only in the app, copied as a folder.
+      - path: App/Strada
+        type: folder
+        buildPhase: resources
       # Privacy manifest (App Store): no tracking, no data collected, UserDefaults and App Group.
       - path: App/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: Shared
+        excludes: [Mondo]
+      # Slo's still poses, copied as a folder.
+      - path: Shared/Mondo
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: StepTellerCore
         product: StepTellerCore
+      - package: RiveRuntime
       - target: StepTellerLiveActivity
     settings:
       base:
@@ -41,8 +57,6 @@ targets:
         # Liquid Glass icon (Icon Composer): `App/AppIcon.icon`, day, night, tinted and clear variants.
         # Xcode 26+ derives the iOS 17–18 images by itself.
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        # Seasonal icon (D-037): `App/AppIconNatale.icon`, chosen with `setAlternateIconName` (SeasonIcon).
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconNatale
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/StepTeller.entitlements
@@ -68,19 +82,16 @@ targets:
           - Info.plist
           - StepTellerWidgets.entitlements
           - PrivacyInfo.xcprivacy
+      - path: App/Fonts/Anton-Regular.ttf
+        buildPhase: resources
       - path: LiveActivity/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: Shared
-      # «Dan Dan Dan» style shared with the app: tokens, Anton text, shapes.
-      - path: App/Design/MangaTokens.swift
-      - path: App/Design/MangaViews.swift
-      - path: App/Design/MangaShapes.swift
-      - path: App/Fonts/Anton-Regular.ttf
-      # JA/KO/ZH titles (subset to the characters in use, scripts/font_asia.py)
-      - path: App/Fonts/DelaGothicOne-NEAT.ttf
-      - path: App/Fonts/BlackHanSans-NEAT.ttf
-      - path: App/Fonts/NotoSansSC-Black-NEAT.ttf
-      - path: App/Fonts/NotoSansTC-Black-NEAT.ttf
+        excludes: [Mondo]
+      # Slo's still poses, copied as a folder.
+      - path: Shared/Mondo
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: StepTellerCore
         product: StepTellerCore
@@ -94,8 +105,8 @@ targets:
         CFBundleDisplayName: NEAT
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UIAppFonts: [Anton-Regular.ttf, DelaGothicOne-NEAT.ttf, BlackHanSans-NEAT.ttf, NotoSansSC-Black-NEAT.ttf, NotoSansTC-Black-NEAT.ttf]
-        NSHealthShareUsageDescription: Il widget legge i tuoi passi di oggi da Salute per mostrarli e per stimare i minuti a piedi che mancano. Non scrive nulla e non invia dati fuori dal telefono.
+        UIAppFonts: [Anton-Regular.ttf]
+        NSHealthShareUsageDescription: NEAT legge passi, distanza e allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano. Non scrive nulla e non invia dati fuori dal telefono.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

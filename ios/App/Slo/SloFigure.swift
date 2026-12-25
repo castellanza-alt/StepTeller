@@ -1,0 +1,184 @@
+import MetalKit
+import OSLog
+import RiveRuntime
+import StepTellerCore
+import UIKit
+
+/// Slo herself, on a transparent ground: `slo.riv` (Designer, T-039 D2) moved by its named inputs. Until the file is in the
+/// app, or if Rive cannot open it, her still poses take her place: the names of the poses are those of the commands.
+@MainActor
+final class SloFigure: UIView {
+    /// Her frame at scale 1 and where her feet are in it.
+    static let size = CGSize(width: 280, height: 280)
+    static let feet = CGPoint(x: 140, y: 256)
+    /// Points per second at which the road goes by under her feet, walking and running, at scale 1 (spec §13); switching
+    /// on and off takes `blend` seconds, and the road speeds up and slows down with it.
+    static let walkingSpeed: CGFloat = 34.8, runningSpeed: CGFloat = 98.5
+    static let blend = 0.24
+    private static let log = Logger(subsystem: "it.castellanza.stepteller", category: "slo")
+
+    private let still = UIImageView()
+    private var stage: RiveUIView?
+    private var inputs: ViewModelInstance?
+    private var poseTask: Task<Void, Never>?
+    private var loading: Task<Void, Never>?
+    private var swapping = false
+    /// The animated Slo is the one on screen.
+    private var shown = false
+    /// Asked while she was loading: done as soon as she is there.
+    private var waiting: Gesture?
+    /// Still a picture, the animated one is coming (or not: then this ends too).
+    private(set) var isLoading = true
+
+    var light = SloLight.day { didSet { if light != oldValue { apply() } } }
+    var walking = false { didSet { if walking != oldValue { apply() } } }
+    /// Counts only while walking: long stretches at the opening.
+    var running = false { didSet { if running != oldValue { apply() } } }
+    var asleep = false { didSet { if asleep != oldValue { apply() } } }
+    var talking = false { didSet { if talking != oldValue { apply() } } }
+    /// Off screen or in the background: nothing moves.
+    var paused = true { didSet { rest(); swapIfReady() } }
+    /// Not seen yet, behind the opening face: once ready she keeps still, since two of her moving together make the other one jerk.
+    var waits = false { didSet { if waits != oldValue { rest() } } }
+    /// Reduce Motion: she only breathes.
+    var calm = false
+
+    enum Gesture: String { case waves = "saluta", cheers = "esulta", nods = "annuisce", touched = "tocco" }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        still.frame = bounds
+        still.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        addSubview(still)
+        isUserInteractionEnabled = false
+        apply()
+        loading = Task { [weak self] in await self?.load() }
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    private func load() async {
+        await FirstFrame.drawn()            // the engine's start keeps the main thread busy: the picture is on screen first
+        // the road does not wait for ever, whatever the engine does: she goes on as a picture
+        Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
+        defer { if stage == nil { loaded() } }
+        guard let url = Bundle.main.url(forResource: "slo", withExtension: "riv"), let data = try? Data(contentsOf: url) else { return }
+        do {
+            let worker = try await Worker()
+            let file = try await File(source: .data(data), worker: worker)
+            let board = try await file.createArtboard("Slo")
+            let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
+            let machine = try await board.createStateMachine("Slo", binding: model)
+            let rive = try await Rive(file: file, artboard: board, stateMachine: machine, fit: .contain(alignment: .center))
+            let view = RiveUIView(rive: rive)
+            view.frame = bounds
+            view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            view.isOpaque = false
+            view.backgroundColor = .clear
+            view.frameRate = .fps(60)
+            #if DEBUG
+            // `-stepteller.debugLateSlo 3`: no surface to draw on, so Rive's first frame comes that many seconds late.
+            let late = UserDefaults.standard.double(forKey: "stepteller.debugLateSlo")
+            if late > 0 {
+                view.frame = .zero
+                view.autoresizingMask = []
+                Task { [weak self, weak view] in try? await Task.sleep(for: .seconds(late)); if let self { view?.frame = self.bounds } }
+            }
+            #endif
+            view.isPaused = paused
+            view.alpha = 0.01                  // drawn, not seen, until it is in the pose of the picture
+            addSubview(view)
+            stage = view
+            inputs = model
+            apply()
+            swapIfReady()
+        } catch {
+            Self.log.error("slo.riv: \(error.localizedDescription)")
+        }
+    }
+
+    /// The animated Slo takes the picture's place once she has really been drawn, in the same pose. Rive draws on another
+    /// thread and on a busy phone its first frame may come seconds later; if the engine never answers, the picture stays.
+    private func swapIfReady() {
+        guard let stage, let inputs, !swapping, !paused else { return }
+        swapping = true
+        Task { [weak self] in
+            let ready = await stage.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "luce")) }) { self?.paused == false }
+            try? await Task.sleep(for: .seconds(Self.blend + 0.1))
+            guard let self else { return }
+            // covered meanwhile: again, now or at the next time
+            if self.paused || !ready { self.swapping = false; self.swapIfReady(); return }
+            stage.alpha = 1                    // together: one frame with both would show double outlines
+            self.still.isHidden = true
+            self.shown = true
+            self.rest()
+            self.loaded()
+        }
+    }
+
+    private func rest() { stage?.isPaused = paused || (waits && shown) }
+
+    private func loaded() {
+        guard isLoading else { return }
+        isLoading = false
+        if let gesture = waiting { waiting = nil; perform(gesture) }
+    }
+
+    private func apply() {
+        if !still.isHidden, poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light) }
+        guard let inputs else { return }
+        inputs.setValue(of: NumberProperty(path: "luce"), to: Float(light.number))
+        inputs.setValue(of: BoolProperty(path: "cammina"), to: walking)
+        inputs.setValue(of: BoolProperty(path: "corre"), to: running)
+        inputs.setValue(of: BoolProperty(path: "dorme"), to: asleep)
+        inputs.setValue(of: BoolProperty(path: "parla"), to: talking && !calm)
+    }
+
+    func perform(_ gesture: Gesture) {
+        if calm { return }
+        if isLoading { waiting = gesture; return }
+        if shown, let inputs { inputs.fire(trigger: TriggerProperty(path: gesture.rawValue)); return }
+        poseTask?.cancel()
+        still.image = WorldArt.slo(gesture == .waves ? .waving : gesture == .cheers ? .cheering : .happy, light)
+        poseTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.8))
+            guard !Task.isCancelled, let self else { return }
+            self.poseTask = nil
+            self.apply()
+        }
+    }
+}
+
+extension RiveUIView {
+    /// Waits until Rive has really drawn something: it draws on another thread, and on a busy phone the first frame may come
+    /// seconds later. False if it ends early because `going` says no. `ask`: any question to the engine; after `limit` answers it is taken as drawn.
+    @discardableResult
+    func firstFrame(answers limit: Int = 75, asking ask: () async throws -> Void, while going: () -> Bool) async -> Bool {
+        var answers = 0
+        while going(), !Task.isCancelled {
+            if isDrawn { return true }
+            try? await Task.sleep(for: .milliseconds(40))
+            // the engine has a surface and has answered for 3 s and more: it does draw, the pixels cannot be read
+            guard let surface, surface.drawableSize.width > 0, (try? await ask()) != nil else { continue }
+            answers += 1
+            if answers > limit { return true }
+        }
+        return false
+    }
+
+    private var surface: MTKView? { subviews.lazy.compactMap { $0 as? MTKView }.first }
+
+    /// Something is on the surface: its pixels, in small, are not all clear.
+    private var isDrawn: Bool {
+        guard let surface, surface.bounds.width > 0 else { return false }
+        let side = 24
+        var pixels = [UInt8](repeating: 0, count: side * side * 4)
+        return pixels.withUnsafeMutableBytes { bytes in
+            guard let context = CGContext(data: bytes.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+                                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            UIGraphicsPushContext(context)
+            surface.drawHierarchy(in: CGRect(x: 0, y: 0, width: side, height: side), afterScreenUpdates: false)
+            UIGraphicsPopContext()
+            return stride(from: 3, to: bytes.count, by: 4).contains { bytes[$0] > 100 }
+        }
+    }
+}

@@ -15,6 +15,7 @@ enum ReminderRefreshTask {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: nil) { task in
             let work = Task { @MainActor in
                 if let store = store() {
+                    await store.retireOldVoice()          // updated during the night, not opened yet
                     await store.refresh()                 // today's steps and, with them, tonight's reminder
                     store.scheduleReminderRefresh()       // the next one (tomorrow, or tonight if this ran early)
                 }

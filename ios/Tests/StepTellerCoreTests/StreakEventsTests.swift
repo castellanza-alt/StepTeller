@@ -42,6 +42,21 @@ final class StreakEventsTests: XCTestCase {
         XCTAssertEqual(e.first?.streak, 15)
     }
 
+    /// Earned yesterday on the 15th day, seen today with the goal already reached: the card says 15, not 16.
+    func testEarnedJollyTellsTheStreakOfItsOwnDay() {
+        let s = state(Array(repeating: 10_000, count: 16), now: at(16, 19))
+        let e = StreakEvents.events(in: s, now: at(16, 19), calendar: cal)
+        XCTAssertEqual(ids(e), ["earned.2026-11-15", "goal.2026-11-16"])
+        XCTAssertEqual(e.map(\.streak), [15, 16])
+    }
+
+    /// The same if the streak broke in the meantime.
+    func testEarnedJollyAfterABrokenStreak() {
+        let s = state(Array(repeating: 10_000, count: 15) + [0, 0, 500], now: at(18, 19), initialJolly: 0)
+        XCTAssertEqual(s.streak, 0)
+        XCTAssertEqual(StreakEvents.events(in: s, now: at(18, 19), calendar: cal).first { $0.kind == .jollyEarned }?.streak, 15)
+    }
+
     func testWouldEarnJollyFlagBeforeThe15thDay() {
         XCTAssertTrue(state(Array(repeating: 10_000, count: 14) + [500], now: at(15, 12)).todayWouldEarnJolly)
         XCTAssertFalse(state(Array(repeating: 10_000, count: 13) + [500], now: at(14, 12)).todayWouldEarnJolly)
@@ -52,6 +67,40 @@ final class StreakEventsTests: XCTestCase {
         let e = StreakEvents.events(in: s, now: at(4, 9), calendar: cal)
         XCTAssertEqual(ids(e), ["used.2026-11-03"])
         XCTAssertEqual(e.first?.jolly, 2)
+    }
+
+    /// Spent yesterday, seen today with the goal already reached: the days saved are those of yesterday.
+    func testUsedJollyTellsTheStreakItSaved() {
+        let s = state([10_000, 10_000, 2_000, 10_000], now: at(4, 19))
+        let e = StreakEvents.events(in: s, now: at(4, 19), calendar: cal)
+        XCTAssertEqual(ids(e), ["used.2026-11-03", "goal.2026-11-04"])
+        XCTAssertEqual(e.map(\.streak), [2, 3])
+    }
+
+    /// One Jolly, two missed days: the streak is lost all the same, nobody says a Jolly took care of it.
+    func testUsedJollyThatDidNotSaveTheStreakIsNotTold() {
+        func told(_ steps: [Int], _ now: Date, jolly: Int = 1) -> [StreakEvent] {
+            let s = state(steps, now: now, initialJolly: jolly)
+            let events = StreakEvents.events(in: s, now: now, calendar: cal), ledger = EventLedger(since: "2026-11-01")
+            let card = StreakEvents.toShow(events, ledger: ledger, now: now, calendar: cal)
+            XCTAssertEqual(ids(card), ids(StreakEvents.toNotify(events, ledger: ledger, now: now, calendar: cal).filter { $0.isJolly }))
+            return card
+        }
+        XCTAssertEqual(ids(told([10_000, 10_000, 0, 0, 500], at(5, 9))), [])
+        // also with a new streak started today
+        XCTAssertEqual(ids(told([10_000, 10_000, 0, 0, 10_000], at(5, 19))), [])
+        // the morning after the first missed day it was true, and with a Jolly for each day it still is
+        XCTAssertEqual(told([10_000, 10_000, 0, 500], at(4, 9)).map(\.streak), [2])
+        XCTAssertEqual(StreakEvents.popups(told([10_000, 10_000, 0, 500], at(4, 9), jolly: 2)).map(\.count), [1])
+        let both = state([10_000, 10_000, 0, 0, 500], now: at(5, 9), initialJolly: 2)
+        XCTAssertEqual(StreakEvents.events(in: both, now: at(5, 9), calendar: cal).map(\.streak), [2, 2])
+    }
+
+    /// A streak lost before does not hide a Jolly that saves the new one.
+    func testUsedJollyAfterAnOlderLostStreak() {
+        let s = state([10_000, 0, 0] + Array(repeating: 10_000, count: 15) + [0, 500], now: at(20, 9), initialJolly: 1)
+        XCTAssertEqual(s.streak, 15)
+        XCTAssertEqual(ids(StreakEvents.events(in: s, now: at(20, 9), calendar: cal).filter { $0.kind == .jollyUsed }), ["used.2026-11-19"])
     }
 
     func testTwoJolliesTheSameMorningAreTwoEventsAndOnePopup() {

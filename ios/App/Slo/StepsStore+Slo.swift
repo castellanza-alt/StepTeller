@@ -1,0 +1,148 @@
+import Foundation
+import StepTellerCore
+
+/// Slo's day (T-039): what she says and how far she had walked. The choices are the core's (`Road`, `SloVoice`).
+extension StepsStore {
+    var road: Road { Road(goal: goal) }
+    var roadPosition: Double { lacksData ? 0 : road.position(steps: steps) }
+    /// Health answers «nothing» both without permission and before the first steps of the day: with steps in the last
+    /// week it is only early.
+    /// And with a count known today, Health is only slow to open after the phone was unlocked.
+    var lacksData: Bool { showsNoDataWarning && history.refreshedAt != nil && !walkedThisWeek && (knownStepsToday() ?? 0) == 0 }
+    private var walkedThisWeek: Bool {
+        let calendar = Calendar.current, today = calendar.startOfDay(for: Date())
+        return (1...7).contains { back in
+            calendar.date(byAdding: .day, value: -back, to: today).flatMap { history.stats.byDay[$0]?.steps } ?? 0 > 0
+        }
+    }
+    /// Something is known about today: before that Slo waits, without words.
+    var knowsToday: Bool { steps > 0 || (lastUpdate != nil && (!showsNoDataWarning || history.refreshedAt != nil)) }
+
+    /// The streak on screen is the saved one or a counted one.
+    var knowsStreak: Bool { !lacksData && (history.showsCachedStreak || history.refreshedAt != nil) }
+
+    /// The longest streak and the way to the next Jolly come only from a count of the days: the saved streak does not have them.
+    var knowsDays: Bool { knowsStreak && history.counted }
+
+    func sloDay(now: Date = AppClock.now()) -> SloDay {
+        let t = Calendar.current.dateComponents([.hour, .minute], from: now)
+        let streak = history.streak
+        let minute = (t.hour ?? 0) * 60 + (t.minute ?? 0)
+        return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: minute,
+                      streak: streak.streak, willUseJolly: streak.todayWouldUseJolly, willBreak: streak.todayWouldBreak,
+                      hasData: !lacksData, stepsBefore: stepsBefore,
+                      standing: usual?.usual.standing(steps: steps, at: now, calendar: .current))
+    }
+
+    /// With made-up steps (Debug) the usual is made up too, and never saved.
+    private var usualIsMadeUp: Bool {
+        #if DEBUG
+        defaults.object(forKey: "stepteller.debugSteps") != nil
+        #else
+        false
+        #endif
+    }
+    func savedUsual() -> UsualFile? {
+        #if DEBUG
+        if usualIsMadeUp {
+            // as if counted yesterday
+            let now = AppClock.now(), calendar = Calendar.current
+            return DebugHistoryProvider.usual.map { UsualFile(day: "", usual: Usual(hourly: $0.hourly(now: now, calendar: calendar), now: now, calendar: calendar)) }
+        }
+        #endif
+        return UsualFile.load()
+    }
+
+    /// Once a day, at the first opening. No answer from Health: the last count stays, and the next opening asks again.
+    func refreshUsual(now: Date = AppClock.now()) async {
+        let today = DayKey.of(now, calendar: .current)
+        guard usual?.day != today, let new = await history.readUsual(now: now) else { return }
+        usual = UsualFile(day: today, usual: new)
+        if !usualIsMadeUp { usual?.save() }
+        if sloLine != nil { updateSloLine() }
+    }
+
+    func isSloAsleep(now: Date = AppClock.now()) -> Bool {
+        guard !lacksData else { return false }          // she is asking for something: awake at any hour
+        let t = Calendar.current.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
+        return SloDay.sleeps(minuteOfDay: m, done: plan.isDone)
+    }
+
+    private func dayNumber(_ now: Date) -> Int { Int(Calendar.current.startOfDay(for: now).timeIntervalSinceReferenceDate / 86_400) }
+
+    /// Same phrase, with the numbers of now, while the situation is the same today; otherwise another one.
+    func updateSloLine(now: Date = AppClock.now()) {
+        if let until = touchLineUntil, Date() < until { return }
+        touchLineUntil = nil
+        guard knowsToday else { return }
+        let today = DayKey.of(now, calendar: .current), day = sloDay(now: now)
+        let saved = (defaults.string(forKey: Keys.line) ?? "").split(separator: "|").map(String.init)
+        let last = saved.count == 2 ? saved[1] : nil
+        if saved.first == today, let last, let same = SloVoice.refreshed(last, day, name: userName, address: address) {
+            if sloLine != same { sloLine = same }
+            return
+        }
+        let line = SloVoice.home(day, name: userName, address: address, day: dayNumber(now), avoiding: last)
+        defaults.set(today + "|" + line.id, forKey: Keys.line)
+        sloLine = line
+    }
+
+    /// A tap on Slo: her line stays 6 s, then the one of the situation comes back. Asleep she keeps to her night words.
+    func touchSlo() {
+        guard !isSloAsleep() else { return }
+        let until = Date().addingTimeInterval(6)
+        touchLineUntil = until
+        sloLine = SloVoice.touched(day: Int.random(in: 0..<600), avoiding: sloLine?.id)
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(6.05))
+            guard let self, self.touchLineUntil == until else { return }
+            self.touchLineUntil = nil
+            self.updateSloLine()
+        }
+    }
+
+    // MARK: how far she had walked
+
+    /// Steps where Slo was left today (0 on a new day).
+    var walkedSteps: Int {
+        get {
+            let parts = (defaults.string(forKey: Keys.walked) ?? "").split(separator: ":")
+            guard parts.count == 2, parts[0] == DayKey.of(Date(), calendar: .current), let n = Int(parts[1]) else { return 0 }
+            return n
+        }
+        set {
+            defaults.set(DayKey.of(Date(), calendar: .current) + ":\(newValue)", forKey: Keys.walked)
+        }
+    }
+
+    /// The Home comes on screen: what she had walked at the last opening is «before».
+    func openedHome(keepingStop: Bool = false) {
+        dropYesterday()
+        if !keepingStop || stepsBefore == nil { stepsBefore = walkedSteps }
+    }
+}
+
+extension StepsStore {
+    /// The question on how to be spoken to has an answer.
+    var hasAddress: Bool { defaults.object(forKey: Keys.address) != nil }
+
+    /// A goal was already chosen, here or in iCloud.
+    var hasGoal: Bool { defaults.object(forKey: Keys.goal) != nil }
+
+    /// Daily average of the last 30 days, for the first launch; nil without data.
+    func usualSteps() async -> Int? {
+        #if DEBUG
+        // `-stepteller.debugAverage 6200` (0 = no data): first launch in the simulator, where Health is empty.
+        if defaults.object(forKey: "stepteller.debugAverage") != nil {
+            let n = defaults.integer(forKey: "stepteller.debugAverage")
+            return n > 0 ? n : nil
+        }
+        #endif
+        await history.refresh()
+        let calendar = Calendar.current, today = calendar.startOfDay(for: Date())
+        guard let from = calendar.date(byAdding: .day, value: -30, to: today),
+              let to = calendar.date(byAdding: .day, value: -1, to: today) else { return nil }
+        let average = history.stats.dailyAverage(from: from, to: to).steps
+        return average > 0 ? Int((Double(average) / 100).rounded()) * 100 : nil
+    }
+}

@@ -18,7 +18,7 @@ simulatore o processo resta acceso. Lo scratchpad delle sessioni solo per file p
 ## Note
 - Italiano con Will (non programma, lavora da telefono). Prima la conclusione, breve.
 - Il modello di calcolo è in `Sources/StepTellerCore`; i valori golden dei test vengono dalla web app v4.0: non cambiarli
-  senza motivo. L'interfaccia segue il handoff «Dan Dan Dan» (Home + Storico, giorno/notte): token in `App/Design/MangaTokens.swift`,
+  senza motivo. L'interfaccia è quella di Slo (2.0, T-039): token in `Shared/SloDesign.swift`,
   niente colori scritti a mano nelle viste. Jolly ogni 15 giorni (non 14 come nel handoff), minuti dal modello tarato.
 - La distribuzione passa da GitHub Actions (`.github/workflows/ios-*.yml`). Da ottobre 2026 c'è anche un Mac con Xcode e simulatori:
   build e screenshot si possono fare in locale. Linux può fare `swift test`.

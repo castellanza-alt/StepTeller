@@ -13,6 +13,7 @@ enum SharedStore {
         static let calibration = "calibration"
         static let lastSteps = "lastSteps"
         static let lastStepsDay = "lastStepsDay"
+        static let lastComparison = "lastComparison"
         static let speed = "speed"
         static let streak = "streak"
         static let jolly = "jolly"
@@ -23,11 +24,8 @@ enum SharedStore {
         static let eventsOn = "eventsOn"
         static let eventLedger = "eventLedger"
         static let goalReach = "goalReach"
-        static let seasonal = "stepteller.seasonal"
         static let jollyGifts = "jollyGifts"
-        static let forcedSeason = "debugSeason"
-        static let voiceLevel = "voiceLevel"
-        static let nastyMemory = "nastyMemory"
+        static let oldVoiceSince = "oldVoiceSince"
     }
 
     /// Speed of the Home slider (km/h): the widget computes its minutes with the same one. On the slider's step of
@@ -127,12 +125,10 @@ enum SharedStore {
         set { defaults.set(newValue?.encoded, forKey: Keys.goalReach) }
     }
 
-    // MARK: seasonal themes (see SeasonalTheme)
-
-    /// «Seasonal themes» switch, as in Settings (default yes).
-    static var seasonalOn: Bool {
-        get { defaults.object(forKey: Keys.seasonal) != nil ? defaults.bool(forKey: Keys.seasonal) : true }
-        set { defaults.set(newValue, forKey: Keys.seasonal) }
+    /// Day 2.0 ran for the first time, app or widget: the notifications of 1.3 are looked for from then (`OldVoicePlan`).
+    static var oldVoiceSince: String? {
+        get { defaults.string(forKey: Keys.oldVoiceSince) }
+        set { defaults.set(newValue, forKey: Keys.oldVoiceSince) }
     }
 
     /// Christmas gifts received (`JollyGift.Ledger`), copy in the App Group: the main copy is in the app's
@@ -142,33 +138,33 @@ enum SharedStore {
         set { defaults.set(newValue.days, forKey: Keys.jollyGifts) }
     }
 
-    // MARK: NEAT's voice (see NastyVoice)
-
-    /// Level chosen in Settings, copy for the widget (the main one is in the app's UserDefaults, iCloud, Backup).
-    /// Without a value, the level of whoever has none (D-047).
-    static var voiceLevel: NastyLevel {
-        get { NastyLevel.saved(defaults.string(forKey: Keys.voiceLevel)) ?? .standard }
-        set { defaults.set(newValue.rawValue, forKey: Keys.voiceLevel) }
-    }
-
-    /// Lines already seen, per level (T-022 §2): on the phone only, never in iCloud or the Backup.
-    static var nastyMemory: NastyMemory {
-        get { NastyMemory.decoded(defaults.data(forKey: Keys.nastyMemory)) ?? NastyMemory() }
-        set { defaults.set(newValue.encoded(), forKey: Keys.nastyMemory) }
-    }
-
-    #if DEBUG
-    /// Season forced by the launch argument `-stepteller.season` (Debug only), for the widget too.
-    static var forcedSeason: String? {
-        get { defaults.string(forKey: Keys.forcedSeason) }
-        set { defaults.set(newValue, forKey: Keys.forcedSeason) }
-    }
-    #endif
-
-    /// Last count read from Health, with the day it refers to.
-    static func saveSteps(_ steps: Int, now: Date = Date(), calendar: Calendar = .current) {
+    /// Last count read from Health, with the day it refers to, and how it compares with the usual (`nil` if it cannot be read now).
+    @discardableResult
+    static func saveSteps(_ steps: Int, usual: Usual?, now: Date = Date(), calendar: Calendar = .current) -> UsualComparison? {
+        let comparison = UsualComparison.after(steps: steps, now: now, usual: usual, saved: savedComparison, calendar: calendar)
         defaults.set(steps, forKey: Keys.lastSteps)
         defaults.set(calendar.startOfDay(for: now), forKey: Keys.lastStepsDay)
+        savedComparison = comparison
+        return comparison
+    }
+
+    /// Next to the last count and protected like it; the usual itself stays in `UsualFile`.
+    private static var savedComparison: UsualComparison? {
+        get { defaults.data(forKey: Keys.lastComparison).flatMap { try? JSONDecoder().decode(UsualComparison.self, from: $0) } }
+        set { defaults.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: Keys.lastComparison) }
+    }
+
+    /// The comparison of these steps, the last ones counted; taken away once it no longer holds.
+    static func comparison(of steps: Int, now: Date = Date(), calendar: Calendar = .current) -> UsualComparison? {
+        guard let saved = savedComparison else { return nil }
+        if !saved.holds(steps: saved.steps, now: now, calendar: calendar) { savedComparison = nil }
+        return saved.holds(steps: steps, now: now, calendar: calendar) ? saved : nil
+    }
+
+    /// A count of an earlier day: today has begun, and nobody has walked yet as far as one knows.
+    static func isNewDay(now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        guard let day = defaults.object(forKey: Keys.lastStepsDay) as? Date else { return false }
+        return day < calendar.startOfDay(for: now) && !calendar.isDate(day, inSameDayAs: now)
     }
 
     /// The last count, only if it is today's.

@@ -12,11 +12,13 @@ struct NumberField: View {
     let onEdit: (Int) -> Void
     var isFocused: FocusState<Bool>.Binding
 
+    @Environment(\.slo) private var c
     @State private var text = ""
     @State private var skipNext = false   // a text change made by code is not an edit by the user
 
     var body: some View {
-        TextField(placeholder, text: $text)
+        TextField("", text: $text, prompt: Text(placeholder).foregroundColor(c.muted))
+            .environment(\.colorScheme, c.colorScheme)       // the keyboard with the light of the page, not with the clock
             .keyboardType(.numberPad)
             .multilineTextAlignment(alignment)
             .focused(isFocused)

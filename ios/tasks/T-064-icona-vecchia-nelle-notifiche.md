@@ -31,4 +31,43 @@ Regole di sempre: test, Debug e Release, revisione indipendente del solo cambio,
 build lo chiedo io a William.
 
 ## Esito
-(Developer)
+**Developer, 25/12/2026: riprodotto nel Simulatore (iPhone 17, iOS 27.0). Corretto per chi aggiorna dalla 1.x con l'icona di Natale accesa. Sul telefono di William l'aggiornamento da solo non basta: serve un riavvio.**
+
+### Causa
+- È la memoria delle icone di iOS: dopo un aggiornamento le notifiche tengono il disegno di prima. Banner e Centro Notifiche mostrano la suola; Home, Spotlight e Impostazioni › App hanno subito Slo.
+- Con 3a1bd62 l'app legge `supportsAlternateIcons = false` e `alternateIconName = nil`: `retireIcon()` usciva subito, senza chiamare `setAlternateIconName(nil)`. Nessun errore da leggere, e non poteva correggere nulla.
+- iOS **non** ricorda la scelta dopo la 2.0 senza icona alternativa: rimessa la 1.3 sopra, la Home ha la suola normale.
+- Succede anche a chi aveva l'icona **normale** della 1.x: il Natale non c'entra, c'entra che l'icona è cambiata.
+
+### Cosa si vede nelle notifiche
+| Percorso | Dopo l'aggiornamento e la prima apertura | Dopo un riavvio |
+|---|---|---|
+| 1.x con Natale → 3a1bd62 | suola (sempre) | Slo (1 su 1) |
+| 1.2.1 o 1.3 con Natale → build corretta | **Slo, 9 su 9** (fino all'apertura, suola) | Slo (4 su 4) |
+| 1.3 con Natale → 3a1bd62 → build corretta (William) | suola, 4 su 4 | **Slo, 1 su 1** |
+| 1.3 con icona normale → 3a1bd62 o build corretta | suola normale, 4 su 4 | non provato |
+| Installazione da zero | Slo in Home, nessun avviso | |
+
+### Cambiato
+- `App/AppIconNatale.icon`, copia di `AppIcon.icon`, di nuovo fra le icone alternative: il nome che iOS ricorda ora porta a Slo. Pesa qualche MB in più nella build di prova (`Assets.car` da 3,6 a 7,2 MB).
+- Tolto `OldVoice.retireIcon()`: con due disegni uguali il ritorno all'icona normale non cambia nulla e mostra l'avviso di iOS. Senza chiamate non c'è errore da scrivere nel log (punto 3).
+- `check_icon.py`: le due icone devono essere uguali, l'impostazione deve esserci, nessun `setAlternateIconName` nell'app. README e CHANGELOG aggiornati.
+
+### Provato e scartato
+- **Cambio d'icona fatto dall'app:** mostra l'avviso di iOS e non è affidabile. Sul percorso di William 2 riusciti su 3; nel terzo è tornata la suola di Natale **anche nella Home**. Fallito anche con l'icona normale (1 su 1) e sulla 1.3 (3 su 3).
+- **Nome nuovo per l'icona principale:** nessun effetto, 2 percorsi su 2.
+
+### Verifiche
+222 test, Debug e Release (simulatore e dispositivo), `registro.py`, `check_icon.py`, revisione indipendente (nessun difetto bloccante).
+
+### Non provato
+- iPhone vero: la memoria delle icone può comportarsi in modo diverso, e lì non so se il riavvio basta.
+- Notifiche mandate con `simctl push`, non il promemoria vero delle 20:30. Blocco schermo con telefono bloccato non guardato (visto il Centro Notifiche); «Impostazioni › Notifiche» nel Simulatore non c'è.
+
+### Per il Director
+- **William:** riavviare l'iPhone e guardare la prossima notifica. Si può fare già con la 1.267.1, senza build nuova.
+- `store/note_revisore.txt` parla ancora del tema di Natale e di `setAlternateIconName`: da riscrivere prima di inviare la 2.0.
+
+### Director, 25/12/2026: tolta dalla 2.0
+Il collaudo T-066 ha trovato che, aggiornando dalla 1.2.1 con l'icona di Natale accesa, con questa correzione la suola di Natale resta sulla **Home** fino al riavvio (3 su 3, iPhone 17 Pro Max, iOS 27); con 3a1bd62 la Home cambia subito. La Home si vede di più:
+si invia la 1.267.1, cioè 3a1bd62, provata da William, e l'icona vecchia nelle notifiche fino al riavvio resta un difetto noto (D-082). Causa probabile, non dimostrata: se il nome dell'icona alternativa non cambia, la Home tiene il disegno vecchio.

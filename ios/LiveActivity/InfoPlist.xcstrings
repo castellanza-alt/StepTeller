@@ -2,67 +2,67 @@
   "sourceLanguage" : "it",
   "strings" : {
     "NSHealthShareUsageDescription" : {
-      "comment" : "p.health.widget: Lo stesso, per il widget. Limite: ≤ 200.",
+      "comment" : "p.health.widget: Permessi (finestra di iOS). Lo stesso, per il widget. Limite: ≤ 200.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Widget liest heutige Schritte aus Health, um sie anzuzeigen und die übrigen Gehminuten zu schätzen. Schreibt nichts und sendet keine Daten vom Handy."
+            "value" : "NEAT liest Schritte, Strecke und Trainings aus Health, um Slo gehen zu lassen und dir zu sagen, wie viele Minuten noch fehlen. NEAT schreibt nichts, und deine Daten verlassen dein iPhone nicht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The widget reads today's steps from Health to display them and estimate the walking minutes left. It writes nothing and sends no data off your phone."
+            "value" : "NEAT reads steps, distance and workouts from Health to make Slo walk and to tell you how many minutes are left. It writes nothing and sends no data off your phone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El widget lee tus pasos de hoy de Salud para mostrarlos y estimar los minutos que te quedan andando. No escribe nada ni envía datos fuera del teléfono."
+            "value" : "NEAT lee pasos, distancia y entrenamientos de Salud para hacer caminar a Slo y decirte cuántos minutos faltan. No escribe nada ni envía datos fuera del teléfono."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le widget lit tes pas du jour dans Santé pour les afficher et estimer les minutes de marche restantes. Aucune écriture ni envoi de données hors du téléphone."
+            "value" : "NEAT lit les pas, la distance et les entraînements dans Santé pour faire marcher Slo et te dire combien de minutes il reste. L’app n’écrit rien et n’envoie aucune donnée hors du téléphone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il widget legge i tuoi passi di oggi da Salute per mostrarli e per stimare i minuti a piedi che mancano. Non scrive nulla e non invia dati fuori dal telefono."
+            "value" : "NEAT legge passi, distanza e allenamenti da Salute per far camminare Slo e dirti quanti minuti mancano. Non scrive nulla e non invia dati fuori dal telefono."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウィジェットはヘルスケアから今日の歩数を読み取って表示し、あと何分歩く必要があるかを推定します。データの書き込みやスマホ外への送信は行いません。"
+            "value" : "NEATはヘルスケアから歩数、距離、ワークアウトを読み取り、Sloを歩かせ、あと何分かをお知らせします。データの書き込みや、iPhoneの外への送信は行いません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "위젯은 건강 앱에서 오늘 걸음 수를 읽어 표시하고, 더 걸어야 할 시간을 추정합니다. 데이터를 쓰거나 휴대폰 밖으로 보내지 않습니다."
+            "value" : "NEAT는 건강 앱에서 걸음 수, 거리, 운동 기록을 읽어 Slo를 걷게 하고 몇 분 남았는지 알려줍니다. 데이터를 쓰거나 휴대폰 밖으로 보내지 않습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O widget lê seus passos de hoje no Saúde para mostrá-los e estimar os minutos de caminhada restantes. Não grava nada nem envia dados para fora do celular."
+            "value" : "O NEAT lê passos, distância e exercícios no Saúde para fazer a Slo caminhar e dizer quantos minutos faltam. Não grava nada nem envia dados para fora do celular."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "小组件从“健康”读取今日步数，用于显示步数并估算还需步行的分钟数。不写入任何内容，也不向手机外发送数据。"
+            "value" : "NEAT从“健康”读取步数、距离和体能训练，让Slo行走，并告诉你还差多少分钟。不写入任何内容，也不向手机外发送数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "小工具從「健康」讀取今日步數，用於顯示步數並估算還需步行的分鐘數。不寫入任何內容，也不向手機外傳送資料。"
+            "value" : "NEAT從「健康」讀取步數、距離和體能訓練，讓Slo行走，並告訴你還差多少分鐘。不寫入任何內容，也不向手機外傳送資料。"
           }
         }
       }

@@ -1,64 +1,97 @@
 {
-  "fill": {
-    "solid": "srgb:0.04706,0.04706,0.04706,1.00000"
-  },
-  "groups": [
-    {
-      "name": "Suola",
-      "layers": [
-        {
-          "name": "rosso",
-          "image-name": "rosso.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "tinted",
-              "value": {
-                "solid": "extended-gray:1.00000,1.00000"
-              }
-            }
-          ]
-        }
-      ],
-      "lighting": "combined",
-      "specular": true,
-      "shadow": {
-        "kind": "layer-color",
-        "opacity": 0.4
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
-      }
-    },
-    {
-      "name": "Scarpa",
-      "layers": [
-        {
-          "name": "bianco",
-          "image-name": "bianco.svg",
-          "glass": false,
-          "opacity-specializations": [
-            {
-              "appearance": "tinted",
-              "value": 0.6
-            }
-          ]
-        }
-      ],
-      "lighting": "combined",
-      "specular": true,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
-      }
+ "fill-specializations": [
+  {
+   "value": {
+    "linear-gradient": [
+     "srgb:0.03922,0.18431,0.58824,1.00000",
+     "srgb:0.03922,0.11765,0.36863,1.00000"
+    ],
+    "orientation": {
+     "start": {
+      "x": 0.5,
+      "y": 0
+     },
+     "stop": {
+      "x": 0.5,
+      "y": 1
+     }
     }
-  ],
-  "supported-platforms": {
-    "squares": "shared"
+   }
+  },
+  {
+   "appearance": "dark",
+   "value": {
+    "linear-gradient": [
+     "srgb:0.03922,0.07059,0.21961,1.00000",
+     "srgb:0.01961,0.03137,0.09412,1.00000"
+    ],
+    "orientation": {
+     "start": {
+      "x": 0.5,
+      "y": 0
+     },
+     "stop": {
+      "x": 0.5,
+      "y": 1
+     }
+    }
+   }
   }
+ ],
+ "groups": [
+  {
+   "name": "Slo",
+   "layers": [
+    {
+     "name": "slo",
+     "image-name": "slo.svg",
+     "glass": false
+    }
+   ],
+   "specular": false,
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0.3
+   },
+   "translucency": {
+    "enabled": false,
+    "value": 0
+   }
+  },
+  {
+   "name": "Linee",
+   "layers": [
+    {
+     "name": "linee",
+     "image-name": "linee.svg",
+     "glass": false,
+     "opacity-specializations": [
+      {
+       "value": 1
+      },
+      {
+       "appearance": "dark",
+       "value": 0.8
+      },
+      {
+       "appearance": "tinted",
+       "value": 0.45
+      }
+     ]
+    }
+   ],
+   "specular": false,
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0
+   },
+   "translucency": {
+    "enabled": false,
+    "value": 0
+   }
+  }
+ ],
+ "supported-platforms": {
+  "squares": "shared"
+ }
 }

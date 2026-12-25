@@ -29,6 +29,7 @@ Una sezione per versione, la più recente in cima. L'intestazione dice **la veri
 ## 1.1 — su TestFlight, build 1.95.1                           il codice è quello della build 1.95.1
 ## 1.1 — inviata ad Apple il 3 novembre 2026, build 1.95.1     in revisione
 ## 1.1 — pubblicata il 5 novembre 2026, build 1.95.1           sullo store (definitivo)
+## 1.3 — ritirata l'11 dicembre 2026, build 1.212.1            mai uscita: il lavoro è passato a una versione dopo (D-049)
 ```
 
 Regole, controllate da `scripts/registro.py`:

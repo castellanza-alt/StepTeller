@@ -18,10 +18,17 @@ final class HealthKitStepsProvider: StepsProvider, @unchecked Sendable {
 
     var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
 
+    private var read: Set<HKObjectType> { [stepType, distanceType, HKObjectType.workoutType()] }
+
+    func wouldAsk() async -> Bool {
+        guard isAvailable else { return false }
+        return (try? await store.statusForAuthorizationRequest(toShare: [], read: read)) == .shouldRequest
+    }
+
     func requestAccess() async {
         guard isAvailable else { return }
         // No writing: toShare is empty. The outcome does not say whether permission was granted.
-        try? await store.requestAuthorization(toShare: [], read: [stepType, distanceType, HKObjectType.workoutType()])
+        try? await store.requestAuthorization(toShare: [], read: read)
     }
 
     func steps(from startOfDay: Date, to now: Date) async -> Int? {

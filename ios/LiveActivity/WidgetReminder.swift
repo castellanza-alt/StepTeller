@@ -26,18 +26,10 @@ enum WidgetReminder {
             log.notice("widget: goal reached with \(freshSteps) steps, reminder cancelled")
             return
         }
-        // the same voice as the app's (same line for the same day: the body changes only with the numbers)
-        let fire = (trigger as? UNCalendarNotificationTrigger)?.dateComponents
-            ?? calendar.dateComponents([.year, .month, .day, .hour, .minute], from: now)
-        let text = NastyVoice.reminder(ReminderText.content(message, unit: Units.current), message: message, fire: fire,
-                                       calendar: calendar)
-        guard text.body != pending.content.body else { log.notice("widget: reminder already up to date"); return }
-        let content = UNMutableNotificationContent()
-        content.title = text.title
-        content.body = text.body
-        content.sound = .default
+        let text = L10n.text(SloVoice.reminder(message))
+        guard text != ReminderContent(title: pending.content.title, body: pending.content.body) else { log.notice("widget: reminder already up to date"); return }
         // same identifier and trigger: the request replaces the old one
-        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        try? await center.add(UNNotificationRequest(identifier: id, content: SloNote.content(text), trigger: trigger))
         log.notice("widget: reminder rewritten with \(freshSteps) steps")
     }
 

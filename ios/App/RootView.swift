@@ -1,260 +1,390 @@
-import SwiftUI
 import StepTellerCore
+import SwiftUI
 
-enum AppScreen { case home, history }
+enum AppPage { case history, settings }
 
-/// Root of the app: theme (day/night), the chosen screen (Home ↔ History with a horizontal transition),
-/// the fixed top bar and the goal celebration.
+/// Root of the app: the light (day, evening, night), Slo's introduction or the Home with History and Settings over it,
+/// the celebrations. At a cold launch the Home is there from the first frame, under Slo's big face when it comes (`OpeningFace`).
 struct RootView: View {
     @Environment(StepsStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(ThemeMode.storageKey) private var themeModeRaw = ThemeMode.system.rawValue
-    @State private var screen: AppScreen
-    @State private var showSettings: Bool
+    @State private var page: AppPage?
     /// Day (yyyy-MM-dd) of the last «Goal reached» celebration: one per day.
     @AppStorage("stepteller.celebratedDay") private var celebratedDay = ""
-    @State private var celebrating = false
-    /// 0.3 s between one pop-up and the next (T-005 §1.1).
-    @State private var popupPause = false
-    /// The seasonal icon is due (splash ended, back in the foreground, introduction done): it waits until no
-    /// celebration or pop-up is on screen or about to be (T-013).
-    /// `checkAfter`: the events must have been checked after this instant (the activation, or the end of the
-    /// introduction, when Health is first read).
-    @State private var iconDue: (at: Date, checkAfter: Date)?
-    @State private var iconWatching = false
+    /// The celebration going on, its clock, and the day it is of.
+    @State private var onStage: PartyItem?
+    @State private var show = PartyShow()
+    @State private var stageDay = Date.distantPast
+    /// One is due and waits for Slo to stop.
+    @State private var partyComing = false
+    /// Slo is at the flag and the reading of the Jolly days is not over: her shout waits for it.
+    @State private var flagWaits = false
     /// Last launch (or return to the foreground): the celebration waits for a history reread since then,
     /// otherwise the streak would show today only («1 day in a row»).
     @State private var activeSince = Date()
-    /// Introduction: at first launch until completed; afterwards only when asked from Settings.
+    /// First launch not done yet; who used NEAT before meets Slo once (D-059); a replay only from Settings.
     @AppStorage(Onboarding.doneKey) private var onboardingDone = false
-    @State private var replayingIntro = false
-    @State private var introStartPage = 0
+    @AppStorage(Onboarding.sloKey) private var sloMet = false
+    @State private var replaying = false
+    /// The introduction was done before Slo had an entrance: once more, once only. Decided at launch.
+    @State private var meetingAgain = false
+    /// This launch has decided already: a window that iOS makes again is not a new launch.
+    private static var opened = false
+    /// The introduction is over: the Home is already under it, drawn, while it fades.
+    @State private var leavingIntro = false
+    @State private var remote = WorldRemote()
+    /// History or Settings have scrolled: the clock is on their own ground.
+    @State private var clockOnPage = false
+    /// The launch screen's blue, until the first frame is drawn: then it fades.
+    @State private var launching = true
+    /// The blue is gone, and Slo's big face with it: she may go.
+    @State private var launched = false
+    /// Slo's big face over the Home, from the second launch on (T-059).
+    @State private var face: OpeningFace?
     /// Debug only: with fake steps (screenshots) the introduction does not show, unless `debugOnboarding`.
     private let skipIntro: Bool
+    private let debugPath: Onboarding.Path?
+    private let debugScreen: Int?
 
     init() {
-        var s = AppScreen.home
-        var sheet = false
-        var intro = false
-        var introPage = 0
-        var skip = false
+        var first: AppPage?
+        var skip = false, path: Onboarding.Path?, screen: Int?
         #if DEBUG
         let d = UserDefaults.standard
-        if d.string(forKey: "stepteller.debugTab") != nil { s = .history }
-        sheet = d.object(forKey: "stepteller.debugSheet") != nil
-        // Screenshots: `-stepteller.debugOnboarding 1…4` opens the introduction on that page.
+        if d.string(forKey: "stepteller.debugTab") != nil { first = .history }
+        if d.object(forKey: "stepteller.debugSheet") != nil { first = .settings }
+        // Screenshots: `-stepteller.debugOnboarding 0…7` opens the introduction on that screen; 0, or with
+        // `-stepteller.debugExisting 1`, on the path of who already uses NEAT.
         if d.object(forKey: "stepteller.debugOnboarding") != nil {
-            intro = true
-            introPage = min(max(d.integer(forKey: "stepteller.debugOnboarding"), 1), Onboarding.pageCount) - 1
+            let n = min(max(d.integer(forKey: "stepteller.debugOnboarding"), 0), 7)
+            screen = n
+            path = n == 0 || d.bool(forKey: "stepteller.debugExisting") ? .existing : .new
         } else if ProcessInfo.processInfo.arguments.contains("-stepteller.debugSteps") {
-            skip = true                    // also with `-1`, which UserDefaults does not read as a value
+            // also with `-1`, which UserDefaults does not read as a value. `-stepteller.debugLaunch 1`: the true launch, with those steps
+            skip = !d.bool(forKey: "stepteller.debugLaunch")
         }
         #endif
-        _screen = State(initialValue: s)
-        _showSettings = State(initialValue: sheet)
-        _replayingIntro = State(initialValue: intro)
-        _introStartPage = State(initialValue: introPage)
+        _page = State(initialValue: first)
+        _replaying = State(initialValue: path != nil)
+        let meets = !skip && path == nil && Onboarding.meetsAgain(), saved = UserDefaults.standard
+        let launches = !skip && path == nil && !Self.opened, done = saved.bool(forKey: Onboarding.doneKey), met = saved.bool(forKey: Onboarding.sloKey)
+        _meetingAgain = State(initialValue: meets)
         skipIntro = skip
+        debugPath = path
+        debugScreen = screen
+        if launches, Opening.showsFace(introDone: done, sloMet: met, meetsAgain: meets), Onboarding.showsCloseUp {
+            _face = State(initialValue: OpeningFace())
+            IntroScene.prepare()
+        }
+        if introPath != nil, path != .replay, (screen ?? 0) <= 1, Onboarding.entranceDue { IntroScene.prepare() }
     }
 
-    private var showsIntro: Bool { (!onboardingDone && !skipIntro) || replayingIntro }
-
+    private var introPath: Onboarding.Path? {
+        if replaying { return debugPath ?? .replay }
+        if skipIntro { return nil }
+        if !onboardingDone { return .new }
+        return sloMet && !meetingAgain ? nil : .existing
+    }
+    private var showsIntro: Bool { introPath != nil }
     private var themeMode: ThemeMode { ThemeMode(rawValue: themeModeRaw) ?? .system }
 
+    /// Celebration on screen, only where it can be seen.
+    private var party: PartyItem? { page == nil && !showsIntro ? onStage : nil }
+
     var body: some View {
-        TimelineView(.everyMinute) { timeline in
-            let palette = MangaPalette.of(themeMode.resolve(systemScheme: systemScheme, now: timeline.date))
-            // read here so a change of the switch redraws (SeasonalTheme reads its App Group copy)
-            let _ = store.seasonalThemesOn
-            let season = SeasonalTheme.active(now: timeline.date)
-            GeometryReader { geo in
-                let size = CGSize(width: geo.size.width,
-                                  height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom)
-                let s = size.width / Manga.frameWidth
-                let rowTop = max(Manga.statusBarHeight, geo.safeAreaInsets.top / s)
-                ZStack(alignment: .top) {
-                    palette.paper
-                    if !showsIntro {
-                    Group {
-                        switch screen {
-                        case .home:
-                            // child gestures (slider on the road) take precedence over the swipe
-                            HomeView(size: size, covered: showSettings || celebrating || !store.popups.isEmpty)
-                                .contentShape(Rectangle())
-                                .gesture(swipe(to: .history))
-                                .transition(.move(edge: .leading))
-                        case .history:
-                            // simultaneous, otherwise it blocks vertical scrolling
-                            HistoryView(size: size)
-                                .simultaneousGesture(swipe(to: .home))
-                                .transition(.move(edge: .trailing))
+        TimelineView(.everyMinute) { _ in
+            let light = light
+            let palette = SloPalette.of(light, strong: contrast == .increased)
+            ZStack {
+                palette.sky.ignoresSafeArea()
+                if let introPath {
+                    IntroView(path: introPath, startAt: debugScreen, launching: !launched) { introDone() }.transition(.opacity).zIndex(4)
+                }
+                if introPath == nil || leavingIntro {
+                    HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, face: face, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
+                             onHistory: { show(.history) }, onSettings: { show(.settings) })
+                        .accessibilityHidden(page != nil || party != nil)
+                    if let party {
+                        PartyView(item: party, show: show, onClose: closeParty).id(party.id).transition(.opacity).zIndex(1)
+                    }
+                    if let page {
+                        Group {
+                            switch page {
+                            case .history: HistoryView { show(nil) }
+                            case .settings: SettingsView(onBack: { show(nil) }, onReplayIntro: replay)
+                            }
                         }
-                    }
-                    MangaCanvas(width: size.width, height: rowTop + Manga.topBarHeight - Manga.statusBarHeight) {
-                        TopBar(screen: screen, streak: store.history.streak.streak, jolly: store.history.streak.jolly,
-                               rowTop: rowTop,
-                               onNav: navigate, onSettings: { showSettings = true })
-                    }
-                    if celebrating {
-                        GoalCelebration(steps: store.steps, goal: store.goal, streak: store.history.streak.streak) {
-                            celebrating = false
-                        }
-                        .transition(.opacity)
-                        .zIndex(1)
-                    } else if let popup = store.popups.first, scenePhase == .active, !showSettings, !popupPause {
-                        // Jolly used, then earned, then the goal celebration; one at a time, only when it can be seen
-                        // (taken away by Settings or the background, it comes back later)
-                        JollyPopup(item: popup) { nextPopup() }
-                            .id(popup.id)
-                            .transition(.opacity)
-                            .zIndex(1)
-                    }
+                        .simultaneousGesture(DragGesture(minimumDistance: 24, coordinateSpace: .global).onEnded { v in
+                            // the usual swipe back from the edge
+                            if v.startLocation.x < 28, v.translation.width > 70, abs(v.translation.width) > abs(v.translation.height) * 1.5 { show(nil) }
+                        })
+                        .transition(still ? .opacity : .move(edge: .trailing))
+                        .zIndex(2)
                     }
                 }
-                .frame(width: size.width, height: size.height)
-                .ignoresSafeArea()
+                if launching { Color(.launchBackground).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true).transition(.opacity).zIndex(9) }
             }
-            .overlay {
-                // outside the full-screen canvas: respects safe areas and keyboard
-                if showsIntro {
-                    OnboardingView(startPage: introStartPage, isReplay: onboardingDone) {
-                        withAnimation(.easeInOut(duration: Manga.navDuration)) {
-                            onboardingDone = true
-                            replayingIntro = false
-                        }
-                        iconDue = (Date(), Date())    // the seasonal icon waits for the end of the introduction
-                        watchIcon()
-                    }
-                    .transition(.opacity)
-                }
-            }
-            .environment(\.manga, palette)
-            .environment(\.season, season)
-            .preferredColorScheme(themeMode == .system ? nil : palette.colorScheme)
-            .sheet(isPresented: $showSettings) {
-                SettingsSheet(onReplayIntro: {
-                    showSettings = false
-                    introStartPage = 0
-                    withAnimation(.easeInOut(duration: Manga.navDuration)) { replayingIntro = true }
-                })
-                    .environment(\.manga, palette)
-                    .preferredColorScheme(themeMode == .system ? nil : palette.colorScheme)
-            }
+            .environment(\.slo, palette)
+            .animation(.easeInOut(duration: page == nil ? 0.8 : 0.3), value: light)
+            .onPreferenceChange(ClockOnPage.self) { clockOnPage = $0 }
+            // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
+            .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
         }
+        // covered or left, she does not wait: the Home is there
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in face?.end() }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) { _ in
+            if UIAccessibility.isVoiceOverRunning { face?.end() }
+        }
+        .onChange(of: still) { _, now in if now { face?.end() } }
         .onOpenURL { url in
             // widget: `stepteller://oggi` opens Home
-            guard url.scheme == "stepteller", url.host == "oggi", screen != .home else { return }
-            navigate()
+            if url.scheme == "stepteller", url.host == "oggi" { openHome() }
         }
         // Health, observation and reminders start only once the introduction is done.
-        .task(id: showsIntro) { if !showsIntro { await store.start() } }
-        .onAppear { celebrateIfNeeded() }
+        .task(id: showsIntro) {
+            // Health does not wait for it: just switched on, iOS may take many seconds to answer
+            Task { await store.retireOldVoice() }
+            if !showsIntro { await store.start() }
+            // and its first answer may be an empty list: once more, later
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { await store.retireOldVoice() }
+        }
+        .onAppear {
+            Self.opened = true
+            // the notification that launched the app may have been told before this view was there
+            if store.homeRequests > 0 { openHome() }
+            face?.load(night: light == .night)
+            callParty()
+        }
+        .onChange(of: store.popups.first) { _, _ in callParty() }
+        .onChange(of: store.walkedSteps) { _, _ in callParty() }
+        .onChange(of: show.now) { _, _ in markSeen() }
+        .task {
+            await FirstFrame.drawn()
+            if let face, await face.isReady() {
+                withAnimation(.easeOut(duration: OpeningFace.melts)) { launching = false }
+                await face.play()
+            } else {
+                face?.end()
+                withAnimation(.easeOut(duration: 0.4)) { launching = false }
+                try? await Task.sleep(for: .seconds(0.45))
+            }
+            launched = true
+            if UIApplication.shared.applicationState == .active { Onboarding.launched() }
+        }
         .onChange(of: scenePhase) { _, phase in
             Task {
-                if phase == .active { await store.becameActive() }
+                if phase == .active { if !showsIntro { await store.becameActive() } }
                 else if phase == .background { await store.becameInactive() }
             }
-            if phase == .active { activeSince = Date(); celebrateIfNeeded() }
+            if phase != .inactive { Task { await store.retireOldVoice() } }
+            if phase == .active {
+                activeSince = Date()
+                store.dropYesterday()
+                // a card left open yesterday is not today's
+                if onStage?.isGoal == true, !Calendar.current.isDateInToday(stageDay) { show.stop(); onStage = nil }
+                markSeen()
+                callParty()
+            } else if phase == .background, onStage != nil { show.finish() }
         }
-        .onChange(of: store.plan.isDone) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.lastUpdate) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.history.refreshedAt) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.eventsCheckedAt) { _, _ in celebrateIfNeeded() }
-        .onChange(of: store.iconRequests) { _, _ in iconDue = (Date(), store.iconCheckAfter); watchIcon() }
-        .onChange(of: store.homeRequests) { _, _ in
-            // a notification was tapped: the Home, where the pop-up of the event shows
-            showSettings = false
-            if screen != .home { navigate() }
+        .onChange(of: store.plan.isDone) { _, _ in callParty() }
+        .onChange(of: store.lastUpdate) { _, _ in callParty() }
+        .onChange(of: store.history.refreshedAt) { _, _ in callParty() }
+        .onChange(of: store.eventsCheckedAt) { _, _ in callParty() }
+        .onChange(of: store.homeRequests) { _, _ in openHome() }      // a notification was tapped
+        .onChange(of: page) { _, now in
+            if now == nil { markSeen(); callParty() } else if onStage != nil { show.finish() }
         }
     }
 
-    private func navigate() {
-        withAnimation(.easeInOut(duration: Manga.navDuration)) {
-            screen = screen == .home ? .history : .home
-        }
+    private var light: SloLight { Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark) }
+
+    /// The phone's own appearance: the app's window follows Slo's light instead.
+    private static var phoneIsDark: Bool { UIScreen.main.traitCollection.userInterfaceStyle == .dark }
+
+    /// Debug only: `-stepteller.debugLight giorno|sera|notte`.
+    private static var debugLight: SloLight? {
+        #if DEBUG
+        return UserDefaults.standard.string(forKey: "stepteller.debugLight").flatMap(SloLight.init(rawValue:))
+        #else
+        return nil
+        #endif
     }
 
-    /// Horizontal swipe: leftwards from Home to History, rightwards from History to Home.
-    /// A decided move or a quick flick is enough, as long as it is more horizontal than vertical.
-    private func swipe(to target: AppScreen) -> some Gesture {
-        DragGesture(minimumDistance: 24).onEnded { v in
-            guard screen != target else { return }
-            let dx = target == .history ? -v.translation.width : v.translation.width
-            let flick = target == .history ? -v.predictedEndTranslation.width : v.predictedEndTranslation.width
-            guard abs(v.translation.width) > abs(v.translation.height) * 1.5, dx > 70 || flick > 160 else { return }
-            navigate()
+    private func show(_ new: AppPage?) {
+        guard page != new else { return }
+        withAnimation(still ? .easeOut(duration: 0.2) : .spring(duration: 0.38, bounce: 0)) { page = new }
+    }
+
+    /// From a widget or a notification one wants the Home: Slo's face gives way.
+    private func openHome() {
+        face?.end()
+        show(nil)
+    }
+
+    private func replay() {
+        page = nil
+        withAnimation(.easeInOut(duration: 0.3)) { replaying = true }
+    }
+
+    /// Slo has run off the road of the introduction: the next panel is the Home, with her in her place.
+    private func introDone() {
+        guard showsIntro, !leavingIntro else { return }
+        leavingIntro = true
+        let cut = PanelCut()
+        var now = Transaction()
+        now.disablesAnimations = true
+        withTransaction(now) {
+            onboardingDone = true
+            sloMet = true
+            replaying = false
+            meetingAgain = false
+            // before Health is reread for the Home: with a quick answer, afterwards that reading would seem an old one
+            activeSince = Date()
+        }
+        // also when she could not come in: the introduction is not shown again for this
+        UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
+        Task {
+            // time to draw the Home behind the picture
+            try? await Task.sleep(for: .seconds(0.25))
+            await cut?.run(still: still)
+            leavingIntro = false
+            callParty()
+            OldVoice.retireIcon()
         }
     }
 }
 
+// MARK: celebrations
+
 extension RootView {
-    /// Celebration at the first launch after reaching the day's goal (only with Health steps).
-    /// The pop-up on screen closed: 0.3 s, then the next one or, after the last, the goal celebration if it is due.
-    private func nextPopup() {
-        store.dismissPopup()
-        popupPause = true
-        Task {
-            try? await Task.sleep(for: .seconds(0.3))
-            popupPause = false
-            // the reading that queued the pop-ups is the one the celebration waited for: no timing checks again
-            celebrateIfNeeded(afterPopups: store.popups.isEmpty)
-        }
+    /// The next celebration that may show now: Jolly days used, gift, earned before today; then the flag; last the Jolly earned
+    /// with it, whose card would tell the ending. `queued`: the reading that queued the cards is the one the flag waits for.
+    private func nextParty(queued: Bool = false) -> PartyItem? {
+        // live state, not `scenePhase`: this also runs from tasks started earlier
+        guard UIApplication.shared.applicationState == .active, page == nil, !showsIntro, !leavingIntro else { return nil }
+        let card = store.popups.first, lastly = card.map(isEarnedToday) ?? false
+        if let card, !lastly { return .jolly(card) }
+        if goalDue(queued: queued) { return .goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak) }
+        guard let card, celebratedDay == Self.dayName(Date()) || !store.plan.isDone else { return nil }
+        return .jolly(card)
+    }
+    private func isEarnedToday(_ item: JollyPopupItem) -> Bool { item.kind == .earned && item.day == DayKey.of(Date(), calendar: .current) }
+
+    /// The goal is taken and not celebrated yet (only with Health steps), and Slo is at the flag.
+    private var goalTaken: Bool {
+        // only with a read of today: on wake-up the number may still be yesterday's
+        guard store.goal > 0, store.plan.isDone, store.walkedSteps >= store.goal, store.origin == .health,
+              let read = store.lastUpdate, Calendar.current.isDateInToday(read), celebratedDay != Self.dayName(Date())
+        else { return false }
+        return true
+    }
+    private func goalDue(queued: Bool) -> Bool {
+        guard goalTaken, let read = store.lastUpdate else { return false }
+        if queued { return true }
+        // a history reread since the app came up, and the Jolly events of this reading checked
+        guard store.history.eventsReady, let history = store.history.refreshedAt, history >= activeSince,
+              let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
+        else { return false }
+        return true
     }
 
-    /// Nothing on screen tells something: no celebration, no pop-up shown or waiting.
-    private var screenFree: Bool { !celebrating && store.popups.isEmpty && !popupPause }
-
-    /// The seasonal icon, with its iOS alert, only on a free screen (T-013): once the events of this activation
-    /// were checked (a celebration or a pop-up could still come) or 20 s after it was due (Health never answered),
-    /// and after 0.6 s with nothing on screen, app in the foreground. One watcher at a time, checking every
-    /// 0.2 s; it gives up after a minute (the next return to the foreground asks again).
-    private func watchIcon() {
-        guard !iconWatching else { return }
-        iconWatching = true
-        Task {
-            var freeSince: Date?
-            while let due = iconDue {
-                try? await Task.sleep(for: .seconds(0.2))
-                let now = Date()
-                let checked = (store.eventsCheckedAt.map { $0 >= due.checkAfter } ?? false) || now.timeIntervalSince(due.at) >= 20
-                // the live state: `scenePhase` in this copy of the view is the one of when the task started
-                let active = UIApplication.shared.applicationState == .active
-                freeSince = active && screenFree && checked ? (freeSince ?? now) : nil
-                if let since = freeSince, now.timeIntervalSince(since) >= 0.6 {
-                    iconDue = nil
-                    SeasonIcon.update()
-                } else if now.timeIntervalSince(due.at) > 60 {
-                    iconDue = nil
-                }
-            }
-            iconWatching = false
-        }
+    private static func dayName(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
-    private func celebrateIfNeeded(afterPopups: Bool = false) {
+    /// Something changed: if a celebration is due, it comes when Slo has stopped.
+    private func callParty() {
         #if DEBUG
-        if UserDefaults.standard.object(forKey: "stepteller.debugCelebrate") != nil, !celebrating {
-            celebrating = true; return
+        // `-stepteller.debugCelebrate goal|used|last|earned|gift`: that card, at once
+        if let card = UserDefaults.standard.string(forKey: "stepteller.debugCelebrate"), onStage == nil, store.steps > 0, page == nil {
+            let day = DayKey.of(AppClock.now(), minusDays: card == "used" ? 9 : 1, calendar: .current)
+            switch card {
+            case "used", "last": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyUsed, day: day, streak: 22, jolly: card == "used" ? 2 : 0), count: 1)))
+            case "earned": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyEarned, day: day, streak: 15, jolly: 3), count: 1)))
+            case "gift": raise(.jolly(.gift(streak: 22, jolly: 4)))
+            default: raise(.goal(steps: store.steps, goal: store.goal, streak: store.history.streak.streak))
+            }
+            return
         }
         #endif
-        // only with a read of today: on wake-up the number may still be yesterday's
-        // live state, not `scenePhase`: this also runs from a task started 0.3 s earlier (`nextPopup`)
-        guard UIApplication.shared.applicationState == .active, !celebrating, store.goal > 0, store.plan.isDone,
-              store.origin == .health,
-              let read = store.lastUpdate, Calendar.current.isDateInToday(read),
-              store.popups.isEmpty, !popupPause
-        else { return }
-        if !afterPopups {
-            // a history reread since the app came up, and the Jolly pop-ups of this reading come first
-            guard let history = store.history.refreshedAt, history >= activeSince,
-                  let checked = store.eventsCheckedAt, checked >= activeSince, checked >= read
-            else { return }
+        guard onStage == nil, !partyComing, !flagWaits, nextParty() != nil else { return }
+        partyComing = true
+        Task {
+            // the walk starts with the steps, and at launch after the blue
+            try? await Task.sleep(for: .seconds(still ? 0.3 : 0.6))
+            while !launched { try? await Task.sleep(for: .seconds(0.1)) }
+            while remote.isWalking {
+                while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
+                // time for what she does when she arrives
+                try? await Task.sleep(for: .seconds(1.2))
+            }
+            partyComing = false
+            // meanwhile the app may have left, or a page come up: still due, and what ends them asks again
+            guard onStage == nil, !flagWaits, let item = nextParty() else { return }
+            raise(item)
         }
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        let today = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-        guard celebratedDay != today else { return }
-        celebratedDay = today
-        withAnimation(.easeOut(duration: 0.25)) { celebrating = true }
+    }
+
+    /// Slo takes the flag now: her shout opens the celebration.
+    private func takeFlag() -> Bool {
+        guard onStage == nil, !flagWaits, goalTaken else { return false }
+        let away = remote.isAway
+        if !away, let item = nextParty() { raise(item, shouts: item.isGoal); return true }
+        // the view comes back to her first; the streak and the Jolly days of this reading take a moment
+        if away { remote.back() }
+        flagWaits = true
+        Task {
+            if away { try? await Task.sleep(for: .seconds(0.75)) }
+            for _ in 0..<30 {
+                if let item = nextParty() {
+                    flagWaits = false
+                    if onStage == nil { raise(item, shouts: item.isGoal) }
+                    return
+                }
+                guard page == nil, UIApplication.shared.applicationState == .active else { break }
+                try? await Task.sleep(for: .seconds(0.1))
+            }
+            withAnimation(.easeInOut(duration: 0.2)) { flagWaits = false }
+            callParty()
+        }
+        return true
+    }
+
+    private func raise(_ item: PartyItem, shouts: Bool = false, after previous: PartyItem? = nil) {
+        stageDay = Date()
+        withAnimation(.easeInOut(duration: previous == nil && !still ? 0.45 : 0.3)) {
+            onStage = item
+            show.begin(item, shouts: shouts, after: previous, still: still, remote: remote)
+        }
+        markSeen()
+    }
+
+    /// Told only when its button is there: with the app closed before, it comes at the next opening.
+    private func markSeen() {
+        guard let party, show.past(show.score.button), UIApplication.shared.applicationState == .active else { return }
+        switch party {
+        case .goal:
+            celebratedDay = Self.dayName(stageDay)
+            // taken at night with the app away, its notification waits for 08:00: she has just told it
+            EventNotifier.withdraw([StreakEvent(kind: .goalReached, day: DayKey.of(stageDay, calendar: .current), streak: 0, jolly: 0)])
+        case .jolly(let card): store.sawPopup(card)
+        }
+    }
+
+    /// The celebration on screen was closed: straight to the next one, or back to the Home.
+    private func closeParty() {
+        guard let old = onStage else { return }
+        if case .jolly = old { store.dismissPopup() }
+        if let next = nextParty(queued: !old.isGoal) {
+            raise(next, after: old)
+        } else {
+            show.stop()
+            withAnimation(.easeInOut(duration: still ? 0.3 : 0.35)) { onStage = nil }
+        }
     }
 }

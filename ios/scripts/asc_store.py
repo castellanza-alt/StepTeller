@@ -49,8 +49,8 @@ DISPLAY_TYPE = 'APP_IPHONE_67'
 SCREENSHOTS = 6
 
 # Age rating: every question «none» / «no» (Will chose 4+ on 21 October 2026: with «yes» to health or wellness topics
-# Apple shows 9+ on iOS 26 and later). Only the keys the API returns are sent. From 1.3 (D-044, D-047) the default
-# voice swears: profanity «frequent», 13+ (`age_profile`).
+# Apple shows 9+ on iOS 26 and later). Only the keys the API returns are sent. Only 1.3 (D-044, D-047) had a
+# voice that swears: profanity «frequent», 13+ (`age_profile`). Withdrawn (D-049): 2.0 has no voice and is 4+ (D-007).
 AGE_NONE = ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons',
             'horrorOrFearThemes', 'matureOrSuggestiveThemes', 'medicalOrTreatmentInformation',
             'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity',
@@ -61,10 +61,10 @@ AGE_NO = ['healthOrWellnessTopics', 'advertising', 'ageAssurance', 'gambling', '
 # follow-ups of a «yes» (socialMediaAgeRestricted) or set by Apple / per country: left as they are
 # ratings approved by Will: after saving the questionnaire, [store] stops if Apple computes anything else
 AGE_ALLOWED = {'FOUR_PLUS'}
-# From 1.3: `profanityOrCrudeHumor` frequent. The API (OpenAPI 4.6.1) accepts NONE, INFREQUENT_OR_MILD,
+# 1.3 only: `profanityOrCrudeHumor` frequent. The API (OpenAPI 4.6.1) accepts NONE, INFREQUENT_OR_MILD,
 # FREQUENT_OR_INTENSE (the old questionnaire) and INFREQUENT, FREQUENT (the 2025 one): FREQUENT first, the old value
 # if Apple refuses it. The 13+ band is THIRTEEN_PLUS (`AppStoreAgeRating`).
-VOICE_VERSION = (1, 3)
+VOICE_VERSION = (1, 3)      # MAJOR.MINOR
 PROFANITY_FREQUENT = ('FREQUENT', 'FREQUENT_OR_INTENSE')
 AGE_ALLOWED_VOICE = {'THIRTEEN_PLUS'}
 AGE_UNTOUCHED = {'kidsAgeBand', 'ageRatingOverride', 'ageRatingOverrideV2', 'koreaAgeRatingOverride',
@@ -88,19 +88,20 @@ NOTES_LIMIT = 4000
 
 
 def age_profile(version: str):
-    """(answers that are not «NONE», allowed ratings) for the version of project.yml: the declaration changes only
-    with the [store] of 1.3 or later, never before."""
-    if registro.version_tuple(version) >= VOICE_VERSION:
+    """(answers that are not «NONE», allowed ratings) for the version of project.yml: 13+ only for 1.3, the one with
+    the swearing voice; 4+ for every other version."""
+    if registro.version_tuple(version)[:2] == VOICE_VERSION:
         return {'profanityOrCrudeHumor': PROFANITY_FREQUENT}, AGE_ALLOWED_VOICE
     return {}, AGE_ALLOWED
 
 
 def previous_published(version: str, sections, store_states: dict):
-    """D-046: a version goes to Apple only once the one before it is published. `sections`: CHANGELOG.md sections
+    """D-046: a version goes to Apple only once the one before it is published; one that was withdrawn and never went
+    out («ritirata», 1.3, D-049) does not count. `sections`: CHANGELOG.md sections
     (registro.parse_sections); `store_states`: versionString → state on App Store Connect. Returns None if fine,
     otherwise the reason."""
     current = registro.version_tuple(version)
-    earlier = [s for s in sections if registro.version_tuple(s['version']) < current]
+    earlier = [s for s in sections if registro.version_tuple(s['version']) < current and s['state'] != 'ritirata']
     if not earlier:
         return None
     previous = max(earlier, key=lambda s: registro.version_tuple(s['version']))
@@ -390,7 +391,7 @@ def age_rating_section(report, info):
     wanted = {k: 'NONE' for k in AGE_NONE if k in attrs}
     wanted.update({k: False for k in AGE_NO if k in attrs})
     wanted.update({k: True for k in AGE_YES if k in attrs})
-    # from 1.3 a non-«NONE» answer: any of the accepted spellings already there is fine, otherwise the first
+    # 1.3: a non-«NONE» answer: any of the accepted spellings already there is fine, otherwise the first
     for k, values in answers.items():
         if k in attrs:
             wanted[k] = attrs[k] if attrs[k] in values else values[0]
@@ -697,7 +698,7 @@ def store_prova():
 
 
 def store_applica():
-    # from 1.3 the age rating changes (13+): nothing is written while an earlier version is with Apple, so the new
+    # with a rating of its own (1.3, 13+): nothing is written while an earlier version is with Apple, so the new
     # declaration can never reach it (T-032)
     if age_profile(VERSION)[0]:
         app = asc.app_record()

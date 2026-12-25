@@ -2,7 +2,8 @@
 
 Registro interno di NEAT per iOS, in italiano, anche tecnico. Una sezione per versione, la più recente in cima; la prima
 sezione è sempre la versione di `project.yml` e il suo stato dice la verità sul codice: `in lavorazione`,
-`su TestFlight, build N`, `inviata ad Apple il D mese AAAA, build N`, `pubblicata il D mese AAAA, build N`. Ogni PR che
+`su TestFlight, build N`, `inviata ad Apple il D mese AAAA, build N`, `pubblicata il D mese AAAA, build N`,
+`ritirata il D mese AAAA, build N` (mai uscita). Ogni PR che
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
@@ -119,8 +120,10 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Testi dello store e della privacy per la 2.0 (T-048): Novità, frase in cima e descrizione in dieci lingue, con Slo al posto della voce della 1.3; pagina
   della privacy, in italiano e inglese, con il tuo solito, il nome e le correzioni approvate (backup, iCloud, notifiche, accesso a Salute);
   pagina di supporto con Slo, notifiche, Jolly di Natale e cambio di iPhone della 2.0.
+- Uscita (T-065, D-081): note per il revisore riscritte per la 2.0; età di nuovo 4+, il 13+ era solo della 1.3; sessanta immagini nuove
+  nella scheda; la 1.3 nel registro è «ritirata» (mai uscita, D-049) e non ferma più l'invio della versione dopo.
 
-## 1.3 — su TestFlight, build 1.212.1
+## 1.3 — ritirata l'11 dicembre 2026, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),
   generato da `docs/design/T-021-nasty/catalogo/` (catalogo approvato per lingua e `vincoli.json` con ore ed evento per
   id) con `scripts/battute.py`, che scrive anche `neat/nasty/<lingua>/battute.json` per il sito; controllo di ogni

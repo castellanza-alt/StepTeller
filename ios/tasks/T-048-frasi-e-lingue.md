@@ -20,6 +20,8 @@ sta già nei cataloghi in dieci lingue e si riusa. La voce cattiva non si traduc
    ora per ora degli ultimi 56 giorni (T-049), il nome e come rivolgersi. Testo al Director, poi a William: è una pagina pubblica.
 7. **Testi dello store e della privacy in italiano:** `docs/design/T-048-store.md`, mandati a William il 24/12.
 8. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo col sì di William.
+7. **Testi dello store e della privacy in italiano:** `docs/design/T-048-store.md`, **approvati il 24/12**. Traduzione: passo 6 nel dettaglio.
+8. **Store:** Novità, descrizione e schermate nuove in dieci lingue. Invio ad Apple solo dopo la prova su TestFlight e un altro sì di William (D-075).
 
 ## Passo 3 nel dettaglio (Developer)
 Ramo `task/T-048-cataloghi` da `task/T-049-solito`, PR in bozza sopra la #77.
@@ -175,3 +177,18 @@ dell'app e di iOS e la frase di Slo del catalogo («I can't see your steps.»). 
 **Fuori dalle pagine:** i testi e le immagini degli screenshot dello store sono ancora quelli della 1.x.
 
 **Non provato:** lo store vero e una lettura di persone madrelingua.
+## Passo 6 nel dettaglio (Traduttore): store e privacy
+Ramo `task/T-048-store` da `origin/task/T-048-rifinitura` (PR #80, cae4940), PR in bozza sopra la #80. L'italiano di `docs/design/T-048-store.md` è approvato: non si cambia.
+1. **Novità 2.0, frase in cima, descrizione** in nove lingue: riga nuova `novita.2.0` in `NEAT_novita.xlsx`, righe `store.promo` e `store.description` in `NEAT_store_tradotto.xlsx`; poi `python3 scripts/store_metadata.py`.
+   `store/metadata.json` non si scrive a mano. Limiti di Apple: frase in cima 170 caratteri, gli altri 4.000. Nome, sottotitolo e parole chiave non cambiano.
+2. Stesse parole dell'app: Slo, traguardo, obiettivo, serie, Jolly e «il tuo solito» come nei cataloghi. Slo è femmina dove la lingua lo dice; chi legge senza genere. Dove l'originale non funziona in una lingua si riscrive tenendo il senso.
+3. **Pagina della privacy**, `neat/privacy/index.html`, italiano e inglese: le due voci del punto 4, la frase «I dati di Salute restano in Salute…» resa vera, la data (in alto, tutte e due le lingue). È pubblica: va online solo
+   quando il Director unisce in `main`. Se altro nella pagina non è più vero nella 2.0, dirlo nell'Esito, senza cambiarlo.
+4. Rilettura da capo di ogni lingua, senza guardare la prima stesura. Riga nel CHANGELOG se la CI la chiede.
+5. **Aggiunto il 24/12:** le correzioni del punto 5 di `T-048-store.md`, approvate da William, nella pagina della privacy (`neat/privacy/index.html`) e in quella di supporto (`neat/supporto/index.html`), italiano e inglese.
+   L'italiano è quello della tabella. In inglese «Joker», come nell'app. Nella pagina di supporto solo il nome della sezione e del comando; se altro lì non è più vero nella 2.0, nell'Esito.
+6. **Aggiunto il 24/12:** le correzioni del punto 6 di `T-048-store.md`, approvate da William, nella pagina di supporto (`neat/supporto/index.html`), italiano e inglese, nella PR #82. In inglese i nomi delle voci sono quelli
+   dell'app e di iOS in inglese, e la frase di Slo è quella già tradotta nel catalogo.
+7. Nei messaggi dei commit **niente** `[store]`, `[store-prova]`, `[store-invio]`, `[testflight]`.
+
+## Esito

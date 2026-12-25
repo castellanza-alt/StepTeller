@@ -29,6 +29,65 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-081 Si pubblica la 2.0, Rive resta com'è (25/12/2026, William).** «Non facciamo cadet e non chiediamo. Pubblica», in risposta all'elenco di cosa manca per lo store. (1) Rive: nessun piano a pagamento e nessuna domanda a Rive; i due file di Slo restano quelli
+  costruiti sul Mac, senza `--publish`. Sapeva che non abbiamo trovato scritto se il piano gratuito lo permette. (2) È il sì per tutta la catena della **2.0** elencata in quel messaggio: build finale con T-064, unione in `main` (che mette online privacy e supporto nuovi), scheda dello store e invio
+  ad Apple. Non vale per le versioni dopo. **Scelte del Director:** niente nuova prova di William prima dell'invio, perché la build finale cambia rispetto alla 1.267.1 che ha provato solo per l'icona nelle notifiche: la prova il QA. La 1.3 si segna «ritirata» nel registro (D-049), così D-046 non ferma la 2.0. → T-065, T-066
+- **D-080 Una build coi widget corretti (24/12/2026, William).** «1. Si 2. Se non serve ok», alla domanda se mandare su TestFlight una build nuova con i widget corretti. Vale come sì per **una** build con T-063 (3a1bd62), a CI verde: usato, 1.267.1. Non vale per lo store
+  né per l'unione in `main`. Il secondo sì era per cancellare la cartella di lavoro `t060/build`: fatto. → T-063
+- **D-079 Immagini dello store e due testi del widget approvati (24/12/2026, William).** «1. Vanno bene. 2. Vanno bene.» (1) Le sei immagini definitive in italiano (T-060, ad79120), titoli compresi: si traducono e si fanno le altre nove lingue. (2) Descrizione del widget nella
+  galleria: «I passi di oggi e quanto sei avanti o indietro rispetto al solito. Sul blocco schermo, minuti e serie.»; pagina della privacy, dati passati al widget: «serie, Jolly, l'ultimo conteggio dei passi di oggi e di quanto sei avanti o indietro rispetto al solito». Non è un sì
+  a unire in `main`, a mandare altre build o allo store. **Scelte del Director:** nella sesta resta «Niente account», già approvata; il numero del widget piccolo si stacca dal bordo in alto e poi si rifà lo scatto della terza. → T-060, T-062, T-063
+- **D-078 Faccione a ogni avvio, prima immagine A, una build (24/12/2026, William).** «1 a. 2. Si manda.», dopo il video e la bozza delle immagini. (1) Prima immagine dello store: **A**, solo la faccia grande di Slo. Sui titoli
+  nuovi, chiesti nella stessa domanda, non ha obiettato: si usano, e li rivede nelle sei immagini definitive in italiano **prima** di tradurli. (2) Il faccione corto a ogni avvio da zero, **anche in TestFlight**: l'app di prova si comporta come quella
+  dello store, apertura intera solo la prima volta (cambia D-076). Vale come sì per **una** build con T-059, a collaudo finito, senza difetti gravi e a CI verde. Non vale per lo store né per l'unione in `main`. → T-059 C, T-060, T-061
+- **D-077 Sì alla build coi ritocchi (24/12/2026, William).** «Sì, mandala», alla domanda se mandarla subito su TestFlight a collaudo finito e senza difetti gravi. Vale per **una** build con T-054 e T-057, a CI verde.
+  Non vale per lo store né per l'unione in `main`. → T-057
+- **D-076 Ritocchi dopo la 1.264.1 (24/12/2026, William).** «va molto bene, onestamente». Cambia: serie senza bandiera, con un'icona che si capisca; via la fascetta sotto la serie; Jolly più piccoli e più grafici;
+  in basso si dice minuti di che cosa, e non serve se lo dice già Slo; widget «molto semplice e leggibile»: Slo, passi e al massimo quanto siamo avanti o indietro rispetto al solito, senza sfondi; l'apertura con
+  Slo a ogni avvio finché si è in TestFlight, nello store solo la prima volta. Storico e Impostazioni restano come sono: i riquadri non lo entusiasmano, ma gli interessano poco. Il confronto col solito può quindi stare nel
+  widget (cambia D-072). **Scelta del Director, ribaltabile:** la fascetta in basso manca solo quando Slo dice i minuti all'obiettivo. **Scelta
+  di William sulle bozze di T-056 (24/12):** «home farei B, widget farei 2»: in alto solo fiamma e carta coi numeri; widget su fondo blu, numero col bordo e Slo da vicino. In basso, come proposto e non corretto
+  da lui, «{min} minuti di camminata all'obiettivo». → T-056, T-057
+- **D-075 Prima TestFlight, poi lo store (24/12/2026, William).** «Sì ok tutto. Ma non pubblichiamo, prima nei su TestFlight.» Vale come sì per **una** build di prova della 2.0 completa (città, neve, sciarpa,
+  T-051, testi in dieci lingue), quando collaudo e CI sono a posto. Niente `[store]` né `[store-invio]`: l'invio ad Apple e l'unione in `main` aspettano la sua prova sul telefono e un altro sì. → T-046, T-048
+- **D-074 Femminile, maschile o senza genere solo dove serve (24/12/2026, Director, ribaltabile).** In inglese, tedesco, giapponese, coreano e nei due cinesi la scelta non cambia nessun testo: lì la domanda
+  del primo avvio e la voce in Impostazioni non compaiono. Restano in italiano, spagnolo, francese e portoghese. La scelta già fatta si conserva se si cambia lingua. → T-048
+- **D-073 Dalle 20 Slo spinge comunque (23/12/2026, William).** «dopo una certa ora deve iniziare comunque a stimolare l'utente. Per esempio dopo le ore 20 devi dirgli qualcosa del tipo: dai, ti
+  mancano 1000 passi, virgola, bastano n minuti.» Vale anche se la persona è in linea col suo solito. **Scelte del Director, ribaltabili:** dalle 20 alle 22, quando Slo va a dormire; oltre 45 minuti
+  propone 10 minuti, perché «bastano 60 minuti» non stimola; la stessa frase nell'avviso della sera; «Oggi va così. Domani si riparte.» passa dopo le 22. → T-049
+- **D-072 Slo conosce il tuo solito, ora per ora (23/12/2026, William).** «Vorrei che questa applicazione guardasse come normalmente l'utente fa i propri passi durante il giorno. […] Senza
+  mostrarlo all'utente, se avesse un grafico storico dei passi ora per ora, saprebbe ora per ora dire all'utente se è avanti o indietro rispetto al suo solito.» **Scelte del Director, ribaltabili:**
+  ultime otto settimane, feriali e fine settimana separati; avanti o indietro solo fuori dalla metà centrale dei giorni e con almeno 500 passi di differenza; lo dice nel fumetto della Home, non in
+  notifiche e widget; i dati restano sul telefono. Sostituisce la regola fissa 7–21. → T-049
+- **D-071 Aggiornamenti stagionali, niente interruttore (23/12/2026, William).** «No, non voglio un interruttore, vorrei che facessimo degli aggiornamenti stagionali. In questo momento inverno
+  gli metteremo dei vestiti e un background invernale e poi vedremo volta per volta e decideremo se per carnevale farlo in maschera, se per il periodo estivo metterlo in costume, magari con una
+  spiaggia invece di una città e così via.» Ogni stagione è un aggiornamento dell'app; la 2.0 esce con l'inverno e lo tiene fino all'aggiornamento dopo. Supera D-037 (date, interruttore, icona di
+  stagione) e le date di D-070; il Jolly in regalo di Natale resta. **Scelta del Director, ribaltabile:** una stagione è un pacchetto che si sostituisce (immagini, che cosa scende dal cielo, vestito
+  di Slo, due frasi). Le frasi di Slo si rivedono prima di tradurre. → T-046, T-047, T-048
+- **D-070 Lo stile resta quello dell'app; città europea al posto del Giappone; a Natale neve e sciarpa (23/12/2026, William).** «Usiamo lo stile che abbiamo adesso, però rendiamolo meno
+  Giappone, perché in fondo noi non viviamo in Giappone, quindi cerchiamo di usare un paesaggio urbano meno caratteristico del Giappone. E poi, siccome siamo in periodo natalizio, io direi di
+  mettere un po' di neve in giro, magari qualcosa addosso a Slow che sia prettamente natalizio, una sciarpa tipo, e basta.» Vale D-065 per tutta l'app, con D-067 e D-068; D-069 è superata.
+  **Scelte del Director, ribaltabili:** restano cielo, colline, città bianca, torrente, viadotto e treno; cambiano monte, case, ponte rosso, lanterne, tempio, ciliegio e acero; città qualunque, senza
+  monumenti riconoscibili (D-064); neve e sciarpa restano per tutta la versione (D-071); niente altro di natalizio, nemmeno l'icona. → T-046, T-047
+- **D-069 Lo stile è il Pop psichedelico, lo 04 dei nove (23/12/2026, William). SUPERATA da D-070 la sera stessa:** visto il video della R3, «Non lo so. Mi piacciono i
+  mockup ma poi i video no. Torniamo a qualcosa di più normale». La R3 è chiusa. **Regola nuova del Director:** nessuno stile si propone più da un fermo, il primo giudizio è su pochi secondi in movimento. Storia: «Pop psichedelico.  Creiamo delle varianti?» Scelto contro il consiglio di
+  Director e Designer (tre intensità: stampa crema, 05, 07), che è chiuso. Poi: «Allora, a me piace
+  particolarmente il cielo con questi colori. Sì, per fare questo design dobbiamo un filo semplificare e avere meno dettagli nelle immagini. Però è bello, mi piace.» Quindi il
+  cielo e i colori dello 04 sono fissi e il paesaggio si semplifica; alla domanda
+  «quale paesaggio» ha risposto «2»: vale la **P2 «Disegnato»**, a forme col contorno di Slo; la P5 è la sua notte (T-044). **Superata la sera stessa**, visto il video:
+  «Troppo estremo. Troppi colori e pochi dettagli». P2 e P5 sono chiuse; si cerca una versione con meno colori e più dettagli, fra lo 04, la P1 e la A. Sul movimento di Slo nessun giudizio. Fra i quattro fermi sobri (R1–R4) ha scelto «R3»:
+  **vale la R3 «Ripulito»**, cielo a onde e paesaggio dettagliato in sei colori (crema, sabbia, blu notte, blu medio, rosso, arancio). Consiglio di Director e Designer era la R4, chiusa. Valgono D-067 e D-068. Quando la
+  variante è scelta, l'aspetto di D-065 va rifatto in tutta l'app; strutture, testi e funzioni restano.
+- **D-068 Slo cammina in piano verso destra, dal letto al traguardo (23/12/2026, William).** Sulle tre Home in stile stampa (T-044): «A ma fammi vedere i 9
+  mockup. ricordati comunque sempre che poi slow dovrà muoversi camminando verso destra dal letto al traguardo, quindi non facciamo grafiche strane in cui
+  lei va in salita piuttosto che va in 3 dimensioni, perché poi diventa un casino animarle e fare l'app.» Vale per ogni grafica futura: strada piatta, vista di
+  lato, mondo che scorre solo in orizzontale, Slo e paesaggio livelli separati. Scelta la composizione A; B, C e la pendenza che cresce coi passi sono chiuse. Lo
+  stile non è ancora scelto: prima i nove.
+- **D-067 «Obiettivo», mai «bandierina»; dal letto al traguardo, niente simboli in mezzo (23/12/2026, William).** «non usiamo bandierina, è Obiettivo.
+  E anche i simboli intermdi non hanno senso (ponte, tram, ecc) Si parte dal letto e si arriva al traguardo o obiettivo. nel mezzo nessuna cosa così
+  infantile.» Cambia D-064 (dove «bandierina» restava) e la strada in basso di D-063. **Letture del Director, ribaltabili:** vale per la strada piccola, il
+  paesaggio grande resta; le frasi sui quarti restano; il disegno del traguardo può restare a scacchi. Le parole si cambiano appena William approva le frasi,
+  la strada in basso si ridisegna in T-044. La build di prova già al collaudo (26aa48a) parte ancora con le parole vecchie.
 - **D-066 L'icona della 2.0: il volto di Slo (23/12/2026, William).** «Facciamo la seconda, quella con solo il volto per capirci.» Slo decisa, di tre quarti,
   occhio a fessura, guscio rosso, linee di velocità su blu notte; senza ciglia, come nel suo esempio. Ridisegnata a vettori dal Designer
   (f19f8ff, proposta B). L'espressione vale per l'icona: nell'app Slo resta quella di D-062.

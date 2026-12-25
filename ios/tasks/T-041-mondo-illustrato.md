@@ -124,3 +124,7 @@ Simulatore iOS 27, iPhone, SE e Pro Max. 183 test, Debug e Release riuscite. Vid
 
 **Non provato:** VoiceOver, Riduci movimento, StandBy, schermata di blocco vera, carte del Jolly regalato e guadagnato, permesso di Salute, memoria del widget e
 fluidità su un iPhone vero, tedesco e giapponese.
+### Director, 23/12/2026: M4, specifica completa
+Pezzi 3–6 del Designer (39296d3, `t041/m4/consegna/`) visti e buoni. Deciso: la nota a mano «poi te lo chiede l'iPhone» della schermata di Salute si toglie; ordine
+delle feste usato, regalo, camminata, bandierina, Jolly guadagnato oggi. Pezzi 1 e 2 costruiti (PR #71, 3b9860c), pezzi 3–6 al Developer. Da vedere a schermo quando
+il QA libera il simulatore. Una build con M4 chiede un altro sì di William.

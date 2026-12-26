@@ -18,3 +18,4 @@ Sì di William del 25/12/2026: «Non facciamo cadet e non chiediamo. Pubblica» 
 - Scheda: dodici lingue dello store, sessanta immagini, note nuove, età 4+; due domande nuove di Apple (incontri, posizione condivisa) risposte «no». Riletta: nessuna differenza.
 - `store-invio` prende la build scritta nel registro; stato «ritirata» per la 1.3.
 - Mai provati: aggiornamento vero dallo store su un iPhone, VoiceOver ascoltato, iPhone vecchi, rilettura di un madrelingua.
+**Director, 26/12/2026: 2.0 pubblicata.** In revisione alle 16:50, approvata alle 17:02, sullo store alle 17:03 (email di Apple e pagina pubblica). Non ancora provato: l'aggiornamento vero dallo store su un iPhone.

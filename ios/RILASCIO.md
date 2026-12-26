@@ -77,7 +77,7 @@ Versione ____  (correzione / minore / maggiore)
 [ ] 6. Intestazione → «su TestFlight, build N»; prova di Will sul telefono
 [ ] 7. Commit [store-prova], lettura del riepilogo; poi [store]; rilettura «Nessuna differenza»
 [ ] 8. Ok esplicito di Will → commit [store-invio]; intestazione → «inviata ad Apple il …, build N»
-[ ] 9. Esito Apple: approvata → rilascio (manuale, dal sito); rifiutata → intestazione «in lavorazione», si corregge, si riparte dal punto 5
+[ ] 9. Esito Apple: approvata → esce da sola, in pochi minuti (visto con la 1.1 e la 2.0); rifiutata → intestazione «in lavorazione», si corregge, si riparte dal punto 5
 [ ] 10. Pubblicata: intestazione → «pubblicata il …, build N»; tag git vX.Y sul commit della build; merge su main
 ```
 

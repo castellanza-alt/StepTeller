@@ -1,0 +1,1145 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:220" viewModelId="0:217" viewModelInstanceId="0:218" styleId="0:227" x="0" width="600" height="600" name="Slo" id="0:228">
+        <LayoutComponentStyle name="Stile" id="0:227"/>
+        <Node x="0.00" y="0.00" scaleX="0.5" scaleY="0.5" name="radice" id="0:160">
+            <Node x="0.00" y="0.00" name="slo" id="0:159">
+                <Node x="720.00" y="555.00" name="testa" id="0:121">
+                    <Node x="0.00" y="0.00" name="occhi" id="0:120">
+                        <Shape x="0.00" y="0.00" opacity="0" name="occhio-chiuso-sinistro" id="0:118">
+                            <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                <CubicDetachedVertex x="-128.0" y="42.0" inRotation="0.0000" inDistance="0.0" outRotation="0.5764" outDistance="19.1"/>
+                                <CubicDetachedVertex x="-88.0" y="68.0" inRotation="-2.7397" inDistance="18.7" outRotation="0.4019" outDistance="16.0"/>
+                                <CubicDetachedVertex x="-48.0" y="76.0" inRotation="-3.1416" inDistance="16.0" outRotation="0.0000" outDistance="16.0"/>
+                                <CubicDetachedVertex x="-8.0" y="68.0" inRotation="2.7397" inDistance="16.0" outRotation="-0.4019" outDistance="18.7"/>
+                                <CubicDetachedVertex x="32.0" y="42.0" inRotation="2.5652" inDistance="19.1" outRotation="0.0000" outDistance="0.0"/>
+                            </PointsPath>
+                            <Stroke thickness="8" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                        </Shape>
+                        <Shape x="0.00" y="0.00" opacity="0" name="occhio-chiuso-destro" id="0:119">
+                            <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                <CubicDetachedVertex x="176.0" y="34.0" inRotation="0.0000" inDistance="0.0" outRotation="0.7854" outDistance="11.3"/>
+                                <CubicDetachedVertex x="196.0" y="54.0" inRotation="-2.5415" inDistance="11.0" outRotation="0.6001" outDistance="7.4"/>
+                                <CubicDetachedVertex x="214.0" y="60.0" inRotation="-3.1416" inDistance="7.2" outRotation="0.0000" outDistance="7.2"/>
+                                <CubicDetachedVertex x="232.0" y="54.0" inRotation="2.5415" inDistance="7.4" outRotation="-0.6001" outDistance="11.0"/>
+                                <CubicDetachedVertex x="252.0" y="34.0" inRotation="2.3562" inDistance="11.3" outRotation="0.0000" outDistance="0.0"/>
+                            </PointsPath>
+                            <Stroke thickness="8" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                        </Shape>
+                        <Node x="-48.00" y="35.00" name="occhio-sinistro" id="0:106">
+                            <Shape x="-20.00" y="-45.00" name="occhio-sinistro-luce" id="0:102">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="50" height="50" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="52.00" y="40.00" name="occhio-sinistro-lucina" id="0:103">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="18" height="18" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="E6FFFFFF" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="0.00" y="62.00" name="occhio-sinistro-riflesso" id="0:104">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="114.4" height="70.0" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="804A3D3A" name="C"/></Fill>
+                                <ClippingShape sourceId="0:105" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="occhio-sinistro-pupilla" id="0:105">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="176" height="200" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FF141414" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="214.00" y="25.00" name="occhio-destro" id="0:111">
+                            <Shape x="-10.00" y="-42.00" name="occhio-destro-luce" id="0:107">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="28" height="28" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="18.00" y="38.00" name="occhio-destro-lucina" id="0:108">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="10" height="10" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="E6FFFFFF" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="0.00" y="50.84" name="occhio-destro-riflesso" id="0:109">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="57.2" height="57.4" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="804A3D3A" name="C"/></Fill>
+                                <ClippingShape sourceId="0:110" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="occhio-destro-pupilla" id="0:110">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="88" height="164" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FF141414" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                        <Shape x="0.00" y="0.00" name="palpebra-sinistra" id="0:113">
+                            <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                <CubicDetachedVertex x="-128.0" y="95.0" inRotation="0.0000" inDistance="0.0" outRotation="-1.9823" outDistance="24.0"/>
+                                <CubicDetachedVertex x="-152.0" y="40.0" inRotation="1.4711" inDistance="23.0" outRotation="-1.6705" outDistance="25.3"/>
+                                <CubicDetachedVertex x="-140.0" y="-25.0" inRotation="1.9813" inDistance="25.6" outRotation="-1.1603" outDistance="21.5"/>
+                                <CubicDetachedVertex x="-105.0" y="-68.0" inRotation="2.2540" inDistance="22.2" outRotation="0.0000" outDistance="0.0"/>
+                            </PointsPath>
+                            <Stroke thickness="4" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                        </Shape>
+                    </Node>
+                    <Shape x="0.00" y="0.00" name="bocca" id="0:112">
+                        <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                            <CubicDetachedVertex x="72.0" y="112.0" inRotation="0.0000" inDistance="0.0" outRotation="0.7598" outDistance="11.0"/>
+                            <CubicDetachedVertex x="92.0" y="131.0" inRotation="-2.6271" inDistance="10.7" outRotation="0.5145" outDistance="10.4"/>
+                            <CubicDetachedVertex x="118.0" y="138.0" inRotation="3.1224" inDistance="10.3" outRotation="-0.0192" outDistance="10.5"/>
+                            <CubicDetachedVertex x="144.0" y="130.0" inRotation="2.5128" inDistance="10.3" outRotation="-0.6288" outDistance="11.4"/>
+                            <CubicDetachedVertex x="162.0" y="106.0" inRotation="2.2143" inDistance="12.0" outRotation="0.0000" outDistance="0.0"/>
+                        </PointsPath>
+                        <Stroke thickness="6" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Node x="0.00" y="0.00" name="guance" id="0:116">
+                        <Shape x="-117.00" y="145.00" name="guancia-sinistra" id="0:114">
+                            <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="100" height="64" name="Ellisse"/>
+                            <Fill name="Colore"><SolidColor colorValue="FFF2675C" name="C"/></Fill>
+                            <ClippingShape sourceId="0:101" name="Ritaglio"/>
+                        </Shape>
+                        <Shape x="250.00" y="120.00" name="guancia-destra" id="0:115">
+                            <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="46" height="58" name="Ellisse"/>
+                            <Fill name="Colore"><SolidColor colorValue="FFF2675C" name="C"/></Fill>
+                            <ClippingShape sourceId="0:101" name="Ritaglio"/>
+                        </Shape>
+                    </Node>
+                    <Shape x="-100.00" y="-135.00" rotation="-0.50000" name="testa-lucido" id="0:117">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="190" height="120" name="Ellisse"/>
+                        <Fill fillRule="clockwise" name="Sfumato"><SolidColor colorValue="BFFFFFFF" name="C"/><Feather strength="50" offsetX="0" offsetY="0" inner="false" spaceValue="local" name="F"/></Fill>
+                        <ClippingShape sourceId="0:101" name="Ritaglio"/>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="testa-forma" id="0:101">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-10.0" y="-245.0" inRotation="-3.0861" inDistance="38.4" outRotation="0.0555" outDistance="56.2"/>
+                            <CubicDetachedVertex x="150.0" y="-205.0" inRotation="-2.6040" inDistance="55.1" outRotation="0.5376" outDistance="50.9"/>
+                            <CubicDetachedVertex x="250.0" y="-90.0" inRotation="-2.0196" inDistance="51.1" outRotation="1.1220" outDistance="44.0"/>
+                            <CubicDetachedVertex x="268.0" y="40.0" inRotation="-1.5208" inDistance="45.0" outRotation="1.6208" outDistance="39.1"/>
+                            <CubicDetachedVertex x="238.0" y="150.0" inRotation="-0.9031" inDistance="37.0" outRotation="2.2385" outDistance="41.0"/>
+                            <CubicDetachedVertex x="130.0" y="215.0" inRotation="-0.3218" inDistance="43.2" outRotation="2.8198" outDistance="52.0"/>
+                            <CubicDetachedVertex x="-20.0" y="236.0" inRotation="-0.0000" inDistance="52.5" outRotation="3.1416" outDistance="52.5"/>
+                            <CubicDetachedVertex x="-170.0" y="215.0" inRotation="0.4585" inDistance="49.8" outRotation="-2.6831" outDistance="41.9"/>
+                            <CubicDetachedVertex x="-255.0" y="120.0" inRotation="1.1830" inDistance="42.3" outRotation="-1.9586" outDistance="46.6"/>
+                            <CubicDetachedVertex x="-266.0" y="-20.0" inRotation="1.7179" inDistance="47.9" outRotation="-1.4237" outDistance="47.6"/>
+                            <CubicDetachedVertex x="-215.0" y="-150.0" inRotation="2.2014" inDistance="47.0" outRotation="-0.9402" outDistance="39.7"/>
+                            <CubicDetachedVertex x="-120.0" y="-220.0" inRotation="2.7076" inDistance="40.4" outRotation="-0.4340" outDistance="38.6"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-70" startY="-90" endX="360" endY="-90" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="520.00" y="960.00" name="busto-guscio" id="0:153">
+                    <Node x="-520.00" y="-960.00" name="sposta" id="0:152">
+                        <Node x="0.00" y="0.00" name="guscio" id="0:126">
+                            <Shape x="0.00" y="0.00" name="guscio-piastre" id="0:123">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <StraightVertex x="478.0" y="668.0"/>
+                                    <StraightVertex x="435.0" y="737.3"/>
+                                    <StraightVertex x="349.0" y="737.3"/>
+                                    <StraightVertex x="306.0" y="668.0"/>
+                                    <StraightVertex x="349.0" y="598.7"/>
+                                    <StraightVertex x="435.0" y="598.7"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="478.0" y="668.0"/>
+                                    <StraightVertex x="641.4" y="668.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="435.0" y="737.3"/>
+                                    <StraightVertex x="516.7" y="868.9"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="349.0" y="737.3"/>
+                                    <StraightVertex x="267.3" y="868.9"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="306.0" y="668.0"/>
+                                    <StraightVertex x="142.6" y="668.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="349.0" y="598.7"/>
+                                    <StraightVertex x="267.3" y="467.1"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="435.0" y="598.7"/>
+                                    <StraightVertex x="516.7" y="467.1"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <CubicDetachedVertex x="222.0" y="762.0" inRotation="0.0000" inDistance="0.0" outRotation="0.7086" outDistance="35.0"/>
+                                    <CubicDetachedVertex x="292.0" y="822.0" inRotation="-2.7007" inDistance="34.0" outRotation="0.4409" outDistance="40.8"/>
+                                    <CubicDetachedVertex x="400.0" y="846.0" inRotation="-3.0501" inDistance="41.7" outRotation="0.0915" outDistance="41.5"/>
+                                    <CubicDetachedVertex x="510.0" y="842.0" inRotation="2.9155" inDistance="41.0" outRotation="-0.2261" outDistance="37.0"/>
+                                    <CubicDetachedVertex x="600.0" y="800.0" inRotation="2.7050" inDistance="37.7" outRotation="0.0000" outDistance="0.0"/>
+                                </PointsPath>
+                                <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF8F0F0A" name="C"/></Stroke>
+                                <ClippingShape sourceId="0:122" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="330.00" y="575.00" rotation="-0.60000" name="guscio-lucido" id="0:124">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="170" height="90" name="Ellisse"/>
+                                <Fill fillRule="clockwise" name="Sfumato"><SolidColor colorValue="73FFFFFF" name="C"/><Feather strength="45" offsetX="0" offsetY="0" inner="false" spaceValue="local" name="F"/></Fill>
+                                <ClippingShape sourceId="0:122" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="guscio-forma" id="0:122">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <StraightVertex x="212.0" y="800.0"/>
+                                    <CubicDetachedVertex x="232.0" y="690.0" inRotation="1.9391" inDistance="37.5" outRotation="-1.2024" outDistance="45.6"/>
+                                    <CubicDetachedVertex x="300.0" y="572.0" inRotation="2.3457" inDistance="44.9" outRotation="-0.7959" outDistance="46.5"/>
+                                    <CubicDetachedVertex x="420.0" y="498.0" inRotation="2.9282" inDistance="44.8" outRotation="-0.2134" outDistance="38.7"/>
+                                    <CubicDetachedVertex x="540.0" y="520.0" inRotation="-2.5825" inDistance="38.6" outRotation="0.5591" outDistance="39.6"/>
+                                    <CubicDetachedVertex x="615.0" y="620.0" inRotation="-1.9669" inDistance="41.2" outRotation="1.1747" outDistance="39.9"/>
+                                    <CubicDetachedVertex x="632.0" y="740.0" inRotation="-1.4676" inDistance="39.9" outRotation="1.6740" outDistance="36.0"/>
+                                    <CubicDetachedVertex x="592.0" y="842.0" inRotation="-0.8288" inDistance="34.5" outRotation="2.3127" outDistance="31.9"/>
+                                    <CubicDetachedVertex x="500.0" y="884.0" inRotation="-0.2352" inDistance="33.7" outRotation="2.9064" outDistance="33.4"/>
+                                    <CubicDetachedVertex x="400.0" y="888.0" inRotation="0.1232" inDistance="33.6" outRotation="-3.0184" outDistance="38.3"/>
+                                    <CubicDetachedVertex x="290.0" y="858.0" inRotation="0.4378" inDistance="38.1" outRotation="-2.7038" outDistance="32.5"/>
+                                </PointsPath>
+                                <Fill name="Volume"><RadialGradient startX="350" startY="610" endX="710" endY="610" name="G">
+                                    <GradientStop colorValue="FFFF5246" position="0"/>
+                                    <GradientStop colorValue="FFE5231B" position="0.45"/>
+                                    <GradientStop colorValue="FFB3140E" position="1"/>
+                                </RadialGradient></Fill>
+                                <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node x="575.00" y="860.00" name="zampa-davanti-vicina" id="0:136">
+                    <Shape x="-40.00" y="190.00" name="zampa-davanti-vicina-dito-0" id="0:132">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-davanti-vicina-dito-1" id="0:133">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-davanti-vicina-dito-2" id="0:134">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-davanti-vicina-forma" id="0:135">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="302.00" y="852.00" scaleX="0.8" scaleY="0.8" name="zampa-dietro-vicina" id="0:146">
+                    <Shape x="-40.00" y="190.00" name="zampa-dietro-vicina-dito-0" id="0:142">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-dietro-vicina-dito-1" id="0:143">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-dietro-vicina-dito-2" id="0:144">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-dietro-vicina-forma" id="0:145">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="520.00" y="960.00" name="busto-corpo" id="0:155">
+                    <Node x="-520.00" y="-960.00" name="sposta" id="0:154">
+                        <Shape x="812.00" y="806.00" name="guscio-lato-lontano" id="0:125">
+                            <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="100" height="62" name="Ellisse"/>
+                            <Fill name="Colore"><SolidColor colorValue="FFB3140E" name="C"/></Fill>
+                            <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                        </Shape>
+                        <Node x="0.00" y="0.00" name="corpo" id="0:129">
+                            <Shape x="690.00" y="895.00" rotation="-0.12000" name="pancia" id="0:127">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="230" height="92" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FFF3E7C4" name="C"/></Fill>
+                                <Stroke thickness="4" cap="round" join="round" name="Contorno"><SolidColor colorValue="8C141414" name="C"/></Stroke>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="corpo-forma" id="0:128">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <CubicDetachedVertex x="300.0" y="850.0" inRotation="2.4912" inDistance="16.4" outRotation="-0.6504" outDistance="46.0"/>
+                                    <CubicDetachedVertex x="450.0" y="800.0" inRotation="2.8849" inDistance="56.8" outRotation="-0.2567" outDistance="92.0"/>
+                                    <CubicDetachedVertex x="700.0" y="745.0" inRotation="3.1166" inDistance="89.4" outRotation="-0.0250" outDistance="54.7"/>
+                                    <CubicDetachedVertex x="850.0" y="790.0" inRotation="-2.4647" inDistance="48.9" outRotation="0.6769" outDistance="28.7"/>
+                                    <CubicDetachedVertex x="868.0" y="880.0" inRotation="-1.1071" inDistance="27.9" outRotation="2.0344" outDistance="36.5"/>
+                                    <CubicDetachedVertex x="770.0" y="950.0" inRotation="-0.3177" inDistance="42.2" outRotation="2.8239" outDistance="70.7"/>
+                                    <CubicDetachedVertex x="570.0" y="978.0" inRotation="-0.0135" inDistance="72.0" outRotation="3.1281" outDistance="61.2"/>
+                                    <CubicDetachedVertex x="400.0" y="955.0" inRotation="0.2757" inDistance="60.7" outRotation="-2.8659" outDistance="35.8"/>
+                                    <CubicDetachedVertex x="312.0" y="905.0" inRotation="0.8098" inDistance="33.5" outRotation="-2.3318" outDistance="18.7"/>
+                                </PointsPath>
+                                <Fill name="Volume"><RadialGradient startX="600" startY="800" endX="930" endY="800" name="G">
+                                    <GradientStop colorValue="FFFFFDF6" position="0"/>
+                                    <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                                    <GradientStop colorValue="FFD9CDB4" position="1"/>
+                                </RadialGradient></Fill>
+                                <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node x="812.00" y="832.00" scaleX="0.84" scaleY="0.84" name="zampa-davanti-lontana" id="0:141">
+                    <Shape x="-40.00" y="190.00" name="zampa-davanti-lontana-dito-0" id="0:137">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-davanti-lontana-dito-1" id="0:138">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-davanti-lontana-dito-2" id="0:139">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-davanti-lontana-forma" id="0:140">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="472.00" y="852.00" scaleX="0.64" scaleY="0.64" name="zampa-dietro-lontana" id="0:151">
+                    <Shape x="-40.00" y="190.00" name="zampa-dietro-lontana-dito-0" id="0:147">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-dietro-lontana-dito-1" id="0:148">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-dietro-lontana-dito-2" id="0:149">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-dietro-lontana-forma" id="0:150">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="520.00" y="960.00" name="busto-coda" id="0:157">
+                    <Node x="-520.00" y="-960.00" name="sposta" id="0:156">
+                        <Node x="262.00" y="838.00" name="coda" id="0:131">
+                            <Shape x="0.00" y="0.00" name="coda-forma" id="0:130">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <CubicDetachedVertex x="10.0" y="-30.0" inRotation="0.3316" inDistance="14.2" outRotation="-2.8100" outDistance="27.1"/>
+                                    <StraightVertex x="-92.0" y="-22.0"/>
+                                    <CubicDetachedVertex x="-18.0" y="28.0" inRotation="-2.8100" inDistance="26.7" outRotation="0.3316" outDistance="14.6"/>
+                                    <CubicDetachedVertex x="30.0" y="20.0" inRotation="2.0206" inDistance="9.8" outRotation="-1.1210" outDistance="10.8"/>
+                                </PointsPath>
+                                <Fill name="Volume"><RadialGradient startX="-20" startY="-10" endX="90" endY="-10" name="G">
+                                    <GradientStop colorValue="FFFFFDF6" position="0"/>
+                                    <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                                    <GradientStop colorValue="FFD9CDB4" position="1"/>
+                                </RadialGradient></Fill>
+                                <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+            <Shape x="590.00" y="1042.00" name="ombra" id="0:158">
+                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="700" height="70" name="Ellisse"/>
+                <Fill fillRule="clockwise" name="Sfumato"><SolidColor colorValue="29000000" name="C"/><Feather strength="40" offsetX="0" offsetY="0" inner="false" spaceValue="local" name="F"/></Fill>
+            </Shape>
+        </Node>
+        <StateMachine name="Slo" id="0:220">
+            <StateMachineLayer name="corpo" id="0:223">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:221"/></EntryState>
+                <AnimationState x="200" animationId="0:161" id="0:221">
+                    <StateTransition stateToId="0:222" duration="180">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean>
+                                <DataBindContext sourcePathIds="0:217-0:219" propertyKey="634"/>
+                            </BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="440" animationId="0:163" reset="true" id="0:222">
+                    <StateTransition stateToId="0:221" duration="200" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="ciglia" id="0:226">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:224"/></EntryState>
+                <AnimationState x="200" animationId="0:162" id="0:224"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="180" name="respiro" id="0:161">
+            <KeyedObject objectId="0:153">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.03000" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.99200" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:155">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.01800" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:157">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.03000" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:121">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="555.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="545.00000" frame="95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="555.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.01800" frame="95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:131">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.12000" frame="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.06000" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:158">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.01200" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="240" name="ciglia" id="0:162">
+            <KeyedObject objectId="0:106">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="166" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:118">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:111">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="166" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:119">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="161" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="163" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="150" name="saluto" id="0:163">
+            <KeyedObject objectId="0:141">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.35000" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.80000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.30000" frame="50" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.80000" frame="64" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.30000" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.80000" frame="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.40000" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="812.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="842.00000" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="842.00000" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="812.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="832.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="800.00000" frame="22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="800.00000" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="832.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:121">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.06000" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.06000" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="555.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="546.00000" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="546.00000" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="555.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:153">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.02000" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.02000" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:155">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.01200" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.01200" frame="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:157">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:131">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.20000" frame="30" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.15000" frame="55" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.20000" frame="80" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.15000" frame="105" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:158">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <Artboard defaultStateMachineId="0:229" styleId="0:236" x="700" width="600" height="600" name="SloCammina" id="0:237">
+        <LayoutComponentStyle name="Stile" id="0:236"/>
+        <Node x="0.00" y="0.00" scaleX="0.5" scaleY="0.5" name="radice" id="0:214">
+            <Node x="0.00" y="0.00" name="slo" id="0:213">
+                <Node x="830.00" y="470.00" name="testa" id="0:176">
+                    <Node x="0.00" y="0.00" name="occhi" id="0:175">
+                        <Shape x="0.00" y="0.00" opacity="0" name="occhio-chiuso" id="0:170">
+                            <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                <CubicDetachedVertex x="6.0" y="42.0" inRotation="0.0000" inDistance="0.0" outRotation="0.5880" outDistance="17.3"/>
+                                <CubicDetachedVertex x="42.0" y="66.0" inRotation="-2.7234" inDistance="17.0" outRotation="0.4182" outDistance="14.5"/>
+                                <CubicDetachedVertex x="78.0" y="74.0" inRotation="-3.1416" inDistance="14.4" outRotation="0.0000" outDistance="14.4"/>
+                                <CubicDetachedVertex x="114.0" y="66.0" inRotation="2.7234" inDistance="14.5" outRotation="-0.4182" outDistance="17.0"/>
+                                <CubicDetachedVertex x="150.0" y="42.0" inRotation="2.5536" inDistance="17.3" outRotation="0.0000" outDistance="0.0"/>
+                            </PointsPath>
+                            <Stroke thickness="8" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                        </Shape>
+                        <Node x="78.00" y="35.00" name="occhio" id="0:169">
+                            <Shape x="-18.00" y="-40.00" name="occhio-luce" id="0:165">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="46" height="46" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="46.00" y="38.00" name="occhio-lucina" id="0:166">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="16" height="16" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="E6FFFFFF" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="0.00" y="55.80" name="occhio-riflesso" id="0:167">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="101.4" height="62.99999999999999" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="804A3D3A" name="C"/></Fill>
+                                <ClippingShape sourceId="0:168" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="occhio-pupilla" id="0:168">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="156" height="180" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FF141414" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                        <Shape x="0.00" y="0.00" name="palpebra" id="0:171">
+                            <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                <CubicDetachedVertex x="-2.0" y="92.0" inRotation="0.0000" inDistance="0.0" outRotation="-1.9710" outDistance="22.6"/>
+                                <CubicDetachedVertex x="-24.0" y="40.0" inRotation="1.4659" inDistance="21.7" outRotation="-1.6757" outDistance="24.1"/>
+                                <CubicDetachedVertex x="-14.0" y="-22.0" inRotation="1.9684" inDistance="24.2" outRotation="-1.1732" outDistance="19.2"/>
+                                <CubicDetachedVertex x="18.0" y="-60.0" inRotation="2.2707" inDistance="19.9" outRotation="0.0000" outDistance="0.0"/>
+                            </PointsPath>
+                            <Stroke thickness="4" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                        </Shape>
+                    </Node>
+                    <Shape x="0.00" y="0.00" name="bocca" id="0:172">
+                        <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                            <CubicDetachedVertex x="186.0" y="128.0" inRotation="0.0000" inDistance="0.0" outRotation="0.7484" outDistance="7.6"/>
+                            <CubicDetachedVertex x="200.0" y="141.0" inRotation="-2.7033" inDistance="7.3" outRotation="0.4383" outDistance="6.9"/>
+                            <CubicDetachedVertex x="218.0" y="143.0" inRotation="2.7168" inDistance="6.7" outRotation="-0.4248" outDistance="11.8"/>
+                            <CubicDetachedVertex x="242.0" y="122.0" inRotation="2.4228" inDistance="12.8" outRotation="0.0000" outDistance="0.0"/>
+                        </PointsPath>
+                        <Stroke thickness="6" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="-42.00" y="128.00" name="guancia" id="0:173">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="104" height="66" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFF2675C" name="C"/></Fill>
+                        <ClippingShape sourceId="0:164" name="Ritaglio"/>
+                    </Shape>
+                    <Shape x="-95.00" y="-125.00" rotation="-0.50000" name="testa-lucido" id="0:174">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="180" height="115" name="Ellisse"/>
+                        <Fill fillRule="clockwise" name="Sfumato"><SolidColor colorValue="BFFFFFFF" name="C"/><Feather strength="50" offsetX="0" offsetY="0" inner="false" spaceValue="local" name="F"/></Fill>
+                        <ClippingShape sourceId="0:164" name="Ritaglio"/>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="testa-forma" id="0:164">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="0.0" y="-228.0" inRotation="3.0611" inDistance="60.5" outRotation="-0.0805" outDistance="48.4"/>
+                            <CubicDetachedVertex x="140.0" y="-185.0" inRotation="-2.5294" inDistance="48.7" outRotation="0.6122" outDistance="47.5"/>
+                            <CubicDetachedVertex x="225.0" y="-70.0" inRotation="-1.9890" inDistance="48.5" outRotation="1.1526" outDistance="37.7"/>
+                            <CubicDetachedVertex x="240.0" y="40.0" inRotation="-1.7989" inDistance="38.6" outRotation="1.3427" outDistance="21.8"/>
+                            <CubicDetachedVertex x="264.0" y="98.0" inRotation="-1.5351" inDistance="19.9" outRotation="1.6065" outDistance="19.3"/>
+                            <CubicDetachedVertex x="236.0" y="152.0" inRotation="-0.7537" inDistance="20.6" outRotation="2.3879" outDistance="34.2"/>
+                            <CubicDetachedVertex x="150.0" y="205.0" inRotation="-0.3323" inDistance="34.8" outRotation="2.8093" outDistance="48.9"/>
+                            <CubicDetachedVertex x="10.0" y="230.0" inRotation="0.0345" inDistance="48.8" outRotation="-3.1071" outDistance="52.8"/>
+                            <CubicDetachedVertex x="-140.0" y="195.0" inRotation="0.5373" inDistance="51.0" outRotation="-2.6043" outDistance="44.7"/>
+                            <CubicDetachedVertex x="-225.0" y="90.0" inRotation="1.1866" inDistance="45.1" outRotation="-1.9550" outDistance="43.6"/>
+                            <CubicDetachedVertex x="-235.0" y="-40.0" inRotation="1.7873" inDistance="43.8" outRotation="-1.3542" outDistance="45.8"/>
+                            <CubicDetachedVertex x="-170.0" y="-160.0" inRotation="2.4669" inDistance="45.0" outRotation="-0.6747" outDistance="60.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-70" startY="-90" endX="340" endY="-90" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="520.00" y="900.00" name="busto-guscio" id="0:207">
+                    <Node x="-520.00" y="-900.00" name="sposta" id="0:206">
+                        <Node x="0.00" y="0.00" name="guscio" id="0:180">
+                            <Shape x="0.00" y="0.00" name="guscio-piastre" id="0:178">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <StraightVertex x="568.0" y="672.0"/>
+                                    <StraightVertex x="523.0" y="744.5"/>
+                                    <StraightVertex x="433.0" y="744.5"/>
+                                    <StraightVertex x="388.0" y="672.0"/>
+                                    <StraightVertex x="433.0" y="599.5"/>
+                                    <StraightVertex x="523.0" y="599.5"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="568.0" y="672.0"/>
+                                    <StraightVertex x="766.0" y="672.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="523.0" y="744.5"/>
+                                    <StraightVertex x="622.0" y="904.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="433.0" y="744.5"/>
+                                    <StraightVertex x="334.0" y="904.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="388.0" y="672.0"/>
+                                    <StraightVertex x="190.0" y="672.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="433.0" y="599.5"/>
+                                    <StraightVertex x="334.0" y="440.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <StraightVertex x="523.0" y="599.5"/>
+                                    <StraightVertex x="622.0" y="440.0"/>
+                                </PointsPath>
+                                <PointsPath isClockwise="true" isClosed="false" name="Tracciato">
+                                    <CubicDetachedVertex x="244.0" y="765.0" inRotation="0.0000" inDistance="0.0" outRotation="0.6435" outDistance="36.1"/>
+                                    <CubicDetachedVertex x="320.0" y="822.0" inRotation="-2.7670" inDistance="35.2" outRotation="0.3746" outDistance="48.9"/>
+                                    <CubicDetachedVertex x="450.0" y="846.0" inRotation="-3.0845" inDistance="49.9" outRotation="0.0571" outDistance="56.7"/>
+                                    <CubicDetachedVertex x="600.0" y="838.0" inRotation="2.9540" inDistance="56.6" outRotation="-0.1876" outDistance="57.5"/>
+                                    <CubicDetachedVertex x="745.0" y="790.0" inRotation="2.8219" inDistance="58.0" outRotation="0.0000" outDistance="0.0"/>
+                                </PointsPath>
+                                <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF8F0F0A" name="C"/></Stroke>
+                                <ClippingShape sourceId="0:177" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="390.00" y="580.00" rotation="-0.55000" name="guscio-lucido" id="0:179">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="180" height="90" name="Ellisse"/>
+                                <Fill fillRule="clockwise" name="Sfumato"><SolidColor colorValue="73FFFFFF" name="C"/><Feather strength="45" offsetX="0" offsetY="0" inner="false" spaceValue="local" name="F"/></Fill>
+                                <ClippingShape sourceId="0:177" name="Ritaglio"/>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="guscio-forma" id="0:177">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <StraightVertex x="232.0" y="800.0"/>
+                                    <CubicDetachedVertex x="255.0" y="690.0" inRotation="1.9767" inDistance="37.6" outRotation="-1.1648" outDistance="46.8"/>
+                                    <CubicDetachedVertex x="330.0" y="572.0" inRotation="2.3973" inDistance="46.2" outRotation="-0.7443" outDistance="53.2"/>
+                                    <CubicDetachedVertex x="470.0" y="492.0" inRotation="2.9145" inDistance="52.3" outRotation="-0.2271" outDistance="48.9"/>
+                                    <CubicDetachedVertex x="620.0" y="505.0" inRotation="-2.7680" inDistance="48.8" outRotation="0.3736" outDistance="42.5"/>
+                                    <CubicDetachedVertex x="720.0" y="590.0" inRotation="-2.1545" inDistance="42.9" outRotation="0.9871" outDistance="44.7"/>
+                                    <CubicDetachedVertex x="762.0" y="720.0" inRotation="-1.6124" inDistance="44.4" outRotation="1.5292" outDistance="37.2"/>
+                                    <CubicDetachedVertex x="730.0" y="830.0" inRotation="-0.7536" inDistance="34.4" outRotation="2.3880" outDistance="41.1"/>
+                                    <CubicDetachedVertex x="600.0" y="872.0" inRotation="-0.1707" inDistance="46.1" outRotation="2.9709" outDistance="54.0"/>
+                                    <CubicDetachedVertex x="440.0" y="880.0" inRotation="0.0482" inDistance="54.1" outRotation="-3.0934" outDistance="44.6"/>
+                                    <CubicDetachedVertex x="310.0" y="858.0" inRotation="0.3672" inDistance="43.6" outRotation="-2.7744" outDistance="32.2"/>
+                                </PointsPath>
+                                <Fill name="Volume"><RadialGradient startX="400" startY="610" endX="790" endY="610" name="G">
+                                    <GradientStop colorValue="FFFF5246" position="0"/>
+                                    <GradientStop colorValue="FFE5231B" position="0.45"/>
+                                    <GradientStop colorValue="FFB3140E" position="1"/>
+                                </RadialGradient></Fill>
+                                <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node x="705.00" y="850.00" scaleX="0.82" scaleY="0.82" name="zampa-davanti-vicina" id="0:190">
+                    <Shape x="-40.00" y="190.00" name="zampa-davanti-vicina-dito-0" id="0:186">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-davanti-vicina-dito-1" id="0:187">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-davanti-vicina-dito-2" id="0:188">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-davanti-vicina-forma" id="0:189">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="388.00" y="860.00" scaleX="0.82" scaleY="0.82" name="zampa-dietro-vicina" id="0:200">
+                    <Shape x="-40.00" y="190.00" name="zampa-dietro-vicina-dito-0" id="0:196">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-dietro-vicina-dito-1" id="0:197">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-dietro-vicina-dito-2" id="0:198">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-dietro-vicina-forma" id="0:199">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="520.00" y="900.00" name="busto-corpo" id="0:209">
+                    <Node x="-520.00" y="-900.00" name="sposta" id="0:208">
+                        <Node x="0.00" y="0.00" name="corpo" id="0:183">
+                            <Shape x="600.00" y="905.00" rotation="-0.05000" name="pancia" id="0:181">
+                                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="330" height="70" name="Ellisse"/>
+                                <Fill name="Colore"><SolidColor colorValue="FFF3E7C4" name="C"/></Fill>
+                                <Stroke thickness="4" cap="round" join="round" name="Contorno"><SolidColor colorValue="8C141414" name="C"/></Stroke>
+                            </Shape>
+                            <Shape x="0.00" y="0.00" name="corpo-forma" id="0:182">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <CubicDetachedVertex x="330.0" y="850.0" inRotation="2.5618" inDistance="14.5" outRotation="-0.5798" outDistance="46.6"/>
+                                    <CubicDetachedVertex x="480.0" y="805.0" inRotation="2.8786" inDistance="56.4" outRotation="-0.2630" outDistance="89.0"/>
+                                    <CubicDetachedVertex x="720.0" y="745.0" inRotation="2.9305" inDistance="88.9" outRotation="-0.2111" outDistance="39.9"/>
+                                    <CubicDetachedVertex x="830.0" y="730.0" inRotation="-2.7721" inDistance="32.4" outRotation="0.3695" outDistance="22.4"/>
+                                    <CubicDetachedVertex x="862.0" y="800.0" inRotation="-1.3961" inDistance="24.6" outRotation="1.7455" outDistance="37.6"/>
+                                    <CubicDetachedVertex x="800.0" y="900.0" inRotation="-0.5310" inDistance="39.5" outRotation="2.6106" outDistance="65.7"/>
+                                    <CubicDetachedVertex x="610.0" y="948.0" inRotation="-0.0840" inDistance="69.6" outRotation="3.0576" outDistance="67.7"/>
+                                    <CubicDetachedVertex x="420.0" y="932.0" inRotation="0.1818" inDistance="67.9" outRotation="-2.9598" outDistance="31.6"/>
+                                    <CubicDetachedVertex x="338.0" y="898.0" inRotation="0.7389" inDistance="28.3" outRotation="-2.4027" outDistance="15.5"/>
+                                </PointsPath>
+                                <Fill name="Volume"><RadialGradient startX="650" startY="780" endX="980" endY="780" name="G">
+                                    <GradientStop colorValue="FFFFFDF6" position="0"/>
+                                    <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                                    <GradientStop colorValue="FFD9CDB4" position="1"/>
+                                </RadialGradient></Fill>
+                                <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+                <Node x="795.00" y="846.00" scaleX="0.78" scaleY="0.78" name="zampa-davanti-lontana" id="0:195">
+                    <Shape x="-40.00" y="190.00" name="zampa-davanti-lontana-dito-0" id="0:191">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-davanti-lontana-dito-1" id="0:192">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-davanti-lontana-dito-2" id="0:193">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-davanti-lontana-forma" id="0:194">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="476.00" y="858.00" scaleX="0.78" scaleY="0.78" name="zampa-dietro-lontana" id="0:205">
+                    <Shape x="-40.00" y="190.00" name="zampa-dietro-lontana-dito-0" id="0:201">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="196.00" name="zampa-dietro-lontana-dito-1" id="0:202">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="40.00" y="190.00" name="zampa-dietro-lontana-dito-2" id="0:203">
+                        <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="36" height="30" name="Ellisse"/>
+                        <Fill name="Colore"><SolidColor colorValue="FFFFFDF6" name="C"/></Fill>
+                        <Stroke thickness="5" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="0.00" y="0.00" name="zampa-dietro-lontana-forma" id="0:204">
+                        <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                            <CubicDetachedVertex x="-52.0" y="-60.0" inRotation="2.2711" inDistance="42.1" outRotation="-0.8705" outDistance="31.1"/>
+                            <CubicDetachedVertex x="52.0" y="-60.0" inRotation="-2.2711" inDistance="31.1" outRotation="0.8705" outDistance="42.1"/>
+                            <CubicDetachedVertex x="66.0" y="80.0" inRotation="-1.6946" inDistance="56.3" outRotation="1.4470" outDistance="34.4"/>
+                            <CubicDetachedVertex x="80.0" y="165.0" inRotation="-1.5069" inDistance="32.7" outRotation="1.6347" outDistance="17.4"/>
+                            <CubicDetachedVertex x="58.0" y="205.0" inRotation="-0.2821" inDistance="16.2" outRotation="2.8595" outDistance="41.2"/>
+                            <CubicDetachedVertex x="-58.0" y="205.0" inRotation="0.2821" inDistance="41.2" outRotation="-2.8595" outDistance="16.2"/>
+                            <CubicDetachedVertex x="-80.0" y="165.0" inRotation="1.5069" inDistance="17.4" outRotation="-1.6347" outDistance="32.7"/>
+                            <CubicDetachedVertex x="-66.0" y="80.0" inRotation="1.6946" inDistance="34.4" outRotation="-1.4470" outDistance="56.3"/>
+                        </PointsPath>
+                        <Fill name="Volume"><RadialGradient startX="-20" startY="40" endX="170" endY="40" name="G">
+                            <GradientStop colorValue="FFFFFDF6" position="0"/>
+                            <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1"/>
+                        </RadialGradient></Fill>
+                        <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Node x="520.00" y="900.00" name="busto-coda" id="0:211">
+                    <Node x="-520.00" y="-900.00" name="sposta" id="0:210">
+                        <Node x="278.00" y="838.00" name="coda" id="0:185">
+                            <Shape x="0.00" y="0.00" name="coda-forma" id="0:184">
+                                <PointsPath isClockwise="true" isClosed="true" name="Tracciato">
+                                    <CubicDetachedVertex x="10.0" y="-30.0" inRotation="0.3316" inDistance="14.2" outRotation="-2.8100" outDistance="27.1"/>
+                                    <StraightVertex x="-92.0" y="-22.0"/>
+                                    <CubicDetachedVertex x="-18.0" y="28.0" inRotation="-2.8100" inDistance="26.7" outRotation="0.3316" outDistance="14.6"/>
+                                    <CubicDetachedVertex x="30.0" y="20.0" inRotation="2.0206" inDistance="9.8" outRotation="-1.1210" outDistance="10.8"/>
+                                </PointsPath>
+                                <Fill name="Volume"><RadialGradient startX="-20" startY="-10" endX="90" endY="-10" name="G">
+                                    <GradientStop colorValue="FFFFFDF6" position="0"/>
+                                    <GradientStop colorValue="FFF4EEDD" position="0.55"/>
+                                    <GradientStop colorValue="FFD9CDB4" position="1"/>
+                                </RadialGradient></Fill>
+                                <Stroke thickness="7" cap="round" join="round" name="Contorno"><SolidColor colorValue="FF141414" name="C"/></Stroke>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+            <Shape x="570.00" y="1022.00" name="ombra" id="0:212">
+                <Ellipse x="0" y="0" originX="0.5" originY="0.5" width="720" height="66" name="Ellisse"/>
+                <Fill fillRule="clockwise" name="Sfumato"><SolidColor colorValue="29000000" name="C"/><Feather strength="40" offsetX="0" offsetY="0" inner="false" spaceValue="local" name="F"/></Fill>
+            </Shape>
+        </Node>
+        <StateMachine name="Slo" id="0:229">
+            <StateMachineLayer name="passo" id="0:232">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:230"/></EntryState>
+                <AnimationState x="200" animationId="0:215" id="0:230"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="ciglia" id="0:235">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:233"/></EntryState>
+                <AnimationState x="200" animationId="0:216" id="0:233"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="72" name="passo" id="0:215">
+            <KeyedObject objectId="0:190">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.34000" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.34000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.03400" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.34000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="850.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="850.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="834.00000" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="850.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:205">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.34000" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.34000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.03400" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.34000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="858.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="858.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="842.00000" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="858.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:195">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.34000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.03400" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.34000" frame="36" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.34000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="846.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="830.00000" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="846.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="846.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:200">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.34000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.03400" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.34000" frame="36" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.34000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="860.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="844.00000" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="860.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="860.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:207">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="900.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="893.00000" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="900.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="893.00000" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="900.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.01800" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.01800" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.01800" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:209">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="900.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="893.00000" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="900.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="893.00000" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="900.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:211">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="900.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="893.00000" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="900.00000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="893.00000" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="900.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:176">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="470.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="461.00000" frame="23" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="470.00000" frame="41" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="461.00000" frame="59" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="470.00000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.03000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.03000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.03000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:185">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.20000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.20000" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.20000" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="216" name="ciglia-lato" id="0:216">
+            <KeyedObject objectId="0:169">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="140" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="145" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.08000" frame="151" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="156" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="216" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="1.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="143" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="145" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="151" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="216" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:170">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.00000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="143" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="145" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00000" frame="151" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="153" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.00000" frame="216" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ViewModel defaultInstanceId="0:218" name="Slo" id="0:217">
+        <ViewModelPropertyBoolean name="saluta" id="0:219"/>
+        <ViewModelInstance exports="true" name="Base" id="0:218">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:219"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

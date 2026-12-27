@@ -27,7 +27,6 @@ final class TextsTests: XCTestCase {
         "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
         "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "light", "luna"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
         "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["fall", "lands", "opacity", "sway"],
-        "DayStrip.swift": ["testina", "contents", "fade", "hop", "in", "opacity", "wave"],
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],

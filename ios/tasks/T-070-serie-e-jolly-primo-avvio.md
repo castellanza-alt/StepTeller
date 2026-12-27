@@ -56,7 +56,7 @@ Developer, 27/12/2026. Ramo `task/T-070-serie-jolly`, PR in bozza verso `task/T-
 - Le altezze stimate non valgono sul SE e col testo grande: il prato scattava di 20 punti in un fotogramma. In questa schermata la correzione è animata. Nelle altre è come prima.
 - `RoadWorld.show`: quando Slo cambia grandezza (solo nel primo avvio, col testo grande) i piedi scendevano per un attimo sotto la strada. Difetto di prima; vale per tutte le schermate del primo avvio, la Home non è toccata.
 
-**Provato, simulatore.** iPhone 18 Pro (393 punti), SE e Pro Max; giorno e notte; quattro grandezze di testo; testi finti lunghi come il tedesco su iPhone e SE; i tre percorsi; uscita nella Home del telefono e rientro; «Riduci movimento»; ordine ed etichette letti dall'albero di accessibilità.
+**Provato, simulatore.** iPhone 18 Pro (402 punti, come il 17), SE e Pro Max; giorno e notte; quattro grandezze di testo; testi finti lunghi come il tedesco su iPhone e SE; i tre percorsi; uscita nella Home del telefono e rientro; «Riduci movimento»; ordine ed etichette letti dall'albero di accessibilità.
 Con i caratteri più grandi e testi lunghi il fumetto scorre, con la freccia, come nelle altre schermate; in italiano sta tutto intero sui tre telefoni. 230 test, Debug e Release. Revisione indipendente in due passate.
 
 **Non provato.** VoiceOver acceso; un iPhone vero; Xcode 26.3 (lo dice la CI); `scripts/screenshots.sh` intero; lo schermo da 320 punti (SE con zoom), dove i trattini sono più stretti per lasciare posto a «Salta».

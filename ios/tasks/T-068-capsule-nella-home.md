@@ -44,3 +44,47 @@ Giorno, tramonto, notte; 0 passi, prime ore del mattino, 6.240, 12.345 con obiet
 Regole di sempre: test, Debug e Release, revisione indipendente del diff, riga nel CHANGELOG. Niente unito, nessuna build. **Mandami appena puoi uno scatto di giorno e uno di notte**, anche prima di aver finito, in `/Volumes/SSD/Temp/NEAT/t068/`. Alla fine simulatori spenti e file pesanti cancellati, tranne gli scatti.
 
 ## Esito
+**Developer, 27/12/2026: fatto, versione 2.1. Niente unito, nessuna build.**
+
+La Home ha le capsule al posto della strada, il nastro che si riempie di giallo, il cartellino dei minuti e il prato nuovo, di giorno, al tramonto e di notte.
+
+**I due ritocchi del Director (27/12):**
+- **Cartellino:** il bordo visibile, ombra compresa, sta ad almeno 14 punti dallo schermo (era 7). Vale anche per la fascetta su una riga.
+- **Raggi:** tolto l'ultimo in basso a sinistra. Era corto e ripido, si incrociava col penultimo e ne usciva il cuneo.
+
+**Le tre cose da non perdere:**
+- Il testo è `home.togo.walk`, nessun testo nuovo.
+- Ore non lette = pallini scuri. Il chiaro è solo «zero passi».
+- I numeri delle ore finiscono circa 6 punti sopra la barra di sistema.
+
+**Scelte mie, da sapere:**
+- **Fascetta:** se il cartellino non sta accanto al nastro diventa una riga sola sotto. Succede con cinque cifre, a volte coi minuti da 100 in su, col testo ingrandito e, già con 6.240, in francese, tedesco, portoghese, giapponese, coreano e cinese. Prima di arrendersi il cartellino rimpicciolisce fino al 10%.
+- **Nastro:** si riempie col numero che si legge in quel momento, quindi cresce insieme a Slo.
+- **Crescita:** le capsule nascono dai pallini solo la prima volta che si vedono. Tornando dalle Impostazioni sono già lì.
+- **Cambio d'ora ad app aperta:** la nuova ora resta scura finché Salute non risponde.
+- **Tramonto:** nelle immagini approvate non c'era. I colori vengono dal prato oliva di oggi.
+- **Feste:** il prato sotto le feste è quello nuovo della Home.
+- **Misure:** la fascia è 3 punti più in alto e le capsule 1 punto più basse per lato, per staccare le ore dal bordo.
+
+| Guardato sul simulatore | Come |
+|---|---|
+| Giorno, tramonto, notte; contrasto aumentato | iPhone |
+| 0 passi, 40 alle 7:10, 6.240, 12.345 su 15.000, 100.000, obiettivo raggiunto | iPhone |
+| Dopo mezzanotte e camminata di notte (asse 0–24) | iPhone |
+| Salute che non risponde, Salute che risponde dopo 8 secondi | iPhone, dati di prova |
+| Camminata di Slo, festa dell'obiettivo e ritorno, ritorno dalle Impostazioni, «Riduci movimento» | video, iPhone |
+| Festa del Jolly, primo avvio con la strada di sempre e passaggio alla Home | SE |
+| Testo molto grande | iPhone, SE, Pro Max |
+| Dieci lingue, inglese a 12 ore | iPhone; inglese anche su SE e Pro Max |
+| VoiceOver: una frase sola come prima | albero di accessibilità, SE |
+
+Fluidità sul simulatore: 60 fotogrammi al secondo in tutte le fasi lette, compresi la camminata e il cambio di luce. L'icona di Slo (D-066) non è stata toccata.
+
+**Non provato:** iPhone vero, quindi fluidità reale e dati di Salute veri; i colori sullo schermo vero.
+
+**Revisione indipendente:** tre rilievi, tutti corretti.
+- Il cartellino si reimpaginava a ogni passo contato: fino a 44 millesimi di secondo in cinese, quindi scatti. Ora solo quando cambiano i minuti, circa 5.
+- Se Slo non aveva strada da fare, le capsule comparivano di colpo. Ora crescono in 0,6 secondi (visto con 10.200 → 10.400).
+- La fascetta col testo ingrandito poteva sfiorare una capsula alta. Ora resta della misura normale.
+
+230 test, Debug e Release. Dopo queste correzioni ho riguardato sull'iPhone le dieci lingue e la crescita; SE, Pro Max e i video degli altri casi sono di prima.

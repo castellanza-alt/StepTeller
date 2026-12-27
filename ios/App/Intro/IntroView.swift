@@ -201,6 +201,10 @@ struct IntroView: View {
     }
     /// Until they are measured.
     private static let usual: [Int: CGFloat] = [1: 60, 2: 176, 3: 136, 4: 72, 5: 140, 6: 138, 8: 149]
+    /// The eighth comes in on the meadow that slides, and in large letters it is far from its usual height: what is measured slides too.
+    private func measured(_ keep: () -> Void) {
+        if screen == 8, !still { withAnimation(.easeInOut(duration: 0.4), keep) } else { keep() }
+    }
 
     // MARK: world
 
@@ -265,7 +269,7 @@ struct IntroView: View {
                 Group {
                     bubble(l).accessibilitySortPriority(3)
                     panel(l)
-                        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { panels[$0.page] = $0.height }
+                        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { tall in measured { panels[tall.page] = tall.height } }
                         .padding(.horizontal, 24)
                         .offset(y: l.controls)
                         .opacity(beat >= 1 ? 1 : 0).allowsHitTesting(beat >= 1 && !busy).accessibilityHidden(beat < 1)
@@ -282,14 +286,16 @@ struct IntroView: View {
 
     private func header(_ l: Layout) -> some View {
         let red = path.dash(screen), all = path.dashes, size = min(letters, 26), written = screen == 1 && keyboard > 0
+        // eight, on the narrowest screen, leave room for a long «Salta»
+        let step: CGFloat = all > 7 && l.size.width < 350 ? 23 : 25
         return ZStack(alignment: .topLeading) {
-            ComicCanvas(area: CGRect(x: 10, y: 62, width: CGFloat(all) * 25 + 15, height: 28), u: 1) { cg in
+            ComicCanvas(area: CGRect(x: 10, y: 62, width: CGFloat(all) * step + 15, height: 28), u: 1) { cg in
                 for i in 0..<all {
-                    let x = 20 + CGFloat(i) * 25
-                    cg.ink(.polygon([CGPoint(x: x, y: 72), CGPoint(x: x + 20, y: 72), CGPoint(x: x + 17, y: 81), CGPoint(x: x - 3, y: 81)]), i < red ? Comic.red : Comic.white, 2.4)
+                    let x: CGFloat = 20 + CGFloat(i) * step, end: CGFloat = x + step - 5
+                    cg.ink(.polygon([CGPoint(x: x, y: 72), CGPoint(x: end, y: 72), CGPoint(x: end - 3, y: 81), CGPoint(x: x - 3, y: 81)]), i < red ? Comic.red : Comic.white, 2.4)
                 }
             }
-            Color.clear.frame(width: CGFloat(all) * 25 + 5, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
+            Color.clear.frame(width: CGFloat(all) * step + 5, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
                 .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("first.page.vo", .number(red), .number(all))))
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -333,7 +339,7 @@ struct IntroView: View {
                 // its whole height, whatever room there is
                 Color.clear.frame(height: 0).overlay(alignment: .bottom) {
                     Bubble(tight: l.short) { words }.frame(width: max(1, l.size.width - 32)).fixedSize()
-                        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { bubbles[$0.page] = max(bubbles[$0.page] ?? 0, $0.height) }
+                        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { tall in measured { bubbles[tall.page] = max(bubbles[tall.page] ?? 0, tall.height) } }
                 }
                 .hidden().accessibilityHidden(true).allowsHitTesting(false)
                 Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
@@ -470,12 +476,13 @@ struct IntroView: View {
                 preview(l).padding(.bottom, 3)
             }
         case 8:
+            let every: Phrase = Phrase("first.streak.jolly.what", .number(StreakEngine.jollyEvery))
             VStack(spacing: 0) {
                 signRow(L10n.text("first.streak.days"), L10n.text("first.streak.days.what"), there: beat >= 1, l) {
                     FlameSign(lit: beat >= 1, still: still, u: l.short ? 0.9 : 1.08)
                 }
                 DashedLine().padding(.horizontal, 11)
-                signRow(L10n.text("first.streak.jolly"), L10n.text(Phrase("first.streak.jolly.what", .number(StreakEngine.jollyEvery))), there: beat >= 2, l) {
+                signRow(L10n.text("first.streak.jolly"), L10n.text(every), there: beat >= 2, l) {
                     TurningCard(shown: beat >= 2, still: still, u: l.short ? 1 : 1.12)
                 }
             }
@@ -492,7 +499,7 @@ struct IntroView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).slo(17, .heavy).foregroundStyle(c.ink)
                 Text(what).slo(l.short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
-                    .accessibilityLabel(what.replacingOccurrences(of: "\n", with: " "))
+                    .accessibilityLabel(LineRule.spoken(what).replacingOccurrences(of: "\n", with: " "))
             }
             .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -571,7 +578,7 @@ struct IntroView: View {
             }
         }
         .allowsHitTesting(!busy)          // not disabled: the plate would turn grey under the finger
-        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { if $0.height > 0 { buttons[$0.page] = $0.height } }
+        .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { tall in if tall.height > 0 { measured { buttons[tall.page] = tall.height } } }
         .padding(.horizontal, 24 * l.u)
         .offset(y: l.button)
         .transition(.opacity)
@@ -892,11 +899,12 @@ private struct FlameSign: View {
     /// Its foot, in the area.
     private static let foot = UnitPoint(x: 0.5, y: 0.89)
     var body: some View {
+        let lights: Animation = still ? .easeOut(duration: 0.3) : .spring(duration: 0.4, bounce: 0.55).delay(0.2)
         ZStack {
             sign(false)
             sign(true).scaleEffect(lit || still ? 1 : 0.2, anchor: Self.foot).opacity(lit ? 1 : 0)
         }
-        .animation(still ? .easeOut(duration: 0.3) : .spring(duration: 0.4, bounce: 0.55).delay(0.2), value: lit)
+        .animation(lights, value: lit)
         .accessibilityHidden(true)
     }
     private func sign(_ on: Bool) -> some View {
@@ -911,11 +919,12 @@ private struct TurningCard: View {
     private static let area = CGRect(x: -6, y: 3, width: 36, height: 48)
     var body: some View {
         let turn: Double = shown || still ? 180 : 0
+        let turns: Animation? = still ? nil : .spring(duration: 0.4, bounce: 0.3).delay(0.12)
         ZStack {
             sign(star: false).modifier(CardSide(turn: turn, front: false))
             sign(star: true).modifier(CardSide(turn: turn, front: true))
         }
-        .animation(still ? nil : .spring(duration: 0.4, bounce: 0.3).delay(0.12), value: shown)
+        .animation(turns, value: shown)
         .accessibilityHidden(true)
     }
     private func sign(star: Bool) -> some View {

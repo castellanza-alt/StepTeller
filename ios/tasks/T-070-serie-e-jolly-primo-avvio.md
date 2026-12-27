@@ -43,3 +43,22 @@ Regole di sempre: test, Debug e Release, revisione indipendente del diff, riga n
 scatto e un video della schermata che entra**, in `/Volumes/SSD/Temp/NEAT/t070/`. Alla fine simulatori spenti e file pesanti cancellati, tranne questi.
 
 ## Esito
+Developer, 27/12/2026. Ramo `task/T-070-serie-jolly`, PR in bozza verso `task/T-068-capsule`.
+
+**Fatto.** La schermata è la numero 8 (`IntroView`, `Onboarding.Path`): chi installa la vede fra la 5 e la 6 (otto trattini, sette senza la domanda sul genere), chi rivede dopo la 3 (quarta di cinque), chi aggiorna no. Fiamma e carta sono quelle della Home:
+`flameSign` e `cardSign`, separati dal numero. Il 15 viene da `StreakEngine.jollyEvery`. Sei chiavi nuove `first.streak…`, solo in italiano, in fondo al foglio della 2.0 e in `in_attesa.txt`.
+
+**Movimento.** Fumetto; riga della fiamma, grigia e poi accesa con un rimbalzo; riga del Jolly, con la carta che si gira; il bottone comincia a comparire a 0,95 secondi. Slo annuisce quando arriva il Jolly. Con «Riduci movimento» solo dissolvenza.
+
+**Diverso dalla bozza.** Titoli delle righe a 17 punti (18,5 nella bozza) e angoli del cartoncino come nelle altre schermate; gli a capo del fumetto li decide il telefono. Il testo del Jolly ha un a capo fra le due frasi.
+
+**Corretto lungo la strada.**
+- Le altezze stimate non valgono sul SE e col testo grande: il prato scattava di 20 punti in un fotogramma. In questa schermata la correzione è animata. Nelle altre è come prima.
+- `RoadWorld.show`: quando Slo cambia grandezza (solo nel primo avvio, col testo grande) i piedi scendevano per un attimo sotto la strada. Difetto di prima; vale per tutte le schermate del primo avvio, la Home non è toccata.
+
+**Provato, simulatore.** iPhone, SE e Pro Max; giorno e notte; quattro grandezze di testo; testi finti lunghi come il tedesco su iPhone e SE; i tre percorsi; uscita nella Home del telefono e rientro; «Riduci movimento»; ordine ed etichette letti dall'albero di accessibilità.
+Con i caratteri più grandi e testi lunghi il fumetto scorre, con la freccia, come nelle altre schermate; in italiano sta tutto intero sui tre telefoni. 230 test, Debug e Release. Revisione indipendente in due passate.
+
+**Non provato.** VoiceOver acceso; un iPhone vero; Xcode 26.3 (lo dice la CI); `scripts/screenshots.sh` intero; lo schermo da 320 punti (SE con zoom), dove i trattini sono più stretti per lasciare posto a «Salta».
+
+Video e scatti: `/Volumes/SSD/Temp/NEAT/t070/` (`T-070-entra.mp4`, `T-070-giorno.jpg`, `T-070-notte.jpg`).

@@ -174,7 +174,11 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         slo.calm = new.still
         build()
         if old.feet != new.feet || old.focus != new.focus || old.forward != new.forward { arrange(from: old, wasAt) }
-        if old.size != new.size { UIView.animate(withDuration: window == nil || new.still ? 0 : 0.4, delay: 0, options: .curveEaseInOut) { self.layoutSlo() } }
+        if old.size != new.size {
+            // `build` has already put her where the new size wants her: from where she was, or her feet leave the road
+            if !isWalking, old.feet == new.feet, old.focus == new.focus { slo.center = wasAt.slo }
+            UIView.animate(withDuration: window == nil || new.still ? 0 : 0.4, delay: 0, options: .curveEaseInOut) { self.layoutSlo() }
+        }
         if old.hidden != new.hidden { UIView.animate(withDuration: new.hidden ? 0 : new.appears) { self.slo.alpha = new.hidden ? 0.01 : 1 } }          // drawn, not seen
         dress(from: old)
         if old.party != new.party {

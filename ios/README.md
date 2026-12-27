@@ -39,12 +39,12 @@ Debug: `-stepteller.debugSteps n`, `debugHistory 1`, `debugNow 2026-12-22T14:30`
 
 ## Introduzione (primo avvio)
 
-`App/Intro/`: sette schermate per chi è nuovo; per chi aveva già l'app cinque (0, 1, 2, 3, 7), una volta sola
+`App/Intro/`: otto schermate per chi è nuovo (1, 2, 3, 4, 5, 8, 6, 7: la 8, serie e Jolly, è arrivata dopo, T-070); per chi aveva già l'app cinque (0, 1, 2, 3, 7), una volta sola
 (`stepteller.slo.met`), senza richiedere permessi né toccare obiettivo e promemoria. La 2, come rivolgersi a chi legge, c'è solo
 dove femminile, maschile e senza genere sono parole diverse (D-074): lo dicono i testi stessi (`L10n.addressMatters`), non una lista di lingue. Chi aveva già l'app si riconosce dalle
 chiavi salvate (`Onboarding.resolveAtLaunch`). `StepsStore.start()` parte a presentazione conclusa. Nome e modo di
 rivolgersi restano sul telefono (né iCloud né Backup). Se l'obiettivo torna da iCloud, si parte da quello.
-Si rivede da Impostazioni → «Rivedi la presentazione di Slo». Debug: `-stepteller.debugOnboarding 0…7`, `debugExisting 1`,
+Si rivede da Impostazioni → «Rivedi la presentazione di Slo» (1, 2, 3, 8, 7). Debug: `-stepteller.debugOnboarding 0…8`, `debugExisting 1`,
 `debugAverage n` (0 = Salute senza dati). Con `debugSteps` l'app parte subito dalla Home; aggiungendo `-stepteller.debugLaunch 1` si vede
 l'avvio vero: l'apertura intera la prima volta, poi il faccione corto (T-059).
 

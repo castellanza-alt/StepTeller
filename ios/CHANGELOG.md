@@ -7,7 +7,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 2.1 — su TestFlight, build 1.272.1
+## 2.1 — in lavorazione
 - Home (T-068, D-083): al posto della strada in basso i passi di oggi ora per ora, una capsula per ora, letti da Salute e tenuti solo in
   memoria; «su 10.000» si riempie di giallo e i minuti stanno su un cartellino lì accanto; prato nuovo.
 - Primo avvio (T-070, D-084): una schermata in più, dopo l'obiettivo, spiega serie e Jolly con la fiamma e la carta della Home; anche in

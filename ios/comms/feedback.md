@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **27/12/2026**, dopo l'uscita della 2.0: «Ok è pubblicata. Ora noi lavoriamo su TestFlight.» Con l'immagine di un grafico a capsule (glicemia): «nella schermata home in basso al posto della linea che abbiamo adesso. Magari possiamo fare una via di mezzo in cui rimangono i
+  checkpoint, ma facciamo vedere i picchi ora per ora, oppure ogni 3 ore. Facciamo dei mock-up.» Non un widget. Cambia D-072, dove il grafico orario non si mostrava → T-067
 - **25/12/2026**, elenco di cosa manca per lo store e scelta su Rive: «Non facciamo cadet e non chiediamo. Pubblica» → D-081, T-065, T-066
 - **25/12/2026**, **build 1.267.1 sul suo iPhone** (presunta: risponde alle tre domande su quella build): faccione all'avvio fluido «1. Si»; widget piccolo leggibile «2. Si»; descrizione nella galleria leggibile per intero «3. Si». Sul blu iniziale troppo lungo
   non ha detto niente. Da correggere, con una schermata del Centro Notifiche: «Però l'icona della notifica è ancora vecchia» (suola col cappello di Natale, notifica delle 20:30 del 24/12) → T-064

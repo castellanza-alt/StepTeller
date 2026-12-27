@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **27/12/2026**, prove 1 (ore più fini) e 2 (senza ore): «1. Mettila in TestFlight» → D-083, T-068
 - **27/12/2026**, capsule nella Home, versione fedele e affinata: «niente testa di slow lì sotto e cercherei di fare l'indicazione delle ore in maniera un pochino più fine oppure toglierla completamente.» Sul resto dell'affinata niente da dire → T-067, prove 1 (ore più fini) e 2 (senza ore)
 - **27/12/2026**, bozze A, B e C dei picchi nella Home, con una sua immagine (capsule da 00 a 24, giallo e rosso di giorno, celeste e viola di sera, senza letto, tacche e bandiera; `docs/design/T-067/immagine-william.jpg`): «Farei una cosa così. Riesci a importarlo e vedere nei mockup come viene?
   Affinalo se ritieni» → T-067, due bozze: fedele e affinata

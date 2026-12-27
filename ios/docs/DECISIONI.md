@@ -29,6 +29,10 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-083 In Home i passi ora per ora, a capsule, al posto della strada (27/12/2026, William).** «1. Mettila in TestFlight», scelta fra le prove di T-067: capsule da una sua immagine, «niente testa di slow lì sotto», ore «in maniera un pochino più fine». Il grafico delle ore ora si mostra: cambia D-072,
+  che lo teneva nascosto. In basso escono letto, strada, bandiera e testina; i quarti restano come tacche nel nastro «su 10.000», che si riempie. Vale come sì per **una** build TestFlight con T-068, a prove finite, senza difetti gravi e a CI verde. Non vale per lo store né per l'unione in `main`.
+  **Scelte del Director, ribaltabili:** versione 2.1; il cartellino dice «minuti di camminata all'obiettivo», testo già approvato (D-076) e tradotto, perché «38 minuti di camminata» da solo sembra camminata già fatta; con cinque cifre i minuti vanno in una fascetta sotto il nastro; le ore lette
+  non si salvano; il primo avvio tiene la strada finché non si decide per lo store. → T-067, T-068
 - **D-082 Allo store va la 1.267.1, senza T-064 (25/12/2026, Director).** Il collaudo T-066 ha trovato che con T-064 (build 1.268.1) chi aggiorna dalla 1.2.1 con l'icona di Natale accesa tiene la suola di Natale sulla Home fino al riavvio (3 su 3, Simulatore);
   senza, la Home cambia subito e resta vecchia solo l'icona nelle notifiche, sempre fino al riavvio. La Home si vede di più, e la 1.267.1 è proprio la build provata da William. La 1.268.1 non esce; la 2.0 esce con un difetto noto. Nessuno dei due casi è provato su un iPhone
   aggiornato dallo store. L'invio usa la build scritta nel registro, non l'ultima caricata. William può ribaltarla. → T-064, T-065, T-066

@@ -15,13 +15,14 @@
 #   giorno (si ferma se in schermate/ ce n'e' un altro), di giovedi' o venerdi' (prima la settimana ha poche barre; sabato e domenica il confronto direbbe 5.900 piu' del solito), fra le 9:41 e le 22:30.
 # Slo che esulta, occhi aperti: di notte (10 scatti), festa (25, subito: esulta solo nei primi secondi) e salute (12) si fa una raffica in t060/raffica, e store.py sceglie quello piu' vicino all'italiano approvato.
 set -Eeuo pipefail
-APP="$1"; shift; LINGUE="${*:-it en es fr de pt-BR ja ko zh-Hans zh-Hant}"; NOMI="${T060_NOMI:-giorno notte festa storico grafico salute blocco widget}"
-T060=/Volumes/SSD/Temp/NEAT/t060; OUT=$T060/schermate; RAFFICA=$T060/raffica; BID=it.castellanza.stepteller; GIORNO="${T060_GIORNO:-2026-12-24}"
+APP="$1"; shift; LINGUE="${*:-it en es fr de pt-BR ja ko zh-Hans zh-Hant}"; NOMI="${T060_NOMI:-giorno fascia notte festa salute}"
+T060=${NEAT_STORE:-/Volumes/SSD/Temp/NEAT/t073}; OUT=$T060/schermate; RAFFICA=$T060/raffica; BID=it.castellanza.stepteller; GIORNO="${T060_GIORNO:-2026-12-24}"
 QUI="$(cd "$(dirname "$0")" && pwd)"; PY=/Volumes/SSD/Temp/NEAT/t037-animato/venv/bin/python; export PYTHONDONTWRITEBYTECODE=1; mkdir -p "$OUT" "$RAFFICA"
 [ -d "$APP" ] || { echo "non trovo $APP"; exit 1; }
-OGGI=$(date +%F); case "$(date +%u)" in 4|5) ;; *) [ -n "${T060_FORZA:-}" ] || { echo "oggi non e' giovedi' o venerdi': vedi «Giorno» (T060_FORZA=1 per farlo lo stesso)"; exit 1; } ;; esac
-if [ -f "$OUT/giorno.txt" ] && [ "$(cat "$OUT/giorno.txt")" != "$OGGI" ] && [ -z "${T060_FORZA:-}" ]; then echo "le schermate sono del $(cat "$OUT/giorno.txt"): rifarle tutte (T060_FORZA=1)"; exit 1; fi
-echo "$OGGI" > "$OUT/giorno.txt"
+OGGI=$(date +%F); case "$NOMI" in *storico*|*grafico*|*widget*) CONTA=1 ;; *) CONTA= ;; esac      # solo queste mostrano il giorno vero
+case "$(date +%u)${CONTA:-no}" in 41|51|?no) ;; *) [ -n "${T060_FORZA:-}" ] || { echo "oggi non e' giovedi' o venerdi': vedi «Giorno» (T060_FORZA=1 per farlo lo stesso)"; exit 1; } ;; esac
+if [ -n "$CONTA" ] && [ -f "$OUT/giorno.txt" ] && [ "$(cat "$OUT/giorno.txt")" != "$OGGI" ] && [ -z "${T060_FORZA:-}" ]; then echo "le schermate sono del $(cat "$OUT/giorno.txt"): rifarle tutte (T060_FORZA=1)"; exit 1; fi
+[ -z "$CONTA" ] || echo "$OGGI" > "$OUT/giorno.txt"
 
 UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print(next((d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name']=='T060'),''))")
 [ -n "$UDID" ] || { echo "manca il simulatore «T060» (iPhone 17 Pro Max) coi due widget NEAT sulla schermata Home"; exit 1; }
@@ -49,20 +50,29 @@ lancia() { # ora argomenti...
 }
 foto() { xcrun simctl io "$UDID" screenshot "$1" >/dev/null 2>&1; }
 scatto() { # nome ora attesa argomenti...      attese lunghe: all'apertura il contatore sale da zero, e troppo presto si fotografa un numero a meta'
-  local nome=$1 ora=$2 attesa=$3; shift 3; lancia "$ora" "$@"; sleep "$attesa"; foto "$OUT/$L/$nome.png"; }
-raffica() { # nome ora attesa volte argomenti...
-  local nome=$1 ora=$2 attesa=$3 volte=$4; shift 4; lancia "$ora" "$@"; sleep "$attesa"
-  for i in $(seq -w 1 "$volte"); do foto "$RAFFICA/$nome-$i.png"; done; "$PY" "$QUI/store.py" scegli "$L" "$nome"; }
+  local nome=$1 ora=$2 attesa=$3; shift 3; lancia "$ora" "$@"; sleep "$attesa"
+  for i in 1 2 3 4 5 6; do foto "$OUT/$L/$nome.png"; "$PY" "$QUI/store.py" pulita "$OUT/$L/$nome.png" && return 0; sleep 4; done; echo "   $nome: resta la barretta grigia, NON VA"; }
+raffica() { # nome ora attesa volte argomenti...      se nessuno scatto va bene si riapre l'app, fino a sei volte
+  local nome=$1 ora=$2 attesa=$3 volte=$4; shift 4
+  for giro in 1 2 3 4 5 6; do
+    lancia "$ora" "$@"; sleep "$attesa"; for i in $(seq -w 1 "$volte"); do foto "$RAFFICA/$L-$nome-$giro$i.png"; done
+    "$PY" "$QUI/store.py" scegli "$L" "$nome" && return 0
+  done; }
 
 S=-stepteller
+# I passi ora per ora (T-068): giorno di lavoro con pausa pranzo, passeggiata la sera; la somma e' il numero grande, l'ultima ora quella dello schermo. Di giorno sono quelle del disegno approvato (T-067).
+MATTINO=7:320,8:1180,9:240,10:180,11:260,12:410,13:1460,14:220,15:190,16:380,17:1400      # 6.240 alle 17:41
+SERA=$MATTINO,18:460,19:380,20:220                                                          # 7.300 alle 20:41
+FESTA=7:420,8:1480,9:310,10:240,11:330,12:520,13:1780,14:260,15:240,16:420,17:1650,18:900,19:1850      # 10.400 alle 19:41
 for L in $LINGUE; do
   echo "== $L ($(date +%H:%M))"; mkdir -p "$OUT/$L"; telefono_in "$L"
   # a simulatore appena acceso l'app va a scatti: la festa perde l'esultanza e i widget restano senza la riga del solito. Se non si comincia dalla Home, prima la si apre a vuoto
   case "$NOMI" in giorno*) ;; *) for _ in 1 2 3; do lancia 09:41 -stepteller.debugSteps 6240 -stepteller.debugHistory 1 -stepteller.themeMode day; sleep 9; done ;; esac
   for n in $NOMI; do case "$n" in
-    giorno)  scatto  giorno  09:41 16 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day ;;
-    notte)   raffica notte   20:41 16 10 $S.debugSteps 7300 $S.debugHistory 1 $S.themeMode night ;;
-    festa)   raffica festa   19:41 5 25 $S.debugSteps 10400 $S.debugHistory 1 $S.themeMode day $S.debugLight sera $S.debugCelebrate goal ;;
+    giorno)  scatto  giorno  17:41 16 $S.debugSteps 6240 $S.debugOre $MATTINO $S.debugHistory 1 $S.themeMode day ;;
+    fascia)  for c in nero bianco; do scatto "giorno-$c" 17:41 13 $S.debugSteps 6240 $S.debugOre $MATTINO $S.debugHistory 1 $S.themeMode day $S.debugMondo "$T060/mondi/$c"; done ;;
+    notte)   raffica notte   20:41 16 10 $S.debugSteps 7300 $S.debugOre $SERA $S.debugHistory 1 $S.themeMode night ;;
+    festa)   raffica festa   19:41 5 25 $S.debugSteps 10400 $S.debugOre $FESTA $S.debugHistory 1 $S.themeMode day $S.debugLight sera $S.debugCelebrate goal ;;
     storico) scatto  storico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico ;;
     grafico) scatto  grafico 09:41 10 $S.debugSteps 6240 $S.debugHistory 1 $S.themeMode day $S.debugTab storico $S.debugScroll 0.62 ;;
     salute)  raffica salute  20:41 12 12 $S.debugOnboarding 4 $S.themeMode night ;;

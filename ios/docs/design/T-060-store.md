@@ -1,5 +1,7 @@
 # T-060 · Immagini dello store per la 2.0
 
+> **Dalla 2.1 la 1, la 2, la 4 e la 6 sono quelle di [T-073](T-073-store-2.1.md).** Gli strumenti sono sempre questi e ora scrivono in `t073/` (altra cartella: `NEAT_STORE=…`).
+
 Designer, 24/12/2026. **Le sessanta immagini sono finite: sei per dieci lingue, con le schermate vere di 962905c (la 3 in giapponese, coreano e nei due cinesi, di 3a1bd62).** Italiano approvato da William con le schermate di prima, titoli compresi (D-079); le altre nove lingue aspettano il suo sì.
 
 ## I titoli
@@ -40,7 +42,7 @@ Via le icone delle altre app. Lo sfondo del telefono è nostro, disegnato: cielo
 1. **La lingua si cambia al telefono intero**, a simulatore spento, non solo all'app: così anche il widget parla quella lingua. Poi si riaccende.
 2. **Widget senza rimetterli a mano:** i due widget sono già sulla schermata Home del simulatore «T060» e ci restano. Lo script porta quella pagina per prima, fa contare all'app 6.240 passi col solito finto «ufficio» e fotografa la Home: è l'immagine vera dell'app, in ogni lingua.
 3. **L'ora in alto è scritta come la scrive ogni paese:** 09:41 in italiano, 9:41 in giapponese, 8:41 di sera in inglese, coreano e cinese tradizionale (12 ore).
-4. **Slo con gli occhi aperti e la stessa posa:** per Home di notte, festa e Salute si fa una raffica, e lo script sceglie lo scatto più vicino a quello italiano approvato. **La festa va guardata sempre a occhio:** Slo esulta solo nei primi secondi, e se la raffica la manca resta ferma. Si rifà con `T060_NOMI=festa`.
+4. **Slo con gli occhi aperti e la stessa posa:** per Home di notte, festa e Salute si fa una raffica, e lo script sceglie lo scatto più vicino a quello italiano approvato. **La festa va guardata sempre a occhio:** Slo esulta solo nei primi secondi, e se la raffica la manca resta ferma. Dalla 2.1 lo script se ne accorge da solo e riprova.
    Se non si comincia dalla Home, lo script prima apre l'app tre volte a vuoto: a simulatore appena acceso la festa perde l'esultanza e i widget restano senza «2.400 più del solito». `store.py` si ferma se nei widget manca quella riga.
 5. Il riquadro del grafico si trova da solo, perché con la lingua può spostarsi.
 
@@ -50,7 +52,7 @@ Via le icone delle altre app. Lo sfondo del telefono è nostro, disegnato: cielo
 - quindi: stasera, venerdì 25, oppure da giovedì 31. Venerdì il totale della settimana non è più 40.170, perché c'è un giorno in più; resta uguale fra Storico e grafico.
 
 **Il fumetto della 2 è ritagliato dalla schermata.** Provato con frasi finte in inglese, giapponese e cinese, su una e due righe: copre sempre quello piccolo e non esce dal bordo.
-**Anche la fascia bassa della 1 ora viene dalla Home vera**, in ogni lingua; di disegnato resta solo il contorno per ritagliarla. Se il disegno e la schermata non si somigliano lo script si ferma.
+**Anche la fascia bassa della 1 viene dalla Home vera**, in ogni lingua. Come si ritaglia: T-073.
 
 ## I titoli nelle dieci lingue
 Guardati uno per uno sulle immagini, a grandezza piena e in miniatura: nessuno esce, nessuno copre il telefono, gli a capo sono quelli del Traduttore. In francese e in portoghese, nella 6, la targa toccava il telefono: alzata.
@@ -83,7 +85,7 @@ Niente impedisce di usarle. In ordine di peso:
 Tela 440 × 956 punti a 3 pixel. Titolo come le feste dell'app: Anton, prima riga d'oro e seconda bianca col retino, bordo e ombra d'inchiostro, girato di 4°; sotto la targa rossa. Dietro, la città di T-046 che va avanti da un'immagine all'altra, dalla casa al parco, con le tre luci e la neve.
 Telefono con cornice nera, filo bianco e ombra dura. Un solo pezzo per immagine esce dal telefono. Nessuna immagine generata, nessuna spesa, nessuna icona.
 
-In `T-060-store/`: `store.py` rifà le immagini (`prova` per i titoli sulle schermate italiane, `confronta` per la fascia bassa); `scatta.sh` le schermate, con `simulatore.py`; `caratteri.py` i segni. Finché T-041…T-056 non sono uniti legge una copia dei loro script in `t060/sorgenti`.
+In `T-060-store/`: `store.py` rifà le immagini (`prova` per i titoli sulle schermate italiane); `scatta.sh` le schermate, con `simulatore.py`; `caratteri.py` i segni. Finché T-041…T-056 non sono uniti legge una copia dei loro script in `t060/sorgenti`.
 
 **In `/Volumes/SSD/Temp/NEAT/t060/`:** `definitive/<lingua>/1.png`…`6.png` la consegna, coi nomi di cartella di `store/screenshots/`; `T-060-<lingua>.jpg` un foglio per lingua; `T-060-tutte.jpg` il foglio unico per il telefono (`store.py tutte`). `definitive/1.png`…`6.png`, fuori dalle cartelle, sono le italiane di 61856bb viste da William: non consegnarle (non sono doppioni di `it/`: cinque su sei sono diverse). `schermate/<lingua>/` gli scatti veri; `T-060-titoli-*.jpg`, `caratteri/`, `build/`, `collaudo/`, `raffica/`, `prova/` di lavoro.
 

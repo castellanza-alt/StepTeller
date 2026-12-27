@@ -55,9 +55,9 @@ enum ComicType {
         return (path, CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)))
     }
 
-    /// Where the language lets a line end.
-    static func breaks(_ text: String) -> [Int] {
-        let all = text as NSString, words = CFStringTokenizerCreate(nil, all, CFRange(location: 0, length: all.length), kCFStringTokenizerUnitLineBreak, CFLocaleCopyCurrent())
+    /// Where the language lets a line end, or another `unit` begin.
+    static func breaks(_ text: String, _ unit: CFOptionFlags = kCFStringTokenizerUnitLineBreak) -> [Int] {
+        let all = text as NSString, words = CFStringTokenizerCreate(nil, all, CFRange(location: 0, length: all.length), unit, CFLocaleCopyCurrent())
         var cuts: [Int] = []
         while CFStringTokenizerAdvanceToNextToken(words) != [] {
             let cut = CFStringTokenizerGetCurrentTokenRange(words).location

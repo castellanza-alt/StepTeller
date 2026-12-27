@@ -180,7 +180,8 @@ struct MinutesNote {
     /// `after`: where the ribbon ends, with today's number and not with the one that is counting.
     init(_ text: String, after end: CGFloat, scale: CGFloat) {
         let right: CGFloat = 381, room = right - end - 9
-        let cuts = ComicType.breaks(text)
+        // whole words, and never after the hyphen of «38-minute»
+        let words = Set(ComicType.breaks(text, kCFStringTokenizerUnitWordBoundary)), cuts = ComicType.breaks(text).filter { words.contains($0) && (text as NSString).character(at: $0 - 1) != 45 }
         func lines(_ at: [Int]) -> [(text: String, size: CGFloat, width: CGFloat)] {
             zip([0] + at, at + [(text as NSString).length]).map { a, b in
                 let line = (text as NSString).substring(with: NSRange(location: a, length: b - a)).trimmingCharacters(in: .whitespaces)
@@ -190,8 +191,11 @@ struct MinutesNote {
         }
         let two = cuts.map { [$0] }, three = cuts.indices.flatMap { i in cuts[(i + 1)...].map { [cuts[i], $0] } }
         for splits in [two, three] {
-            let best = splits.map(lines).min { $0.map(\.width).max()! < $1.map(\.width).max()! }
-            guard let best, let wide = best.map(\.width).max(), wide + 9 <= room else { continue }
+            // with the number only its unit, then the narrowest
+            func number(_ lines: [(text: String, size: CGFloat, width: CGFloat)]) -> CGFloat { lines.first { $0.text.contains(where: \.isNumber) }?.width ?? 0 }
+            func widest(_ lines: [(text: String, size: CGFloat, width: CGFloat)]) -> CGFloat { lines.map(\.width).max() ?? 0 }
+            guard let best = splits.map(lines).min(by: { (number($0), widest($0)) < (number($1), widest($1)) }), widest(best) + 9 <= room else { continue }
+            let wide = widest(best)
             var y = 1.5 * scale, placed: [Line] = []
             for line in best { y += line.size * 1.06; placed.append(Line(text: line.text, size: line.size, y: y)); y += 1.2 * scale }
             let box = CGSize(width: max(52, wide + 10), height: y + 3 * scale)
@@ -201,7 +205,7 @@ struct MinutesNote {
             corner = CGPoint(x: right - box.width, y: 700 - box.height / 2)
             return
         }
-        let one = min(10.8 * scale, 10.8 * scale * 210 / max(1, ComicType.width(text, 10.8 * scale))), wide = ComicType.width(text, one) + 14, h = one * 1.55
+        let full = 10.8 * min(1.1, scale), one = min(full, full * 210 / max(1, ComicType.width(text, full))), wide = ComicType.width(text, one) + 14, h = one * 1.55
         self.lines = [Line(text: text, size: one, y: h * 0.77)]
         size = CGSize(width: wide, height: h)
         // under the slanted foot of the number

@@ -584,9 +584,10 @@ private struct DayNumber: View {
     let count: DayCount
     var body: some View {
         let steps = LocalFormat.integer(count.steps), word = L10n.text(HomeTexts.word(count.steps)), words = count.words, untrue = count.steps == 0 && truth > 0
+        let filled: CGFloat = aim > 0 ? CGFloat(count.steps) / CGFloat(aim) : 1
         ZStack(alignment: .topLeading) {
             ZStack(alignment: .topLeading) {
-                ComicCanvas(area: CGRect(x: 0, y: large ? 540 : 630, width: 393, height: 140), u: u) { [large, halftone, goal, ribbonScale, filled = aim > 0 ? CGFloat(count.steps) / CGFloat(aim) : 1] cg in
+                ComicCanvas(area: CGRect(x: 0, y: large ? 540 : 630, width: 393, height: 140), u: u) { [large, halftone, goal, ribbonScale] cg in
                     if large { cg.largeNumber(steps, word) } else { cg.number(steps, word.uppercased(), goal: goal, filled: filled, dots: halftone, ribbonScale: ribbonScale) }
                 }
                 .opacity(untrue ? 0 : 1)          // here too: with Reduce Motion the old number fades away
@@ -620,7 +621,7 @@ private struct MinutesPaper: View {
     let scale, u: CGFloat
     var body: some View {
         // where today's number leaves it room, also while a shorter one is counting
-        let note = MinutesNote(text, after: NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: scale).end, scale: scale)
+        let places = NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: scale), note = MinutesNote(text, after: places.end, scale: scale)
         ComicCanvas(area: CGRect(x: 100, y: 660, width: 293, height: 100), u: u) { [red] cg in cg.minutes(note, red: red) }
     }
 }

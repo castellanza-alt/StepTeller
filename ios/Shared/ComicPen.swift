@@ -77,7 +77,10 @@ enum ComicType {
     /// Where each character of a small text starts, and where the last one ends, at size 10: measured once, to try many ways of breaking it.
     static func places(_ text: String) -> [CGFloat] {
         let line = line(text, 10, spacing: 0, rounded: false)
-        return (0...(text as NSString).length).map { CGFloat(CTLineGetOffsetForStringIndex(line, $0, nil)) }
+        let length: Int = (text as NSString).length
+        var out: [CGFloat] = []
+        for i in 0...length { out.append(CTLineGetOffsetForStringIndex(line, i, nil)) }
+        return out
     }
 }
 

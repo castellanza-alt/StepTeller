@@ -867,7 +867,12 @@ final class WorldRemote {
     fileprivate func walked(_ share: Double, _ time: CFTimeInterval?) {
         let there = share >= 1, from = stripFrom ?? trip.from, x = there ? trip.to : from + (trip.to - from) * share
         let n = there ? trip.after : trip.before + Int(Double(trip.after - trip.before) * share)
-        let before = count.share ?? from, reached = (DayLine.quarters + [1]).contains { before < $0 - 1e-6 && x >= $0 - 1e-6 }
+        let before: Double = count.share ?? from, stops: [Double] = DayLine.quarters + [1]
+        var reached = false
+        for stop in stops {
+            let near: Double = stop - 1e-6
+            if before < near, x >= near { reached = true }
+        }
         count.show(n, share: x, fades: world?.scene.still ?? false)
         if time == nil { hours?.alone() } else { hours?.follow(share) }
         if let time {

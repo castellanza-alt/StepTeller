@@ -66,13 +66,16 @@ final class DebugHistoryProvider: HistoryProvider, @unchecked Sendable {
                 if n.count == 2 { hours[Int(n[0])] = n[1] }
             }
         } else {
-            let drawn = [7: 320.0, 8: 1_180, 9: 240, 10: 180, 11: 260, 12: 410, 13: 1_460, 14: 220, 15: 190, 16: 380, 17: 1_400, 18: 460, 19: 380, 20: 90, 21: 130]
-            let now = calendar.component(.hour, from: end), gone = drawn.filter { $0.key <= now }, all = gone.values.reduce(0, +)
-            hours = all > 0 ? gone.mapValues { $0 / all * Double(todaySteps) } : [now: Double(todaySteps)]
+            let drawn: [Int: Double] = [7: 320, 8: 1_180, 9: 240, 10: 180, 11: 260, 12: 410, 13: 1_460, 14: 220, 15: 190, 16: 380, 17: 1_400, 18: 460, 19: 380, 20: 90, 21: 130]
+            let now = calendar.component(.hour, from: end), today = Double(todaySteps)
+            let gone: [Int: Double] = drawn.filter { $0.key <= now }, all: Double = gone.values.reduce(0, +)
+            if all > 0 { for (hour, n) in gone { hours[hour] = n / all * today } } else { hours = [now: today] }
         }
-        return Dictionary(uniqueKeysWithValues: hours.compactMap { hour, n in
-            n > 0 ? calendar.date(bySettingHour: hour, minute: 0, second: 0, of: start).map { ($0, n) } : nil
-        })
+        var out: [Date: Double] = [:]
+        for (hour, n) in hours where n > 0 {
+            if let at = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: start) { out[at] = n }
+        }
+        return out
     }
     static var usual: UsualSample? { UserDefaults.standard.string(forKey: "stepteller.debugSolito").flatMap(UsualSample.init(rawValue:)) }
 }

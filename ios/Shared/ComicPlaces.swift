@@ -69,8 +69,12 @@ extension CGContext {
             let band = CGPath(rect: CGRect(x: 0, y: 0, width: w, height: h), transform: nil)
             ink(band, red ? Comic.redLow : Comic.paper)
             if let filled {
-                ink(CGPath(rect: CGRect(x: 0, y: 0, width: w * min(1, max(0, filled)), height: h), transform: nil), Comic.yellow)
-                for q in DayLine.quarters { ink(.polyline([CGPoint(x: w * q, y: h - 2.7), CGPoint(x: w * q, y: h)]), nil, 1.8) }
+                let full: CGFloat = w * min(1, max(0, filled))
+                ink(CGPath(rect: CGRect(x: 0, y: 0, width: full, height: h), transform: nil), Comic.yellow)
+                for q in DayLine.quarters {
+                    let at: CGFloat = w * CGFloat(q)
+                    ink(.polyline([CGPoint(x: at, y: h - 2.7), CGPoint(x: at, y: h)]), nil, 1.8)
+                }
             }
             ink(band, nil, 2.4)
             letters(text, w / 2, h * 0.78, size, red ? Comic.white : Comic.ink, anchor: .middle)

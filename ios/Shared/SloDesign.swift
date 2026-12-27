@@ -138,12 +138,13 @@ enum Comic {
         case .night: Field(top: Color(hex: 0x2B4676), middle: Color(hex: 0x15265A), low: Color(hex: 0x0B1540), hillHigh: Color(hex: 0x24396F, opacity: 0.55),
                            hillLow: Color(hex: 0x13214F, opacity: 0.5), dots: Color(hex: 0x4C66A8, opacity: 0.2), rays: Color(hex: 0x4564B0, opacity: 0.5),
                            still: Color(hex: 0xECF5FF), stillEdge: Color(hex: 0x7F93C4), unknown: Color(hex: 0x6A7591), label: Color(hex: 0xE7EEFF),
-                           ring: Color(hex: 0xFFF8E0), capsule: [
-                               .init(color: Color(hex: 0x81F8E6), location: 0), .init(color: Color(hex: 0x83E0F6), location: 0.16),
-                               .init(color: Color(hex: 0x91AEFF), location: 0.36), .init(color: Color(hex: 0xA590FF), location: 0.55),
-                               .init(color: Color(hex: 0xCD79FF), location: 0.75), .init(color: Color(hex: 0xFF5CB8), location: 1)])
+                           ring: Color(hex: 0xFFF8E0), capsule: starry)
         }
     }
+    private static let starry: [Gradient.Stop] = [
+        .init(color: Color(hex: 0x81F8E6), location: 0), .init(color: Color(hex: 0x83E0F6), location: 0.16),
+        .init(color: Color(hex: 0x91AEFF), location: 0.36), .init(color: Color(hex: 0xA590FF), location: 0.55),
+        .init(color: Color(hex: 0xCD79FF), location: 0.75), .init(color: Color(hex: 0xFF5CB8), location: 1)]
     private static let sunny: [Gradient.Stop] = [
         .init(color: Color(hex: 0xFFF4A2), location: 0), .init(color: Color(hex: 0xFFEB72), location: 0.14), .init(color: Color(hex: 0xFFBB37), location: 0.36),
         .init(color: Color(hex: 0xFF8A2D), location: 0.62), .init(color: Color(hex: 0xFF6936), location: 0.84), .init(color: Color(hex: 0xFF573B), location: 1)]

@@ -92,9 +92,14 @@ final class HourStrip: UIView {
         guard progress < 1 else { return }
         stop()
         withWalk = true
-        let share = CGFloat(share), w = walk.map { share < $0.last ? (share, progress, share) : $0 } ?? (share, progress, share)
-        walk = (w.0, w.1, share)
-        go(to: share >= 1 ? 1 : w.1 + (1 - w.1) * (share - w.0) / max(0.001, 1 - w.0))
+        let share = CGFloat(share)
+        var start: CGFloat = share, done: CGFloat = progress
+        if let walk, share >= walk.last { start = walk.share; done = walk.progress }
+        walk = (start, done, share)
+        guard share < 1 else { return go(to: 1) }
+        let rest: CGFloat = max(0.001, 1 - start)
+        let more: CGFloat = (1 - done) * (share - start) / rest
+        go(to: done + more)
     }
 
     /// She does not walk, after all: what is new goes by the clock.
@@ -120,7 +125,10 @@ final class HourStrip: UIView {
 
     fileprivate func tick(_ now: CFTimeInterval) {
         // a phone busy for a moment does not skip it
-        if last > 0 { go(to: progress + CGFloat(min(0.05, now - last) / Self.time)) }
+        if last > 0 {
+            let gone: CFTimeInterval = min(0.05, now - last)
+            go(to: progress + CGFloat(gone / Self.time))
+        }
         last = now
         if progress >= 1 { stop() }
     }
@@ -141,8 +149,11 @@ final class HourStrip: UIView {
         let count = to.lastIndex { $0.unknown < 1 } ?? 0
         for i in to.indices {
             // each hour takes a third of the whole, one after the other
-            let start = inTurn && count > 0 ? min(1, CGFloat(i) / CGFloat(count)) * 0.65 : 0, t = min(1, max(0, (progress - start) / (inTurn ? 0.35 : 1)))
-            shown[i] = from[i].to(to[i], progress >= 1 ? 1 : 1 - pow(1 - t, 3))
+            var start: CGFloat = 0
+            if inTurn, count > 0 { start = min(1, CGFloat(i) / CGFloat(count)) * 0.65 }
+            let long: CGFloat = inTurn ? 0.35 : 1, t: CGFloat = min(1, max(0, (progress - start) / long))
+            let left: CGFloat = pow(1 - t, 3), eased: CGFloat = progress >= 1 ? 1 : 1 - left
+            shown[i] = from[i].to(to[i], eased)
         }
         draw()
     }
@@ -163,14 +174,18 @@ final class HourStrip: UIView {
     private var wide: CGFloat { pitch * 0.722 }
 
     private func shapes(_ day: DayHours) -> [Shape] {
-        zip(day.first..., day.hours).map { hour, state in
-            let ring: CGFloat = hour == day.current ? 1 : 0
-            return switch state {
-            case .unknown: Shape()
-            case .still: Shape(still: 1, unknown: 0, ring: ring)
-            case .walked(let share): Shape(height: max(wide * 0.6, 2 * Self.half * share), unknown: 0, ring: ring)
+        var all: [Shape] = []
+        for (i, state) in day.hours.enumerated() {
+            let ring: CGFloat = day.first + i == day.current ? 1 : 0
+            switch state {
+            case .unknown: all.append(Shape())
+            case .still: all.append(Shape(still: 1, unknown: 0, ring: ring))
+            case .walked(let share):
+                let least: CGFloat = wide * 0.6, tall: CGFloat = 2 * Self.half * CGFloat(share)
+                all.append(Shape(height: max(least, tall), unknown: 0, ring: ring))
             }
         }
+        return all
     }
 
     private func build() {
@@ -194,17 +209,19 @@ final class HourStrip: UIView {
             light.frame = marks.frame
             light.colors = c.capsule.map { UIColor($0.color).cgColor }
             light.locations = c.capsule.map { NSNumber(value: Double($0.location)) }
-            light.startPoint = CGPoint(x: 0.5, y: (middle + Self.half - Self.area.minY) / Self.area.height)
-            light.endPoint = CGPoint(x: 0.5, y: (middle - Self.half - Self.area.minY) / Self.area.height)
+            let line: CGFloat = middle - Self.area.minY, foot: CGFloat = line + Self.half, top: CGFloat = line - Self.half
+            light.startPoint = CGPoint(x: 0.5, y: foot / Self.area.height)
+            light.endPoint = CGPoint(x: 0.5, y: top / Self.area.height)
             light.opacity = 0.6
             light.mask = glows
             layer.addSublayer(light)
         }
         let blur = night ? Self.blurred(wide + 2, around: Self.around, by: 3, u: u) : nil
+        let blurWide: CGFloat = (wide + 2 + 2 * Self.around) * u, blurScale: CGFloat = CGFloat(blur?.width ?? 1) / blurWide
         for bar in bars {
             if night {
                 bar.glow.contents = blur
-                bar.glow.contentsScale = CGFloat(blur?.width ?? 1) / ((wide + 2 + 2 * Self.around) * u)
+                bar.glow.contentsScale = blurScale
                 glows.addSublayer(bar.glow)
             } else {
                 bar.shadow.backgroundColor = UIColor(Comic.ink.opacity(0.25)).cgColor
@@ -220,7 +237,8 @@ final class HourStrip: UIView {
             bar.ink.backgroundColor = UIColor(Comic.ink).cgColor
             bar.fill.colors = c.capsule.map { UIColor($0.color).cgColor }
             bar.fill.locations = c.capsule.map { NSNumber(value: Double($0.location)) }
-            for l in [bar.unknown, bar.still, bar.ink, bar.fill] { layer.addSublayer(l) }
+            let above: [CALayer] = [bar.unknown, bar.still, bar.ink, bar.fill]
+            for l in above { layer.addSublayer(l) }
         }
         shown = shapes(hours)
         from = shown
@@ -239,23 +257,29 @@ final class HourStrip: UIView {
         let u = look.u, y = middle - Self.area.minY
         for (i, (bar, s)) in zip(bars, shown).enumerated() {
             guard all || drawn.count != shown.count || drawn[i] != s else { continue }
-            let x = Self.left + (CGFloat(i) + 0.5) * pitch, tall = s.height, w = min(wide, tall)
+            let turn: CGFloat = CGFloat(i) + 0.5, x: CGFloat = Self.left + turn * pitch
+            let tall: CGFloat = s.height, w: CGFloat = min(wide, tall)
             /// The capsule, or a dot, larger by `more`.
             func place(_ l: CALayer, _ w: CGFloat, _ h: CGFloat, more: CGFloat = 0, dx: CGFloat = 0, dy: CGFloat = 0) {
-                l.bounds = CGRect(x: 0, y: 0, width: (w + 2 * more) * u, height: (h + 2 * more) * u)
-                l.position = CGPoint(x: (x + dx) * u, y: (y + dy) * u)
-                l.cornerRadius = min(w, h) / 2 * u + more * u
+                let width: CGFloat = (w + 2 * more) * u, height: CGFloat = (h + 2 * more) * u
+                l.bounds = CGRect(x: 0, y: 0, width: width, height: height)
+                let px: CGFloat = (x + dx) * u, py: CGFloat = (y + dy) * u
+                l.position = CGPoint(x: px, y: py)
+                let round: CGFloat = min(w, h) / 2 * u
+                l.cornerRadius = round + more * u
             }
             let there = tall > 0.01
-            for l in [bar.shadow, bar.glow, bar.ink, bar.fill] { l.isHidden = !there }
+            let capsule: [CALayer] = [bar.shadow, bar.glow, bar.ink, bar.fill]
+            for l in capsule { l.isHidden = !there }
             if there {
                 place(bar.ink, w, tall, more: Self.line / 2)
                 let inside = max(0, tall - Self.line)
                 place(bar.fill, max(0, w - Self.line), inside)
                 // the colours stand still between two heights: a low capsule shows only their middle
                 if inside > 0 {
-                    bar.fill.startPoint = CGPoint(x: 0.5, y: 0.5 + Self.half / inside)
-                    bar.fill.endPoint = CGPoint(x: 0.5, y: 0.5 - Self.half / inside)
+                    let far: CGFloat = Self.half / inside
+                    bar.fill.startPoint = CGPoint(x: 0.5, y: 0.5 + far)
+                    bar.fill.endPoint = CGPoint(x: 0.5, y: 0.5 - far)
                 }
                 place(bar.shadow, w, tall, more: Self.line / 2, dx: 0.8, dy: 2.6)
                 place(bar.glow, w, tall, more: 1 + Self.around)
@@ -263,39 +287,47 @@ final class HourStrip: UIView {
                 // a circle gets smaller whole; taller than that, only its middle gets longer
                 bar.glow.contentsCenter = tall > wide ? CGRect(x: 0, y: 0.49, width: 1, height: 0.02) : CGRect(x: 0, y: 0, width: 1, height: 1)
             }
-            place(bar.unknown, wide * 0.48, wide * 0.48)
+            let dark: CGFloat = wide * 0.48, pale: CGFloat = wide * 0.62
+            place(bar.unknown, dark, dark)
             bar.unknown.opacity = Float(s.unknown)
             // its edge is half inside and half outside
-            place(bar.still, wide * 0.62, wide * 0.62, more: 0.6)
+            place(bar.still, pale, pale, more: 0.6)
             bar.still.opacity = Float(s.still)
-            place(bar.ring, max(w, wide * 0.62), max(tall, wide * 0.62), more: Self.line / 2 + 2.4)
+            place(bar.ring, max(w, pale), max(tall, pale), more: Self.line / 2 + 2.4)
             bar.ring.opacity = Float(s.ring)
         }
         drawn = shown
     }
 
     private func marks(_ cg: CGContext, _ day: DayHours, _ color: Color, _ look: Look) {
-        let top = middle - Self.half - 1, foot = middle + Self.half + 3, size: CGFloat = look.large ? 13 : 9.5
+        let top: CGFloat = middle - Self.half - 1, foot: CGFloat = middle + Self.half + 3, size: CGFloat = look.large ? 13 : 9.5
+        let under: CGFloat = look.large ? 17 : 13.5, base: CGFloat = middle + Self.half + under
         let system = UIFont.systemFont(ofSize: size, weight: .semibold), font = UIFont(descriptor: system.fontDescriptor.withDesign(.rounded) ?? system.fontDescriptor, size: size)
         let ink = UIColor(color.opacity(look.strong ? 1 : 0.72))
         for hour in day.labels {
-            let x = Self.left + CGFloat(hour - day.first) * pitch
+            let x: CGFloat = Self.left + CGFloat(hour - day.first) * pitch
             cg.saveGState()
             cg.setLineDash(phase: 0, lengths: [1.2, 3.4])
             cg.ink(.polyline([CGPoint(x: x, y: top), CGPoint(x: x, y: foot)]), nil, 0.8, color.opacity(0.3))
             cg.restoreGState()
             UIGraphicsPushContext(cg)
             let text = NSAttributedString(string: LocalFormat.hour(hour), attributes: [.font: font, .foregroundColor: ink])
-            text.draw(at: CGPoint(x: x - text.size().width / 2, y: middle + Self.half + (look.large ? 17 : 13.5) - font.ascender))
+            let corner: CGFloat = x - text.size().width / 2
+            text.draw(at: CGPoint(x: corner, y: base - font.ascender))
             UIGraphicsPopContext()
         }
     }
 
     /// A circle with soft edges, `around` it the room for them.
     private static func blurred(_ size: CGFloat, around: CGFloat, by radius: CGFloat, u: CGFloat) -> CGImage? {
-        let full = size + 2 * around, reach = full / 2
-        let stops = stride(from: 0.0, through: 1, by: 0.05).map { at in
-            Gradient.Stop(color: Comic.white.opacity(erfc((at * reach - size / 2) / (radius * 2.0.squareRoot())) / 2), location: at)
+        let full: CGFloat = size + 2 * around, reach: CGFloat = full / 2
+        // in small steps with their types: the older compiler of the CI gives up on the whole
+        let edge: Double = Double(size) / 2, soft: Double = Double(radius) * 2.0.squareRoot()
+        var stops: [Gradient.Stop] = []
+        for at: Double in stride(from: 0.0, through: 1.0, by: 0.05) {
+            let away: Double = (at * Double(reach) - edge) / soft
+            let strength: Double = erfc(away) / 2
+            stops.append(Gradient.Stop(color: Comic.white.opacity(strength), location: CGFloat(at)))
         }
         return ComicImage.make(CGRect(x: 0, y: 0, width: full, height: full), u: u) { $0.glow(stops, at: CGPoint(x: reach, y: reach), reach: reach) }
     }

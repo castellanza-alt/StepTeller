@@ -104,25 +104,31 @@ extension CGContext {
         let ground = CGPath.polygon([CGPoint(x: -5, y: left + 4), CGPoint(x: 398, y: right + 4), CGPoint(x: 398, y: bottom), CGPoint(x: -5, y: bottom)])
         saveGState()
         addPath(ground); clip()
-        gradient([.init(color: c.top, location: 0), .init(color: c.middle, location: 0.45), .init(color: c.low, location: 1)], from: top.map { min($0, 650) } ?? 650, to: 854)
+        let stops: [Gradient.Stop] = [.init(color: c.top, location: 0), .init(color: c.middle, location: 0.45), .init(color: c.low, location: 1)]
+        let high: CGFloat = min(left, 650)
+        gradient(stops, from: top == nil ? 650 : high, to: 854)
         ink(.drawing("M-5,692 Q90,668 190,700 Q290,732 398,722 V752 Q300,722 200,744 Q100,766 -5,742 Z"), c.hillHigh)
         ink(.drawing("M120,746 Q230,742 300,722 Q370,702 398,706 V738 Q300,752 230,752 Q160,752 120,746 Z"), c.hillLow)
         if halftone {
             let all = CGMutablePath()
-            for row in 0..<Int((bottom - right) / 3) {
-                for x in stride(from: CGFloat(row % 2) * 3, to: 396, by: 6) { all.addEllipse(in: CGRect(x: x - 0.75, y: right + CGFloat(row) * 3 - 0.75, width: 1.5, height: 1.5)) }
+            let rows = Int((bottom - right) / 3)
+            for row in 0..<rows {
+                let first: CGFloat = CGFloat(row % 2) * 3, y: CGFloat = right + CGFloat(row) * 3 - 0.75
+                for x: CGFloat in stride(from: first, to: 396, by: 6) { all.addEllipse(in: CGRect(x: x - 0.75, y: y, width: 1.5, height: 1.5)) }
             }
             ink(all, c.dots)
             var random = SeededRandom(seed: 4)
             let rays = CGMutablePath()
             for side in [CGFloat(0), 1] {
                 for i in 0..<17 {
-                    let y = 664 + CGFloat(i) * 7.2 + .random(in: -2...2, using: &random), long = CGFloat.random(in: 26...62, using: &random), half = CGFloat.random(in: 1.6...3.8, using: &random)
-                    let tip = y + (712 - y) * 0.3 - 12 * side, foot = y - 16 * side
+                    let off = CGFloat.random(in: -2...2, using: &random), long = CGFloat.random(in: 26...62, using: &random), half = CGFloat.random(in: 1.6...3.8, using: &random)
+                    let y: CGFloat = 664 + CGFloat(i) * 7.2 + off
+                    let lean: CGFloat = (712 - y) * 0.3, tip: CGFloat = y + lean - 12 * side, foot: CGFloat = y - 16 * side
                     // the last on the left is short and steep: it crossed the one above, and the two made a wedge
                     if side == 0, i == 16 { continue }
-                    func x(_ v: CGFloat) -> CGFloat { side == 0 ? v : 393 - v }
-                    rays.addPath(.polygon([CGPoint(x: x(-2), y: foot - half), CGPoint(x: x(long), y: tip), CGPoint(x: x(-2), y: foot + half)]))
+                    let edge: CGFloat = side == 0 ? -2 : 395, end: CGFloat = side == 0 ? long : 393 - long
+                    let ray: [CGPoint] = [CGPoint(x: edge, y: foot - half), CGPoint(x: end, y: tip), CGPoint(x: edge, y: foot + half)]
+                    rays.addPath(.polygon(ray))
                 }
             }
             ink(rays, c.rays)
@@ -164,12 +170,15 @@ struct NumberPlaces {
     /// «PASSI», from the number's corner; the ribbon, the room it has, where its tail ends.
     let word: CGFloat, ribbon: CGPoint, most: CGFloat, end: CGFloat
     init(_ steps: String, goal: String, ribbonScale: CGFloat) {
-        size = min(80, 80 * 200 / max(1, ComicType.width(steps, 80)))
+        let full: CGFloat = max(1, ComicType.width(steps, 80))
+        size = min(80, 80 * 200 / full)
         word = ComicType.width(steps, size) + 14
-        ribbon = CGPoint(x: 22 + word + 7, y: 729 - (word + 40) * 0.07 - 24)
+        let down: CGFloat = (word + 40) * 0.07
+        ribbon = CGPoint(x: 22 + word + 7, y: 729 - down - 24)
         most = 393 - 16 - ribbon.x
-        let w = ComicType.width(goal, 14.5 * ribbonScale) + 24
-        end = ribbon.x + (w + 10) * min(1, max(0.75, most / (w + 20)))
+        let w: CGFloat = ComicType.width(goal, 14.5 * ribbonScale) + 24
+        let shrunk: CGFloat = min(1, max(0.75, most / (w + 20)))
+        end = ribbon.x + (w + 10) * shrunk
     }
 }
 
@@ -177,6 +186,7 @@ struct NumberPlaces {
 /// ribbon leaves no room, one line under it.
 struct MinutesNote {
     struct Line { let text: String, size: CGFloat, y: CGFloat }
+    private struct Piece { let text: String, size: CGFloat, width: CGFloat, numbered: Bool }
     let lines: [Line], size: CGSize, corner: CGPoint
 
     /// `after`: where the ribbon ends, with today's number and not with the one that is counting.
@@ -185,41 +195,61 @@ struct MinutesNote {
         func right(_ height: CGFloat) -> CGFloat { 393 - 14 - 3.1 - height * 0.07 }
         // whole words, never after the hyphen of «38-minute», and not where the text itself says no
         let words = Set(ComicType.breaks(text, kCFStringTokenizerUnitWordBoundary)), marked = text as NSString
-        let cuts = ComicType.breaks(text).filter { words.contains($0) && marked.character(at: $0 - 1) != 45 }.map { (LineRule.spoken(marked.substring(to: $0)) as NSString).length }
+        var cuts: [Int] = []
+        for cut in ComicType.breaks(text) where words.contains(cut) && marked.character(at: cut - 1) != 45 {
+            let before: String = LineRule.spoken(marked.substring(to: cut))
+            cuts.append((before as NSString).length)
+        }
         let text = LineRule.spoken(text), all = text as NSString, places = ComicType.places(text)
-        func lines(_ at: [Int], _ scale: CGFloat) -> [(text: String, size: CGFloat, width: CGFloat)] {
-            zip([0] + at, at + [all.length]).map { a, b in
-                var a = a, b = b
+        let plain: CGFloat = text.contains(where: { $0.isNumber }) ? 8.8 : 11.5
+        func lines(_ at: [Int], _ scale: CGFloat) -> [Piece] {
+            var out: [Piece] = [], from = 0
+            for to in at + [all.length] {
+                var a = from, b = to
+                from = to
                 while a < b, all.character(at: a) == 32 { a += 1 }
                 while a < b, all.character(at: b - 1) == 32 { b -= 1 }
-                let line = all.substring(with: NSRange(location: a, length: b - a))
-                let size = (line.contains(where: \.isNumber) ? 12.8 : text.contains(where: \.isNumber) ? 8.8 : 11.5) * scale
-                return (line, size, (places[b] - places[a]) * size / 10)
+                let line: String = all.substring(with: NSRange(location: a, length: b - a)), numbered: Bool = line.contains(where: { $0.isNumber })
+                let size: CGFloat = (numbered ? 12.8 : plain) * scale, long: CGFloat = places[b] - places[a]
+                out.append(Piece(text: line, size: size, width: long * size / 10, numbered: numbered))
             }
+            return out
         }
-        let two = cuts.map { [$0] }, three = cuts.indices.flatMap { i in cuts[(i + 1)...].map { [cuts[i], $0] } }
+        var two: [[Int]] = [], three: [[Int]] = []
+        for (i, cut) in cuts.enumerated() {
+            two.append([cut])
+            for next in cuts.dropFirst(i + 1) { three.append([cut, next]) }
+        }
         // a little smaller before giving up the paper
-        for (splits, scale) in [(two, scale), (three, scale), (three, scale * 0.95), (three, scale * 0.9)] where !splits.isEmpty {
+        let tries: [(splits: [[Int]], scale: CGFloat)] = [(two, scale), (three, scale), (three, scale * 0.95), (three, scale * 0.9)]
+        for (splits, scale) in tries where !splits.isEmpty {
             // with the number only its unit, then the narrowest
-            func number(_ lines: [(text: String, size: CGFloat, width: CGFloat)]) -> CGFloat { lines.first { $0.text.contains(where: \.isNumber) }?.width ?? 0 }
-            func widest(_ lines: [(text: String, size: CGFloat, width: CGFloat)]) -> CGFloat { lines.map(\.width).max() ?? 0 }
-            guard let best = splits.map({ lines($0, scale) }).min(by: { (number($0), widest($0)) < (number($1), widest($1)) }) else { continue }
-            var y = 1.5 * scale, placed: [Line] = []
+            var best: [Piece] = [], number: CGFloat = .infinity, widest: CGFloat = .infinity
+            for split in splits {
+                let pieces = lines(split, scale)
+                let n: CGFloat = pieces.first(where: { $0.numbered })?.width ?? 0
+                var w: CGFloat = 0
+                for piece in pieces { w = max(w, piece.width) }
+                if n < number || (n == number && w < widest) { best = pieces; number = n; widest = w }
+            }
+            var y: CGFloat = 1.5 * scale, placed: [Line] = []
             for line in best { y += line.size * 1.06; placed.append(Line(text: line.text, size: line.size, y: y)); y += 1.2 * scale }
-            let box = CGSize(width: max(52, widest(best) + 10), height: y + 3 * scale)
-            guard right(box.height) - box.width - 1.1 >= end + 5 else { continue }
+            let box = CGSize(width: max(52, widest + 10), height: y + 3 * scale)
+            let x: CGFloat = right(box.height) - box.width
+            guard x - 1.1 >= end + 5 else { continue }
             self.lines = placed
             size = box
             // its middle where the approved drawing has it
-            corner = CGPoint(x: right(box.height) - box.width, y: 700 - box.height / 2)
+            corner = CGPoint(x: x, y: 700 - box.height / 2)
             return
         }
-        let full: CGFloat = 10.8, one = min(full, full * 210 / max(1, ComicType.width(text, full))), wide = ComicType.width(text, one) + 14, h = one * 1.55
+        let full: CGFloat = 10.8, natural: CGFloat = max(1, ComicType.width(text, full)), one: CGFloat = min(full, full * 210 / natural)
+        let wide: CGFloat = ComicType.width(text, one) + 14, h: CGFloat = one * 1.55
         self.lines = [Line(text: text, size: one, y: h * 0.77)]
         size = CGSize(width: wide, height: h)
         // under the slanted foot of the number
-        let x = right(h) - wide
-        corner = CGPoint(x: x, y: 742 - (x - 22) * 0.07)
+        let x: CGFloat = right(h) - wide, up: CGFloat = (x - 22) * 0.07
+        corner = CGPoint(x: x, y: 742 - up)
     }
 }
 

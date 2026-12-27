@@ -53,15 +53,16 @@ enum Onboarding {
         if existing { defaults.set(true, forKey: healthAskedKey) }
     }
 
-    /// The screens of each path (numbers of the scene).
+    /// The screens of each path (numbers of the scene). The eighth, the days in a row and the Jolly days, came last (T-070): who already
+    /// uses NEAT knows them.
     enum Path: Equatable {
         case new, existing, replay
         /// Without the second, how to be addressed, where it changes nothing.
         var screens: [Int] {
             let all = switch self {
-            case .new: [1, 2, 3, 4, 5, 6, 7]
+            case .new: [1, 2, 3, 4, 5, 8, 6, 7]
             case .existing: [0, 1, 2, 3, 7]
-            case .replay: [1, 2, 3, 7]
+            case .replay: [1, 2, 3, 8, 7]
             }
             return L10n.addressMatters ? all : all.filter { $0 != 2 }
         }

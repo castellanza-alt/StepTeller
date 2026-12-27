@@ -56,10 +56,10 @@ struct RootView: View {
         let d = UserDefaults.standard
         if d.string(forKey: "stepteller.debugTab") != nil { first = .history }
         if d.object(forKey: "stepteller.debugSheet") != nil { first = .settings }
-        // Screenshots: `-stepteller.debugOnboarding 0…7` opens the introduction on that screen; 0, or with
+        // Screenshots: `-stepteller.debugOnboarding 0…8` opens the introduction on that screen; 0, or with
         // `-stepteller.debugExisting 1`, on the path of who already uses NEAT.
         if d.object(forKey: "stepteller.debugOnboarding") != nil {
-            let n = min(max(d.integer(forKey: "stepteller.debugOnboarding"), 0), 7)
+            let n = min(max(d.integer(forKey: "stepteller.debugOnboarding"), 0), 8)
             screen = n
             path = n == 0 || d.bool(forKey: "stepteller.debugExisting") ? .existing : .new
         } else if ProcessInfo.processInfo.arguments.contains("-stepteller.debugSteps") {

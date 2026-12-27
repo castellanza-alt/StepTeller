@@ -3235,6 +3235,78 @@
         }
       }
     },
+    "first.streak" : {
+      "comment" : "Primo avvio, fumetto. Che cosa sono la serie e i Jolly. Titolo; l'a capo dentro il testo si può spostare o togliere. Limite: ≤ 30 per riga.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ci vediamo anche domani?"
+          }
+        }
+      }
+    },
+    "first.streak.days" : {
+      "comment" : "Primo avvio. Riga con la fiamma: il nome, come nello Storico. Limite: ≤ 24.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie"
+          }
+        }
+      }
+    },
+    "first.streak.days.what" : {
+      "comment" : "Primo avvio. Sotto first.streak.days. Limite: ≤ 60.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I giorni di fila in cui arrivi all'obiettivo."
+          }
+        }
+      }
+    },
+    "first.streak.jolly" : {
+      "comment" : "Primo avvio. Riga con la carta: il nome del Jolly, al singolare. Limite: ≤ 24.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jolly"
+          }
+        }
+      }
+    },
+    "first.streak.jolly.what" : {
+      "comment" : "Primo avvio. Sotto first.streak.jolly. L'a capo divide le due frasi; si può spostare o togliere. Il numero è sempre 15. Segnaposto: %1$@ = giorni. Limite: ≤ 80.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne guadagni uno ogni %1$@ giorni di fila.\nSalva la serie da solo."
+          }
+        }
+      }
+    },
+    "first.streak.why" : {
+      "comment" : "Primo avvio, fumetto. Sotto first.streak. In rosso i due nomi, gli stessi di first.streak.days e first.streak.jolly. Limite: ≤ 150.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni volta che arrivi all'obiettivo, la *serie* si allunga di un giorno. E se un giorno salta, ci pensa un *Jolly*."
+          }
+        }
+      }
+    },
     "first.understood" : {
       "comment" : "Primo avvio. Bottone. Limite: ≤ 20.",
       "extractionState" : "manual",

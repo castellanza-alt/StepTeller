@@ -8,22 +8,30 @@ extension CGContext {
     // zero. `x` of the card comes from the caller. `large`: very large text, straight and larger.
 
     func daysSign(_ days: String, lit: Bool, large: Bool) {
+        flameSign(lit: lit, large: large)
+        letters(days, large ? 54.5 : 46.5, large ? 47.5 : 43.5, large ? 44 : 38, Comic.ink, edge: large ? 8.5 : 8)
+        letters(days, large ? 52 : 44, large ? 44 : 40, large ? 44 : 38, edge: large ? 8 : 7.5)
+    }
+    /// Without its number, as the introduction shows it.
+    func flameSign(lit: Bool, large: Bool = false) {
         placed(0, 0, scale: large ? 1.15 : 1) {
             placed(large ? 2 / 1.15 : 2.2, large ? 3 / 1.15 : 3.2) { ink(Self.flame, Comic.ink, 2.6) }
             if lit { gradient(Self.flame, Comic.buttonTop, Comic.flameLow) } else { ink(Self.flame, Comic.grey) }
             ink(Self.flame, nil, 2.6)
             ink(Self.flameHeart, lit ? Comic.yellow : Comic.greyStar)
         }
-        letters(days, large ? 54.5 : 46.5, large ? 47.5 : 43.5, large ? 44 : 38, Comic.ink, edge: large ? 8.5 : 8)
-        letters(days, large ? 52 : 44, large ? 44 : 40, large ? 44 : 38, edge: large ? 8 : 7.5)
     }
     func jollySign(_ jolly: String, full: Bool, x: CGFloat, large: Bool) {
-        placed(x, large ? 9 : 7, turn: large ? 0 : 6, scale: large ? 1.15 : 1) {
-            placed(large ? 2 / 1.15 : 2.5, large ? 3 / 1.15 : 3.5) { ink(Self.card, Comic.ink, 2.6) }
-            jollyCard(full: full)
-        }
+        cardSign(full: full, x: x, large: large)
         letters(jolly, x + (large ? 37.5 : 33), large ? 45 : 42.5, large ? 36 : 29, Comic.ink, edge: large ? 8 : 7)
         letters(jolly, x + (large ? 35.5 : 31), large ? 42 : 39.5, large ? 36 : 29, edge: large ? 7.5 : 6.5)
+    }
+    /// Without its number; without the star, its back.
+    func cardSign(full: Bool, star: Bool = true, x: CGFloat = 0, large: Bool = false) {
+        placed(x, large ? 9 : 7, turn: large ? 0 : 6, scale: large ? 1.15 : 1) {
+            placed(large ? 2 / 1.15 : 2.5, large ? 3 / 1.15 : 3.5) { ink(Self.card, Comic.ink, 2.6) }
+            jollyCard(full: full, star: star)
+        }
     }
     /// In a box of 40 × 48, its foot at (20, 47).
     private static let flame = CGPath.drawing("M21,1 Q21.72,5.36 25.11,8.89 Q28.50,12.42 31.89,16.78 Q35.28,21.14 36.00,28.00 Q36.45,33.55 34.52,37.81 "
@@ -37,10 +45,10 @@ extension CGContext {
         + "Q19.86,26.98 20.13,25.24 Q20.40,23.50 20.50,21.50 Z")
     private static let card = CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil)
 
-    private func jollyCard(full: Bool) {
+    private func jollyCard(full: Bool, star: Bool = true) {
         ink(Self.card, full ? Comic.red : Comic.greyCard, 2.6)
         ink(CGPath(roundedRect: CGRect(x: 3, y: 3, width: 18, height: 28), cornerWidth: 2, cornerHeight: 2, transform: nil), nil, 1, Comic.white.opacity(0.6))
-        ink(.star(12, 17, 7.6), full ? Comic.yellow : Comic.greyStar, 1.8)
+        if star { ink(.star(12, 17, 7.6), full ? Comic.yellow : Comic.greyStar, 1.8) }
     }
 
     enum RoundSign { case bars, sliders, back }

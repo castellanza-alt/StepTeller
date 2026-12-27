@@ -2,7 +2,7 @@ import RiveRuntime
 import StepTellerCore
 import SwiftUI
 
-/// First launch with Slo (T-037, T-041 M4-5): seven screens for a new user, five for who already uses NEAT (D-059),
+/// First launch with Slo (T-037, T-041 M4-5): eight screens for a new user, five for who already uses NEAT (D-059),
 /// one less where the language has nothing to ask about the gender (D-074), on the road
 /// and with the Slo of the Home. Everything one reads or touches is native; the system prompts come from here, at their moment.
 struct IntroView: View {
@@ -74,7 +74,7 @@ struct IntroView: View {
     }
 
     /// Where each screen is along the road.
-    private static let places: [Int: Double] = [3: 0.25, 4: 0.25, 5: 0.25, 6: 0.5]
+    private static let places: [Int: Double] = [3: 0.25, 4: 0.25, 5: 0.25, 8: 0.25, 6: 0.5]
     private var place: Double { Self.places[screen] ?? 0 }
     /// Her x, in points of a 393-wide screen: where the entrance leaves her.
     private static let x: CGFloat = 158
@@ -200,7 +200,7 @@ struct IntroView: View {
         return l
     }
     /// Until they are measured.
-    private static let usual: [Int: CGFloat] = [1: 60, 2: 176, 3: 136, 4: 72, 5: 140, 6: 138]
+    private static let usual: [Int: CGFloat] = [1: 60, 2: 176, 3: 136, 4: 72, 5: 140, 6: 138, 8: 149]
 
     // MARK: world
 
@@ -283,13 +283,13 @@ struct IntroView: View {
     private func header(_ l: Layout) -> some View {
         let red = path.dash(screen), all = path.dashes, size = min(letters, 26), written = screen == 1 && keyboard > 0
         return ZStack(alignment: .topLeading) {
-            ComicCanvas(area: CGRect(x: 10, y: 62, width: 200, height: 28), u: 1) { cg in
+            ComicCanvas(area: CGRect(x: 10, y: 62, width: CGFloat(all) * 25 + 15, height: 28), u: 1) { cg in
                 for i in 0..<all {
                     let x = 20 + CGFloat(i) * 25
                     cg.ink(.polygon([CGPoint(x: x, y: 72), CGPoint(x: x + 20, y: 72), CGPoint(x: x + 17, y: 81), CGPoint(x: x - 3, y: 81)]), i < red ? Comic.red : Comic.white, 2.4)
                 }
             }
-            Color.clear.frame(width: 180, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
+            Color.clear.frame(width: CGFloat(all) * 25 + 5, height: 24).allowsHitTesting(false).offset(x: 14, y: 64)
                 .accessibilityElement().accessibilityLabel(L10n.plain(Phrase("first.page.vo", .number(red), .number(all))))
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -315,9 +315,13 @@ struct IntroView: View {
 
     private var announcement: Int { screen == 0 ? min(beat, 3) : 0 }
 
-    /// The letters of the screen, up to the largest its bubble and its controls take. Screens 2 and 6 are the fullest.
+    /// The letters of the screen, up to the largest its bubble and its controls take. Screens 2 and 6 are the fullest, then 8.
     private func largest(_ l: Layout) -> DynamicTypeSize {
-        screen == 2 || screen == 6 ? (l.short ? .xLarge : .xxxLarge) : .accessibility1
+        switch screen {
+        case 2, 6: l.short ? .xLarge : .xxxLarge
+        case 8 where l.short: .xxxLarge
+        default: .accessibility1
+        }
     }
 
     /// Over her head, it grows upwards; when it has no more room the question stays and what is under it scrolls, in smaller letters only
@@ -372,13 +376,15 @@ struct IntroView: View {
             return say(Phrase("first.goal"), Phrase("first.goal.why"), short)
         case 6:
             return say(Phrase("first.reminder"), Phrase("first.reminder.why"), short)
+        case 8:
+            return say(Phrase("first.streak"), Phrase("first.streak.why"), short, names: true)
         default:
             return say(SloVoice.ready(name: name, address: address ?? .neutral), SloVoice.readyRoad(goal: store.goal, steps: walked), short)
         }
     }
 
-    private func say(_ title: Phrase, _ sub: Phrase?, _ short: Bool, foot: Phrase? = nil) -> BubbleWords {
-        BubbleWords(title: title, sub: sub, foot: foot, short: short)
+    private func say(_ title: Phrase, _ sub: Phrase?, _ short: Bool, foot: Phrase? = nil, names: Bool = false) -> BubbleWords {
+        BubbleWords(title: title, sub: sub, foot: foot, short: short, names: names)
     }
 
     // MARK: controls
@@ -463,8 +469,36 @@ struct IntroView: View {
                 .padding(.leading, 16).padding(.trailing, 13).padding(.vertical, 6).frame(minHeight: 46).paperCard()
                 preview(l).padding(.bottom, 3)
             }
+        case 8:
+            VStack(spacing: 0) {
+                signRow(L10n.text("first.streak.days"), L10n.text("first.streak.days.what"), there: beat >= 1, l) {
+                    FlameSign(lit: beat >= 1, still: still, u: l.short ? 0.9 : 1.08)
+                }
+                DashedLine().padding(.horizontal, 11)
+                signRow(L10n.text("first.streak.jolly"), L10n.text(Phrase("first.streak.jolly.what", .number(StreakEngine.jollyEvery))), there: beat >= 2, l) {
+                    TurningCard(shown: beat >= 2, still: still, u: l.short ? 1 : 1.12)
+                }
+            }
+            .paperCard().padding(.bottom, 3)
+            .compositingGroup()          // it fades in whole: its shadow does not show through the paper
         default: EmptyView()
         }
+    }
+
+    /// A sign of the Home and what it says; it comes in from its side, in a place already its own.
+    private func signRow(_ title: String, _ what: String, there: Bool, _ l: Layout, @ViewBuilder sign: () -> some View) -> some View {
+        HStack(spacing: 12) {
+            sign().frame(width: 46, height: l.short ? 50 : 58)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).slo(17, .heavy).foregroundStyle(c.ink)
+                Text(what).slo(l.short ? 13.5 : 14.5, .semibold, relativeTo: .footnote).foregroundStyle(c.muted)
+                    .accessibilityLabel(what.replacingOccurrences(of: "\n", with: " "))
+            }
+            .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 14).padding(.vertical, l.short ? 5 : 7)
+        .opacity(there ? 1 : 0).offset(x: there || still ? 0 : -14)
+        .accessibilityElement(children: .combine)
     }
 
     private func choice(_ value: Address, _ title: String, _ example: String, _ l: Layout) -> some View {
@@ -530,6 +564,8 @@ struct IntroView: View {
                     RedButton(L10n.text("first.reminder.yes"), u: l.u) { answerReminder(true) }
                     RedButton(L10n.text("first.reminder.no"), height: 42, u: l.u, secondary: true) { answerReminder(false) }
                 }
+            // its place from the start: it comes in last, and nothing moves for it
+            case 8: RedButton(L10n.text("first.understood"), u: l.u) { next() }.opacity(beat >= 3 ? 1 : 0).allowsHitTesting(beat >= 3).accessibilityHidden(beat < 3)
             case 7 where beat >= 1: RedButton(L10n.text("first.go"), u: l.u) { finish() }
             default: EmptyView()
             }
@@ -544,7 +580,7 @@ struct IntroView: View {
     // MARK: story
 
     /// When the pieces of each screen come in, in seconds. After a cut the first are already there.
-    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2], 4: [0.15], 5: [0.15]]
+    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2], 4: [0.15], 5: [0.15], 8: [0.15, 0.45, 0.95]]
 
     private func play(cut: Bool = false) {
         beats?.cancel()
@@ -568,6 +604,7 @@ struct IntroView: View {
                     if i == 2 { remote.gesture(.waves) }
                     if i != 1 { reading = true }
                 } else if i == 0 { speak(); reading = true }
+                if screen == 8, i == 1 { remote.gesture(.nods) }
             }
             guard screen == 6, !c.isNight else { return }
             try? await Task.sleep(for: .seconds(still ? 0.1 : 0.4))
@@ -801,11 +838,13 @@ struct IntroView: View {
 /// The words of a bubble. The focus of VoiceOver is only on the one that is read: on two at once the title would have no height.
 private struct BubbleWords: View {
     let title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool
+    /// What is marked under the question is a name, red as in the questions.
+    let names: Bool
     private var focus: AccessibilityFocusState<Bool>.Binding?
     @Environment(\.slo) private var c
 
-    init(title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool) {
-        self.title = title; self.sub = sub; self.foot = foot; self.short = short
+    init(title: Phrase, sub: Phrase?, foot: Phrase?, short: Bool, names: Bool) {
+        self.title = title; self.sub = sub; self.foot = foot; self.short = short; self.names = names
     }
     func reading(_ focus: AccessibilityFocusState<Bool>.Binding) -> BubbleWords {
         var new = self
@@ -823,9 +862,10 @@ private struct BubbleWords: View {
     /// Under the question.
     @ViewBuilder var more: some View {
         if let sub {
-            // «*…*» in the small text is only bolder
+            // «*…*» in the small text is only bolder, where it is not a name
+            let marked: SwiftUI.Color = names ? c.redText : c.ink
             small(MarkedText(L10n.text(sub)).runs.reduce(Text("")) { text, run in
-                text + (run.red ? Text(run.text).foregroundColor(c.ink).fontWeight(.heavy) : Text(run.text))
+                text + (run.red ? Text(run.text).foregroundColor(marked).fontWeight(.heavy) : Text(run.text))
             })
         }
         if let foot {
@@ -841,6 +881,62 @@ private struct BubbleWords: View {
     func lines(_ n: Int) -> some View {
         let sign = sub.map { L10n.text($0).first { $0.isLetter }.map(String.init) ?? "A" } ?? "A"
         return small(Text(Array(repeating: sign, count: n).joined(separator: "\n"))).hidden().accessibilityHidden(true)
+    }
+}
+
+/// The flame of the Home: there grey, then it lights up from its foot.
+private struct FlameSign: View {
+    let lit, still: Bool
+    let u: CGFloat
+    private static let area = CGRect(x: -3, y: -2, width: 46, height: 55)
+    /// Its foot, in the area.
+    private static let foot = UnitPoint(x: 0.5, y: 0.89)
+    var body: some View {
+        ZStack {
+            sign(false)
+            sign(true).scaleEffect(lit || still ? 1 : 0.2, anchor: Self.foot).opacity(lit ? 1 : 0)
+        }
+        .animation(still ? .easeOut(duration: 0.3) : .spring(duration: 0.4, bounce: 0.55).delay(0.2), value: lit)
+        .accessibilityHidden(true)
+    }
+    private func sign(_ on: Bool) -> some View {
+        ComicCanvas(area: Self.area, u: u) { cg in cg.flameSign(lit: on) }.offset(x: -Self.area.minX * u, y: -Self.area.minY * u)
+    }
+}
+
+/// The Jolly card of the Home: it turns from its back and shows the star.
+private struct TurningCard: View {
+    let shown, still: Bool
+    let u: CGFloat
+    private static let area = CGRect(x: -6, y: 3, width: 36, height: 48)
+    var body: some View {
+        let turn: Double = shown || still ? 180 : 0
+        ZStack {
+            sign(star: false).modifier(CardSide(turn: turn, front: false))
+            sign(star: true).modifier(CardSide(turn: turn, front: true))
+        }
+        .animation(still ? nil : .spring(duration: 0.4, bounce: 0.3).delay(0.12), value: shown)
+        .accessibilityHidden(true)
+    }
+    private func sign(star: Bool) -> some View {
+        ComicCanvas(area: Self.area, u: u) { cg in cg.cardSign(full: true, star: star) }.offset(x: -Self.area.minX * u, y: -Self.area.minY * u)
+    }
+}
+
+/// One of the two sides of a card that turns from 0 to 180 degrees: only what faces the reader is seen.
+private struct CardSide: ViewModifier, Animatable {
+    var turn: Double
+    let front: Bool
+    var animatableData: Double {
+        get { turn }
+        set { turn = newValue }
+    }
+    func body(content: Content) -> some View {
+        let seen: Bool = (turn >= 90) == front
+        let angle: Double = front ? turn - 180 : turn
+        content
+            .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), anchor: UnitPoint(x: 0.45, y: 0.5), perspective: 0.5)
+            .opacity(seen ? 1 : 0)
     }
 }
 

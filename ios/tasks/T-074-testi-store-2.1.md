@@ -29,4 +29,4 @@ Il resto della scheda non cambia.
 Una seconda lettura indipendente per lingua. Commit e push del ramo, niente unito, niente su App Store Connect.
 
 ## Esito
-(Traduttore)
+**Director, 27/12/2026: fatto**, `lang/T-074-store` (1c36148), già in `uscita/2.1`. Letti tutti: nel JSON cambiano solo la frase della descrizione e la 2.1. «Capsula» è diventata «barra» nelle altre lingue. Nessun madrelingua.

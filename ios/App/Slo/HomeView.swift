@@ -602,16 +602,26 @@ private struct DayNumber: View {
                     .offset(x: 16 * u, y: 631 * u)
                     .accessibilityHidden(true)
             } else {
-                // where today's number leaves it room, also while a shorter one is counting
-                ComicCanvas(area: CGRect(x: 100, y: 660, width: 293, height: 100), u: u) { [ribbonScale, goal, truth] cg in
-                    let end = NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: ribbonScale).end
-                    cg.minutes(MinutesNote(words.left, after: end, scale: ribbonScale), red: words.done)
-                }
-                .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
+                MinutesPaper(text: words.left, red: words.done, goal: goal, truth: truth, scale: ribbonScale, u: u)
+                    .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
             }
         }
         .animation(.easeOut(duration: 0.2), value: told)
         .opacity(untrue ? 0 : 1)
+    }
+}
+
+/// The minutes on their paper: on its own, so it is laid out when they change and not at every step counted.
+private struct MinutesPaper: View {
+    let text: String
+    let red: Bool
+    let goal: String
+    let truth: Int
+    let scale, u: CGFloat
+    var body: some View {
+        // where today's number leaves it room, also while a shorter one is counting
+        let note = MinutesNote(text, after: NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: scale).end, scale: scale)
+        ComicCanvas(area: CGRect(x: 100, y: 660, width: 293, height: 100), u: u) { [red] cg in cg.minutes(note, red: red) }
     }
 }
 

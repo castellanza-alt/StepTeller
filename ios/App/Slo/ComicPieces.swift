@@ -119,6 +119,8 @@ extension CGContext {
                 for i in 0..<17 {
                     let y = 664 + CGFloat(i) * 7.2 + .random(in: -2...2, using: &random), long = CGFloat.random(in: 26...62, using: &random), half = CGFloat.random(in: 1.6...3.8, using: &random)
                     let tip = y + (712 - y) * 0.3 - 12 * side, foot = y - 16 * side
+                    // the last on the left is short and steep: it crossed the one above, and the two made a wedge
+                    if side == 0, i == 16 { continue }
                     func x(_ v: CGFloat) -> CGFloat { side == 0 ? v : 393 - v }
                     rays.addPath(.polygon([CGPoint(x: x(-2), y: foot - half), CGPoint(x: x(long), y: tip), CGPoint(x: x(-2), y: foot + half)]))
                 }
@@ -179,37 +181,45 @@ struct MinutesNote {
 
     /// `after`: where the ribbon ends, with today's number and not with the one that is counting.
     init(_ text: String, after end: CGFloat, scale: CGFloat) {
-        let right: CGFloat = 381, room = right - end - 9
-        // whole words, and never after the hyphen of «38-minute»
-        let words = Set(ComicType.breaks(text, kCFStringTokenizerUnitWordBoundary)), cuts = ComicType.breaks(text).filter { words.contains($0) && (text as NSString).character(at: $0 - 1) != 45 }
-        func lines(_ at: [Int]) -> [(text: String, size: CGFloat, width: CGFloat)] {
-            zip([0] + at, at + [(text as NSString).length]).map { a, b in
-                let line = (text as NSString).substring(with: NSRange(location: a, length: b - a)).trimmingCharacters(in: .whitespaces)
+        // what is seen, turned and with its shadow, ends 14 from the edge of the screen
+        func right(_ height: CGFloat) -> CGFloat { 393 - 14 - 3.1 - height * 0.07 }
+        // whole words, never after the hyphen of «38-minute», and not where the text itself says no
+        let words = Set(ComicType.breaks(text, kCFStringTokenizerUnitWordBoundary)), marked = text as NSString
+        let cuts = ComicType.breaks(text).filter { words.contains($0) && marked.character(at: $0 - 1) != 45 }.map { (LineRule.spoken(marked.substring(to: $0)) as NSString).length }
+        let text = LineRule.spoken(text), all = text as NSString, places = ComicType.places(text)
+        func lines(_ at: [Int], _ scale: CGFloat) -> [(text: String, size: CGFloat, width: CGFloat)] {
+            zip([0] + at, at + [all.length]).map { a, b in
+                var a = a, b = b
+                while a < b, all.character(at: a) == 32 { a += 1 }
+                while a < b, all.character(at: b - 1) == 32 { b -= 1 }
+                let line = all.substring(with: NSRange(location: a, length: b - a))
                 let size = (line.contains(where: \.isNumber) ? 12.8 : text.contains(where: \.isNumber) ? 8.8 : 11.5) * scale
-                return (line, size, ComicType.width(line, size))
+                return (line, size, (places[b] - places[a]) * size / 10)
             }
         }
         let two = cuts.map { [$0] }, three = cuts.indices.flatMap { i in cuts[(i + 1)...].map { [cuts[i], $0] } }
-        for splits in [two, three] {
+        // a little smaller before giving up the paper
+        for (splits, scale) in [(two, scale), (three, scale), (three, scale * 0.95), (three, scale * 0.9)] where !splits.isEmpty {
             // with the number only its unit, then the narrowest
             func number(_ lines: [(text: String, size: CGFloat, width: CGFloat)]) -> CGFloat { lines.first { $0.text.contains(where: \.isNumber) }?.width ?? 0 }
             func widest(_ lines: [(text: String, size: CGFloat, width: CGFloat)]) -> CGFloat { lines.map(\.width).max() ?? 0 }
-            guard let best = splits.map(lines).min(by: { (number($0), widest($0)) < (number($1), widest($1)) }), widest(best) + 9 <= room else { continue }
-            let wide = widest(best)
+            guard let best = splits.map({ lines($0, scale) }).min(by: { (number($0), widest($0)) < (number($1), widest($1)) }) else { continue }
             var y = 1.5 * scale, placed: [Line] = []
             for line in best { y += line.size * 1.06; placed.append(Line(text: line.text, size: line.size, y: y)); y += 1.2 * scale }
-            let box = CGSize(width: max(52, wide + 10), height: y + 3 * scale)
+            let box = CGSize(width: max(52, widest(best) + 10), height: y + 3 * scale)
+            guard right(box.height) - box.width - 1.1 >= end + 5 else { continue }
             self.lines = placed
             size = box
             // its middle where the approved drawing has it
-            corner = CGPoint(x: right - box.width, y: 700 - box.height / 2)
+            corner = CGPoint(x: right(box.height) - box.width, y: 700 - box.height / 2)
             return
         }
-        let full = 10.8 * min(1.1, scale), one = min(full, full * 210 / max(1, ComicType.width(text, full))), wide = ComicType.width(text, one) + 14, h = one * 1.55
+        let full: CGFloat = 10.8, one = min(full, full * 210 / max(1, ComicType.width(text, full))), wide = ComicType.width(text, one) + 14, h = one * 1.55
         self.lines = [Line(text: text, size: one, y: h * 0.77)]
         size = CGSize(width: wide, height: h)
         // under the slanted foot of the number
-        corner = CGPoint(x: right - wide, y: 742 - (right - wide - 22) * 0.07)
+        let x = right(h) - wide
+        corner = CGPoint(x: x, y: 742 - (x - 22) * 0.07)
     }
 }
 

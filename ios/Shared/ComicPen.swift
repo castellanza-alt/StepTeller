@@ -31,15 +31,19 @@ enum ComicType {
         return system as CTFont
     }
 
-    /// Outline with the baseline at y 0, starting from x 0, and its width.
-    static func outline(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> (path: CGPath, width: CGFloat) {
+    private static func line(_ text: String, _ size: CGFloat, spacing: CGFloat, rounded: Bool) -> CTLine {
         let string = NSMutableAttributedString()
         for character in LineRule.spoken(text) {
             string.append(NSAttributedString(string: String(character), attributes: [
                 NSAttributedString.Key(kCTFontAttributeName as String): font(character, size, rounded: rounded),
                 NSAttributedString.Key(kCTKernAttributeName as String): spacing]))
         }
-        let line = CTLineCreateWithAttributedString(string), path = CGMutablePath()
+        return CTLineCreateWithAttributedString(string)
+    }
+
+    /// Outline with the baseline at y 0, starting from x 0, and its width.
+    static func outline(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> (path: CGPath, width: CGFloat) {
+        let line = line(text, size, spacing: spacing, rounded: rounded), path = CGMutablePath()
         for run in CTLineGetGlyphRuns(line) as! [CTRun] {
             let count = CTRunGetGlyphCount(run)
             guard count > 0, let attributes = CTRunGetAttributes(run) as? [String: Any], let value = attributes[kCTFontAttributeName as String] else { continue }
@@ -67,7 +71,13 @@ enum ComicType {
     }
 
     static func width(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> CGFloat {
-        outline(text, size, spacing: spacing, rounded: rounded).width
+        CGFloat(CTLineGetTypographicBounds(line(text, size, spacing: spacing, rounded: rounded), nil, nil, nil))
+    }
+
+    /// Where each character of a small text starts, and where the last one ends, at size 10: measured once, to try many ways of breaking it.
+    static func places(_ text: String) -> [CGFloat] {
+        let line = line(text, 10, spacing: 0, rounded: false)
+        return (0...(text as NSString).length).map { CGFloat(CTLineGetOffsetForStringIndex(line, $0, nil)) }
     }
 }
 

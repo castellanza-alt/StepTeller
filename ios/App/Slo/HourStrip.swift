@@ -97,6 +97,15 @@ final class HourStrip: UIView {
         go(to: share >= 1 ? 1 : w.1 + (1 - w.1) * (share - w.0) / max(0.001, 1 - w.0))
     }
 
+    /// She does not walk, after all: what is new goes by the clock.
+    func alone() {
+        guard progress < 1, link == nil else { return }
+        if look?.still == true || window == nil { return finish() }
+        withWalk = false
+        walk = nil
+        run()
+    }
+
     // MARK: moving
 
     private func run() {

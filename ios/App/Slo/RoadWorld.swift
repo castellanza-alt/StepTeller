@@ -869,7 +869,7 @@ final class WorldRemote {
         let n = there ? trip.after : trip.before + Int(Double(trip.after - trip.before) * share)
         let before = count.share ?? from, reached = (DayLine.quarters + [1]).contains { before < $0 - 1e-6 && x >= $0 - 1e-6 }
         count.show(n, share: x, fades: world?.scene.still ?? false)
-        hours?.follow(share)
+        if time == nil { hours?.alone() } else { hours?.follow(share) }
         if let time {
             // up and down once a step
             strip?.walk(to: x, bob: there || time <= 0 ? 0 : 1.5 * abs(sin(time * .pi * 2.6)))

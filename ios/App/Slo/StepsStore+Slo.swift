@@ -24,6 +24,16 @@ extension StepsStore {
     /// The longest streak and the way to the next Jolly come only from a count of the days: the saved streak does not have them.
     var knowsDays: Bool { knowsStreak && history.counted }
 
+    /// Today hour by hour, for the Home. An empty answer with steps already counted, or without the permission, is not «no steps».
+    func dayHours(now: Date = AppClock.now()) -> DayHours {
+        let known = knowsToday && !lacksData && (steps == 0 || hours?.isEmpty == false)
+        return DayHours(known ? hours : nil, now: now, calendar: .current)
+    }
+    /// The hour has changed since they were read.
+    func hoursAreOld(now: Date = AppClock.now()) -> Bool {
+        hours.map { !Calendar.current.isDate($0.at, equalTo: now, toGranularity: .hour) } ?? true
+    }
+
     func sloDay(now: Date = AppClock.now()) -> SloDay {
         let t = Calendar.current.dateComponents([.hour, .minute], from: now)
         let streak = history.streak

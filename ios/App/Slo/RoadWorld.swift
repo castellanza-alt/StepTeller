@@ -812,7 +812,11 @@ private final class WeakTick: NSObject {
 @MainActor
 final class WorldRemote {
     fileprivate(set) weak var world: RoadWorld?
+    /// Under the introduction's road the day's one, under the Home's its hours.
     weak var strip: DayStrip?
+    weak var hours: HourStrip?
+    /// What the hours last showed: made again after a celebration, they are already there.
+    var hoursShown: DayHours?
     let count = DayCount()
     private var trip: (from: Double, to: Double, before: Int, after: Int) = (0, 0, 0, 0)
     /// The strip starts from elsewhere than the road: the introduction.
@@ -863,12 +867,13 @@ final class WorldRemote {
     fileprivate func walked(_ share: Double, _ time: CFTimeInterval?) {
         let there = share >= 1, from = stripFrom ?? trip.from, x = there ? trip.to : from + (trip.to - from) * share
         let n = there ? trip.after : trip.before + Int(Double(trip.after - trip.before) * share)
+        let before = count.share ?? from, reached = (DayLine.quarters + [1]).contains { before < $0 - 1e-6 && x >= $0 - 1e-6 }
         count.show(n, share: x, fades: world?.scene.still ?? false)
-        let reached: Bool
+        hours?.follow(share)
         if let time {
             // up and down once a step
-            reached = strip?.walk(to: x, bob: there || time <= 0 ? 0 : 1.5 * abs(sin(time * .pi * 2.6))) ?? false
-        } else { reached = strip?.jump(to: x) ?? false }
+            strip?.walk(to: x, bob: there || time <= 0 ? 0 : 1.5 * abs(sin(time * .pi * 2.6)))
+        } else { strip?.jump(to: x) }
         // one touch, even with more stops together; never for what was already there
         if reached, !tapped, trip.after > trip.before, UIApplication.shared.applicationState == .active { tapped = true; Haptic.light() }
     }

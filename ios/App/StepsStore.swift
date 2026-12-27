@@ -70,6 +70,11 @@ final class StepsStore {
     /// Today's steps at the previous opening: a stop passed since then is «just taken».
     @ObservationIgnored var stepsBefore: Int?
     @ObservationIgnored var touchLineUntil: Date?
+    /// Today's steps hour by hour (T-068), only in memory; nil: not read yet.
+    private(set) var hours: DayHours.Reading?
+    /// Answers in order: one overtaken by a later one is dropped.
+    @ObservationIgnored private var hoursAsked = 0
+    @ObservationIgnored private var hoursAnswered = 0
     /// How the person usually walks (T-049), and the day it was counted on; nil: not known.
     @ObservationIgnored var usual: UsualFile?
     /// End of the last check of the events (`announceEvents`): the goal celebration waits for it, so the Jolly
@@ -257,6 +262,8 @@ final class StepsStore {
     /// today's steps: the 20 s-limited reread inside `refresh()` is skipped, one read per activation.
     private func activate() async {
         if usual == nil { usual = savedUsual() }
+        // together with the history, which is long: Slo may already be walking
+        refreshHours()
         await history.refresh()
         await refresh()
         startDayWatcher()
@@ -348,9 +355,24 @@ final class StepsStore {
             if changed { WidgetCenter.shared.reloadAllTimelines() }
             history.updateToday(steps: value)             // the streak updates now, not at the history reread
         }
+        refreshHours()
         await history.refresh(minInterval: 20)       // today in the history and in the streak
         await announceEvents()
         await updateReminders()
+    }
+
+    /// Today's hours again, only where somebody sees them; nobody waits for them. No answer, or nothing where there was something: those of
+    /// today stay, as the number does.
+    func refreshHours() {
+        guard UIApplication.shared.applicationState != .background else { return }
+        hoursAsked += 1
+        let turn = hoursAsked, now = AppClock.now()
+        Task {
+            guard let new = await history.readHours(now: now), turn > hoursAnswered else { return }
+            hoursAnswered = turn
+            if new.isEmpty, let hours, !hours.isEmpty, controller.calendar.isDate(hours.at, inSameDayAs: now) { return }
+            hours = new
+        }
     }
 
     // MARK: goal and Jolly events (D-038)

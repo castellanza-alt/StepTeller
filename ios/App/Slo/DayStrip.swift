@@ -2,14 +2,12 @@ import StepTellerCore
 import SwiftUI
 import UIKit
 
-/// The day's road at the bottom of the Home (T-042 §5–§7): from the bed to the flag, red with footprints up to Slo's little
-/// head. Layers only: `RoadWorld` moves it at each frame of her walk. Measures in points of a 393 × 852 screen, times `u`.
+/// The day's road, in the introduction (T-042 §5–§7; in the Home until 2.0): from the bed to the flag, red with footprints up to Slo's
+/// little head. Layers only: `RoadWorld` moves it at each frame of her walk. Measures in points of a 393 × 852 screen, times `u`.
 @MainActor
 final class DayStrip: UIView {
     struct Look: Equatable {
         var light = SloLight.day
-        /// Nothing is known from Health: all grey, without her head.
-        var unknown = false
         var still = false
         var u: CGFloat = 1
     }
@@ -41,24 +39,22 @@ final class DayStrip: UIView {
         build()
     }
 
-    /// Slo walks: `value` follows her. True if a quarter, or the flag, was just reached.
-    @discardableResult
-    func walk(to new: Double, bob: CGFloat) -> Bool {
+    /// Slo walks: `value` follows her.
+    func walk(to new: Double, bob: CGFloat) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
-        return place(new, pops: true, bob: bob)
+        place(new, pops: true, bob: bob)
     }
 
     /// At once, with a fade.
-    @discardableResult
-    func jump(to new: Double) -> Bool {
-        guard new != value else { return false }
+    func jump(to new: Double) {
+        guard new != value else { return }
         if window != nil { fade(0.3) }
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
-        return place(new, pops: false, bob: 0)
+        place(new, pops: false, bob: 0)
     }
 
     private func fade(_ time: Double) {
@@ -110,7 +106,7 @@ final class DayStrip: UIView {
         if look.light == .night { _ = stroke(Comic.thread, Self.wide + 9) }
         _ = stroke(Comic.ink.opacity(0.22), Self.wide + 5, down: 4)
         _ = stroke(Comic.ink, Self.wide + 5)
-        _ = stroke(look.unknown ? Comic.offRoad : c.road, Self.wide)
+        _ = stroke(c.road, Self.wide)
         let dashes = stroke(Comic.ink.opacity(0.38), 1.8)
         dashes.lineCap = .butt
         dashes.lineDashPattern = [NSNumber(value: 6 * Double(u)), NSNumber(value: 7 * Double(u))]
@@ -153,7 +149,7 @@ final class DayStrip: UIView {
         layer.addSublayer(flag)
 
         let box = CGRect(x: -22, y: -46, width: 44, height: 48), start = DayLine.point(0)
-        layer.addSublayer(sprite(picture(box, scale: Self.bedScale) { cg in cg.placed(-20, -39) { cg.bed(off: look.unknown) } },
+        layer.addSublayer(sprite(picture(box, scale: Self.bedScale) { cg in cg.placed(-20, -39) { cg.bed() } },
                                  box, at: CGPoint(x: start.x, y: start.y - Self.wide / 2 + 1), scale: Self.bedScale))
 
         let headBox = CGRect(x: -16, y: -16, width: 34, height: 36)
@@ -166,18 +162,13 @@ final class DayStrip: UIView {
             UIGraphicsPopContext()
         }, headBox, at: .zero)
         head.contents = round.contents; head.bounds = round.bounds; head.anchorPoint = round.anchorPoint
-        head.isHidden = look.unknown
         layer.addSublayer(head)
         place(value, pops: false, bob: 0, all: true)
     }
 
-    @discardableResult
-    private func place(_ new: Double, pops: Bool, bob: CGFloat, all: Bool = false) -> Bool {
-        guard let look else { value = new; return false }
-        let before = value
-        value = look.unknown ? 0 : min(1, max(0, new))
+    private func place(_ new: Double, pops: Bool, bob: CGFloat, all: Bool = false) {
+        value = min(1, max(0, new))
         let started = value > 0.002
-        let reached = !all && (DayLine.quarters + [1]).contains { before < $0 - 1e-6 && value >= $0 - 1e-6 }
         red.isHidden = !started
         red.strokeEnd = value
         for (l, at) in prints {
@@ -206,7 +197,6 @@ final class DayStrip: UIView {
         if !started { p.x += 4 }
         p.y -= bob
         head.position = spot(p)
-        return reached
     }
 
     private func change(_ key: String, _ values: [Any], _ time: Double) -> CAKeyframeAnimation {

@@ -55,6 +55,17 @@ enum ComicType {
         return (path, CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)))
     }
 
+    /// Where the language lets a line end.
+    static func breaks(_ text: String) -> [Int] {
+        let all = text as NSString, words = CFStringTokenizerCreate(nil, all, CFRange(location: 0, length: all.length), kCFStringTokenizerUnitLineBreak, CFLocaleCopyCurrent())
+        var cuts: [Int] = []
+        while CFStringTokenizerAdvanceToNextToken(words) != [] {
+            let cut = CFStringTokenizerGetCurrentTokenRange(words).location
+            if cut > 0 { cuts.append(cut) }
+        }
+        return cuts
+    }
+
     static func width(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> CGFloat {
         outline(text, size, spacing: spacing, rounded: rounded).width
     }
@@ -143,6 +154,20 @@ extension CGContext {
         addPath(path); clip()
         drawLinearGradient(g, start: r.origin, end: CGPoint(x: r.minX, y: r.maxY), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
         restoreGState()
+    }
+
+    /// From one height to another, all across.
+    func gradient(_ stops: [Gradient.Stop], from top: CGFloat, to bottom: CGFloat) {
+        let colors = stops.map { UIColor($0.color).cgColor } as CFArray
+        guard let g = CGGradient(colorsSpace: Self.rgb, colors: colors, locations: stops.map(\.location)) else { return }
+        drawLinearGradient(g, start: CGPoint(x: 0, y: top), end: CGPoint(x: 0, y: bottom), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+    }
+
+    /// From a point outwards.
+    func glow(_ stops: [Gradient.Stop], at middle: CGPoint, reach: CGFloat) {
+        let colors = stops.map { UIColor($0.color).cgColor } as CFArray
+        guard let g = CGGradient(colorsSpace: Self.rgb, colors: colors, locations: stops.map(\.location)) else { return }
+        drawRadialGradient(g, startCenter: middle, startRadius: 0, endCenter: middle, endRadius: reach, options: [])
     }
 
     /// The halftone of comics: dots that grow downwards, from `top` for `height`; then, for `more`, as large as they got.

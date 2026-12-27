@@ -56,26 +56,34 @@ enum DayLine {
 }
 
 extension CGContext {
-    /// A paper ribbon with its folded tails, its corner at (x, y).
-    func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, size: CGFloat, turn: CGFloat, red: Bool = false, most: CGFloat = 340, least: CGFloat = 0.75, tail: CGFloat = 10) {
+    /// A paper ribbon with its folded tails, its corner at (x, y). `filled`: yellow from the left up to there (0 … 1), with three notches at the
+    /// quarters.
+    func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, size: CGFloat, turn: CGFloat, red: Bool = false, most: CGFloat = 340, least: CGFloat = 0.75, tail: CGFloat = 10,
+                filled: CGFloat? = nil) {
         let w = ComicType.width(text, size) + 24, h = size * 1.55
         placed(x, y, turn: turn, scale: min(1, max(least, most / (w + 2 * tail)))) {
             for (x0, v) in [(0, -1), (w, 1)] as [(CGFloat, CGFloat)] {
                 ink(.polygon([CGPoint(x: x0 - v * 9, y: 5), CGPoint(x: x0 + v * tail, y: 5), CGPoint(x: x0 + v * (tail - 5), y: 5 + h / 2), CGPoint(x: x0 + v * tail, y: 5 + h),
                               CGPoint(x: x0 - v * 9, y: 5 + h)]), red ? Comic.redBack : Comic.paperBack, 2.2)
             }
-            ink(CGPath(rect: CGRect(x: 0, y: 0, width: w, height: h), transform: nil), red ? Comic.redLow : Comic.paper, 2.4)
+            let band = CGPath(rect: CGRect(x: 0, y: 0, width: w, height: h), transform: nil)
+            ink(band, red ? Comic.redLow : Comic.paper)
+            if let filled {
+                ink(CGPath(rect: CGRect(x: 0, y: 0, width: w * min(1, max(0, filled)), height: h), transform: nil), Comic.yellow)
+                for q in DayLine.quarters { ink(.polyline([CGPoint(x: w * q, y: h - 2.7), CGPoint(x: w * q, y: h)]), nil, 1.8) }
+            }
+            ink(band, nil, 2.4)
             letters(text, w / 2, h * 0.78, size, red ? Comic.white : Comic.ink, anchor: .middle)
         }
     }
 
-    /// Slo's bed, where the day starts, in a 40 × 40 box with its foot at (20, 39). `off`: nothing is known of the day.
-    func bed(off: Bool) {
-        let wood = off ? Comic.offWood : Comic.wood
+    /// Slo's bed, where the day starts, in a 40 × 40 box with its foot at (20, 39).
+    func bed() {
+        let wood = Comic.wood
         ink(.drawing("M4,13 H8.5 V39 H4 Z"), wood, 2)
-        ink(.drawing("M8.5,29 H33 V35 H8.5 Z"), off ? Comic.offCream : Comic.cream, 2)
-        ink(.drawing("M9.5,29 Q8.5,22.5 13,22.5 H17 Q21.5,22.5 20.5,29 Z"), off ? Comic.offCream : Comic.white, 1.8)
-        ink(.drawing("M18.5,35 V29 Q18.5,24 23.5,24 H33 V35 Z"), off ? Comic.offRed : Comic.red, 2)
+        ink(.drawing("M8.5,29 H33 V35 H8.5 Z"), Comic.cream, 2)
+        ink(.drawing("M9.5,29 Q8.5,22.5 13,22.5 H17 Q21.5,22.5 20.5,29 Z"), Comic.white, 1.8)
+        ink(.drawing("M18.5,35 V29 Q18.5,24 23.5,24 H33 V35 Z"), Comic.red, 2)
         ink(.drawing("M33,21 H37.5 V39 H33 Z"), wood, 2)
     }
 

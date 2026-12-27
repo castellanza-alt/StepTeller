@@ -149,6 +149,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-071 Nove lingue per la schermata su serie e Jolly | Traduttore, poi Developer | `lang/T-071-testi` | **fatto il 27/12, PR #99 (5ed039c), già dentro T-070**; francese accorciato perché andava a capo su SE. Letto dal Director, nessun madrelingua |
 | T-072 Capsule nella schermata 3 del primo avvio (D-085) | Developer | `task/T-070-serie-jolly` | assegnato il 27/12/2026 alle 20, per l'invio di stasera |
 | T-073 Immagini dello store per la 2.1: 1, 2, 4 e 6, dieci lingue | Designer | `design/T-073-store-2.1` | assegnato il 27/12/2026 alle 20 |
+| T-074 Novità 2.1 e una frase della descrizione, nove lingue | Traduttore | `lang/T-074-store` | assegnato il 27/12/2026, italiano approvato |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

@@ -125,7 +125,7 @@ def strato(o, corpo, luce="giorno"):
 # --- telefono ---------------------------------------------------------------------------------------------------------------
 def leggi(n):
     """La schermata vera della lingua, intera: 1320 x 2868."""
-    f = VERE + ("" if PROVA else LINGUA + "/") + n + ".png"; a = cv2.imread(f); assert a is not None and a.shape[:2] == (H * P, W * P), "manca o e' della grandezza sbagliata: " + f
+    f = VERE + ("it" if PROVA else LINGUA) + "/" + n + ".png"; a = cv2.imread(f); assert a is not None and a.shape[:2] == (H * P, W * P), "manca o e' della grandezza sbagliata: " + f
     return a[..., ::-1].astype(np.float32) / 255
 
 

@@ -9,7 +9,7 @@ Il resto (titoli, numeri, caratteri, come si fanno gli scatti) è in [T-060-stor
 | 1 | nastro giallo, cartellino dei minuti, capsule di giorno | nessun orologio (17:41 per l'app) | 6.240, 38 minuti |
 | 2 | nastro, prato e capsule di notte; il fumetto è lo stesso | 20:41 | 7.300 |
 | 4 | nastro tutto giallo e prato della sera | 19:41 | 10.400 |
-| 6 | otto trattini in alto invece di sette | 20:41 | |
+| 6 | otto trattini in alto in italiano, spagnolo, francese e portoghese; sette nelle altre sei lingue, dove la domanda sul genere non c'è | 20:41 | |
 
 **Le ore d'esempio** (la somma è il numero grande, l'ultima è l'ora dello schermo). Al lavoro a piedi verso le 8, pausa pranzo alle 13, ritorno alle 17:
 - **1:** quelle del disegno approvato (T-067), 6.240 alle 17:41. Alle 9:41, l'ora di prima, le capsule sarebbero state tre. Nella 1 non si vede un'ora, quindi non contraddice i widget della 3.
@@ -23,3 +23,15 @@ Il resto (titoli, numeri, caratteri, come si fanno gli scatti) è in [T-060-stor
 Due difetti che a Mac carico succedono, e che ora lo script riconosce e rifà:
 - **la barretta grigia di iOS** in fondo allo schermo, che l'app nasconde solo dopo qualche secondo;
 - **la festa fuori tempo:** Slo ferma perché l'esultanza è passata, o la festa non ancora cominciata.
+
+## Una sola differenza di cornice
+Nella 2 in coreano e in cinese tradizionale il telefono ha gli angoli meno tondi (`angolo=.110` invece di `.150`): lì le ore sotto le capsule sono larghe («오전 6시», «清晨6時») e l'angolo di sempre tagliava la prima e l'ultima. Nelle altre otto la cornice è identica a prima.
+
+## Esito
+27/12/2026, Designer. **Quaranta immagini nuove in `store/screenshots/<lingua>/` (01, 02, 04, 06), 1320 × 2868.** Le venti 03 e 05 sono identiche, byte per byte, a quelle già su `main`.
+
+- **Guardate tutte, lingua per lingua.** Il cartellino dei minuti si legge e non tocca niente in nessuna: in italiano, inglese e spagnolo sta accanto al nastro, nelle altre sulla riga sotto. Slo esulta in tutte e dieci le 4. Nessuna barretta di iOS negli scatti (controllati tutti).
+- **3 e 5 confrontate con l'app di adesso** (Storico e widget rifotografati in italiano): la grafica è la stessa, cambiano solo i numeri che dipendono dal giorno della settimana.
+- **Da vedere nell'app, Developer (non toccato):** in coreano e in cinese tradizionale, su iPhone 17 Pro Max, l'angolo tondo dello schermo taglia un pezzo della prima e dell'ultima ora sotto le capsule. In inglese ci sta di misura, dove si scrive «6» e «24» non succede. Basta spostare quelle due scritte verso il centro (`HourStrip.marks`), come `max/min` sul bordo.
+- **Scatti di lavoro non cancellati:** sono in `/Volumes/SSD/Temp/NEAT/t073/`. Per cancellare serve il sì di William.
+- Simulatore spento, nessuna spesa. Foglio con tutte: `/Volumes/SSD/Temp/NEAT/t073/T-073-tutte.jpg`.

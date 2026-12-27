@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **27/12/2026**, bozze A, B e C dei picchi nella Home, con una sua immagine (capsule da 00 a 24, giallo e rosso di giorno, celeste e viola di sera, senza letto, tacche e bandiera; `docs/design/T-067/immagine-william.jpg`): «Farei una cosa così. Riesci a importarlo e vedere nei mockup come viene?
+  Affinalo se ritieni» → T-067, due bozze: fedele e affinata
 - **27/12/2026**, dopo l'uscita della 2.0: «Ok è pubblicata. Ora noi lavoriamo su TestFlight.» Con l'immagine di un grafico a capsule (glicemia): «nella schermata home in basso al posto della linea che abbiamo adesso. Magari possiamo fare una via di mezzo in cui rimangono i
   checkpoint, ma facciamo vedere i picchi ora per ora, oppure ogni 3 ore. Facciamo dei mock-up.» Non un widget. Cambia D-072, dove il grafico orario non si mostrava → T-067
 - **25/12/2026**, elenco di cosa manca per lo store e scelta su Rive: «Non facciamo cadet e non chiediamo. Pubblica» → D-081, T-065, T-066

@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **27/12/2026**, vecchia strada nella schermata 3 del primo avvio, e uscita: «Sì. Usiamo le nuove capsule. Vorrei mandare a Apple stasera la 2.1 con capsule e introduzione completa con streak e jolly. Finisci il lavoro e manda» → D-085, T-072, T-073
 - **27/12/2026**, bozze A (due righe) e B (la settimana) della schermata su serie e Jolly: «A». Sui testi, chiesti nella stessa domanda, niente da dire → D-084, T-070
 - **27/12/2026**, primo avvio della 2.0 guardato insieme a chi scaricava l'app per la prima volta: «dovremmo mettere, secondo me, nell'onboarding la prima volta che un utente utilizza l'app anche cosa sono le streak e cosa sono i jolly, perché adesso non è spiegato.»
   → T-070, due bozze di una schermata in più, dopo l'obiettivo: A due righe, B la settimana disegnata

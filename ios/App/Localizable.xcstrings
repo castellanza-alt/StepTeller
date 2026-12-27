@@ -3239,10 +3239,64 @@
       "comment" : "Primo avvio, fumetto. Che cosa sono la serie e i Jolly. Titolo; l'a capo dentro il testo si può spostare o togliere. Limite: ≤ 30 per riga.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommst du morgen wieder?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See you again tomorrow?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Nos vemos mañana?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On se revoit demain ?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ci vediamo anche domani?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明日もいっしょに歩く？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내일도 만날까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A gente se vê amanhã?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明天还能见到你吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明天還能見到你嗎？"
           }
         }
       }
@@ -3251,10 +3305,64 @@
       "comment" : "Primo avvio. Riga con la fiamma: il nome, come nello Storico. Limite: ≤ 24.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streak"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Racha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Série"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Serie"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連続記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 기록"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequência"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續紀錄"
           }
         }
       }
@@ -3263,10 +3371,64 @@
       "comment" : "Primo avvio. Sotto first.streak.days. Limite: ≤ 60.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage in Folge, an denen du dein Ziel erreichst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days in a row you reach your goal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los días seguidos en que alcanzas el objetivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les jours d’affilée où tu atteins l’objectif."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "I giorni di fila in cui arrivi all'obiettivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標を続けて達成した日数だよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표를 연속으로 달성한 날수예요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dias seguidos em que você chega à meta."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续达成目标的天数。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續達成目標的天數。"
           }
         }
       }
@@ -3275,10 +3437,64 @@
       "comment" : "Primo avvio. Riga con la carta: il nome del Jolly, al singolare. Limite: ≤ 24.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joker"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joker"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comodín"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joker"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jolly"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おまもり"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지킴이"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coringa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "护身符"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "護身符"
           }
         }
       }
@@ -3287,10 +3503,64 @@
       "comment" : "Primo avvio. Sotto first.streak.jolly. L'a capo divide le due frasi; si può spostare o togliere. Il numero è sempre 15. Segnaposto: %1$@ = giorni. Limite: ≤ 80.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %1$@ Tage in Folge gibt es einen.\nEr rettet deine Serie automatisch."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You earn one every %1$@ days in a row.\nIt saves your streak automatically."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganas uno cada %1$@ días seguidos.\nSalva tu racha automáticamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un à gagner tous les %1$@ jours d’affilée.\nIl sauve ta série automatiquement."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ne guadagni uno ogni %1$@ giorni di fila.\nSalva la serie da solo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連続%1$@日ごとに1個もらえるよ。\n連続記録を自動で守ってくれるよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@일 연속 달성할 때마다 1개 받아요.\n연속 기록을 자동으로 지켜줘요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganhe um a cada %1$@ dias seguidos.\nSalva a sequência automaticamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每连续%1$@天达成目标，获得一枚。\n自动保住连续记录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每連續%1$@天達成目標，獲得一枚。\n自動保住連續紀錄。"
           }
         }
       }
@@ -3299,10 +3569,64 @@
       "comment" : "Primo avvio, fumetto. Sotto first.streak. In rosso i due nomi, gli stessi di first.streak.days e first.streak.jolly. Limite: ≤ 150.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer wenn du dein Ziel erreichst, wird deine *Serie* einen Tag länger. Und lässt du mal einen Tag aus, hilft ein *Joker*."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every time you reach your goal, your *streak* grows by a day. And if you skip a day, a *Joker* has your back."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada vez que alcanzas el objetivo, tu *racha* crece un día. Y si te saltas un día, un *Comodín* acude al rescate."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque fois que tu atteins l’objectif, ta *série* s’allonge d’un jour. Et si tu sautes un jour, un *Joker* prend le relais."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ogni volta che arrivi all'obiettivo, la *serie* si allunga di un giorno. E se un giorno salta, ci pensa un *Jolly*."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標を達成するたびに、*連続記録*が1日のびるよ。もし1日休んでも、*おまもり*におまかせ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표를 달성할 때마다 *연속 기록*이 하루씩 늘어나요. 하루를 건너뛰어도 *지킴이*가 지켜줘요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda vez que você chega à meta, sua *sequência* cresce um dia. E se você pular um dia, um *Coringa* resolve."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次达成目标，*连续记录*就增加一天。就算漏掉一天，也有*护身符*帮忙。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次達成目標，*連續紀錄*就增加一天。就算漏掉一天，也有*護身符*幫忙。"
           }
         }
       }

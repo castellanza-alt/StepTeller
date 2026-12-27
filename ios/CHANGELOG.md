@@ -12,6 +12,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   memoria; «su 10.000» si riempie di giallo e i minuti stanno su un cartellino lì accanto; prato nuovo. Il primo avvio tiene la strada.
 - Primo avvio (T-070, D-084): una schermata in più, dopo l'obiettivo, spiega serie e Jolly con la fiamma e la carta della Home; anche in
   «Rivedi la presentazione di Slo», non per chi aggiorna. Testi solo in italiano, per ora.
+- Primo avvio (T-071): la schermata su serie e Jolly è tradotta nelle altre nove lingue.
 
 ## 2.0 — pubblicata il 26 dicembre 2026, build 1.267.1
 - L'app intera nello stile di Slo (T-039, D-060): primo avvio e apertura per chi usa già NEAT, Home come strada

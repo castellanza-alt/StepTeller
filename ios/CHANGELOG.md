@@ -15,6 +15,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Primo avvio (T-072, D-085): nella schermata «Tu cammini, io vado avanti.» il nastro dell'obiettivo e le capsule di una mattina d'esempio,
   che crescono mentre Slo cammina, al posto della vecchia strada.
 - Primo avvio (T-071): la schermata su serie e Jolly è tradotta nelle altre nove lingue.
+- Home (T-076): con l'orologio a 12 ore gli angoli dello schermo non tagliano più la prima e l'ultima ora sotto le capsule.
 
 ## 2.0 — pubblicata il 26 dicembre 2026, build 1.267.1
 - L'app intera nello stile di Slo (T-039, D-060): primo avvio e apertura per chi usa già NEAT, Home come strada

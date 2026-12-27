@@ -168,6 +168,8 @@ final class HourStrip: UIView {
     // MARK: drawing
 
     private static let left: CGFloat = 27, right: CGFloat = 366, half: CGFloat = 33, line: CGFloat = 2, around: CGFloat = 9
+    /// The numbers stay this far from the sides, for the round corners of the screen. The small ones, lower, move in a little more.
+    private static let edge: CGFloat = 20, more: CGFloat = 3
     private var middle: CGFloat { look?.large == true ? 780 : 786 }
     private var pitch: CGFloat { (Self.right - Self.left) / CGFloat(max(1, bars.count)) }
     /// Of a capsule: 13.6 with eighteen hours.
@@ -312,7 +314,11 @@ final class HourStrip: UIView {
             cg.restoreGState()
             UIGraphicsPushContext(cg)
             let text = NSAttributedString(string: LocalFormat.hour(hour), attributes: [.font: font, .foregroundColor: ink])
-            let corner: CGFloat = x - text.size().width / 2
+            // centred on its line, or as near as the corner of the screen allows
+            let long: CGFloat = text.size().width, centred: CGFloat = x - long / 2, most: CGFloat = Self.area.width - Self.edge - long
+            let fits: Bool = centred >= Self.edge && centred <= most
+            let more: CGFloat = fits || look.large ? 0 : Self.more
+            let corner: CGFloat = max(Self.edge + more, min(centred, most - more))
             text.draw(at: CGPoint(x: corner, y: base - font.ascender))
             UIGraphicsPopContext()
         }

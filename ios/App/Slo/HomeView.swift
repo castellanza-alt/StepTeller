@@ -5,8 +5,10 @@ import SwiftUI
 struct HomeView: View {
     /// Settings, History or a celebration over it.
     let covered: Bool
-    /// The launch screen is still fading: she waits for it.
+    /// The launch screen is still fading, or Slo's big face is over her: she waits.
     var launching = false
+    /// Slo's big face, at a launch from nothing (T-059).
+    var face: OpeningFace?
     let party: PartyItem?
     let show: PartyShow
     let remote: WorldRemote
@@ -56,7 +58,7 @@ struct HomeView: View {
     /// The meadow under the new one, while the light changes.
     @State private var oldLight: SloLight?
 
-    private var ready: Bool { phase == .active && !covered }
+    private var ready: Bool { phase == .active && !covered && face?.covers != true }
 
     /// Height of the «z» over her head.
     private static let zeds: CGFloat = 46
@@ -85,7 +87,7 @@ struct HomeView: View {
         GeometryReader { geo in
             let l = layout(geo), u = l.u
             ZStack(alignment: .topLeading) {
-                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, remote: remote,
+                RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, behind: face?.hidesSlo == true, remote: remote,
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
                               onTouch: touch, onArrive: arrived)
                     .accessibilityHidden(true)
@@ -93,9 +95,13 @@ struct HomeView: View {
                 meadow(oldLight ?? c.light, l)
                 // a new light comes in over the old one, as in the world
                 meadow(c.light, l).id(c.light).transition(.asymmetric(insertion: .opacity, removal: .identity))
-                if party == nil ? !closing : !open { interface(l).transition(.opacity) }
-                // the number stays through the celebration of the goal
-                if party == nil ? !closing || (fromGoal && !large) : !open || (party?.isGoal == true && !large) { number(l).transition(.opacity) }
+                Group {
+                    if party == nil ? !closing : !open { interface(l).transition(.opacity) }
+                    // the number stays through the celebration of the goal
+                    if party == nil ? !closing || (fromGoal && !large) : !open || (party?.isGoal == true && !large) { number(l).transition(.opacity) }
+                }
+                .opacity(face?.showsSigns == false ? 0.01 : 1)          // drawn, not seen: nothing left to prepare while she moves
+                if let face, !face.isGone { OpeningFaceView(face: face, l: l, x: RoadWorld.sloX, light: c.light) }
             }
             .frame(width: l.size.width, height: l.size.height)
             .ignoresSafeArea()
@@ -177,7 +183,10 @@ struct HomeView: View {
         s.feet = l.feet
         // where Slo stands higher the mountain goes up with her
         s.moon = l.raised == nil && !l.short && !open
-        s.asleep = store.isSloAsleep() && party == nil && !flagWaits
+        // she lies down again after the face
+        s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+        s.hidden = face?.hidesSlo == true
+        s.appears = face?.cut == true && !still ? 0.15 : 0
         let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle
         s.ticket = CGPoint(x: card.x * l.u, y: l.top + card.y * l.u)
         if let party {

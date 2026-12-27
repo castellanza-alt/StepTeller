@@ -64,17 +64,19 @@ private struct WidgetWords {
     /// The line below, whole, and its number again where it is.
     let line: Piece?, number: Piece?
 
-    init(steps text: String, line: String?, counted: String?, medium: Bool, width w: CGFloat) {
+    init(steps text: String, line: String?, counted: String?, medium: Bool, whole: Bool, width w: CGFloat) {
         /// `full`, or smaller where the text is wider than `most`.
         func fit(_ text: String, _ full: CGFloat, _ most: CGFloat) -> CGFloat { min(full, full * most / max(1, ComicType.width(text, full))) }
-        steps = Piece(text: text, size: fit(text, medium ? 62 : 48, medium ? 144 : 128), x: medium ? 20 : 14, y: medium ? 82 : 47)
+        let size = fit(text, medium ? 62 : 48, medium ? 144 : 128)
+        // small: the black edge of the number starts 14 from the top, also when the number is smaller (T-063); higher over the whole Slo of StandBy
+        steps = Piece(text: text, size: size, x: medium ? 20 : 14, y: medium ? 82 : whole ? 47 : 14 + size * 0.927)
         if medium {
             // as far as Slo's head
             let x = steps.x + ComicType.width(text, steps.size) + 9
             word = Piece(text: WidgetText.steps, size: fit(WidgetText.steps, 22, w - 119 - x), x: x, y: 82)
         } else { word = nil }
         guard let line else { self.line = nil; number = nil; return }
-        let below = Piece(text: line, size: fit(line, medium ? 21 : 15.5, medium ? 192 : 132), x: medium ? 21 : 14, y: medium ? 118 : 69)
+        let below = Piece(text: line, size: fit(line, medium ? 21 : 15.5, medium ? 192 : 132), x: medium ? 21 : 14, y: medium ? 118 : steps.y + 22)
         self.line = below
         // in Japanese it is in the middle
         number = counted.flatMap { line.range(of: $0) }.map {
@@ -110,16 +112,18 @@ struct WidgetHomeView: View {
         .accessibilityLabel(hidden ? "NEAT" : WidgetText.spoken(data)).accessibilityValue(hidden ? "" : WidgetText.streak(data))
     }
 
+    /// StandBy: on black she would look cut. She cheers in the air, and would cover the line.
+    private var whole: Bool { mode == .fullColor && !background }
+
     private func slo(_ f: WidgetFrame, _ done: Bool) -> some View {
-        // StandBy: on black she would look cut. She cheers in the air, and would cover the line
-        let whole = mode == .fullColor && !background, w = f.width
+        let w = f.width
         let (x, feet, scale): (CGFloat, CGFloat, CGFloat) = whole ? (data.plan == nil ? (w / 2, 150, 0.5) : (w - 52, done ? 163 : 152, 0.42)) : data.plan == nil ? (w / 2, 214, 0.98)
-            : !medium ? (w - 52, 213, 0.76) : done ? (w - 68, 209, 1) : (w - 64, 213, 1.05)
+            : !medium ? (w - 47, 208, 0.68) : done ? (w - 68, 209, 1) : (w - 64, 213, 1.05)
         return WidgetSlo(done: done, x: x * f.k, feet: feet * f.k, scale: scale * f.k, whole: whole, grey: mode != .fullColor)
     }
 
     private func words(_ f: WidgetFrame, _ p: Plan, _ hidden: Bool) -> WidgetWords {
-        WidgetWords(steps: hidden ? "—" : LocalFormat.integer(p.steps), line: hidden ? nil : WidgetText.line(data), counted: WidgetText.counted(data), medium: medium, width: f.width)
+        WidgetWords(steps: hidden ? "—" : LocalFormat.integer(p.steps), line: hidden ? nil : WidgetText.line(data), counted: WidgetText.counted(data), medium: medium, whole: whole, width: f.width)
     }
 
     private func comic(_ f: WidgetFrame, _ hidden: Bool) -> some View {

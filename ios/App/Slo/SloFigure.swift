@@ -37,7 +37,9 @@ final class SloFigure: UIView {
     var asleep = false { didSet { if asleep != oldValue { apply() } } }
     var talking = false { didSet { if talking != oldValue { apply() } } }
     /// Off screen or in the background: nothing moves.
-    var paused = true { didSet { stage?.isPaused = paused; swapIfReady() } }
+    var paused = true { didSet { rest(); swapIfReady() } }
+    /// Not seen yet, behind the opening face: once ready she keeps still, since two of her moving together make the other one jerk.
+    var waits = false { didSet { if waits != oldValue { rest() } } }
     /// Reduce Motion: she only breathes.
     var calm = false
 
@@ -108,9 +110,12 @@ final class SloFigure: UIView {
             stage.alpha = 1                    // together: one frame with both would show double outlines
             self.still.isHidden = true
             self.shown = true
+            self.rest()
             self.loaded()
         }
     }
+
+    private func rest() { stage?.isPaused = paused || (waits && shown) }
 
     private func loaded() {
         guard isLoading else { return }

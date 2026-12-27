@@ -45,3 +45,5 @@ Schermate in `/Volumes/SSD/Temp/NEAT/t045/`.
 notifica in attesa si ritira. Restano quando la serie si salva davvero. Con i test (un Jolly e due giorni saltati; due Jolly; serie nuova). Non rivisto a schermo.
 
 **Non visto:** widget e schermata di blocco veri (solo l'anteprima di prova), SE e Pro Max, notifiche.
+23/12, sera: 181388b visto dal Director nelle nove schermate. **Decisione del Director:** se i Jolly non coprono tutti i giorni saltati e la serie è persa, la carta «Ci ha pensato un Jolly.» e la sua
+notifica non compaiono. Nessuna frase nuova.

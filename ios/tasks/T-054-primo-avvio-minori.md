@@ -37,3 +37,12 @@ Developer, 24/12/2026. **Fatti tutti e due.** Codice: `App/RootView.swift` e `Ap
 **Simulatore:** durante le prove l'app si è chiusa una volta, poi non si apriva più: mancava una libreria di iOS nel Simulatore stesso (`libSystem.B.dylib`). Riavviato il simulatore, non è più successo.
 
 **In `/Volumes/SSD/Temp/NEAT/t054/`:** `festa-dopo.mp4` (SE, dall'obiettivo alla festa chiusa), `festa-prima.mp4`, `festa-prima-25s.png`; `se-avviso-serale-prima-dopo.png`, `se-dopo-giro.png`, `iphone-dopo-giro.png`, `se-testo-cambiato-dopo.png`.
+## Riprova del QA
+Codice 63e32d4 (PR #86). Ramo `qa/T-054`, rapporto breve in `ios/comms/qa/T-054.md`, PR in bozza. Solo questo:
+1. **Il caso originale con Salute vera del Simulatore:** più passi dell'obiettivo, installazione nuova, primo avvio fino ad «Andiamo!». La festa parte da sola, una volta; non torna uscendo e rientrando.
+2. **Lo stesso con pochi passi:** nessuna festa. E con Salute negata: nessuna festa, «Non riesco a vedere i tuoi passi.»
+3. **SE:** la schermata dell'avviso serale dopo quella dell'obiettivo, intera; una volta anche in tedesco.
+4. **Un Jolly da mostrare insieme alla festa** al primo avvio: le due carte una dopo l'altra, nessuna persa.
+
+## Esito
+Developer, 24/12/2026: fatti tutti e due, dettagli in questo file sul ramo `task/T-054-primo-avvio`.

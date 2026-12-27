@@ -132,3 +132,8 @@ Dentro anche l'icona T-043 (c67d5e8). **Niente di questo è stato visto a scherm
 - **Revisione indipendente**, anche sulla festa: sei punti, corretti; le correzioni non hanno avuto una seconda revisione.
 **Da provare a schermo:** «Torna da Slo» durante la corsa, dito fermo e poi trascinato, lancio della strada e subito Storico, quindicesimo giorno, mezzanotte.
 **CI:** su 897f558 il lavoro macOS non è mai partito, GitHub non ha dato un Mac in 15 minuti. Non è un errore del codice.
+### Director, 23/12/2026: collaudo del QA
+c67d5e8, solo Simulatore: nessun bloccante, dati conservati da 1.261.1 e da 1.3 (`comms/qa/T-042.md` su `qa/T-042`, c225a9e). Il difetto medio («Torna da Slo» toccato
+mentre corre) è corretto in da65b45, da rivedere a schermo. Tre minori al Developer: giorni sbagliati sulla carta del Jolly guadagnato ieri; «Salta» di chi aggiorna, che
+dalla schermata 0 deve portare dritto alla Home (D-059, scelta del Director); ultima schermata che dice «La prima tappa è a…» anche a chi ha già camminato (testi da
+approvare). Non provati: iPhone vero, Watch, widget, notifiche, VoiceOver ascoltato, giorno che cambia mentre la festa aspetta.

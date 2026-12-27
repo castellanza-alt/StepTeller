@@ -13750,7 +13750,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用來告訴你還差幾分鐘。"
+            "value" : "用來告訴你還差多少分鐘。"
           }
         }
       }

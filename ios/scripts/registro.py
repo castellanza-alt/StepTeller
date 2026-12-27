@@ -7,6 +7,7 @@ The register has one section per version, newest first:
     ## 1.1 — su TestFlight, build 1.95.1
     ## 1.1 — inviata ad Apple il 3 novembre 2026, build 1.95.1
     ## 1.1 — pubblicata il 5 novembre 2026, build 1.95.1
+    ## 1.3 — ritirata l'11 dicembre 2026, build 1.212.1   (never sent: its work went into a later version, D-049)
 
 Versions before 1.0 only carry the date of their TestFlight build (`## 0.6.3 — 19 ottobre 2026`): accepted, but
 never as the first section. Rules (see RILASCIO.md):
@@ -45,6 +46,7 @@ STATES = [
     ('testflight', re.compile(rf'^su TestFlight, {BUILD}$')),
     ('inviata', re.compile(rf'^inviata ad Apple il {DATE}, {BUILD}$')),
     ('pubblicata', re.compile(rf'^pubblicata il {DATE}, {BUILD}$')),
+    ('ritirata', re.compile(rf"^ritirata (?:il |l'){DATE}, {BUILD}$")),
     ('legacy', re.compile(rf'^{DATE}\b.*$')),
 ]
 OPEN_STATES = {'lavorazione', 'testflight'}   # the code may still change / be rebuilt
@@ -87,7 +89,7 @@ def parse_sections(text: str):
             if state is None:
                 raise Problem(f'CHANGELOG.md riga {number}: stato «{rest}» non riconosciuto. Ammessi: «in lavorazione», '
                               '«su TestFlight, build N», «inviata ad Apple il D mese AAAA, build N», '
-                              '«pubblicata il D mese AAAA, build N»')
+                              '«pubblicata il D mese AAAA, build N», «ritirata il D mese AAAA, build N»')
             sections.append({'version': version, 'state': state, 'heading': line, 'lines': []})
         elif sections:
             sections[-1]['lines'].append(line)
@@ -101,6 +103,9 @@ def check_structure(changelog_text: str = None, project_text: str = None):
     sections = parse_sections(changelog_text if changelog_text is not None else CHANGELOG.read_text(encoding='utf-8'))
     version = marketing_version(project_text)
     top = sections[0]
+    if top['state'] == 'ritirata':
+        raise Problem(f"CHANGELOG.md: la prima sezione ({top['heading']}) è una versione ritirata: in cima sta quella "
+                      'che esce')
     if top['state'] == 'legacy':
         raise Problem(f"CHANGELOG.md: la prima sezione ({top['heading']}) deve avere uno stato: «in lavorazione», "
                       '«su TestFlight, build N», «inviata ad Apple il…» o «pubblicata il…»')

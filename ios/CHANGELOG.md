@@ -2,11 +2,12 @@
 
 Registro interno di NEAT per iOS, in italiano, anche tecnico. Una sezione per versione, la più recente in cima; la prima
 sezione è sempre la versione di `project.yml` e il suo stato dice la verità sul codice: `in lavorazione`,
-`su TestFlight, build N`, `inviata ad Apple il D mese AAAA, build N`, `pubblicata il D mese AAAA, build N`. Ogni PR che
+`su TestFlight, build N`, `inviata ad Apple il D mese AAAA, build N`, `pubblicata il D mese AAAA, build N`,
+`ritirata il D mese AAAA, build N` (mai uscita). Ogni PR che
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 2.0 — in lavorazione
+## 2.0 — pubblicata il 26 dicembre 2026, build 1.267.1
 - L'app intera nello stile di Slo (T-039, D-060): primo avvio e apertura per chi usa già NEAT, Home come strada
   (casa, tappe, bandierina), Storico, Impostazioni, feste, avvio, widget e notifiche; motore Rive 6.32.1 per le
   animazioni di Slo. Nome e modo di rivolgersi salvati solo sul telefono. Via la voce NASTY (anche dalle notifiche già
@@ -99,8 +100,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Primo avvio, due minori dal collaudo (T-054): con l'obiettivo di oggi già raggiunto la festa parte da sola appena Slo arriva alla
   bandiera, una volta sola e mai sopra la presentazione; su SE la spiegazione dell'avviso serale si legge intera anche arrivando
   dall'obiettivo, e cambiando la grandezza del testo a schermata aperta niente resta tagliato o fuori schermo.
-- Ritocchi, prima parte (T-057, D-076): nell'app installata da TestFlight l'apertura con Slo torna a ogni avvio da zero, senza cambiare
-  niente; nello store resta una volta sola. Non torna aprendo da una notifica o da un widget. La fascetta con i minuti in basso manca
+- Ritocchi, prima parte (T-057, D-076): la fascetta con i minuti in basso manca
   quando Slo dice già i minuti all'obiettivo. Il solito è leggibile dal widget, sul telefono e fuori dai backup. Corretto un difetto presente dalla 1.2: toccando una notifica con l'app chiusa, l'app poteva chiudersi mentre partiva.
 - Ritocchi, seconda parte (T-057, D-076, Home B e widget 2 di T-056): in alto nella Home una fiamma coi giorni di fila e una carta coi Jolly,
   senza parole, grigie a zero; via targa, bandiera e fascetta. In basso «N minuti di camminata all'obiettivo». Widget piccolo e medio su
@@ -108,8 +108,22 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
   dei widget, 1,9 MB. Quattro testi nuovi in dieci lingue.
 - Ritocchi, terza parte (T-057): il confronto col solito resta sul widget anche a telefono bloccato, per 2 ore al massimo e mai oltre
   mezzanotte: accanto all'ultimo conteggio si salva solo il risultato, il solito ora per ora resta protetto. Francese più corto nel widget.
+- Il faccione di Slo a ogni avvio da zero (T-059): dal blu si passa alla sua faccia, ride, indietreggia e in meno di 2 secondi è al suo posto
+  nella Home; un tocco lo chiude. Non compare da widget o notifica, al ritorno nell'app, con Riduci movimento, con VoiceOver o se non è pronto
+  in tempo: 0,35 s al massimo, 1 s al primo avvio dopo un'installazione o un aggiornamento. In TestFlight come nello store: apertura intera
+  solo la prima volta (D-078). «Siamo a metà!» e le altre due tappe solo entro il 5% dell'obiettivo oltre la tappa.
+- Widget piccolo (T-063): il numero dei passi sta a 14 punti dal bordo in alto, prima 3, senza rimpicciolirsi; la riga scende con lui e Slo è un
+  decimo più piccola per farle posto. Medio, schermata di blocco e StandBy invariati. Descrizione nuova nella galleria, in dieci lingue: i passi
+  di oggi e il confronto col solito. In giapponese, coreano e cinese accanto al numero c'è «passi», non «numero di passi».
+- Difetto noto (T-064, D-082): dopo l'aggiornamento dalla 1.x iOS può mostrare l'icona vecchia nelle notifiche fino al riavvio del telefono. La
+  correzione provata nella build 1.268.1 è stata tolta: lasciava la vecchia icona di Natale sulla Home (T-066).
+- Testi dello store e della privacy per la 2.0 (T-048): Novità, frase in cima e descrizione in dieci lingue, con Slo al posto della voce della 1.3; pagina
+  della privacy, in italiano e inglese, con il tuo solito, il nome e le correzioni approvate (backup, iCloud, notifiche, accesso a Salute);
+  pagina di supporto con Slo, notifiche, Jolly di Natale e cambio di iPhone della 2.0.
+- Uscita (T-065, D-081): note per il revisore riscritte per la 2.0; età di nuovo 4+, il 13+ era solo della 1.3; sessanta immagini nuove
+  nella scheda; la 1.3 nel registro è «ritirata» (mai uscita, D-049) e non ferma più l'invio della versione dopo.
 
-## 1.3 — su TestFlight, build 1.212.1
+## 1.3 — ritirata l'11 dicembre 2026, build 1.212.1
 - NASTY, nucleo (T-024, D-044, D-046): un catalogo delle battute per lingua (`NastyCatalog`, `NastyLibrary`),
   generato da `docs/design/T-021-nasty/catalogo/` (catalogo approvato per lingua e `vincoli.json` con ore ed evento per
   id) con `scripts/battute.py`, che scrive anche `neat/nasty/<lingua>/battute.json` per il sito; controllo di ogni

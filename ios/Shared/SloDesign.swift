@@ -88,6 +88,8 @@ enum Comic {
     static let flameLow = Color(hex: 0xFF8A3C)
     /// The widgets of the Home Screen; with the dark phone, `nightPage`.
     static let widgetSky = Color(hex: 0x1767DE)
+    /// Slo's day colours, multiplied by this, are those of her evening.
+    static let eveningOverDay = Color(hex: 0xFCE6CD)
     /// No Jolly left, no days in a row.
     static let grey = Color(hex: 0x8E8A93), greyCard = Color(hex: 0x6B6773), greyStar = Color(hex: 0xD9D5DE)
     /// The bed; then the same, and the road, when nothing is known of the day.

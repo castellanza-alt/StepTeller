@@ -45,7 +45,8 @@ dove femminile, maschile e senza genere sono parole diverse (D-074): lo dicono i
 chiavi salvate (`Onboarding.resolveAtLaunch`). `StepsStore.start()` parte a presentazione conclusa. Nome e modo di
 rivolgersi restano sul telefono (né iCloud né Backup). Se l'obiettivo torna da iCloud, si parte da quello.
 Si rivede da Impostazioni → «Rivedi la presentazione di Slo». Debug: `-stepteller.debugOnboarding 0…7`, `debugExisting 1`,
-`debugAverage n` (0 = Salute senza dati).
+`debugAverage n` (0 = Salute senza dati). Con `debugSteps` l'app parte subito dalla Home; aggiungendo `-stepteller.debugLaunch 1` si vede
+l'avvio vero: l'apertura intera la prima volta, poi il faccione corto (T-059).
 
 ## Lingue
 

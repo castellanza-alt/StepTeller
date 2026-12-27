@@ -16,3 +16,4 @@ Director, 27/12/2026. **QA. Urgente: la 2.1 va ad Apple stasera (D-085).** Un co
 **Che cosa ferma l'uscita:** chiusure improvvise, dati persi, passi o serie sbagliati, testo tagliato o illeggibile, un percorso che si blocca. Tutto il resto si scrive e si corregge dopo. In cima al rapporto: **si può mandare** oppure **no, perché…**, e l'elenco di quello che non hai potuto provare.
 
 ## Esito
+Fatto il 27/12: **si può mandare** (7e5b154). Rapporto in `comms/qa/T-075.md`, PR #100. Prima parte senza difetti che fermano; nella seconda ore tagliate ai bordi con l'orologio a 12 ore → T-076, riprovate in 100 scatti. Minori, per dopo: dopo il permesso di Salute la schermata può restare ferma qualche secondo senza dirlo; appena acceso il telefono, se Salute tarda, la Home mostra l'ultimo numero e i pallini scuri. Non provato: iPhone e Apple Watch veri, iPad, iCloud vero, VoiceOver acceso.

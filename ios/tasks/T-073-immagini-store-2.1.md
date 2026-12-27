@@ -21,3 +21,4 @@ Director, 27/12/2026. **Designer. Urgente: la 2.1 va ad Apple stasera (D-085).**
 lavorando. Alla fine simulatori spenti, scatti di lavoro cancellati. Nessuna spesa.
 
 ## Esito
+Fatto il 27/12, `design/T-073-store-2.1` d843178. Le 1, 2, 4 e 6 in dieci lingue; la 3 e la 5 non cambiano. Guardate dal Director in tutte le lingue, in `uscita/2.1` e sullo store. Cartella di lavoro `t073` tenuta finché Apple non approva, poi si cancella.

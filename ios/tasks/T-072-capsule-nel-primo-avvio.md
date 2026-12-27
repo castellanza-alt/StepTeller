@@ -22,3 +22,19 @@ Giorno e notte; iPhone 17, SE, Pro Max; testo molto grande; tedesco e francese (
 CHANGELOG: sistema la riga di T-068, che dice «Il primo avvio tiene la strada». Test, Debug, Release, revisione del diff; espressioni corte per Xcode 26.3. **Mandami subito uno scatto e un video** in `/Volumes/SSD/Temp/NEAT/t072/`, prima di finire. Poi il commit su GitHub: appena c'è, parte il collaudo finale.
 
 ## Esito
+
+Developer, 27/12/2026. **Fatto**, stesso ramo e stessa PR di T-070 (#98).
+
+**Che cosa si vede.** Nella schermata 3 il nastro della Home con «IL TUO OBIETTIVO», che si riempie di giallo fino a un quarto mentre Slo cammina. Sotto, le capsule di una mattina d'esempio con 6, 12, 18, 24: crescono una dopo l'altra, l'ultima col bordo, poi i pallini scuri. Le ore sono fisse: alle 7 240 passi, alle 8 980, alle 9 180, alle 10 620, alle 11 480. Fanno 2.500, un quarto di 10.000.
+
+**Com'è fatto.** Le capsule sono `HourStrip`, senza modifiche; il nastro è disegnato come nella Home. `DayStrip` non serviva più a nessuno: tolto, con letto e colori che usava solo lui. `DayCount` è rimasto, in un file suo.
+
+**Diverso dal compito.**
+- La camminata dura 1,5 secondi, come prima, non 2,2: a 2,2 compariva la targhetta rossa. Capsule e nastro seguono il passo di Slo.
+- Col testo grande il nastro cresce, al massimo di un quinto, e il riquadro si alza fino a 10 punti: altrimenti copriva la punta delle capsule.
+
+**Provato, simulatore.** iPhone 18 Pro (402 punti, come il 17), SE, Pro Max; giorno e notte; testo normale, grande e grandissimo; francese e giapponese sulla versione finale (il tedesco solo su iPhone); passaggio 2 → 3 → 4 in video; uscita dall'app in tre momenti e rientro; «Riduci movimento»; percorso di chi aggiorna; Home. 230 test, Debug e Release. Revisione indipendente del codice, fatta prima degli ultimi ritocchi alle distanze: nessun difetto.
+
+**Non provato.** Un iPhone vero, VoiceOver vero, Xcode 26.3 (lo prova la CI), la schermata aperta da «Rivedi la presentazione di Slo» (stesso codice).
+
+Immagini e video: `/Volumes/SSD/Temp/NEAT/t072/` (`T-072-giorno.jpg`, `T-072-notte.jpg`, `T-072-entra.mp4`).

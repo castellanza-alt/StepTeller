@@ -54,6 +54,8 @@ struct IntroView: View {
     @State private var keyboard: CGFloat = 0
     /// The evening has fallen, on the reminder's screen.
     @State private var dusk = false
+    /// She has set off, on the third screen: the hours grow with her.
+    @State private var strolled = false
     /// She runs off the road at the last touch: everything else has gone.
     @State private var gone = false
     @State private var skipped = Date.distantPast
@@ -424,7 +426,7 @@ struct IntroView: View {
                 choice(.neutral, L10n.text("set.address.n"), L10n.text("first.address.n"), l)
             }
             .paperCard().padding(.bottom, 3)
-        case 3: ribbons(l)
+        case 3: morning(l)
         case 4:
             HStack(spacing: 13) {
                 Image(systemName: "heart.fill").font(.system(size: 23)).foregroundStyle(Comic.redLow)
@@ -512,28 +514,37 @@ struct IntroView: View {
         ChoiceRow(title: title, detail: example, least: l.short ? 55 : 56, on: address == value) { address = value; remote.gesture(.nods) }
     }
 
-    /// The road of the day as it is in the Home, a quarter done, with the goal's ribbon.
-    private func ribbons(_ l: Layout) -> some View {
-        let u = l.u, size: CGFloat = l.short ? 12 : 13, text = L10n.text("first.road.goal")
-        // the panel starts 24 from the edge of the screen
-        let end = l.size.width - 38 - ComicType.width(text.uppercased(), size)
-        return Color.clear.frame(height: (l.short ? 130 : 136) * u)
+    /// The pieces of the Home, a quarter of the way: the goal's ribbon, and under it the hours of a morning that is nobody's.
+    private func morning(_ l: Layout) -> some View {
+        let u = l.u, scale: CGFloat = min(1.2, max(1, letters / 17)), size: CGFloat = (l.short ? 18 : 20) * scale
+        let tall: CGFloat = (l.short ? 130 : 136) + (scale - 1) * 50
+        let hours = HourStrip.Look(light: light, still: still, large: large, strong: contrast == .increased, u: u)
+        // the hours stay low, clear of the ribbon; in very large letters `HourStrip` draws them a little higher
+        let top: CGFloat = tall - 92, down: CGFloat = large ? 6 : 0
+        return Color.clear.frame(height: tall * u)
             .overlay(alignment: .topLeading) {
                 ZStack(alignment: .topLeading) {
-                    DayStripView(look: DayStrip.Look(light: light, still: still, u: u), start: still ? 0.25 : 0, remote: remote)
-                        .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
-                        .offset(y: (l.short ? 86 : 90) + (DayStrip.area.minY - 798) * u)
-                    if beat >= 2 { ribbon(text, end, l.short ? 99 : 108, size, l) }
+                    HourStripView(look: hours, hours: Self.example, waits: !strolled && !still, remote: remote)
+                        .frame(width: HourStrip.area.width * u, height: HourStrip.area.height * u)
+                        .offset(y: (top - 16 + down) * u)
+                    GoalRibbon(text: L10n.text("first.road.goal").uppercased(), size: size, middle: CGPoint(x: 196.5, y: l.short ? 14 : 17), u: u,
+                               still: still, count: remote.count)
                 }
-                .offset(x: -24)
+                .offset(x: -24)          // the panel starts 24 from the edge of the screen
             }
             .allowsHitTesting(false)
             .accessibilityElement(children: .ignore).accessibilityLabel(L10n.plain("first.road.goal"))
     }
-    private func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, _ size: CGFloat, _ l: Layout) -> some View {
-        ComicCanvas(area: CGRect(x: 0, y: y - 20, width: l.size.width, height: 60), u: 1) { cg in cg.ribbon(text.uppercased(), x, y, size: size, turn: -1.5, red: true) }
-            .transition(still ? .opacity : .scale(scale: 0.8, anchor: .trailing).combined(with: .opacity))
-    }
+    /// Half past eleven of a day of its own, 2.500 steps: a quarter of the usual 10.000.
+    private static let example: DayHours = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let day = Date(timeIntervalSince1970: 0), now = day.addingTimeInterval(11.5 * 3_600)
+        let walked: [Int: Double] = [7: 240, 8: 980, 9: 180, 10: 620, 11: 480]
+        var steps: [Date: Double] = [:]
+        for (hour, n) in walked { steps[day.addingTimeInterval(Double(hour) * 3_600)] = n }
+        return DayHours(DayHours.Reading(steps: steps, at: now), now: now, calendar: calendar)
+    }()
 
     /// How the notification will look: the very words of the evening, with 1.800 steps to go.
     private func preview(_ l: Layout) -> some View {
@@ -587,14 +598,14 @@ struct IntroView: View {
     // MARK: story
 
     /// When the pieces of each screen come in, in seconds. After a cut the first are already there.
-    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0, 2.2], 4: [0.15], 5: [0.15], 8: [0.15, 0.45, 0.95]]
+    private static let entries: [Int: [Double]] = [0: [0.1, 2.35, 4.55], 1: [0.1], 2: [0.15], 3: [0], 4: [0.15], 5: [0.15], 8: [0.15, 0.45, 0.95]]
 
     private func play(cut: Bool = false) {
         beats?.cancel()
         let times = Self.entries[screen] ?? [0]
         if !cut { beat = 0 }
         if !present { appears = 0.3; present = true }
-        if screen == 3 { remote.stroll(to: place, for: Self.stroll) }
+        if screen == 3 { remote.stroll(to: place, for: Self.stroll); strolled = true }
         if screen == 7 { remote.gesture(.waves) }
         beats = Task {
             if cut { speak(); reading = true }
@@ -840,6 +851,23 @@ struct IntroView: View {
     /// A little more than now, to the next 500.
     private func suggested(_ average: Int) -> Int { max(2_000, Int((Double(average) * 1.1 / 500).rounded(.up)) * 500) }
     private func number(_ n: Int) -> String { LocalFormat.integer(n) }
+}
+
+/// The goal's ribbon of the Home, that fills up to a quarter while Slo walks. On its own: only this is drawn again at each step.
+private struct GoalRibbon: View {
+    let text: String
+    let size: CGFloat, middle: CGPoint, u: CGFloat
+    let still: Bool
+    let count: DayCount
+    var body: some View {
+        let way: CGFloat = still ? 1 : CGFloat(count.steps) / CGFloat(WorldRemote.strollSteps)
+        ComicCanvas(area: CGRect(x: 0, y: middle.y - 40, width: 393, height: 80), u: u) { [text, size, middle] cg in
+            // it turns around its corner, as in the Home: from there to its middle
+            let wide: CGFloat = ComicType.width(text, size) + 24, tall: CGFloat = size * 1.55, turn: CGFloat = 4 * .pi / 180
+            let right: CGFloat = wide / 2 * cos(turn) + tall / 2 * sin(turn), down: CGFloat = tall / 2 * cos(turn) - wide / 2 * sin(turn)
+            cg.ribbon(text, middle.x - right, middle.y - down, size: size, turn: -4, filled: 0.25 * way)
+        }
+    }
 }
 
 /// The words of a bubble. The focus of VoiceOver is only on the one that is read: on two at once the title would have no height.

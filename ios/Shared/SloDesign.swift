@@ -80,7 +80,7 @@ struct SloPalette: Equatable {
 /// Colours of the comic interface (T-042): the same in the three lights, except the meadow under the road.
 enum Comic {
     static let ink = SloPalette.inkColor, paper = Color(hex: 0xFFFEF9), white = Color(hex: 0xFFFFFF)
-    static let red = Color(hex: 0xE5231B), redLow = Color(hex: 0xC81B14), redBack = Color(hex: 0x8E100B)
+    static let red = Color(hex: 0xE5231B), redLow = Color(hex: 0xC81B14)
     static let yellow = Color(hex: 0xFFC629), paperBack = Color(hex: 0xD9D0BF), cream = Color(hex: 0xFFF3DA), pole = Color(hex: 0xF3D9A4)
     static let goldTop = Color(hex: 0xFFDB57), goldLow = Color(hex: 0xFFB01F), goldDots = Color(hex: 0xF08A12)
     static let numberDots = Color(hex: 0xA9ACB8), bubbleDots = Color(hex: 0xD9D6CE)
@@ -92,8 +92,6 @@ enum Comic {
     static let eveningOverDay = Color(hex: 0xFCE6CD)
     /// No Jolly left, no days in a row.
     static let grey = Color(hex: 0x8E8A93), greyCard = Color(hex: 0x6B6773), greyStar = Color(hex: 0xD9D5DE)
-    /// The bed.
-    static let wood = Color(hex: 0x8A5A34)
     /// Outside the black edge at night, when black on the dark meadow is lost.
     static let thread = Color(hex: 0xC9D1EA)
     /// The button (T-041 M4): red from top to bottom, its dots, pressed; then switched off, plate and letters.

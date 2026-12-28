@@ -1,0 +1,27 @@
+# T-077 · Febbraio: mascherina, cappuccio, stelle filanti, cuori
+
+Director, 28/12/2026. **Designer.** Ramo `design/T-077-febbraio`, da `main`. Decisione D-087; idea di Marketing, `docs/stagioni/proposte/2026-12-28.md`. William vede solo il prodotto finito: su questi disegni decide il Director.
+
+## Primo pezzo (A): si può, e un assaggio in movimento
+1. **Verifica prima di disegnare:** in `slo.riv` e `slo-entrata.riv` un ingresso numerico `accessorio` (0 niente, 1 mascherina, 2 cappuccio), come `luce`, può mostrare un gruppo e nascondere gli altri in tutti gli stati?
+   La sciarpa resta sempre. Se non si può, dillo subito con l'alternativa: un file per accessorio pesa circa 0,3 MB.
+2. **Mascherina di Carnevale**, alzata sulla fronte: occhi, ciglia ed espressioni restano liberi, anche quando dorme. Deve leggersi come una maschera anche a grandezza di Home.
+3. **Cappuccio di lana dell'anno della Capra**: orecchie e cornine **arricciate all'indietro** (dritte sembrano da diavoletto). Viso, ciglia e sciarpa liberi. Vale per capra e per pecora.
+4. **Che cosa scende**, al posto dei fiocchi e con la stessa calma: **stelle filanti** poche, lunghe, arricciate (mai pezzetti: i coriandoli sono il premio dell'obiettivo); **cuori** piccoli.
+   Due o tre forme a testa, nelle tre luci, stesso contorno di Slo.
+
+**Consegna di A:** un video di 8-10 secondi per ognuna delle tre feste, 60 fps, sulla Home di oggi con testi e capsule, più un fermo di sera e uno di notte. Guardali prima tu ingranditi: accessorio che si stacca dalla
+testa, giunte, contorni di spessore diverso, tetti innevati che stonano con le stelle filanti. William ha già bocciato un cappellino appoggiato a caso (18/11, «ha messo un cavolo di cappellino») e Slo a pezzi: l'accessorio
+deve sembrare indossato, e muoversi con la testa.
+
+## Secondo pezzo (B), dopo il mio sì
+File definitivi: i due `.riv`, le immagini ferme di Slo che l'app mostra prima dell'animazione (`Shared/Mondo/slo/`, **solo** le pose che usa l'app, non i widget) coi due accessori nelle tre luci, le forme che scendono, una
+pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 1,5 MB in tutto.
+
+## Limiti
+- **Widget, icona, paesaggio, immagini dello store: non si toccano.**
+- Spesa zero. Canva solo dentro la quota che c'è: se risponde che è finita, fermati lì e disegna a mano. Rive solo in locale: niente login, `push`, `--publish`, `--rev`, `rive update`.
+- Nessuna lanterna, nessun drago, nessun simbolo religioso, nessuna scritta.
+- File pesanti in `/Volumes/SSD/Temp/NEAT/t077/`. Nessuna unione, nessuna build. A fine turno niente resta acceso.
+
+## Esito

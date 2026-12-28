@@ -29,6 +29,10 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-087 Febbraio 2027, la 2.2: Carnevale, anno della Capra, San Valentino (28/12/2026, Marketing e Director, con la delega di D-086).** Idea di Marketing, discussa in un giro: `docs/stagioni/proposte/2026-12-28.md` e `DIARIO.md`.
+  Tutti vedono tutte e tre le feste: Carnevale il 4 e dal 7 al 9, Capra il 5 e il 6, cuori il 14; in cinese la Capra dura dal 5 al 13, in coreano dal 5 al 9. Un meccanismo solo: qualcosa addosso a Slo (mascherina sulla fronte,
+  cappuccio di lana con le cornine), qualcosa che scende (stelle filanti, cuori), una frase al giorno. Niente coriandoli, che sono il premio dell'obiettivo. **Aggiunte del Director:** i widget restano com'è oggi (venti immagini
+  per ogni accessorio); in TestFlight una riga «Prova le feste», perché a gennaio William le veda senza spostare la data. TestFlight ed email entro il 9 gennaio; suo sì entro il 25; invio ad Apple entro il 28. → T-077, T-078, T-079
 - **D-086 Le stagioni le decidono gli agenti (28/12/2026, William).** «creare un altro agente sotto di te che a intervalli regolari si accende, diciamo ogni settimana, guarda quali sono gli eventi
   futuri a livello mondiale e ti propone una serie di cose […] la chiave è vedere in che modo un'intelligenza artificiale può gestirsi un'attività simil imprenditoriale in maniera autonoma […] decidete
   cosa celebrare, come celebrarlo, fate le schermate di mock-up e poi mi mandate un'email per il mio ok». Alla domanda se attivare l'agente del lunedì, con email solo al suo indirizzo e build TestFlight

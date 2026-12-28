@@ -10,6 +10,9 @@ tranne il Director, build solo da `main`. «Chat di coordinamento» in `RILASCIO
 Dal 28/12/2026 c'è anche **Marketing** (D-086): si sveglia ogni lunedì, propone al Director che cosa celebrare, scrive solo in
 `docs/stagioni/`. Regole, limiti e sì già dati da William: `docs/stagioni/REGOLE.md`.
 
+**Nessuna richiesta di permesso a William (28/12/2026, D-092).** Ogni iPhone simulato nuovo collegato al pannello del simulatore gli fa comparire una domanda e ferma tutto. Si usano solo i dispositivi già approvati nella propria
+chat (QA: `QA80-ProMax` e `QA80-SE`, mai cancellati né ricreati). Se un passo farebbe comparire una richiesta non si fa: avanti col resto, «non provato» nel rapporto, e lo si dice al Director.
+
 ## Disco (18/11/2026, William) — vale per tutti
 Si lavora **solo sull'SSD esterno** (`/Volumes/SSD`, sempre collegato), mai sul disco interno. Mappa e regole in
 `/Volumes/SSD/LEGGIMI.md`: progetti e worktree in `/Volumes/SSD/Developer`, build Xcode in `/Volumes/SSD/DerivedData`

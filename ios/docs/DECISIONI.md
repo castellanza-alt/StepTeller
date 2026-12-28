@@ -29,6 +29,10 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-092 Nessuno si ferma a chiedere un permesso a William (28/12/2026, William).** «QA continua a bloccarsi e chiedermi autorizzazioni […] NON DEVE FARLO. non lo faceva in passato peraltro.» Causa: l'app chiede un permesso per
+  ogni **nuovo** iPhone simulato; fino a novembre il QA usava sempre lo stesso, dal 23/12 ne creava uno per collaudo. Regole: (1) il QA tocca lo schermo solo su **QA80-ProMax** e **QA80-SE**, già approvati, che non si cancellano, non si ricreano e
+  non si rinominano; per ripartire puliti si disinstalla l'app. (2) Nessuno collega al pannello del simulatore un dispositivo che non è già approvato nella sua chat. (3) Se un passo farebbe comparire una richiesta, non si fa: si va avanti col resto,
+  si scrive «non provato» e lo si dice al Director. (4) Dispositivi nuovi (nuovo iOS, nuovo modello): li chiede il Director, tutti insieme e una volta sola. Nessuno preme «Consenti» al posto di William e nessuno aggira un rifiuto.
 - **D-091 Il widget resta sempre uguale, le stagioni si fanno solo nell'app (28/12/2026, William).** «concordo con tenere il widget sempre uguale e lavorare solo sulla app». Nessuna festa e
   nessuna stagione tocca i widget. Oggi nel widget Slo ha la sciarpa di Natale: quando in primavera la toglie nell'app (2.3, 20 marzo) la si toglie anche lì, una volta sola, e da allora il
   widget non cambia più. **Confermato da William il 28/12:** «no, togli pure dal widget e poi il widget non cambierà piu».

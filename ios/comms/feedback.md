@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **28/12/2026**, sciarpa nel widget e piano della 2.2: «no, togli pure dal widget e poi il widget non cambierà piu. Per il resto fate voi e procedete» → D-091 confermata, si procede; l'invio ad Apple e l'unione in `main` aspettano il suo sì sul prodotto finito
 - **28/12/2026**, widget e stagioni: «concordo con tenere il widget sempre uguale e lavorare solo sulla app» → D-091
 - **28/12/2026**, tetto di 5 MB per le immagini delle feste: «Perchè abbiamo un limite di 5 MB? non vedo problemi se cresce.» → D-090, tolto
 - **28/12/2026**, piano di febbraio (tre feste in dieci giorni): «Non so se vale la pena cambiare design ogni pochi giorni. Secondo me almeno 15 gg dovrebbe durare..» → D-088, piano da rifare

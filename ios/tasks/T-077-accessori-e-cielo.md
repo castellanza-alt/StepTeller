@@ -1,4 +1,4 @@
-# T-077 · Febbraio: mascherina, cappuccio, stelle filanti, cuori
+# T-077 · Febbraio: mascherina, cappuccio, stelle filanti, cuori e tre sfondi
 
 Director, 28/12/2026. **Designer.** Ramo `design/T-077-febbraio`, da `main`. Decisione D-087; idea di Marketing, `docs/stagioni/proposte/2026-12-28.md`. William vede solo il prodotto finito: su questi disegni decide il Director.
 
@@ -14,12 +14,25 @@ Director, 28/12/2026. **Designer.** Ramo `design/T-077-febbraio`, da `main`. Dec
 testa, giunte, contorni di spessore diverso, tetti innevati che stonano con le stelle filanti. William ha già bocciato un cappellino appoggiato a caso (18/11, «ha messo un cavolo di cappellino») e Slo a pezzi: l'accessorio
 deve sembrare indossato, e muoversi con la testa.
 
+## Aggiunta di William, 28/12: gli sfondi (vale più del resto di questo foglio)
+«Condivido il non creare altri personaggi ma semplicemente decorare SLO. però per me ok a cambiare gli sfondi (ad esempio carnevale: Venezia?). San Valentino: Parigi? Capodanno cinese; grande muraglia?).»
+
+**Che cosa cambia:** nei giorni di festa i due piani lontani della strada, `monte` e `citta` (circa 0,9 MB a festa nelle tre luci). Cielo, case in primo piano, acqua, treno e strada restano quelli di oggi con la neve. Se in una
+festa il treno o l'acqua stonano, dimmelo: si possono spegnere. Slo cammina sempre verso destra, in piano.
+- **Carnevale, Venezia:** palazzi sull'acqua con le finestre ad arco, un ponticello, una gondola ferma, campanili **inventati**. Niente San Marco né Rialto copiati: l'uso commerciale dei monumenti italiani può volere un permesso.
+- **San Valentino, Parigi:** tetti grigi con gli abbaini e la torre Eiffel lontana. **Di notte la torre è una sagoma scura, senza la sua illuminazione:** le luci sono protette da diritto d'autore, la torre no.
+- **Anno della Capra, Grande Muraglia:** la muraglia che sale e scende sulle colline innevate, con due o tre torri. Al posto della città, pini e colline. In **coreano e cinese tradizionale non si usa** (resta il paesaggio di oggi):
+  per loro sarebbe il monumento di un altro Paese nel giorno della loro festa.
+
+**Ordine:** nel pezzo A fai **per prima Venezia**, per intero, e dimmi quante immagini di Canva e quanto lavoro è costata: su quel numero decido se le altre due si fanno uguali o più semplici. Le regole di sempre: stesso tratto e stessi
+colori della città di oggi, nessuna scritta, nessuna persona, nessun simbolo religioso (niente croci sui campanili), numeri e fumetto leggibili nelle tre luci.
+
 ## Secondo pezzo (B), dopo il mio sì
 File definitivi: i due `.riv`, le immagini ferme di Slo che l'app mostra prima dell'animazione (`Shared/Mondo/slo/`, **solo** le pose che usa l'app, non i widget) coi due accessori nelle tre luci, le forme che scendono, una
-pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 1,5 MB in tutto.
+pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 5 MB in tutto, sfondi compresi.
 
 ## Limiti
-- **Widget, icona, paesaggio, immagini dello store: non si toccano.**
+- **Widget, icona, immagini dello store: non si toccano.** Del paesaggio solo i due piani lontani, e solo nei giorni di festa.
 - Spesa zero. Canva solo dentro la quota che c'è: se risponde che è finita, fermati lì e disegna a mano. Rive solo in locale: niente login, `push`, `--publish`, `--rev`, `rive update`.
 - Nessuna lanterna, nessun drago, nessun simbolo religioso, nessuna scritta.
 - File pesanti in `/Volumes/SSD/Temp/NEAT/t077/`. Nessuna unione, nessuna build. A fine turno niente resta acceso.

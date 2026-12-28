@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **28/12/2026**, prima proposta di Marketing per febbraio, letta nel riassunto del Director: «Condivido il non creare altri personaggi ma semplicemente decorare SLO. però per me ok a cambiare gli sfondi (ad esempio carnevale: Venezia?). San Valentino: Parigi? Capodanno
+  cinese; grande muraglia?).» → D-087, T-077
 - **28/12/2026**, dopo l'uscita della 2.1, gusti per le stagioni: «Come abbiamo fatto per il Natale, in cui abbiamo messo la neve, mi piacerebbe che poi ci fossero altri pretesti per mettere qualcosa di grafico […] Nulla di che, ma magari qualcosa che la rende sempre un
   po' interessante e fresca. Ad esempio, credo che a breve ci sia il Capodanno cinese, potremmo vedere quale animale è l'animale dell'anno e in qualche modo inserirlo dentro, magari con qualche decorazione in stile cinese, piuttosto che successivamente ci sarà San
   Valentino, eccetera.» E sul nome dell'agente: «non chiamiamolo Stagioni che fa schifo, chiamiamolo Marketing.» → D-086, D-087

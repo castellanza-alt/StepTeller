@@ -40,6 +40,10 @@ colori della città di oggi, nessuna scritta, nessuna persona, nessun simbolo re
 1. **Carnevale definitivo** con Venezia (dal 23 gennaio). 2. **Parigi** e cuori definitivi (dal 10 febbraio). 3. **Grande Muraglia** e immagini ferme col cappuccio (dal 5 febbraio, cinese; in italiano solo in TestFlight).
 Tutto entro sabato 2 gennaio. Se il tempo non basta salta la Muraglia. Ogni sfondo resta acceso almeno due settimane: deve reggere un'occhiata al giorno, non solo la prima. Il tetto di 5 MB resta.
 
+**Visto dal Director il 28/12 (d5824b9):** Venezia accettata. Due correzioni:
+- **Parigi:** il mulino con la torre rossa richiama il Moulin Rouge, che è un marchio. Torre in legno chiaro o pietra, tetto grigio.
+- **Grande Muraglia:** nel piano `citta` niente case coi tetti curvi, padiglione, alberi rosa, pini a strati e gru. Al loro posto colline innevate, pini a punta come quelli di `monte`, rocce, un ponte di pietra semplice. Restano le capre, l'aquilone e l'acqua.
+
 ## Secondo pezzo (B), dopo il mio sì
 File definitivi: i due `.riv`, le immagini ferme di Slo che l'app mostra prima dell'animazione (`Shared/Mondo/slo/`, **solo** le pose che usa l'app, non i widget) coi due accessori nelle tre luci, le forme che scendono, una
 pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 5 MB in tutto, sfondi compresi.

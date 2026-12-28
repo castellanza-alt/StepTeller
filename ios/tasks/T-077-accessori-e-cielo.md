@@ -21,8 +21,9 @@ deve sembrare indossato, e muoversi con la testa.
 **Che cosa cambia:** nei giorni di festa i due piani lontani della strada, `monte` e `citta` (circa 0,9 MB a festa nelle tre luci). Cielo, case in primo piano, acqua, treno e strada restano quelli di oggi con la neve. Se in una
 festa il treno o l'acqua stonano, dimmelo: si possono spegnere. Slo cammina sempre verso destra, in piano.
 - **Carnevale, Venezia:** palazzi sull'acqua con le finestre ad arco, un ponticello, una gondola ferma, campanili **inventati**. Niente San Marco né Rialto copiati: l'uso commerciale dei monumenti italiani può volere un permesso.
-- **San Valentino, Parigi:** tetti grigi con gli abbaini e la torre Eiffel lontana. **Di notte la torre è una sagoma scura, senza la sua illuminazione:** le luci sono protette da diritto d'autore, la torre no.
-- **Anno della Capra, Grande Muraglia:** la muraglia che sale e scende sulle colline innevate, con due o tre torri. Al posto della città, pini e colline. In **coreano e cinese tradizionale non si usa** (resta il paesaggio di oggi):
+- **San Valentino, Parigi:** tetti grigi con gli abbaini e la torre Eiffel lontana. **Di sera e di notte la torre è una sagoma scura, spenta:** niente luce dorata, scintillio né faro. Le luci
+  sono protette da diritto d'autore, la torre di giorno no (verificato da Marketing il 28/12).
+- **Anno della Capra, Grande Muraglia:** la muraglia che sale e scende sulle colline innevate, con due o tre torri. Al posto della città, pini e colline. Torri **quadrate coi merli**: niente tetti curvi, pagode o ciliegi, che sembrerebbero giapponesi. In **coreano e cinese tradizionale non si usa** (resta il paesaggio di oggi):
   per loro sarebbe il monumento di un altro Paese nel giorno della loro festa.
 
 **Ordine:** nel pezzo A fai **per prima Venezia**, per intero, e dimmi quante immagini di Canva e quanto lavoro è costata: su quel numero decido se le altre due si fanno uguali o più semplici. Le regole di sempre: stesso tratto e stessi

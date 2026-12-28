@@ -28,6 +28,19 @@ Director, 28/12/2026. **Developer.** Ramo `task/T-078-feste`, da `main`. Decisio
 
 8. **Gli sfondi:** in ogni festa cambiano `monte` e `citta`. Le larghezze sono quelle di oggi, **le quote dei pezzi (`y`, `h`) no**: ogni sfondo porta le sue, in un `piani.json` come quello di Venezia. Se manca un'immagine si vede il paesaggio di oggi.
 
+## Le date nuove (28/12/2026, D-089): valgono al posto di quelle di sopra
+| Festa | Lingue | Accesa | Sfondo | Slo parla da sola |
+|---|---|---|---|---|
+| Carnevale | tutte tranne cinese e coreano | 23 gennaio - 9 febbraio | Venezia | alla prima apertura con questo design: `season.carnival.touch`, oppure `season.carnival.day` se è già il 4 febbraio o dopo; poi `season.carnival.day` il 4 e il 9 |
+| Capra | zh-Hans, zh-Hant, ko | 5 - 20 febbraio | Muraglia solo in zh-Hans | `season.goat.day` alla prima apertura, poi il 6 in cinese e il 7 in coreano |
+| San Valentino | tutte tranne cinese e coreano | 10 - 24 febbraio | Parigi | `season.hearts.day` alla prima apertura e il 14 |
+
+- Il **6 febbraio**, nelle lingue del Carnevale, Slo dice `season.goat.day` senza cambiare né vestito né sfondo.
+- Una frase al giorno al massimo. Negli altri giorni le frasi di sempre. Al tocco resta la regola di sopra.
+- Da Venezia a Parigi si passa direttamente, a mezzanotte del 10. Prima, dopo e in mezzo: inverno di oggi.
+- «Prova le feste» mostra in italiano anche Capra e Muraglia: è l'unico posto in cui William le vede.
+- Test su ogni confine nelle tre colonne (lingue del Carnevale, cinese, coreano), e su chi apre l'app per la prima volta a festa già iniziata.
+
 ## Testi (italiano deciso, traduzioni in T-079)
 | Chiave | Testo |
 |---|---|

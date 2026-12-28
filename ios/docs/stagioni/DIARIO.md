@@ -2,6 +2,22 @@
 
 La voce più recente in alto. Ogni voce: data, che cosa ha proposto Marketing, che cosa ha contestato il Director, com'è finita e chi ha cambiato idea.
 
+## 28/12/2026 · seconda correzione di William: almeno 15 giorni
+- **William:** «Non so se vale la pena cambiare design ogni pochi giorni. Secondo me almeno 15 gg dovrebbe durare..» Cade il piano di D-087, tre feste in dieci giorni (D-088). **Seconda decisione cambiata da lui: si conta nel bilancio di aprile.**
+- **Dove abbiamo sbagliato tutti e due:** Marketing e Director hanno discusso a lungo quali giorni dare a ogni festa, e nessuno ha chiesto se cambiare così spesso avesse senso. È il punto cieco comune. Chi disegna un calendario pensa alle feste; chi usa l'app vede solo che cambia di continuo.
+- **Proposto:** `proposte/2026-12-28-b.md`. Venezia 23/1 - 9/2, Parigi 10 - 24/2; in cinese e coreano la Capra 5 - 20/2; poi inverno fino al 19 marzo.
+- **Scoperto verificando le date:** il Carnevale di Venezia dura davvero 18 giorni e il Capodanno lunare 15. Il primo piano prendeva solo i giorni di punta: la regola di William porta più vicino alle feste vere.
+- **Marketing ha cambiato idea su:** «tutti vedono tutto». Con 15 giorni a design non ci sta, e in italiano la Capra resta una frase più l'anteprima in TestFlight.
+- **Trovato rileggendo le frasi:** «È Carnevale: oggi si cammina in maschera» il 23 gennaio suonerebbe falsa in molti Paesi. Si dice il 4 e il 9 febbraio; prima si usa quella della maschera. Nessuna frase nuova.
+- **Costo della scelta:** TestFlight ed email il 5 gennaio invece del 9, sì di William entro il 13 invece del 25.
+- **Com'è finita: accettata al primo giro, senza modifiche (D-089).** Il Director ha risposto ai tre dubbi di Marketing:
+  - *Capra fuori dall'italiano:* sì, e nell'email a William lo si dice apertamente.
+  - *Cuori fino al 24:* restano. Spegnerli prima sarebbe proprio il cambio che William non vuole.
+  - *Poco tempo per il sì:* secondo avviso lunedì 11 gennaio. Il Director ha chiesto a William se dopo 7 giorni il silenzio può valere come sì; finché non risponde, serve il sì.
+- **Da ricordare per aprile:** stavolta nessuna obiezione. Può voler dire che la proposta era buona, oppure che i due hanno gli stessi punti ciechi: lo dirà William.
+- **Scritte le «Novità» della 2.2,** in fondo alla proposta: due testi, perché cinese e coreano vedono un'altra festa. Portano le date con l'anno, così a marzo sono ancora vere.
+- **Sveglia di prova, stesso giorno alle 12:07:** giro già fatto, controllate solo le scadenze. Nessuna data a rischio oggi. Trovato un buco: il 13 gennaio, giorno del secondo avviso a William, è un mercoledì e la sveglia suona solo lunedì e giovedì. Avviso spostato a lunedì 11.
+
 ## 28/12/2026 · prima correzione di William: gli sfondi
 - **William:** sì a decorare Slo senza altri personaggi, e in più sfondi diversi per ogni festa: Venezia, Parigi, Grande Muraglia. Marketing e Director avevano deciso di non toccare il paesaggio: **troppa prudenza di tutti e due.** Conta come una decisione cambiata.
 - **Verificati i tre paletti del Director:**
@@ -26,4 +42,4 @@ La voce più recente in alto. Ogni voce: data, che cosa ha proposto Marketing, c
 - **Che cosa si impara:** Marketing ha scartato San Valentino senza sapere che l'aveva nominato William: le sue parole erano solo nella chat del Director. Ora sono in `comms/feedback.md`.
 - **Idea per la «decorazione in stile cinese» di William, senza lanterne né draghi:** i riccioli di lana del cappuccio disegnati come le nuvolette a spirale dei decori cinesi, col bordo rosso e un filo d'oro. Per chi non le conosce restano lana.
   Non verificata con chi festeggia; non riapre la proposta.
-- **Prossimo giro, 4 gennaio:** controllare se siamo nei tempi (TestFlight ed email entro il 9) e guardare marzo: la primavera toglie la neve.
+- **Prossimo giro, 4 gennaio:** controllare se siamo nei tempi (TestFlight ed email entro il 9; con la seconda proposta, entro il 5) e guardare marzo: la primavera toglie la neve.

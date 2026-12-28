@@ -36,6 +36,10 @@ colori della città di oggi, nessuna scritta, nessuna persona, nessun simbolo re
   in più nello stesso punto di `monte`.
 - **Riuscita:** scatti al 5, 25, 40, 60 e 95% per ogni festa. Al 25, 40 e 60% la città si riconosce senza leggere la frase. Su iPhone SE la cima non finisce sotto i pulsanti in alto.
 
+## Il piano nuovo (28/12/2026, D-089): che cosa serve, in ordine
+1. **Carnevale definitivo** con Venezia (dal 23 gennaio). 2. **Parigi** e cuori definitivi (dal 10 febbraio). 3. **Grande Muraglia** e immagini ferme col cappuccio (dal 5 febbraio, cinese; in italiano solo in TestFlight).
+Tutto entro sabato 2 gennaio. Se il tempo non basta salta la Muraglia. Ogni sfondo resta acceso almeno due settimane: deve reggere un'occhiata al giorno, non solo la prima. Il tetto di 5 MB resta.
+
 ## Secondo pezzo (B), dopo il mio sì
 File definitivi: i due `.riv`, le immagini ferme di Slo che l'app mostra prima dell'animazione (`Shared/Mondo/slo/`, **solo** le pose che usa l'app, non i widget) coi due accessori nelle tre luci, le forme che scendono, una
 pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 5 MB in tutto, sfondi compresi.

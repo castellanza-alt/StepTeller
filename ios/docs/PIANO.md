@@ -155,9 +155,9 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-075 Collaudo finale della 2.1 | QA | `qa/T-075` | **fatto il 27/12, PR #100 in bozza: «si può mandare» (7e5b154)**, solo Simulatore. Ore tagliate ai bordi con l'orologio a 12 ore → T-076; minori per dopo nell'Esito |
 | T-076 Ore intere ai bordi dello schermo | Developer | `task/T-070-serie-jolly` | **fatto il 27/12 (7e5b154)**, riprovato dal QA in 100 scatti; uscita con la 2.1 |
 | T-077 Mascherina, cappuccio, stelle filanti, cuori, sfondi (D-089) | Designer | `design/T-077-febbraio` | **accettato** il 28/12 (3eab36a): tre città, 4,43 MB, zero spese; lo integra il Developer |
-| T-078 Le feste si accendono e si spengono da sole; apre la 2.2 (D-089) | Developer | `task/T-078-feste` | PR 102 in bozza (9a22558): date nuove dentro, 245 test; da mettere i disegni definitivi |
+| T-078 Le feste si accendono e si spengono da sole; apre la 2.2 (D-089) | Developer | `task/T-078-feste` | consegnato il 28/12, PR 102 in bozza (ee226cf): disegni e Novità dentro, 246 test, app +4,6 MB; al collaudo |
 | T-079 Cinque frasi di febbraio in nove lingue | Traduttore | `lang/T-079-feste` | nove lingue consegnate il 28/12; cambiate due frasi italiane, foglio da riallineare |
-| T-080 Collaudo della 2.2 (D-089) | QA | `qa/T-080` | scritto; parte coi disegni definitivi. TestFlight ed email appena è verde, al più tardi il 5 gennaio; invio ad Apple entro il 15 |
+| T-080 Collaudo della 2.2 (D-089) | QA | `qa/T-080` | in corso dal 28/12 su ee226cf. TestFlight ed email appena è verde, al più tardi il 5 gennaio; invio ad Apple entro il 15 |
 | T-081 «Novità» della 2.2 in dieci lingue (D-089) | Traduttore | `lang/T-081-novita-2.2` | **accettato** il 28/12 (e98a9c4); lo integra il Developer |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 

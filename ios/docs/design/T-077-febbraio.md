@@ -24,6 +24,7 @@ Il foglio chiede la cima a 165-180 e, su iPhone SE, nessuna cima sotto i pulsant
 - **Fatto così:** cima a 222, loggia larga e di mattone rosa che comincia a 266, cupoletta con la neve, palla d'oro. Nello stesso gruppo una cupola bassa e una torre sottile, aggiunte da me: al 40%, dove dei palazzi non si vede niente,
   è il profilo di torri e cupola a dire Venezia, non un campanile solo. Le torri di `citta` sono scese di 10-19 punti per la stessa ragione, tranne una.
 - **Vale anche per le altre città:** quello che deve farsi riconoscere sta fra quota 222 e 266, centro intorno a 430. Per la torre Eiffel vuol dire vederne solo la punta al 40%.
+- **Da scoprire lungo la strada (D-089):** bandierine di carta tese fra le case all'inizio (intorno al 12%), drappi rossi e viola sui balconi e un gabbiano sul ponte a metà (60%), un gatto nero su una terrazza verso la fine (95%). Di notte restano, più spenti.
 - La versione alta è in `/Volumes/SSD/Temp/NEAT/t077/venezia-2-pezzi/`: sui telefoni grandi è più bella, sul SE no.
 
 ## La domanda tecnica

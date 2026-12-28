@@ -181,6 +181,29 @@ def acqua(f, x0, x1, y1, tinte=("#3fb0c4", "#1f86a6", "#15607f"), riflessi=()):
     f.p("M%.1f %.1fH%.1f" % (x0, ACQUA_Y + .3, x1), w=1.1, col="#0f5674", opacity=.8)
 
 
+def bandierine(f, x0, y0, x1, y1, giu, colori=("#e23b3b", "#ffc62b", "#8a4fe0", "#19b3a5")):
+    """Un filo di triangoli di carta fra due case."""
+    P = lambda u: ((1 - u) ** 2 * x0 + 2 * u * (1 - u) * (x0 + x1) / 2 + u * u * x1, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * ((y0 + y1) / 2 + giu * 2) + u * u * y1); n = max(4, int(abs(x1 - x0) / 5.4))
+    f.p("M%.2f %.2fQ%.2f %.2f %.2f %.2f" % (x0, y0, (x0 + x1) / 2, (y0 + y1) / 2 + giu * 2, x1, y1), w=.7)
+    for i in range(n):
+        (a, b), (c, d) = P((i + .12) / n), P((i + .88) / n); f.p("M%.2f %.2fL%.2f %.2fL%.2f %.2fZ" % (a, b, c, d, (a + c) / 2, (b + d) / 2 + 5.4), colori[i % len(colori)], .42)
+
+
+def drappo(f, x, y, w, h, col="#c8262f", oro="#ffc62b"):
+    """Il drappo della festa steso sul balcone: bordo d'oro, punta in basso, una losanga."""
+    s = "M%.2f %.2fh%.2fv%.2fl%.2f 3.6l%.2f -3.6Z" % (x - w / 2, y, w, h, -w / 2, -w / 2); f.p(s, col, SOTTILE); f.p("M%.2f %.2fv%.2fl%.2f 2.7l%.2f -2.7v%.2f" % (x - w / 2 + 1.1, y + .3, h - 1.0, w / 2 - 1.1, w / 2 - 1.1, -h + 1.0), w=.7, col=oro); f.p("M%.2f %.2fl1.7 2.3l-1.7 2.3l-1.7 -2.3Z" % (x, y + h * .30), oro, .3)
+
+
+def gatto(f, x, y, k=1.0, col="#23262f"):
+    """Un gatto seduto di profilo, la coda che scende."""
+    f.g.append('<g transform="translate(%.2f %.2f) scale(%.2f %.2f)">' % (x, y, k, abs(k))); f.p("M3.6 -.6C6.4 .2 6.6 3.4 4.6 5.4", w=1.7, col=col); f.p("M-3.2 0C-3.6 -4.2 -2.4 -6.4 -2.0 -7.4L-3.4 -9.0L-3.5 -11.9L-1.8 -10.8L-.1 -10.9L1.5 -12.0L1.6 -9.0C1.5 -7.9 1.0 -7.4 .6 -7.0C3.4 -5.6 4.4 -2.6 4.0 0Z", col, .5, col="#0f1220")
+    f.g.append('<circle cx="-2.2" cy="-9.2" r=".55" fill="#ffd84d"/><circle cx="-.1" cy="-9.2" r=".55" fill="#ffd84d"/>'); f.p("M-3.0 -7.3L.9 -7.1", w=.9, col="#e23b3b"); f.g.append("</g>")
+
+
+def gabbiano(f, x, y, k=1.0):
+    f.g.append('<g transform="translate(%.2f %.2f) scale(%.2f %.2f)">' % (x, y, k, abs(k))); f.p("M-.6 0v-2.4M1 0v-2.4", w=.7, col="#e8962e"); f.p("M5.6 -3.4L1.8 -2.0C-1.6 -1.6 -3.4 -3.2 -3.2 -5.6C-3.1 -7.4 -4.6 -7.2 -4.5 -8.8C-4.4 -10.6 -1.6 -10.8 -1.2 -8.6C-.9 -6.8 1.4 -6.6 5.6 -3.4Z", "#ffffff", .5); f.p("M5.8 -3.6C3.2 -3.0 .8 -3.4 -.4 -5.8C1.6 -6.6 3.6 -5.4 5.8 -3.6Z", "#9fb1c6", .4); f.p("M-4.4 -8.9L-6.3 -8.2L-4.3 -7.9Z", "#ffb52e", .3); f.g.append('<circle cx="-3.2" cy="-9.0" r=".42" fill="%s"/></g>' % INK)
+
+
 FILA = [("p", 60, dict(piani=3, muro="mattone", scuri="#4f8d6a", camini=(.24,))), ("p", 72, dict(piani=4, muro="ocra", hp=23, camini=(.2, .8))), ("p", 47, dict(piani=3, muro="rosa", camini=(.7,), scuri="#5f7f9c")), ("ponte", 50, {}),
         ("p", 82, dict(piani=4, muro="vinaccia", fronte="loggia", hp=25, camini=(.16, .86))), ("p", 50, dict(piani=2, muro="crema", altana=True, camini=(.2,))), ("p", 64, dict(piani=3, muro="cotto", camini=(.75,), scuri="#4f8d6a")), ("canale", 34, {}),
         ("p", 58, dict(piani=4, muro="salmone", hp=22, camini=(.3,))), ("p", 92, dict(piani=3, muro="crema", fronte="portico", hp=25, camini=(.12, .88))), ("p", 52, dict(piani=3, muro="mattone", altana=True, mattoni=True, camini=(.2,))), ("canale", 74, {}),
@@ -215,6 +238,11 @@ def citta(larga=1413, basso=603, seme=7):
             palo(f, x + q, ACQUA_Y + 9, 27, c)
         if tipo == "canale" and w > 60:                    # un pontile basso con una barca coperta
             palo(f, x + w * .36, ACQUA_Y + 6, 19, c); palo(f, x + w * .66, ACQUA_Y + 6, 19, c)
+    # da scoprire: bandierine all'inizio, drappi e un gabbiano a meta', un gatto nero verso la fine
+    bandierine(f, 352, 336, 448, 344, 9); bandierine(f, 300, 352, 352, 336, 6, ("#ffc62b", "#19b3a5", "#e23b3b", "#8a4fe0"))
+    for x, y in ((801, 389.6), (831, 389.6), (1047, 389.6), (1081, 389.6)):
+        drappo(f, x, y, 8.6, 11)
+    drappo(f, 816, 365.8, 10, 12, "#6a37b8"); gabbiano(f, 899, ACQUA_Y - 18.6, -1); gatto(f, 1138, 335.4, -.95)
     for x, y, L, v in GONDOLE:                             # nei varchi delle case di davanti: accanto a casa, sul ponte, verso il parco
         gondola(f, x, y, L, v); palo(f, x + v * L * .36, y + 2, 25 + (y - ACQUA_Y) * .25, "#2a62c4"); palo(f, x - v * L * .62, y + 1, 23 + (y - ACQUA_Y) * .25, "#d8392c")
     return "".join(f.g), "".join(f.l)

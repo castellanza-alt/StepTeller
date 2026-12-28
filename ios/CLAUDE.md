@@ -7,7 +7,7 @@ prima: `docs/PIANO.md` (stato vero), `docs/DECISIONI.md` (D-001…), `comms/feed
 (un file per compito, con Esito), `comms/qa/` (collaudi), `docs/design/` (specifiche). Dove questa sezione e
 `docs/DECISIONI.md` (D-030…D-035) contrastano con il resto, valgono loro: rami `task/` `design/` `qa/`, nessuno unisce
 tranne il Director, build solo da `main`. «Chat di coordinamento» in `RILASCIO.md` = Director.
-Dal 28/12/2026 c'è anche **Stagioni** (D-086): si sveglia ogni lunedì, propone al Director che cosa celebrare, scrive solo in
+Dal 28/12/2026 c'è anche **Marketing** (D-086): si sveglia ogni lunedì, propone al Director che cosa celebrare, scrive solo in
 `docs/stagioni/`. Regole, limiti e sì già dati da William: `docs/stagioni/REGOLE.md`.
 
 ## Disco (18/11/2026, William) — vale per tutti

@@ -4,7 +4,7 @@ Aperto il 28/12/2026 da William (D-086). **Che cosa si prova:** in che misura du
 non lo scopo. William non sceglie che cosa si festeggia: vede il prodotto finito e dice sì o no.
 
 ## Chi fa che cosa
-- **Stagioni** (agente nuovo, Opus 5.6, ragionamento alto, ogni lunedì mattina): guarda il calendario del mondo, propone che cosa celebrare e come, difende la proposta, tiene calendario e diario.
+- **Marketing** (agente nuovo, Opus 5.6, ragionamento alto, ogni lunedì mattina): guarda il calendario del mondo, propone che cosa celebrare e come, difende la proposta, tiene calendario e diario.
   Non scrive codice, non disegna, non fa commit, non dà ordini alla squadra. Ogni giro parte senza ricordi: la sua memoria sono i file di questa cartella.
 - **Director**: contesta, decide, scrive i compiti in `tasks/`, controlla il risultato, manda l'email a William, fa i commit.
 - **Designer, Developer, Traduttore, QA**: come sempre, su compito del Director.
@@ -12,7 +12,7 @@ non lo scopo. William non sceglie che cosa si festeggia: vede il prodotto finito
 I due agenti hanno lo stesso modello, quindi gli stessi punti ciechi: per questo contano la lista di controllo qui sotto e i ruoli separati, non l'accordo.
 
 ## Il giro del lunedì
-1. Stagioni legge `CALENDARIO.md`, `DIARIO.md`, le ultime proposte, `docs/PIANO.md` (righe in alto) e `comms/feedback.md`.
+1. Marketing legge `CALENDARIO.md`, `DIARIO.md`, le ultime proposte, `docs/PIANO.md` (righe in alto) e `comms/feedback.md`.
 2. Verifica sul web le date delle prossime 16 settimane, con la fonte.
 3. Aggiorna `CALENDARIO.md`. Se c'è qualcosa da proporre scrive `proposte/AAAA-MM-GG.md`; se non c'è, lo dice in una riga di diario. **«Questa settimana niente» è una risposta giusta.**
 4. Manda la proposta al Director. Il Director risponde con obiezioni o un sì. **Due giri al massimo**, poi decide il Director e scrive il perché.
@@ -52,5 +52,5 @@ Una per uscita, quando il prodotto è finito e la build è su TestFlight: che co
 quando serve il sì. In più solo se qualcosa è fermo e può sbloccarlo soltanto William.
 
 ## Come si giudica (fine aprile 2027)
-Per ogni uscita, nel diario: decisioni prese senza William; quante ne ha cambiate o rifiutate; date rispettate; quante proposte di Stagioni il Director ha cambiato e quante volte Stagioni gli ha fatto
+Per ogni uscita, nel diario: decisioni prese senza William; quante ne ha cambiate o rifiutate; date rispettate; quante proposte di Marketing il Director ha cambiato e quante volte Marketing gli ha fatto
 cambiare idea; parte del limite settimanale consumata. Dopo aprile si propone a William un secondo tempo con un obiettivo di download, sempre a spesa zero.

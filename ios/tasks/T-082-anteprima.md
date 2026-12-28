@@ -37,3 +37,5 @@ Se non la vede: `AppTransaction.shared`, ambiente `.sandbox` e verificato, letto
 - PR in bozza verso `main`, senza unire. File pesanti in `/Volumes/SSD/Temp/NEAT/t082/`, cancellati a fine compito. Niente resta acceso.
 
 ## Esito
+**Director, 28/12/2026: accettata la parte A (027bc5b, PR 104).** L'Esito del Developer è sul suo ramo. **Sì a tutte e due le scelte:** finito il Carnevale, in italiano si passa a Parigi, perché è quello che l'app farà davvero; a festa vera
+cominciata Slo dice le frasi vere, altrimenti William proverebbe una cosa diversa dallo store. Scatti visti (Pro Max, SE, Home dopo il riavvio). La ricevuta vera di TestFlight è confermata dall'iPhone di William.

@@ -160,7 +160,8 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-079 Cinque frasi di febbraio in nove lingue | Traduttore | `lang/T-079-feste` | nove lingue consegnate il 28/12; cambiate due frasi italiane, foglio da riallineare |
 | T-080 Collaudo della 2.2 (D-089) | QA | `qa/T-080` | **fatto il 28/12: «si può mandare»**, niente da correggere, tre osservazioni; rapporto in `comms/qa/T-080.md`, PR 103 in bozza. Solo Simulatore. Invio ad Apple dopo il sì di William, da chiedere il 14 gennaio (D-093) |
 | T-081 «Novità» della 2.2 in dieci lingue (D-089) | Traduttore | `lang/T-081-novita-2.2` | **accettato** il 28/12 (e98a9c4); lo integra il Developer |
-| T-082 «Anteprima» in Impostazioni, solo in TestFlight (D-093) | Developer, poi QA | `task/T-082-anteprima` | aperto il 28/12; parte da `uscita/2.2`; poi collaudo e build TestFlight nuova |
+| T-082 «Anteprima» in Impostazioni, solo in TestFlight (D-093) | Developer | `task/T-082-anteprima` | **fatto** il 28/12, PR 104 in bozza (027bc5b), 256 test; confermate le sue due scelte. In collaudo in T-083 |
+| T-083 Collaudo di «Anteprima» e della 2.2 che la contiene | QA | `qa/T-083` | in corso dal 28/12; se passa, build TestFlight nuova da 027bc5b |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

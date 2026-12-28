@@ -1,6 +1,6 @@
 # T-077 · Accessori di Slo, cielo e sfondi delle feste di febbraio (2.2)
 
-Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **tutto consegnato il 28/12/2026**: Carnevale, Parigi, Grande Muraglia (pezzo A accettato dal Director lo stesso giorno). Ordine e date: D-089.
+Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **tutto consegnato il 28/12/2026**: Carnevale, Parigi, Grande Muraglia. Venezia accettata dal Director; Parigi e Muraglia corrette lo stesso giorno come chiesto (vedi Esito). Ordine e date: D-089.
 **Da fare prima di unire (Developer):** togliere le pose con l'accessorio dai widget, altrimenti si passa il tetto di 5 MB (vedi «Pesi»).
 
 ## Carnevale: file definitivi e dove stanno
@@ -37,21 +37,22 @@ Il foglio chiede la cima a 165-180 e, su iPhone SE, nessuna cima sotto i pulsant
   al pulsante dello Storico (25%) e sotto ai Jolly (60%) senza toccarli. A 444 si allineava col comignolo della casa di davanti e al 25% sembrava appoggiata lì.
 - È un poco più larga di quella vera: al 25 e al 40% se ne vedono solo gli ultimi 50-70 punti e deve bastare quel pezzo. **Di sera e di notte è spenta**, nessuna luce addosso.
 - Dietro i tetti non ci sono montagne: c'è il cielo, e la torre stacca meglio. `citta` è inventata: palazzi color crema coi tetti di zinco, balconi di ferro, botteghe con le tende a strisce (nessuna scritta), lungofiume, alberelli, chiatte.
-- **Da scoprire lungo la strada:** all'inizio il mulino rosso sulla collina (2-25%); a metà la mongolfiera col cuore, i due gatti sul tetto con le code a cuore e la chiatta dei fiori (40-75%); verso la fine il ponticello coi fiori, la bicicletta e le
+- **Da scoprire lungo la strada:** all'inizio il mulino di legno chiaro sulla collina (2-25%); a metà la mongolfiera col cuore, i due gatti sul tetto con le code a cuore e la chiatta dei fiori (40-75%); verso la fine il ponticello coi fiori, la bicicletta e le
   lampadine a cuore, accese la sera (82-97%).
-- Nessuna chiesa, nessun simbolo religioso, nessuna persona. Il mulino è inventato e non ha nome.
+- Nessuna chiesa, nessun simbolo religioso, nessuna persona. Il mulino è inventato: assi di legno chiaro, base di pietra, tetto grigio. **Mai rosso:** richiamerebbe il Moulin Rouge, che è un marchio.
 
 ## Grande Muraglia (5-20 febbraio, cinese semplificato): file, misure, scelte
 | Che cosa | Dove | MB in più |
 |---|---|---|
-| Muraglia: `monte`, `citta` e le loro quote | `App/Strada/muraglia/`, con `piani.json` | 0,80 |
+| Muraglia: `monte`, `citta` e le loro quote | `App/Strada/muraglia/`, con `piani.json` | 0,72 |
 | 18 pose ferme col cappuccio, 560 × 560 | `Shared/Mondo/slo/<posa>_<luce>_cappuccio.webp` | 0,56 |
 
 - **La Muraglia** (`monte`) corre su tutta la cresta, da un capo all'altro della strada: si riconosce in tutti e cinque i punti, anche al 40%. Torri quadrate coi merli, le più alte con la cima intorno a quota **222**; da due di loro un
-  ramo scende a serpentina verso il villaggio, con una torre più grande e più vicina.
-- `citta` è un villaggio inventato sul lago: case basse coi tetti ricurvi e la neve, susini in fiore, pini, un padiglione, ponticelli ad arco, barche vuote. **Nessuna lanterna, nessun drago, nessun tempio, nessuna scritta, nessuna persona.**
-- Scende la neve di oggi. La notte sono accese solo le finestre di torri e case.
-- **Da scoprire lungo la strada:** all'inizio una capra col capretto su un sasso (2-30%); a metà un aquilone sfuggito a qualcuno e due gru sulla riva (40-75%); verso la fine una capra che si affaccia fra i merli di una torre (60-97%).
+  ramo scende a serpentina verso il lago, con una torre più grande e più vicina.
+- `citta` è solo natura: due file di colline innevate, pini a punta come quelli di `monte`, rocce, il lago e un ponte di pietra ad arco basso. **Niente case, tetti curvi, padiglioni, alberi in fiore, pini a strati, gru, bambù o barche:** da lontano
+  sembrerebbero giapponesi. Nessuna lanterna, nessun drago, nessuna scritta, nessuna persona.
+- Scende la neve di oggi. La notte sono accese solo le finestre delle torri.
+- **Da scoprire lungo la strada:** all'inizio una capra col capretto su un sasso (2-30%); a metà un aquilone sfuggito a qualcuno e una capra che passa il ponte (40-75%); verso la fine una capra che si affaccia fra i merli di una torre (60-97%).
 - Su iPhone SE, al 60%, la capra della torre è mezza fuori dal bordo destro, sotto il pulsante delle Impostazioni: esce libera poco dopo e al 95% è in piena vista.
 
 ## La domanda tecnica
@@ -79,11 +80,11 @@ piccole. Niente persone, scritte, San Marco o Rialto. Treno, torrente, case e st
 |---|---|
 | `slo.riv` e `slo-entrata.riv` | 0,69 |
 | 36 pose ferme: mascherina 0,45, cappuccio 0,56 | 1,01 |
-| Venezia / Parigi / Muraglia | 0,98 / 0,98 / 0,80 |
+| Venezia / Parigi / Muraglia | 0,98 / 0,98 / 0,72 |
 | stelle filanti e cuori | 0,06 |
-| **Tutto** | **4,51, tetto 5** |
+| **Tutto** | **4,43, tetto 5** |
 
-**Attenzione:** è così solo se le pose con l'accessorio restano fuori dai widget. Oggi (`task/T-078-feste`, 9a22558) `project.yml` copia tutta la cartella `Shared/Mondo` anche lì: le stesse 36 immagini due volte, **5,5 MB**.
+**Attenzione:** è così solo se le pose con l'accessorio restano fuori dai widget. Oggi (`task/T-078-feste`, 9a22558) `project.yml` copia tutta la cartella `Shared/Mondo` anche lì: le stesse 36 immagini due volte, **5,4 MB**.
 Se toglierle dai widget è scomodo, l'alternativa è spostarle in una cartella che sta solo nell'app.
 
 ## Misure di quello che scende (punti di uno schermo da 393)
@@ -110,6 +111,12 @@ iPhone 17 Pro Max a 60 fps. All'arrivo di Slo, quando esce il fumetto, ci sono d
 I `strumenti/` puntano alla cartella di lavoro `/Volumes/SSD/Temp/NEAT/t077/`.
 
 ## Esito
+**Due correzioni chieste dal Director, 28/12/2026.** Stessi nomi dei file: si sostituiscono le cartelle `App/Strada/parigi/` e `App/Strada/muraglia/` intere. **Anche `muraglia/piani.json` è cambiato**, perché le colline hanno altezze diverse dalle case.
+- **Parigi:** mulino di legno chiaro su base di pietra, tetto grigio, pale come prima. Cambia solo `monte`.
+- **Muraglia:** `citta` rifatta con sole colline, pini a punta, rocce, lago e un ponte di pietra. `monte` è rimasto identico. Il foglio diceva già «niente tetti curvi, pagode o ciliegi»: errore mio nella prima consegna.
+- **Trovato e corretto da me:** a Parigi, di sera e di notte, alcune finestre accese galleggiavano sulla neve e sulle siepi (erano di case nascoste dalla collina). Venezia ricontrollata: non succede.
+- Rifatti gli scatti di tutte e due: tre luci, iPhone 17 Pro Max e iPhone SE.
+
 **Grande Muraglia e cappuccio, 28/12/2026.** Stessa prova, app in cinese semplificato, data finta 12 febbraio 2027: 20 scatti in `T-077-febbraio/scatti-muraglia.jpg` (iPhone 17 Pro Max nelle tre luci, ultima fila iPhone SE di giorno).
 - Cappuccio presente dalla prima immagine, corna libere dalla punta del fumetto, frasi cinesi leggibili nelle tre luci. Lo sfondo si accende da solo con lingua e data: nessuna modifica al codice.
 - Corretto durante la prova: l'aquilone sembrava una farfalla (ora è a rombo, con la coda), la capra sulla torre era troppo piccola, i costoni di neve tutti uguali.

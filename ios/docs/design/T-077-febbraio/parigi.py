@@ -255,41 +255,48 @@ def citta(larga=1413, basso=603, seme=21):
 
 def fondo(larga=846.333, basso=500, seme=9, riva=404.0):
     """Lontano: due file di tetti nella foschia, una collina col mulino, i prati sotto la torre e una mongolfiera."""
-    f = Foglio(seme); r = f.r; C = "#3c5a86"
+    f = Foglio(seme); r = f.r; C = "#3c5a86"; lumi = []
+    def lume(x, y, w, h, s, dy=0):                         # una finestra accesa: resta solo se niente la copre dopo
+        lumi.append((x, y + dy, w, h, '<g transform="translate(0 %d)"><path d="%s"/></g>' % (dy, s)))
+    def copre(x0, y0, x1, y1):
+        lumi[:] = [e for e in lumi if e[0] + e[2] < x0 or e[0] > x1 or e[1] + e[3] < y0 or e[1] > y1]
     def fila(y0, h0, h1, muri, tetti, passo, s):            # tetti di zinco e comignoli
         x = -8.0
         while x < larga + 8:
-            w, h = r.uniform(*passo), r.uniform(h0, h1); f.rett(x, y0 - h, w, h + 14, muri[int(r.integers(len(muri)))], s, col=C); f.p(trapezio(x - .3, x + w + .3, y0 - h, x + 1.6, x + w - 1.6, y0 - h - 5), tetti, s, col=C); f.p("M%.2f %.2fH%.2f" % (x + 1.8, y0 - h - 5, x + w - 1.8), w=1.5, col=NEVE); q = x + w * r.uniform(.2, .8); f.rett(q - 1.6, y0 - h - 8.4, 3.2, 3.6, "#e7cdb4", s, col=C)
+            w, h = r.uniform(*passo), r.uniform(h0, h1); copre(x - .3, y0 - h - 6, x + w + .3, y0 + 14); f.rett(x, y0 - h, w, h + 14, muri[int(r.integers(len(muri)))], s, col=C); f.p(trapezio(x - .3, x + w + .3, y0 - h, x + 1.6, x + w - 1.6, y0 - h - 5), tetti, s, col=C); f.p("M%.2f %.2fH%.2f" % (x + 1.8, y0 - h - 5, x + w - 1.8), w=1.5, col=NEVE); q = x + w * r.uniform(.2, .8); f.rett(q - 1.6, y0 - h - 8.4, 3.2, 3.6, "#e7cdb4", s, col=C)
             for k in range(int((w - 2) / 3.4)):
                 for j in range(int((h - 2) / 5.2)):
-                    g = "M%.1f %.1fh1.4v2.6h-1.4Z" % (x + 1.6 + k * 3.4, y0 - h + 2.0 + j * 5.2); f.p(g, "#5a7aa6"); f.luce(g) if r.random() < .28 else 0
+                    g = "M%.1f %.1fh1.4v2.6h-1.4Z" % (x + 1.6 + k * 3.4, y0 - h + 2.0 + j * 5.2); f.p(g, "#5a7aa6"); lume(x + 1.6 + k * 3.4, y0 - h + 2.0 + j * 5.2, 1.4, 2.6, g) if r.random() < .28 else 0
             x += w
     fila(386, 12, 34, ("#cfdcec", "#c4d4e8", "#d6dfeb"), "#a5bad6", (12, 24), .3)
-    # la collina: case a gradini e, in cima, il mulino rosso
-    a, b = len(f.g), len(f.l); k = "M176 404C214 392 236 352 276 334C300 324 346 322 366 332C404 350 420 392 462 404Z"; f.p(k, "#e8f1fa", .5, col=C); f.p("M206 398C232 386 250 356 282 340", w=2.4, col=NEVE_S)
+    # la collina: case a gradini e, in cima, il mulino di legno
+    a = len(f.g); z = [np.array(q, float) for q in (((176, 404), (214, 392), (236, 352), (276, 334)), ((276, 334), (300, 324), (346, 322), (366, 332)), ((366, 332), (404, 350), (420, 392), (462, 404)))]; t = np.linspace(0, 1, 30)[:, None]; z = np.concatenate([(1 - t) ** 3 * q[0] + 3 * t * (1 - t) ** 2 * q[1] + 3 * t * t * (1 - t) * q[2] + t ** 3 * q[3] for q in z]); lumi[:] = [e for e in lumi if e[1] + e[3] < np.interp(e[0], z[:, 0], z[:, 1] - 20, 999, 999)]; k = "M176 404C214 392 236 352 276 334C300 324 346 322 366 332C404 350 420 392 462 404Z"; f.p(k, "#e8f1fa", .5, col=C); f.p("M206 398C232 386 250 356 282 340", w=2.4, col=NEVE_S)
     for x, y, w, h in ((222, 392, 15, 17), (239, 380, 14, 17), (255, 367, 14, 18), (271, 354, 13, 17), (356, 356, 14, 18), (372, 368, 14, 17), (388, 382, 15, 18), (404, 394, 15, 16), (246, 398, 16, 20), (264, 388, 15, 21), (281, 376, 15, 22), (298, 366, 14, 22), (315, 364, 14, 21), (332, 368, 14, 21), (349, 378, 15, 21), (366, 390, 15, 21), (384, 400, 15, 18), (280, 402, 15, 20), (298, 394, 15, 22), (316, 392, 15, 22), (334, 396, 15, 22), (352, 404, 15, 20)):
-        f.rett(x, y - h, w, h, ("#f8ead2", "#f3d9bd", "#fbf2e2", "#efcfb8")[int(r.integers(4))], .42, col=C); f.p(trapezio(x - .8, x + w + .8, y - h, x + 2.2, x + w - 2.2, y - h - 5), "#8fa6c6", .42, col=C); f.p("M%.1f %.1fH%.1f" % (x + 2, y - h - 5, x + w - 2), w=1.8, col=NEVE)
+        copre(x - .8, y - h - 26, x + w + .8, y - 20); f.rett(x, y - h, w, h, ("#f8ead2", "#f3d9bd", "#fbf2e2", "#efcfb8")[int(r.integers(4))], .42, col=C); f.p(trapezio(x - .8, x + w + .8, y - h, x + 2.2, x + w - 2.2, y - h - 5), "#8fa6c6", .42, col=C); f.p("M%.1f %.1fH%.1f" % (x + 2, y - h - 5, x + w - 2), w=1.8, col=NEVE)
         for i in range(int((w - 2) / 4)):
             for j in range(2):
-                g = "M%.1f %.1fh1.8v3.2h-1.8Z" % (x + 2 + i * 4.2, y - h + 2.6 + j * 6.2); f.p(g, "#4f709c"); f.luce(g) if r.random() < .4 else 0
+                g = "M%.1f %.1fh1.8v3.2h-1.8Z" % (x + 2 + i * 4.2, y - h + 2.6 + j * 6.2); f.p(g, "#4f709c"); lume(x + 2 + i * 4.2, y - h + 2.6 + j * 6.2, 1.8, 3.2, g, -20) if r.random() < .4 else 0
     for x, y in ((300, 338), (346, 336), (354, 340), (290, 344)):
         f.g.append('<circle cx="%.1f" cy="%.1f" r="4.4" fill="#5f9a78" stroke="%s" stroke-width=".45"/>' % (x, y - 3, C)); neve(f, x - 3.8, x + 3.8, y - 5.2, 2.6, .3, 3)
-    x, y = 322.0, 336.0; f.p("M%.1f %.1fL%.1f %.1fH%.1fL%.1f %.1fZ" % (x - 10, y, x - 6.6, y - 34, x + 6.6, x + 10, y), "#d2473c", .55, col=C); f.p("M%.1f %.1fL%.1f %.1fH%.1fL%.1f %.1fZ" % (x + 4, y, x + 3, y - 34, x + 6.6, x + 10, y), "#a93329", 0, opacity=.8); f.rett(x - 10.6, y - 12, 21.2, 1.7, PIETRA, .36, col=C)
+    x, y = 322.0, 336.0; f.p("M%.1f %.1fL%.1f %.1fH%.1fL%.1f %.1fZ" % (x - 10, y, x - 6.6, y - 34, x + 6.6, x + 10, y), "#e3c08c", .55, col=C); f.p("M%.1f %.1fL%.1f %.1fH%.1fL%.1f %.1fZ" % (x + 4, y, x + 3, y - 34, x + 6.6, x + 10, y), "#c49a63", 0, opacity=.85)
+    for k in range(-3, 4):                                 # assi di legno chiaro, base di pietra: niente torre rossa, che e' il marchio di un locale vero
+        f.p("M%.2f %.1fL%.2f %.1f" % (x + k * 2.7, y - 11, x + k * 1.9, y - 34), w=.36, col="#a97f4c")
+    f.p("M%.1f %.1fL%.1f %.1fH%.1fL%.1f %.1fZ" % (x - 10.6, y, x - 9.4, y - 11, x + 9.4, x + 10.6, y), "#dcdfe4", .5, col=C); f.p("M%.1f %.1fH%.1fM%.1f %.1fH%.1fM%.1f %.1fv3.6M%.1f %.1fv3.6M%.1f %.1fv3.6M%.1f %.1fv3.6" % (x - 9.6, y - 7.4, x + 9.6, x - 10, y - 3.8, x + 10, x - 5, y - 11, x + 5.4, y - 11, x + 7, y - 7.4, x - 7.4, y - 7.4), w=.36, col="#9aa3b2")
     for u, v in ((-2.4, 25), (-2.6, 9.5)):
-        g = arco(x + u + 1, y - v + 4, 3.4, 6.0, False); f.p(g, "#3d5b8a", .36, col=C); f.luce(g)
+        g = arco(x + u + 1, y - v + 4, 3.4, 6.0, False); f.p(g, "#3d5b8a", .36, col=C); lume(x + u, y - v, 3, 6, g, -20)
     f.p("M%.1f %.1fC%.1f %.1f %.1f %.1f %.1f %.1fZ" % (x - 7.6, y - 34, x - 6, y - 45, x + 6, y - 45, x + 7.6, y - 34), "#8fa6c6", .55, col=C); neve(f, x - 6.4, x + 6.4, y - 38.0, 4.6, .3, 5); m = y - 35.0
     for g in (28, 118, 208, 298):                          # le pale
         f.g.append('<g transform="translate(%.1f %.1f) rotate(%d)">' % (x, m, g)); f.p("M0 0V-27", w=1.5, col=C); f.p("M.6 -7h5.4v-20H.6Z", "#fffaf0", .42, col=C); f.p("M.6 -12h5.4M.6 -17h5.4M.6 -22h5.4M3.3 -7v-20", w=.36, col=C); f.g.append("</g>")
-    f.g.append('<circle cx="%.1f" cy="%.1f" r="2" fill="#ffc62b" stroke="%s" stroke-width=".5"/>' % (x, m, C)); T = '<g transform="translate(0 -20)">'; f.g[a:] = [T + "".join(f.g[a:]) + "</g>"]; f.l[b:] = [T + "".join(f.l[b:]) + "</g>"]; fila(404, 10, 26, ("#f3e6d2", "#efdcc4", "#e9dfd6", "#f6ead6"), "#93a9c8", (13, 26), .4)
+    f.g.append('<circle cx="%.1f" cy="%.1f" r="2" fill="#ffc62b" stroke="%s" stroke-width=".5"/>' % (x, m, C)); T = '<g transform="translate(0 -20)">'; f.g[a:] = [T + "".join(f.g[a:]) + "</g>"]; fila(404, 10, 26, ("#f3e6d2", "#efdcc4", "#e9dfd6", "#f6ead6"), "#93a9c8", (13, 26), .4)
     f.p("M0 402H%.1fV%.1fH0Z" % (larga, basso), "#dfeefa"); f.p("M0 402H%.1f" % larga, w=1.6, col=NEVE)
     for x in list(np.arange(368, 402, 9.0)) + list(np.arange(492, 530, 9.0)):   # le siepi dei giardini ai lati della torre
-        f.g.append('<circle cx="%.1f" cy="396" r="6.4" fill="#5f9a78" stroke="%s" stroke-width=".45"/>' % (x, C)); neve(f, x - 5.4, x + 5.4, 392.6, 3.6, .3, 4)
+        copre(x - 6, 388, x + 6, 403); f.g.append('<circle cx="%.1f" cy="396" r="6.4" fill="#5f9a78" stroke="%s" stroke-width=".45"/>' % (x, C)); neve(f, x - 5.4, x + 5.4, 392.6, 3.6, .3, 4)
     x, y, R0 = 524.0, 242.0, 14.5                          # la mongolfiera col cuore
     s = "M%.1f %.1fC%.1f %.1f %.1f %.1f %.1f %.1fC%.1f %.1f %.1f %.1f %.1f %.1fZ" % (x - 3.4, y + R0 * 1.18, x - R0 * 1.5, y + R0 * .35, x - R0 * 1.12, y - R0, x, y - R0, x + R0 * 1.12, y - R0, x + R0 * 1.5, y + R0 * .35, x + 3.4, y + R0 * 1.18); f.p(s, "#fff6e6", .6, col=C); f.g.append('<clipPath id="mg"><path d="%s"/></clipPath><g clip-path="url(#mg)">' % s)
     for q in (-1, 1):
         f.p("M%.1f %.1fC%.1f %.1f %.1f %.1f %.1f %.1fL%.1f %.1fL%.1f %.1fZ" % (x + q * 2.2, y + R0 * 1.2, x + q * R0 * .86, y + R0 * .4, x + q * R0 * .80, y - R0 * .6, x + q * 1.6, y - R0 * 1.05, x + q * 30, y - R0 * 1.1, x + q * 30, y + R0 * 1.2), "#ee4a44", .4, col=C)
     f.g.append("</g>"); f.p(s, "none", .6, col=C); f.p("M%.1f %.1fc-1.4 -3.4 -6.0 -2.6 -5.6 1.0c.3 2.6 3.4 4.4 5.6 6.4c2.2 -2.0 5.3 -3.8 5.6 -6.4c.4 -3.6 -4.2 -4.4 -5.6 -1.0Z" % (x, y - 3.6), "#ee4a44", .42, col=C); f.p("M%.1f %.1fL%.1f %.1fM%.1f %.1fL%.1f %.1f" % (x - 3.2, y + R0 * 1.18, x - 2.4, y + R0 * 1.58, x + 3.2, y + R0 * 1.18, x + 2.4, y + R0 * 1.58), w=.5, col=C); f.rett(x - 3, y + R0 * 1.56, 6, 4.4, "#b9774a", .5, col=C); f.p("M%.1f %.1fh6.4" % (x - 3.2, y + R0 * 1.56), w=1.0, col="#e2b07c")
-    return "".join(f.g), "".join(f.l)
+    return "".join(f.g), "".join(e[4] for e in lumi)
 
 
 def torre(cx=437.0, base=404.0, punta=215.5, W=43.0):

@@ -68,3 +68,6 @@ spenta. Da scoprire: mulino all'inizio, mongolfiera, gatti e chiatta dei fiori a
 **Grande Muraglia e pose col cappuccio consegnate il 28/12/2026 (Designer).** `App/Strada/muraglia/` (0,80 MB) e 18 pose in `Shared/Mondo/slo/` (0,56 MB). La Muraglia corre su tutta la cresta e si riconosce in tutti e cinque i punti. Da
 scoprire: capra e capretto all'inizio, aquilone e gru a metà, una capra fra i merli verso la fine. Scatti in `docs/design/T-077-febbraio/scatti-muraglia.jpg`.
 **Tutto T-077: 4,51 MB su 5, spesa zero.** Resta una cosa al Developer: oggi `project.yml` copia le 36 pose anche nei widget e così si arriva a 5,5 MB; vanno lasciate fuori da lì.
+
+**Correzioni del Director fatte il 28/12/2026 (Designer).** Parigi: mulino di legno chiaro, base di pietra, tetto grigio. Muraglia: `citta` rifatta con sole colline, pini a punta, rocce, lago e un ponte di pietra; al posto delle gru, a metà strada,
+una capra passa il ponte. In più, a Parigi, tolte alcune finestre accese che galleggiavano sulla neve. Stessi nomi dei file; va sostituito anche `muraglia/piani.json`. Totale T-077: **4,43 MB** senza le pose nei widget, 5,4 con.

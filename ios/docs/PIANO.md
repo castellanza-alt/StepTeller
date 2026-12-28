@@ -158,6 +158,7 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-078 Le feste si accendono e si spengono da sole; apre la 2.2 (D-089) | Developer | `task/T-078-feste` | PR 102 in bozza (30414df): date, frasi in dieci lingue, accessorio, anteprima, sfondi; da mettere le date nuove e i disegni definitivi, **entro il 2 gennaio** |
 | T-079 Cinque frasi di febbraio in nove lingue | Traduttore | `lang/T-079-feste` | nove lingue consegnate il 28/12; cambiate due frasi italiane, foglio da riallineare |
 | T-080 Collaudo della 2.2 (D-089) | QA | `qa/T-080` | da scrivere quando arrivano i disegni definitivi; **3-4 gennaio**. TestFlight ed email il 5, invio ad Apple entro il 15 |
+| T-081 «Novità» della 2.2 in dieci lingue (D-089) | Traduttore | `lang/T-081-novita-2.2` | aperto il 28/12; entro il 2 gennaio, va nell'email del 5 |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

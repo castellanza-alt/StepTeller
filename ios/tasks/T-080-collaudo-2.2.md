@@ -1,0 +1,21 @@
+# T-080 · Collaudo della 2.2, le feste di febbraio
+
+Director, 28/12/2026. **QA.** Ramo `qa/T-080`, report in `comms/qa/`. Decisioni D-087, D-088, D-089. Parte quando il Director manda il commit coi disegni definitivi. Si prova il ramo `task/T-078-feste`, non `main`.
+
+## Che cosa provare
+1. **Le date**, nelle tre colonne (italiano, cinese semplificato, coreano; una prova anche in cinese tradizionale), spostando l'orologio dell'app con gli strumenti di prova: 22, 23 e 24 gennaio; 3, 4, 5, 6, 7, 9, 10, 14, 20, 21, 24 e 25 febbraio.
+   Per ognuno: che cosa ha addosso Slo, che cosa scende, che sfondo c'è, che cosa dice. La tabella giusta è in `tasks/T-078-feste-a-data.md`, «Le date nuove».
+2. **Le frasi:** una al giorno al massimo, solo nei giorni scritti; chi apre l'app per la prima volta a festa iniziata; chiudere e riaprire lo stesso giorno. Tutte e dieci le lingue nel fumetto su iPhone SE.
+3. **I passaggi con l'app aperta:** mezzanotte fra il 9 e il 10 (Venezia → Parigi) e fra il 24 e il 25 (Parigi → inverno); ritorno dallo sfondo il giorno dopo. Mai due paesaggi insieme, mai un accessorio che compare di colpo.
+4. **Le tre luci** per ogni festa, al 5, 25, 40, 60 e 95% dell'obiettivo, su iPhone SE e su un telefono grande. Numeri, minuti e fumetto sempre leggibili.
+5. **Primo avvio** e presentazione per chi aggiorna, in un giorno di festa. Nella presentazione la punta del fumetto tocca un corno del cappuccio: di' se disturba.
+6. **Riduci movimento:** non scende niente; accessorio, sfondo e frase restano.
+7. **Che cosa non deve cambiare:** widget, notifiche, icona (faccia di Slo, D-066), Jolly, serie, minuti, festa dell'obiettivo. Un giorno d'inverno normale deve essere uguale alla 2.1.
+8. **«Prova le feste»:** si vede con la ricevuta di TestFlight, mai nella build dello store; torna su Oggi a ogni avvio; in italiano mostra anche Capra e Muraglia; in inglese per le altre lingue.
+9. **Peso:** le immagini nuove stanno in 5 MB e non finiscono nei widget. Fotogrammi al secondo con ognuna delle tre città.
+
+## Consegna
+Report con esito per punto e scatti delle tre feste. Difetti in ordine di gravità: chi blocca, chi no. Le domande vanno al Director, mai a William. Un simulatore alla volta, spento alla fine; file pesanti in `/Volumes/SSD/Temp/NEAT/t080/`. Nessuna unione, nessuna build.
+**Da dire apertamente:** iPhone vero, VoiceOver acceso e lettura di madrelingua non si possono provare.
+
+## Esito

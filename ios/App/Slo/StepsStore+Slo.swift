@@ -125,24 +125,35 @@ extension StepsStore {
 
     // MARK: feasts (T-078)
 
-    func feast(now: Date = AppClock.now()) -> Feast? { triedFeast ?? Feast.on(now, language: L10n.language, calendar: .current) }
+    func feast(now: Date = AppClock.now()) -> Feast? {
+        coming.feast(now, language: L10n.language, calendar: .current) ?? Feast.on(now, language: L10n.language, calendar: .current)
+    }
+
+    /// The words are those of «Anteprima» (T-082), not of the day.
+    private func comingSpeaks(_ now: Date) -> Bool { coming.speaks(now, language: L10n.language, calendar: .current) }
+
+    /// Something else in «Anteprima»: seen at once, and Slo says her phrase as soon as she is in sight.
+    func changeComing(_ change: (inout Coming) -> Void) {
+        change(&coming)
+        touchLineUntil = nil
+        updateSloLine()
+    }
 
     /// What she still has to say of the feast today. Not in her sleep, nor while she is asking for the steps: it waits for her.
-    /// The one chosen in Settings is always said.
     private func dueFeast(now: Date) -> Feast.Words? {
         guard !lacksData, !isSloAsleep(now: now) else { return nil }
-        if let triedFeast { return triedFeastSaid ? nil : triedFeast.words }
+        if comingSpeaks(now) { return coming.due(now, language: L10n.language, calendar: .current) }
         return Feast.Memory(defaults.string(forKey: Keys.feast)).due(now, language: L10n.language, calendar: .current)
     }
 
     /// It has been on screen long enough to be read: said for today, it stays a little longer and then the usual ones come back.
     func toldFeast(now: Date = AppClock.now()) {
         guard let words = sloLine?.feastWords else { return }
-        if triedFeast == nil {
+        if !comingSpeaks(now) {
             var memory = Feast.Memory(defaults.string(forKey: Keys.feast))
             memory.told(words, now, language: L10n.language, calendar: .current)
             defaults.set(memory.saved, forKey: Keys.feast)
-        } else { triedFeastSaid = true }
+        } else { coming.said(now, calendar: .current) }
         keepLine(5)
     }
 

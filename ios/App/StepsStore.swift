@@ -70,15 +70,8 @@ final class StepsStore {
     /// Today's steps at the previous opening: a stop passed since then is «just taken».
     @ObservationIgnored var stepsBefore: Int?
     @ObservationIgnored var touchLineUntil: Date?
-    /// «Prova le feste», only from TestFlight (T-078): this feast instead of today's. Never saved: every launch starts from today.
-    var triedFeast: Feast? {
-        didSet {
-            triedFeastSaid = false          // chosen again, she says it again
-            touchLineUntil = nil
-            updateSloLine()
-        }
-    }
-    @ObservationIgnored var triedFeastSaid = false
+    /// «Anteprima», only from TestFlight (T-082): what is coming instead of today's. In the store's app it is always off and never written.
+    var coming: Coming { didSet { if coming != oldValue { defaults.set(coming.saved, forKey: Keys.coming) } } }
     /// Today's steps hour by hour (T-068), only in memory; nil: not read yet.
     private(set) var hours: DayHours.Reading?
     /// Answers in order: one overtaken by a later one is dropped.
@@ -144,6 +137,8 @@ final class StepsStore {
         static let walked = "stepteller.slo.walked"
         /// What Slo has already said of the feasts (`Feast.Memory`, T-078).
         static let feast = "stepteller.slo.feast"
+        /// The choice in «Anteprima» (`Coming`, T-082).
+        static let coming = "stepteller.slo.coming"
     }
 
 
@@ -177,6 +172,7 @@ final class StepsStore {
         eventNotificationsOn = defaults.object(forKey: Keys.eventsOn) != nil ? defaults.bool(forKey: Keys.eventsOn) : true
         userName = SloVoice.cleanName(defaults.string(forKey: Keys.name))
         address = Address.saved(defaults.string(forKey: Keys.address))
+        coming = Coming(defaults.string(forKey: Keys.coming), isTestFlight: Onboarding.isTestFlight)
         #if DEBUG
         // Simulator screenshots: no notification permission prompt over the UI.
         if defaults.object(forKey: "stepteller.debugSteps") != nil { reminderEnabled = false }

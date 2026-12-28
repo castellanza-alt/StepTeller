@@ -31,9 +31,11 @@ final class TextsTests: XCTestCase {
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],
-        // «Prova le feste» is only in the app from TestFlight, in Italian or in English (T-078)
-        "SettingsView.swift": ["Prova le feste", "Oggi", "Carnevale", "Capra", "San Valentino", "Preview the holidays", "Today", "Carnival", "Goat", "Valentine's",
-                               "it", "CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
+        // «Anteprima» is only in the app from TestFlight, in Italian or in English (T-082)
+        "Coming.swift": ["Anteprima", "Preview", "Vedi le novità in arrivo", "See what's coming", "Carnevale a Venezia", "Carnival in Venice", "Anno della Capra",
+                         "Year of the Goat", "San Valentino a Parigi", "Valentine's Day in Paris", "it", "zh", "ko", "en", "dal", "al", "  to ",
+                         ", in cinese e coreano", ", in Chinese and Korean"],
+        "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
         "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],

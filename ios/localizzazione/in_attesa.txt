@@ -1,5 +1,0 @@
-season.carnival.day
-season.carnival.touch
-season.goat.day
-season.goat.touch
-season.hearts.day

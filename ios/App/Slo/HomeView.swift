@@ -204,6 +204,7 @@ struct HomeView: View {
         let feast = store.feast()
         s.falls = feast?.falls ?? .snow
         s.wear = feast?.wear ?? .nothing
+        s.backdrop = feast?.backdrop(language: L10n.language)
         s.hidden = face?.hidesSlo == true
         s.appears = face?.cut == true && !still ? 0.15 : 0
         let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle

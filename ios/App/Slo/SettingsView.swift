@@ -190,11 +190,13 @@ struct SettingsView: View {
 
     // MARK: pieces
 
-    /// The feasts before their day (T-078), only in the app that comes from TestFlight, and only in Italian. What is chosen here is not saved.
+    /// The feasts before their day (T-078), only in the app that comes from TestFlight, in Italian or else in English. What is chosen here is not saved.
     @ViewBuilder private var feasts: some View {
         @Bindable var store = store
-        SectionTitle("Prova le feste")
-        SloTabs(items: [(nil, "Oggi"), (.carnival, "Carnevale"), (.goat, "Capra"), (.hearts, "San Valentino")] as [(Feast?, String)], selection: $store.triedFeast)
+        let italian = L10n.language.hasPrefix("it")
+        let names = italian ? ["Oggi", "Carnevale", "Capra", "San Valentino"] : ["Today", "Carnival", "Goat", "Valentine's"]
+        SectionTitle(italian ? "Prova le feste" : "Preview the holidays")
+        SloTabs(items: Array(zip([nil, .carnival, .goat, .hearts] as [Feast?], names)), selection: $store.triedFeast)
     }
 
     private func row<Value: View>(_ title: String, @ViewBuilder value: () -> Value) -> some View {

@@ -52,7 +52,8 @@ def main(da, a):
     # solo adesso, coi tagli giusti, si svuota la cartella
     os.makedirs(a, exist_ok=True)
     for f in os.listdir(a):
-        os.remove(os.path.join(a, f))
+        if os.path.isfile(os.path.join(a, f)):          # gli sfondi delle feste sono cartelle, e restano (T-078)
+            os.remove(os.path.join(a, f))
     for p, nome in pronti:
         peso += salva(p, os.path.join(a, nome))
     for l in LUCI:

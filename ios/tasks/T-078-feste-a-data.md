@@ -78,4 +78,19 @@ Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'inv
 - **Sfondo:** `Feast.backdrop(language:)` dice Venezia, Muraglia, Parigi o niente; in coreano e cinese tradizionale la Capra tiene il paesaggio di oggi. È solo il dato: il caricamento dei due piani si fa quando c'è la prima consegna
   tagliata, coi `monte` e `citta` nelle stesse quote e larghezze.
 
-**Resta da fare:** caricare gli sfondi delle feste, accessori e forme definitivi (T-077), traduzioni (T-079), fotogrammi al secondo coi disegni veri, scatti finali delle tre feste.
+### Sfondi e traduzioni (28/12/2026)
+- **Sfondo della festa:** `PaintedRoad` prende i due piani lontani, `monte` e `citta`, dalla cartella della festa in `App/Strada`: `venezia/`, `muraglia/`, `parigi/`, ognuna col suo `piani.json` (quote e altezze proprie). Larghezze, velocità e numero di
+  pezzi devono essere quelli di oggi. Le cartelle non sono nel commit: arrivano dal ramo del Designer, senza toccare il codice.
+- **Ripiego:** se manca o non si legge anche un solo file, tutti e due i piani restano quelli di sempre. Provato senza cartella, con un pezzo mancante e con un pezzo rovinato, sullo schermo e appena fuori.
+- **Cambio con l'app aperta:** la stessa dissolvenza di 0,8 s della luce. In memoria resta un solo paesaggio. Visto a mezzanotte e al ritorno il giorno dopo.
+- **«Prova le feste»:** nessuna scadenza; in italiano, in inglese per tutte le altre lingue.
+- **Traduzioni (T-079):** foglio di f9fd699 preso intero, cinque chiavi tolte da `in_attesa.txt`, cataloghi e caratteri di giapponese, coreano e cinese rifatti. Su iPhone SE, in francese, tedesco, inglese, giapponese, coreano e cinese semplificato, il
+  fumetto sta nello schermo e non copre il viso.
+- **Fotogrammi al secondo:** simulatore iPhone 18 Pro, stesso giro di T-047, tre volte con Venezia e stelle filanti e tre senza: 60 al secondo in tutte le fasi (75 o più quando cammina), nessun fotogramma saltato, il peggiore 17 ms. Immagini in
+  memoria al massimo 88 MB contro 89 durante un cambio di luce, 52 contro 51 correndo. Un fotogramma con un pezzo non ancora letto quando Slo corre tutta la strada, uguale con e senza. Su iPhone vero non misurato.
+- **Revisione indipendente:** un difetto vero, corretto: tornando nell'app il giorno dopo si potevano vedere per un momento due paesaggi insieme. Corretti anche i casi del pezzo che non si legge e del `piani.json` incompleto. Riletta la correzione: nessun
+  blocco.
+- **Da sapere:** coi passi di metà mattina Venezia si vede poco, dietro le case vicine: un palazzo a sinistra, un campanile e le montagne più basse. Le testate di Impostazioni e Storico tengono il paesaggio di sempre.
+- **Difetto più vecchio, non toccato:** se la luce cambia mentre Slo cammina, un pezzo appena entrato può essere letto fino a tre volte (`PaintedRoad.place`). Non lascia buchi.
+
+**Resta da fare:** disegni definitivi di T-077 (file Rive, immagini ferme, forme che scendono, i tre sfondi), prova su iPhone vero, scatti finali delle tre feste.

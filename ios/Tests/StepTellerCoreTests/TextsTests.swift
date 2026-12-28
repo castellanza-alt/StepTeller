@@ -26,13 +26,14 @@ final class TextsTests: XCTestCase {
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
         "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
-        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "light", "luna"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
+        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "citta", "json", "light", "luna", "monte", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
         "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["change", "fall", "lands", "opacity", "sway"],
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],
-        // «Prova le feste» is only in the app from TestFlight, in Italian (T-078)
-        "SettingsView.swift": ["Prova le feste", "Oggi", "Carnevale", "Capra", "San Valentino", "CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
+        // «Prova le feste» is only in the app from TestFlight, in Italian or in English (T-078)
+        "SettingsView.swift": ["Prova le feste", "Oggi", "Carnevale", "Capra", "San Valentino", "Preview the holidays", "Today", "Carnival", "Goat", "Valentine's",
+                               "it", "CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
         "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],

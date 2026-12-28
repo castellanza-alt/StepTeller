@@ -224,6 +224,7 @@ struct IntroView: View {
         let feast = store.feast()
         s.falls = feast?.falls ?? .snow
         s.wear = feast?.wear ?? .nothing
+        s.backdrop = feast?.backdrop(language: L10n.language)
         s.start = place
         s.end = place
         s.still = still

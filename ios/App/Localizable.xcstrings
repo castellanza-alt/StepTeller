@@ -11974,61 +11974,331 @@
       }
     },
     "season.carnival.day" : {
-      "comment" : "Home, fumetto di Slo. Slo lo dice da sola alla prima apertura di ogni giorno di Carnevale (4 e 7-9 febbraio 2027): ha una mascherina alzata sulla fronte. Limite: ≤ 80.",
+      "comment" : "Home, fumetto di Slo. Frase del giorno, 4 e 7-9 febbraio 2027; Slo ha una mascherina di carnevale. Limite: ≤ 54.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es ist Karneval: Heute gehen wir maskiert spazieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's Carnival: today we walk in masks."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es Carnaval: hoy se camina con máscara."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est Carnaval : aujourd’hui, balade masquée."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "È Carnevale: oggi si cammina in maschera."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はカーニバル。仮面をつけて歩くお祭りだよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 카니발 축제예요. 가면을 쓰고 걸어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É Carnaval: hoje a gente caminha de máscara."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狂欢节到了！今天戴着面具散步。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狂歡節到了！今天戴著面具散步。"
+          }
         }
       }
     },
     "season.carnival.touch" : {
-      "comment" : "Home, fumetto di Slo. Si tocca Slo nei giorni di Carnevale: ha una mascherina alzata sulla fronte. Limite: ≤ 80.",
+      "comment" : "Home, fumetto di Slo. Tocco su Slo nei giorni di Carnevale. Limite: ≤ 62.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit der Maske erkennt mich keiner. Oder?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody can tell it's me behind this mask. Right?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la máscara no me reconoce nadie. ¿Verdad?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec ce masque, personne ne me reconnaît. Pas vrai ?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Con la maschera non mi riconosce nessuno. Vero?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仮面をつけたら、だれもわたしだって気づかないよね？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가면을 쓰니까 아무도 저를 못 알아보겠죠?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com esta máscara ninguém me reconhece, né?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戴上面具，谁也认不出我。对吧？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戴上面具，誰也認不出我。對吧？"
+          }
         }
       }
     },
     "season.goat.day" : {
-      "comment" : "Home, fumetto di Slo. Slo lo dice da sola alla prima apertura di ogni giorno dell'anno della Capra (dal 5 febbraio 2027): ha un cappuccio di lana con le cornine. Limite: ≤ 80.",
+      "comment" : "Home, fumetto di Slo. Frase del giorno: 5 e 6 febbraio 2027 per tutti, 5-13 in cinese, 5-9 in coreano. Slo ha un cappuccio da capra. Mai «Capodanno cinese». Deve essere vera anche il 5, vigilia. Limite: ≤ 61.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Jahr der Ziege beginnt. Ich bleibe Schildkröte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Here comes the Year of the Goat. I'm still a tortoise."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llega el Año de la Cabra. Yo sigo siendo tortuga."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voici l’année de la Chèvre. Moi, je reste tortue."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "È l'anno della Capra. Io resto tartaruga."
+            "value" : "Arriva l'anno della Capra. Io resto tartaruga."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今年はひつじ年。わたしは毎年カメ年だよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새해 복 많이 받으세요! 양의 해에도 저는 거북이예요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começa o Ano da Cabra. Eu continuo tartaruga."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "春节快乐！羊年来了，我还是小乌龟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "春節快樂！羊年來了，我還是小烏龜。"
           }
         }
       }
     },
     "season.goat.touch" : {
-      "comment" : "Home, fumetto di Slo. Si tocca Slo nei giorni dell'anno della Capra: ha un cappuccio di lana con le cornine. Limite: ≤ 80.",
+      "comment" : "Home, fumetto di Slo. Tocco su Slo nei giorni della Capra. Attenzione al doppio senso delle corna. Limite: ≤ 48.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hörner ja, aber null Bock auf Eile."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horns and all, I'm still slow. No kidding."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy estoy como una cabra, pero voy despacio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je deviens chèvre, mais tout doucement."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con queste corna vado piano lo stesso."
+            "value" : "Anche da capra vado piano lo stesso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角がついても、歩くのはゆっくりだよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뿔이 생겨도 느린 건 똑같아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem fantasiada de cabra eu ando mais rápido."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戴上羊角，我还是慢慢走。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戴上羊角，我還是慢慢走。"
           }
         }
       }
     },
     "season.hearts.day" : {
-      "comment" : "Home, fumetto di Slo. Slo lo dice da sola alla prima apertura del 14 febbraio 2027: scendono cuori. La frase non nomina la festa. Limite: ≤ 80.",
+      "comment" : "Home, fumetto di Slo. Frase del giorno, 14 febbraio 2027. Non nomina la festa. Limite: ≤ 62.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Spaziergang mit deinen Liebsten? Ich komme mit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A stroll with someone who loves you? I'll come too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Un paseo con alguien que te quiere? Yo también voy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une balade avec quelqu’un qui t’aime ? Je viens aussi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Due passi con chi ti vuole bene? Vengo anch'io."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大切な人とちょっとお散歩？わたしも行く！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소중한 사람이랑 산책 가요? 저도 갈래요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um passeio com quem gosta de você? Eu também vou."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和爱你的人一起散散步？我也要去。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和愛你的人一起散散步？我也要去。"
           }
         }
       }

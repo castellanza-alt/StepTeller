@@ -79,13 +79,13 @@ final class FeastTests: XCTestCase {
     }
 
     func testWords() {
-        XCTAssertEqual(Feast.allCases.map { it(SloVoice.feast($0).phrase) }, ["È Carnevale: oggi si cammina in maschera.", "È l'anno della Capra. Io resto tartaruga.",
+        XCTAssertEqual(Feast.allCases.map { it(SloVoice.feast($0).phrase) }, ["È Carnevale: oggi si cammina in maschera.", "Arriva l'anno della Capra. Io resto tartaruga.",
                                                                               "Due passi con chi ti vuole bene? Vengo anch'io."])
         let always = ["Vado piano, ma arrivo sempre.", "Un passo tuo, un passo mio."], winter = ["Che freddo! Camminando passa.", "Ti piace la sciarpa?"]
         func touch(_ f: Feast?) -> [String] { SloVoice.touch(f).map { it($0) } }
         XCTAssertEqual(touch(nil), always + winter)
         XCTAssertEqual(touch(.carnival), always + ["Con la maschera non mi riconosce nessuno. Vero?"])
-        XCTAssertEqual(touch(.goat), always + ["Con queste corna vado piano lo stesso."])
+        XCTAssertEqual(touch(.goat), always + ["Anche da capra vado piano lo stesso."])
         XCTAssertEqual(touch(.hearts), always + winter)          // no words of its own at the touch
         for feast in Feast.allCases {
             let line = SloVoice.feast(feast)

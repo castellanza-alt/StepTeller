@@ -12,3 +12,37 @@ Director, 28/12/2026. **Traduttore.** Ramo `lang/T-079-feste`, da `main`. Decisi
 - Per ogni lingua una riga: che cosa vuol dire alla lettera la tua frase, e quanto ne sei sicuro. Segnala ogni dubbio culturale: nessuno della squadra è madrelingua.
 
 ## Esito
+
+Traduttore, 28/12/2026. Cinque righe nuove in fondo a `localizzazione/NEAT_2.0_testi_nuovi.xlsx`, dieci lingue, nessuna più lunga dell'italiano di un terzo. I cataloghi non cambiano finché il codice non usa le chiavi.
+Una seconda lettura indipendente per lingua, fatta da un agente; le correzioni sue sono applicate e non rilette. Nessuna persona madrelingua ha letto le frasi.
+
+**Per il Director, due dubbi sull'italiano (non toccato)**
+1. `season.goat.day` esce anche il 5, ma l'anno comincia il 6. Nelle altre lingue dice «arriva» o «comincia». Proposta: «Arriva l'anno della Capra. Io resto tartaruga.»
+2. `season.goat.touch`, «Con queste corna»: in italiano le corna fanno pensare al tradimento. Proposta: «Anche da capra vado piano lo stesso.»
+
+**Per il Developer (T-078)**
+- `cataloghi.py` dopo aver messo le chiavi nel codice, poi `font_asia.py`: ai caratteri dei titoli mancano segni in giapponese, coreano e cinese (羊, 양, 仮, 狂, 龟…), e senza `FontTests` fallisce.
+- Il foglio è un file binario: se cambia anche in T-078, si prende intero quello di questo ramo e ci si riportano le modifiche.
+
+**Carnevale, il nome scelto**
+- Inglese *Carnival*: Mardi Gras è un giorno solo, il 9. Negli Stati Uniti «carnival» è anche il luna park: la maschera chiarisce.
+- Tedesco *Karneval*: capito dappertutto; Fasching e Fastnacht sono regionali. In Baviera e in Austria può suonare «del Nord».
+- Coreano *카니발 축제*, «festa di Carnevale»: 카니발 da solo è anche un monovolume Kia. Giapponese: la frase spiega la festa. Cinese *狂欢节 / 狂歡節*.
+
+**Alla lettera, nell'ordine: Carnevale, tocco · Capra, tocco · cuori**
+
+| Lingua | Significato | Sicurezza |
+|---|---|---|
+| EN | È Carnevale: oggi camminiamo in maschera. · Dietro questa maschera nessuno capisce che sono io. Giusto? · Arriva l'anno della Capra. Io sono ancora una tartaruga. · Corna comprese, sono sempre lenta. Non scherzo («kid» è anche il capretto). · Una passeggiata con chi ti vuole bene? Vengo anch'io. | Alta |
+| ES | È Carnevale: oggi si cammina in maschera. · Con la maschera non mi riconosce nessuno. Vero? · Arriva l'anno della Capra. Io resto tartaruga. · Oggi sono matta come una capra, ma vado piano (modo di dire; evita «cuernos», il tradimento). · Una passeggiata con qualcuno che ti vuole bene? Vengo anch'io. | Alta |
+| FR | È Carnevale: oggi, passeggiata in maschera («balade masquée» fa il verso a «bal masqué»). · Con questa maschera nessuno mi riconosce. Non è vero? · Ecco l'anno della Capra. Io resto tartaruga. · Divento capra, ma piano piano («devenir chèvre» = uscire di testa). · Una passeggiata con qualcuno che ti vuole bene? Vengo anch'io. | Alta; media sul tocco della Capra |
+| DE | È Karneval: oggi andiamo a passeggio in maschera. · Con la maschera non mi riconosce nessuno. O no? · Comincia l'anno della Capra. Io resto tartaruga. · Corna sì, ma nessuna voglia di fretta («null Bock»: Bock è anche il caprone). · Una passeggiata con le persone che ami? Vengo anch'io. | Alta; media su «null Bock», colloquiale e un po' anni Ottanta |
+| PT-BR | È Carnevale: oggi si cammina in maschera. · Con questa maschera nessuno mi riconosce, eh? · Arriva l'anno della Capra. Io continuo a essere tartaruga. · Nemmeno vestita da capra vado più veloce (evita «chifres», il tradimento). · Una passeggiata con chi ti vuole bene? Vengo anch'io. | Alta |
+| JA | Oggi è Carnevale. È una festa in cui si cammina con la maschera. · Se metto la maschera, nessuno si accorge che sono io, vero? · Quest'anno è l'anno della Pecora. Per me ogni anno è l'anno della Tartaruga. · Anche con le corna, cammino piano. · Due passi con una persona cara? Vengo anch'io! | Media: 未年 vale tutto il 2027, quindi è giusta il 5 e il 6; «anno della Tartaruga» non esiste, è la battuta |
+| KO | Oggi è la festa di Carnevale. Mettiamo la maschera e camminiamo. · Con la maschera nessuno mi riconoscerà, vero? · Tanta fortuna per l'anno nuovo! Anche nell'anno della Pecora io sono una tartaruga. · Anche se mi sono spuntate le corna, sono lenta uguale. · Vai a passeggio con una persona cara? Voglio venire anch'io. | Media: l'augurio si usa anche nei giorni prima di 설날 (il 7) |
+| ZH-Hans, ZH-Hant | È arrivato il Carnevale! Oggi si passeggia in maschera. · Con la maschera nessuno mi riconosce. Vero? · Buona Festa di Primavera! Arriva l'anno della Capra, io sono sempre una piccola tartaruga. · Anche con le corna da capra, cammino piano. · Una passeggiata con chi ti vuole bene? Voglio venire anch'io. | Media: 羊 è capra e pecora insieme. «Tartaruga» detto a qualcuno può essere un insulto, ma 小乌龟 / 小烏龜 detto di sé è affettuoso e l'app lo usa già |
+
+**Altri dubbi culturali**
+- Giapponese e coreano: il segno è la pecora. Il cappuccio di lana con le corna arricciate va bene; corna dritte da capra stonerebbero.
+- Carnevale in Asia è poco sentito: la frase si capisce, ma la mascherina può sembrare un costume qualunque.
+- Cuori: in giapponese e coreano «una persona cara» invece di «chi ti vuole bene», che lì suona innaturale. Vale anche per famiglia e amici.

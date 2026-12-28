@@ -12,7 +12,7 @@ Director, 28/12/2026. **QA.** Ramo `qa/T-080`, report in `comms/qa/`. Decisioni 
 6. **Riduci movimento:** non scende niente; accessorio, sfondo e frase restano.
 7. **Che cosa non deve cambiare:** widget, notifiche, icona (faccia di Slo, D-066), Jolly, serie, minuti, festa dell'obiettivo. Un giorno d'inverno normale deve essere uguale alla 2.1.
 8. **«Prova le feste»:** si vede con la ricevuta di TestFlight, mai nella build dello store; torna su Oggi a ogni avvio; in italiano mostra anche Capra e Muraglia; in inglese per le altre lingue.
-9. **Peso:** le immagini nuove stanno in 5 MB e non finiscono nei widget. Fotogrammi al secondo con ognuna delle tre città.
+9. **Peso:** scrivi quanto cresce l'app; non c'è un tetto (D-090). Le immagini nuove non finiscono nei widget. Fotogrammi al secondo con ognuna delle tre città.
 
 ## Da sapere prima di cominciare
 - **Versione da provare:** `ee226cf` del ramo `task/T-078-feste` (PR 102). Disegni, testi e icona controllati dal Director: identici a quelli approvati.

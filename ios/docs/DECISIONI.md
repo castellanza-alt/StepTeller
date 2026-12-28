@@ -29,6 +29,9 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-090 Nessun tetto di peso per le feste (28/12/2026, William).** «Perchè abbiamo un limite di 5 MB? non vedo problemi se cresce.» Il tetto di 5 MB in T-077 l'aveva messo il
+  Director per prudenza, senza un motivo tecnico: tolto. La qualità dei disegni viene prima del peso. Restano due attenzioni: i widget non portano immagini che non usano, perché hanno poca
+  memoria; l'app intera resta lontana da 200 MB (oggi circa 33), la soglia oltre cui l'iPhone di norma chiede conferma per scaricarla senza Wi-Fi. Il peso si misura e si scrive, non si taglia.
 - **D-089 La 2.2 coi 15 giorni: Venezia, Parigi, e la Capra per chi la festeggia (28/12/2026, Marketing e Director).** Proposta: `docs/stagioni/proposte/2026-12-28-b.md`, accettata al primo giro. **Venezia** con mascherina e stelle filanti dal 23 gennaio
   al 9 febbraio, che sono le date ufficiali di quel Carnevale; **Parigi** coi cuori dal 10 al 24. In cinese e coreano, al loro posto, la **Capra** dal 5 al 20 (Muraglia solo in cinese semplificato). Poi inverno fino al 20 marzo. In italiano la Capra è una
   frase il 6 febbraio; cappuccio e Muraglia si vedono in TestFlight con «Prova le feste». Nessuna frase nuova: Slo le dice la prima volta che si apre l'app col design nuovo e nei giorni che contano. I cuori restano accesi fino al 24: il design è la città.

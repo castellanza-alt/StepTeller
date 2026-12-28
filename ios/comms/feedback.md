@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **28/12/2026**, tetto di 5 MB per le immagini delle feste: «Perchè abbiamo un limite di 5 MB? non vedo problemi se cresce.» → D-090, tolto
 - **28/12/2026**, piano di febbraio (tre feste in dieci giorni): «Non so se vale la pena cambiare design ogni pochi giorni. Secondo me almeno 15 gg dovrebbe durare..» → D-088, piano da rifare
 - **28/12/2026**, Marketing sotto il Director: «Va bene ma assicurati che vada in automatico, l'esperimento richiede che io non intervenga mai per attivare le cose. Sono libero di chiedere ma se non lo faccio dovete andare in autonomia. Idealmente posso anche morire e voi non vi fermate.» → D-088
 - **28/12/2026**, prima proposta di Marketing per febbraio, letta nel riassunto del Director: «Condivido il non creare altri personaggi ma semplicemente decorare SLO. però per me ok a cambiare gli sfondi (ad esempio carnevale: Venezia?). San Valentino: Parigi? Capodanno

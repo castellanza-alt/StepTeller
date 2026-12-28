@@ -13,18 +13,7 @@ Director, 28/12/2026. **Traduttore.** Ramo `lang/T-081-novita-2.2`, da `main`. D
 
 Traduttore, 28/12/2026. Riga `novita.2.2` in cima al foglio «Novità», nove lingue più l'italiano, e `store/metadata.json` rigenerato: cambia solo la voce 2.2. Una seconda lettura indipendente, fatta da un agente: un errore in giapponese, corretto, e otto ritocchi di stile, applicati e riletti solo dal Traduttore. Nessuna persona madrelingua ha letto i testi.
 
-**Dubbio sull'italiano, per il Director (non toccato).** «Per il Carnevale 2027 cammina a Venezia» non dice da quando. L'invio è entro il 15 gennaio: chi aggiorna prima del 23 legge il presente, apre l'app e trova l'inverno. Proposta: «**Dal 23 gennaio, per il Carnevale 2027, cammina a Venezia**, con la mascherina sulla fronte.» Se va bene, l'inizio del secondo paragrafo diventa:
-
-| Lingua | Al posto di | Si scrive |
-|---|---|---|
-| EN | For Carnival 2027, she's walking through Venice | From January 23, for Carnival 2027, she's walking through Venice |
-| ES | Por el Carnaval de 2027 camina por Venecia | Desde el 23 de enero, por el Carnaval de 2027, camina por Venecia |
-| FR | Pour le Carnaval 2027, elle se promène à Venise | À partir du 23 janvier, pour le Carnaval 2027, elle se promène à Venise |
-| DE | Zum Karneval 2027 spaziert sie durch Venedig | Ab dem 23. Januar spaziert sie zum Karneval 2027 durch Venedig |
-| PT-BR | No Carnaval de 2027, ela caminha por Veneza | A partir de 23 de janeiro, para o Carnaval de 2027, ela caminha por Veneza |
-| JA | 2027年は、Sloも | 2027年は1月23日から、Sloも |
-
-Queste sei righe non hanno avuto la seconda lettura.
+**Aggiornamento del 28/12/2026.** Il Director ha accettato la proposta del Traduttore: Venezia ha la data d'inizio, «Dal 23 gennaio, per il Carnevale 2027, cammina a Venezia», perché chi aggiorna prima trova ancora l'inverno. È nel foglio, in italiano e nelle sei lingue che vedono Venezia. Anche queste sei righe hanno avuto la seconda lettura: nessun errore, due ritocchi di stile in inglese e tedesco, applicati.
 
 **Se il Carnevale salta,** il secondo paragrafo diventa:
 

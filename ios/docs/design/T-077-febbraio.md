@@ -113,12 +113,14 @@ I `strumenti/` puntano alla cartella di lavoro `/Volumes/SSD/Temp/NEAT/t077/`.
 **Grande Muraglia e cappuccio, 28/12/2026.** Stessa prova, app in cinese semplificato, data finta 12 febbraio 2027: 20 scatti in `T-077-febbraio/scatti-muraglia.jpg` (iPhone 17 Pro Max nelle tre luci, ultima fila iPhone SE di giorno).
 - Cappuccio presente dalla prima immagine, corna libere dalla punta del fumetto, frasi cinesi leggibili nelle tre luci. Lo sfondo si accende da solo con lingua e data: nessuna modifica al codice.
 - Corretto durante la prova: l'aquilone sembrava una farfalla (ora è a rombo, con la coda), la capra sulla torre era troppo piccola, i costoni di neve tutti uguali.
-- Non provato: iPhone vero; iPhone SE di sera e di notte; cinese tradizionale e coreano (cappuccio senza Muraglia); il faccione d'apertura col cappuccio dentro l'app.
+- Provati anche iPhone SE di sera e di notte; coreano e cinese tradizionale (cappuccio e neve, sfondo di oggi, come deciso); l'apertura vera: il faccione entra col cappuccio, sbatte gli occhi, si rimpicciolisce e saluta senza salti.
+- Neo noto: nella presentazione iniziale la punta del fumetto tocca il corno lontano. Nella Home no.
+- Non provato: iPhone vero.
 
 **Parigi definitiva, 28/12/2026.** Stessa prova di Venezia, sul ramo T-078 aggiornato (9a22558), data finta 12 febbraio 2027: 20 scatti in `T-077-febbraio/scatti-parigi.jpg` (iPhone 17 Pro Max nelle tre luci, ultima fila iPhone SE di giorno).
 - La torre si riconosce al 25, 40 e 60%; su iPhone SE la punta resta libera in tutti e cinque i punti. Cuori leggibili nelle tre luci, davanti ai tetti e nel cielo.
 - Corretto durante la prova: mulino nascosto dalle case, vetrine accese disegnate sopra le tende, lampioni confusi con le finestre.
-- Non provato: iPhone vero, iPhone SE di sera e di notte, il cambio da Venezia a Parigi a mezzanotte con l'app aperta.
+- Provato anche iPhone SE di sera e di notte. Non provato: iPhone vero, il cambio da Venezia a Parigi a mezzanotte con l'app aperta.
 
 **Carnevale definitivo, 28/12/2026.** Provato dentro l'app del ramo T-078 (copia usa e getta, data finta 7-9 febbraio 2027), non solo nei disegni: 20 scatti al 5, 25, 40, 60 e 95% dell'obiettivo, iPhone 17 Pro Max nelle tre luci e
 iPhone SE di giorno. Tutti insieme in `T-077-febbraio/scatti-pro-max.jpg` e `scatti-se.jpg`; interi in `/Volumes/SSD/Temp/NEAT/t077/scatti/`.

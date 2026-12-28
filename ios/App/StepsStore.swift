@@ -142,7 +142,7 @@ final class StepsStore {
         static let address = "stepteller.slo.address"
         static let line = "stepteller.slo.line"
         static let walked = "stepteller.slo.walked"
-        /// The last day of a feast on which Slo said its phrase (T-078).
+        /// What Slo has already said of the feasts (`Feast.Memory`, T-078).
         static let feast = "stepteller.slo.feast"
     }
 

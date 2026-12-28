@@ -115,4 +115,13 @@ Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'inv
 - **Pezzi letti più volte** al cambio di luce in movimento (`PaintedRoad.place`): corretto con una condizione. Il difetto era stato trovato leggendo il codice: 24 cambi di luce mentre Slo corre danno 543 letture sia prima sia dopo, quindi in pratica
   non si è visto.
 
+### Le date di D-089 (28/12/2026)
+- **Tabella** in `Feast.periods(language:)`, tutta in un punto: periodo, frase della prima apertura (`hello`) e frasi dei giorni che contano (`says`). Sostituisce i due elenchi della sezione qui sopra.
+- **Memoria:** una riga sul telefono, con l'ultimo giorno in cui Slo ha parlato di una festa e la festa già salutata. Mai due frasi in un giorno. Conta come detta dopo 3 secondi sullo schermo, come prima.
+- **Scelta mia, ribaltabile:** chi apre per la prima volta proprio il 6 febbraio sente la frase della Capra, e quella del Carnevale il primo giorno dopo in cui riapre l'app.
+- **Al tocco:** Slo non ripete subito la frase che ha appena detto da sola.
+- **Test** (`FeastTests`): la tabella riscritta giorno per giorno dal 20 gennaio al 28 febbraio, in tutte le lingue e in quattro fusi; ogni confine; chi apre tutti i giorni; chi arriva per la prima volta in ciascun giorno di festa; chi salta dei giorni;
+  chi cambia lingua; ogni festa almeno 15 giorni.
+- **Provato nell'app,** in italiano e coi file di prova: 22, 23 e 24 gennaio, 4, 6 e 10 febbraio, e la mezzanotte fra il 9 e il 10 con l'app aperta. Parigi era Venezia ricolorata: il passaggio diretto è una sola dissolvenza.
+
 **Resta da fare:** disegni definitivi di T-077 (file Rive, immagini ferme, forme che scendono, i tre sfondi), prova su iPhone vero, scatti finali delle tre feste.

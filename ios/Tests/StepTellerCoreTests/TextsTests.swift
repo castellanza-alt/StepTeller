@@ -217,7 +217,8 @@ final class TextsTests: XCTestCase {
             let now = Date(), day = DayKey.of(now, minusDays: back, calendar: .current)
             say(SloVoice.jollyUsed(day: day, streak: 3, now: now, calendar: .current))
         }
-        for feast in Feast.allCases { say(SloVoice.feast(feast).phrase); SloVoice.touch(feast).forEach(say) }
+        Feast.Words.allCases.forEach { say(SloVoice.feast($0).phrase) }
+        for feast in Feast.allCases { SloVoice.touch(feast).forEach(say) }
         (SloVoice.touch() + [SloVoice.flagShout, HomeTexts.back, HomeTexts.ahead, HomeTexts.done, SloVoice.historyDay(.text("Sabato"), steps: 1, goal: 10_000, status: .missed, isToday: false)]).forEach(say)
 
         let core = try SwiftFile.all(in: ["Sources"]).flatMap(\.literals).map(\.text).filter { app[$0] != nil }

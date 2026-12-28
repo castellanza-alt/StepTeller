@@ -22,7 +22,8 @@ I due agenti hanno lo stesso modello, quindi gli stessi punti ciechi: per questo
 William può non rispondere mai: il lavoro non si ferma per questo.
 - **Nessuno chiude un turno con una domanda per William.** La domanda va al Director con un messaggio; il Director decide nello stesso giro e scrive il perché.
 - Chi aspetta una risposta fa intanto il pezzo che non dipende da quella.
-- **La sveglia del lunedì** chiama Marketing, per il giro, e il Director, per guardare scadenze, lavori fermi e build. Nessuno deve premere niente.
+- **La sveglia** (attività programmata «NEAT: sveglia», id `neat-stagioni`) parte da sola alle 8:39 circa. Il lunedì chiama Marketing, per il giro, e il Director; il giovedì solo il Director. Il Director guarda scadenze e lavori fermi e fa il passo
+  successivo. Poi la sveglia archivia la propria riga. Vuole il Mac acceso e l'app aperta; se il Director non è raggiungibile manda un'email a William.
 - Se la strada scelta è chiusa (quota finita, strumento che manca), si prende quella più semplice a costo zero e lo si scrive nel diario.
 - Un permesso negato resta negato: si fa il resto e lo si dice nella prima email.
 

@@ -29,6 +29,21 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-093 Ad Apple una settimana prima, e «Anteprima» in TestFlight (28/12/2026, William).** «Apple è molto reattiva […] mandarglielo per la pubblicazione una settimana prima e basta, non troppo di più. Nel frattempo la tengo io su TestFlight
+  e su TestFlight vedo come funziona.» E: «un'impostazione nei setting in cui io posso vedere in anteprima le cose future […] nella versione di produzione non ci deve essere […] Se ci sono più funzioni avrò un menu che me le farà scegliere.»
+  **(1)** La build va su TestFlight appena è pronta e ci resta; il sì si chiede il giovedì della settimana prima dell'accensione, e si invia appena arriva. Per la 2.2: giovedì 14 gennaio (Venezia si accende sabato 23). Per la 2.3: giovedì 11 marzo.
+  Per la 2.4: giovedì 6 maggio. Cade il promemoria dell'11 gennaio. Resta il limite di venerdì 22 gennaio per il Carnevale (D-089). **(2)** «Prova le feste» diventa «Anteprima»: interruttore che resta acceso, elenco delle novità in arrivo, prima sezione
+  di Impostazioni, mai nell'app dello store. Vale per ogni uscita futura. → T-082. Non è il sì all'invio della 2.2.
+- **D-092 Nessuno si ferma a chiedere un permesso a William (28/12/2026, William).** «QA continua a bloccarsi e chiedermi autorizzazioni […] NON DEVE FARLO. non lo faceva in passato peraltro.» Causa: l'app chiede un permesso per
+  ogni **nuovo** iPhone simulato; fino a novembre il QA usava sempre lo stesso, dal 23/12 ne creava uno per collaudo. Regole: (1) il QA tocca lo schermo solo su **QA80-ProMax** e **QA80-SE**, già approvati, che non si cancellano, non si ricreano e
+  non si rinominano; per ripartire puliti si disinstalla l'app. (2) Nessuno collega al pannello del simulatore un dispositivo che non è già approvato nella sua chat. (3) Se un passo farebbe comparire una richiesta, non si fa: si va avanti col resto,
+  si scrive «non provato» e lo si dice al Director. (4) Dispositivi nuovi (nuovo iOS, nuovo modello): li chiede il Director, tutti insieme e una volta sola. Nessuno preme «Consenti» al posto di William e nessuno aggira un rifiuto.
+- **D-091 Il widget resta sempre uguale, le stagioni si fanno solo nell'app (28/12/2026, William).** «concordo con tenere il widget sempre uguale e lavorare solo sulla app». Nessuna festa e
+  nessuna stagione tocca i widget. Oggi nel widget Slo ha la sciarpa di Natale: quando in primavera la toglie nell'app (2.3, 20 marzo) la si toglie anche lì, una volta sola, e da allora il
+  widget non cambia più. **Confermato da William il 28/12:** «no, togli pure dal widget e poi il widget non cambierà piu».
+- **D-090 Nessun tetto di peso per le feste (28/12/2026, William).** «Perchè abbiamo un limite di 5 MB? non vedo problemi se cresce.» Il tetto di 5 MB in T-077 l'aveva messo il
+  Director per prudenza, senza un motivo tecnico: tolto. La qualità dei disegni viene prima del peso. Restano due attenzioni: i widget non portano immagini che non usano, perché hanno poca
+  memoria; l'app intera resta lontana da 200 MB (oggi circa 33), la soglia oltre cui l'iPhone di norma chiede conferma per scaricarla senza Wi-Fi. Il peso si misura e si scrive, non si taglia.
 - **D-089 La 2.2 coi 15 giorni: Venezia, Parigi, e la Capra per chi la festeggia (28/12/2026, Marketing e Director).** Proposta: `docs/stagioni/proposte/2026-12-28-b.md`, accettata al primo giro. **Venezia** con mascherina e stelle filanti dal 23 gennaio
   al 9 febbraio, che sono le date ufficiali di quel Carnevale; **Parigi** coi cuori dal 10 al 24. In cinese e coreano, al loro posto, la **Capra** dal 5 al 20 (Muraglia solo in cinese semplificato). Poi inverno fino al 20 marzo. In italiano la Capra è una
   frase il 6 febbraio; cappuccio e Muraglia si vedono in TestFlight con «Prova le feste». Nessuna frase nuova: Slo le dice la prima volta che si apre l'app col design nuovo e nei giorni che contano. I cuori restano accesi fino al 24: il design è la città.

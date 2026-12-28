@@ -13,7 +13,7 @@ La voce più recente in alto. Ogni voce: data, che cosa ha proposto Marketing, c
 - **Com'è finita: accettata al primo giro, senza modifiche (D-089).** Il Director ha risposto ai tre dubbi di Marketing:
   - *Capra fuori dall'italiano:* sì, e nell'email a William lo si dice apertamente.
   - *Cuori fino al 24:* restano. Spegnerli prima sarebbe proprio il cambio che William non vuole.
-  - *Poco tempo per il sì:* secondo avviso lunedì 11 gennaio. Il Director ha chiesto a William se dopo 7 giorni il silenzio può valere come sì; finché non risponde, serve il sì.
+  - *Poco tempo per il sì:* secondo avviso lunedì 11 gennaio (superato da D-093: il sì si chiede giovedì 14). Il Director ha chiesto a William se dopo 7 giorni il silenzio può valere come sì; finché non risponde, serve il sì.
 - **Da ricordare per aprile:** stavolta nessuna obiezione. Può voler dire che la proposta era buona, oppure che i due hanno gli stessi punti ciechi: lo dirà William.
 - **Scritte le «Novità» della 2.2,** in fondo alla proposta: due testi, perché cinese e coreano vedono un'altra festa. Portano le date con l'anno, così a marzo sono ancora vere.
 - **Sveglia di prova, stesso giorno alle 12:07:** giro già fatto, controllate solo le scadenze. Nessuna data a rischio oggi. Trovato un buco: il 13 gennaio, giorno del secondo avviso a William, è un mercoledì e la sveglia suona solo lunedì e giovedì. Avviso spostato a lunedì 11.

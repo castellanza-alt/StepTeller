@@ -12,10 +12,22 @@ Director, 28/12/2026. **QA.** Ramo `qa/T-080`, report in `comms/qa/`. Decisioni 
 6. **Riduci movimento:** non scende niente; accessorio, sfondo e frase restano.
 7. **Che cosa non deve cambiare:** widget, notifiche, icona (faccia di Slo, D-066), Jolly, serie, minuti, festa dell'obiettivo. Un giorno d'inverno normale deve essere uguale alla 2.1.
 8. **«Prova le feste»:** si vede con la ricevuta di TestFlight, mai nella build dello store; torna su Oggi a ogni avvio; in italiano mostra anche Capra e Muraglia; in inglese per le altre lingue.
-9. **Peso:** le immagini nuove stanno in 5 MB e non finiscono nei widget. Fotogrammi al secondo con ognuna delle tre città.
+9. **Peso:** scrivi quanto cresce l'app; non c'è un tetto (D-090). Le immagini nuove non finiscono nei widget. Fotogrammi al secondo con ognuna delle tre città.
+
+## Da sapere prima di cominciare
+- **Versione da provare:** `ee226cf` del ramo `task/T-078-feste` (PR 102). Disegni, testi e icona controllati dal Director: identici a quelli approvati.
+- Slo ricorda le frasi già dette: prima di ogni data va tolta l'app dal simulatore e rimessa.
+- **Mai provato dal Developer, quindi da guardare con più cura:** il passaggio fra il 24 e il 25 febbraio coi disegni veri; la presentazione col cappuccio in coreano e in cinese tradizionale; tutte le schermate della presentazione in cinese semplificato dopo lo spostamento del fumetto.
+- Un giro di Venezia ha perso 5 fotogrammi con Slo ferma, poi tre giri puliti: rifallo a Mac scarico.
+- Quattro caratteri per coreano, giapponese e cinese sono stati allargati: nessun quadratino vuoto e nessuna lettera di forma diversa nelle frasi nuove.
+- `Shared/WorldArt.swift` e `Shared/Localization.swift` servono anche ai widget: confronta widget grande, medio e piccolo con la 2.1, in un giorno di festa e in uno normale.
 
 ## Consegna
 Report con esito per punto e scatti delle tre feste. Difetti in ordine di gravità: chi blocca, chi no. Le domande vanno al Director, mai a William. Un simulatore alla volta, spento alla fine; file pesanti in `/Volumes/SSD/Temp/NEAT/t080/`. Nessuna unione, nessuna build.
 **Da dire apertamente:** iPhone vero, VoiceOver acceso e lettura di madrelingua non si possono provare.
 
 ## Esito
+Fatto il 28/12 su ee226cf: **si può mandare**, niente da correggere. Rapporto in `comms/qa/T-080.md` (ramo `qa/T-080`, PR 103). Il Director ha guardato i nove scatti e il video: buoni. Tre osservazioni lasciate come sono:
+- il 10 febbraio, tornando nell'app dallo sfondo, la maschera sparisce circa 0,9 secondi dopo che è comparsa Parigi: succede una volta sola;
+- a mezzanotte, con l'app aperta, Slo dice subito la frase del giorno nuovo: è la regola di sempre;
+- fra il 25 e il 40% dell'obiettivo le case vicine coprono buona parte della città. **Da passare al Designer per la 2.3:** negli sfondi nuovi, i pezzi più riconoscibili vanno dove la strada è aperta.

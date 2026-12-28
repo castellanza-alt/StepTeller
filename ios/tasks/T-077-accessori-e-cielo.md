@@ -7,6 +7,7 @@ Director, 28/12/2026. **Designer.** Ramo `design/T-077-febbraio`, da `main`. Dec
    La sciarpa resta sempre. Se non si può, dillo subito con l'alternativa: un file per accessorio pesa circa 0,3 MB.
 2. **Mascherina di Carnevale**, alzata sulla fronte: occhi, ciglia ed espressioni restano liberi, anche quando dorme. Deve leggersi come una maschera anche a grandezza di Home.
 3. **Cappuccio di lana dell'anno della Capra**: orecchie e cornine **arricciate all'indietro** (dritte sembrano da diavoletto). Viso, ciglia e sciarpa liberi. Vale per capra e per pecora.
+   Un'idea di Marketing per la «decorazione in stile cinese» chiesta da William, da provare: i riccioli di lana disegnati come le nuvolette a spirale dei decori cinesi, bordo rosso e un filo d'oro. Se appesantisce, lana semplice.
 4. **Che cosa scende**, al posto dei fiocchi e con la stessa calma: **stelle filanti** poche, lunghe, arricciate (mai pezzetti: i coriandoli sono il premio dell'obiettivo); **cuori** piccoli.
    Due o tre forme a testa, nelle tre luci, stesso contorno di Slo.
 

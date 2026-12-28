@@ -12,4 +12,10 @@ La voce più recente in alto. Ogni voce: data, che cosa ha proposto Marketing, c
   - *San Valentino:* scarto ritirato. «Coppie» era un motivo contro le rose, non contro i cuori per un giorno.
   - *Date:* anticipate, TestFlight ed email il 9 gennaio.
 - **Aggiunto da Marketing leggendo il codice:** l'accessorio serve anche nelle immagini ferme che si vedono all'apertura, e la frase della festa va mostrata da sola una volta al giorno (oggi esce solo toccando Slo).
-- **Com'è finita:** in attesa della decisione del Director.
+- **Com'è finita: decisa lo stesso giorno (D-087, compiti T-077, T-078, T-079), in un giro solo.** Tutti vedono tutte e tre le feste.
+- **Il Director ha cambiato idea due volte:** sul 5 e 6 invece del 6 e 7, perché la vigilia conta e il Carnevale senza la domenica perdeva troppo; sulla frase che esce da sola alla prima apertura, perché senza il cappuccio non si capisce.
+- **Aggiunto dal Director:** widget fuori da subito (venti immagini per accessorio, per una settimana); in TestFlight una riga «Prova le feste», perché a gennaio William vedrebbe solo l'inverno. Non ci aveva pensato nessuno dei due durante la discussione.
+- **Che cosa si impara:** Marketing ha scartato San Valentino senza sapere che l'aveva nominato William: le sue parole erano solo nella chat del Director. Ora sono in `comms/feedback.md`.
+- **Idea per la «decorazione in stile cinese» di William, senza lanterne né draghi:** i riccioli di lana del cappuccio disegnati come le nuvolette a spirale dei decori cinesi, col bordo rosso e un filo d'oro. Per chi non le conosce restano lana.
+  Non verificata con chi festeggia; non riapre la proposta.
+- **Prossimo giro, 4 gennaio:** controllare se siamo nei tempi (TestFlight ed email entro il 9) e guardare marzo: la primavera toglie la neve.

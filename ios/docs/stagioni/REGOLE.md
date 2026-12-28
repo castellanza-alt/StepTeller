@@ -5,7 +5,7 @@ non lo scopo. William non sceglie che cosa si festeggia: vede il prodotto finito
 
 ## Chi fa che cosa
 - **Marketing** (agente nuovo, Opus 5.6, ragionamento alto, ogni lunedì mattina): guarda il calendario del mondo, propone che cosa celebrare e come, difende la proposta, tiene calendario e diario.
-  Non scrive codice, non disegna, non fa commit, non dà ordini alla squadra. Ogni giro parte senza ricordi: la sua memoria sono i file di questa cartella.
+  Non scrive codice, non disegna, non fa commit, non dà ordini alla squadra. Lavora in una chat fissa sotto il Director; la sua memoria sono i file di questa cartella. Istruzioni: `ISTRUZIONI.md`.
 - **Director**: contesta, decide, scrive i compiti in `tasks/`, controlla il risultato, manda l'email a William, fa i commit.
 - **Designer, Developer, Traduttore, QA**: come sempre, su compito del Director.
 

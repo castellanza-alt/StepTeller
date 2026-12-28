@@ -24,4 +24,13 @@ Foglio `localizzazione/NEAT_2.0_testi_nuovi.xlsx`, cataloghi rigenerati con `cat
 Una seconda lettura indipendente per lingua, come sempre; scrivi i dubbi veri, non più di cinque. Nessuna spesa, niente unito.
 
 ## Esito
-(Traduttore)
+Traduttore, 27/12/2026. Fatto: sei testi in nove lingue nel foglio, cataloghi rigenerati, `in_attesa.txt` senza le sei chiavi, `swift test` verde. Niente unito.
+- **Parole:** serie, Jolly e obiettivo sono quelle di Storico, Impostazioni e `jolly.*`; «da solo» è «automaticamente» in tutte.
+- **Riletto** da un agente indipendente, uno per tutte le lingue: nessun errore vero; applicati quattro ritocchi di stile. Nessuna persona madrelingua.
+- **Larghezze** stimate con San Francisco arrotondato: titoli al massimo 312 punti (italiano 299), righe del Jolly al massimo 258 (italiano 255). Non visto a schermo.
+
+**Da sapere**
+1. Titolo: in spagnolo e portoghese «Ci vediamo domani?», senza «anche», per stare su una riga; in tedesco «Kommst du morgen wieder?».
+2. Giapponese, titolo: «Camminiamo insieme anche domani?». La traduzione più vicina usava un segno che manca nei caratteri ridotti dell'app.
+3. Francese, riga del Jolly: 258 punti, la più lunga. Se va a capo: «Un tous les 15 jours d'affilée.»
+4. `first.streak.days.what` va su due righe in spagnolo, tedesco e portoghese, forse in francese.

@@ -174,7 +174,11 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         slo.calm = new.still
         build()
         if old.feet != new.feet || old.focus != new.focus || old.forward != new.forward { arrange(from: old, wasAt) }
-        if old.size != new.size { UIView.animate(withDuration: window == nil || new.still ? 0 : 0.4, delay: 0, options: .curveEaseInOut) { self.layoutSlo() } }
+        if old.size != new.size {
+            // `build` has already put her where the new size wants her: from where she was, or her feet leave the road
+            if !isWalking, old.feet == new.feet, old.focus == new.focus { slo.center = wasAt.slo }
+            UIView.animate(withDuration: window == nil || new.still ? 0 : 0.4, delay: 0, options: .curveEaseInOut) { self.layoutSlo() }
+        }
         if old.hidden != new.hidden { UIView.animate(withDuration: new.hidden ? 0 : new.appears) { self.slo.alpha = new.hidden ? 0.01 : 1 } }          // drawn, not seen
         dress(from: old)
         if old.party != new.party {
@@ -812,11 +816,12 @@ private final class WeakTick: NSObject {
 @MainActor
 final class WorldRemote {
     fileprivate(set) weak var world: RoadWorld?
-    weak var strip: DayStrip?
+    /// The hours under the road.
+    weak var hours: HourStrip?
+    /// What the hours last showed: made again after a celebration, they are already there.
+    var hoursShown: DayHours?
     let count = DayCount()
     private var trip: (from: Double, to: Double, before: Int, after: Int) = (0, 0, 0, 0)
-    /// The strip starts from elsewhere than the road: the introduction.
-    private var stripFrom: Double?
     private var tapped = false
 
     func gesture(_ g: SloFigure.Gesture) { world?.slo.perform(g) }
@@ -835,12 +840,14 @@ final class WorldRemote {
     func before(_ place: Double, _ seconds: Double) -> Double {
         place - max(0, seconds - SloFigure.blend) * Double(SloFigure.walkingSpeed / (world?.length ?? 2107))
     }
-    /// A few steps that end at `place`, while the strip runs there from home.
+    /// What `count` gets to with the walk of the introduction: not steps of anybody, only how far she is.
+    static let strollSteps = 1_000
+    /// A few steps that end at `place`.
     func stroll(to place: Double, for seconds: Double) {
         guard let world else { return }
         let start = before(place, seconds)
-        trip = (start, place, 0, 0)
-        stripFrom = 0
+        trip = (start, place, 0, Self.strollSteps)
+        tapped = true          // no touch: nothing has been reached
         world.go(from: start, to: place, news: true)
     }
 
@@ -861,14 +868,16 @@ final class WorldRemote {
 
     /// `time` nil: there at once.
     fileprivate func walked(_ share: Double, _ time: CFTimeInterval?) {
-        let there = share >= 1, from = stripFrom ?? trip.from, x = there ? trip.to : from + (trip.to - from) * share
+        let there = share >= 1, from = trip.from, x = there ? trip.to : from + (trip.to - from) * share
         let n = there ? trip.after : trip.before + Int(Double(trip.after - trip.before) * share)
+        let before: Double = count.share ?? from, stops: [Double] = DayLine.quarters + [1]
+        var reached = false
+        for stop in stops {
+            let near: Double = stop - 1e-6
+            if before < near, x >= near { reached = true }
+        }
         count.show(n, share: x, fades: world?.scene.still ?? false)
-        let reached: Bool
-        if let time {
-            // up and down once a step
-            reached = strip?.walk(to: x, bob: there || time <= 0 ? 0 : 1.5 * abs(sin(time * .pi * 2.6))) ?? false
-        } else { reached = strip?.jump(to: x) ?? false }
+        if time == nil { hours?.alone() } else { hours?.follow(share) }
         // one touch, even with more stops together; never for what was already there
         if reached, !tapped, trip.after > trip.before, UIApplication.shared.applicationState == .active { tapped = true; Haptic.light() }
     }

@@ -47,8 +47,35 @@ final class DebugHistoryProvider: HistoryProvider, @unchecked Sendable {
     }
 
     /// `-stepteller.debugSolito sera|pranzo|ufficio|irregolare`: a made-up usual; anything else («nessuno»), or without it: not known.
-    func hourlySteps(from start: Date, to end: Date) async -> [Date: Double] {
-        Self.usual?.hourly(now: end, calendar: .current) ?? [:]
+    func hourlySteps(from start: Date, to end: Date) async -> [Date: Double]? {
+        if Calendar.current.isDate(start, inSameDayAs: end), start != end { return await today(from: start, to: end) }
+        return Self.usual?.hourly(now: end, calendar: .current) ?? [:]
+    }
+
+    /// Today's hours (T-068). `-stepteller.debugOre 7:320,8:1180`: these; «niente»: Health does not answer; without it, today's steps spread
+    /// over the hours gone by as in the approved drawing. `-stepteller.debugOreAttesa 4`: they come after so many seconds.
+    private func today(from start: Date, to end: Date) async -> [Date: Double]? {
+        let d = UserDefaults.standard, asked = d.string(forKey: "stepteller.debugOre"), calendar = Calendar.current
+        let wait = d.double(forKey: "stepteller.debugOreAttesa")
+        if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+        if asked == "niente" { return nil }
+        var hours: [Int: Double] = [:]
+        if let asked {
+            for pair in asked.split(separator: ",") {
+                let n = pair.split(separator: ":").compactMap { Double($0) }
+                if n.count == 2 { hours[Int(n[0])] = n[1] }
+            }
+        } else {
+            let drawn: [Int: Double] = [7: 320, 8: 1_180, 9: 240, 10: 180, 11: 260, 12: 410, 13: 1_460, 14: 220, 15: 190, 16: 380, 17: 1_400, 18: 460, 19: 380, 20: 90, 21: 130]
+            let now = calendar.component(.hour, from: end), today = Double(todaySteps)
+            let gone: [Int: Double] = drawn.filter { $0.key <= now }, all: Double = gone.values.reduce(0, +)
+            if all > 0 { for (hour, n) in gone { hours[hour] = n / all * today } } else { hours = [now: today] }
+        }
+        var out: [Date: Double] = [:]
+        for (hour, n) in hours where n > 0 {
+            if let at = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: start) { out[at] = n }
+        }
+        return out
     }
     static var usual: UsualSample? { UserDefaults.standard.string(forKey: "stepteller.debugSolito").flatMap(UsualSample.init(rawValue:)) }
 }

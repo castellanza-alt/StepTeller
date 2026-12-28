@@ -80,7 +80,7 @@ struct SloPalette: Equatable {
 /// Colours of the comic interface (T-042): the same in the three lights, except the meadow under the road.
 enum Comic {
     static let ink = SloPalette.inkColor, paper = Color(hex: 0xFFFEF9), white = Color(hex: 0xFFFFFF)
-    static let red = Color(hex: 0xE5231B), redLow = Color(hex: 0xC81B14), redBack = Color(hex: 0x8E100B)
+    static let red = Color(hex: 0xE5231B), redLow = Color(hex: 0xC81B14)
     static let yellow = Color(hex: 0xFFC629), paperBack = Color(hex: 0xD9D0BF), cream = Color(hex: 0xFFF3DA), pole = Color(hex: 0xF3D9A4)
     static let goldTop = Color(hex: 0xFFDB57), goldLow = Color(hex: 0xFFB01F), goldDots = Color(hex: 0xF08A12)
     static let numberDots = Color(hex: 0xA9ACB8), bubbleDots = Color(hex: 0xD9D6CE)
@@ -92,9 +92,6 @@ enum Comic {
     static let eveningOverDay = Color(hex: 0xFCE6CD)
     /// No Jolly left, no days in a row.
     static let grey = Color(hex: 0x8E8A93), greyCard = Color(hex: 0x6B6773), greyStar = Color(hex: 0xD9D5DE)
-    /// The bed; then the same, and the road, when nothing is known of the day.
-    static let wood = Color(hex: 0x8A5A34)
-    static let offRed = Color(hex: 0xBFB9B4), offCream = Color(hex: 0xE9E5DE), offWood = Color(hex: 0xA39C95), offRoad = Color(hex: 0xD5D9DE)
     /// Outside the black edge at night, when black on the dark meadow is lost.
     static let thread = Color(hex: 0xC9D1EA)
     /// The button (T-041 M4): red from top to bottom, its dots, pressed; then switched off, plate and letters.
@@ -117,6 +114,38 @@ enum Comic {
         case .night: Meadow(near: Color(hex: 0x2B4470), far: Color(hex: 0x20345C), dots: Color(hex: 0x15244A), road: Color(hex: 0xC9D1EA))
         }
     }
+
+    /// The meadow of the Home, under the hours of the day (T-068), and the hours: `capsule` from its foot to its top, `ring` around the hour
+    /// of now; `still` an hour without steps, `unknown` one to come or not read.
+    struct Field {
+        let top, middle, low, hillHigh, hillLow, dots, rays: Color
+        let still, stillEdge, unknown, label, ring: Color
+        let capsule: [Gradient.Stop]
+    }
+    static func field(_ light: SloLight) -> Field {
+        switch light {
+        case .day: Field(top: Color(hex: 0xAFE47E), middle: Color(hex: 0x7FCB67), low: Color(hex: 0x60B55E), hillHigh: Color(hex: 0x8FD571, opacity: 0.55),
+                         hillLow: Color(hex: 0x6CBC5E, opacity: 0.5), dots: Color(hex: 0x3E7F42, opacity: 0.2), rays: Color(hex: 0x3F8B45, opacity: 0.5),
+                         still: Color(hex: 0xFFF9DD), stillEdge: Color(hex: 0x2E5B34), unknown: Color(hex: 0x4F6B55), label: Color(hex: 0x173A22),
+                         ring: Color(hex: 0xFFFBEA), capsule: sunny)
+        // the olive of its meadow
+        case .evening: Field(top: Color(hex: 0xBDBF72), middle: Color(hex: 0x9BA05C), low: Color(hex: 0x7A834E), hillHigh: Color(hex: 0xACB069, opacity: 0.55),
+                             hillLow: Color(hex: 0x858E53, opacity: 0.5), dots: Color(hex: 0x535C3A, opacity: 0.2), rays: Color(hex: 0x5F683C, opacity: 0.5),
+                             still: Color(hex: 0xFFF9DD), stillEdge: Color(hex: 0x4A4F2B), unknown: Color(hex: 0x5A5F42), label: Color(hex: 0x2A2D16),
+                             ring: Color(hex: 0xFFFBEA), capsule: sunny)
+        case .night: Field(top: Color(hex: 0x2B4676), middle: Color(hex: 0x15265A), low: Color(hex: 0x0B1540), hillHigh: Color(hex: 0x24396F, opacity: 0.55),
+                           hillLow: Color(hex: 0x13214F, opacity: 0.5), dots: Color(hex: 0x4C66A8, opacity: 0.2), rays: Color(hex: 0x4564B0, opacity: 0.5),
+                           still: Color(hex: 0xECF5FF), stillEdge: Color(hex: 0x7F93C4), unknown: Color(hex: 0x6A7591), label: Color(hex: 0xE7EEFF),
+                           ring: Color(hex: 0xFFF8E0), capsule: starry)
+        }
+    }
+    private static let starry: [Gradient.Stop] = [
+        .init(color: Color(hex: 0x81F8E6), location: 0), .init(color: Color(hex: 0x83E0F6), location: 0.16),
+        .init(color: Color(hex: 0x91AEFF), location: 0.36), .init(color: Color(hex: 0xA590FF), location: 0.55),
+        .init(color: Color(hex: 0xCD79FF), location: 0.75), .init(color: Color(hex: 0xFF5CB8), location: 1)]
+    private static let sunny: [Gradient.Stop] = [
+        .init(color: Color(hex: 0xFFF4A2), location: 0), .init(color: Color(hex: 0xFFEB72), location: 0.14), .init(color: Color(hex: 0xFFBB37), location: 0.36),
+        .init(color: Color(hex: 0xFF8A2D), location: 0.62), .init(color: Color(hex: 0xFF6936), location: 0.84), .init(color: Color(hex: 0xFF573B), location: 1)]
 }
 
 extension EnvironmentValues {

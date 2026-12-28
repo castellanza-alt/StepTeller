@@ -52,7 +52,7 @@ for theme in $THEMES; do
   shot storico-anno-meglio $theme 3465 4.0 -stepteller.debugTab storico -stepteller.debugPeriod year -stepteller.debugScroll 1
 done
 shot impostazioni $SHEET_THEME 3465 4.0 -stepteller.debugSheet 1
-oshot() { # Slo's introduction: screen (0–7, 0 = who already uses NEAT) theme
+oshot() { # Slo's introduction: screen (0–8, 0 = who already uses NEAT, 8 = streak and Jolly, after 5) theme
   xcrun simctl terminate "$UDID" $BID >/dev/null 2>&1 || true
   xcrun simctl launch --terminate-running-process "$UDID" $BID -stepteller.debugOnboarding "$1" -stepteller.themeMode "$2" \
     -stepteller.reminder.on YES "${LOC[@]}" >/dev/null
@@ -64,7 +64,7 @@ SCREENS=$(python3 - "$(dirname "$0")/../App/Localizable.xcstrings" "$LINGUA" <<'
 import json, sys
 texts = json.load(open(sys.argv[1]))["strings"]
 said = {texts[f"first.ready.{form}"]["localizations"][sys.argv[2]]["stringUnit"]["value"] for form in "fmn"}
-print("0 1 2 3 4 5 6 7" if len(said) > 1 else "0 1 3 4 5 6 7")
+print("0 1 2 3 4 5 8 6 7" if len(said) > 1 else "0 1 3 4 5 8 6 7")
 PY
 )
 for theme in $THEMES; do for p in $SCREENS; do oshot $p $theme; done; done

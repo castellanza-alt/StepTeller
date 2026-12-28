@@ -117,9 +117,14 @@ final class HistoryStore {
 
     /// The steps hour by hour of the last weeks, only to know the usual (T-049): nothing is kept here.
     func readUsual(now: Date) async -> Usual? {
-        guard let provider else { return nil }
-        let hourly = await provider.hourlySteps(from: Usual.start(now: now, calendar: calendar), to: calendar.startOfDay(for: now))
-        return hourly.isEmpty ? nil : Usual(hourly: hourly, now: now, calendar: calendar)
+        guard let hourly = await provider?.hourlySteps(from: Usual.start(now: now, calendar: calendar), to: calendar.startOfDay(for: now)),
+              !hourly.isEmpty else { return nil }
+        return Usual(hourly: hourly, now: now, calendar: calendar)
+    }
+
+    /// Today's hours (T-068), for the Home: nothing is kept here either.
+    func readHours(now: Date) async -> DayHours.Reading? {
+        await provider?.hourlySteps(from: calendar.startOfDay(for: now), to: now).map { DayHours.Reading(steps: $0, at: now) }
     }
 
     /// Today's steps already read by the app: the streak updates as soon as the goal is passed, without

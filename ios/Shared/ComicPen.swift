@@ -31,15 +31,19 @@ enum ComicType {
         return system as CTFont
     }
 
-    /// Outline with the baseline at y 0, starting from x 0, and its width.
-    static func outline(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> (path: CGPath, width: CGFloat) {
+    private static func line(_ text: String, _ size: CGFloat, spacing: CGFloat, rounded: Bool) -> CTLine {
         let string = NSMutableAttributedString()
         for character in LineRule.spoken(text) {
             string.append(NSAttributedString(string: String(character), attributes: [
                 NSAttributedString.Key(kCTFontAttributeName as String): font(character, size, rounded: rounded),
                 NSAttributedString.Key(kCTKernAttributeName as String): spacing]))
         }
-        let line = CTLineCreateWithAttributedString(string), path = CGMutablePath()
+        return CTLineCreateWithAttributedString(string)
+    }
+
+    /// Outline with the baseline at y 0, starting from x 0, and its width.
+    static func outline(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> (path: CGPath, width: CGFloat) {
+        let line = line(text, size, spacing: spacing, rounded: rounded), path = CGMutablePath()
         for run in CTLineGetGlyphRuns(line) as! [CTRun] {
             let count = CTRunGetGlyphCount(run)
             guard count > 0, let attributes = CTRunGetAttributes(run) as? [String: Any], let value = attributes[kCTFontAttributeName as String] else { continue }
@@ -55,8 +59,28 @@ enum ComicType {
         return (path, CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)))
     }
 
+    /// Where the language lets a line end, or another `unit` begin.
+    static func breaks(_ text: String, _ unit: CFOptionFlags = kCFStringTokenizerUnitLineBreak) -> [Int] {
+        let all = text as NSString, words = CFStringTokenizerCreate(nil, all, CFRange(location: 0, length: all.length), unit, CFLocaleCopyCurrent())
+        var cuts: [Int] = []
+        while CFStringTokenizerAdvanceToNextToken(words) != [] {
+            let cut = CFStringTokenizerGetCurrentTokenRange(words).location
+            if cut > 0 { cuts.append(cut) }
+        }
+        return cuts
+    }
+
     static func width(_ text: String, _ size: CGFloat, spacing: CGFloat = 0, rounded: Bool = false) -> CGFloat {
-        outline(text, size, spacing: spacing, rounded: rounded).width
+        CGFloat(CTLineGetTypographicBounds(line(text, size, spacing: spacing, rounded: rounded), nil, nil, nil))
+    }
+
+    /// Where each character of a small text starts, and where the last one ends, at size 10: measured once, to try many ways of breaking it.
+    static func places(_ text: String) -> [CGFloat] {
+        let line = line(text, 10, spacing: 0, rounded: false)
+        let length: Int = (text as NSString).length
+        var out: [CGFloat] = []
+        for i in 0...length { out.append(CTLineGetOffsetForStringIndex(line, i, nil)) }
+        return out
     }
 }
 
@@ -143,6 +167,20 @@ extension CGContext {
         addPath(path); clip()
         drawLinearGradient(g, start: r.origin, end: CGPoint(x: r.minX, y: r.maxY), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
         restoreGState()
+    }
+
+    /// From one height to another, all across.
+    func gradient(_ stops: [Gradient.Stop], from top: CGFloat, to bottom: CGFloat) {
+        let colors = stops.map { UIColor($0.color).cgColor } as CFArray
+        guard let g = CGGradient(colorsSpace: Self.rgb, colors: colors, locations: stops.map(\.location)) else { return }
+        drawLinearGradient(g, start: CGPoint(x: 0, y: top), end: CGPoint(x: 0, y: bottom), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+    }
+
+    /// From a point outwards.
+    func glow(_ stops: [Gradient.Stop], at middle: CGPoint, reach: CGFloat) {
+        let colors = stops.map { UIColor($0.color).cgColor } as CFArray
+        guard let g = CGGradient(colorsSpace: Self.rgb, colors: colors, locations: stops.map(\.location)) else { return }
+        drawRadialGradient(g, startCenter: middle, startRadius: 0, endCenter: middle, endRadius: reach, options: [])
     }
 
     /// The halftone of comics: dots that grow downwards, from `top` for `height`; then, for `more`, as large as they got.

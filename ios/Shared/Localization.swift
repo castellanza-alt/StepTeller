@@ -97,6 +97,18 @@ enum LocalFormat {
         return date.formatted(date: .omitted, time: .shortened)
     }
 
+    /// `18`, or `6 PM` where the phone has 12 hours. 0 and 24 are both midnight.
+    static func hour(_ hour: Int) -> String {
+        guard hours12 != nil, let date = Calendar.current.date(bySettingHour: hour % 24, minute: 0, second: 0, of: Date()) else { return String(hour) }
+        return hours12?.string(from: date) ?? String(hour)
+    }
+    private static let hours12: DateFormatter? = {
+        let f = DateFormatter()
+        f.locale = Locale.current
+        f.setLocalizedDateFormatFromTemplate("j")
+        return f.dateFormat.contains("a") || f.dateFormat.contains("b") || f.dateFormat.contains("B") ? f : nil
+    }()
+
     /// Digits of a typed number, any separator («7.200», «7,200», «7 200» → 7200).
     static func digits(_ text: String) -> Int {
         Int(text.compactMap(\.wholeNumberValue).map(String.init).joined()) ?? 0

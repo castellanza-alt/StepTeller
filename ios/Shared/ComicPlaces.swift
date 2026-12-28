@@ -1,82 +1,38 @@
 import StepTellerCore
 import SwiftUI
 
-// What the pages draw alike: ribbons, the bed, the flag.
+// What the pages draw alike: ribbons, the flag.
 
-/// The day's road, in points of a 393 × 852 screen.
+/// The day's way to the goal.
 enum DayLine {
-    /// Width of the road; how large the bed and the flag are on it.
-    static let wide: CGFloat = 17, bedScale: CGFloat = 0.98, flagScale: CGFloat = 0.98 * 1.22
-
-    /// The road's line, by length: 0 the bed, 1 the flag.
-    static let points: [CGPoint] = {
-        let p = [(28, 784), (68, 792), (112, 782), (154, 770), (198, 780), (240, 794), (282, 786), (320, 766), (358, 758)].map { CGPoint(x: $0.0, y: $0.1) }
-        let gaps = zip(p, p.dropFirst()).map { hypot($1.x - $0.x, $1.y - $0.y) }
-        func slope(_ i: Int, _ v: (CGPoint) -> CGFloat) -> CGFloat {
-            if i == 0 { return (v(p[1]) - v(p[0])) / gaps[0] }
-            if i == p.count - 1 { return (v(p[i]) - v(p[i - 1])) / gaps[i - 1] }
-            let a = gaps[i - 1], b = gaps[i]
-            return ((v(p[i]) - v(p[i - 1])) / a * b + (v(p[i + 1]) - v(p[i])) / b * a) / (a + b)
-        }
-        var fine: [CGPoint] = []
-        for i in 0..<p.count - 1 { for step in 0..<60 {
-            let s = CGFloat(step) / 60, h = gaps[i]
-            func f(_ v: (CGPoint) -> CGFloat) -> CGFloat {
-                (2 * s * s * s - 3 * s * s + 1) * v(p[i]) + (s * s * s - 2 * s * s + s) * h * slope(i, v)
-                    + (3 * s * s - 2 * s * s * s) * v(p[i + 1]) + (s * s * s - s * s) * h * slope(i + 1, v)
-            }
-            fine.append(CGPoint(x: f(\.x), y: f(\.y)))
-        } }
-        fine.append(p[p.count - 1])
-        // the same points again, at equal distances
-        var at: [CGFloat] = [0]
-        for (a, b) in zip(fine, fine.dropFirst()) { at.append(at.last! + hypot(b.x - a.x, b.y - a.y)) }
-        length = at.last!
-        var j = 0
-        return (0...240).map { i in
-            let want = length * CGFloat(i) / 240
-            while j < at.count - 2, at[j + 1] < want { j += 1 }
-            let t = min(1, max(0, (want - at[j]) / max(0.001, at[j + 1] - at[j])))
-            return CGPoint(x: fine[j].x + (fine[j + 1].x - fine[j].x) * t, y: fine[j].y + (fine[j + 1].y - fine[j].y) * t)
-        }
-    }()
-    private(set) static var length: CGFloat = 346
-
-    /// Three notches across the road, at the quarters: they are the same before and after Slo.
+    /// Three notches, at the quarters.
     static let quarters = [0.25, 0.5, 0.75]
-    static let notches: [[CGPoint]] = quarters.map { f in
-        let a = point(f - 0.01), b = point(f + 0.01), p = point(f), turn = atan2(b.y - a.y, b.x - a.x), half = wide / 2
-        return [1, -1].map { CGPoint(x: p.x - sin(turn) * half * $0, y: p.y + cos(turn) * half * $0) }
-    }
-
-    static func point(_ f: Double) -> CGPoint {
-        let x = min(1, max(0, f)) * Double(points.count - 1), i = min(points.count - 2, Int(x)), t = CGFloat(x) - CGFloat(i)
-        return CGPoint(x: points[i].x + (points[i + 1].x - points[i].x) * t, y: points[i].y + (points[i + 1].y - points[i].y) * t)
-    }
 }
 
 extension CGContext {
-    /// A paper ribbon with its folded tails, its corner at (x, y).
-    func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, size: CGFloat, turn: CGFloat, red: Bool = false, most: CGFloat = 340, least: CGFloat = 0.75, tail: CGFloat = 10) {
+    /// A paper ribbon with its folded tails, its corner at (x, y). `filled`: yellow from the left up to there (0 … 1), with three notches at the
+    /// quarters.
+    func ribbon(_ text: String, _ x: CGFloat, _ y: CGFloat, size: CGFloat, turn: CGFloat, most: CGFloat = 340, least: CGFloat = 0.75, tail: CGFloat = 10,
+                filled: CGFloat? = nil) {
         let w = ComicType.width(text, size) + 24, h = size * 1.55
         placed(x, y, turn: turn, scale: min(1, max(least, most / (w + 2 * tail)))) {
             for (x0, v) in [(0, -1), (w, 1)] as [(CGFloat, CGFloat)] {
                 ink(.polygon([CGPoint(x: x0 - v * 9, y: 5), CGPoint(x: x0 + v * tail, y: 5), CGPoint(x: x0 + v * (tail - 5), y: 5 + h / 2), CGPoint(x: x0 + v * tail, y: 5 + h),
-                              CGPoint(x: x0 - v * 9, y: 5 + h)]), red ? Comic.redBack : Comic.paperBack, 2.2)
+                              CGPoint(x: x0 - v * 9, y: 5 + h)]), Comic.paperBack, 2.2)
             }
-            ink(CGPath(rect: CGRect(x: 0, y: 0, width: w, height: h), transform: nil), red ? Comic.redLow : Comic.paper, 2.4)
-            letters(text, w / 2, h * 0.78, size, red ? Comic.white : Comic.ink, anchor: .middle)
+            let band = CGPath(rect: CGRect(x: 0, y: 0, width: w, height: h), transform: nil)
+            ink(band, Comic.paper)
+            if let filled {
+                let full: CGFloat = w * min(1, max(0, filled))
+                ink(CGPath(rect: CGRect(x: 0, y: 0, width: full, height: h), transform: nil), Comic.yellow)
+                for q in DayLine.quarters {
+                    let at: CGFloat = w * CGFloat(q)
+                    ink(.polyline([CGPoint(x: at, y: h - 2.7), CGPoint(x: at, y: h)]), nil, 1.8)
+                }
+            }
+            ink(band, nil, 2.4)
+            letters(text, w / 2, h * 0.78, size, Comic.ink, anchor: .middle)
         }
-    }
-
-    /// Slo's bed, where the day starts, in a 40 × 40 box with its foot at (20, 39). `off`: nothing is known of the day.
-    func bed(off: Bool) {
-        let wood = off ? Comic.offWood : Comic.wood
-        ink(.drawing("M4,13 H8.5 V39 H4 Z"), wood, 2)
-        ink(.drawing("M8.5,29 H33 V35 H8.5 Z"), off ? Comic.offCream : Comic.cream, 2)
-        ink(.drawing("M9.5,29 Q8.5,22.5 13,22.5 H17 Q21.5,22.5 20.5,29 Z"), off ? Comic.offCream : Comic.white, 1.8)
-        ink(.drawing("M18.5,35 V29 Q18.5,24 23.5,24 H33 V35 Z"), off ? Comic.offRed : Comic.red, 2)
-        ink(.drawing("M33,21 H37.5 V39 H33 Z"), wood, 2)
     }
 
     /// Chequered flag: `phase` turns once for a whole wave.

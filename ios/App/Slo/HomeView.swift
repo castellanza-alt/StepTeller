@@ -160,6 +160,7 @@ struct HomeView: View {
                 try? await Task.sleep(for: .seconds(60.05 - gone))
                 minute += 1
                 store.updateSloLine()
+                if store.hoursAreOld() { store.refreshHours() }
             }
         }
     }
@@ -359,7 +360,7 @@ struct HomeView: View {
 
     private func meadow(_ light: SloLight, _ l: HomeLayout) -> some View {
         ComicCanvas(area: CGRect(x: 0, y: (l.raised ?? 632) - 10, width: 393, height: 960 - (l.raised ?? 632)), u: l.u) { [halftone] cg in
-            cg.meadow(light, top: l.raised, dots: halftone, bottom: 960)
+            cg.field(light, top: l.raised, dots: halftone, bottom: 960)
         }
         .offset(y: l.base + l.drop * l.u)
     }
@@ -400,10 +401,11 @@ struct HomeView: View {
         SignButton(sign: .bars, label: L10n.text("top.storico.vo"), center: CGPoint(x: 303, y: 82), u: u, action: onHistory).offset(y: l.top).accessibilitySortPriority(4)
         SignButton(sign: .sliders, label: L10n.text("set.title"), center: CGPoint(x: 355, y: 78), u: u, action: onSettings).offset(y: l.top).accessibilitySortPriority(3)
 
-        DayStripView(look: DayStrip.Look(light: c.light, unknown: store.lacksData, still: still, u: u), start: min(store.road.position(steps: store.walkedSteps), 1), remote: remote)
-            .frame(width: DayStrip.area.width * u, height: DayStrip.area.height * u)
+        HourStripView(look: HourStrip.Look(light: c.light, still: still, large: large, strong: contrast == .increased, u: u), hours: store.dayHours(),
+                      waits: !ready || launching, remote: remote)
+            .frame(width: HourStrip.area.width * u, height: HourStrip.area.height * u)
             .opacity(large && store.lacksData ? 0 : 1)
-            .offset(y: l.base + (DayStrip.area.minY + (large && !store.lacksData ? 12 : 0)) * u)
+            .offset(y: l.base + HourStrip.area.minY * u)
             .allowsHitTesting(false).accessibilityHidden(true)
         if store.lacksData {
             healthCard(u)
@@ -416,7 +418,7 @@ struct HomeView: View {
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
         let u = l.u, known = store.knowsToday
         if !store.lacksData {
-            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, told: speaking && store.sloLine?.tellsGoalMinutes == true, u: u, count: remote.count)
+            DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), aim: store.goal, truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, told: speaking && store.sloLine?.tellsGoalMinutes == true, u: u, count: remote.count)
                 .offset(y: l.base)
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
@@ -566,14 +568,15 @@ private struct Jump: ViewModifier {
     }
 }
 
-/// The number that counts with the road, the goal and the minutes.
+/// The number that counts with the road, the goal's ribbon that fills up with it, and the minutes.
 private struct DayNumber: View {
     let goal: String
+    let aim: Int
     /// Today's steps: the count starts from 0 with the walk, and before it that 0 is not true.
     let truth: Int
     let large, halftone: Bool
     let ribbonScale: CGFloat
-    /// Whether the ribbon with the minutes, or «Obiettivo raggiunto!», is there.
+    /// Whether the note with the minutes, or «Obiettivo raggiunto!», is there.
     let left: Bool
     /// Slo is saying the same minutes: they go, and nothing else moves.
     let told: Bool
@@ -581,10 +584,11 @@ private struct DayNumber: View {
     let count: DayCount
     var body: some View {
         let steps = LocalFormat.integer(count.steps), word = L10n.text(HomeTexts.word(count.steps)), words = count.words, untrue = count.steps == 0 && truth > 0
+        let filled: CGFloat = aim > 0 ? CGFloat(count.steps) / CGFloat(aim) : 1
         ZStack(alignment: .topLeading) {
             ZStack(alignment: .topLeading) {
                 ComicCanvas(area: CGRect(x: 0, y: large ? 540 : 630, width: 393, height: 140), u: u) { [large, halftone, goal, ribbonScale] cg in
-                    if large { cg.largeNumber(steps, word) } else { cg.number(steps, word.uppercased(), goal: goal, dots: halftone, ribbonScale: ribbonScale) }
+                    if large { cg.largeNumber(steps, word) } else { cg.number(steps, word.uppercased(), goal: goal, filled: filled, dots: halftone, ribbonScale: ribbonScale) }
                 }
                 .opacity(untrue ? 0 : 1)          // here too: with Reduce Motion the old number fades away
                 .id(count.fades ? steps : "").transition(.opacity)
@@ -599,14 +603,26 @@ private struct DayNumber: View {
                     .offset(x: 16 * u, y: 631 * u)
                     .accessibilityHidden(true)
             } else {
-                ComicCanvas(area: CGRect(x: 0, y: 795, width: 393, height: 57), u: u) { [ribbonScale] cg in
-                    cg.ribbon(words.left, 24, 812, size: 12.5 * ribbonScale, turn: -1.5, red: words.done)
-                }
-                .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
+                MinutesPaper(text: words.left, red: words.done, goal: goal, truth: truth, scale: ribbonScale, u: u)
+                    .opacity(words.done ? (left ? 1 : 0) : told ? 0 : 1)
             }
         }
         .animation(.easeOut(duration: 0.2), value: told)
         .opacity(untrue ? 0 : 1)
+    }
+}
+
+/// The minutes on their paper: on its own, so it is laid out when they change and not at every step counted.
+private struct MinutesPaper: View {
+    let text: String
+    let red: Bool
+    let goal: String
+    let truth: Int
+    let scale, u: CGFloat
+    var body: some View {
+        // where today's number leaves it room, also while a shorter one is counting
+        let places = NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: scale), note = MinutesNote(text, after: places.end, scale: scale)
+        ComicCanvas(area: CGRect(x: 100, y: 660, width: 293, height: 100), u: u) { [red] cg in cg.minutes(note, red: red) }
     }
 }
 

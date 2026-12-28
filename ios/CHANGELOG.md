@@ -7,6 +7,16 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
+## 2.1 — pubblicata il 28 dicembre 2026, build 1.273.1
+- Home (T-068, D-083): al posto della strada in basso i passi di oggi ora per ora, una capsula per ora, letti da Salute e tenuti solo in
+  memoria; «su 10.000» si riempie di giallo e i minuti stanno su un cartellino lì accanto; prato nuovo.
+- Primo avvio (T-070, D-084): una schermata in più, dopo l'obiettivo, spiega serie e Jolly con la fiamma e la carta della Home; anche in
+  «Rivedi la presentazione di Slo», non per chi aggiorna.
+- Primo avvio (T-072, D-085): nella schermata «Tu cammini, io vado avanti.» il nastro dell'obiettivo e le capsule di una mattina d'esempio,
+  che crescono mentre Slo cammina, al posto della vecchia strada.
+- Primo avvio (T-071): la schermata su serie e Jolly è tradotta nelle altre nove lingue.
+- Home (T-076): con l'orologio a 12 ore gli angoli dello schermo non tagliano più la prima e l'ultima ora sotto le capsule.
+
 ## 2.0 — pubblicata il 26 dicembre 2026, build 1.267.1
 - L'app intera nello stile di Slo (T-039, D-060): primo avvio e apertura per chi usa già NEAT, Home come strada
   (casa, tappe, bandierina), Storico, Impostazioni, feste, avvio, widget e notifiche; motore Rive 6.32.1 per le

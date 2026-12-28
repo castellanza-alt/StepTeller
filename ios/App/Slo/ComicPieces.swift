@@ -8,22 +8,30 @@ extension CGContext {
     // zero. `x` of the card comes from the caller. `large`: very large text, straight and larger.
 
     func daysSign(_ days: String, lit: Bool, large: Bool) {
+        flameSign(lit: lit, large: large)
+        letters(days, large ? 54.5 : 46.5, large ? 47.5 : 43.5, large ? 44 : 38, Comic.ink, edge: large ? 8.5 : 8)
+        letters(days, large ? 52 : 44, large ? 44 : 40, large ? 44 : 38, edge: large ? 8 : 7.5)
+    }
+    /// Without its number, as the introduction shows it.
+    func flameSign(lit: Bool, large: Bool = false) {
         placed(0, 0, scale: large ? 1.15 : 1) {
             placed(large ? 2 / 1.15 : 2.2, large ? 3 / 1.15 : 3.2) { ink(Self.flame, Comic.ink, 2.6) }
             if lit { gradient(Self.flame, Comic.buttonTop, Comic.flameLow) } else { ink(Self.flame, Comic.grey) }
             ink(Self.flame, nil, 2.6)
             ink(Self.flameHeart, lit ? Comic.yellow : Comic.greyStar)
         }
-        letters(days, large ? 54.5 : 46.5, large ? 47.5 : 43.5, large ? 44 : 38, Comic.ink, edge: large ? 8.5 : 8)
-        letters(days, large ? 52 : 44, large ? 44 : 40, large ? 44 : 38, edge: large ? 8 : 7.5)
     }
     func jollySign(_ jolly: String, full: Bool, x: CGFloat, large: Bool) {
-        placed(x, large ? 9 : 7, turn: large ? 0 : 6, scale: large ? 1.15 : 1) {
-            placed(large ? 2 / 1.15 : 2.5, large ? 3 / 1.15 : 3.5) { ink(Self.card, Comic.ink, 2.6) }
-            jollyCard(full: full)
-        }
+        cardSign(full: full, x: x, large: large)
         letters(jolly, x + (large ? 37.5 : 33), large ? 45 : 42.5, large ? 36 : 29, Comic.ink, edge: large ? 8 : 7)
         letters(jolly, x + (large ? 35.5 : 31), large ? 42 : 39.5, large ? 36 : 29, edge: large ? 7.5 : 6.5)
+    }
+    /// Without its number; without the star, its back.
+    func cardSign(full: Bool, star: Bool = true, x: CGFloat = 0, large: Bool = false) {
+        placed(x, large ? 9 : 7, turn: large ? 0 : 6, scale: large ? 1.15 : 1) {
+            placed(large ? 2 / 1.15 : 2.5, large ? 3 / 1.15 : 3.5) { ink(Self.card, Comic.ink, 2.6) }
+            jollyCard(full: full, star: star)
+        }
     }
     /// In a box of 40 × 48, its foot at (20, 47).
     private static let flame = CGPath.drawing("M21,1 Q21.72,5.36 25.11,8.89 Q28.50,12.42 31.89,16.78 Q35.28,21.14 36.00,28.00 Q36.45,33.55 34.52,37.81 "
@@ -37,10 +45,10 @@ extension CGContext {
         + "Q19.86,26.98 20.13,25.24 Q20.40,23.50 20.50,21.50 Z")
     private static let card = CGPath(roundedRect: CGRect(x: 0, y: 0, width: 24, height: 34), cornerWidth: 4, cornerHeight: 4, transform: nil)
 
-    private func jollyCard(full: Bool) {
+    private func jollyCard(full: Bool, star: Bool = true) {
         ink(Self.card, full ? Comic.red : Comic.greyCard, 2.6)
         ink(CGPath(roundedRect: CGRect(x: 3, y: 3, width: 18, height: 28), cornerWidth: 2, cornerHeight: 2, transform: nil), nil, 1, Comic.white.opacity(0.6))
-        ink(.star(12, 17, 7.6), full ? Comic.yellow : Comic.greyStar, 1.8)
+        if star { ink(.star(12, 17, 7.6), full ? Comic.yellow : Comic.greyStar, 1.8) }
     }
 
     enum RoundSign { case bars, sliders, back }
@@ -67,8 +75,8 @@ extension CGContext {
 
     /// The day's number with «PASSI» beside it and the goal's ribbon below. 80 until it is 200 wide, then smaller: the ribbon
     /// never reaches the flag.
-    func number(_ steps: String, _ word: String, goal: String, dots halftone: Bool, ribbonScale: CGFloat) {
-        let size = min(80, 80 * 200 / max(1, ComicType.width(steps, 80))), w = ComicType.width(steps, size), x = w + 14
+    func number(_ steps: String, _ word: String, goal: String, filled: CGFloat, dots halftone: Bool, ribbonScale: CGFloat) {
+        let p = NumberPlaces(steps, goal: goal, ribbonScale: ribbonScale), size = p.size, x = p.word
         let small = min(27, 27 * (393 - 22 - 16 - x) / max(1, ComicType.width(word, 27)))
         placed(22, 729, turn: -4, slant: -6) {
             letters(steps, 3, 5, size, Comic.ink, edge: 10, spacing: 1)
@@ -77,7 +85,18 @@ extension CGContext {
             letters(word, x + 2, -31, small, Comic.ink, edge: 7)
             letters(word, x, -34, small, edge: 6.5)
         }
-        ribbon(goal, 22 + x + 7, 729 - (x + 40) * 0.07 - 24, size: 14.5 * ribbonScale, turn: -4, most: 393 - 16 - (22 + x + 7))
+        ribbon(goal, p.ribbon.x, p.ribbon.y, size: 14.5 * ribbonScale, turn: -4, most: p.most, filled: filled)
+    }
+
+    /// What is left to the goal, on a small piece of paper.
+    func minutes(_ note: MinutesNote, red: Bool) {
+        let box = CGRect(origin: .zero, size: note.size)
+        func paper(_ r: CGFloat) -> CGPath { CGPath(roundedRect: box, cornerWidth: r, cornerHeight: r, transform: nil) }
+        placed(note.corner.x, note.corner.y, turn: -4) {
+            placed(2, 3) { ink(paper(3), Comic.ink) }
+            ink(paper(3), red ? Comic.redLow : Comic.paper, 2.2)
+            for line in note.lines { letters(line.text, box.midX, line.y, line.size, red ? Comic.white : Comic.ink, anchor: .middle) }
+        }
     }
 
     /// Very large text: the number alone keeps the brand's letters.
@@ -85,6 +104,50 @@ extension CGContext {
         let size = min(76, 76 * 215 / max(1, ComicType.width(steps, 76))), x = 34 + ComicType.width(steps, size)
         letters(steps, 20, 619, size, edge: 9)
         letters(word, x, 617, min(30, 30 * (377 - x) / max(1, ComicType.width(word, 30, rounded: true))), edge: 7, rounded: true)
+    }
+
+    /// The meadow of the Home, under the hours (T-068): a soft light from above, two hills, rays at the sides. Its edge as in `meadow`.
+    func field(_ light: SloLight, top: CGFloat?, dots halftone: Bool, bottom: CGFloat) {
+        let c = Comic.field(light), left = top ?? 669, right = top ?? 641
+        let ground = CGPath.polygon([CGPoint(x: -5, y: left + 4), CGPoint(x: 398, y: right + 4), CGPoint(x: 398, y: bottom), CGPoint(x: -5, y: bottom)])
+        saveGState()
+        addPath(ground); clip()
+        let stops: [Gradient.Stop] = [.init(color: c.top, location: 0), .init(color: c.middle, location: 0.45), .init(color: c.low, location: 1)]
+        let high: CGFloat = min(left, 650)
+        gradient(stops, from: top == nil ? 650 : high, to: 854)
+        ink(.drawing("M-5,692 Q90,668 190,700 Q290,732 398,722 V752 Q300,722 200,744 Q100,766 -5,742 Z"), c.hillHigh)
+        ink(.drawing("M120,746 Q230,742 300,722 Q370,702 398,706 V738 Q300,752 230,752 Q160,752 120,746 Z"), c.hillLow)
+        if halftone {
+            let all = CGMutablePath()
+            let rows = Int((bottom - right) / 3)
+            for row in 0..<rows {
+                let first: CGFloat = CGFloat(row % 2) * 3, y: CGFloat = right + CGFloat(row) * 3 - 0.75
+                for x: CGFloat in stride(from: first, to: 396, by: 6) { all.addEllipse(in: CGRect(x: x - 0.75, y: y, width: 1.5, height: 1.5)) }
+            }
+            ink(all, c.dots)
+            var random = SeededRandom(seed: 4)
+            let rays = CGMutablePath()
+            for side in [CGFloat(0), 1] {
+                for i in 0..<17 {
+                    let off = CGFloat.random(in: -2...2, using: &random), long = CGFloat.random(in: 26...62, using: &random), half = CGFloat.random(in: 1.6...3.8, using: &random)
+                    let y: CGFloat = 664 + CGFloat(i) * 7.2 + off
+                    let lean: CGFloat = (712 - y) * 0.3, tip: CGFloat = y + lean - 12 * side, foot: CGFloat = y - 16 * side
+                    // the last on the left is short and steep: it crossed the one above, and the two made a wedge
+                    if side == 0, i == 16 { continue }
+                    let edge: CGFloat = side == 0 ? -2 : 395, end: CGFloat = side == 0 ? long : 393 - long
+                    let ray: [CGPoint] = [CGPoint(x: edge, y: foot - half), CGPoint(x: end, y: tip), CGPoint(x: edge, y: foot + half)]
+                    rays.addPath(.polygon(ray))
+                }
+            }
+            ink(rays, c.rays)
+        }
+        restoreGState()
+        slantedEdge(left, right)
+    }
+    private func slantedEdge(_ left: CGFloat, _ right: CGFloat) {
+        let edge = CGPath.polygon([CGPoint(x: -10, y: left), CGPoint(x: 403, y: right)])
+        ink(edge, nil, 13)
+        ink(edge, nil, 7, Comic.white)
     }
 
     /// The meadow under the road, with its white edge: slanted, or straight and higher (`top`).
@@ -98,9 +161,7 @@ extension CGContext {
             let grass = CGPath.drawing("M\(x),\(y) L\(x - 3),\(y - 7) M\(x + 2),\(y) V\(y - 9) M\(x + 4),\(y) L\(x + 8),\(y - 7)")
             ink(grass, nil, 1.8, c.dots.opacity(0.75))
         }
-        let edge = CGPath.polygon([CGPoint(x: -10, y: left), CGPoint(x: 403, y: right)])
-        ink(edge, nil, 13)
-        ink(edge, nil, 7, Comic.white)
+        slantedEdge(left, right)
     }
 
     /// The pointed bubble, for a shout only.
@@ -108,6 +169,95 @@ extension CGContext {
         let cx: CGFloat = 128, cy: CGFloat = 386
         cloud(CGPoint(x: cx, y: cy), CGSize(width: 89, height: 31), tip: CGPoint(x: 124, y: 438), dots: halftone)
         placed(cx, cy + 10, turn: -4, scale: min(1, 150 / ComicType.width(text, 27))) { letters(text, 0, 0, 27, Comic.redLow, anchor: .middle) }
+    }
+}
+
+/// Where the parts of the day's number stand: 80 until it is 200 wide, then smaller.
+struct NumberPlaces {
+    let size: CGFloat
+    /// «PASSI», from the number's corner; the ribbon, the room it has, where its tail ends.
+    let word: CGFloat, ribbon: CGPoint, most: CGFloat, end: CGFloat
+    init(_ steps: String, goal: String, ribbonScale: CGFloat) {
+        let full: CGFloat = max(1, ComicType.width(steps, 80))
+        size = min(80, 80 * 200 / full)
+        word = ComicType.width(steps, size) + 14
+        let down: CGFloat = (word + 40) * 0.07
+        ribbon = CGPoint(x: 22 + word + 7, y: 729 - down - 24)
+        most = 393 - 16 - ribbon.x
+        let w: CGFloat = ComicType.width(goal, 14.5 * ribbonScale) + 24
+        let shrunk: CGFloat = min(1, max(0.75, most / (w + 20)))
+        end = ribbon.x + (w + 10) * shrunk
+    }
+}
+
+/// The minutes to the goal on their piece of paper (T-068): beside the ribbon on two or three lines, the one with the number larger; where the
+/// ribbon leaves no room, one line under it.
+struct MinutesNote {
+    struct Line { let text: String, size: CGFloat, y: CGFloat }
+    private struct Piece { let text: String, size: CGFloat, width: CGFloat, numbered: Bool }
+    let lines: [Line], size: CGSize, corner: CGPoint
+
+    /// `after`: where the ribbon ends, with today's number and not with the one that is counting.
+    init(_ text: String, after end: CGFloat, scale: CGFloat) {
+        // what is seen, turned and with its shadow, ends 14 from the edge of the screen
+        func right(_ height: CGFloat) -> CGFloat { 393 - 14 - 3.1 - height * 0.07 }
+        // whole words, never after the hyphen of «38-minute», and not where the text itself says no
+        let words = Set(ComicType.breaks(text, kCFStringTokenizerUnitWordBoundary)), marked = text as NSString
+        var cuts: [Int] = []
+        for cut in ComicType.breaks(text) where words.contains(cut) && marked.character(at: cut - 1) != 45 {
+            let before: String = LineRule.spoken(marked.substring(to: cut))
+            cuts.append((before as NSString).length)
+        }
+        let text = LineRule.spoken(text), all = text as NSString, places = ComicType.places(text)
+        let plain: CGFloat = text.contains(where: { $0.isNumber }) ? 8.8 : 11.5
+        func lines(_ at: [Int], _ scale: CGFloat) -> [Piece] {
+            var out: [Piece] = [], from = 0
+            for to in at + [all.length] {
+                var a = from, b = to
+                from = to
+                while a < b, all.character(at: a) == 32 { a += 1 }
+                while a < b, all.character(at: b - 1) == 32 { b -= 1 }
+                let line: String = all.substring(with: NSRange(location: a, length: b - a)), numbered: Bool = line.contains(where: { $0.isNumber })
+                let size: CGFloat = (numbered ? 12.8 : plain) * scale, long: CGFloat = places[b] - places[a]
+                out.append(Piece(text: line, size: size, width: long * size / 10, numbered: numbered))
+            }
+            return out
+        }
+        var two: [[Int]] = [], three: [[Int]] = []
+        for (i, cut) in cuts.enumerated() {
+            two.append([cut])
+            for next in cuts.dropFirst(i + 1) { three.append([cut, next]) }
+        }
+        // a little smaller before giving up the paper
+        let tries: [(splits: [[Int]], scale: CGFloat)] = [(two, scale), (three, scale), (three, scale * 0.95), (three, scale * 0.9)]
+        for (splits, scale) in tries where !splits.isEmpty {
+            // with the number only its unit, then the narrowest
+            var best: [Piece] = [], number: CGFloat = .infinity, widest: CGFloat = .infinity
+            for split in splits {
+                let pieces = lines(split, scale)
+                let n: CGFloat = pieces.first(where: { $0.numbered })?.width ?? 0
+                var w: CGFloat = 0
+                for piece in pieces { w = max(w, piece.width) }
+                if n < number || (n == number && w < widest) { best = pieces; number = n; widest = w }
+            }
+            var y: CGFloat = 1.5 * scale, placed: [Line] = []
+            for line in best { y += line.size * 1.06; placed.append(Line(text: line.text, size: line.size, y: y)); y += 1.2 * scale }
+            let box = CGSize(width: max(52, widest + 10), height: y + 3 * scale)
+            let x: CGFloat = right(box.height) - box.width
+            guard x - 1.1 >= end + 5 else { continue }
+            self.lines = placed
+            size = box
+            // its middle where the approved drawing has it
+            corner = CGPoint(x: x, y: 700 - box.height / 2)
+            return
+        }
+        let full: CGFloat = 10.8, natural: CGFloat = max(1, ComicType.width(text, full)), one: CGFloat = min(full, full * 210 / natural)
+        let wide: CGFloat = ComicType.width(text, one) + 14, h: CGFloat = one * 1.55
+        self.lines = [Line(text: text, size: one, y: h * 0.77)]
+        size = CGSize(width: wide, height: h)
+        // under the slanted foot of the number
+        let x: CGFloat = right(h) - wide, up: CGFloat = (x - 22) * 0.07
+        corner = CGPoint(x: x, y: 742 - up)
     }
 }
 
@@ -138,11 +288,8 @@ struct ButtonPlate: Equatable {
     /// The most even break among the ones the language allows.
     private func halves(_ text: String) -> [String] {
         let all = text as NSString
-        let words = CFStringTokenizerCreate(nil, all, CFRange(location: 0, length: all.length), kCFStringTokenizerUnitLineBreak, CFLocaleCopyCurrent())
         var best = [text], width = CGFloat.infinity
-        while CFStringTokenizerAdvanceToNextToken(words) != [] {
-            let cut = CFStringTokenizerGetCurrentTokenRange(words).location
-            guard cut > 0 else { continue }
+        for cut in ComicType.breaks(text) {
             let pair = [all.substring(to: cut), all.substring(from: cut)].map { $0.trimmingCharacters(in: .whitespaces) }
             let w = pair.map { ComicType.width($0, 20, rounded: large) }.max() ?? 0
             if w < width { (best, width) = (pair, w) }

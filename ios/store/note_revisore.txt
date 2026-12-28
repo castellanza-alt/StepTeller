@@ -7,8 +7,8 @@ NEAT is a simple daily step-goal app for anyone who wants to walk more, outdoors
 
 2. HOW TO USE THE APP
 - No login, account or demo credentials are needed.
-- First launch: a short introduction by Slo, the tortoise who guides the user. She asks for a name (optional, can be skipped), shows how the road works, asks for read-only Apple Health access, helps set the daily goal and offers an evening reminder; notification permission is requested when the user taps "Yes, remind me". People updating from 1.x see a shorter version, once.
-- Home: Slo walks along the day's road, from her bed to the finish line, as today's steps grow; speech bubbles say how many steps or walking minutes are left. Tap Slo to make her talk. With no Health data, she says "I can't see your steps." and an OPEN SETTINGS button appears.
+- First launch: a short introduction by Slo, the tortoise who guides the user. She asks for a name (optional, can be skipped), shows how the day's steps fill the goal, asks for read-only Apple Health access, helps set the daily goal, explains the streak and Jokers, and offers an evening reminder; notification permission is requested when the user taps "Yes, remind me". People updating from 1.x see a shorter version, once.
+- Home: Slo walks along the day's road as today's steps grow; speech bubbles say how many steps or walking minutes are left. Below her, a chart shows today's steps hour by hour, one bar per hour. Tap Slo to make her talk. With no Health data, she says "I can't see your steps." and an OPEN SETTINGS button appears.
 - History and Settings open from Home. Settings: name, daily goal, walking pace, notifications, theme, units, Streak & Jokers, Backup (JSON file via share sheet and file picker), Privacy, Support, Replay Slo's introduction.
 - Widgets: Home Screen (small, medium) and Lock Screen.
 
@@ -26,11 +26,10 @@ Same everywhere, except language (10 localizations, English fallback) and defaul
 5. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not applicable. Not a medical device; no third-party protected material; fonts under the SIL Open Font License.
 
-NEW IN 2.0
-- A completely new look: Slo, an animated tortoise, and an illustrated comic-book city that changes light through the day. In this version it is winter: snow, and a scarf for Slo.
-- Slo tells the user whether today's steps are ahead of or behind their usual day. This is computed on the device from Health history and never leaves it.
-- New introduction, History, Settings and widgets; new app icon.
-- From Dec 25 to Jan 6, the first time the app is opened, the user receives one free Joker as a gift.
+NEW IN 2.1
+- Home: today's steps hour by hour, read from Health (read-only) and kept only in memory, never stored or sent. The goal ribbon fills up as the user walks.
+- Introduction: one more screen explains the streak and Jokers.
+- Seasonal look, as in 2.0: snow, and a scarf for Slo. From Dec 25 to Jan 6, the first time the app is opened, the user receives one free Joker as a gift.
 - Existing users keep their goal, streak and Jokers.
 
 6. IN-APP PURCHASES

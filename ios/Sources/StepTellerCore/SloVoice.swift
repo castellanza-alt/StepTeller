@@ -8,6 +8,8 @@ public struct SloLine: Sendable, Equatable {
     public init(id: String, phrase: Phrase) { self.id = id; self.phrase = phrase }
     /// She says how many minutes are left to the goal: the ribbon under the road does not say it again (D-076).
     public var tellsGoalMinutes: Bool { SloTexts.goalMinutes.contains(phrase.key) }
+    /// The phrase of the day of a feast.
+    public var isFeast: Bool { id.hasPrefix(SloVoice.feastId + ".") }
 }
 
 /// What Slo can talk about in the Home (T-048-testi).
@@ -121,11 +123,15 @@ public enum SloVoice {
         return all.indices.contains(i) ? SloLine(id: id, phrase: all[i]) : nil
     }
 
-    public static func touched(day: Int, avoiding last: String? = nil) -> SloLine {
-        pick("touch", touch, day: day, avoiding: last)
+    public static func touched(day: Int, feast: Feast? = nil, avoiding last: String? = nil) -> SloLine {
+        pick("touch", touch(feast), day: day, avoiding: last)
     }
 
-    static let touch = (SloTexts.touch + SeasonTexts.touch).map { Phrase($0) }
+    static func touch(_ feast: Feast? = nil) -> [Phrase] { (SloTexts.touch + SeasonTexts.touch(feast)).map { Phrase($0) } }
+
+    /// The phrase of the day of a feast (T-078). It has no minutes in it: those under the road stay (`tellsGoalMinutes`).
+    public static func feast(_ f: Feast) -> SloLine { SloLine(id: "\(feastId).\(f.rawValue)", phrase: Phrase(SeasonTexts.day(f))) }
+    static let feastId = "feast"
 
     private static func pick(_ key: String, _ all: [Phrase], day: Int, avoiding last: String?) -> SloLine {
         var i = ((day % all.count) + all.count) % all.count

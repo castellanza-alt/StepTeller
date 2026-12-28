@@ -136,6 +136,8 @@ struct HomeView: View {
         view
         .onChange(of: store.sloLine) { old, new in
             guard let new, old != nil, ready, old?.id != new.id else { return }
+            // VoiceOver says it when it is seen, also as the first of the day
+            if new.isFeast { untold = false; if !walking, !flagWaits, !remote.isWalking { speak() }; return }
             if walking || flagWaits || remote.isWalking { untold = true; return }
             speak()
             UIAccessibility.post(notification: .announcement, argument: L10n.plain(new.phrase))
@@ -147,6 +149,16 @@ struct HomeView: View {
         .onChange(of: jolly) { old, new in
             let s = store.history.streak
             if ready, !still, new == old + 1, s.todayReached, s.jollyEarnedDays.last == s.day, store.walkedSteps >= store.goal { jollyJumps += 1 }
+        }
+        .task(id: tellsFeast) {
+            // seen, not only there: under the face or a card it does not count
+            guard tellsFeast, let line = store.sloLine else { return }
+            // after what VoiceOver says of a screen just opened
+            try? await Task.sleep(for: .seconds(0.6))
+            guard !Task.isCancelled else { return }
+            UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase))
+            try? await Task.sleep(for: .seconds(2.4))
+            if !Task.isCancelled { store.toldFeast() }
         }
         .task(id: c.light) {
             try? await Task.sleep(for: .seconds(1))
@@ -168,6 +180,9 @@ struct HomeView: View {
     /// Her words are there: not on her way, nor with the road moved or a celebration.
     private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
 
+    /// The phrase of the feast is on screen (T-078).
+    private var tellsFeast: Bool { ready && speaking && store.sloLine?.isFeast == true }
+
     /// Until Slo gets to the flag today does not count: it would tell the ending.
     private var streak: Int {
         store.history.streak.shownStreak(arrived: store.walkedSteps >= store.goal && !untoldFlag, today: Calendar.current.startOfDay(for: Date()))
@@ -186,6 +201,7 @@ struct HomeView: View {
         s.moon = l.raised == nil && !l.short && !open
         // she lies down again after the face
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+        s.falls = store.feast()?.falls ?? .snow
         s.hidden = face?.hidesSlo == true
         s.appears = face?.cut == true && !still ? 0.15 : 0
         let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle

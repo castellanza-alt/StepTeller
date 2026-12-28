@@ -41,3 +41,23 @@ Director, 28/12/2026. **Developer.** Ramo `task/T-078-feste`, da `main`. Decisio
 Primo pezzo subito, senza aspettare i disegni: punti 1, 5, 6 e 7 con segnaposto. PR in bozza verso `main`. Un simulatore alla volta, spento alla fine. File pesanti in `/Volumes/SSD/Temp/NEAT/t078/`. Nessuna unione, nessuna build.
 
 ## Esito
+
+### Prima parte (Developer, 28/12/2026): punti 1, 2, 5, 6 e 7
+- **Regola:** `Sources/StepTellerCore/Feast.swift`, funzione pura: data, fuso e lingua dell'app → festa o nessuna. Anno scritto (2027), numeri gregoriani anche se il telefono usa un altro calendario. Prove in `FeastTests`: ogni giorno
+  della tabella dal primo all'ultimo secondo, nelle tre colonne e in quattro fusi (dalle Kiribati alle Hawaii), tutto il 2026 e il 2028, quattro calendari non gregoriani.
+- **Frase del giorno:** la dice Slo alla prima apertura, resta circa 8 secondi da quando si vede, poi tornano le frasi di sempre. Vale come detta dopo 3 secondi sullo schermo: se l'app si chiude prima, la ridice.
+  Se Slo dorme (dalle 22, o dalle 20:30 a obiettivo raggiunto) o mancano i dati di Salute, non la dice: resta per dopo, nello stesso giorno. La fascetta coi minuti resta visibile.
+- **Frasi al tocco:** nei giorni di Carnevale e Capra le due invernali lasciano il posto a quella della festa. A San Valentino la tabella non ne ha una: restano le due invernali.
+- **Mezzanotte con l'app aperta e ritorno il giorno dopo:** cambiano da sole la frase e quello che scende, con una dissolvenza di 0,8 s. Nessun riavvio.
+- **«Prova le feste»:** in Impostazioni, sotto Tema. Solo in memoria: a ogni avvio torna su Oggi, e non consuma la frase del giorno vero. Riconoscimento di TestFlight ripreso da 51002db; nel dubbio l'app si comporta come quella dello store.
+- **Segnaposto:** stelle filanti e cuori sono forme disegnate in `Snow.swift`, da sostituire con immagini e misure di T-077. La neve di sempre non cambia. L'accessorio non si vede ancora: c'è solo il suo numero (0, 1, 2) in `Feast.wear`.
+- **Testi:** le cinque frasi sono nel foglio 2.0 e in `in_attesa.txt`; finché non arriva T-079 le altre lingue le mostrano in italiano.
+
+**Da decidere (Director):** chi controlla l'app da Apple usa di solito lo stesso tipo di ricevuta di TestFlight, quindi potrebbe vedere la riga «Prova le feste», in italiano. L'app scaricata dallo store no.
+Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'invio ad Apple.
+
+**Revisione indipendente:** un difetto, corretto: con VoiceOver la frase del giorno passava senza essere letta. Ora viene annunciata quando compare. Non provato con VoiceOver acceso.
+
+**Da sapere per la prova di William:** la sera, quando Slo dorme, «Prova le feste» cambia quello che scende ma lei non dice la frase. Va provata di giorno.
+
+**Resta da fare:** sfondi delle feste (aggiunta di William, punto 3), accessorio e forme definitive (T-077), traduzioni (T-079), fotogrammi al secondo coi disegni veri, scatti finali delle tre feste.

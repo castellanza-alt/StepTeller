@@ -106,8 +106,8 @@ final class PaintedRoad {
 
     private func stir() { life?.alive = alive && !asleep; snow.moving = alive && !asleep }
 
-    /// `still`: Reduce Motion, nothing falls.
-    func lay(light: SloLight, still: Bool, at new: Place, camera: CGFloat) {
+    /// `falls`: what comes down today; the snow only if the season has it. `still`: Reduce Motion, nothing falls.
+    func lay(light: SloLight, falls: Feast.Falls, still: Bool, at new: Place, camera: CGFloat) {
         let first = here.size == .zero, relit = light != self.light, moved = new != here
         self.light = light
         here = new
@@ -118,7 +118,8 @@ final class PaintedRoad {
             if relit { ask(p, i, tile) }            // the old light stays until the new one is ready
         } }
         if moved || relit { hangMoon() }
-        snow.lay(light: map.falls?.what == .snow && !still ? light : nil, width: new.size.width, z: z, feet: new.feet)
+        let falling: Bool = !still && (falls != .snow || map.falls?.what == .snow)
+        snow.lay(falling ? falls : nil, light: light, width: new.size.width, z: z, feet: new.feet)
         life?.lay(light: light, z: z, top: here.feet - map.feet * z)
         // the first frame is whole
         place(camera, now: first)

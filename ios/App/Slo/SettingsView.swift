@@ -98,6 +98,8 @@ struct SettingsView: View {
             SloTabs(items: ThemeMode.allCases.map { ($0.rawValue, $0.label) }, selection: $themeMode)
             note(L10n.text("set.theme.sky"))
 
+            if Onboarding.isTestFlight { feasts }
+
             SectionTitle(L10n.text("set.units.section"))
             SloTabs(items: [(UnitPreference.automatic, L10n.text("set.units.auto")), (.kilometers, L10n.text("set.units.km")),
                             (.miles, L10n.text("set.units.mi"))], selection: $store.unitPreference)
@@ -187,6 +189,13 @@ struct SettingsView: View {
     }
 
     // MARK: pieces
+
+    /// The feasts before their day (T-078), only in the app that comes from TestFlight, and only in Italian. What is chosen here is not saved.
+    @ViewBuilder private var feasts: some View {
+        @Bindable var store = store
+        SectionTitle("Prova le feste")
+        SloTabs(items: [(nil, "Oggi"), (.carnival, "Carnevale"), (.goat, "Capra"), (.hearts, "San Valentino")] as [(Feast?, String)], selection: $store.triedFeast)
+    }
 
     private func row<Value: View>(_ title: String, @ViewBuilder value: () -> Value) -> some View {
         let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 12))

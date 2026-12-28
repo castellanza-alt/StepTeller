@@ -11973,6 +11973,66 @@
         }
       }
     },
+    "season.carnival.day" : {
+      "comment" : "Home, fumetto di Slo. Slo lo dice da sola alla prima apertura di ogni giorno di Carnevale (4 e 7-9 febbraio 2027): ha una mascherina alzata sulla fronte. Limite: ≤ 80.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È Carnevale: oggi si cammina in maschera."
+          }
+        }
+      }
+    },
+    "season.carnival.touch" : {
+      "comment" : "Home, fumetto di Slo. Si tocca Slo nei giorni di Carnevale: ha una mascherina alzata sulla fronte. Limite: ≤ 80.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la maschera non mi riconosce nessuno. Vero?"
+          }
+        }
+      }
+    },
+    "season.goat.day" : {
+      "comment" : "Home, fumetto di Slo. Slo lo dice da sola alla prima apertura di ogni giorno dell'anno della Capra (dal 5 febbraio 2027): ha un cappuccio di lana con le cornine. Limite: ≤ 80.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È l'anno della Capra. Io resto tartaruga."
+          }
+        }
+      }
+    },
+    "season.goat.touch" : {
+      "comment" : "Home, fumetto di Slo. Si tocca Slo nei giorni dell'anno della Capra: ha un cappuccio di lana con le cornine. Limite: ≤ 80.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con queste corna vado piano lo stesso."
+          }
+        }
+      }
+    },
+    "season.hearts.day" : {
+      "comment" : "Home, fumetto di Slo. Slo lo dice da sola alla prima apertura del 14 febbraio 2027: scendono cuori. La frase non nomina la festa. Limite: ≤ 80.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due passi con chi ti vuole bene? Vengo anch'io."
+          }
+        }
+      }
+    },
     "season.touch.cold" : {
       "comment" : "Home, fumetto di Slo. Si tocca Slo, d'inverno. Cambia con la stagione. Limite: ≤ 80.",
       "extractionState" : "manual",

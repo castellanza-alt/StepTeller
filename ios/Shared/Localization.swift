@@ -5,6 +5,9 @@ import StepTellerCore
 /// makes the catalogs: `App/Localizable.xcstrings`, and `Shared/Widget.xcstrings` for widgets and notifications, in both the app and the
 /// extension (`Phrase.table`). No text is written in the code, and `TextsTests` looks for them.
 enum L10n {
+    /// The language the app is in, among its own ten: not the phone's region.
+    static let language = Bundle.main.preferredLocalizations.first ?? "it"
+
     static func text(_ key: String) -> String { text(Phrase(key)) }
 
     static func text(_ p: Phrase) -> String {

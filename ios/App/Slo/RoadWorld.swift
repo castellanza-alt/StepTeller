@@ -15,6 +15,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         /// Whether the moon has room over the mountain.
         var moon = true
         var asleep = false
+        /// What comes down from the sky today (`Feast`).
+        var falls = Feast.Falls.snow
         /// A celebration is on: the world comes closer around her feet.
         var focus: Focus?
         var party: Bool { focus != nil }
@@ -709,7 +711,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
         scroll.contentSize = CGSize(width: bounds.width + (cameras.upperBound - cameras.lowerBound) * z, height: 1)
-        painted?.lay(light: scene.light, still: scene.still, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
+        painted?.lay(light: scene.light, falls: scene.falls, still: scene.still, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
         painted?.alive = active && !scene.still
         raiseFlag()
         laid = true

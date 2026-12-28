@@ -14,23 +14,25 @@ final class TextsTests: XCTestCase {
     private static let allowed: [String: Set<String>] = [
         "*": ["NEAT", "Slo"],
         // the core and the app underneath: names of states, prefixes, files, formats
-        "SloVoice.swift": ["touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
+        "SloVoice.swift": ["feast", "touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
         "RoastPlan.swift": ["roast.", "stepteller.roast."], "StreakEvents.swift": ["earned", "goal", "used", "stepteller.event."],
         "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"],
         "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "units"],
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],
+        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["ko", "zh"],
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
         "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
         "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "light", "luna"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
-        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["fall", "lands", "opacity", "sway"],
+        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["change", "fall", "lands", "opacity", "sway"],
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],
-        "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
+        // «Prova le feste» is only in the app from TestFlight, in Italian (T-078)
+        "SettingsView.swift": ["Prova le feste", "Oggi", "Carnevale", "Capra", "San Valentino", "CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
         "SloFigure.swift": ["annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
@@ -214,7 +216,8 @@ final class TextsTests: XCTestCase {
             let now = Date(), day = DayKey.of(now, minusDays: back, calendar: .current)
             say(SloVoice.jollyUsed(day: day, streak: 3, now: now, calendar: .current))
         }
-        (SloVoice.touch + [SloVoice.flagShout, HomeTexts.back, HomeTexts.ahead, HomeTexts.done, SloVoice.historyDay(.text("Sabato"), steps: 1, goal: 10_000, status: .missed, isToday: false)]).forEach(say)
+        for feast in Feast.allCases { say(SloVoice.feast(feast).phrase); SloVoice.touch(feast).forEach(say) }
+        (SloVoice.touch() + [SloVoice.flagShout, HomeTexts.back, HomeTexts.ahead, HomeTexts.done, SloVoice.historyDay(.text("Sabato"), steps: 1, goal: 10_000, status: .missed, isToday: false)]).forEach(say)
 
         let core = try SwiftFile.all(in: ["Sources"]).flatMap(\.literals).map(\.text).filter { app[$0] != nil }
         XCTAssertEqual(Set(core).subtracting(said).sorted(), [], "mai dette in questa prova")

@@ -85,6 +85,11 @@ extension StepsStore {
         if let until = touchLineUntil, Date() < until { return }
         touchLineUntil = nil
         guard knowsToday else { return }
+        if let feast = dueFeast(now: now) {
+            let line = SloVoice.feast(feast)
+            if sloLine != line { sloLine = line }
+            return
+        }
         let today = DayKey.of(now, calendar: .current), day = sloDay(now: now)
         let saved = (defaults.string(forKey: Keys.line) ?? "").split(separator: "|").map(String.init)
         let last = saved.count == 2 ? saved[1] : nil
@@ -100,15 +105,38 @@ extension StepsStore {
     /// A tap on Slo: her line stays 6 s, then the one of the situation comes back. Asleep she keeps to her night words.
     func touchSlo() {
         guard !isSloAsleep() else { return }
-        let until = Date().addingTimeInterval(6)
+        sloLine = SloVoice.touched(day: Int.random(in: 0..<600), feast: feast(), avoiding: sloLine?.id)
+        keepLine(6)
+    }
+
+    /// The line of now stays that long, whatever happens meanwhile.
+    private func keepLine(_ seconds: Double) {
+        let until = Date().addingTimeInterval(seconds)
         touchLineUntil = until
-        sloLine = SloVoice.touched(day: Int.random(in: 0..<600), avoiding: sloLine?.id)
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(6.05))
+            try? await Task.sleep(for: .seconds(seconds + 0.05))
             guard let self, self.touchLineUntil == until else { return }
             self.touchLineUntil = nil
             self.updateSloLine()
         }
+    }
+
+    // MARK: feasts (T-078)
+
+    func feast(now: Date = AppClock.now()) -> Feast? { triedFeast ?? Feast.on(now, language: L10n.language, calendar: .current) }
+
+    /// Its phrase is still to say today. Not in her sleep, nor while she is asking for the steps: it waits for her.
+    private func dueFeast(now: Date) -> Feast? {
+        guard let feast = feast(now: now), !lacksData, !isSloAsleep(now: now) else { return nil }
+        let said = triedFeast == nil ? defaults.string(forKey: Keys.feast) == DayKey.of(now, calendar: .current) : triedFeastSaid
+        return said ? nil : feast
+    }
+
+    /// It has been on screen long enough to be read: said for today, it stays a little longer and then the usual ones come back.
+    func toldFeast(now: Date = AppClock.now()) {
+        guard sloLine?.isFeast == true else { return }
+        if triedFeast == nil { defaults.set(DayKey.of(now, calendar: .current), forKey: Keys.feast) } else { triedFeastSaid = true }
+        keepLine(5)
     }
 
     // MARK: how far she had walked

@@ -1,3 +1,4 @@
+import StepTellerCore
 import UIKit
 
 /// State of the introduction (UserDefaults, on this phone only).
@@ -26,6 +27,15 @@ enum Onboarding {
         defaults.set(true, forKey: enteredKey)
         return false
     }
+
+    /// Installed from TestFlight (`Opening`). Debug: `-stepteller.debugTestFlight 1` as from TestFlight, `0` as from the store.
+    static let isTestFlight: Bool = {
+        #if DEBUG
+        if UserDefaults.standard.object(forKey: "stepteller.debugTestFlight") != nil { return UserDefaults.standard.bool(forKey: "stepteller.debugTestFlight") }
+        #endif
+        return Opening.isTestFlight(receipt: Bundle.main.appStoreReceiptURL?.lastPathComponent,
+                                    hasProfile: Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") != nil)
+    }()
 
     /// The app installed now, as iOS keeps it: another folder at every installation and update, also of the same build.
     private static let installedKey = "stepteller.installed"

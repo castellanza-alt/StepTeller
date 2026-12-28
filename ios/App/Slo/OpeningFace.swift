@@ -24,6 +24,7 @@ final class OpeningFace {
     /// Seconds of the film gone by more than the usual ones.
     @ObservationIgnored private var ahead = 0.0
     @ObservationIgnored private var night = false
+    @ObservationIgnored private var wear = Feast.Wear.nothing
     @ObservationIgnored private var ending: CheckedContinuation<Void, Never>?
     /// 0 while she is close, 1 in her place: told at every frame.
     @ObservationIgnored var moved: (Double) -> Void = { _ in }
@@ -40,17 +41,18 @@ final class OpeningFace {
     var hidesSlo: Bool { stage.rawValue < Stage.under.rawValue }
 
     /// Not for an app woken up in the background, where nobody sees anything: then `isReady` asks again.
-    func load(night: Bool) {
+    func load(night: Bool, wear: Feast.Wear) {
         self.night = night
+        self.wear = wear
         guard stage == .waiting, scene.state == .empty, UIApplication.shared.applicationState != .background else { return }
-        scene.load(night: night, from: FaceFilm.starts)
+        scene.load(night: night, wear: wear, from: FaceFilm.starts)
     }
 
     /// Drawn and with the app in front, in time (`Opening.patience`).
     func isReady() async -> Bool {
         let limit = CACurrentMediaTime() + Opening.patience(firstLaunch: Onboarding.isFirstLaunch)
         while stage == .waiting, scene.state != .failed {
-            load(night: night)
+            load(night: night, wear: wear)
             if scene.state == .ready, UIApplication.shared.applicationState == .active { return true }
             // after the look: with the phone busy a turn may be long, and she may have become ready in it
             if CACurrentMediaTime() >= limit { break }

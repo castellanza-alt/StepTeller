@@ -21,7 +21,7 @@ final class TextsTests: XCTestCase {
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],
-        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["ko", "zh"],
+        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["hans", "ko", "zh"],
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
@@ -35,8 +35,8 @@ final class TextsTests: XCTestCase {
         "SettingsView.swift": ["Prova le feste", "Oggi", "Carnevale", "Capra", "San Valentino", "CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
-        "SloFigure.swift": ["annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
-        "IntroScene.swift": ["Entrata", "intro", "notte", "riv", "slo-entrata.riv: "],
+        "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
+        "IntroScene.swift": ["Entrata", "accessorio", "intro", "notte", "slo-entrata.riv: "],
         // the log, for who develops
         "EventNotifier.swift": ["events", "events:  marked, not sent (on: , allowed: , app open: )", "events:  sent", " for 08:00", "events:  withdrawn, no longer true"],
         "WidgetReminder.swift": ["reminder", "widget: no reminder pending for today", "widget: goal reached with  steps, reminder cancelled",

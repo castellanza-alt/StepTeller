@@ -52,7 +52,7 @@ Primo pezzo subito, senza aspettare i disegni: punti 1, 5, 6 e 7 con segnaposto.
 - **Frasi al tocco:** nei giorni di Carnevale e Capra le due invernali lasciano il posto a quella della festa. A San Valentino la tabella non ne ha una: restano le due invernali.
 - **Mezzanotte con l'app aperta e ritorno il giorno dopo:** cambiano da sole la frase e quello che scende, con una dissolvenza di 0,8 s. Nessun riavvio.
 - **«Prova le feste»:** in Impostazioni, sotto Tema. Solo in memoria: a ogni avvio torna su Oggi, e non consuma la frase del giorno vero. Riconoscimento di TestFlight ripreso da 51002db; nel dubbio l'app si comporta come quella dello store.
-- **Segnaposto:** stelle filanti e cuori sono forme disegnate in `Snow.swift`, da sostituire con immagini e misure di T-077. La neve di sempre non cambia. L'accessorio non si vede ancora: c'è solo il suo numero (0, 1, 2) in `Feast.wear`.
+- **Segnaposto:** stelle filanti e cuori sono forme disegnate in `Snow.swift`, da sostituire con immagini e misure di T-077. La neve di sempre non cambia.
 - **Testi:** le cinque frasi sono nel foglio 2.0 e in `in_attesa.txt`; finché non arriva T-079 le altre lingue le mostrano in italiano.
 
 **Da decidere (Director):** chi controlla l'app da Apple usa di solito lo stesso tipo di ricevuta di TestFlight, quindi potrebbe vedere la riga «Prova le feste», in italiano. L'app scaricata dallo store no.
@@ -62,4 +62,15 @@ Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'inv
 
 **Da sapere per la prova di William:** la sera, quando Slo dorme, «Prova le feste» cambia quello che scende ma lei non dice la frase. Va provata di giorno.
 
-**Resta da fare:** sfondi delle feste (aggiunta di William, punto 3), accessorio e forme definitive (T-077), traduzioni (T-079), fotogrammi al secondo coi disegni veri, scatti finali delle tre feste.
+### Aggiunta (28/12/2026): ingresso `accessorio` e sfondo nella regola
+- **Accessorio:** l'app dà `Feast.wear` all'ingresso `accessorio` di `slo.riv` e `slo-entrata.riv`, insieme a `luce`: all'avvio c'è già nel primo fotogramma del faccione, che passa la mano a Slo della Home senza salti. Vale anche per il
+  primo avvio dell'app, dove ora scende anche quello che scende nella Home. Provato nell'app coi file di prova di T-077 (non nel commit): il motore di iOS si comporta come la riga di comando.
+- **Cambio con l'app aperta** (mezzanotte, ritorno dallo sfondo, «Prova le feste»): Slo nuova compare sotto quella vecchia, poi la vecchia svanisce, circa mezzo secondo. Se Slo è coperta, il cambio aspetta che si veda.
+- **Revisione indipendente:** nessun blocco; corretti tre casi rari della dissolvenza (foto di Slo non riuscita, motore in ritardo, cambio mentre c'è il faccione). Questi tre non sono riprodotti, solo ragionati sul codice.
+- **Coi file Rive di oggi**, che l'ingresso non ce l'hanno, non cambia niente.
+- **Immagini ferme:** nomi attesi in `Shared/Mondo/slo/`: `<posa>_<luce>_mascherina.webp` e `<posa>_<luce>_cappuccio.webp`, stesse misure di oggi. Se una manca si vede quella di sempre: con i file di prova, al primo avvio dell'app Slo parte
+  senza accessorio per un istante proprio per questo.
+- **Sfondo:** `Feast.backdrop(language:)` dice Venezia, Muraglia, Parigi o niente; in coreano e cinese tradizionale la Capra tiene il paesaggio di oggi. È solo il dato: il caricamento dei due piani si fa quando c'è la prima consegna
+  tagliata, coi `monte` e `citta` nelle stesse quote e larghezze.
+
+**Resta da fare:** caricare gli sfondi delle feste, accessori e forme definitivi (T-077), traduzioni (T-079), fotogrammi al secondo coi disegni veri, scatti finali delle tre feste.

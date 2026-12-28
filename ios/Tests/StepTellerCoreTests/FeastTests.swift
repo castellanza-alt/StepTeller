@@ -68,6 +68,16 @@ final class FeastTests: XCTestCase {
         XCTAssertEqual([Feast.Wear.nothing, .mask, .hood].map(\.rawValue), [0, 1, 2])
     }
 
+    func testBackdrop() {
+        for language in ["it", "en", "es", "fr", "de", "pt-BR", "ja", "zh-Hans", "zh-Hant", "ko"] {
+            XCTAssertEqual(Feast.carnival.backdrop(language: language), .venice)
+            XCTAssertEqual(Feast.hearts.backdrop(language: language), .paris)
+            XCTAssertEqual(Feast.goat.backdrop(language: language), ["ko", "zh-Hant"].contains(language) ? nil : .wall, language)
+        }
+        // in doubt, not
+        for language in ["ko-KR", "zh-Hant-HK", "zh_TW", "zh"] { XCTAssertNil(Feast.goat.backdrop(language: language), language) }
+    }
+
     func testWords() {
         XCTAssertEqual(Feast.allCases.map { it(SloVoice.feast($0).phrase) }, ["È Carnevale: oggi si cammina in maschera.", "È l'anno della Capra. Io resto tartaruga.",
                                                                               "Due passi con chi ti vuole bene? Vengo anch'io."])

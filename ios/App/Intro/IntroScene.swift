@@ -1,6 +1,7 @@
 import Observation
 import OSLog
 import RiveRuntime
+import StepTellerCore
 import SwiftUI
 
 /// Slo's entrance in close-up (T-040 D2, `slo-entrata.riv`), over the road of the Home: loads the file, starts it, keeps its
@@ -58,12 +59,12 @@ final class IntroScene {
     }
     /// With an engine of its own, so that letting go of it frees everything.
     private static func read() async throws -> File {
-        guard let url = Bundle.main.url(forResource: "slo-entrata", withExtension: "riv") else { throw CocoaError(.fileNoSuchFile) }
+        guard let url = SloFigure.file("slo-entrata") else { throw CocoaError(.fileNoSuchFile) }
         return try await File(source: .data(Data(contentsOf: url)), worker: Worker())
     }
 
     /// Loads and draws the first frame: then `state` is `ready`. At the beginning there is nobody in it yet; `from`: that many seconds later.
-    func load(night: Bool, from: Double = 0) {
+    func load(night: Bool, wear: Feast.Wear = .nothing, from: Double = 0) {
         turn += 1
         let mine = turn
         state = .loading
@@ -76,6 +77,7 @@ final class IntroScene {
                 let board = try await file.createArtboard("Entrata")
                 let model = try await file.createViewModelInstance(.viewModelDefault(from: .artboardDefault(board)))
                 model.setValue(of: BoolProperty(path: "notte"), to: night)
+                if wear != .nothing { model.setValue(of: NumberProperty(path: "accessorio"), to: Float(wear.rawValue)) }
                 let machine = try await board.createStateMachine("Entrata", binding: model)
                 let view = RiveUIView(rive: try await Rive(file: file, artboard: board, stateMachine: machine, fit: .contain(alignment: .center)))
                 guard mine == turn else { return }

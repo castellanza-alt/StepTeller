@@ -23,5 +23,9 @@ enum WorldArt {
         /// For the widgets: larger, only the part that is seen, only by day.
         case close = "vicino", closeCheering = "vicino-festa"
     }
-    static func slo(_ pose: Pose, _ light: SloLight) -> UIImage? { image("slo/\(pose.rawValue)_\(light.rawValue).webp") }
+    static func slo(_ pose: Pose, _ light: SloLight, _ wear: Feast.Wear = .nothing) -> UIImage? {
+        let name = "slo/\(pose.rawValue)_\(light.rawValue)", worn = switch wear { case .nothing: ""; case .mask: "_mascherina"; case .hood: "_cappuccio" }
+        // a pose without its picture for the feast: the usual one
+        return (wear == .nothing ? nil : image(name + worn + ".webp")) ?? image(name + ".webp")
+    }
 }

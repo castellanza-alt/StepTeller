@@ -10,6 +10,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 ## 2.2 — in lavorazione
 - Feste di febbraio 2027 (T-078, D-087), prima parte: Carnevale, anno della Capra e San Valentino si accendono e si spengono da sole, secondo la
   data del telefono e la lingua dell'app. Slo dice la frase del giorno alla prima apertura. Disegni provvisori, testi solo in italiano.
+- Slo sa indossare un accessorio nei giorni di festa (T-078): ingresso `accessorio` dei due file Rive, che arriveranno con T-077; con quelli di oggi non cambia niente.
 - Impostazioni, solo in TestFlight: «Prova le feste», per vederle prima della loro data; a ogni avvio torna su Oggi.
 
 ## 2.1 — pubblicata il 28 dicembre 2026, build 1.273.1

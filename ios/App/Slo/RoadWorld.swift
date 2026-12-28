@@ -17,6 +17,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         var asleep = false
         /// What comes down from the sky today (`Feast`).
         var falls = Feast.Falls.snow
+        var wear = Feast.Wear.nothing
         /// A celebration is on: the world comes closer around her feet.
         var focus: Focus?
         var party: Bool { focus != nil }
@@ -172,6 +173,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             camera = at
         }
         slo.light = new.light
+        slo.wear = new.wear
         slo.asleep = new.asleep && !isWalking && backing == nil && !(old.party && !new.party && forward > 0)
         slo.calm = new.still
         build()

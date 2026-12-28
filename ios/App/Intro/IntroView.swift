@@ -220,6 +220,10 @@ struct IntroView: View {
         s.size = l.k
         s.hidden = !present
         s.appears = appears
+        // as in the Home that comes after
+        let feast = store.feast()
+        s.falls = feast?.falls ?? .snow
+        s.wear = feast?.wear ?? .nothing
         s.start = place
         s.end = place
         s.still = still
@@ -653,7 +657,7 @@ struct IntroView: View {
                     try? await Task.sleep(for: .milliseconds(100))
                     if Task.isCancelled { return }
                 }
-                scene.load(night: c.isNight)
+                scene.load(night: c.isNight, wear: store.feast()?.wear ?? .nothing)
                 // ten seconds on screen without an answer from the engine: the story starts without it
                 var waited = 0
                 while scene.state == .loading, waited < 200 {

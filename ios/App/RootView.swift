@@ -156,7 +156,7 @@ struct RootView: View {
             Self.opened = true
             // the notification that launched the app may have been told before this view was there
             if store.homeRequests > 0 { openHome() }
-            face?.load(night: light == .night)
+            face?.load(night: light == .night, wear: store.feast()?.wear ?? .nothing)
             callParty()
         }
         .onChange(of: store.popups.first) { _, _ in callParty() }

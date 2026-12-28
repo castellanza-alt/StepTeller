@@ -201,7 +201,9 @@ struct HomeView: View {
         s.moon = l.raised == nil && !l.short && !open
         // she lies down again after the face
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
-        s.falls = store.feast()?.falls ?? .snow
+        let feast = store.feast()
+        s.falls = feast?.falls ?? .snow
+        s.wear = feast?.wear ?? .nothing
         s.hidden = face?.hidesSlo == true
         s.appears = face?.cut == true && !still ? 0.15 : 0
         let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle

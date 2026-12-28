@@ -9,12 +9,14 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 
 ## 2.2 — in lavorazione
 - Feste dell'inverno 2027 (T-078, D-089), accese e spente da sole secondo la data del telefono e la lingua dell'app: Carnevale dal 23 gennaio al 9
-  febbraio e San Valentino dal 10 al 24; in cinese e coreano, al loro posto, l'anno della Capra dal 5 al 20. Disegni provvisori.
+  febbraio e San Valentino dal 10 al 24; in cinese e coreano, al loro posto, l'anno della Capra dal 5 al 20.
 - Slo parla della festa alla prima apertura e nei giorni che contano, al massimo una volta al giorno, nelle dieci lingue (T-079); negli altri giorni le
   frasi di sempre.
-- Slo sa indossare un accessorio nei giorni di festa (T-078): ingresso `accessorio` dei due file Rive, che arriveranno con T-077; con quelli di oggi non cambia niente.
-- Nei giorni di festa montagne e città lontane possono essere altre (T-078): Venezia, Muraglia, Parigi, una cartella ciascuna in `App/Strada`, che
-  arriveranno con T-077. Se una manca o non si legge, resta il paesaggio di sempre.
+- Nei giorni di festa Slo indossa la mascherina o il cappuccio della Capra (T-077, T-078): ingresso `accessorio` dei due file Rive e 36 immagini ferme, che
+  stanno solo nell'app e non nei widget.
+- Nei giorni di festa montagne e città lontane possono essere altre (T-078): Venezia, Muraglia, Parigi, una cartella ciascuna in `App/Strada`. Se
+  una manca o non si legge, resta il paesaggio di sempre.
+- A Carnevale scendono stelle filanti, a San Valentino cuori (T-077), al posto della neve.
 - Impostazioni, solo in TestFlight: «Prova le feste», per vederle prima della loro data; in italiano, in inglese per tutte le altre lingue. A ogni
   avvio torna su Oggi.
 

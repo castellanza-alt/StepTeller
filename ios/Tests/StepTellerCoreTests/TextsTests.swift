@@ -25,9 +25,9 @@ final class TextsTests: XCTestCase {
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
-        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
+        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["Strada/", "cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
         "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "citta", "json", "light", "luna", "monte", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
-        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["change", "fall", "lands", "opacity", "sway"],
+        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["Strada/cade", "change", "cuore", "fall", "lands", "opacity", "rock", "stella", "sway"],
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],

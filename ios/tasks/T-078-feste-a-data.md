@@ -86,7 +86,7 @@ Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'inv
 - **Cambio con l'app aperta** (mezzanotte, ritorno dallo sfondo, «Prova le feste»): Slo nuova compare sotto quella vecchia, poi la vecchia svanisce, circa mezzo secondo. Se Slo è coperta, il cambio aspetta che si veda.
 - **Revisione indipendente:** nessun blocco; corretti tre casi rari della dissolvenza (foto di Slo non riuscita, motore in ritardo, cambio mentre c'è il faccione). Questi tre non sono riprodotti, solo ragionati sul codice.
 - **Coi file Rive di oggi**, che l'ingresso non ce l'hanno, non cambia niente.
-- **Immagini ferme:** nomi attesi in `Shared/Mondo/slo/`: `<posa>_<luce>_mascherina.webp` e `<posa>_<luce>_cappuccio.webp`, stesse misure di oggi. Se una manca si vede quella di sempre: con i file di prova, al primo avvio dell'app Slo parte
+- **Immagini ferme:** (dal 28/12 stanno in `App/Strada/slo/`, non più qui: vedi «I disegni definitivi») nomi attesi in `Shared/Mondo/slo/`: `<posa>_<luce>_mascherina.webp` e `<posa>_<luce>_cappuccio.webp`, stesse misure di oggi. Se una manca si vede quella di sempre: con i file di prova, al primo avvio dell'app Slo parte
   senza accessorio per un istante proprio per questo.
 - **Sfondo:** `Feast.backdrop(language:)` dice Venezia, Muraglia, Parigi o niente; in coreano e cinese tradizionale la Capra tiene il paesaggio di oggi. È solo il dato: il caricamento dei due piani si fa quando c'è la prima consegna
   tagliata, coi `monte` e `citta` nelle stesse quote e larghezze.
@@ -124,4 +124,17 @@ Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'inv
   chi cambia lingua; ogni festa almeno 15 giorni.
 - **Provato nell'app,** in italiano e coi file di prova: 22, 23 e 24 gennaio, 4, 6 e 10 febbraio, e la mezzanotte fra il 9 e il 10 con l'app aperta. Parigi era Venezia ricolorata: il passaggio diretto è una sola dissolvenza.
 
-**Resta da fare:** disegni definitivi di T-077 (file Rive, immagini ferme, forme che scendono, i tre sfondi), prova su iPhone vero, scatti finali delle tre feste.
+### I disegni definitivi (28/12/2026)
+- **File** di T-077, commit `3eab36a`, identici byte per byte: due file Rive, tre città, stelle filanti e cuori, 36 pose ferme. Novità della 2.2 da `e98a9c4` (T-081).
+- **Le 36 pose stanno in `App/Strada/slo/`,** solo nell'app, non in `Shared/Mondo/slo/`: i widget non le contengono. **Attenzione unendo `design/T-077-febbraio`:** lì sono ancora in `Shared/Mondo/slo/`, vanno tolte da quella cartella; se
+  restano, un test (`testThePicturesAreThere`) si rompe apposta.
+- **Peso** (Release per iPhone, non firmata): app da 28,3 a 32,9 MB, **4,6 in più** della 2.1; compressa da 16,2 a 20,7, 4,5 in più. Widget: stesse immagini e testi della 2.1, 47 KB in più di solo programma.
+- **Stelle filanti e cuori** in `Snow.swift`: quantità, misure, velocità e dondolio della specifica. La neve di sempre è rimasta identica.
+- **Presentazione:** col cappuccio la punta del fumetto è spostata di 14 punti a sinistra e cade fra le due corna. Vista in tutte le schermate su iPhone 18 Pro e in tre su iPhone SE. Negli altri giorni non cambia.
+- **Mezzanotte fra il 9 e il 10** con l'app aperta: Venezia, mascherina e stelle filanti lasciano il posto a Parigi e ai cuori in una sola dissolvenza; esce la frase di San Valentino, una volta, poi tornano quelle di sempre.
+- **Fotogrammi al secondo** (simulatore iPhone 18 Pro, tre giri per città e tre senza festa): 60 in ogni fase, 75 o più quando cammina. Immagini in memoria al massimo 98 MB con Venezia, 80 Parigi, 83 Muraglia, 86 senza festa. Un giro di Venezia
+  ha perso 5 fotogrammi con Slo ferma: rifatto tre volte, nessuno perso. Uno perso anche con Parigi e uno senza festa: disturbo del Mac, non delle città.
+- **Riduci movimento:** non scende niente; accessorio, sfondo e frase restano. **Apertura:** la mascherina c'è dalla prima immagine.
+- **Revisione indipendente** del codice: nessun difetto. Fatta prima del ritocco di Parigi e Muraglia, che cambia solo immagini e quote. 246 test, Debug e Release passano.
+
+**Non provato:** iPhone vero, VoiceOver acceso, ricevuta vera di TestFlight, passaggio fra il 24 e il 25 febbraio coi disegni veri, cappuccio nella presentazione in coreano e cinese tradizionale.

@@ -10,9 +10,10 @@ enum WorldArt {
         return c
     }()
 
-    static func image(_ file: String) -> UIImage? {
+    static func image(_ file: String, in folder: String = "Mondo/") -> UIImage? {
+        let file = folder + file
         if let hit = cache.object(forKey: file as NSString) { return hit }
-        guard let url = Bundle.main.resourceURL?.appendingPathComponent("Mondo/" + file),
+        guard let url = Bundle.main.resourceURL?.appendingPathComponent(file),
               let raw = UIImage(contentsOfFile: url.path) else { return nil }
         let image = raw.preparingForDisplay() ?? raw
         cache.setObject(image, forKey: file as NSString, cost: Int(image.size.width * image.size.height * image.scale * image.scale) * 4)
@@ -25,7 +26,7 @@ enum WorldArt {
     }
     static func slo(_ pose: Pose, _ light: SloLight, _ wear: Feast.Wear = .nothing) -> UIImage? {
         let name = "slo/\(pose.rawValue)_\(light.rawValue)", worn = switch wear { case .nothing: ""; case .mask: "_mascherina"; case .hood: "_cappuccio" }
-        // a pose without its picture for the feast: the usual one
-        return (wear == .nothing ? nil : image(name + worn + ".webp")) ?? image(name + ".webp")
+        // the poses of the feasts are only in the app, with the road: the widgets stay as they are. Without its picture, the usual one
+        return (wear == .nothing ? nil : image(name + worn + ".webp", in: "Strada/")) ?? image(name + ".webp")
     }
 }

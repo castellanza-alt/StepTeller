@@ -19,14 +19,22 @@ final class Snow {
     /// with them and no flake jumps.
     private struct Place: Equatable { let what: Feast.Falls; var light: SloLight; let width, z, reach: CGFloat }
     private var place: Place?
-    /// Against a flake: how large, how tall for its width, how fast and how many.
-    private struct Measure { let size, tall, speed, share: CGFloat }
-    // to come from the Designer with the pictures (T-077): for now shapes drawn here
-    private static func measure(_ what: Feast.Falls) -> Measure {
+    /// What comes down on a feast, at one distance (T-077): how many, how large against their pictures, points a second, sway.
+    private struct Drift { let count: Int; let scale, fall, sway: CGFloat }
+    private static func drift(_ what: Feast.Falls) -> [Drift]? {
         switch what {
-        case .snow: Measure(size: 1, tall: 1, speed: 1, share: 1)
-        case .streamers: Measure(size: 2, tall: 3, speed: 0.8, share: 0.5)
-        case .hearts: Measure(size: 2, tall: 1, speed: 0.8, share: 0.6)
+        case .snow: nil
+        case .streamers: [Drift(count: 5, scale: 0.46, fall: 22, sway: 6), Drift(count: 4, scale: 0.64, fall: 31, sway: 9), Drift(count: 3, scale: 0.84, fall: 41, sway: 12)]
+        case .hearts: [Drift(count: 8, scale: 0.42, fall: 19, sway: 7), Drift(count: 6, scale: 0.6, fall: 27, sway: 10), Drift(count: 4, scale: 0.8, fall: 36, sway: 13)]
+        }
+    }
+    /// Their pictures, taken in turn: 3 pixels a point.
+    private static func shapes(_ what: Feast.Falls, _ light: SloLight) -> [CGImage] {
+        guard what != .snow, let folder = Bundle.main.resourceURL?.appending(path: "Strada/cade") else { return [] }
+        let name = what == .hearts ? "cuore" : "stella"
+        return (1...3).compactMap { n in
+            let image = UIImage(contentsOfFile: folder.appending(path: "\(name)-\(n)_\(light.rawValue).webp").path)
+            return image?.preparingForDisplay()?.cgImage
         }
     }
     private var feet: CGFloat = 0
@@ -66,16 +74,22 @@ final class Snow {
         guard new != place else { return }
         place = new
         guard let new else { depths.forEach { $0.layer.sublayers = nil }; return }
+        let shapes = Self.shapes(new.what, new.light)
         for (i, d) in depths.enumerated() {
-            let flake = Self.picture(new.what, d.size * Self.measure(new.what).size, new.light, new.z)
+            // snow: one flake for all; or the three shapes, from another one at each distance
+            var pictures: [CGImage] = shapes.indices.map { shapes[($0 + i) % shapes.count] }
+            if new.what == .snow, let flake = Self.flake(d.size, new.light, new.z) { pictures = [flake] }
             if let old, old.what != new.what {
                 // midnight with the app open: one thing goes while the other comes
                 let fade = CATransition()
                 fade.duration = 0.8
                 d.layer.add(fade, forKey: "change")
             }
-            if let old, old.what == new.what, old.width == new.width, old.z == new.z, old.reach == new.reach { d.layer.sublayers?.forEach { $0.contents = flake }; continue }
-            scatter(d, seed: UInt64(i + 11), flake, new)
+            if let old, old.what == new.what, old.width == new.width, old.z == new.z, old.reach == new.reach {
+                d.layer.sublayers?.enumerated().forEach { n, l in l.contents = pictures.isEmpty ? nil : pictures[n % pictures.count] }
+                continue
+            }
+            scatter(d, seed: UInt64(i + 11), pictures, Self.drift(new.what)?[i], new)
         }
     }
 
@@ -89,20 +103,25 @@ final class Snow {
         }
     }
 
-    private func scatter(_ d: Depth, seed: UInt64, _ flake: CGImage?, _ p: Place) {
+    /// `drift` nil: snow.
+    private func scatter(_ d: Depth, seed: UInt64, _ pictures: [CGImage], _ drift: Drift?, _ p: Place) {
         d.layer.instanceTransform = CATransform3DMakeTranslation(p.width, 0, 0)
         var random = SeededRandom(seed: seed)
-        let m = Self.measure(p.what), count = Int((CGFloat(d.flakes) * m.share).rounded(.up)), large = d.size * m.size
-        let columns = Array(0..<count).shuffled(using: &random), top = -p.reach - large * m.tall * p.z, floor = d.floor * p.z
+        guard !pictures.isEmpty else { d.layer.sublayers = nil; return }
+        let count = drift?.count ?? d.flakes, large = drift?.scale ?? d.size, pace = drift?.fall ?? d.fall, wide = (drift?.sway ?? d.sway) * p.z
+        // the whole of the longest streamer over the edge
+        let columns = Array(0..<count).shuffled(using: &random), top = -p.reach - (drift == nil ? d.size : 60) * p.z, floor = d.floor * p.z
         d.layer.sublayers = columns.enumerated().map { i, column in
             let l = CALayer(), size = large * .random(in: 0.8...1.15, using: &random) * p.z
             // one in each column, and the heights as far apart as they can be
             let x = (CGFloat(column) + .random(in: 0.15...0.85, using: &random)) * p.width / CGFloat(count)
             let share = (Double(i) * 0.618 + 0.1).truncatingRemainder(dividingBy: 1), end = floor + .random(in: -7...7, using: &random) * p.z
-            l.contents = flake
-            l.bounds = CGRect(x: 0, y: 0, width: size, height: size * m.tall)
+            let image = pictures[i % pictures.count]
+            l.contents = image
+            l.bounds = drift == nil ? CGRect(x: 0, y: 0, width: size, height: size)
+                : CGRect(x: 0, y: 0, width: CGFloat(image.width) / 3 * size, height: CGFloat(image.height) / 3 * size)
             l.opacity = 0
-            let seconds = Double((end - top) / (d.fall * m.speed * .random(in: 0.88...1.12, using: &random) * p.z))
+            let seconds = Double((end - top) / (pace * .random(in: 0.88...1.12, using: &random) * p.z))
             func forever(_ a: CAAnimation, _ duration: Double, _ from: Double) -> CAAnimation {
                 a.duration = duration
                 a.repeatCount = .infinity
@@ -114,7 +133,7 @@ final class Snow {
             fall.fromValue = top
             fall.toValue = end
             let sway = CAKeyframeAnimation(keyPath: "position.x")
-            sway.values = (0...8).map { x + d.sway * p.z * sin(CGFloat($0) * .pi / 4) }
+            sway.values = (0...8).map { x + wide * sin(CGFloat($0) * .pi / 4) }
             sway.calculationMode = .cubic
             let lands = CAKeyframeAnimation(keyPath: "opacity")
             lands.values = [1, 1, 0]
@@ -122,26 +141,16 @@ final class Snow {
             l.add(forever(fall, seconds, share), forKey: "fall")
             l.add(forever(sway, .random(in: 5...8, using: &random), share), forKey: "sway")
             l.add(forever(lands, seconds, share), forKey: "lands")
-            return l
-        }
-    }
-
-    private static func picture(_ what: Feast.Falls, _ size: CGFloat, _ light: SloLight, _ z: CGFloat) -> CGImage? {
-        guard what != .snow else { return flake(size, light, z) }
-        let hearts = what == .hearts, area = CGRect(x: 0, y: 0, width: 10, height: 10 * measure(what).tall)
-        return ComicImage.make(area, u: z * size / 10) { cg in
-            if hearts {
-                cg.ink(.drawing("M5,9 Q0.5,5.5 1,3 Q2,0.5 5,3 Q8,0.5 9,3 Q9.5,5.5 5,9 Z"), Comic.red, 1)
-            } else {
-                let curl = CGPath.drawing("M5,2 Q11,5 5,8 Q-1,11 5,14 Q11,17 5,20 Q-1,23 5,28")
-                cg.ink(curl, nil, 3.4)
-                cg.ink(curl, nil, 1.8, Comic.yellow)
+            if drift != nil {
+                // they rock, each around a slant of its own
+                let slant = CGFloat.random(in: -0.16...0.16, using: &random), phase = CGFloat.random(in: 0...(2 * .pi), using: &random)
+                let much: CGFloat = p.what == .hearts ? 0.3 : 0.2
+                let rock = CAKeyframeAnimation(keyPath: "transform.rotation.z")
+                rock.values = (0...8).map { slant + much * sin(CGFloat($0) * .pi / 4 + phase) }
+                rock.calculationMode = .cubic
+                l.add(forever(rock, .random(in: 3.2...4.6, using: &random), share), forKey: "rock")
             }
-            guard light != .day else { return }
-            // the colour of the hour, on the shape only
-            cg.setBlendMode(.sourceAtop)
-            cg.setFillColor(UIColor(light == .night ? Comic.nightTint : Comic.eveningTint).cgColor)
-            cg.fill(area)
+            return l
         }
     }
 

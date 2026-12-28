@@ -225,4 +225,33 @@ final class FeastTests: XCTestCase {
             }
         }
     }
+
+    // MARK: the pictures
+
+    /// Every picture the app looks for on a feast is there, in the three lights, and none goes to the widgets: one missing and the app shows the usual
+    /// landscape or Slo as always, with nobody noticing.
+    func testThePicturesAreThere() throws {
+        struct Plane: Decodable { struct Tile: Decodable { let h: Double }; let name: String; let speed, width: Double; let tiles: [Tile] }
+        struct World: Decodable { let planes: [Plane] }
+        let road = Catalogs.ios.appendingPathComponent("App/Strada"), lights = ["giorno", "sera", "notte"]
+        func there(_ path: String) { XCTAssertTrue(FileManager.default.fileExists(atPath: road.appendingPathComponent(path).path), path) }
+        let world = try JSONDecoder().decode(World.self, from: Data(contentsOf: road.appendingPathComponent("mondo.json")))
+        for city in ["venezia", "muraglia", "parigi"] {
+            let own = try JSONDecoder().decode([Plane].self, from: Data(contentsOf: road.appendingPathComponent("\(city)/piani.json")))
+            XCTAssertEqual(Set(own.map(\.name)), ["monte", "citta"], city)
+            for plane in own {
+                let usual = try XCTUnwrap(world.planes.first { $0.name == plane.name })
+                XCTAssertEqual(plane.speed, usual.speed, city)
+                XCTAssertGreaterThanOrEqual(plane.width, usual.width, city)
+                XCTAssertGreaterThanOrEqual(plane.tiles.count, usual.tiles.count, city)
+                for (i, tile) in plane.tiles.enumerated() where tile.h > 0 { for light in lights { there("\(city)/\(plane.name)_\(light)_\(i).webp") } }
+            }
+        }
+        for light in lights {
+            for n in 1...3 { there("cade/stella-\(n)_\(light).webp"); there("cade/cuore-\(n)_\(light).webp") }
+            for pose in ["ferma", "cammina", "dorme", "felice", "esulta", "saluta"] { for wear in ["mascherina", "cappuccio"] { there("slo/\(pose)_\(light)_\(wear).webp") } }
+        }
+        let widgets = try FileManager.default.contentsOfDirectory(atPath: Catalogs.ios.appendingPathComponent("Shared/Mondo/slo").path)
+        XCTAssertEqual(widgets.filter { $0.contains("mascherina") || $0.contains("cappuccio") }, [])
+    }
 }

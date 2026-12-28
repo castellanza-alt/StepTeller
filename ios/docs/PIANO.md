@@ -154,9 +154,9 @@ della 1.1 (28/10, `8d5ccfb`). Rami `ia/1.0.1-promemoria` e `ia/rilascio`, già t
 | T-074 Novità 2.1 e una frase della descrizione, nove lingue | Traduttore | `lang/T-074-store` | **fatto il 27/12 (1c36148)**, letto dal Director, già in `uscita/2.1`; nessun madrelingua |
 | T-075 Collaudo finale della 2.1 | QA | `qa/T-075` | **fatto il 27/12, PR #100 in bozza: «si può mandare» (7e5b154)**, solo Simulatore. Ore tagliate ai bordi con l'orologio a 12 ore → T-076; minori per dopo nell'Esito |
 | T-076 Ore intere ai bordi dello schermo | Developer | `task/T-070-serie-jolly` | **fatto il 27/12 (7e5b154)**, riprovato dal QA in 100 scatti; uscita con la 2.1 |
-| T-077 Febbraio: mascherina, cappuccio, stelle filanti, cuori (D-087) | Designer | `design/T-077-febbraio` | aperto il 28/12; prima un assaggio in movimento, poi i file |
-| T-078 Le feste si accendono e si spengono da sole; apre la 2.2 (D-087) | Developer | `task/T-078-feste` | aperto il 28/12; prima la regola delle date, con segnaposto |
-| T-079 Cinque frasi di febbraio in nove lingue | Traduttore | `lang/T-079-feste` | aperto il 28/12 |
+| T-077 Febbraio: mascherina, cappuccio, stelle filanti, cuori (D-087) | Designer | `design/T-077-febbraio` | pezzo A visto dal Director il 28/12: Venezia, mascherina e cappuccio riusciti, zero spese; mancano Parigi, Muraglia e file finali |
+| T-078 Le feste si accendono e si spengono da sole; apre la 2.2 (D-087) | Developer | `task/T-078-feste` | PR 102 in bozza (c98ab65): date, frasi in dieci lingue, accessorio, anteprima e sfondi fatti, 60 fotogrammi al secondo nel simulatore; mancano i disegni definitivi di T-077. Al prossimo giro anche la doppia lettura dei pezzi di strada al cambio di luce |
+| T-079 Cinque frasi di febbraio in nove lingue | Traduttore | `lang/T-079-feste` | nove lingue consegnate il 28/12; cambiate due frasi italiane, foglio da riallineare |
 | T-008 Voce «NASTY»: carattere e testi italiani | Designer | `design/T-008-nasty` | fatto, unito 17/11 (#32): William sceglie il personaggio e approva i testi |
 
 ## 6. Dove si prova cosa

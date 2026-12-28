@@ -18,8 +18,16 @@ I due agenti hanno lo stesso modello, quindi gli stessi punti ciechi: per questo
 4. Manda la proposta al Director. Il Director risponde con obiezioni o un sì. **Due giri al massimo**, poi decide il Director e scrive il perché.
 5. Il diario (`DIARIO.md`) riceve sempre una voce: che cosa ha proposto, che cosa è stato contestato, chi ha cambiato idea e perché.
 
+## Si va avanti da soli (D-088)
+William può non rispondere mai: il lavoro non si ferma per questo.
+- **Nessuno chiude un turno con una domanda per William.** La domanda va al Director con un messaggio; il Director decide nello stesso giro e scrive il perché.
+- Chi aspetta una risposta fa intanto il pezzo che non dipende da quella.
+- **La sveglia del lunedì** chiama Marketing, per il giro, e il Director, per guardare scadenze, lavori fermi e build. Nessuno deve premere niente.
+- Se la strada scelta è chiusa (quota finita, strumento che manca), si prende quella più semplice a costo zero e lo si scrive nel diario.
+- Un permesso negato resta negato: si fa il resto e lo si dice nella prima email.
+
 ## Lista di controllo di ogni proposta
-Un «no» a una delle prime sei ferma la proposta.
+Un «no» a una delle prime sei ferma la proposta. Prima di tutte: il design resta acceso almeno 15 giorni?
 1. La data è verificata su una fonte, e c'è il tempo di fare tutto?
 2. È grafica, piccola e sta nello stile di oggi (D-065, D-070), senza rifare il paesaggio?
 3. Niente religione, politica, lutti, marchi o personaggi di altri?
@@ -30,6 +38,7 @@ Un «no» a una delle prime sei ferma la proposta.
 8. Perché a chi cammina dovrebbe importare?
 
 ## Limiti fissi
+- **Ogni design dura almeno 15 giorni** (William, 28/12/2026, D-088): niente cambi ogni pochi giorni. Se due feste si pestano i piedi se ne sceglie una, oppure una per lingua. Nessuno vede due cambi in meno di 15 giorni.
 - **Al massimo un'uscita al mese.** Una sola uscita può portare più feste.
 - **Le decorazioni si accendono e si spengono da sole** alla data del telefono, senza interruttore (D-071) e senza rete (D-001). Finita la festa, l'app torna com'era.
 - **Spesa zero** (D-035): niente acquisti, prove a pagamento, crediti nuovi.

@@ -23,16 +23,21 @@ Director, 28/12/2026. **Developer.** Ramo `task/T-078-feste`, da `main`. Decisio
    La fascetta coi minuti resta visibile mentre Slo dice la frase della festa (regola di D-076).
 6. **Mezzanotte con l'app aperta, e ritorno dallo sfondo il giorno dopo:** la festa cambia senza riavviare.
 7. **Anteprima solo in TestFlight:** in Impostazioni una riga «Prova le feste» con Oggi, Carnevale, Capra, San Valentino. A gennaio William deve poterle vedere senza spostare la data del telefono. Mai visibile nell'app dello
-   store; torna su Oggi a ogni avvio. TestFlight era già riconosciuto in 51002db (T-057). Solo in italiano.
+   store; torna su Oggi a ogni avvio. TestFlight era già riconosciuto in 51002db (T-057). In italiano; in inglese per tutte le altre lingue.
+   **Deciso il 28/12:** nessuna data di scadenza. Chi controlla l'app da Apple può vederla: è un bene, a gennaio le feste non si vedono in altro modo. Lo si scrive nelle note per la revisione.
+
+8. **Gli sfondi:** in ogni festa cambiano `monte` e `citta`. Le larghezze sono quelle di oggi, **le quote dei pezzi (`y`, `h`) no**: ogni sfondo porta le sue, in un `piani.json` come quello di Venezia. Se manca un'immagine si vede il paesaggio di oggi.
 
 ## Testi (italiano deciso, traduzioni in T-079)
 | Chiave | Testo |
 |---|---|
 | `season.carnival.day` | È Carnevale: oggi si cammina in maschera. |
 | `season.carnival.touch` | Con la maschera non mi riconosce nessuno. Vero? |
-| `season.goat.day` | È l'anno della Capra. Io resto tartaruga. |
-| `season.goat.touch` | Con queste corna vado piano lo stesso. |
+| `season.goat.day` | Arriva l'anno della Capra. Io resto tartaruga. |
+| `season.goat.touch` | Anche da capra vado piano lo stesso. |
 | `season.hearts.day` | Due passi con chi ti vuole bene? Vengo anch'io. |
+
+Il 28/12 sono cambiate le due della Capra: l'anno comincia il 6 e la frase esce anche il 5; «corna» in italiano fa pensare al tradimento.
 
 ## Riuscita
 - Test su ogni confine della tabella nelle tre colonne, su un fuso a est e uno a ovest, sul 2026 e sul 2028.

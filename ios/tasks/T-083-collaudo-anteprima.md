@@ -24,3 +24,5 @@ Director, 28/12/2026. **QA.** Ramo `qa/T-083`, da `origin/task/T-082-anteprima` 
 Rapporto in `comms/qa/T-083.md`, PR in bozza, verdetto in testa: «si può mandare su TestFlight» oppure che cosa correggere. Messaggio al Director. File pesanti in `/Volumes/SSD/Temp/NEAT/t083/`. Simulatori spenti alla fine.
 
 ## Esito
+QA, 28/12/2026: **si può mandare su TestFlight.** Rapporto completo in `comms/qa/T-083.md` sul ramo `qa/T-083` (PR 105). Un difetto minore, solo con l'anteprima accesa e dal 23 gennaio in poi → T-084. Non provato: iPhone vero, Home e Impostazioni della build Release (lì compare la
+richiesta di Salute), VoiceOver acceso, widget sulla schermata Home, esportazione del Backup. **Director:** accettato.

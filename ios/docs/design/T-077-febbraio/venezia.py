@@ -187,7 +187,7 @@ FILA = [("p", 60, dict(piani=3, muro="mattone", scuri="#4f8d6a", camini=(.24,)))
         ("p", 56, dict(piani=2, muro="ocra", camini=(.7,), scuri="#5f7f9c")), ("p", 78, dict(piani=4, muro="rosa", fronte="loggia", hp=24, camini=(.2, .8))), ("p", 48, dict(piani=3, muro="vinaccia", camini=(.3,))), ("ponte", 52, {}), ("p", 66, dict(piani=3, muro="crema", camini=(.8,), scuri="#4f8d6a")),
         ("p", 86, dict(piani=3, muro="cotto", fronte="portico", hp=25, camini=(.14, .84))), ("p", 50, dict(piani=2, muro="salmone", altana=True, camini=(.2,))), ("canale", 56, {}), ("p", 70, dict(piani=4, muro="ocra", hp=23, camini=(.26,))), ("p", 74, dict(piani=3, muro="mattone", fronte="loggia", camini=(.8,))), ("p", 60, dict(piani=3, muro="rosa", camini=(.2,), scuri="#5f7f9c"))]
 GONDOLE = [(92, 470, 66, 1), (268, 455, 56, 1), (858, 438, 60, 1), (1118, 443, 56, -1)]
-TORRI = [(300, 21, 150, 1), (612, 17, 138, 2), (866, 20, 156, 2), (1238, 19, 146, 1)]
+TORRI = [(300, 21, 131, 1), (612, 17, 138, 2), (866, 20, 146, 2), (1238, 19, 135, 1)]   # cime da 222 in giu': su iPhone SE niente finisce sotto i pulsanti
 
 
 def citta(larga=1413, basso=603, seme=7):
@@ -239,3 +239,64 @@ def laguna(larga=846.333, basso=500, seme=3, riva=404.0):
     for _ in range(240):
         y = riva + 2 + (basso - riva) * r.random() ** 1.3; q = r.uniform(4, 12); f.p("M%.1f %.1fh%.1f" % (r.uniform(-5, larga), y, q), w=.6, col="#e6f7ff" if r.random() < .6 else "#3a86b4", opacity=.6)
     return "".join(f.g), "".join(f.l)
+
+
+def grande(cx=430.0, riva=404.0, seme=11):
+    """Il campanile che si vede tutto il giorno, sul piano delle montagne: mezzo a quota 430. I tetti davanti arrivano a 266, i pulsanti di iPhone SE scendono a 222:
+    la cima sta a 222 e la loggia comincia a 266. Inventato: canna rosa con lesene, loggia ad archi con le cornici bianche, balaustra, cupoletta di piombo sotto la neve, palla d'oro. Accanto una cupola bassa, una torre sottile e case sull'acqua."""
+    f = Foglio(seme); I, S = "#1f3557", .52; r = lambda x, y, w, h, c, s=S, **k: f.rett(x, y, w, h, c, s, **({"col": I} | k) if s else k); PIOMBO, PIOMBO_S = "#8fb3c9", "#5f86a3"
+
+    def calotta(x, y, a, h, gonfia=0.0, spicchi=3):         # cupola: neve sopra, piombo a spicchi sotto
+        g = a * gonfia; s = "M%.2f %.2fC%.2f %.2f %.2f %.2f %.2f %.2fC%.2f %.2f %.2f %.2f %.2f %.2fZ" % (x - a, y, x - a - g, y - h * .62, x - a * .42, y - h * .92, x, y - h, x + a * .42, y - h * .92, x + a + g, y - h * .62, x + a, y); f.p(s, PIOMBO, S, col=I); i = len(f.g); f.g.append('<clipPath id="k%d"><path d="%s"/></clipPath><g clip-path="url(#k%d)">' % (i, s, i)); f.p("M%.2f %.2fh%.2fv%.2fh%.2fZ" % (x + a * .35, y - h, a, h, -a), PIOMBO_S, 0, opacity=.6)
+        for q in range(-spicchi, spicchi + 1):
+            f.p("M%.2f %.2fQ%.2f %.2f %.2f %.2f" % (x + a * q / spicchi, y, x + a * 1.02 * q / spicchi, y - h * .7, x, y - h), w=.4, col=I, opacity=.7)
+        n = 7; b = [y - h * v for v in (.30, .46, .34, .50, .33, .47, .36)]; t = "M%.2f %.2fL%.2f %.2f" % (x - a * 1.3, y - h * 1.2, x - a * 1.3, b[0])
+        for q in range(n):
+            u = x - a * 1.3 + a * 2.6 * (q + .5) / n; t += "Q%.2f %.2f %.2f %.2f" % (u, b[q] + (1.8 if q % 2 else -.6), u + a * 1.3 / n, b[(q + 1) % n])
+        f.p(t + "L%.2f %.2fZ" % (x + a * 1.3, y - h * 1.2), NEVE, S, col=I); f.p("M%.2f %.2fQ%.2f %.2f %.2f %.2f" % (x + a * .30, y - h * .86, x + a * .72, y - h * .74, x + a * .80, y - h * .50), w=1.5, col=NEVE_S); f.g.append("</g>"); f.p(s, "none", S, col=I)
+
+    def palla(x, y, q=1.5):
+        f.p("M%.2f %.2fv%.2f" % (x, y, -2.4), w=1.0, col=I); f.g.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#ffc62b" stroke="%s" stroke-width=".45"/>' % (x, y - 2.2 - q, q, I))
+
+    # una torre sottile piu' in la': a meta' giornata, sopra i tetti, si legge un profilo di torri e non una sola
+    def giu(i, j, q):
+        T = '<g transform="translate(0 %.1f)">' % q; f.g[i:] = [T + "".join(f.g[i:]) + "</g>"]; f.l[j:] = [T + "".join(f.l[j:]) + "</g>"]
+
+    vera, riva = riva, riva - 15; i, j = len(f.g), len(f.l); e = cx - 92; r(e - 6, 262, 12, riva - 262, "#f0cf98"); r(e + 2.6, 262, 3.2, riva - 262, "#d9ae6c", 0, opacity=.75); r(e - 7, 260, 14, 2.4, PIETRA, .42); r(e - 5.6, 245, 11.2, 15, PIETRA)
+    for q in (-2.6, 2.6):
+        g = arco(e + q, 258, 3.1, 10.6, False); f.p(g, "#2c4570", .36, col=I); f.luce(g)
+    r(e - 6.8, 243, 13.6, 2.2, PIETRA, .42); f.p("M%.2f 243L%.2f 226L%.2f 243Z" % (e - 6.2, e, e + 6.2), TEGOLA, S, col=I); f.p("M%.2f 238.6L%.2f 225.4L%.2f 236L%.2f 238.2L%.2f 235.6Z" % (e - 4.6, e, e + 4, e + 1.6, e - 1), NEVE, S, col=I); palla(e, 226, 1.1); r(e - 6.4, 300, 12.8, 1.4, PIETRA, .3); giu(i, j, 15)
+    # la cupola bassa accanto
+    riva = vera - 19; i, j = len(f.g), len(f.l); d = cx + 47; r(d - 25, 286, 50, riva - 286, "#f3e3cc"); r(d - 27, 283.5, 54, 3.2, PIETRA); neve(f, d - 27, d + 27, 283.8, 2.6); r(d - 18.5, 262, 37, 22, PIETRA); r(d + 9.5, 262.4, 8.8, 21, PIETRA_S, 0, opacity=.7)
+    for v in (-25, -11.5, 8.5, 22):
+        r(d + v, 286.6, 3, riva - 287, PIETRA, .3)
+    r(d + 11.5, 286.6, 10.5, riva - 287, "#dcc4ae", 0, opacity=.6); r(d - 27, 318, 54, 2.4, PIETRA); g = "M%.2f 314A8 8 0 0 1 %.2f 314Z" % (d - 8, d + 8); f.p(g, VETRO, .4, col=I); f.luce(g); f.p("M%.2f 314V307M%.2f 314V307" % (d - 3, d + 3), w=1.1, col=PIETRA)
+    for q in (-18, 0, 15.5):
+        f.p(arco(d + q, 352, 5.4, 21, False), VETRO, .4, col=I)
+    for q in range(5):
+        g = arco(d - 14 + q * 7, 280.5, 3.8, 13.5, False); f.p(g, VETRO, .4, col=I); f.luce(g) if q in (1, 2, 4) else 0
+    r(d - 20, 259.6, 40, 2.8, PIETRA); calotta(d, 259.8, 18.6, 27, .06, 4); r(d - 4, 223, 8, 10.5, PIETRA)
+    for q in (-1.9, 1.9):
+        g = arco(d + q, 232.4, 2.0, 7.4, False); f.p(g, VETRO, .3, col=I); f.luce(g)
+    r(d - 5, 221.6, 10, 1.7, PIETRA); calotta(d, 221.8, 4.4, 6.4, .05, 1); palla(d, 215.6, 1.2); giu(i, j, 19); riva = vera
+    # il campanile
+    a = 14.0; t = 267.0; r(cx - a, t, 2 * a, riva - t, "#ec9f86"); r(cx + a * .50, t, a * .50, riva - t, "#c97763", 0, opacity=.75)
+    for v in (-a, -a * .36, a * .28, a - 1.7):
+        r(cx + v, t, 1.9, riva - t, "#fbe3d2", 0, opacity=.95 if v < a * .5 else .7)
+    for v in range(3):
+        for q in (-.58, .10):
+            f.p("M%.2f %.2fh2.2" % (cx + q * a - 1, t + 14 + v * 31 + (6 if q > 0 else 0)), w=.8, col="#c97763")
+    for y in (t + 26, t + 66, t + 106):
+        r(cx - a - .6, y, 2 * a + 1.2, 1.6, PIETRA, .38); g = arco(cx - .2, y - 7, 2.6, 8.5, False); f.p(g, VETRO, .36, col=I)
+    r(cx - a - 2.0, t - 2.2, 2 * a + 4.0, 3.0, PIETRA); neve(f, cx - a - 2.2, cx + a + 2.2, t - 2.0, 1.7, .5)
+    b = t - 2.2; h = 21.0; r(cx - a + .4, b - h, 2 * a - .8, h, "#e8896c"); r(cx + a * .60, b - h + .3, a * .37, h - .5, "#bf6450", 0, opacity=.8)
+    for q in (-1, 0, 1):                                   # la loggia delle campane
+        f.p(arco(cx + q * 8.2, b - 1.2, 7.6, h - 4.0, False), PIETRA, .36, col=I); g = arco(cx + q * 8.2, b - 2.0, 5.4, h - 5.8, False); f.p(g, "#2c4570", .42, col=I); f.luce(g); r(cx + q * 8.2 - 2.7, b - 4.0, 5.4, 2.0, PIETRA, .32)
+    c = b - h; r(cx - a - 1.6, c - 2.4, 2 * a + 3.2, 2.8, PIETRA)
+    for k in range(9):                                     # la balaustra
+        r(cx - a + .2 + k * (2 * a - 1.4) / 8, c - 4.8, 1.0, 2.6, PIETRA, .28)
+    r(cx - a - .8, c - 5.8, 2 * a + 1.6, 1.3, PIETRA, .38); m = c - 5.6; calotta(cx, m + .4, a * .74, 12.6, .10, 3); neve(f, cx - a - 1, cx + a + 1, m, 1.4, .5); palla(cx, m - 12.0, 1.5)
+    # le case sull'acqua ai piedi, meta' di quelle vicine
+    for x, w, k in ((cx - 86, 58, dict(piani=2, muro="ocra")), (cx - 58, 46, dict(piani=3, muro="rosa")), (cx - 36, 44, dict(piani=2, muro="crema"))) + ((cx + 13, 50, dict(piani=2, muro="salmone")), (cx + 37, 62, dict(piani=3, muro="mattone")), (cx + 67, 48, dict(piani=2, muro="ocra"))):
+        i, j = len(f.g), len(f.l); palazzo(f, 0, w, **k); T = '<g transform="translate(%.2f %.2f) scale(.5)">' % (x, riva + 1 - ACQUA_Y * .5); f.g[i:] = [T + "".join(f.g[i:]) + "</g>"]; f.l[j:] = [T + "".join(f.l[j:]) + "</g>"]
+    f.p("M%.2f %.2fH%.2f" % (cx - 90, riva + 1.4, cx + 96), w=1.8, col="#33537f"); return "".join(f.g), "".join(f.l)

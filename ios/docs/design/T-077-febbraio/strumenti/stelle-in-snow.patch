@@ -1,0 +1,85 @@
+--- a/ios/App/Slo/Snow.swift
++++ b/ios/App/Slo/Snow.swift
+@@ -29,6 +29,13 @@
+         case .hearts: Measure(size: 2, tall: 1, speed: 0.8, share: 0.6)
+         }
+     }
++    /// The streamers (T-077), for each distance: how many, how large against their picture, points a second, sway.
++    private static let streamers: [(count: Int, scale: CGFloat, fall: CGFloat, sway: CGFloat)] = [(5, 0.46, 22, 6), (4, 0.64, 31, 9), (3, 0.84, 41, 12)]
++    /// Three pictures in turn, 3 pixels a point, from `Strada/cade`.
++    private static func streamer(_ n: Int, _ light: SloLight) -> CGImage? {
++        guard let file = Bundle.main.resourceURL?.appending(path: "Strada/cade/stella-\(n % 3 + 1)_\(light.rawValue).webp") else { return nil }
++        return UIImage(contentsOfFile: file.path)?.cgImage
++    }
+     private var feet: CGFloat = 0
+ 
+     init() {
+@@ -74,8 +81,11 @@
+                 fade.duration = 0.8
+                 d.layer.add(fade, forKey: "change")
+             }
+-            if let old, old.what == new.what, old.width == new.width, old.z == new.z, old.reach == new.reach { d.layer.sublayers?.forEach { $0.contents = flake }; continue }
+-            scatter(d, seed: UInt64(i + 11), flake, new)
++            if let old, old.what == new.what, old.width == new.width, old.z == new.z, old.reach == new.reach {
++                d.layer.sublayers?.enumerated().forEach { $1.contents = new.what == .streamers ? Self.streamer($0 + i, new.light) : flake }
++                continue
++            }
++            scatter(d, i, flake, new)
+         }
+     }
+ 
+@@ -89,11 +99,12 @@
+         }
+     }
+ 
+-    private func scatter(_ d: Depth, seed: UInt64, _ flake: CGImage?, _ p: Place) {
++    private func scatter(_ d: Depth, _ depth: Int, _ flake: CGImage?, _ p: Place) {
+         d.layer.instanceTransform = CATransform3DMakeTranslation(p.width, 0, 0)
+-        var random = SeededRandom(seed: seed)
+-        let m = Self.measure(p.what), count = Int((CGFloat(d.flakes) * m.share).rounded(.up)), large = d.size * m.size
+-        let columns = Array(0..<count).shuffled(using: &random), top = -p.reach - large * m.tall * p.z, floor = d.floor * p.z
++        var random = SeededRandom(seed: UInt64(depth + 11))
++        let s = p.what == .streamers ? Self.streamers[depth] : nil
++        let m = Self.measure(p.what), count = s?.count ?? Int((CGFloat(d.flakes) * m.share).rounded(.up)), large = s?.scale ?? d.size * m.size
++        let columns = Array(0..<count).shuffled(using: &random), top = -p.reach - (s == nil ? large * m.tall : 60) * p.z, floor = d.floor * p.z
+         d.layer.sublayers = columns.enumerated().map { i, column in
+             let l = CALayer(), size = large * .random(in: 0.8...1.15, using: &random) * p.z
+             // one in each column, and the heights as far apart as they can be
+@@ -101,8 +112,12 @@
+             let share = (Double(i) * 0.618 + 0.1).truncatingRemainder(dividingBy: 1), end = floor + .random(in: -7...7, using: &random) * p.z
+             l.contents = flake
+             l.bounds = CGRect(x: 0, y: 0, width: size, height: size * m.tall)
++            if s != nil, let image = Self.streamer(i + depth, p.light) {
++                l.contents = image
++                l.bounds = CGRect(x: 0, y: 0, width: CGFloat(image.width) / 3 * size, height: CGFloat(image.height) / 3 * size)
++            }
+             l.opacity = 0
+-            let seconds = Double((end - top) / (d.fall * m.speed * .random(in: 0.88...1.12, using: &random) * p.z))
++            let seconds = Double((end - top) / ((s?.fall ?? d.fall * m.speed) * .random(in: 0.88...1.12, using: &random) * p.z))
+             func forever(_ a: CAAnimation, _ duration: Double, _ from: Double) -> CAAnimation {
+                 a.duration = duration
+                 a.repeatCount = .infinity
+@@ -114,7 +129,7 @@
+             fall.fromValue = top
+             fall.toValue = end
+             let sway = CAKeyframeAnimation(keyPath: "position.x")
+-            sway.values = (0...8).map { x + d.sway * p.z * sin(CGFloat($0) * .pi / 4) }
++            sway.values = (0...8).map { x + (s?.sway ?? d.sway) * p.z * sin(CGFloat($0) * .pi / 4) }
+             sway.calculationMode = .cubic
+             let lands = CAKeyframeAnimation(keyPath: "opacity")
+             lands.values = [1, 1, 0]
+@@ -122,6 +137,14 @@
+             l.add(forever(fall, seconds, share), forKey: "fall")
+             l.add(forever(sway, .random(in: 5...8, using: &random), share), forKey: "sway")
+             l.add(forever(lands, seconds, share), forKey: "lands")
++            if s != nil {
++                // they rock, each around its own slant
++                let slant = CGFloat.random(in: -0.16...0.16, using: &random), phase = CGFloat.random(in: 0...6.28, using: &random)
++                let rock = CAKeyframeAnimation(keyPath: "transform.rotation.z")
++                rock.values = (0...8).map { slant + 0.2 * sin(CGFloat($0) * .pi / 4 + phase) }
++                rock.calculationMode = .cubic
++                l.add(forever(rock, .random(in: 3.2...4.6, using: &random), share), forKey: "rock")
++            }
+             return l
+         }
+     }

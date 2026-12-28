@@ -47,5 +47,9 @@ pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 5 
 - File pesanti in `/Volumes/SSD/Temp/NEAT/t077/`. Nessuna unione, nessuna build. A fine turno niente resta acceso.
 
 ## Esito
-**Pezzo A consegnato il 28/12/2026 (Designer), in attesa del sì del Director.** Specifica, misure e pesi: `docs/design/T-077-febbraio.md`. Tre video e sei fermi in `/Volumes/SSD/Temp/NEAT/t077/consegna-a/`.
+**Pezzo A consegnato il 28/12/2026 (Designer), accettato dal Director lo stesso giorno.** Specifica, misure e pesi: `docs/design/T-077-febbraio.md`. Tre video e sei fermi in `/Volumes/SSD/Temp/NEAT/t077/consegna-a/`.
 Ingresso `accessorio` in Rive: sì, in tutti gli stati. Venezia: 0 immagini di Canva usate (una scartata, poi quota finita), disegnata a mano in circa 17 minuti, 0,94 MB. Con tutte e tre le città si arriva a circa 4,5 MB su 5.
+
+**Carnevale definitivo consegnato il 28/12/2026 (Designer).** Due file Rive, 18 pose con la mascherina, stelle filanti e Venezia al loro posto nell'app: 2,16 MB in tutto. Tabella, misure e prove in `docs/design/T-077-febbraio.md`.
+Il campanile grande è su `monte` a quota 430, ma con la **cima a 222 e non a 165-180**: provato a 169, su iPhone SE finiva sotto il pulsante dello Storico al 25% e sotto i Jolly al 60%. Fra 222 e 266 c'è la fascia che si vede sempre su
+ogni telefono: vale anche per le prossime città. Per reggere il 40% ci sono in più una cupola bassa e una torre sottile. Fermi: cuori, pose col cappuccio, Parigi e Muraglia, in attesa del piano nuovo (D-088).

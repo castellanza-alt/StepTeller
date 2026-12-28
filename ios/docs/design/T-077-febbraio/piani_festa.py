@@ -55,10 +55,11 @@ def scrivi(a, nome, dest):
 
 
 def venezia(dest, luci=LUCI):
-    os.makedirs(dest, exist_ok=True); g, l = V.citta(); C, CL = rendi(g, "v-citta", 1413), rendi(l, "v-citta-l", 1413); g, l = V.laguna(); G, GL = rendi(g, "v-laguna", 846.333), rendi(l, "v-laguna-l", 846.333)
+    os.makedirs(dest, exist_ok=True); g, l = V.citta(); C, CL = rendi(g, "v-citta", 1413), rendi(l, "v-citta-l", 1413); g, l = V.laguna(); G, GL = rendi(g, "v-laguna", 846.333), rendi(l, "v-laguna-l", 846.333); g, l = V.grande(); B, BL = rendi(g, "v-grande", 846.333), rendi(l, "v-grande-l", 846.333)
     for q in luci:
         scrivi(accendi(C, CL, q, .55, .19), "citta-" + q, dest); f = monti(q, G.shape[1]); h = MO.hexa({"giorno": "7DB8F0", "sera": "F0A48E", "notte": "31477C"}[q]); f[..., :3] = f[..., :3] * .80 + h * .20 * f[..., 3:]
-        o = sopra(f, accendi(G, GL, q, 1, .22, "A9D2F2")); o[round(500 * 3):] = 0; scrivi(o, "monte-" + q, dest); print(q, flush=True)
+        # il campanile grande sta fra la laguna e la citta': foschia a meta' strada
+        o = sopra(sopra(f, accendi(G, GL, q, 1, .22, "A9D2F2")), accendi(B, BL, q, .75, .15, "A9D2F2")); o[round(500 * 3):] = 0; scrivi(o, "monte-" + q, dest); print(q, flush=True)
 
 
 if __name__ == "__main__":

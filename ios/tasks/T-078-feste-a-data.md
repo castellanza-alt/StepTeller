@@ -15,6 +15,8 @@ Director, 28/12/2026. **Developer.** Ramo `task/T-078-feste`, da `main`. Decisio
 
 2. **Una festa è:** un accessorio di Slo (nessuno, mascherina, cappuccio), che cosa scende (fiocchi, stelle filanti, cuori), una frase del giorno e al massimo una frase al tocco. Fuori dalle feste tutto resta com'è oggi.
 3. **Che cosa scende:** `Snow` impara a far cadere altre forme, con immagini e misure del Designer. Stesse regole di oggi: dietro interfaccia e numeri, ferma fuori vista, niente con Riduci movimento.
+   **Lo sfondo della festa** (aggiunta di William, 28/12): nei giorni di festa i piani `monte` e `citta` di `App/Strada` vengono da un altro gruppo di immagini, gli altri restano. Venezia a Carnevale, Parigi a San Valentino, Grande
+   Muraglia per la Capra, tranne in coreano e cinese tradizionale, dove resta il paesaggio di oggi. Si caricano solo le immagini della festa del giorno: la memoria non deve crescere. Il cambio non si vede a metà.
 4. **L'accessorio** arriva dal Designer come ingresso numerico `accessorio` di `slo.riv` e `slo-entrata.riv` (da confermare in T-077 A) e nelle immagini ferme: non deve comparire di colpo né all'avvio né al cambio.
    Finché i file non ci sono, usa segnaposto.
 5. **La frase del giorno:** la dice Slo da sola alla prima apertura di ogni giorno di festa, una volta; poi tornano le frasi di sempre. Quel giorno le due frasi invernali al tocco lasciano il posto a quella della festa.

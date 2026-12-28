@@ -2,6 +2,14 @@
 
 La voce più recente in alto. Ogni voce: data, che cosa ha proposto Marketing, che cosa ha contestato il Director, com'è finita e chi ha cambiato idea.
 
+## 28/12/2026 · prima correzione di William: gli sfondi
+- **William:** sì a decorare Slo senza altri personaggi, e in più sfondi diversi per ogni festa: Venezia, Parigi, Grande Muraglia. Marketing e Director avevano deciso di non toccare il paesaggio: **troppa prudenza di tutti e due.** Conta come una decisione cambiata.
+- **Verificati i tre paletti del Director:**
+  - *Torre Eiffel senza luci:* giusto, e vale anche di sera, non solo di notte.
+  - *Venezia inventata:* giusto. Non trovato: se la regola valga anche per un disegno. Con palazzi inventati la domanda non si pone.
+  - *Niente Muraglia in coreano e in cinese tradizionale:* fondato in coreano. In cinese tradizionale è cautela: nessun caso trovato. Resta, perché non costa niente.
+- **Aggiunto da Marketing:** a giugno 2026 un marchio si è scusato in Cina per un tamburo che sembrava giapponese a un evento sulla Muraglia ([CNN](https://kvia.com/news/us-world/cnn-world/2026/06/17/lululemon-yoga-event-on-great-wall-of-china-causes-japanese-drum-furor/)). Quel giorno niente nello sfondo deve sembrare giapponese.
+
 ## 28/12/2026 · primo giro
 - **Proposto:** un'uscita per febbraio (2.2) con Carnevale, dal 4 al 9, e Capodanno lunare, dal 5 o dal 6 secondo la lingua. File: `proposte/2026-12-28.md`.
 - **Scoperto verificando le date:** in Corea il Capodanno lunare 2027 è il 7 febbraio, un giorno dopo la Cina. Molti siti scrivono 6 per tutti.
@@ -12,4 +20,10 @@ La voce più recente in alto. Ogni voce: data, che cosa ha proposto Marketing, c
   - *San Valentino:* scarto ritirato. «Coppie» era un motivo contro le rose, non contro i cuori per un giorno.
   - *Date:* anticipate, TestFlight ed email il 9 gennaio.
 - **Aggiunto da Marketing leggendo il codice:** l'accessorio serve anche nelle immagini ferme che si vedono all'apertura, e la frase della festa va mostrata da sola una volta al giorno (oggi esce solo toccando Slo).
-- **Com'è finita:** in attesa della decisione del Director.
+- **Com'è finita: decisa lo stesso giorno (D-087, compiti T-077, T-078, T-079), in un giro solo.** Tutti vedono tutte e tre le feste.
+- **Il Director ha cambiato idea due volte:** sul 5 e 6 invece del 6 e 7, perché la vigilia conta e il Carnevale senza la domenica perdeva troppo; sulla frase che esce da sola alla prima apertura, perché senza il cappuccio non si capisce.
+- **Aggiunto dal Director:** widget fuori da subito (venti immagini per accessorio, per una settimana); in TestFlight una riga «Prova le feste», perché a gennaio William vedrebbe solo l'inverno. Non ci aveva pensato nessuno dei due durante la discussione.
+- **Che cosa si impara:** Marketing ha scartato San Valentino senza sapere che l'aveva nominato William: le sue parole erano solo nella chat del Director. Ora sono in `comms/feedback.md`.
+- **Idea per la «decorazione in stile cinese» di William, senza lanterne né draghi:** i riccioli di lana del cappuccio disegnati come le nuvolette a spirale dei decori cinesi, col bordo rosso e un filo d'oro. Per chi non le conosce restano lana.
+  Non verificata con chi festeggia; non riapre la proposta.
+- **Prossimo giro, 4 gennaio:** controllare se siamo nei tempi (TestFlight ed email entro il 9) e guardare marzo: la primavera toglie la neve.

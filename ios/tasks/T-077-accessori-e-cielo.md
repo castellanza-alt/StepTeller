@@ -29,6 +29,13 @@ festa il treno o l'acqua stonano, dimmelo: si possono spegnere. Slo cammina semp
 **Ordine:** nel pezzo A fai **per prima Venezia**, per intero, e dimmi quante immagini di Canva e quanto lavoro è costata: su quel numero decido se le altre due si fanno uguali o più semplici. Le regole di sempre: stesso tratto e stessi
 colori della città di oggi, nessuna scritta, nessuna persona, nessun simbolo religioso (niente croci sui campanili), numeri e fumetto leggibili nelle tre luci.
 
+**Dove mettere il monumento (misurato dal Director il 28/12, dopo gli scatti del Developer a 3.200 passi).** Le case in primo piano coprono la città lontana più di quanto sembri nei video. Quote e distanze sono quelle di `mondo.json`.
+- **Piano `citta`:** tra il 35 e il 45% dell'obiettivo non se ne vede quasi niente. Si vede bene nei tratti da 240 a 470 (5-30%), da 780 a 990 (55-80%) e da 1050 a 1180 (80-100%): i disegni belli vanno lì.
+- **Piano `monte`:** scorre piano. Un oggetto con il centro **intorno a 420-440** resta sullo schermo dal 15 al 90% circa. I tetti davanti arrivano al massimo a quota 266: quello che sale fino a **165-180** si vede sempre.
+- **Quindi:** la torre Eiffel va su `monte`, a circa 430, con la cima a 165-180. La Muraglia corre sulla cresta di `monte` per tutta la larghezza, sopra quota 250, con la torre più grande a circa 430. Venezia resta com'è, con un campanile
+  in più nello stesso punto di `monte`.
+- **Riuscita:** scatti al 5, 25, 40, 60 e 95% per ogni festa. Al 25, 40 e 60% la città si riconosce senza leggere la frase. Su iPhone SE la cima non finisce sotto i pulsanti in alto.
+
 ## Secondo pezzo (B), dopo il mio sì
 File definitivi: i due `.riv`, le immagini ferme di Slo che l'app mostra prima dell'animazione (`Shared/Mondo/slo/`, **solo** le pose che usa l'app, non i widget) coi due accessori nelle tre luci, le forme che scendono, una
 pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 5 MB in tutto, sfondi compresi.

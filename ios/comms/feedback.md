@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **28/12/2026**, piano di febbraio (tre feste in dieci giorni): «Non so se vale la pena cambiare design ogni pochi giorni. Secondo me almeno 15 gg dovrebbe durare..» → D-088, piano da rifare
+- **28/12/2026**, Marketing sotto il Director: «Va bene ma assicurati che vada in automatico, l'esperimento richiede che io non intervenga mai per attivare le cose. Sono libero di chiedere ma se non lo faccio dovete andare in autonomia. Idealmente posso anche morire e voi non vi fermate.» → D-088
 - **28/12/2026**, prima proposta di Marketing per febbraio, letta nel riassunto del Director: «Condivido il non creare altri personaggi ma semplicemente decorare SLO. però per me ok a cambiare gli sfondi (ad esempio carnevale: Venezia?). San Valentino: Parigi? Capodanno
   cinese; grande muraglia?).» → D-087, T-077
 - **28/12/2026**, dopo l'uscita della 2.1, gusti per le stagioni: «Come abbiamo fatto per il Natale, in cui abbiamo messo la neve, mi piacerebbe che poi ci fossero altri pretesti per mettere qualcosa di grafico […] Nulla di che, ma magari qualcosa che la rende sempre un

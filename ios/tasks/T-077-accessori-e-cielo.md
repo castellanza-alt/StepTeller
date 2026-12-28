@@ -40,3 +40,5 @@ pagina di misure per il Developer. Dimmi quanti MB si aggiungono: il tetto è 5 
 - File pesanti in `/Volumes/SSD/Temp/NEAT/t077/`. Nessuna unione, nessuna build. A fine turno niente resta acceso.
 
 ## Esito
+**Pezzo A consegnato il 28/12/2026 (Designer), in attesa del sì del Director.** Specifica, misure e pesi: `docs/design/T-077-febbraio.md`. Tre video e sei fermi in `/Volumes/SSD/Temp/NEAT/t077/consegna-a/`.
+Ingresso `accessorio` in Rive: sì, in tutti gli stati. Venezia: 0 immagini di Canva usate (una scartata, poi quota finita), disegnata a mano in circa 17 minuti, 0,94 MB. Con tutte e tre le città si arriva a circa 4,5 MB su 5.

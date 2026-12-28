@@ -24,7 +24,9 @@ un menu che me le farà scegliere.»
 8. Widget, notifiche, icona, serie, Jolly e passi non cambiano (D-091).
 9. `CHANGELOG.md`: l'intestazione della 2.2 torna «in lavorazione», la riga su «Prova le feste» si riscrive. Le note per il revisore (`store/note_revisore.txt`, «NEW IN 2.2») dicono il nome nuovo della sezione e che la scelta resta; sotto 4000 caratteri.
 
-## B. Solo se il Director lo chiede: un secondo modo di riconoscere TestFlight
+## B. Annullata il 28/12: un secondo modo di riconoscere TestFlight
+**Non si fa.** William vede «Prova le feste» sul suo iPhone con la 1.275.1: la ricevuta basta. Resta scritto qui sotto nel caso un iOS nuovo la cambi.
+
 Oggi conta il nome della ricevuta (`sandboxReceipt`), mai verificato su un iPhone vero; Apple lo dà per vecchio da iOS 18 e sul suo forum c'è chi racconta di averlo visto sbagliare. È stato chiesto a William se vede «Prova le feste» nella 1.275.1.
 Se non la vede: `AppTransaction.shared`, ambiente `.sandbox` e verificato, letto solo aprendo Impostazioni, mai `refresh()` (può chiedere la password). Prima si scrive al Director che cosa farebbe a chi ha l'app dello store: niente rete in più, se si può.
 

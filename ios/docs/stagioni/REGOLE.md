@@ -61,7 +61,7 @@ Il sì si dà nella chat del Director. Una risposta per email non vale come sì:
 
 ## L'email
 Una per uscita, quando il prodotto è finito e la build è su TestFlight: che cosa si celebra e perché, immagini nelle tre luci, un video breve, le frasi in italiano, che cosa non è stato provato, entro
-quando serve il sì. In più solo se qualcosa è fermo e può sbloccarlo soltanto William.
+quando serve il sì. Le immagini e il video si mostrano nella chat del Director: dalla cartella dei file pesanti non si possono allegare (visto il 28/12). In più solo se qualcosa è fermo e può sbloccarlo soltanto William.
 
 ## Come si giudica (fine aprile 2027)
 Per ogni uscita, nel diario: decisioni prese senza William; quante ne ha cambiate o rifiutate; date rispettate; quante proposte di Marketing il Director ha cambiato e quante volte Marketing gli ha fatto

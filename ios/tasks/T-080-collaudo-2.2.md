@@ -27,3 +27,7 @@ Report con esito per punto e scatti delle tre feste. Difetti in ordine di gravit
 **Da dire apertamente:** iPhone vero, VoiceOver acceso e lettura di madrelingua non si possono provare.
 
 ## Esito
+Fatto il 28/12 su ee226cf: **si può mandare**, niente da correggere. Rapporto in `comms/qa/T-080.md` (ramo `qa/T-080`, PR 103). Il Director ha guardato i nove scatti e il video: buoni. Tre osservazioni lasciate come sono:
+- il 10 febbraio, tornando nell'app dallo sfondo, la maschera sparisce circa 0,9 secondi dopo che è comparsa Parigi: succede una volta sola;
+- a mezzanotte, con l'app aperta, Slo dice subito la frase del giorno nuovo: è la regola di sempre;
+- fra il 25 e il 40% dell'obiettivo le case vicine coprono buona parte della città. **Da passare al Designer per la 2.3:** negli sfondi nuovi, i pezzi più riconoscibili vanno dove la strada è aperta.

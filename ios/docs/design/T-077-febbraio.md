@@ -1,6 +1,7 @@
 # T-077 · Accessori di Slo, cielo e sfondi delle feste di febbraio (2.2)
 
-Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **Carnevale e Parigi definitivi, consegnati il 28/12/2026** (pezzo A accettato dal Director lo stesso giorno). Ordine e date: D-089.
+Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **tutto consegnato il 28/12/2026**: Carnevale, Parigi, Grande Muraglia (pezzo A accettato dal Director lo stesso giorno). Ordine e date: D-089.
+**Da fare prima di unire (Developer):** togliere le pose con l'accessorio dai widget, altrimenti si passa il tetto di 5 MB (vedi «Pesi»).
 
 ## Carnevale: file definitivi e dove stanno
 | Che cosa | Dove | MB in più |
@@ -12,7 +13,7 @@ Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **Carnevale e Parigi def
 | **Tutto** | | **2,16** |
 
 - Pose: `ferma`, `cammina`, `dorme`, `felice`, `esulta`, `saluta`. Le due dei widget (`vicino`, `vicino-festa`) non si toccano. Rifatte senza accessorio con lo stesso metodo coincidono con quelle di oggi: stessa trasparenza, stesso posto.
-- **Peso doppio da evitare:** `project.yml` copia `Shared/Mondo` anche nei widget, che le pose con la mascherina non le usano: altri 0,45 MB. Basta lasciarle fuori dal target dei widget.
+- **Peso doppio da evitare:** `project.yml` copia `Shared/Mondo` anche nei widget, che le pose con l'accessorio non le usano: vedi «Pesi».
 - Cartella, nomi e `piani.json` sono quelli che il ramo `task/T-078-feste` si aspetta: provati lì, entrano senza cambiare codice. Fa eccezione `cade/`, che in `Snow.swift` è da collegare: `strumenti/stelle-in-snow.patch`
   è la modifica che ho usato per la prova (su 9a22558), per stelle filanti e cuori insieme, con le misure qui sotto. È un riferimento: decide il Developer.
 
@@ -40,6 +41,19 @@ Il foglio chiede la cima a 165-180 e, su iPhone SE, nessuna cima sotto i pulsant
   lampadine a cuore, accese la sera (82-97%).
 - Nessuna chiesa, nessun simbolo religioso, nessuna persona. Il mulino è inventato e non ha nome.
 
+## Grande Muraglia (5-20 febbraio, cinese semplificato): file, misure, scelte
+| Che cosa | Dove | MB in più |
+|---|---|---|
+| Muraglia: `monte`, `citta` e le loro quote | `App/Strada/muraglia/`, con `piani.json` | 0,80 |
+| 18 pose ferme col cappuccio, 560 × 560 | `Shared/Mondo/slo/<posa>_<luce>_cappuccio.webp` | 0,56 |
+
+- **La Muraglia** (`monte`) corre su tutta la cresta, da un capo all'altro della strada: si riconosce in tutti e cinque i punti, anche al 40%. Torri quadrate coi merli, le più alte con la cima intorno a quota **222**; da due di loro un
+  ramo scende a serpentina verso il villaggio, con una torre più grande e più vicina.
+- `citta` è un villaggio inventato sul lago: case basse coi tetti ricurvi e la neve, susini in fiore, pini, un padiglione, ponticelli ad arco, barche vuote. **Nessuna lanterna, nessun drago, nessun tempio, nessuna scritta, nessuna persona.**
+- Scende la neve di oggi. La notte sono accese solo le finestre di torri e case.
+- **Da scoprire lungo la strada:** all'inizio una capra col capretto su un sasso (2-30%); a metà un aquilone sfuggito a qualcuno e due gru sulla riva (40-75%); verso la fine una capra che si affaccia fra i merli di una torre (60-97%).
+- Su iPhone SE, al 60%, la capra della torre è mezza fuori dal bordo destro, sotto il pulsante delle Impostazioni: esce libera poco dopo e al 95% è in piena vista.
+
 ## La domanda tecnica
 Sì: in `slo.riv` e `slo-entrata.riv` un ingresso numerico `accessorio` (0 niente, 1 mascherina, 2 cappuccio) vale in tutti gli stati. È uno strato a parte, attaccato all'osso della testa: segue passo, corsa, sonno, saluto, esultanza,
 tocco e parola senza toccare le animazioni di oggi. Con 0 Slo è identica a oggi. Piume e orecchio vicino arrivano un attimo dopo la testa (molla calcolata sul movimento vero di ogni animazione).
@@ -48,8 +62,8 @@ tocco e parola senza toccare le animazioni di oggi. Con 0 Slo è identica a oggi
 | Festa | Addosso | Scende | Sfondo |
 |---|---|---|---|
 | Carnevale | mascherina viola col bordo d'oro, alzata sulla fronte: occhi e ciglia liberi; nastro rosso, tre piume piegate all'indietro | stelle filanti viola, gialle, verdi | Venezia inventata |
-| Anno della Capra | cappuccio di lana con corna curve e orecchie; riccioli a nuvoletta, bordo rosso e filo d'oro (provati e tenuti: a grandezza Home restano leggeri) | la neve di oggi | quello di oggi, per ora |
-| San Valentino | niente | cuori rossi e rosa, qualcuno doppio | quello di oggi, per ora |
+| Anno della Capra | cappuccio di lana con corna curve e orecchie; riccioli a nuvoletta, bordo rosso e filo d'oro (provati e tenuti: a grandezza Home restano leggeri) | la neve di oggi | Grande Muraglia in cinese semplificato; quello di oggi in cinese tradizionale e coreano |
+| San Valentino | niente | cuori rossi e rosa, qualcuno doppio | Parigi |
 
 **Venezia** cambia solo `monte` e `citta`: palazzi con finestre ad arco e balconi, campanili inventati con una palla d'oro in cima (niente croci), una cupola, ponticelli, gondola vuota, pali a strisce, laguna; dietro, le montagne di oggi più
 piccole. Niente persone, scritte, San Marco o Rialto. Treno, torrente, case e strada restano e non stonano: non serve spegnere niente. Sera e notte escono dalle stesse funzioni di luce della città di oggi.
@@ -60,17 +74,17 @@ piccole. Niente persone, scritte, San Marco o Rialto. Treno, torrente, case e st
 - **Peso: 0,94 MB nelle tre luci**, come i due piani di oggi.
 - **Parigi e la Muraglia** possono avere la stessa qualità con lo stesso metodo: luci, neve, taglio e prova sono già pronti, resta il disegno. Consiglio di farle uguali.
 
-## Pesi (stima fatta col pezzo A, per tutte e tre le feste)
+## Pesi (misurati sui file definitivi)
 | | MB in più |
 |---|---|
-| Venezia | 0,94 (misurato) |
-| `slo.riv` / `slo-entrata.riv` | 0,19 / 0,51 (misurati) |
-| forme che scendono, tre luci | 0,06 (misurato) |
-| Parigi e Muraglia | circa 1,9 (stima: come Venezia) |
-| pose ferme coi due accessori | circa 0,9 (stima: 36 immagini) |
-| **Tutto** | **circa 4,5, tetto 5** |
+| `slo.riv` e `slo-entrata.riv` | 0,69 |
+| 36 pose ferme: mascherina 0,45, cappuccio 0,56 | 1,01 |
+| Venezia / Parigi / Muraglia | 0,98 / 0,98 / 0,80 |
+| stelle filanti e cuori | 0,06 |
+| **Tutto** | **4,51, tetto 5** |
 
-Se serve spazio, `slo-entrata.riv` si alleggerisce abbassando la definizione degli accessori.
+**Attenzione:** è così solo se le pose con l'accessorio restano fuori dai widget. Oggi (`task/T-078-feste`, 9a22558) `project.yml` copia tutta la cartella `Shared/Mondo` anche lì: le stesse 36 immagini due volte, **5,5 MB**.
+Se toglierle dai widget è scomodo, l'alternativa è spostarle in una cartella che sta solo nell'app.
 
 ## Misure di quello che scende (punti di uno schermo da 393)
 Stesse tre distanze di `Snow.swift`, tutte dietro Slo; stesse regole di oggi (ferme se l'app è coperta, spente con Riduci movimento).
@@ -83,7 +97,7 @@ Stesse tre distanze di `Snow.swift`, tutte dietro Slo; stesse regole di oggi (fe
 In più dondolano: ±0,2 rad le stelle filanti, ±0,3 rad i cuori, un giro ogni 3,2–4,6 s, ognuna con una sua inclinazione di partenza (±0,16 rad).
 
 ## Per il Developer, da sapere subito
-- All'apertura l'app mostra per un attimo la posa ferma e poi l'animata: con le pose nuove la mascherina c'è già. Per il cappuccio le pose non sono fatte: se servirà, `pose_ferme.py … 2`.
+- All'apertura l'app mostra per un attimo la posa ferma e poi l'animata: con le pose nuove la mascherina c'è già. Lo stesso vale per il cappuccio.
 - I piani di festa hanno altezze dei pezzi diverse da oggi: stanno in `piani.json`, accanto alle immagini. Larghezze, velocità e numero di pezzi sono quelli di oggi.
 - Stelle filanti e cuori si danno a turno: forma `(numero nella fila + distanza) % 3 + 1`. Così le tre forme sono sempre tutte sullo schermo.
 
@@ -92,10 +106,15 @@ App vera, compilata da una **copia usa e getta** dei sorgenti di `main` in `/Vol
 iPhone 17 Pro Max a 60 fps. All'arrivo di Slo, quando esce il fumetto, ci sono due piccoli scatti di circa 0,2 s: li fa **anche l'app di oggi** senza accessori, nello stesso simulatore e negli stessi punti.
 
 ## File
-`disegni.py` accessori · `accessori_rive.py` ingresso e strato in Rive · `ritardo.py` molla di piume e orecchio · `cadono.py` forme · `pose_ferme.py` pose con l'accessorio · `venezia.py`, `parigi.py` disegni · `piani_festa.py` tre luci · `taglia_festa.py` pezzi · `strumenti/` anteprime e riprese.
+`disegni.py` accessori · `accessori_rive.py` ingresso e strato in Rive · `ritardo.py` molla di piume e orecchio · `cadono.py` forme · `pose_ferme.py` pose con l'accessorio · `venezia.py`, `parigi.py`, `muraglia.py` disegni · `piani_festa.py` tre luci · `taglia_festa.py` pezzi · `strumenti/` anteprime e riprese.
 I `strumenti/` puntano alla cartella di lavoro `/Volumes/SSD/Temp/NEAT/t077/`.
 
 ## Esito
+**Grande Muraglia e cappuccio, 28/12/2026.** Stessa prova, app in cinese semplificato, data finta 12 febbraio 2027: 20 scatti in `T-077-febbraio/scatti-muraglia.jpg` (iPhone 17 Pro Max nelle tre luci, ultima fila iPhone SE di giorno).
+- Cappuccio presente dalla prima immagine, corna libere dalla punta del fumetto, frasi cinesi leggibili nelle tre luci. Lo sfondo si accende da solo con lingua e data: nessuna modifica al codice.
+- Corretto durante la prova: l'aquilone sembrava una farfalla (ora è a rombo, con la coda), la capra sulla torre era troppo piccola, i costoni di neve tutti uguali.
+- Non provato: iPhone vero; iPhone SE di sera e di notte; cinese tradizionale e coreano (cappuccio senza Muraglia); il faccione d'apertura col cappuccio dentro l'app.
+
 **Parigi definitiva, 28/12/2026.** Stessa prova di Venezia, sul ramo T-078 aggiornato (9a22558), data finta 12 febbraio 2027: 20 scatti in `T-077-febbraio/scatti-parigi.jpg` (iPhone 17 Pro Max nelle tre luci, ultima fila iPhone SE di giorno).
 - La torre si riconosce al 25, 40 e 60%; su iPhone SE la punta resta libera in tutti e cinque i punti. Cuori leggibili nelle tre luci, davanti ai tetti e nel cielo.
 - Corretto durante la prova: mulino nascosto dalle case, vetrine accese disegnate sopra le tende, lampioni confusi con le finestre.

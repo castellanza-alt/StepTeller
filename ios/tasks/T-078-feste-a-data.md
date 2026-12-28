@@ -91,6 +91,15 @@ Proposta: la riga sparisce da sola a una data scritta nel codice, prima dell'inv
 - **Revisione indipendente:** un difetto vero, corretto: tornando nell'app il giorno dopo si potevano vedere per un momento due paesaggi insieme. Corretti anche i casi del pezzo che non si legge e del `piani.json` incompleto. Riletta la correzione: nessun
   blocco.
 - **Da sapere:** coi passi di metà mattina Venezia si vede poco, dietro le case vicine: un palazzo a sinistra, un campanile e le montagne più basse. Le testate di Impostazioni e Storico tengono il paesaggio di sempre.
-- **Difetto più vecchio, non toccato:** se la luce cambia mentre Slo cammina, un pezzo appena entrato può essere letto fino a tre volte (`PaintedRoad.place`). Non lascia buchi.
+
+### Periodi lunghi (28/12/2026, D-088)
+- **Due elenchi separati** in `Feast.periods(language:)`: `days`, dal primo all'ultimo giorno in cui la festa è accesa (accessorio, cosa scende, sfondo, frase al tocco), e `says`, i giorni in cui Slo dice la frase alla prima apertura. Le date sono
+  ancora quelle di D-087, con la frase ogni giorno: per la tabella nuova si cambia solo quella funzione. I periodi possono passare da un mese all'altro.
+- **Test:** una festa finta di 15 giorni a cavallo di due mesi, detta in quattro giorni, con un'altra subito dopo; un giorno scritto per sbaglio fuori dal periodo non dice niente; la tabella vera ha giorni che esistono, una festa alla volta, e la
+  frase almeno il primo giorno.
+- **Provato nell'app** con una tabella temporanea (Carnevale 4-18, frase il 4 e il 9): detta il 4, il 5 la festa c'è ma Slo parla come sempre, detta il 9, non ripetuta riaprendo.
+- **Da sapere:** chi non apre l'app in uno dei giorni scritti non sente la frase fino al successivo. «Prova le feste» la dice sempre.
+- **Pezzi letti più volte** al cambio di luce in movimento (`PaintedRoad.place`): corretto con una condizione. Il difetto era stato trovato leggendo il codice: 24 cambi di luce mentre Slo corre danno 543 letture sia prima sia dopo, quindi in pratica
+  non si è visto.
 
 **Resta da fare:** disegni definitivi di T-077 (file Rive, immagini ferme, forme che scendono, i tre sfondi), prova su iPhone vero, scatti finali delle tre feste.

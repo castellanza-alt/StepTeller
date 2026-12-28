@@ -125,9 +125,10 @@ extension StepsStore {
 
     func feast(now: Date = AppClock.now()) -> Feast? { triedFeast ?? Feast.on(now, language: L10n.language, calendar: .current) }
 
-    /// Its phrase is still to say today. Not in her sleep, nor while she is asking for the steps: it waits for her.
+    /// Its phrase is still to say today, if today is one of its days. Not in her sleep, nor while she is asking for the steps: it waits for her.
+    /// The one chosen in Settings is always said.
     private func dueFeast(now: Date) -> Feast? {
-        guard let feast = feast(now: now), !lacksData, !isSloAsleep(now: now) else { return nil }
+        guard let feast = triedFeast ?? Feast.said(on: now, language: L10n.language, calendar: .current), !lacksData, !isSloAsleep(now: now) else { return nil }
         let said = triedFeast == nil ? defaults.string(forKey: Keys.feast) == DayKey.of(now, calendar: .current) : triedFeastSaid
         return said ? nil : feast
     }

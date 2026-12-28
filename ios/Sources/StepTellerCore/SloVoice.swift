@@ -129,7 +129,7 @@ public enum SloVoice {
 
     static func touch(_ feast: Feast? = nil) -> [Phrase] { (SloTexts.touch + SeasonTexts.touch(feast)).map { Phrase($0) } }
 
-    /// The phrase of the day of a feast (T-078). It has no minutes in it: those under the road stay (`tellsGoalMinutes`).
+    /// The phrase of a feast (T-078). It has no minutes in it: those under the road stay (`tellsGoalMinutes`).
     public static func feast(_ f: Feast) -> SloLine { SloLine(id: "\(feastId).\(f.rawValue)", phrase: Phrase(SeasonTexts.day(f))) }
     static let feastId = "feast"
 

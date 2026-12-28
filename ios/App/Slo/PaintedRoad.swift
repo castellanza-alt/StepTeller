@@ -201,8 +201,8 @@ final class PaintedRoad {
             let from = max(0, Int(floor((left + start(p)) / map.tile)) - 1), to = min(plane.tiles.count - 1, Int(floor((right + start(p)) / map.tile)) + 1)
             if from <= to { for i in from...to where plane.tiles[i].h > 0 {
                 if let tile = tiles[p][i] {
-                    // a reading that failed: again, not for ever
-                    if tile.layer.contents == nil, !tile.asked, tile.tries < 3 { ask(p, i, tile) }
+                    // a reading that failed: again, not for ever; not one that waits for the new light
+                    if tile.layer.contents == nil, tile.next == nil, !tile.asked, tile.tries < 3 { ask(p, i, tile) }
                     continue
                 }
                 let tile = Tile()

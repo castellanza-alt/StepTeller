@@ -10,6 +10,7 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 ## 2.2 — in lavorazione
 - Feste di febbraio 2027 (T-078, D-087), prima parte: Carnevale, anno della Capra e San Valentino si accendono e si spengono da sole, secondo la
   data del telefono e la lingua dell'app. Slo dice la frase del giorno alla prima apertura, nelle dieci lingue (T-079). Disegni provvisori.
+- Una festa può durare settimane senza ripetersi (T-078, D-088): i giorni in cui Slo dice la frase sono un elenco a parte dal periodo in cui è accesa.
 - Slo sa indossare un accessorio nei giorni di festa (T-078): ingresso `accessorio` dei due file Rive, che arriveranno con T-077; con quelli di oggi non cambia niente.
 - Nei giorni di festa montagne e città lontane possono essere altre (T-078): Venezia, Muraglia, Parigi, una cartella ciascuna in `App/Strada`, che
   arriveranno con T-077. Se una manca o non si legge, resta il paesaggio di sempre.

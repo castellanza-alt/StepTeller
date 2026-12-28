@@ -4,7 +4,7 @@ enum SeasonTexts {
     /// Said when Slo is touched.
     static let touch = ["season.touch.cold", "season.touch.scarf"]
 
-    /// Said by herself at the first opening of each day of the feast.
+    /// Said by herself at the first opening, on the days that the feast has for it (`Feast.Period.says`).
     static func day(_ feast: Feast) -> String {
         switch feast {
         case .carnival: "season.carnival.day"
@@ -12,7 +12,7 @@ enum SeasonTexts {
         case .hearts: "season.hearts.day"
         }
     }
-    /// On those days, instead of the season's. Where the feast has none the season's stay.
+    /// As long as the feast lasts, instead of the season's. Where the feast has none the season's stay.
     static func touch(_ feast: Feast?) -> [String] {
         switch feast {
         case .carnival: ["season.carnival.touch"]

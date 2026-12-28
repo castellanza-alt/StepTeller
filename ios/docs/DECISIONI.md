@@ -29,6 +29,11 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-093 Ad Apple una settimana prima, e «Anteprima» in TestFlight (28/12/2026, William).** «Apple è molto reattiva […] mandarglielo per la pubblicazione una settimana prima e basta, non troppo di più. Nel frattempo la tengo io su TestFlight
+  e su TestFlight vedo come funziona.» E: «un'impostazione nei setting in cui io posso vedere in anteprima le cose future […] nella versione di produzione non ci deve essere […] Se ci sono più funzioni avrò un menu che me le farà scegliere.»
+  **(1)** La build va su TestFlight appena è pronta e ci resta; il sì si chiede il giovedì della settimana prima dell'accensione, e si invia appena arriva. Per la 2.2: giovedì 14 gennaio (Venezia si accende sabato 23). Per la 2.3: giovedì 11 marzo.
+  Per la 2.4: giovedì 6 maggio. Cade il promemoria dell'11 gennaio. Resta il limite di venerdì 22 gennaio per il Carnevale (D-089). **(2)** «Prova le feste» diventa «Anteprima»: interruttore che resta acceso, elenco delle novità in arrivo, prima sezione
+  di Impostazioni, mai nell'app dello store. Vale per ogni uscita futura. → T-082. Non è il sì all'invio della 2.2.
 - **D-092 Nessuno si ferma a chiedere un permesso a William (28/12/2026, William).** «QA continua a bloccarsi e chiedermi autorizzazioni […] NON DEVE FARLO. non lo faceva in passato peraltro.» Causa: l'app chiede un permesso per
   ogni **nuovo** iPhone simulato; fino a novembre il QA usava sempre lo stesso, dal 23/12 ne creava uno per collaudo. Regole: (1) il QA tocca lo schermo solo su **QA80-ProMax** e **QA80-SE**, già approvati, che non si cancellano, non si ricreano e
   non si rinominano; per ripartire puliti si disinstalla l'app. (2) Nessuno collega al pannello del simulatore un dispositivo che non è già approvato nella sua chat. (3) Se un passo farebbe comparire una richiesta, non si fa: si va avanti col resto,

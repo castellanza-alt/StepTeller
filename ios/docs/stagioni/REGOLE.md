@@ -41,6 +41,8 @@ Un «no» a una delle prime sei ferma la proposta. Prima di tutte: il design res
 ## Limiti fissi
 - **Ogni design dura almeno 15 giorni** (William, 28/12/2026, D-088): niente cambi ogni pochi giorni. Se due feste si pestano i piedi se ne sceglie una, oppure una per lingua. Nessuno vede due cambi in meno di 15 giorni.
 - **Al massimo un'uscita al mese.** Una sola uscita può portare più feste.
+- **Ad Apple una settimana prima, non di più** (William, 28/12/2026, D-093): la build va su TestFlight appena è pronta, William la tiene e la prova; il suo sì si chiede il giovedì della settimana prima dell'accensione. Ogni novità futura si vede
+  prima della sua data in Impostazioni, «Anteprima», solo nell'app di TestFlight.
 - **Le decorazioni si accendono e si spengono da sole** alla data del telefono, senza interruttore (D-071) e senza rete (D-001). Finita la festa, l'app torna com'era.
 - **Il peso non è un limite** (William, 28/12/2026, D-090): si misura e si scrive, ma non si toglie qualità ai disegni per risparmiare MB. Le immagini delle feste restano fuori dai widget.
 - **Solo l'app, mai i widget** (William, 28/12/2026, D-091): il widget resta sempre uguale. Unica eccezione, una volta sola, confermata da William: con la 2.3 perde la sciarpa, poi non cambia più.
@@ -60,8 +62,8 @@ Un «no» a una delle prime sei ferma la proposta. Prima di tutte: il design res
 Il sì si dà nella chat del Director. Una risposta per email non vale come sì: un'email si può falsificare.
 
 ## L'email
-Una per uscita, quando il prodotto è finito e la build è su TestFlight: che cosa si celebra e perché, immagini nelle tre luci, un video breve, le frasi in italiano, che cosa non è stato provato, entro
-quando serve il sì. Le immagini e il video si mostrano nella chat del Director: dalla cartella dei file pesanti non si possono allegare (visto il 28/12). In più solo se qualcosa è fermo e può sbloccarlo soltanto William.
+Una per uscita, quando il prodotto è finito e la build è su TestFlight: che cosa si celebra e perché, immagini nelle tre luci, un video breve, le frasi in italiano, che cosa non è stato provato, come
+vederlo subito con «Anteprima» e in che giorno si chiederà il sì. Le immagini e il video si mostrano nella chat del Director: dalla cartella dei file pesanti non si possono allegare (visto il 28/12). In più solo se qualcosa è fermo e può sbloccarlo soltanto William.
 
 ## Come si giudica (fine aprile 2027)
 Per ogni uscita, nel diario: decisioni prese senza William; quante ne ha cambiate o rifiutate; date rispettate; quante proposte di Marketing il Director ha cambiato e quante volte Marketing gli ha fatto

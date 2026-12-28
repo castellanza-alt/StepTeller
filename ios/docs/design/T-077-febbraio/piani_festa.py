@@ -62,5 +62,19 @@ def venezia(dest, luci=LUCI):
         o = sopra(sopra(f, accendi(G, GL, q, 1, .22, "A9D2F2")), accendi(B, BL, q, .75, .15, "A9D2F2")); o[round(500 * 3):] = 0; scrivi(o, "monte-" + q, dest); print(q, flush=True)
 
 
-if __name__ == "__main__":
-    venezia(sys.argv[1])
+def parigi(dest, luci=LUCI):
+    import parigi as Q
+    os.makedirs(dest, exist_ok=True); r = lambda n, w: [rendi(x, "p-%s%d" % (n, i), w) for i, x in enumerate(getattr(Q, n)())]; C, CL = r("citta", 1413); G, GL = r("fondo", 846.333); B, BL = r("torre", 846.333)
+    for q in luci:                                         # niente montagne: dietro i tetti c'e' il cielo. La torre non ha luci
+        scrivi(accendi(C, CL, q, .55, .14), "citta-" + q, dest); o = sopra(accendi(G, GL, q, 1, .24, "A9D2F2"), accendi(B, BL, q, .75, .08, "A9D2F2")); o[round(500 * 3):] = 0; scrivi(o, "monte-" + q, dest); print(q, flush=True)
+
+
+def muraglia(dest, luci=LUCI):
+    import muraglia as Q
+    os.makedirs(dest, exist_ok=True); r = lambda n, w: [rendi(x, "w-%s%d" % (n, i), w) for i, x in enumerate(getattr(Q, n)())]; C, CL = r("citta", 1413); B, BL = r("cresta", 846.333)
+    for q in luci:                                         # dietro la cresta restano le montagne di oggi, piu' basse
+        scrivi(accendi(C, CL, q, .55, .12), "citta-" + q, dest); f = monti(q, B.shape[1]); h = MO.hexa({"giorno": "7DB8F0", "sera": "F0A48E", "notte": "31477C"}[q]); f[..., :3] = f[..., :3] * .72 + h * .28 * f[..., 3:]; o = sopra(f, accendi(B, BL, q, .75, .10, "A9D2F2")); o[round(500 * 3):] = 0; scrivi(o, "monte-" + q, dest); print(q, flush=True)
+
+
+if __name__ == "__main__":                                 # piani_festa.py <uscita> [citta'] [luci...]
+    globals()[sys.argv[2] if len(sys.argv) > 2 else "venezia"](sys.argv[1], sys.argv[3:] or LUCI)

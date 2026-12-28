@@ -1,7 +1,6 @@
 # T-077 · Accessori di Slo, cielo e sfondi delle feste di febbraio (2.2)
 
-Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **Carnevale definitivo consegnato il 28/12/2026** (pezzo A accettato dal Director lo stesso giorno). Parigi, Muraglia, cuori e pose
-ferme col cappuccio aspettano il piano nuovo (D-088).
+Compito: `ios/tasks/T-077-accessori-e-cielo.md`. Stato: **Carnevale e Parigi definitivi, consegnati il 28/12/2026** (pezzo A accettato dal Director lo stesso giorno). Ordine e date: D-089.
 
 ## Carnevale: file definitivi e dove stanno
 | Che cosa | Dove | MB in più |
@@ -15,7 +14,7 @@ ferme col cappuccio aspettano il piano nuovo (D-088).
 - Pose: `ferma`, `cammina`, `dorme`, `felice`, `esulta`, `saluta`. Le due dei widget (`vicino`, `vicino-festa`) non si toccano. Rifatte senza accessorio con lo stesso metodo coincidono con quelle di oggi: stessa trasparenza, stesso posto.
 - **Peso doppio da evitare:** `project.yml` copia `Shared/Mondo` anche nei widget, che le pose con la mascherina non le usano: altri 0,45 MB. Basta lasciarle fuori dal target dei widget.
 - Cartella, nomi e `piani.json` sono quelli che il ramo `task/T-078-feste` si aspetta: provati lì, entrano senza cambiare codice. Fa eccezione `cade/`, che in `Snow.swift` è da collegare: `strumenti/stelle-in-snow.patch`
-  è la modifica che ho usato per la prova (su c98ab65), con le misure qui sotto. È un riferimento: decide il Developer.
+  è la modifica che ho usato per la prova (su 9a22558), per stelle filanti e cuori insieme, con le misure qui sotto. È un riferimento: decide il Developer.
 
 ## Venezia: il campanile grande, e perché la cima sta a 222
 Il foglio chiede la cima a 165-180 e, su iPhone SE, nessuna cima sotto i pulsanti. **Insieme non si può.** Fatto e provato a 169: sul SE la torre finiva dietro il pulsante dello Storico al 25% e dietro il numero dei Jolly al 60%.
@@ -23,9 +22,23 @@ Il foglio chiede la cima a 165-180 e, su iPhone SE, nessuna cima sotto i pulsant
 - Spostarlo di lato non basta: fra il 25 e il 60% si muove di 149 punti, lo spazio libero in alto è di 104.
 - **Fatto così:** cima a 222, loggia larga e di mattone rosa che comincia a 266, cupoletta con la neve, palla d'oro. Nello stesso gruppo una cupola bassa e una torre sottile, aggiunte da me: al 40%, dove dei palazzi non si vede niente,
   è il profilo di torri e cupola a dire Venezia, non un campanile solo. Le torri di `citta` sono scese di 10-19 punti per la stessa ragione, tranne una.
-- **Vale anche per le altre città:** quello che deve farsi riconoscere sta fra quota 222 e 266, centro intorno a 430. Per la torre Eiffel vuol dire vederne solo la punta al 40%.
+- **Vale anche per le altre città:** quello che deve farsi riconoscere sta fra quota 222 e 266, centro intorno a 430.
 - **Da scoprire lungo la strada (D-089):** bandierine di carta tese fra le case all'inizio (intorno al 12%), drappi rossi e viola sui balconi e un gabbiano sul ponte a metà (60%), un gatto nero su una terrazza verso la fine (95%). Di notte restano, più spenti.
 - La versione alta è in `/Volumes/SSD/Temp/NEAT/t077/venezia-2-pezzi/`: sui telefoni grandi è più bella, sul SE no.
+
+## Parigi (10-24 febbraio): file, misure, scelte
+| Che cosa | Dove | MB in più |
+|---|---|---|
+| Parigi: `monte`, `citta` e le loro quote | `App/Strada/parigi/`, con `piani.json` | 0,98 |
+| Cuori, tre forme nelle tre luci, 3 pixel per punto | `App/Strada/cade/cuore-<1…3>_<luce>.webp` | 0,01 |
+
+- **La torre** (`monte`): centro a quota **437**, cabina a 229, punta a **215**. Non 165-180: fino a 222 su iPhone SE ci sono i pulsanti, come per il campanile. Sotto quella riga entra solo l'antenna, che è sottile e passa accanto
+  al pulsante dello Storico (25%) e sotto ai Jolly (60%) senza toccarli. A 444 si allineava col comignolo della casa di davanti e al 25% sembrava appoggiata lì.
+- È un poco più larga di quella vera: al 25 e al 40% se ne vedono solo gli ultimi 50-70 punti e deve bastare quel pezzo. **Di sera e di notte è spenta**, nessuna luce addosso.
+- Dietro i tetti non ci sono montagne: c'è il cielo, e la torre stacca meglio. `citta` è inventata: palazzi color crema coi tetti di zinco, balconi di ferro, botteghe con le tende a strisce (nessuna scritta), lungofiume, alberelli, chiatte.
+- **Da scoprire lungo la strada:** all'inizio il mulino rosso sulla collina (2-25%); a metà la mongolfiera col cuore, i due gatti sul tetto con le code a cuore e la chiatta dei fiori (40-75%); verso la fine il ponticello coi fiori, la bicicletta e le
+  lampadine a cuore, accese la sera (82-97%).
+- Nessuna chiesa, nessun simbolo religioso, nessuna persona. Il mulino è inventato e non ha nome.
 
 ## La domanda tecnica
 Sì: in `slo.riv` e `slo-entrata.riv` un ingresso numerico `accessorio` (0 niente, 1 mascherina, 2 cappuccio) vale in tutti gli stati. È uno strato a parte, attaccato all'osso della testa: segue passo, corsa, sonno, saluto, esultanza,
@@ -65,24 +78,29 @@ Stesse tre distanze di `Snow.swift`, tutte dietro Slo; stesse regole di oggi (fe
 | | quante | scala | caduta pt/s | oscillazione pt |
 |---|---|---|---|---|
 | Stelle filanti: lontane, medie, vicine | 5, 4, 3 | 0,46 / 0,64 / 0,84 | 22 / 31 / 41 | 6 / 9 / 12 |
-| Cuori: lontani, medi, vicini | 8, 6, 4 | 0,52 / 0,74 / 1 | 19 / 27 / 36 | 7 / 10 / 13 |
+| Cuori: lontani, medi, vicini | 8, 6, 4 | 0,42 / 0,60 / 0,80 | 19 / 27 / 36 | 7 / 10 / 13 |
 
 In più dondolano: ±0,2 rad le stelle filanti, ±0,3 rad i cuori, un giro ogni 3,2–4,6 s, ognuna con una sua inclinazione di partenza (±0,16 rad).
 
 ## Per il Developer, da sapere subito
 - All'apertura l'app mostra per un attimo la posa ferma e poi l'animata: con le pose nuove la mascherina c'è già. Per il cappuccio le pose non sono fatte: se servirà, `pose_ferme.py … 2`.
 - I piani di festa hanno altezze dei pezzi diverse da oggi: stanno in `piani.json`, accanto alle immagini. Larghezze, velocità e numero di pezzi sono quelli di oggi.
-- Le stelle filanti si danno a turno: forma `(numero nella fila + distanza) % 3 + 1`. Così le tre forme sono sempre tutte sullo schermo.
+- Stelle filanti e cuori si danno a turno: forma `(numero nella fila + distanza) % 3 + 1`. Così le tre forme sono sempre tutte sullo schermo.
 
 ## Come sono stati fatti i video
 App vera, compilata da una **copia usa e getta** dei sorgenti di `main` in `/Volumes/SSD/Temp/NEAT/t077/build` (mai in commit), con quattro aggiunte di prova: accessorio, forme, frase e gesti scelti all'avvio. Ripresa dal simulatore
 iPhone 17 Pro Max a 60 fps. All'arrivo di Slo, quando esce il fumetto, ci sono due piccoli scatti di circa 0,2 s: li fa **anche l'app di oggi** senza accessori, nello stesso simulatore e negli stessi punti.
 
 ## File
-`disegni.py` accessori · `accessori_rive.py` ingresso e strato in Rive · `ritardo.py` molla di piume e orecchio · `cadono.py` forme · `pose_ferme.py` pose con l'accessorio · `venezia.py` disegno · `piani_festa.py` tre luci · `taglia_festa.py` pezzi · `strumenti/` anteprime e riprese.
+`disegni.py` accessori · `accessori_rive.py` ingresso e strato in Rive · `ritardo.py` molla di piume e orecchio · `cadono.py` forme · `pose_ferme.py` pose con l'accessorio · `venezia.py`, `parigi.py` disegni · `piani_festa.py` tre luci · `taglia_festa.py` pezzi · `strumenti/` anteprime e riprese.
 I `strumenti/` puntano alla cartella di lavoro `/Volumes/SSD/Temp/NEAT/t077/`.
 
 ## Esito
+**Parigi definitiva, 28/12/2026.** Stessa prova di Venezia, sul ramo T-078 aggiornato (9a22558), data finta 12 febbraio 2027: 20 scatti in `T-077-febbraio/scatti-parigi.jpg` (iPhone 17 Pro Max nelle tre luci, ultima fila iPhone SE di giorno).
+- La torre si riconosce al 25, 40 e 60%; su iPhone SE la punta resta libera in tutti e cinque i punti. Cuori leggibili nelle tre luci, davanti ai tetti e nel cielo.
+- Corretto durante la prova: mulino nascosto dalle case, vetrine accese disegnate sopra le tende, lampioni confusi con le finestre.
+- Non provato: iPhone vero, iPhone SE di sera e di notte, il cambio da Venezia a Parigi a mezzanotte con l'app aperta.
+
 **Carnevale definitivo, 28/12/2026.** Provato dentro l'app del ramo T-078 (copia usa e getta, data finta 7-9 febbraio 2027), non solo nei disegni: 20 scatti al 5, 25, 40, 60 e 95% dell'obiettivo, iPhone 17 Pro Max nelle tre luci e
 iPhone SE di giorno. Tutti insieme in `T-077-febbraio/scatti-pro-max.jpg` e `scatti-se.jpg`; interi in `/Volumes/SSD/Temp/NEAT/t077/scatti/`.
 - Al 25, 40 e 60% Venezia si riconosce senza leggere la frase. Il punto più debole resta il 40%: si vedono solo torri, loggia e cupola sopra i tetti.

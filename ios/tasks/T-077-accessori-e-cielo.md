@@ -56,4 +56,7 @@ Ingresso `accessorio` in Rive: sì, in tutti gli stati. Venezia: 0 immagini di C
 
 **Carnevale definitivo consegnato il 28/12/2026 (Designer).** Due file Rive, 18 pose con la mascherina, stelle filanti e Venezia al loro posto nell'app: 2,16 MB in tutto. Tabella, misure e prove in `docs/design/T-077-febbraio.md`.
 Il campanile grande è su `monte` a quota 430, ma con la **cima a 222 e non a 165-180**: provato a 169, su iPhone SE finiva sotto il pulsante dello Storico al 25% e sotto i Jolly al 60%. Fra 222 e 266 c'è la fascia che si vede sempre su
-ogni telefono: vale anche per le prossime città. Per reggere il 40% ci sono in più una cupola bassa e una torre sottile. Fermi: cuori, pose col cappuccio, Parigi e Muraglia, in attesa del piano nuovo (D-088).
+ogni telefono: vale anche per le prossime città. Per reggere il 40% ci sono in più una cupola bassa e una torre sottile. Aggiunte per D-089 tre cose da scoprire: bandierine, drappi, un gatto nero.
+
+**Parigi definitiva consegnata il 28/12/2026 (Designer).** Sfondo in `App/Strada/parigi/` e cuori in `App/Strada/cade/`: 0,99 MB. Torre a quota 437, punta a **215** e non a 165-180, per la stessa ragione del campanile; di sera e di notte è
+spenta. Da scoprire: mulino all'inizio, mongolfiera, gatti e chiatta dei fiori a metà, ponticello in festa verso la fine. Scatti in `docs/design/T-077-febbraio/scatti-parigi.jpg`.

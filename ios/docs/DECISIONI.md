@@ -29,6 +29,9 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-091 Il widget resta sempre uguale, le stagioni si fanno solo nell'app (28/12/2026, William).** «concordo con tenere il widget sempre uguale e lavorare solo sulla app». Nessuna festa e
+  nessuna stagione tocca i widget. **Scelta del Director, ribaltabile:** oggi nel widget Slo ha la sciarpa di Natale; quando in primavera la toglie nell'app (2.3, 20 marzo) la si toglie anche
+  lì, una volta sola, e da allora il widget non cambia più. Altrimenti resterebbe con la sciarpa anche ad agosto.
 - **D-090 Nessun tetto di peso per le feste (28/12/2026, William).** «Perchè abbiamo un limite di 5 MB? non vedo problemi se cresce.» Il tetto di 5 MB in T-077 l'aveva messo il
   Director per prudenza, senza un motivo tecnico: tolto. La qualità dei disegni viene prima del peso. Restano due attenzioni: i widget non portano immagini che non usano, perché hanno poca
   memoria; l'app intera resta lontana da 200 MB (oggi circa 33), la soglia oltre cui l'iPhone di norma chiede conferma per scaricarla senza Wi-Fi. Il peso si misura e si scrive, non si taglia.

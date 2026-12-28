@@ -43,6 +43,7 @@ Un «no» a una delle prime sei ferma la proposta. Prima di tutte: il design res
 - **Al massimo un'uscita al mese.** Una sola uscita può portare più feste.
 - **Le decorazioni si accendono e si spengono da sole** alla data del telefono, senza interruttore (D-071) e senza rete (D-001). Finita la festa, l'app torna com'era.
 - **Il peso non è un limite** (William, 28/12/2026, D-090): si misura e si scrive, ma non si toglie qualità ai disegni per risparmiare MB. Le immagini delle feste restano fuori dai widget.
+- **Solo l'app, mai i widget** (William, 28/12/2026, D-091): il widget resta sempre uguale. Unica eccezione, una volta sola: con la 2.3 perde la sciarpa.
 - **Spesa zero** (D-035): niente acquisti, prove a pagamento, crediti nuovi.
 - **Pochi testi:** al massimo due frasi nuove per festa, in dieci lingue, senza il genere di chi legge. Le immagini dello store non si rifanno per una festa.
 - Le regole di sempre restano: Salute in sola lettura, nessun segreto nel repo, disco esterno, icona D-066 ricontrollata a ogni build. Il repo è pubblico: qui dentro niente indirizzi né dati personali.

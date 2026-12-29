@@ -16,6 +16,8 @@ struct HomeView: View {
     let onFlag: () -> Bool
     /// It is about to: her shout waits for the last reading.
     let flagWaits: Bool
+    /// A celebration may still come at this opening: the fireworks wait for it.
+    var partyDue = false
     let onHistory: () -> Void
     let onSettings: () -> Void
 
@@ -58,6 +60,10 @@ struct HomeView: View {
     /// The meadow under the new one, while the light changes.
     @State private var oldLight: SloLight?
 
+    /// The fireworks on screen (T-086): one show for each opening, counted.
+    @State private var fires: Int?
+    @State private var shows = 0
+
     private var ready: Bool { phase == .active && !covered && face?.covers != true }
 
     /// Height of the «z» over her head.
@@ -81,7 +87,7 @@ struct HomeView: View {
     private var untoldFlag: Bool { flagWaits || (party?.isGoal == true && !open) || (store.plan.isDone && store.walkedSteps < store.goal) }
 
     // in pieces: Xcode 26.3 does not get through it as one expression
-    var body: some View { minutes(numbers(celebrations(scene))) }
+    var body: some View { sky(minutes(numbers(celebrations(scene)))) }
 
     private var scene: some View {
         GeometryReader { geo in
@@ -89,7 +95,7 @@ struct HomeView: View {
             ZStack(alignment: .topLeading) {
                 RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, behind: face?.hidesSlo == true, remote: remote,
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
-                              onTouch: touch, onArrive: arrived)
+                              onTouch: touch, onArrive: arrived, onCheer: { if ready, speaking, !remote.isWalking { cheer() } })
                     .accessibilityHidden(true)
                 SkyShade(safeTop: l.safeTop, u: u)
                 meadow(oldLight ?? c.light, l)
@@ -177,6 +183,33 @@ struct HomeView: View {
         }
     }
 
+    /// The night of the fireworks (T-086), or «Anteprima».
+    private func sky(_ view: some View) -> some View {
+        view
+        .task(id: lighting) {
+            guard let lighting else { return }
+            // the celebration first; but if what it waits for does not come, not for ever
+            try? await Task.sleep(for: .seconds(lighting.waits ? 8 : 0.2))
+            guard !Task.isCancelled else { return }
+            shows += 1
+            fires = shows
+        }
+        .onChange(of: party) { _, now in if now != nil { fires = nil } }
+        .onChange(of: isLit) { _, now in if !now { fires = nil } }
+        .onChange(of: store.newsTurn) { _, _ in fires = nil }
+        .onChange(of: phase) { _, now in
+            // the next opening has a show and a greeting of its own
+            if now == .background { fires = nil; store.greeted = nil }
+        }
+    }
+    private var isLit: Bool { store.newYearNight() != nil }
+    private struct Lighting: Equatable { let waits: Bool }
+    /// Lit and not begun yet, with the Home in sight.
+    private var lighting: Lighting? {
+        guard ready, !launching, party == nil, !closing, fires == nil, isLit else { return nil }
+        return Lighting(waits: partyDue || flagWaits || !(store.knowsToday || store.lacksData))
+    }
+
     /// Her words are there: not on her way, nor with the road moved or a celebration.
     private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
 
@@ -204,6 +237,8 @@ struct HomeView: View {
         s.moon = l.raised == nil && !l.short && !open
         // she lies down again after the face
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+        s.fires = fires
+        s.top = l.top
         let feast = store.feast()
         s.falls = feast?.falls ?? .snow
         s.wear = feast?.wear ?? .nothing

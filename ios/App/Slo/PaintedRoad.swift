@@ -44,6 +44,8 @@ final class PaintedRoad {
         var size = CGSize.zero, feet: CGFloat = 0, k: CGFloat = 1
         /// Whether there is sky over the mountain for the moon.
         var moon = true
+        /// Where the signs over the sky begin.
+        var top: CGFloat = 0
     }
 
     let layer = CALayer()
@@ -59,6 +61,10 @@ final class PaintedRoad {
     private var life: RoadLife?
     private let houses: Int?
     private let snow = Snow()
+    private let fires: Fireworks
+    /// On screen, also with Reduce Motion.
+    var seen = false { didSet { stir() } }
+    var onCheer: () -> Void { get { fires.onCheer } set { fires.onCheer = newValue } }
     var alive = false { didSet { stir(); look() } }
     private var light = SloLight.day
     private var here = Place()
@@ -80,6 +86,12 @@ final class PaintedRoad {
         folders = map.planes.map { _ in "" }
         reader = TileReader(folder: folder, type: map.type)
         houses = map.planes.firstIndex { $0.name == "case" }
+        fires = Fireworks(folder: folder) { [reader] name, then in
+            reader.queue.addOperation {
+                let image = reader.read(name)
+                DispatchQueue.main.async { MainActor.assumeIsolated { then(image) } }
+            }
+        }
         for _ in map.planes {
             let group = CALayer()
             group.anchorPoint = .zero
@@ -110,7 +122,7 @@ final class PaintedRoad {
 
     deinit { observers.forEach(NotificationCenter.default.removeObserver) }
 
-    private func stir() { life?.alive = alive && !asleep; snow.moving = alive && !asleep }
+    private func stir() { life?.alive = alive && !asleep; snow.moving = alive && !asleep; fires.moving = seen && !asleep }
 
     /// The planes with those of the feast in place of the usual ones. Whole or not at all: with a picture missing, the usual landscape.
     private func landscape(_ backdrop: Feast.Backdrop?) -> (planes: [Map.Plane], folders: [String]) {
@@ -170,6 +182,17 @@ final class PaintedRoad {
         // the first frame is whole
         place(camera, now: first || changed)
     }
+
+    /// The fireworks of an opening (`Fireworks`); nil: none. In front of the moon, or, where the mountain takes the sky, of the mountain.
+    func fire(_ show: Int?, still: Bool) {
+        let low = !here.moon
+        if fires.layer.superlayer == nil || low != firesLow, groups.count > 1 {
+            firesLow = low
+            if low { layer.insertSublayer(fires.layer, above: groups[1]) } else { layer.insertSublayer(fires.layer, above: moon) }
+        }
+        fires.lay(show, still: still, at: Fireworks.Place(width: here.size.width, road: here.feet - map.feet * z, top: here.top, z: z, low: low))
+    }
+    private var firesLow = false
 
     private func clear() {
         generation += 1                                 // what is being read is not wanted any more

@@ -27,7 +27,9 @@ final class TextsTests: XCTestCase {
         // drawings and animations, by light, pose and place
         "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["Strada/", "cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
         "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "citta", "json", "light", "luna", "monte", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
-        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["Strada/cade", "change", "cuore", "fall", "lands", "opacity", "rock", "stella", "sway"],
+        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Fireworks.swift": ["alone-", "change", "fire", "fuochi/", "fuochi/spettacolo.json", "opacity", "position", "scia", "scoppio"],
+        "FireworkShow.swift": ["a", "b", "caduta", "colori", "dopo", "durata", "basso", "fermi", "goccia", "gruppi", "lunga", "ogni", "pezzi", "punti", "quante", "quanto", "raggio", "sale", "scala", "scaletta", "spinta", "stella-", "tipi", "tipo", "una", "vita"],
+        "Snow.swift": ["Strada/cade", "change", "cuore", "fall", "lands", "opacity", "rock", "stella", "sway"],
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],

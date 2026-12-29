@@ -98,6 +98,8 @@ struct RootView: View {
         TimelineView(.everyMinute) { _ in
             let light = light
             let palette = SloPalette.of(light, strong: contrast == .increased)
+            // the pages over it keep the theme that was chosen, also on the night of the fireworks
+            let ground = SloPalette.of(themeLight, strong: contrast == .increased)
             ZStack {
                 palette.sky.ignoresSafeArea()
                 if let introPath {
@@ -105,7 +107,7 @@ struct RootView: View {
                 }
                 if introPath == nil || leavingIntro {
                     HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, face: face, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
-                             onHistory: { show(.history) }, onSettings: { show(.settings) })
+                             partyDue: partyDue, onHistory: { show(.history) }, onSettings: { show(.settings) })
                         .accessibilityHidden(page != nil || party != nil)
                     if let party {
                         PartyView(item: party, show: show, onClose: closeParty).id(party.id).transition(.opacity).zIndex(1)
@@ -121,6 +123,7 @@ struct RootView: View {
                             // the usual swipe back from the edge
                             if v.startLocation.x < 28, v.translation.width > 70, abs(v.translation.width) > abs(v.translation.height) * 1.5 { show(nil) }
                         })
+                        .environment(\.slo, ground)
                         .transition(still ? .opacity : .move(edge: .trailing))
                         .zIndex(2)
                     }
@@ -131,7 +134,7 @@ struct RootView: View {
             .animation(.easeInOut(duration: page == nil ? 0.8 : 0.3), value: light)
             .onPreferenceChange(ClockOnPage.self) { clockOnPage = $0 }
             // a dark shade is behind the clock over every landscape: white signs. The Health sheet follows Slo's light
-            .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? palette.colorScheme : .dark)
+            .preferredColorScheme(store.asksHealth || (page != nil && clockOnPage) ? (page == nil ? palette : ground).colorScheme : .dark)
         }
         // covered or left, she does not wait: the Home is there
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in face?.end() }
@@ -200,7 +203,9 @@ struct RootView: View {
         }
     }
 
-    private var light: SloLight { Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark) }
+    /// Under the fireworks it is night, whatever theme was chosen (T-086).
+    private var light: SloLight { Self.debugLight ?? (store.newYearNight() != nil && !showsIntro ? .night : themeLight) }
+    private var themeLight: SloLight { Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark) }
 
     /// The phone's own appearance: the app's window follows Slo's light instead.
     private static var phoneIsDark: Bool { UIScreen.main.traitCollection.userInterfaceStyle == .dark }
@@ -291,6 +296,14 @@ extension RootView {
         else { return false }
         return true
     }
+
+    /// One may still come at this opening: what it depends on is not read yet, or it is taken and waits for Slo.
+    private var partyDue: Bool {
+        if partyComing || onStage != nil || store.popups.first != nil { return true }
+        guard store.origin == .health else { return false }
+        return goalTakenToday || (store.eventsCheckedAt ?? .distantPast) < activeSince
+    }
+    private var goalTakenToday: Bool { store.plan.isDone && celebratedDay != Self.dayName(Date()) }
 
     private static func dayName(_ date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)

@@ -124,7 +124,7 @@ def mezza_dentro(t, acc=None, sciarpa=True):
 
 def addormentata(t, occhi="chiuso", bocca="bocca_chiusa", sciarpa=True, su=0., giro=0., acc=None):
     A = attorno(*PERNO_T, *G.TESTA_D, G.TESTA_R); Gs = attorno(0, 1270, 0, -su, giro); clip = t.maschera(G.sagoma_apertura(), Gs)
-    t.ombra(490, 1276, 690, 46, .62); t.metti("guscio_interno"); t.metti("guscio_interno", Gs); t.metti("guscio_labbro")
+    t.ombra(490, 1276, 690, 46, .62); t.metti("guscio_interno", Gs); t.metti("guscio_petto")
     if sciarpa:
         t.metti("guscio_cuscino")
     t.metti("testa", A, clip=clip); viso(t, A, occhi, bocca, clip); t.metti("guscio_ombra_arco", Gs); t.metti("guscio_davanti", Gs); sul_guscio(t, Gs, A, acc)

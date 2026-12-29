@@ -1,0 +1,74 @@
+diff --git aios/App/Slo/HomeView.swift bprova/ios/App/Slo/HomeView.swift
+index 72e5ca1..e1d97ef 100644
+--- aios/App/Slo/HomeView.swift
++++ bprova/ios/App/Slo/HomeView.swift
+@@ -205,7 +205,7 @@ struct HomeView: View {
+         s.falls = feast?.falls ?? .snow
+         s.wear = feast?.wear ?? .nothing
+         s.backdrop = feast?.backdrop(language: L10n.language)
+-        s.hidden = face?.hidesSlo == true
++        s.hidden = face?.hidesSlo == true || UserDefaults.standard.bool(forKey: "prova.vuota")
+         s.appears = face?.cut == true && !still ? 0.15 : 0
+         let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle
+         s.ticket = CGPoint(x: card.x * l.u, y: l.top + card.y * l.u)
+@@ -228,6 +228,7 @@ struct HomeView: View {
+         let left = store.road.position(steps: store.walkedSteps)
+         s.end = store.knowsToday ? store.roadPosition : left
+         s.start = min(left, s.end)
++        if UserDefaults.standard.object(forKey: "prova.posto") != nil { s.end = UserDefaults.standard.double(forKey: "prova.posto"); s.start = s.end }
+         return s
+     }
+ 
+@@ -301,7 +302,7 @@ struct HomeView: View {
+     private func walk() {
+         let to = store.roadPosition, steps = store.steps
+         guard store.knowsToday, walkedTo?.place != to || walkedTo?.steps != steps else { return }
+-        let from = walkedTo?.place ?? store.road.position(steps: store.walkedSteps), before = walkedTo?.steps ?? store.walkedSteps
++        let from = walkedTo?.place ?? store.roadPosition, before = walkedTo?.steps ?? store.walkedSteps
+         walkedTo = (to, steps)
+         remote.go(from: min(from, to), to: to, steps: min(before, steps), steps)
+         if remote.isWalking { walking = true }          // `arrived` ends it, also when she is there at once
+@@ -394,7 +395,7 @@ struct HomeView: View {
+             if shouting {
+                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
+                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
+-            } else if let line = store.sloLine, speaking {
++            } else if let line = store.sloLine, speaking, !UserDefaults.standard.bool(forKey: "prova.vuota") {
+                 // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
+                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
+                 let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
+diff --git aios/App/Slo/RoadWorld.swift bprova/ios/App/Slo/RoadWorld.swift
+index ba2f2bc..90972c8 100644
+--- aios/App/Slo/RoadWorld.swift
++++ bprova/ios/App/Slo/RoadWorld.swift
+@@ -185,7 +185,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
+             if !isWalking, old.feet == new.feet, old.focus == new.focus { slo.center = wasAt.slo }
+             UIView.animate(withDuration: window == nil || new.still ? 0 : 0.4, delay: 0, options: .curveEaseInOut) { self.layoutSlo() }
+         }
+-        if old.hidden != new.hidden { UIView.animate(withDuration: new.hidden ? 0 : new.appears) { self.slo.alpha = new.hidden ? 0.01 : 1 } }          // drawn, not seen
++        if old.hidden != new.hidden { UIView.animate(withDuration: new.hidden ? 0 : new.appears) { self.slo.alpha = new.hidden ? 0 : 1 } }          // drawn, not seen
+         dress(from: old)
+         if old.party != new.party {
+             comeBack?.cancel()
+@@ -715,7 +715,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
+         CATransaction.setDisableActions(true)
+         defer { CATransaction.commit() }
+         scroll.contentSize = CGSize(width: bounds.width + (cameras.upperBound - cameras.lowerBound) * z, height: 1)
+-        painted?.lay(light: scene.light, falls: scene.falls, backdrop: scene.backdrop, still: scene.still, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
++        painted?.lay(light: scene.light, falls: scene.falls, backdrop: scene.backdrop, still: scene.still || UserDefaults.standard.bool(forKey: "prova.vuota"), at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
+         painted?.alive = active && !scene.still
+         raiseFlag()
+         laid = true
+diff --git aios/App/Slo/StepsStore+Slo.swift bprova/ios/App/Slo/StepsStore+Slo.swift
+index 8725189..8dbb906 100644
+--- aios/App/Slo/StepsStore+Slo.swift
++++ bprova/ios/App/Slo/StepsStore+Slo.swift
+@@ -4,7 +4,7 @@ import StepTellerCore
+ /// Slo's day (T-039): what she says and how far she had walked. The choices are the core's (`Road`, `SloVoice`).
+ extension StepsStore {
+     var road: Road { Road(goal: goal) }
+-    var roadPosition: Double { lacksData ? 0 : road.position(steps: steps) }
++    var roadPosition: Double { UserDefaults.standard.object(forKey: "prova.posto") != nil ? UserDefaults.standard.double(forKey: "prova.posto") : lacksData ? 0 : road.position(steps: steps) }
+     /// Health answers «nothing» both without permission and before the first steps of the day: with steps in the last
+     /// week it is only early.
+     /// And with a count known today, Health is only slow to open after the phone was unlocked.

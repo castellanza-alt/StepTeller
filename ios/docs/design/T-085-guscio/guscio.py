@@ -177,9 +177,9 @@ def ciglia():
 
 
 def petto():
-    """Quello che si vede di lei sotto il guscio quando e' a quattro zampe: petto e pancia, quasi tutto dietro testa e sciarpa."""
-    o = np.zeros((H, W, 4), np.float32); b = morbida([(150, 1010), (600, 940), (980, 1000), (1026, 1090), (1010, 1180), (930, 1230), (760, 1252), (480, 1256), (240, 1242), (60, 1222), (-10, 1166), (20, 1080)], chiusa=True); m = pieno(b); v = liscio(1030, 1250, PY)[..., None]
-    sopra(o, col("CFC5BB") * (1 - v) + col("A2958B") * v, m); p = morbida([(300, 1180), (470, 1160), (640, 1156), (820, 1164), (900, 1196), (800, 1300), (400, 1300)], chiusa=True); q = pieno(p) * m; sopra(o, col("EADBB4") * (1 - v) + col("BFA270") * v, q); sopra(o, INK, linea(p, 8, True) * m)
+    """Quello che si vede di lei sotto il guscio: pancia e fianchi, quasi tutto dietro testa e sciarpa. Sta ferma a terra, il guscio le si alza sopra."""
+    o = np.zeros((H, W, 4), np.float32); b = morbida([(96, 1010), (560, 930), (960, 980), (1036, 1080), (1030, 1190), (966, 1246), (780, 1266), (480, 1270), (190, 1262), (10, 1250), (-46, 1190), (-6, 1090)], chiusa=True); m = pieno(b); v = liscio(1040, 1262, PY)[..., None]
+    sopra(o, col("CFC5BB") * (1 - v) + col("A2958B") * v, m); p = morbida([(300, 1186), (470, 1164), (640, 1158), (820, 1168), (930, 1202), (820, 1310), (380, 1310)], chiusa=True); q = pieno(p) * m; sopra(o, col("EADBB4") * (1 - v) + col("BFA270") * v, q); sopra(o, INK, linea(p, 8, True) * m)
     sopra(o, INK, linea(b, 10.5, True)); return o
 
 
@@ -190,9 +190,11 @@ def capo():
 
 
 def ombra_arco():
-    """L'ombra del bordo sulla fronte: sta col guscio, ritagliata sull'apertura."""
-    o = np.zeros((H, W, 4), np.float32); ap = pieno(np.vstack([arco(6), [(CX + RX + 6, 1262), (CX - RX - 6, 1262)]])); fuori = 1 - pieno(np.vstack([arco(0), [(CX + RX, 1500), (CX - RX, 1500)]]))
-    a = np.clip(sfoca(np.roll(fuori, int(14 * K), 0), 17) * 1.15, 0, 1) * .62 * ap; o[..., :3] = col("2A1A2C"); o[..., 3] = a; return o
+    """L'ombra del bordo sul viso: sta col guscio, ritagliata sull'apertura. E' l'arco spostato in basso a sinistra, percio' e' piu' larga in alto a destra, dove la testa entra nel buio: si capisce che continua dentro."""
+    o = np.zeros((H, W, 4), np.float32); ap = pieno(np.vstack([arco(6), [(CX + RX + 6, 1262), (CX - RX - 6, 1262)]])); t = 0
+    for dx, dy, s, f in ((0, 14, 15, .60), (-34, 26, 26, .46), (-78, 44, 42, .52)):
+        q = np.vstack([arco(0), [(CX + RX, 1500), (CX - RX, 1500)]]) + (dx, dy); m = np.clip(sfoca(1 - pieno(q), s) * 1.1, 0, 1) * (np.clip((PX - 470) / 330, 0, 1) if dx else 1); t = 1 - (1 - t) * (1 - m * f)
+    o[..., :3] = col("2A1720"); o[..., 3] = t * ap * (1 - liscio(1040, 1250, PY)); return o
 
 
 def sagoma_apertura():

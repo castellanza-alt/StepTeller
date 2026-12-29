@@ -1,6 +1,6 @@
 # T-085 · Slo si addormenta nel guscio (parte A)
 
-Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **verifica e foglio delle pose consegnati, niente ancora animato.**
+Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **video consegnato, in attesa del giudizio.** Nell'app e in `slo.riv` non c'è ancora niente.
 
 ## Verifica tecnica
 1. **`slo.riv` può averli, senza toccare nomi e ingressi di oggi.** Provato con un file vero: aggiunti un ingresso (`guscio`, di fabbrica 0), uno strato e due gruppi. Con `guscio` a 0 i quattro fotogrammi confrontati (passo col cappuccio, sonno con la mascherina, due dopo l'uscita dal guscio) sono identici a oggi, zero pixel di differenza.
@@ -19,17 +19,45 @@ Quando la testa rientra, la fascia si posa a terra e fa da cuscino sotto il ment
 
 ## Le pose
 `T-085-guscio/foglio-pose.jpg`: ingrandite e, sotto, a grandezza di Home davanti alla strada vera.
-Nessuna posa da far generare. La meno espressiva è la **stiracchiata**: la testa grande copre le spalle e le braccia non possono andare in alto senza sembrare staccate. Le darà forza il movimento.
+Nessuna posa da far generare. Dopo il primo giro sono cambiate la 4 e la 5 (l'ombra dell'arco scende sulla fronte e sull'angolo destro; sotto il guscio alzato si vede lei) e la **6: la stiracchiata si fa a terra**, come un gatto, non più in piedi.
 
-## Punti delicati per il video
-- **Dalla 1 alla 2:** in piedi il guscio si vede di scorcio ed è piccolo, a terra è di fronte e grande. È il passaggio più difficile: il guscio grande deve salire da dietro mentre lei si abbassa, coperto da testa e corpo.
-- **Dalla 2 alla 3:** la sciarpa passa dal collo al cuscino mentre le zampe rientrano; il cambio va coperto dalla testa che scende.
+## Le quattro scene
+Tutto in `T-085-guscio/scene_guscio.py`: solo pezzi rigidi che si spostano, girano, cambiano ordine o vengono ritagliati. Niente cresce, si schiaccia o sfuma, tranne le palle di neve e le «z». Misure in px di Slo (1 px = 0,1375 pt a scala 1), tempi in secondi dall'inizio della scena.
+
+**1 · Si addormenta, 3,40**
+| Quando | Che cosa |
+|---|---|
+| 0–1,12 | sbadiglia, occhi chiusi da 0,10 |
+| 1,08–1,30 | si carica: va su di poco |
+| 1,30–1,43 | si lascia cadere, 8 fotogrammi. La testa scende di 424 e passa **davanti** al corpo; la fascia della sciarpa la segue |
+| 1,40 | sbuffo di neve ai lati e davanti ai piedi |
+| 1,47 | dietro a testa e neve si cambia corpo: via quello in piedi, dentro quello a terra |
+| 1,48–1,92 | il guscio grande sale da dietro, **sempre della sua misura**, con una molla corta |
+| 1,92–2,18 | colpo di sonno: il mento cade sulla sciarpa e la copre, le zampe scivolano sotto |
+| 2,18 | il bordo del guscio è tutto sopra la testa: passa davanti, e non si vede (sale a 172, giro −6°; controllato con `bordo.py`) |
+| 2,18–2,42 | il guscio cala sulla fronte; la sciarpa si apre a cuscino da sotto la testa |
+| 2,42–3,40 | dondola e si ferma |
+
+**2 · Dorme, ciclo di 3,60:** il guscio si alza di 19 e torna giù, 1,5 dentro e 2,1 fuori; una «z» ogni mezzo respiro. Il primo e l'ultimo fotogramma coincidono.
+
+**3 · La tocchi, 2,75:** il guscio si alza di 52, a 0,14 si apre un occhio solo, a 0,42 borbotta per un secondo, a 1,95 richiude. Le «z» spariscono al tocco. Fumetto di oggi (`slo.night`), abbassato fino alla cima del guscio.
+
+**4 · La mattina, 2,95:** la 1 al contrario fino a quattro zampe (0–0,50); stiracchiata 0,60–1,66: zampe davanti distese, mento basso, guscio che sale, bocca aperta; si dà la spinta a 1,72 con uno sbuffo più piccolo ed è in piedi a 1,95; apre gli occhi a 2,12, un battito, sorriso di sempre.
+
+**Il passaggio 1 → 2 al rallentatore.** I due gusci non si vedono mai insieme e nessuno dei due cambia misura: quello piccolo sparisce dietro la testa, per due fotogrammi di guscio non se ne vede, poi quello grande spunta da sotto. Striscia: `T-085-guscio/passaggio-1-2.jpg`, un riquadro per fotogramma.
+
+**Neve o polvere.** Lo sbuffo è neve d'inverno e polvere da marzo: stesse palle, cambia solo la coppia di colori `NEVE`. Le tinte della polvere sono da scegliere.
+
+## Il video
+Girato fuori dall'app: due schermate vuote della Home vera (`home.sh`, app di prova con le modifiche di `prova-app.diff`, che non vanno nel repo) e Slo montata sopra, alla misura e nel punto presi da uno scatto dell'app. Ordine: sveglia 0,8 · scena 1 · due respiri · scena 3 · alba durante un respiro · scena 4 · posa di sempre. In tutto 22 secondi. Il cerchio chiaro del tocco serve solo a capire il video.
 
 ## File
 - `guscio.py <pezzi>`: disegna i pezzi nelle tre luci. `cappuccio.py`: il cappuccio largo (usa `disegni.py` di T-077 e Chrome senza finestra).
 - `pose.py <pezzi> <uscita> <luce> [posa…]`: monta le pose. `foglio.py <pezzi> <uscita.jpg>`: il foglio.
 - `prova_rive.py <pezzi> <cartella di oggi> <cartella nuova>`: la prova della verifica, solo la posa «addormentata». Non è il file per l'app.
-- Pezzi, pose e prova Rive in `/Volumes/SSD/Temp/NEAT/t085/`. La prova porta `slo.riv` a 681 KB, 165 dei quali sono i pezzi nuovi.
+- `scene_guscio.py`: le quattro scene. `bordo.py`: da che altezza il bordo del guscio non tocca più la testa.
+- `video_guscio.py prova|video|striscia|lento`: fotogrammi singoli, video, striscia, rallentato. `home.sh`, `allinea.py`, `prova-app.diff`: le schermate e la misura di Slo.
+- Pezzi, pose, video e prova Rive in `/Volumes/SSD/Temp/NEAT/t085/`. La prova porta `slo.riv` a 681 KB, 165 dei quali sono i pezzi nuovi.
 
 Non toccati: `dorme_*`, widget, icona, codice dell'app.
 
@@ -37,3 +65,5 @@ Non toccati: `dorme_*`, widget, icona, codice dell'app.
 Vale anche come Esito di `ios/tasks/T-085-slo-nel-guscio.md`, che su questo ramo non c'è: unire `main` qui dà un conflitto in `T-082-anteprima.md`, lasciato al Director.
 
 **29/12/2026, primo giro.** Consegnati verifica e foglio. Spesa zero, niente simulatore. Non provati: il movimento, gli accessori sul guscio dentro Rive (visti solo nel foglio), la sera nel foglio (i pezzi ci sono). Prossimo passo, dopo la risposta del Director: il video, poi l'ingrandimento rallentato delle scene 1 e 4.
+
+**29/12/2026, secondo giro.** Corrette le pose 4, 5 e 6; consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video (`T-085-home.mp4`), il rallentato delle scene 1 e 4 (`T-085-rallentato.mp4`, un quarto di velocità) e la striscia. Spesa zero. Il file è largo 1178 e non 1179: il formato vuole lati pari, come nei video di prima. Non provati: le scene dentro Rive e nell'app, gli accessori in movimento, la luce della sera, la polvere.

@@ -20,6 +20,7 @@ if __name__ == "__main__":
     pezzi, out = sys.argv[1:3]; C = 600
     celle = [("sbadiglio", "1  Sbadiglio", "notte"), ("accovacciata", "2  Accovacciata", "notte"), ("mezza_dentro", "3  Mezza dentro", "notte"), ("addormentata", "4  Addormentata", "notte"), ("un_occhio", "5  Un occhio aperto", "notte"),
              ("stiracchiata", "6  Stiracchiata", "notte"), ("addormentata_mascherina", "7  Con la mascherina", "notte"), ("addormentata_cappuccio", "8  Col cappuccio", "notte"), ("senza_sciarpa", "9  Senza sciarpa (dal 20 marzo)", "notte"), ("stiracchiata", "10  Stiracchiata, di giorno", "giorno")]
+    import scene_guscio as S; P.POSE["stiracchiata"] = lambda t: S.scena4(t, 1.2)      # la stiracchiata vera e' quella a terra, dalla scena 4
     P.POSE["senza_sciarpa"] = lambda t: P.addormentata(t, sciarpa=False); HG, HH = 690, 640; o = Image.new("RGB", (5 * C, 90 + 2 * HG + 90 + 2 * HH), (22, 28, 52)); d = ImageDraw.Draw(o)
     d.text((24, 22), "Slo si addormenta nel guscio · pose ferme · ingrandite", font=F(44), fill="white"); y1 = 90 + 2 * HG; d.text((24, y1 + 22), "Le stesse a grandezza di Home (pixel veri, iPhone da 6,1 pollici)", font=F(44), fill="white"); mondo = {}
     for i, (n, tit, l) in enumerate(celle):

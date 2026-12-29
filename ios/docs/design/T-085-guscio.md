@@ -1,6 +1,6 @@
 # T-085 · Slo si addormenta nel guscio (parte A)
 
-Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **video bocciato da William, terzo giro in corso: pose ferme A e B in attesa della scelta.** Nell'app e in `slo.riv` non c'è ancora niente.
+Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **terzo giro, scelta la A: video della Home consegnato, in attesa del giudizio.** Nell'app e in `slo.riv` non c'è ancora niente.
 
 ## Terzo giro: il guscio della sua misura
 **Vale questa sezione. Quelle dopo (metodo, pose, quattro scene, video) descrivono il giro bocciato e restano solo come storia,** tranne occhi, ciglia e regole della sciarpa.
@@ -15,22 +15,43 @@ Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **
 
 A terra la cima del guscio sta al 36% della testa dall'alto; nel disegno di William a quattro zampe al 37%.
 
-**Le due versioni** (`A-e-B.jpg`, `misure.jpg`). A: bordo dietro la testa. B: il bordo sale dalla sciarpa e passa sulla nuca, si ferma prima della guancia. **Consiglio la A:** è il disegno di William sdraiato, e il bordo non deve passare davanti alla testa durante il movimento. Nella B il bordo sulla nuca è un pezzo inventato, che nei suoi disegni non c'è, e dovrebbe comparire a metà strada.
+**Scelta la A** (Director, 29/12/2026): bordo dietro la testa. La B è scartata e tolta dal codice; resta nelle tavole `A-e-B.jpg` e `misure.jpg`.
 
-**Il passaggio si può fare** (`sdraiata.py`). Una figura sola per tutto il movimento, ogni posa è un elenco di numeri: gambe piegate, corpo inclinato, mento a terra, dorme. Provato con fotogrammi in mezzo alle pose, senza tempi né rimbalzi (`passaggio-grezzo.jpg`): il guscio è sempre in vista, il centro scende di 260 px e quasi non si sposta di lato, le braccia di oggi fanno da zampe davanti, il capo della sciarpa è lo stesso pezzo che si stende. Chi copre chi, fra guscio, zampa e pancia, lo decide la profondità del solido, quindi non scatta.
+**Una figura sola per tutto il movimento** (`sdraiata.py`): ogni posa è un elenco di numeri, le braccia di oggi fanno da zampe davanti, il capo della sciarpa è lo stesso pezzo che si stende. Mascherina e cappuccio stanno sulla testa, i pezzi di oggi senza modifiche.
 
-Da risolvere animando:
-- La fascia della sciarpa diventa cuscino fra i fotogrammi 8 e 9: oggi è un cambio secco, va fatto scivolare dietro il mento.
-- Il primo fotogramma passa dal guscio dipinto a quello solido: il bordo crema è un poco più largo, va raccordato.
-- In Rive il guscio che gira è una fila di disegni, uno ogni pochi gradi. Quanti ne servono e quanto pesano: da provare.
+### Quanti disegni del guscio, e quanto pesano
+**16 disegni, e a 60 fotogrammi al secondo regge.** Con 16 l'errore rispetto a un guscio perfetto (0,024) è più piccolo di quanto il guscio si sposta da un fotogramma all'altro (0,039).
+**Pesano 823 KB** in tre luci; `slo.riv` passa da 506 KB a 1,47 MB con le animazioni comprese, la memoria a schermo sale di 18 MB (oggi 9).
 
-**Mascherina e cappuccio tornano sulla testa**, i pezzi di oggi senza modifiche (visti da fermi nella A, di notte). Il cappuccio largo e la mascherina sul guscio non servono più.
+Fra un disegno e l'altro il guscio si sposta e gira rigido, e il successivo gli compare sopra in dissolvenza mentre il primo resta pieno. Il cambio secco invece si vede anche con 24. «Colpo» = il cambio più forte fra due fotogrammi, in volte il movimento vero:
 
-Comandi: `sdraiata.py <pezzi> <uscita> <luce> [posa…]`; `tavole3.py pulita|misure|striscia`.
+| Disegni | Distanza dal perfetto | Colpo, dissolvenza | Colpo, cambio secco |
+|---|---|---|---|
+| 8 | 0,048 | 1,9 | 4,1 |
+| 12 | 0,032 | 1,9 | 3,2 |
+| **16** | **0,024** | **1,6** | 2,9 |
+| 24 | 0,015 | 1,4 | 3,9 |
+
+Provato con un file Rive vero, in locale (`prova_rive_sdraiata.py`): scene 1, 2 e 4, compilato senza errori né avvisi; fotogrammi di Rive e del video diversi in media dello 0,2-0,3%. Sul Mac disegnarlo costa quanto oggi. **Su un iPhone vero non è provato.** Il video usa gli stessi 16 file.
+
+### Le scene del terzo giro
+`scene_sdraiata.py`, tempi in secondi dall'inizio della scena.
+- **1 · Si sdraia, 5,45:** sbadiglia, la testa ciondola una volta, si carica, piega le gambe, il corpo si inclina, il mento tocca a 4,80 e rimbalza appena; il guscio la segue in ritardo di 2 fotogrammi, coda e lembo della sciarpa di 4; le zampe rientrano.
+- **2 · Dorme, un respiro ogni 3,40:** il primo è il sospiro, quasi doppio. Respira tutta: guscio che si alza poco, testa che segue. Una «z» che sale.
+- **3 · La tocchi, 2,70:** apre un occhio solo a 0,16, la testa si alza appena, borbotta, richiude a 1,98. Il guscio non si muove.
+- **4 · La mattina, 4,40:** apre gli occhi, si stiracchia con le zampe davanti, a 2,30 si rialza per la strada opposta, in vista.
+
+Come sono stati chiusi i punti del Director:
+- **Bordo crema 1 → 2:** in piedi il guscio solido ha la stessa larghezza di bordo di quello di oggi e cresce con l'angolo; sotto i 3,5° c'è proprio il guscio di oggi.
+- **Sciarpa 8 → 9:** la fascia sparisce sotto il mento che scende, il cuscino esce da sotto dopo che il mento ha toccato. Il lembo resta attaccato e, quando tocca, si corica sul selciato.
+- **Zampe:** la destra è a terra davanti e rientra sotto il cuscino; la sinistra scivola dentro senza fermarsi.
+- **Ombra** a terra anche sotto guscio e coda.
+
+Comandi: `sdraiata.py pezzi`, `sdraiata.py <pezzi> <uscita> <luce> [posa…]`, `quanti_disegni.py 8 12 16 24`, `prova_rive_sdraiata.py <rive di oggi> <rive nuovo>`, `video_sdraiata.py prova|foglio|salti|video`. `tavole3.py` ha fatto le tavole A e B col codice di `03d7203`: con quello di adesso non è riprovato.
 
 ## Verifica tecnica
 1. **`slo.riv` può averli, senza toccare nomi e ingressi di oggi.** Provato con un file vero: aggiunti un ingresso (`guscio`, di fabbrica 0), uno strato e due gruppi. Con `guscio` a 0 i quattro fotogrammi confrontati (passo col cappuccio, sonno con la mascherina, due dopo l'uscita dal guscio) sono identici a oggi, zero pixel di differenza.
-2. **Mascherina e cappuccio attaccati alla testa non reggono:** il bordo del guscio passerebbe loro sopra. Proposta: quando dorme restano fuori, addosso al guscio. La mascherina è la stessa, senza nastro; il cappuccio è ridisegnato largo, lungo il bordo. Sempre comandati da `accessorio`.
+2. (Solo per il giro bocciato: ora stanno sulla testa.) **Mascherina e cappuccio attaccati alla testa non reggono:** il bordo del guscio passerebbe loro sopra. Proposta: quando dorme restano fuori, addosso al guscio. La mascherina è la stessa, senza nastro; il cappuccio è ridisegnato largo, lungo il bordo. Sempre comandati da `accessorio`.
 
 `dorme` resta com'è: dice se dorme. Con `guscio` si distingue «guardala addormentarsi» da «dorme già»; numeri e nomi degli stati si fissano col video.
 
@@ -97,3 +118,5 @@ Vale anche come Esito di `ios/tasks/T-085-slo-nel-guscio.md`, che su questo ramo
 **29/12/2026, William: video bocciato** («il guscio diventa immenso»).
 
 **29/12/2026, terzo giro, prima consegna.** Pose ferme A e B, tre pose del passaggio, misura del guscio: 600 in piedi e 600 a terra. Tavole in `/Volumes/SSD/Temp/NEAT/t085/` (`T-085-A-e-B.jpg`, `T-085-misure.jpg`, `T-085-passaggio-grezzo.jpg`), copie qui. Spesa zero, niente simulatore. Non provati: il movimento coi suoi tempi, le scene in Rive, la sera, il giorno sulla Home, gli accessori in movimento.
+
+**29/12/2026, terzo giro, video.** Scelta la A. Prova in Rive: 16 disegni, regge. Consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video della Home (`T-085-si-sdraia.mp4`) e il foglio delle scene 1 e 4 a 10 fotogrammi al secondo (`T-085-foglio-10fps.jpg`, copia qui). Spesa zero, niente simulatore. Non provati: iPhone vero, scena 3 dentro Rive, luce della sera e accessori in movimento.

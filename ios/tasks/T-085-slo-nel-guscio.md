@@ -96,3 +96,10 @@ Non provati: le scene dentro Rive e nell'app, accessori in movimento, luce della
 4. Ombra a terra anche sotto guscio e coda, che adesso sembrano appena sollevati.
 5. **Il video si fa con lo stesso numero di disegni del guscio che andrebbe nell'app:** prima una prova veloce in Rive di quanti ne servono e quanto pesano, poi le scene. Quello che William vede deve essere quello che avrà.
 6. Un occhio aperto: la testa si alza appena, il guscio non si muove da solo.
+
+**29/12/2026, William, vista la posa A:** «ok, forse nell'animazione farei un piccolo trick: il guscio si incrementa di volume del 15% e la testa si riduce del 15%, così dicenta tutto piu proporzionato». **Provato dal Director da fermo: è meglio, si fa.** Supera «una misura sola» e
+«testa sempre della stessa grandezza», solo in queste scene.
+- In piedi guscio 600 e testa 1,00; addormentata guscio 690 e testa 0,85, in larghezza e altezza insieme (niente schiacciamenti). Mento e terra restano dov'erano, nuca contro il guscio.
+- Cambio spalmato su tutta la discesa, con la stessa curva del movimento; la mattina al contrario. Mai a figura ferma, mai in pochi fotogrammi.
+- Con la testa cala tutto quello che ci sta sopra, accessori compresi. Ciglia e contorno leggibili a grandezza di Home.
+- Confronto fermo: `/Volumes/SSD/Temp/NEAT/t085/T-085-proporzioni.jpg`, fatto con `proporzioni-director.py` nella stessa cartella (prova veloce, non è codice da tenere).

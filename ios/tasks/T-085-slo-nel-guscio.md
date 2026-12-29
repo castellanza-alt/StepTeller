@@ -86,3 +86,13 @@ Non provati: le scene dentro Rive e nell'app, accessori in movimento, luce della
 **29/12/2026, Director: video accettato e mostrato a William in chat; si aspetta il suo giudizio.** Riguardato a fotogrammi, non in riproduzione: nel passaggio 1 → 2 il guscio non si vede crescere, la testa non cambia misura, le tre correzioni ci sono.
 
 **29/12/2026, William: video bocciato.** «non è bellissima come animazione sai? e il guscio diventa immenso.» → «Terzo giro: rifare», qui sopra.
+
+**29/12/2026, Designer, terzo giro, pose ferme** (`design/T-085-guscio`, 03d7203): guscio di 600 in piedi e a terra, rifatto come un solido unico che si può solo inclinare; il passaggio da in piedi a sdraiata si può animare.
+
+**29/12/2026, Director: scelta la A, si passa al video.** La B taglia la testa e aggiunge un bordo che non c'è. Da sistemare animando:
+1. Il primo fotogramma è identico alla Slo di oggi: nel passaggio 1 → 2 il bordo crema si allarga, non deve.
+2. Sciarpa: niente cambio secco fra 8 e 9. La fascia sparisce sotto il mento che scende, il cuscino esce da sotto quando il mento tocca.
+3. Zampa destra (9 e 10): spunta dalla guancia come staccata. Più bassa e a terra, oppure già nascosta quando arriva il mento. Zampa sinistra (11): resta un moncone fra testa e guscio, deve rientrare senza fermarsi lì.
+4. Ombra a terra anche sotto guscio e coda, che adesso sembrano appena sollevati.
+5. **Il video si fa con lo stesso numero di disegni del guscio che andrebbe nell'app:** prima una prova veloce in Rive di quanti ne servono e quanto pesano, poi le scene. Quello che William vede deve essere quello che avrà.
+6. Un occhio aperto: la testa si alza appena, il guscio non si muove da solo.

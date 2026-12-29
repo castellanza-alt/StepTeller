@@ -202,7 +202,8 @@ final class Fireworks {
             let one = show.fixed[i], l = CALayer(), image = pictures[one.file], size = CGFloat(image?.width ?? 0) / 4 * unit * CGFloat(one.scale)
             l.contents = image
             l.bounds = CGRect(x: 0, y: 0, width: size, height: size)
-            l.position = place(one.x, one.y)
+            // over a low sky the roofs would hide what stands under the finale of the show
+            l.position = place(one.x, here.low ? min(one.y, 146) : one.y)
             let fade = CABasicAnimation(keyPath: "opacity")
             fade.fromValue = 0
             fade.toValue = 1

@@ -141,7 +141,7 @@ struct WrapPanelView: View {
                 }
             }
         }
-        .frame(maxWidth: 310 * u, alignment: .bottomLeading)
+        .frame(maxWidth: (l.short ? 326 : 310) * u, alignment: .bottomLeading)
         .frame(height: (l.head - 14) * u, alignment: .bottomLeading)
         .offset(x: 16 * u)
     }
@@ -184,7 +184,7 @@ extension CGContext {
 
     /// The cover: the title of the celebrations, as large as the width allows.
     func wrapTitle(_ text: String, _ l: WrapLayout) {
-        let title = PartyTitle(text, y: l.number - (l.short ? 12 : 8), size: l.short ? 84 : 104, halftone: true)
+        let title = PartyTitle(text, y: l.number - (l.short ? 0 : 8), size: l.short ? 78 : 104, halftone: true)
         for i in title.lines.indices { title.draw(i, self) }
     }
 

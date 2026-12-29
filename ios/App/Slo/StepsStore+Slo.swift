@@ -164,8 +164,8 @@ extension StepsStore {
             defaults.set(memory.saved, forKey: Keys.recap)
             if comingNewYear(now) != nil { coming.said(now, calendar: .current) }
         } else { greeted = newYearNight(now) }
-        // a question waits for its answer
-        keepLine(line.id == SloVoice.offerId ? 10 : 5)
+        // the sky is told for the whole show; a question waits for its answer
+        keepLine(line.id == SloVoice.greetingId ? 11 : line.id == SloVoice.offerId ? 10 : 5)
     }
 
     // MARK: the new year (T-086)

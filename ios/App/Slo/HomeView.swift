@@ -489,7 +489,8 @@ struct HomeView: View {
             .buttonStyle(PlateStyle(title: text, u: u))
             .accessibilityLabel(text)
             .accessibilitySortPriority(7)
-            .offset(x: 237 * u, y: l.head + 8 * u)
+            // low: beside her head it would cover the flag of a day at the goal
+            .offset(x: 237 * u, y: l.feet - 80 * u)
     }
     private func openRecap() {
         Haptic.light()

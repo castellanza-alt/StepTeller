@@ -167,7 +167,7 @@ public struct YearRecap: Equatable, Sendable {
         case .day: return Words(text: Phrase("wrap.day", .text(dayName)), slo: Phrase("wrap.day.slo"))
         case .goal:
             guard goalDays > 0 else { return Words() }
-            return Words(text: Phrase("wrap.goal", .number(goalDays), .number(goal), plural: goalDays), slo: hasOthers ? Phrase("wrap.goal.slo") : nil)
+            return Words(text: Phrase("wrap.goal", .number(goal), .number(goalDays), plural: goalDays), slo: hasOthers ? Phrase("wrap.goal.slo") : nil)
         }
     }
     /// Under the last one.

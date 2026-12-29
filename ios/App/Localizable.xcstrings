@@ -11250,25 +11250,133 @@
       }
     },
     "newyear.day" : {
-      "comment" : "Home, fumetto di Slo. Dalla mezzanotte alle 3 del 1° gennaio, coi fuochi. L'anno è quello nuovo. Segnaposto: %1$@ = anno.",
+      "comment" : "Home, fumetto di Slo. Dalla mezzanotte del 1° gennaio, coi fuochi. L'anno è quello che comincia. Il conto dei passi è appena tornato a zero. Segnaposto: %1$@ = anno. Limite: ≤ 54.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frohes %1$@! Es geht wieder bei null Schritten los."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Happy %1$@! Back to zero steps we go."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Feliz %1$@! Volvemos a empezar con cero pasos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonne année %1$@ ! Le compteur de pas repart à zéro."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buon %1$@! Si riparte da zero passi."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@年、あけましておめでとう！また0歩からスタートだよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@년 새해 복 많이 받으세요! 다시 0걸음부터 시작해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feliz %1$@! A gente recomeça com zero passos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@新年快乐！又从零步开始啦。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@新年快樂！又從零步開始啦。"
+          }
         }
       }
     },
     "newyear.eve" : {
-      "comment" : "Home, fumetto di Slo. La sera del 31 dicembre dalle 21, coi fuochi d'artificio dietro di lei. Segnaposto: %1$@ = anno.",
+      "comment" : "Home, fumetto di Slo. 31 dicembre dalle 21, coi fuochi d'artificio nel cielo. L'anno è quello che finisce. Segnaposto: %1$@ = anno. Limite: ≤ 61.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute ist der letzte Abend von %1$@. Schau mal, der Himmel!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's the last night of %1$@. Look at that sky!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es la última noche de %1$@. ¡Mira qué cielo!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est le dernier soir de %1$@. Regarde ce ciel !"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "È l'ultima sera del %1$@. Guarda che cielo!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@年、最後の夜だよ。空を見て！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@년의 마지막 밤이에요. 하늘 좀 보세요!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É a última noite de %1$@. Olha só que céu!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是%1$@年的最后一晚。快看天空！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是%1$@年的最後一晚。快看天空！"
           }
         }
       }
@@ -25086,69 +25194,451 @@
       }
     },
     "wrap.cover" : {
-      "comment" : "Riassunto, copertina. Slo, che è una tartaruga, ha rifatto a piedi tutto l'anno di chi legge.",
+      "comment" : "Il tuo anno (riassunto). Copertina, sotto wrap.title. Parla Slo: ha rifatto a piedi tutto l'anno di chi legge. Limite: ≤ 60.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin alles noch mal zu Fuß gegangen. Ganz langsam, klar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I did it all again on foot. Slowly, of course."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "He vuelto a hacerlo todo a pie. Con calma, claro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je l’ai toute refaite à pied. Doucement, bien sûr."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "L'ho rifatto tutto a piedi. Con calma, ovvio."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぜんぶ歩き直したよ。もちろん、ゆっくりね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제가 전부 다시 걸어봤어요. 물론 천천히요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refiz tudo a pé. Com calma, claro."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我一步一步重新走了一遍。当然，是慢慢走的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我一步一步重新走了一遍。當然，是慢慢走的。"
+          }
         }
       }
     },
     "wrap.day" : {
-      "comment" : "Riassunto, giorno. La data la scrive il telefono («14 giugno»). Segnaposto: %1$@ = data.",
+      "comment" : "Il tuo anno (riassunto). Il giorno con più passi. {data} la scrive il sistema, giorno e mese («14 giugno», «June 14»). Segnaposto: %1$@ = data. Limite: ≤ 36.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein längster Tag: %1$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your longest day: %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu día más largo: %1$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta plus longue journée : %1$@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il giorno più lungo: %1$@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いちばん歩いた日：%1$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 많이 걸은 날: %1$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu dia mais longo: %1$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "走得最多的一天：%1$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "走得最多的一天：%1$@"
+          }
         }
       }
     },
     "wrap.day.slo" : {
-      "comment" : "Riassunto, giorno. Slo, sotto wrap.day: parla dei passi di quel giorno.",
+      "comment" : "Il tuo anno (riassunto). Fumetto di Slo sotto il giorno più lungo: lei è lenta. Limite: ≤ 43.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich hätte eine Woche gebraucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It would have taken me a week."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yo habría tardado una semana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moi, j’aurais mis une semaine."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Io ci avrei messo una settimana."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わたしなら1週間かかるよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저라면 일주일은 걸렸을 거예요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu levaria uma semana."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "换成我，得走一个星期。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "換成我，得走一個星期。"
+          }
         }
       }
     },
     "wrap.distance" : {
-      "comment" : "Riassunto, totale. Sotto i passi dell'anno: la distanza, con l'unità («31,4 km»). Meno di una maratona. Segnaposto: %1$@ = distanza.",
+      "comment" : "Il tuo anno (riassunto). Sotto il totale dei passi dell'anno. {distanza} è già scritta con l'unità, km o miglia. Si usa sotto una maratona. Segnaposto: %1$@ = distanza. Limite: ≤ 21.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sind %1$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's %1$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son %1$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ça fait %1$@."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sono %1$@."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離にすると%1$@。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 거리 %1$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "São %1$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一共%1$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一共%1$@。"
+          }
         }
       }
     },
     "wrap.end" : {
-      "comment" : "Riassunto, saluto. Ultima riga del riassunto. L'anno è quello nuovo. Segnaposto: %1$@ = anno.",
+      "comment" : "Il tuo anno (riassunto). Saluto finale di Slo, ultima vignetta. L'anno è quello nuovo. Segnaposto: %1$@ = anno. Limite: ≤ 60.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Und %1$@ geht’s von vorn los. Schritt für Schritt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "And in %1$@, we start again. One step at a time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Y en %1$@, volvemos a empezar. Paso a paso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et en %1$@, on repart. Un pas après l’autre."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "E nel %1$@ si riparte. Un passo alla volta."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@年も、また一歩ずつ歩いていこうね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@년에도 다시 시작해요. 한 걸음씩."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E em %1$@ a gente recomeça. Um passo de cada vez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@年，我们重新出发。一步一步来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@年，我們重新出發。一步一步來。"
+          }
         }
       }
     },
     "wrap.goal" : {
-      "comment" : "Riassunto, giorni. Giorni dell'anno con almeno i passi dell'obiettivo di oggi. Il numero dei giorni non si scrive. Segnaposto: %1$@ = n, %2$@ = passi.",
+      "comment" : "Il tuo anno (riassunto). Un solo giorno dell'anno con almeno {passi} passi (l'obiettivo di oggi). Mai con zero giorni: in francese e portoghese lo zero prende questa forma. Segnaposto: %1$@ = passi. Limite: ≤ 47.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ein Tag mit mindestens %1$@ Schritten."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$@ Tage mit mindestens %1$@ Schritten."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "One day with at least %1$@ steps."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$@ days with at least %1$@ steps."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Un día con al menos %1$@ pasos."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$@ días con al menos %1$@ pasos."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Un jour avec au moins %1$@ pas."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$@ jours avec au moins %1$@ pas."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25163,13 +25653,129 @@
                   "one" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "Un giorno con almeno %2$@ passi."
+                      "value" : "Un giorno con almeno %1$@ passi."
                     }
                   },
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "%1$@ giorni con almeno %2$@ passi."
+                      "value" : "%2$@ giorni con almeno %1$@ passi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@歩以上歩いた日数：%2$@日"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@걸음 이상 걸은 날은 모두 %2$@일이에요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Um dia com pelo menos %1$@ passos."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$@ dias com pelo menos %1$@ passos."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "有%2$@天走了至少%1$@步。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "有%2$@天走了至少%1$@步。"
                     }
                   }
                 }
@@ -25180,21 +25786,187 @@
       }
     },
     "wrap.goal.slo" : {
-      "comment" : "Riassunto, giorni. Slo, sotto wrap.goal, se non sono tutti i giorni.",
+      "comment" : "Il tuo anno (riassunto). Fumetto di Slo sotto wrap.goal: i giorni con meno passi restano un segreto fra lei e chi legge. Solo se non sono tutti i giorni. Limite: ≤ 35.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die anderen bleiben unter uns."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The others stay between us."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los demás quedan entre tú y yo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les autres, ça reste entre nous."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gli altri restano tra noi."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかの日のことは、ふたりだけの秘密だよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나머지 날은 우리끼리 비밀이에요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os outros ficam entre nós."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他日子，是我们俩的秘密。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他日子，是我們倆的秘密。"
+          }
         }
       }
     },
     "wrap.marathons" : {
-      "comment" : "Riassunto, totale. Sotto i passi dell'anno: distanza e maratone. Il numero non si scrive. Segnaposto: %1$@ = distanza, %2$@ = n.",
+      "comment" : "Il tuo anno (riassunto). Come wrap.distance, con una maratona sola (42,195 km). Segnaposto: %1$@ = distanza. Limite: ≤ 55.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Das sind %1$@: ungefähr ein Marathon."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Das sind %1$@: ungefähr %2$@ Marathons."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "That's %1$@: one marathon, more or less."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "That's %1$@: %2$@ marathons, more or less."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Son %1$@: más o menos un maratón."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Son %1$@: más o menos %2$@ maratones."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ça fait %1$@ : à peu près un marathon."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ça fait %1$@ : à peu près %2$@ marathons."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25222,65 +25994,451 @@
               }
             }
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "距離にすると%1$@。フルマラソン約%2$@回分。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "총 거리 %1$@. 마라톤 풀코스를 %2$@번 완주한 거리쯤 돼요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "São %1$@: mais ou menos uma maratona."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "São %1$@: mais ou menos %2$@ maratonas."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "一共%1$@：差不多是%2$@个马拉松。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "一共%1$@：差不多是%2$@個馬拉松。"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
     "wrap.marathons.slo" : {
-      "comment" : "Riassunto, totale. Slo, sotto wrap.marathons.",
+      "comment" : "Il tuo anno (riassunto). Fumetto di Slo sotto le maratone: la medaglia che si dà a chi finisce una maratona. Limite: ≤ 59.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keiner hat dir eine Medaille gegeben? Dann mach ich das."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody gave you a medal? Then I will."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Nadie te ha dado la medalla? Te la doy yo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne ne t’a donné de médaille ? Moi, je t’en donne une."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessuno ti ha dato la medaglia? Te la do io."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "だれもメダルをくれなかったの？じゃあ、わたしがあげる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아무도 메달을 안 줬어요? 그럼 제가 줄게요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém deu uma medalha para você? Eu dou."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没人给你发奖牌？那我来发。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒人頒獎牌給你？那我來頒。"
+          }
         }
       }
     },
     "wrap.month" : {
-      "comment" : "Riassunto, mese. Il nome del mese lo scrive il telefono («giugno»). Segnaposto: %1$@ = mese.",
+      "comment" : "Il tuo anno (riassunto). Il mese con più passi. {mese} lo scrive il sistema, da solo e senza anno («giugno», «June», «6月»). Segnaposto: %1$@ = mese. Limite: ≤ 33.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein stärkster Monat: %1$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your best month: %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu mejor mes: %1$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton meilleur mois : %1$@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il mese più forte: %1$@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いちばん歩いた月：%1$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 많이 걸은 달: %1$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu melhor mês: %1$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "走得最多的月份：%1$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "走得最多的月份：%1$@"
+          }
         }
       }
     },
     "wrap.month.slo" : {
-      "comment" : "Riassunto, mese. Slo, sotto wrap.month.",
+      "comment" : "Il tuo anno (riassunto). Fumetto di Slo sotto il mese più forte: stupita, per scherzo. Limite: ≤ 29.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was war denn da los?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What got into you?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Se puede saber qué te dio?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce qui t’a pris ?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Che cosa ti era preso?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何があったの？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그때 무슨 일 있었어요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que deu em você?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你当时哪来的劲儿？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你當時哪來的力氣？"
+          }
         }
       }
     },
     "wrap.offer" : {
-      "comment" : "Home, fumetto di Slo. Una volta sola, dal 31 dicembre al 6 gennaio: propone il riassunto dell'anno in passi. Si tocca per aprirlo. Segnaposto: %1$@ = anno.",
+      "comment" : "Home, fumetto di Slo. Dal 31 dicembre alle 21 al 6 gennaio: Slo propone il riassunto dell'anno, come se lo avesse rifatto lei a piedi. Toccando si apre. Segnaposto: %1$@ = anno. Limite: ≤ 63.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin dein Jahr %1$@ noch mal durchgegangen. Neugierig?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I walked back through your whole %1$@. Want to see?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "He vuelto a recorrer todo tu %1$@. ¿Quieres verlo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’ai reparcouru toute ton année %1$@. Tu veux voir ?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ho ripercorso tutto il tuo %1$@. Vuoi vedere?"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの%1$@年を、ぜんぶ歩き直してみたよ。見る？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@년에 걸은 길을 제가 다시 걸어봤어요. 볼래요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorri de novo todo o seu %1$@. Quer ver?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我把你的%1$@年从头走了一遍。想看看吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我把你的%1$@年從頭走了一遍。想看看嗎？"
+          }
         }
       }
     },
     "wrap.title" : {
-      "comment" : "Home e riassunto. Targhetta nella Home e titolo della copertina. Segnaposto: %1$@ = anno.",
+      "comment" : "Home, targhetta, e Il tuo anno (riassunto). Titolo della copertina e targhetta nella Home. Corto. Segnaposto: %1$@ = anno. Limite: ≤ 17.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Jahr %1$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu %1$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton année %1$@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il tuo %1$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの%1$@年"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 %1$@년"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu %1$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的%1$@年"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的%1$@年"
           }
         }
       }

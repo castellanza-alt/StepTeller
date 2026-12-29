@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **29/12/2026**, video di Slo che si addormenta nel guscio (T-085, nessuna build): bocciato. «non è bellissima come animazione sai? e il guscio diventa immenso.» → T-085, terzo giro
 - **29/12/2026**, come dorme Slo (nessuna build): «Visto che stiamo dicendo che Slow si addormenta, a questo punto lo farei addormentare bene, con lei che si accovaccia, rientra nel guscio e dorme. Che ne pensi?» (28/12) e, fra le due proposte del Director, «Sì, col muso fuori» → D-094, T-085
 - **28/12/2026**, «Prova le feste» nella 1.275.1, sul suo iPhone: «Hai ragione, c'è e non l'avevo visto.» → riconoscimento di TestFlight verificato; la voce era poco visibile, T-082 la porta in cima
 - **28/12/2026**, build 1.275.1 (2.2) e tempi con Apple: «Apple è molto reattiva […] mandarglielo per la pubblicazione una settimana prima e basta»; «oggi ho l'applicazione che ha dentro le robe di carnevale, ma le robe di carnevale non le vedo. E quindi che cosa sto testando? Non sto testando niente.» → D-093, T-082

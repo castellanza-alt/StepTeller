@@ -39,6 +39,32 @@ Consegne in `/Volumes/SSD/Temp/NEAT/t085/`. Note e script in `docs/design/T-085-
 ## Tempi
 Va nella 2.2 solo se è perfetta: app costruita e collaudata **entro lunedì 11 gennaio**, insieme a T-084. Altrimenti passa alla 2.3 (20 marzo). Il Carnevale non aspetta.
 
+## Terzo giro: rifare (29/12, dopo il giudizio di William)
+William sul video: «non è bellissima come animazione sai? e il guscio diventa immenso.» Ha ragione su entrambe, e l'errore è anche del Director, che aveva accettato il guscio grande nelle pose e guardato il video solo a fotogrammi. **Dove questa sezione contrasta con le
+quattro scene e con le pose accettate, vale questa.**
+
+**Che cosa non andava**
+1. **Il guscio raddoppia.** In piedi è alto circa 590 px di Slo; a terra è lungo 1146, 1,65 volte la testa. Nascondere il cambio non serve: si confronta il prima col dopo.
+2. **Non si vede mai sdraiarsi.** Cade in 8 fotogrammi, per un attimo resta una testa sola nella neve, poi un altro guscio le spunta da dietro. È un trucco, non un movimento: mancano il peso e il sonno che arriva.
+
+**Come deve essere**
+- **Il guscio ha una misura sola, quella che porta sulla schiena.** Riferimento: `docs/design/riferimenti/slo-tartaruga-william.jpg`, il disegno di William a quattro zampe: guscio dietro la testa, **più basso della testa**, in vista solo a sinistra. È quella proporzione, sdraiata.
+- **La testa resta fuori tutta.** È più grande del guscio, non ci può entrare. Sta appoggiata sulla sciarpa, davanti, con la nuca contro il bordo; dentro il guscio vanno corpo e zampe. Prova due versioni: **A** bordo dietro la testa; **B** bordo appena sopra la nuca, come un
+  berretto tirato indietro, mai fin sulla fronte.
+- **Si sdraia in vista, un movimento solo:** sbadiglia, la testa ciondola una volta, piega le gambe, il corpo si inclina in avanti, il mento arriva sulla sciarpa, le zampe rientrano sotto il guscio, un sospiro. Con calma: anche 4,5 secondi. Prima di scendere si carica, quando
+  arriva la testa rimbalza appena e il guscio la segue in ritardo di qualche fotogramma.
+- **Niente sbuffo di neve per coprire.** Se serve un secondo disegno del guscio (di schiena → di lato), il cambio avviene dietro la testa, nella stessa posizione e alla stessa misura.
+- **Il respiro è di tutta Slo**, non solo del guscio: guscio che si alza poco, testa che lo segue di 2 o 3 px in ritardo.
+- La mattina fa la strada opposta: si stiracchia con le zampe davanti e si rialza in vista, senza sbuffo.
+- Restano valide: niente pezzi in vista, niente gomma, testa sempre della stessa grandezza, ciglia leggibili, spesa zero, widget intatto. Mascherina e cappuccio: con la testa tutta fuori forse tornano sulla testa, controllalo.
+
+**Consegne, in quest'ordine**
+1. **La posa addormentata ferma, A e B**, di notte nella Home vera, a grandezza di Home e ingrandita, accanto a Slo in piedi alla stessa scala con segnata la misura del guscio in tutte e due. Più tre pose del passaggio: gambe piegate, corpo inclinato, mento a terra. **Mandamela
+   prima di animare:** la scelta fra A e B la fa il Director e la vede anche William.
+2. **Il video**, come prima (Home vera, 60 fps, intorno ai 20 secondi), e un foglio a 10 fotogrammi al secondo delle scene 1 e 4.
+3. **Se il passaggio in piedi → sdraiata non viene bello coi pezzi che abbiamo, dillo subito** e non consegnare un ripiego: allora lei si vede già addormentata quando si apre l'app, senza la scena 1. Meglio una cosa sola fatta bene. Se invece manca un disegno, scrivi quale e il testo
+   per farlo generare.
+
 ## Parte B, da scrivere dopo il sì al video
 Appunti del Director, da non costruire adesso:
 - La scena 1 si vede alla **prima apertura della sera** in cui lei dorme (dalle 22, o dalle 20:30 a obiettivo raggiunto), oppure dal vivo se l'app è aperta in quel momento. Alle aperture dopo, dorme già.
@@ -58,3 +84,5 @@ da provare a terra (6). Il punto difficile è il passaggio dallo sbadiglio all'a
 Non provati: le scene dentro Rive e nell'app, accessori in movimento, luce della sera, polvere al posto della neve da marzo.
 
 **29/12/2026, Director: video accettato e mostrato a William in chat; si aspetta il suo giudizio.** Riguardato a fotogrammi, non in riproduzione: nel passaggio 1 → 2 il guscio non si vede crescere, la testa non cambia misura, le tre correzioni ci sono.
+
+**29/12/2026, William: video bocciato.** «non è bellissima come animazione sai? e il guscio diventa immenso.» → «Terzo giro: rifare», qui sopra.

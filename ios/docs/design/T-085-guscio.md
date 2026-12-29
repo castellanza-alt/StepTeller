@@ -1,6 +1,32 @@
 # T-085 · Slo si addormenta nel guscio (parte A)
 
-Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **video consegnato, in attesa del giudizio.** Nell'app e in `slo.riv` non c'è ancora niente.
+Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **video bocciato da William, terzo giro in corso: pose ferme A e B in attesa della scelta.** Nell'app e in `slo.riv` non c'è ancora niente.
+
+## Terzo giro: il guscio della sua misura
+**Vale questa sezione. Quelle dopo (metodo, pose, quattro scene, video) descrivono il giro bocciato e restano solo come storia,** tranne occhi, ciglia e regole della sciarpa.
+
+**Una misura sola, per costruzione.** I due disegni di William, in piedi e a quattro zampe, sono lo stesso solido visto da due inclinazioni: mezza sfera di 600 px di Slo col bordo compreso, rosso sopra e crema sotto. `guscio_solido.py` lo disegna a qualunque inclinazione, con le scaglie prese dal disegno a quattro zampe. Mentre si sdraia cambia solo l'angolo (0 in piedi, 83 a terra).
+
+| | Guscio intero | Guscio che si vede (px² di Slo) |
+|---|---|---|
+| In piedi, com'è oggi | 600 | 65.700 |
+| Addormentata A | 600 | 71.500 (+9%) |
+| Video bocciato | 1146 | |
+
+A terra la cima del guscio sta al 36% della testa dall'alto; nel disegno di William a quattro zampe al 37%.
+
+**Le due versioni** (`A-e-B.jpg`, `misure.jpg`). A: bordo dietro la testa. B: il bordo sale dalla sciarpa e passa sulla nuca, si ferma prima della guancia. **Consiglio la A:** è il disegno di William sdraiato, e il bordo non deve passare davanti alla testa durante il movimento. Nella B il bordo sulla nuca è un pezzo inventato, che nei suoi disegni non c'è, e dovrebbe comparire a metà strada.
+
+**Il passaggio si può fare** (`sdraiata.py`). Una figura sola per tutto il movimento, ogni posa è un elenco di numeri: gambe piegate, corpo inclinato, mento a terra, dorme. Provato con fotogrammi in mezzo alle pose, senza tempi né rimbalzi (`passaggio-grezzo.jpg`): il guscio è sempre in vista, il centro scende di 260 px e quasi non si sposta di lato, le braccia di oggi fanno da zampe davanti, il capo della sciarpa è lo stesso pezzo che si stende. Chi copre chi, fra guscio, zampa e pancia, lo decide la profondità del solido, quindi non scatta.
+
+Da risolvere animando:
+- La fascia della sciarpa diventa cuscino fra i fotogrammi 8 e 9: oggi è un cambio secco, va fatto scivolare dietro il mento.
+- Il primo fotogramma passa dal guscio dipinto a quello solido: il bordo crema è un poco più largo, va raccordato.
+- In Rive il guscio che gira è una fila di disegni, uno ogni pochi gradi. Quanti ne servono e quanto pesano: da provare.
+
+**Mascherina e cappuccio tornano sulla testa**, i pezzi di oggi senza modifiche (visti da fermi nella A, di notte). Il cappuccio largo e la mascherina sul guscio non servono più.
+
+Comandi: `sdraiata.py <pezzi> <uscita> <luce> [posa…]`; `tavole3.py pulita|misure|striscia`.
 
 ## Verifica tecnica
 1. **`slo.riv` può averli, senza toccare nomi e ingressi di oggi.** Provato con un file vero: aggiunti un ingresso (`guscio`, di fabbrica 0), uno strato e due gruppi. Con `guscio` a 0 i quattro fotogrammi confrontati (passo col cappuccio, sonno con la mascherina, due dopo l'uscita dal guscio) sono identici a oggi, zero pixel di differenza.
@@ -67,3 +93,7 @@ Vale anche come Esito di `ios/tasks/T-085-slo-nel-guscio.md`, che su questo ramo
 **29/12/2026, primo giro.** Consegnati verifica e foglio. Spesa zero, niente simulatore. Non provati: il movimento, gli accessori sul guscio dentro Rive (visti solo nel foglio), la sera nel foglio (i pezzi ci sono). Prossimo passo, dopo la risposta del Director: il video, poi l'ingrandimento rallentato delle scene 1 e 4.
 
 **29/12/2026, secondo giro.** Corrette le pose 4, 5 e 6; consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video (`T-085-home.mp4`), il rallentato delle scene 1 e 4 (`T-085-rallentato.mp4`, un quarto di velocità) e la striscia. Spesa zero. Il file è largo 1178 e non 1179: il formato vuole lati pari, come nei video di prima. Non provati: le scene dentro Rive e nell'app, gli accessori in movimento, la luce della sera, la polvere.
+
+**29/12/2026, William: video bocciato** («il guscio diventa immenso»).
+
+**29/12/2026, terzo giro, prima consegna.** Pose ferme A e B, tre pose del passaggio, misura del guscio: 600 in piedi e 600 a terra. Tavole in `/Volumes/SSD/Temp/NEAT/t085/` (`T-085-A-e-B.jpg`, `T-085-misure.jpg`, `T-085-passaggio-grezzo.jpg`), copie qui. Spesa zero, niente simulatore. Non provati: il movimento coi suoi tempi, le scene in Rive, la sera, il giorno sulla Home, gli accessori in movimento.

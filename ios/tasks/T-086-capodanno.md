@@ -85,3 +85,7 @@ Si apre quando il Developer consegna. Solo QA80-ProMax e QA80-SE. Prima di tutto
 
 **29/12/2026, Traduttore** (`lang/T-086-capodanno`, d552388): quindici testi e Novità 2.2 in dieci lingue, seconda lettura indipendente. Non visti nell'app, nessun madrelingua. **Accettato dal Director:** Novità rilette in dieci lingue. Le due regole proposte (zero giorni, un giorno solo mancante)
 sono nella tabella qui sopra. «Chilometri» nelle Novità italiane resta; dove si usano le miglia c'è già «distanza».
+
+**29/12/2026, ore 16, Designer** (`design/T-086-capodanno`, 092a5fc) **e Developer** (`task/T-086-capodanno`, 965cf43, PR 106 in bozza): fuochi, cinque vignette, targhetta, «Anteprima», T-084, dieci lingue. 281 test. Nel finale i fuochi disegnano una tartaruga. Tolta la luce dei fuochi sulla scena.
+**Accettato dal Director:** visti i due video e le vignette, letto il codice; icona D-066 uguale alla 2.1, nessun file dei widget toccato. Un ritocco chiesto: la tartaruga finale è in parte sotto i segni in alto, più bassa e un po' più piccola. Video e vignette **mandati a William** alle 16.
+**In corso:** collaudo del QA su 965cf43. Non provati finora: iPhone vero con Salute vera, VoiceOver acceso, ripresa dei fuochi dopo una festa o tornando da Storico e Impostazioni.

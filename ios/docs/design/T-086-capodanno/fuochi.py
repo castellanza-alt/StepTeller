@@ -40,12 +40,12 @@ TIPI = {"peonia": dict(vita=1.80, gruppi=[["goccia", "a", 18, 86, 1.80, 24, .25,
 # secondo dello scoppio, tipo, x, y, scala, colori
 SCALETTA = [[.70, "peonia", 150, 142, 1.05, "rosa", "giallo"], [1.95, "peonia", 280, 178, .80, "acqua", "azzurro"], [2.85, "salice", 92, 142, .95, "giallo", "rosso"], [4.15, "stella", 226, 146, 1.05, "giallo", "rosso"],
             [5.15, "peonia", 338, 200, .72, "viola", "acqua"], [5.80, "crepitio", 134, 156, 1.00, "giallo", "rosa"], [6.90, "salice", 256, 130, .95, "viola", "giallo"], [8.00, "peonia", 84, 158, .86, "azzurro", "rosa"],
-            [8.55, "peonia", 310, 166, .86, "rosso", "giallo"], [9.10, "crepitio", 198, 128, 1.05, "acqua", "giallo"], [9.75, "tartaruga", 192, 152, 1.50, "giallo", "rosso"]]
+            [8.55, "peonia", 310, 166, .86, "rosso", "giallo"], [9.10, "crepitio", 198, 128, 1.05, "acqua", "giallo"], [9.75, "tartaruga", 190, 150, 1.10, "giallo", "rosso"]]
 DURATA = 12.65
 DOPO = dict(ogni=[2.0, 4.0], x=[70, 325], y=[130, 185], scala=[.70, .95], tipi=["peonia", "peonia", "salice", "stella", "crepitio"],
             colori=[["rosa", "giallo"], ["acqua", "azzurro"], ["giallo", "rosso"], ["viola", "acqua"], ["azzurro", "rosa"], ["rosso", "giallo"]])
-FERMI = [["fermo-1", "peonia", .62, "rosa", "giallo", 72, 128, .60], ["fermo-2", "salice", 1.05, "giallo", "rosso", 322, 136, .60], ["fermo-3", "stella", .80, "acqua", "rosa", 232, 96, .45], ["fermo-4", "tartaruga", .95, "giallo", "rosso", 190, 180, 1.05]]
-BASSO = dict(y0=100, quanto=.63, scala=.62)               # dove il cielo e' poco (SE, testo grandissimo): y = y0 + (y - 110) * quanto dall'alto dei segni, e tutto piu' piccolo
+FERMI = [["fermo-1", "peonia", .62, "rosa", "giallo", 72, 128, .60], ["fermo-2", "salice", 1.05, "giallo", "rosso", 322, 136, .60], ["fermo-3", "stella", .80, "acqua", "rosa", 232, 96, .45], ["fermo-4", "tartaruga", .95, "giallo", "rosso", 178, 158, .95]]
+BASSO = dict(y0=94, quanto=.63, scala=.62)               # dove il cielo e' poco (SE, testo grandissimo): y = y0 + (y - 110) * quanto dall'alto dei segni, e tutto piu' piccolo
 
 lim = lambda v: float(np.clip(v, 0, 1))
 spinta = lambda t, L: (1 - np.exp(-K * t)) / (1 - np.exp(-K * L))

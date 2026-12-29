@@ -14,7 +14,7 @@ Un `CALayer` solo, fermo sullo schermo come la luna. Unità = 1/393 della larghe
 | | Livello | x sullo schermo | y sullo schermo | 1 unità |
 |---|---|---|---|---|
 | Schermi normali (`s.moon` vero) | sopra la luna, **sotto `monte`** | `x · u` | `here.feet − 621·z + y · z`, come `hangMoon` | `z` |
-| Cielo basso: SE e testo grandissimo (`s.moon` falso) | **sopra `monte`, sotto `citta`** | `x · u` | `l.top + u · (100 + (y − 110) · 0,63)` | `0,62 · u` |
+| Cielo basso: SE e testo grandissimo (`s.moon` falso) | **sopra `monte`, sotto `citta`** | `x · u` | `l.top + u · (94 + (y − 110) · 0,63)` | `0,62 · u` |
 
 Su SE il cielo è quasi tutto coperto dai monti: dietro non si vedrebbe niente. Lì scoppiano sopra la valle, sempre dietro paese, case e Slo.
 L'interfaccia sta già sopra il mondo, quindi numeri e fumetto sono sempre davanti.
@@ -34,7 +34,7 @@ Il secondo 0 è quando la Home si vede: faccia d'apertura finita, nessuna festa,
 | 8,00 | peonia | 84, 158 | 0,86 | azzurro, rosa |
 | 8,55 | peonia | 310, 166 | 0,86 | rosso, giallo |
 | 9,10 | crepitio | 198, 128 | 1,05 | acqua, giallo |
-| 9,75 | **la tartaruga** | 192, 152 | 1,50 | giallo, rosso |
+| 9,75 | **la tartaruga** | 190, 150 | 1,10 | giallo, rosso |
 
 **Poi**, finché la Home resta aperta: uno scoppio ogni 2-4 secondi a caso (campo `dopo`: tipi, colori, posti, scala), ad almeno 90 unità dal precedente. La tartaruga solo nel finale.
 **Lampi:** mai più di due scoppi in un secondo, e l'alone più grande copre circa il 15% dello schermo. Nel «poi» il minimo è 2 secondi.
@@ -61,7 +61,7 @@ I disegni guardano verso destra (giro 0). Le misure in `pezzi` sono in unità; i
 In Core Animation: per ogni scintilla una `CAKeyframeAnimation` per posizione, giro, scala e opacità, con 16 punti; insieme se ne vedono al massimo 123. Uno scoppio si butta quando finisce.
 
 ### «Riduci movimento»
-Niente razzi, botti, aloni. I quattro `fermo-*` ai posti del campo `fermi`, dissolvenza di 0,8 s uno ogni 0,6 s nell'ordine 4, 1, 2, 3 (prima la tartaruga). Restano finché la Home è aperta.
+Niente razzi, botti, aloni. I quattro `fermo-*` ai posti del campo `fermi`, dissolvenza di 0,8 s uno ogni 0,6 s nell'ordine 4, 1, 2, 3 (prima la tartaruga, a 178, 158, scala 0,95). Restano finché la Home è aperta.
 
 ### Slo
 Sveglia. «È l'ultima sera del 2026. Guarda che cielo!» (o il saluto del 2027) **resta fino alla fine dello spettacolo**: 14 secondi in tutto, non 8 (`toldNews`: per il saluto `keepLine(11)`, per le altre notizie resta 5). Esulta (`.cheers`) a **1,1 s** e a **10,2 s**, sulla tartaruga. Nel «poi» non esulta più da sola; se la tocchi fa quello che fa sempre.
@@ -106,5 +106,7 @@ Slo viva nelle vignette: la posa ferma basta, pesa poco e non rallenta il passag
 
 ## 4. Che cosa è stato guardato
 Il 29/12, costruendo il ramo dello sviluppatore (f90e505) in una copia fuori dal repo con le quattro correzioni di questa nota: targhetta più in basso, titolo della copertina su SE, fumetti più larghi su SE, frase del cielo che resta. I due video vengono da lì, registrati dal simulatore alle 21:04 del 31: scaletta, tartaruga, i due salti di Slo, strati (dietro monti e case, sotto numeri e segni), Pro Max e SE. Poi, sul ramo con le traduzioni (1b73874) e le stesse correzioni, le cinque vignette e la targhetta nelle dieci lingue su SE, più la Home del 31 e quella dell'1 gennaio alle 0:10 col saluto del 2027: niente si tocca, niente è tagliato. I due «a capo» brutti, in giapponese (vignetta 2) e in cinese (vignetta 5), sono a posto coi testi nuovi del Traduttore (1e9a29d), guardati su Pro Max e SE.
+
+**Ritocco alla tartaruga finale** (sul ramo 965cf43): più piccola, tutta sotto i segni e lontana dalla luna. Registrata nell'app su Pro Max e SE a 2.100, 5.340 e 8.420 passi: intera in tutti e sei. Più in basso di così le zampe finivano dietro i monti (la cima più alta arriva a y 178). Per averla intera anche su SE il cielo basso parte da 94 invece che da 100: lì tutti gli scoppi salgono di 6 unità. In qualche punto della strada una cima o un tetto alto può ancora coprire una zampa.
 
 **Non guardato qui:** «Riduci movimento», VoiceOver, un iPhone vero, il passaggio della mezzanotte con l'app aperta.

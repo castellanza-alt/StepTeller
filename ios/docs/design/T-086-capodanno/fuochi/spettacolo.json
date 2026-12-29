@@ -13,7 +13,7 @@
   {"t": 8.0, "tipo": "peonia", "x": 84, "y": 158, "scala": 0.86, "a": "azzurro", "b": "rosa"},
   {"t": 8.55, "tipo": "peonia", "x": 310, "y": 166, "scala": 0.86, "a": "rosso", "b": "giallo"},
   {"t": 9.1, "tipo": "crepitio", "x": 198, "y": 128, "scala": 1.05, "a": "acqua", "b": "giallo"},
-  {"t": 9.75, "tipo": "tartaruga", "x": 192, "y": 152, "scala": 1.5, "a": "giallo", "b": "rosso"}
+  {"t": 9.75, "tipo": "tartaruga", "x": 190, "y": 150, "scala": 1.1, "a": "giallo", "b": "rosso"}
  ],
  "tipi": {
   "peonia": {
@@ -136,12 +136,12 @@
    ["rosso", "giallo"]
   ]
  },
- "basso": {"y0": 100, "quanto": 0.63, "scala": 0.62},
+ "basso": {"y0": 94, "quanto": 0.63, "scala": 0.62},
  "fermi": [
   {"file": "fermo-1", "x": 72, "y": 128, "scala": 0.6},
   {"file": "fermo-2", "x": 322, "y": 136, "scala": 0.6},
   {"file": "fermo-3", "x": 232, "y": 96, "scala": 0.45},
-  {"file": "fermo-4", "x": 190, "y": 180, "scala": 1.05}
+  {"file": "fermo-4", "x": 178, "y": 158, "scala": 0.95}
  ],
  "pezzi": {
   "alone-acqua": {"h": 230, "w": 230},

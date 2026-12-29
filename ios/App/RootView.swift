@@ -321,9 +321,9 @@ extension RootView {
     /// One may still come at this opening: what it depends on is not read yet, or it is taken and waits for Slo.
     private var partyDue: PartyDue {
         if partyComing || onStage != nil || store.popups.first != nil { return .sure }
+        if store.origin == .health && goalTakenToday { return .maybe }
         // also without steps: after midnight a Jolly may have been used for yesterday
-        if (store.eventsCheckedAt ?? .distantPast) < activeSince { return .maybe }
-        return store.origin == .health && goalTakenToday ? .maybe : .no
+        return (store.eventsCheckedAt ?? .distantPast) < activeSince ? .unread : .no
     }
     private var goalTakenToday: Bool { store.plan.isDone && celebratedDay != Self.dayName(Date()) }
 

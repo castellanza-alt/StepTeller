@@ -1,8 +1,13 @@
 import StepTellerCore
 import SwiftUI
 
-/// Whether a celebration is about to come: `maybe`, what tells it is still being read.
-enum PartyDue { case no, maybe, sure }
+/// Whether a celebration is about to come: `maybe`, the goal is taken and waits for its reading; `unread`, the cards are still being
+/// checked, and iOS may take long to answer: hardly ever there is one.
+enum PartyDue {
+    case no, unread, maybe, sure
+    /// Seconds the fireworks wait for it.
+    var wait: Double { switch self { case .no: 0.2; case .unread: 2; case .maybe: 8; case .sure: 30 } }
+}
 
 /// Home (T-042): Slo in the illustrated world, what she says, and the comic interface around her.
 struct HomeView: View {
@@ -194,7 +199,7 @@ struct HomeView: View {
         .task(id: lighting) {
             guard let lighting else { return }
             // the celebration first; but if what it waits for does not come, not for ever
-            try? await Task.sleep(for: .seconds(lighting.party == .sure ? 30 : lighting.party == .maybe ? 8 : 0.2))
+            try? await Task.sleep(for: .seconds(lighting.party.wait))
             guard !Task.isCancelled else { return }
             shows += 1
             fires = shows

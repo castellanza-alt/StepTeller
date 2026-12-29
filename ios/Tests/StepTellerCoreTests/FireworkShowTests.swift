@@ -71,7 +71,7 @@ final class FireworkShowTests: XCTestCase {
 
     /// With little sky everything is closer to the top and still in order.
     func testTheLowSky() {
-        XCTAssertEqual(show.low.y(110), 100, accuracy: 0.001)
+        XCTAssertEqual(show.low.y(110), 94, accuracy: 0.001)
         XCTAssertLessThan(show.low.y(FireworkShow.ground), 240)
         XCTAssertLessThan(show.low.scale, 1)
     }

@@ -152,8 +152,8 @@ final class NewYearTests: XCTestCase {
         XCTAssertNil(YearRecap(stats([], now: at(2026, 12, 31, 21)), year: 2026, goal: 5_000))
         // the days before and after do not count
         XCTAssertEqual(recap(30)?.steps, 180_000)
-        // since the first of them, every day has the goal
-        XCTAssertEqual(recap(30)?.hasOthers, false)
+        // every day walked has the goal, but the others are those of the whole year (Director)
+        XCTAssertEqual(recap(30)?.hasOthers, true)
     }
 
     func testWithoutTwoMonths() throws {

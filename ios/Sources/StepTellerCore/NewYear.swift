@@ -105,7 +105,7 @@ public struct YearRecap: Equatable, Sendable {
     /// The goal of today, and the days of the year with at least as many steps.
     public let goal: Int
     public let goalDays: Int
-    /// At least two days since the first with steps have fewer: «the others» are not one.
+    /// At least two days of the whole year are not among them: «the others» are not one.
     public let hasOthers: Bool
 
     /// Fewer days with steps than this are not a year to tell.
@@ -121,7 +121,7 @@ public struct YearRecap: Equatable, Sendable {
         // one record a day, as the total of the year in the History
         let days = stats.byDay.filter { $0.key >= start && $0.key < next && $0.key <= today }.sorted { $0.key < $1.key }.map { (day: $0.key, record: $0.value) }
         let walked = days.filter { $0.record.steps > 0 }
-        guard walked.count >= Self.leastDays, let first = walked.first, let last = walked.last else { return nil }
+        guard walked.count >= Self.leastDays, let first = walked.first else { return nil }
         self.year = year
         steps = walked.reduce(0) { $0 + $1.record.steps }
         let km = days.reduce(0) { $0 + $1.record.km }
@@ -138,8 +138,7 @@ public struct YearRecap: Equatable, Sendable {
         day = Best(date: longest.day, steps: longest.record.steps)
         self.goal = goal
         goalDays = goal > 0 ? walked.filter { $0.record.steps >= goal }.count : 0
-        let span = (calendar.dateComponents([.day], from: first.day, to: last.day).day ?? 0) + 1
-        hasOthers = span - goalDays >= 2
+        hasOthers = (calendar.dateComponents([.day], from: start, to: next).day ?? 365) - goalDays >= 2
     }
 
     /// More or less so many; 0: less than one.

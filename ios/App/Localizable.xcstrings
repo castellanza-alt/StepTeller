@@ -25512,13 +25512,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@年，我们重新出发。一步一步来。"
+            "value" : "%1$@年再出发。一步一步来。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@年，我們重新出發。一步一步來。"
+            "value" : "%1$@年再出發。一步一步來。"
           }
         }
       }
@@ -26009,7 +26009,7 @@
                   "other" : {
                     "stringUnit" : {
                       "state" : "translated",
-                      "value" : "距離にすると%1$@。フルマラソン約%2$@回分。"
+                      "value" : "距離にすると%1$@。フルマラソン%2$@回分くらい。"
                     }
                   }
                 }

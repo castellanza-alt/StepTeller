@@ -71,7 +71,7 @@ def corsa(t):
     u = np.clip(t / 2.3, 0, 1); q = float(np.interp(u, (0, .22, .30, .66, 1), (3.5, 7, 9, 50, S.FINE))); return q, 364 - 20 * u, 860 + 272 * u ** 1.4
 
 
-def prova(n, modo, base, off=.5, k=K, lato=360):
+def prova(n, modo, base, k=K, lato=360):
     import cv2
     ang = np.linspace(7, S.FINE, n); o = []
     for i in range(int(2.4 * 60)):
@@ -79,7 +79,7 @@ def prova(n, modo, base, off=.5, k=K, lato=360):
         for d, al in ((ang[j], 1.), (ang[j + 1], v)) if v < 1 else ((ang[j + 1], 1.),):
             if al <= 0:
                 continue
-            A = posa(d, q); a = base(d); h = a.shape[0]; s = k; T = np.array([[A[0, 0] * s / S.K * S.K / _r, A[0, 1] * s / _r, 0], [A[1, 0] * s / _r, A[1, 1] * s / _r, 0]]); T[:, 2] = np.array([lato / 2 + (x - 354) * k + A[0, 2] * k, 110 + (y - 860) * k + A[1, 2] * k]) - T[:, :2] @ np.array([h / 2, h / 2]); im = (w := cv2.warpAffine(a, T, (lato, lato), flags=cv2.INTER_AREA) * al) + im * (1 - w[..., 3:])
+            A = posa(d, q); a = base(d); h = a.shape[0]; s = k * S.misura(q); T = np.array([[A[0, 0] * s / _r, A[0, 1] * s / _r, 0], [A[1, 0] * s / _r, A[1, 1] * s / _r, 0]]); T[:, 2] = np.array([lato / 2 + (x - 354) * k + A[0, 2] * s, 110 + (y - 860) * k + A[1, 2] * s]) - T[:, :2] @ np.array([h / 2, h / 2]); w = cv2.warpAffine(a, T, (lato, lato), flags=cv2.INTER_AREA) * al; im = w + im * (1 - w[..., 3:])
         o.append(im)
     return np.stack(o)
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
         return mem[c]
     idea = []; cv2.setNumThreads(4)
     for i in range(int(2.4 * 60)):
-        q, x, y = corsa(i / 60); a = base(max(q, 7.)); h = a.shape[0]; T = np.array([[K / _r, 0, 180 + (x - 354) * K - h / 2 * K / _r], [0, K / _r, 110 + (y - 860) * K - h / 2 * K / _r]]); idea.append(cv2.warpAffine(a, T, (360, 360), flags=cv2.INTER_AREA))
+        q, x, y = corsa(i / 60); a = base(max(q, 7.)); h = a.shape[0]; m = K * S.misura(max(q, 7.)); T = np.array([[m / _r, 0, 180 + (x - 354) * K - h / 2 * m / _r], [0, m / _r, 110 + (y - 860) * K - h / 2 * m / _r]]); idea.append(cv2.warpAffine(a, T, (360, 360), flags=cv2.INTER_AREA))
     idea = np.stack(idea); vivo = idea[..., 3].sum((1, 2)); su = lambda x: x[..., :3].mean(-1); di = np.abs(np.diff(su(idea), axis=0)).sum((1, 2)) / vivo[1:]
     print("ideale: cambio medio fra due fotogrammi %.4f, massimo %.4f" % (di.mean(), di.max()))
     for n in [int(x) for x in sys.argv[1:]] or (8, 12, 16, 20, 24, 32):

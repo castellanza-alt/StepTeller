@@ -9,7 +9,7 @@ import numpy as np
 import pose as P, quanti_disegni as Q, sdraiata as D, scene_sdraiata as S
 from prova_rive import n as num
 
-ORDINE = ["ombra_0", "ombra_1", "ombra_2", "gamba_l", "coda", "braccio_l@a", "corpo", "gamba_v@giu"] + ["guscio_%02d" % i for i in range(len(D.DISEGNI))] + ["braccio_l", "busto", "gamba_v"] + ["fronte_%02d" % i for i in range(len(D.DISEGNI))] + ["sciarpa_capo", "braccio_v", "sciarpa_fascia", "sciarpa_terra", "testa"] + [a + b for b in ("_s", "_d") for a in ("occhio", "chiuso", "felice", "ciglia")] + ["bocca_chiusa", "bocca_parla", "bocca_aperta", "bocca_felice", "guscio_sbadiglio", "gamba_v@su"]
+ORDINE = ["ombra_0", "ombra_1", "ombra_2", "gamba_l", "coda", "braccio_l@a", "corpo", "gamba_v@giu"] + ["guscio_%02d" % i for i in range(len(D.DISEGNI))] + ["braccio_l", "busto", "gamba_v"] + ["fronte_%02d" % i for i in range(len(D.DISEGNI))] + ["sciarpa_capo", "braccio_v", "sciarpa_fascia", "sciarpa_terra", "testa_bordo", "testa"] + [a + b for b in ("_s", "_d") for a in ("occhio", "chiuso", "felice", "ciglia")] + ["bocca_chiusa", "bocca_parla", "bocca_aperta", "bocca_felice", "guscio_sbadiglio", "gamba_v@su"]
 
 
 class Registra(P.Tela):
@@ -85,17 +85,19 @@ def monta(base, dest):
             ET.SubElement(g, "Image", x="0", y="0", assetId=beni["slo_ombra"], name=n + "_i", id=nuovo(), scaleX="4", scaleY="4"); G.append(g); nid[n] = g.get("id"); continue
         if b in J or "slo_" + b in beni:
             for luce in D.LUCI:
-                f = b + D.suf(luce)
+                f = b + D.suf(luce); unico = b in J and b + "_notte" not in J                      # nera: la stessa in tutte le luci
+                if unico and luce != "giorno":
+                    continue
                 if b in J:
                     if f not in beni:
-                        shutil.copy(D.FUORI + f + ".webp", dest); beni[f] = nuovo(); r.append(E("ImageAsset", file=f + ".webp", name=f, id=beni[f])); scala[beni[f]] = 1 / D.KP
+                        shutil.copy(D.FUORI + f + ".webp", dest); beni[f] = nuovo(); r.append(E("ImageAsset", file=f + ".webp", name=f, id=beni[f])); scala[beni[f]] = J[f]["scala"]
                     a = beni[f]
                 else:
                     a = beni["slo_" + f]
                 i = ET.SubElement(g, "Image", x="0", y="0", assetId=a, name=f + "_" + luce, id=nuovo(), scaleX=num(scala[a]), scaleY=num(scala[a]), opacity="1" if luce == "giorno" else "0")
                 if b[:7] in ("guscio_", "fronte_") and b[7:].isdigit():
                     i.set("rotation", num(-Q.asse(D.DISEGNI[int(b[7:])])))
-                for l in D.LUCI:
+                for l in () if unico else D.LUCI:
                     chiave(anim["luce_" + l], i.get("id"), 18, [0], [float(l == luce)])
             G.append(g); nid[n] = g.get("id")
     nodo("slo_o").insert(0, G); tot = 0

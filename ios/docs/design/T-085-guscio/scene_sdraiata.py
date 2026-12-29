@@ -87,10 +87,10 @@ def fiato(s):
 
 def respira(s, forza=1.):
     """Respira tutta: il guscio si alza poco e gira appena, la testa lo segue tre decimi dopo, la sciarpa resta a terra. Parte e finisce a zero; forza: solo del primo fiato."""
-    q = lambda x: 0. if x < 0 else fiato(x) * (forza if x < RESPIRO else 1.); b, h = q(s), q(s - .28); d = D.DORME; return con(d, gc=(d["gc"][0] + 2 * b, d["gc"][1] - 11 * b), piega=d["piega"] - 1.6 * b, testa=(d["testa"][0], d["testa"][1] - 6 * h, d["testa"][2] - .5 * h), coda=(d["coda"][0], d["coda"][1], d["coda"][2] - 2 * b))
+    q = lambda x: 0. if x < 0 else fiato(x) * (forza if x < RESPIRO else 1.); b, h = q(s), q(s - .28); d = D.DORME; return con(d, gc=(d["gc"][0] + 2 * b, d["gc"][1] - 12 * b), piega=d["piega"] - .53 * b, testa=(d["testa"][0], d["testa"][1] - 6 * h, d["testa"][2] - .5 * h), coda=(d["coda"][0], d["coda"][1], d["coda"][2] - 2 * b))
 
 
-ZX, ZY = 938, 965                                         # da dove escono le z: accanto al muso
+ZX, ZY = 888, 1009                                         # da dove escono le z: accanto al muso
 
 
 def zeta(t, s, da=0., fino=1e9, quanto=1.):
@@ -119,8 +119,8 @@ def scena3(t, s, acc=None):
 
 # --- scena 4: la mattina -------------------------------------------------------------------------------------------------
 ALZA, DURA4 = 2.30, 4.40
-_m = D.MENTO; STIRA = con(_m, testa=(80, 531, -2.5), gc=(332, 1088), piega=91., bv=(-40, 334, 60), bl=(150, 452, -68), coda=(-112, 92, 16), capo=(532, 1247, 85))
-S4 = _fila((0, D.DORME), (.30, solo(D.DORME, "bv", "bl", "gv", "piega", "gc", "coda", "capo", "cuscino")), (.34, dict(testa=(70, 544, 3.))), (.80, senza(con(_m, testa=(70, 552, 4.)), "cuscino")), (1.30, STIRA), (1.74, con(STIRA, testa=(82, 528, -3.2), piega=92., gc=(332, 1084))),
+_m = D.MENTO; STIRA = con(_m, testa=(80, 531, -2.5), gc=(350, 1064), piega=91., bv=(-40, 334, 60), bl=(150, 452, -68), coda=(-120, 84, 9), capo=(542, 1249, 85))
+S4 = _fila((0, D.DORME), (.30, solo(D.DORME, "bv", "bl", "gv", "piega", "gc", "coda", "capo", "cuscino")), (.34, dict(testa=(70, 544, 3.))), (.80, senza(con(_m, testa=(70, 552, 4.)), "cuscino")), (1.30, STIRA), (1.74, con(STIRA, testa=(82, 528, -3.2), piega=92., gc=(350, 1060))),
            (2.08, con(_m, cuscino=0., testa=(70, 553, 4))), (ALZA - .02, dict(testa=(71, 558, 4.6), cuscino=0.)), (ALZA + .10, dict(cuscino=1.1)), (ALZA + .02, solo(_m, "piega", "gc", "bv", "bl", "gv", "gl", "busto", "fascia", "capo", "sotto", "ombra", "coda")),
            (2.90, con(INCL, testa=(84, 312, 7.5))), (3.12, dict(gv=(26, 0, 0))), (3.34, con(PIEG, testa=(22, 112, 3))), (3.72, piedi((0, -13, -1.6), (-5, -8, -3.5), (0, 0, 12), (0, 0, -14), 8, cuscino=1.6)), (3.94, piedi((0, 5, .6), (2, 4, 1.6), (0, 0, -3), (0, 0, 3), -4, cuscino=1.6)), (4.16, piedi((0, -2, -.2), (0, -1, -.4), (0, 0, 1), (0, 0, -1), 1, cuscino=1.6)), (DURA4, RIPOSO))
 

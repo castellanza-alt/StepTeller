@@ -168,11 +168,11 @@ def ciuffetto(o, a, b, piega, w=13):
     sopra(o, INK, pieno(np.vstack([c + n * l, (c - n * l)[::-1]])))
 
 
-def ciglia():
+def ciglia(grosse=1.):
     """Le ciglia di quando dorme: due per occhio come da sveglia, ma scendono sulla guancia. Quelle sottili di oggi, a grandezza di Home, spariscono."""
     o = np.zeros((H, W, 4), np.float32)
     for a, b, p, w in (((340, 428), (300, 462), 9, 16), ((376, 438), (346, 484), 8, 16), ((858, 430), (881, 460), -6, 14), ((834, 438), (852, 480), -6, 14)):
-        ciuffetto(o, a, b, p, w)
+        ciuffetto(o, a, b, p, w * grosse)
     return o
 
 

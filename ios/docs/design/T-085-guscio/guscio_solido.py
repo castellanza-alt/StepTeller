@@ -1,6 +1,6 @@
 """Il guscio di Slo come solido, disegnato col suo inchiostro da qualunque inclinazione (T-085, terzo giro).
 I due disegni di William (in piedi e a quattro zampe) sono lo stesso solido visto da due inclinazioni: mezza sfera di diametro 600 px di Slo col bordo compreso, rosso sopra e crema sotto.
-Percio' la misura non puo' cambiare mentre si sdraia: cambia solo l'angolo. piega: 0 in piedi, 90 a terra.
+La forma e' una sola e cambia l'angolo. piega: 0 in piedi, 90 a terra. La misura sullo schermo la da' misura(piega): 600 in piedi, 690 a terra.
 python guscio_solido.py <uscita> [piega...]"""
 import json, os, sys
 sys.dont_write_bytecode = True
@@ -20,6 +20,10 @@ N = int(2 * L * K); col = G.col
 
 tubo = lambda piega: RT0 + (RT - RT0) * float(G.liscio(4, 55, piega))
 gira_a = lambda piega: GIRA0 + (GIRA - GIRA0) * float(G.liscio(4, 55, piega))
+
+
+CRESCE = .15                                              # William, 29/12/2026: mentre si sdraia il guscio cresce del 15%. Segue l'inclinazione, quindi da fermo non puo' cambiare
+misura = lambda piega: 1 + CRESCE * float(np.clip((piega - 7) / 73, 0, 1))
 
 
 def assi(piega, gira=None, alto=ALTO):
@@ -104,6 +108,8 @@ def riga(cs, w, chiusa=True):
 
 
 def disegna(piega, gira=None, alto=ALTO, spess=10.5):
+    """Le righe sono piu' sottili di quanto il guscio crescera': sullo schermo il contorno resta quello degli altri pezzi."""
+    f_ = 1 / misura(piega); spess *= f_
     A = assi(piega, gira, alto); lab, nor, z = campo(A, piega); grande = lambda m: np.clip(cv2.GaussianBlur(cv2.resize(m.astype(np.float32), (N, N), interpolation=cv2.INTER_LINEAR), (0, 0), 1.3), 0, 1)
     n3 = cv2.GaussianBlur(cv2.resize(nor.astype(np.float32), (N, N), interpolation=cv2.INTER_LINEAR), (0, 0), 2.); cup, ros, cre, den = [grande(lab == i) for i in (1, 2, 3, 4)]; dura = cv2.resize(lab, (N, N), interpolation=cv2.INTER_NEAREST); o = np.zeros((N, N, 4), np.float32)
     # linee delle scaglie: solo dove la cupola si vede
@@ -114,8 +120,8 @@ def disegna(piega, gira=None, alto=ALTO, spess=10.5):
             if buono[i] or buono[i + 1]:
                 cv2.line(dove, tuple(int(c) for c in q[i]), tuple(int(c) for c in q[i + 1]), 255, max(1, int(round(w * K))), cv2.LINE_AA, 4)
     for p in linee(piega):
-        vis(p, 6.2, ln)
-    ln = ln.astype(np.float32) / 255 * cup; sag = [c for c in contorni(lab > 0)]; bc = contorni(lab == 1); br = contorni(lab == 3); tutto = np.maximum(riga(sag, spess), np.maximum(riga(bc, 9), riga(br, 9) * (cre + ros > .2)))
+        vis(p, 6.2 * f_, ln)
+    ln = ln.astype(np.float32) / 255 * cup; sag = [c for c in contorni(lab > 0)]; bc = contorni(lab == 1); br = contorni(lab == 3); tutto = np.maximum(riga(sag, spess), np.maximum(riga(bc, 9 * f_), riga(br, 9 * f_) * (cre + ros > .2)))
     # celle con lo smusso, come il guscio di prima: luce da in alto a sinistra
     celle = ((dura == 1) & (ln < .5) & (tutto < .5)).astype(np.uint8); k, cc = cv2.connectedComponents(celle, connectivity=4); dist = cv2.distanceTransform(celle, cv2.DIST_L2, 5) / K; ds = cv2.GaussianBlur(dist, (0, 0), 3.5 * K); gx, gy = cv2.Sobel(ds, cv2.CV_32F, 1, 0) / 8, cv2.Sobel(ds, cv2.CV_32F, 0, 1) / 8; verso = (gx * -.62 + gy * -.78) / (np.hypot(gx, gy) + 1e-3)
     base = np.zeros((N, N, 3), np.float32) + col("DC2422")
@@ -136,7 +142,7 @@ def disegna(piega, gira=None, alto=ALTO, spess=10.5):
     # tacche del bordo
     ta = np.zeros((N, N), np.uint8); rt = tubo(piega); rr = 300 - rt; w = np.radians(np.linspace(-200, 160, 60))
     for g in np.radians(np.arange(6, 360, 24)):
-        p = np.stack([(rr + (rt + 1) * np.cos(w)) * np.cos(g), (rr + (rt + 1) * np.cos(w)) * np.sin(g), (rt + 1) * np.sin(w)], 1); vis(p, 5.2, ta)
+        p = np.stack([(rr + (rt + 1) * np.cos(w)) * np.cos(g), (rr + (rt + 1) * np.cos(w)) * np.sin(g), (rt + 1) * np.sin(w)], 1); vis(p, 5.2 * f_, ta)
     ta = ta.astype(np.float32) / 255; G.sopra(o, col("240A0B"), ta * ros); G.sopra(o, col("6B5231"), ta * cre * .9); G.sopra(o, G.INK, tutto); return o
 
 

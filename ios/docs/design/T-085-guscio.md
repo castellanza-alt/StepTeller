@@ -1,44 +1,61 @@
 # T-085 · Slo si addormenta nel guscio (parte A)
 
-Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **terzo giro, scelta la A: video della Home consegnato, in attesa del giudizio.** Nell'app e in `slo.riv` non c'è ancora niente.
+Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **terzo giro, versione A con le proporzioni decise da William (guscio +15%, testa −15% a terra): video della Home consegnato, in attesa del giudizio.** Nell'app e in `slo.riv` non c'è ancora niente.
 
 ## Terzo giro: il guscio della sua misura
 **Vale questa sezione. Quelle dopo (metodo, pose, quattro scene, video) descrivono il giro bocciato e restano solo come storia,** tranne occhi, ciglia e regole della sciarpa.
 
-**Una misura sola, per costruzione.** I due disegni di William, in piedi e a quattro zampe, sono lo stesso solido visto da due inclinazioni: mezza sfera di 600 px di Slo col bordo compreso, rosso sopra e crema sotto. `guscio_solido.py` lo disegna a qualunque inclinazione, con le scaglie prese dal disegno a quattro zampe. Mentre si sdraia cambia solo l'angolo (0 in piedi, 83 a terra).
+**Le proporzioni cambiano mentre si sdraia** (William, 29/12/2026: «il guscio si incrementa di volume del 15% e la testa si riduce del 15%»). Vale solo per queste scene e supera la regola «una misura sola».
 
-| | Guscio intero | Guscio che si vede (px² di Slo) |
-|---|---|---|
-| In piedi, com'è oggi | 600 | 65.700 |
-| Addormentata A | 600 | 71.500 (+9%) |
-| Video bocciato | 1146 | |
+| | In piedi, com'è oggi | Addormentata | Prima di questa decisione |
+|---|---|---|---|
+| Guscio intero, larghezza in px di Slo | 600 | **690** | 600 |
+| Testa, con tutto quello che ci sta sopra | 1,00 | **0,85** | 1,00 |
+| Guscio che si vede, px² di Slo | 65.700 | **120.000** | 71.800 |
+| Cima del guscio, dall'alto della testa | | **12%** | 36% |
 
-A terra la cima del guscio sta al 36% della testa dall'alto; nel disegno di William a quattro zampe al 37%.
+Il guscio è +15% in larghezza e in altezza, ma quello **che si vede** è quasi il doppio di quando è in piedi: cresce lui e intanto la testa più piccola lo scopre.
 
-**Scelta la A** (Director, 29/12/2026): bordo dietro la testa. La B è scartata e tolta dal codice; resta nelle tavole `A-e-B.jpg` e `misure.jpg`.
+**Le misure seguono la posa, non il tempo.** Il guscio cresce con l'inclinazione (`misura` in `guscio_solido.py`: 1 fino a 7 gradi, piena a 80), la testa cala con la sua discesa (`piccola` in `sdraiata.py`). Quindi a figura ferma non cambia niente, nel respiro nemmeno, e la mattina la strada opposta viene da sé.
+
+| Scena 1, secondi | 3,4 | 3,6 | 3,8 | 4,0 | 4,2 | 4,4 | 4,6 | 4,8 |
+|---|---|---|---|---|---|---|---|---|
+| Testa | 1,00 | 0,98 | 0,96 | 0,94 | 0,92 | 0,89 | 0,86 | 0,85 |
+| Guscio | 1,00 | 1,00 | 1,01 | 1,04 | 1,07 | 1,10 | 1,14 | 1,15 |
+
+Le gambe si piegano da 3,12, il mento tocca a 4,80. In un fotogramma la testa cambia al massimo dello 0,34% la sera e dello 0,29% la mattina, il guscio dello 0,29% e dello 0,42%.
+
+- **La testa** si rimpicciolisce attorno al mento, che resta nello stesso punto a terra; il cuscino della sciarpa cala con lei.
+- **Contorni:** quello della testa resta di 11 px come gli altri pezzi grazie a una sagoma nera dietro (`testa_bordo`, un file da 2 KB per tutte le luci). Le righe del guscio sono disegnate più sottili di quanto lui cresce.
+- **Ciglia da chiusa** ingrossate del 15%, solo in queste scene.
+- **Cuscino:** ha il giro dietro la nuca, che si vede quando alza la testa.
+
+Il guscio è un solido visto da inclinazioni diverse: mezza sfera col bordo compreso, rosso sopra e crema sotto. `guscio_solido.py` lo disegna a qualunque inclinazione (0 in piedi, 83 a terra), con le scaglie prese dal disegno a quattro zampe di William.
+
+**Scelta la A** (Director, 29/12/2026): bordo dietro la testa. La B è scartata e tolta dal codice; resta nelle tavole `A-e-B.jpg` e `misure.jpg`, che hanno ancora le misure di prima.
 
 **Una figura sola per tutto il movimento** (`sdraiata.py`): ogni posa è un elenco di numeri, le braccia di oggi fanno da zampe davanti, il capo della sciarpa è lo stesso pezzo che si stende. Mascherina e cappuccio stanno sulla testa, i pezzi di oggi senza modifiche.
 
 ### Quanti disegni del guscio, e quanto pesano
-**16 disegni, e a 60 fotogrammi al secondo regge.** Con 16 l'errore rispetto a un guscio perfetto (0,024) è più piccolo di quanto il guscio si sposta da un fotogramma all'altro (0,039).
-**Pesano 823 KB** in tre luci; `slo.riv` passa da 506 KB a 1,47 MB con le animazioni comprese, la memoria a schermo sale di 18 MB (oggi 9).
+**16 disegni, e a 60 fotogrammi al secondo regge.** Con 16 l'errore rispetto a un guscio perfetto (0,024) è più piccolo di quanto il guscio si sposta da un fotogramma all'altro (0,037).
+**Tutti i pezzi nuovi pesano 922 KB** in tre luci (97 file; prima della crescita 823 KB); `slo.riv` passa da 506 KB a 1,57 MB con le animazioni comprese. In memoria i pezzi nuovi occupano 21 MB.
 
 Fra un disegno e l'altro il guscio si sposta e gira rigido, e il successivo gli compare sopra in dissolvenza mentre il primo resta pieno. Il cambio secco invece si vede anche con 24. «Colpo» = il cambio più forte fra due fotogrammi, in volte il movimento vero:
 
 | Disegni | Distanza dal perfetto | Colpo, dissolvenza | Colpo, cambio secco |
 |---|---|---|---|
-| 8 | 0,048 | 1,9 | 4,1 |
-| 12 | 0,032 | 1,9 | 3,2 |
-| **16** | **0,024** | **1,6** | 2,9 |
-| 24 | 0,015 | 1,4 | 3,9 |
+| 8 | 0,048 | 2,0 | 4,2 |
+| 12 | 0,032 | 2,0 | 3,4 |
+| **16** | **0,024** | **1,7** | 3,1 |
+| 24 | 0,015 | 1,5 | 3,9 |
 
-Provato con un file Rive vero, in locale (`prova_rive_sdraiata.py`): scene 1, 2 e 4, compilato senza errori né avvisi; fotogrammi di Rive e del video diversi in media dello 0,2-0,3%. Sul Mac disegnarlo costa quanto oggi. **Su un iPhone vero non è provato.** Il video usa gli stessi 16 file.
+Provato con un file Rive vero, in locale (`prova_rive_sdraiata.py`): scene 1, 2 e 4, compilato senza errori né avvisi; fotogrammi di Rive e del video diversi in media dello 0,2-0,3%, crescita compresa. Sul Mac un fotogramma costa in media 0,17 millesimi di secondo, oggi 0,14. **Su un iPhone vero non è provato.** Il video usa gli stessi 16 file.
 
 ### Le scene del terzo giro
 `scene_sdraiata.py`, tempi in secondi dall'inizio della scena.
 - **1 · Si sdraia, 5,45:** sbadiglia, la testa ciondola una volta, si carica, piega le gambe, il corpo si inclina, il mento tocca a 4,80 e rimbalza appena; il guscio la segue in ritardo di 2 fotogrammi, coda e lembo della sciarpa di 4; le zampe rientrano.
 - **2 · Dorme, un respiro ogni 3,40:** il primo è il sospiro, quasi doppio. Respira tutta: guscio che si alza poco, testa che segue. Una «z» che sale.
-- **3 · La tocchi, 2,70:** apre un occhio solo a 0,16, la testa si alza appena, borbotta, richiude a 1,98. Il guscio non si muove.
+- **3 · La tocchi, 2,70:** apre un occhio solo a 0,16, la testa si alza appena, borbotta, richiude a 1,98. Il guscio non si muove e non cambia misura.
 - **4 · La mattina, 4,40:** apre gli occhi, si stiracchia con le zampe davanti, a 2,30 si rialza per la strada opposta, in vista.
 
 Come sono stati chiusi i punti del Director:
@@ -120,3 +137,5 @@ Vale anche come Esito di `ios/tasks/T-085-slo-nel-guscio.md`, che su questo ramo
 **29/12/2026, terzo giro, prima consegna.** Pose ferme A e B, tre pose del passaggio, misura del guscio: 600 in piedi e 600 a terra. Tavole in `/Volumes/SSD/Temp/NEAT/t085/` (`T-085-A-e-B.jpg`, `T-085-misure.jpg`, `T-085-passaggio-grezzo.jpg`), copie qui. Spesa zero, niente simulatore. Non provati: il movimento coi suoi tempi, le scene in Rive, la sera, il giorno sulla Home, gli accessori in movimento.
 
 **29/12/2026, terzo giro, video.** Scelta la A. Prova in Rive: 16 disegni, regge. Consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video della Home (`T-085-si-sdraia.mp4`) e il foglio delle scene 1 e 4 a 10 fotogrammi al secondo (`T-085-foglio-10fps.jpg`, copia qui). Spesa zero, niente simulatore. Non provati: iPhone vero, scena 3 dentro Rive, luce della sera e accessori in movimento.
+
+**29/12/2026, terzo giro, proporzioni.** Decisione di William: a terra guscio 690 e testa 0,85. Consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video della Home (`T-085-si-sdraia-2.mp4`) e il foglio delle scene 1 e 4 a 10 fotogrammi al secondo (`T-085-foglio-10fps-2.jpg`, copia qui al posto di quella di prima). Prova in Rive rifatta. Spesa zero, niente simulatore. Non provati: iPhone vero, scena 3 dentro Rive, luce della sera e accessori in movimento.

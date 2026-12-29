@@ -1,7 +1,7 @@
 """T-085, il video del terzo giro: le quattro scene nella Home vera, coi 16 disegni del guscio che andrebbero nell'app. La Home, la neve, il fumetto e la luce sono quelli di video_guscio.py.
   py video_sdraiata.py prova t1 t2 ...   fotogrammi singoli -> vista.jpg
-  py video_sdraiata.py video             T-085-si-sdraia.mp4, 1178 x 2556, 60 fps
-  py video_sdraiata.py foglio            T-085-foglio-10fps.jpg: scene 1 e 4, un fotogramma ogni decimo di secondo
+  py video_sdraiata.py video             T-085-si-sdraia-2.mp4, 1178 x 2556, 60 fps
+  py video_sdraiata.py foglio            T-085-foglio-10fps-2.jpg: scene 1 e 4, un fotogramma ogni decimo di secondo
   py video_sdraiata.py salti             dove il movimento salta: cambio fra due fotogrammi contro i vicini"""
 import multiprocessing as mp, sys, os
 sys.dont_write_bytecode = True; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
@@ -39,9 +39,9 @@ BOX = (-250, -60, 1300, 1370)
 def fotogramma(t):
     o = V.fondo(t); V.posa(o, V.slo(t, K, BOX), round(PX + (BOX[0] - 480) * K), round(PY + (BOX[1] - 1280) * K))
     if TOCCO < t < TOCCO + .42:                                              # il dito: un cerchio chiaro, come nelle registrazioni dello schermo
-        u = (t - TOCCO) / .42; r = mix(.8, 1.15, via(u)) * 21 * U; cx, cy = PX + 70 * K, PY - 470 * K; n = int(r) + 4; X, Y = int(cx), int(cy); gy, gx = np.mgrid[Y - n:Y + n + 1, X - n:X + n + 1]; d = np.hypot(gx - cx, gy - cy); m = (np.clip(r - d, 0, 1) * .42 + np.clip(2.2 - np.abs(d - r + 2.5), 0, 1) * .45)[..., None] * lim(u / .15) * (1 - tra(u, .5, 1)); g = o[Y - n:Y + n + 1, X - n:X + n + 1]; g[:] = g * (1 - m) + m
+        u = (t - TOCCO) / .42; r = mix(.8, 1.15, via(u)) * 21 * U; cx, cy = PX + 70 * K, PY - 410 * K; n = int(r) + 4; X, Y = int(cx), int(cy); gy, gx = np.mgrid[Y - n:Y + n + 1, X - n:X + n + 1]; d = np.hypot(gx - cx, gy - cy); m = (np.clip(r - d, 0, 1) * .42 + np.clip(2.2 - np.abs(d - r + 2.5), 0, 1) * .45)[..., None] * lim(u / .15) * (1 - tra(u, .5, 1)); g = o[Y - n:Y + n + 1, X - n:X + n + 1]; g[:] = g * (1 - m) + m
     if FUM0 < t < FUM1:
-        e = t - FUM0; k = 1 - .16 * mol(e, 2.6, 13); op = lim(e / .10) * (1 - morb(tra(t, FUM1 - .20, FUM1))); f = V.G["fum"]; px, py = V.G["punta"]; X, Y = PX + 40 * K, PY - 762 * K; A = np.array([[k, 0, 60 + px - k * px], [0, k, 60 + py - k * py]]); q = cv2.warpAffine(f, A, (f.shape[1] + 120, f.shape[0] + 120), flags=cv2.INTER_LINEAR) if e < .5 else f; d = 60 if e < .5 else 0; V.posa(o, q, round(X - px - d), round(Y - py - d), op)
+        e = t - FUM0; k = 1 - .16 * mol(e, 2.6, 13); op = lim(e / .10) * (1 - morb(tra(t, FUM1 - .20, FUM1))); f = V.G["fum"]; px, py = V.G["punta"]; X, Y = PX + 40 * K, PY - 668 * K; A = np.array([[k, 0, 60 + px - k * px], [0, k, 60 + py - k * py]]); q = cv2.warpAffine(f, A, (f.shape[1] + 120, f.shape[0] + 120), flags=cv2.INTER_LINEAR) if e < .5 else f; d = 60 if e < .5 else 0; V.posa(o, q, round(X - px - d), round(Y - py - d), op)
     return o
 
 
@@ -71,7 +71,7 @@ if __name__ == "__main__":
             nc = 10; righe = []
             for s0, d in ((T1, S.DURA1 + .05), (T5, S.DURA4 + .05)):
                 v = pool.map(_riquadro, [(s0 + i / 10, s0) for i in range(int(d * 10) + 1)]); v += [np.full_like(v[0], 24)] * (-len(v) % nc); righe += [np.hstack(v[i:i + nc]) for i in range(0, len(v), nc)] + [np.full((26, v[0].shape[1] * nc, 3), 24, np.uint8)]
-            o = np.vstack(righe[:-1]); cv2.imwrite(T + "T-085-foglio-10fps.jpg", o[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 90]); print(o.shape)
+            o = np.vstack(righe[:-1]); cv2.imwrite(T + "T-085-foglio-10fps-2.jpg", o[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 90]); print(o.shape)
         elif a[0] == "salti":
             n = int(FINE * FPS); p = None; d = []
             for q in pool.imap(_solo, range(n), 8):
@@ -83,4 +83,4 @@ if __name__ == "__main__":
                 if r[i] > 1.8:
                     t = (i + 1) / FPS; print("  %.2f s (scena %s + %.2f)  %.1f volte" % (t, *[(k, t - x) for k, x in ((4, T5), ("2b", T4), (3, T3), (2, T2), (1, T1), (0, 0)) if t >= x][0], r[i]))
         elif a[0] == "video":
-            V.scrivi("T-085-si-sdraia.mp4", W, H, pool.imap(_uno, range(int(FINE * FPS)), 4), 14, "12M")
+            V.scrivi("T-085-si-sdraia-2.mp4", W, H, pool.imap(_uno, range(int(FINE * FPS)), 4), 14, "12M")

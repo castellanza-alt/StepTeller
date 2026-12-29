@@ -105,6 +105,6 @@ Oro col retino, stella rossa, contorno d'inchiostro; angolo destro a 381, storta
 Slo viva nelle vignette: la posa ferma basta, pesa poco e non rallenta il passaggio.
 
 ## 4. Che cosa è stato guardato
-Il 29/12, costruendo il ramo dello sviluppatore (f90e505) in una copia fuori dal repo con le quattro correzioni di questa nota: targhetta più in basso, titolo della copertina su SE, fumetti più larghi su SE, frase del cielo che resta. I due video vengono da lì, registrati dal simulatore alle 21:04 del 31: scaletta, tartaruga, i due salti di Slo, strati (dietro monti e case, sotto numeri e segni), Pro Max e SE.
+Il 29/12, costruendo il ramo dello sviluppatore (f90e505) in una copia fuori dal repo con le quattro correzioni di questa nota: targhetta più in basso, titolo della copertina su SE, fumetti più larghi su SE, frase del cielo che resta. I due video vengono da lì, registrati dal simulatore alle 21:04 del 31: scaletta, tartaruga, i due salti di Slo, strati (dietro monti e case, sotto numeri e segni), Pro Max e SE. Poi, sul ramo con le traduzioni (1b73874) e le stesse correzioni, le cinque vignette e la targhetta in francese e tedesco su SE: niente si tocca, niente è tagliato.
 
 **Non guardato qui:** «Riduci movimento», VoiceOver, un iPhone vero, la mezzanotte.

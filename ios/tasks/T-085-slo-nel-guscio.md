@@ -103,3 +103,8 @@ Non provati: le scene dentro Rive e nell'app, accessori in movimento, luce della
 - Cambio spalmato su tutta la discesa, con la stessa curva del movimento; la mattina al contrario. Mai a figura ferma, mai in pochi fotogrammi.
 - Con la testa cala tutto quello che ci sta sopra, accessori compresi. Ciglia e contorno leggibili a grandezza di Home.
 - Confronto fermo: `/Volumes/SSD/Temp/NEAT/t085/T-085-proporzioni.jpg`, fatto con `proporzioni-director.py` nella stessa cartella (prova veloce, non è codice da tenere).
+
+**29/12/2026, Designer, video nuovo (3b40825):** `/Volumes/SSD/Temp/NEAT/t085/T-085-si-sdraia-2.mp4`, 24,75 secondi a 60 fotogrammi al secondo, con le proporzioni di William. 16 disegni del guscio, pezzi nuovi 922 KB, `slo.riv` da 506 KB a 1,57 MB.
+Il guscio che si vede passa da 65.700 a 120.000 px² di Slo: cresce lui e la testa più piccola lo scopre.
+**Controllato dal Director:** foglio a 10 fotogrammi al secondo, discesa, risalita e tocco da vicino, Slo addormentata a grandezza piena, cambio fra tutti i fotogrammi (i picchi guardati sono battiti di ciglia). I sei punti sono chiusi, la testa non sembra sgonfiarsi.
+**Mandato a William in chat, si aspetta il suo giudizio.** Non provati: iPhone vero, scena 3 dentro Rive, luce della sera, mascherina e cappuccio in movimento.

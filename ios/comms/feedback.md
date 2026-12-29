@@ -3,6 +3,8 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **29/12/2026**, idea per Capodanno: «dopo le 21, ogni volta che l'utente entra vede i fuochi d'artificio di fine anno. E magari per l'occasione SLO può dargli un mini wrap del 2026 intero per quanto riguarda i passi. il wrap sarà disponibile fino al 6 gennaio.» → D-095, T-086
+- **29/12/2026**, video nuovo di Slo che si addormenta (T-085, 3b40825, nessuna build): «SI mettila. a che ora succede?» → accettato, parte B, versione 2.3
 - **29/12/2026**, immagine ferma di Slo che dorme col guscio della sua misura (T-085, nessuna build): «ok, forse nell'animazione farei un piccolo trick: il guscio si incrementa di volume del 15% e la testa si riduce del 15%, così dicenta tutto piu proporzionato» → T-085, nel video nuovo
 - **29/12/2026**, video di Slo che si addormenta nel guscio (T-085, nessuna build): bocciato. «non è bellissima come animazione sai? e il guscio diventa immenso.» → T-085, terzo giro
 - **29/12/2026**, come dorme Slo (nessuna build): «Visto che stiamo dicendo che Slow si addormenta, a questo punto lo farei addormentare bene, con lei che si accovaccia, rientra nel guscio e dorme. Che ne pensi?» (28/12) e, fra le due proposte del Director, «Sì, col muso fuori» → D-094, T-085

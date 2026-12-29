@@ -65,8 +65,8 @@ quattro scene e con le pose accettate, vale questa.**
 3. **Se il passaggio in piedi → sdraiata non viene bello coi pezzi che abbiamo, dillo subito** e non consegnare un ripiego: allora lei si vede già addormentata quando si apre l'app, senza la scena 1. Meglio una cosa sola fatta bene. Se invece manca un disegno, scrivi quale e il testo
    per farlo generare.
 
-## Parte B, da scrivere dopo il sì al video
-Appunti del Director, da non costruire adesso:
+## Parte B: nell'app (sì di William il 29/12: «SI mettila»)
+**Esce con la 2.3 (D-096), si comincia appena T-086 è consegnato.** Slo dorme **fino alle 6:30** (detto a William prima del suo sì). Da completare dal Director prima di partire:
 - La scena 1 si vede alla **prima apertura della sera** in cui lei dorme (dalle 22, o dalle 20:30 a obiettivo raggiunto), oppure dal vivo se l'app è aperta in quel momento. Alle aperture dopo, dorme già.
 - La scena 4 si vede una volta, alla prima apertura del giorno dopo. Oggi dopo mezzanotte Slo è già sveglia (T-040): col guscio, uscire a mezzanotte e un minuto sarebbe strano. Da decidere se dorme fino alle 6:30.
 - Il fumetto segue la testa, che da addormentata sta molto più in basso. «Riduci movimento»: posa ferma nel guscio, senza scene.
@@ -108,3 +108,5 @@ Non provati: le scene dentro Rive e nell'app, accessori in movimento, luce della
 Il guscio che si vede passa da 65.700 a 120.000 px² di Slo: cresce lui e la testa più piccola lo scopre.
 **Controllato dal Director:** foglio a 10 fotogrammi al secondo, discesa, risalita e tocco da vicino, Slo addormentata a grandezza piena, cambio fra tutti i fotogrammi (i picchi guardati sono battiti di ciglia). I sei punti sono chiusi, la testa non sembra sgonfiarsi.
 **Mandato a William in chat, si aspetta il suo giudizio.** Non provati: iPhone vero, scena 3 dentro Rive, luce della sera, mascherina e cappuccio in movimento.
+
+**29/12/2026, William, visto il video nuovo: «SI mettila. a che ora succede?»** Accettato. Parte B dopo il Capodanno (T-086), nella 2.3.

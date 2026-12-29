@@ -64,7 +64,7 @@ In Core Animation: per ogni scintilla una `CAKeyframeAnimation` per posizione, g
 Niente razzi, botti, aloni. I quattro `fermo-*` ai posti del campo `fermi`, dissolvenza di 0,8 s uno ogni 0,6 s nell'ordine 4, 1, 2, 3 (prima la tartaruga). Restano finché la Home è aperta.
 
 ### Slo
-Sveglia, col fumetto di sempre. Esulta (`.cheers`) a **1,1 s** e a **10,2 s**, sulla tartaruga. Nel «poi» non esulta più da sola; se la tocchi fa quello che fa sempre.
+Sveglia. «È l'ultima sera del 2026. Guarda che cielo!» (o il saluto del 2027) **resta fino alla fine dello spettacolo**: 14 secondi in tutto, non 8 (`toldNews`: per il saluto `keepLine(11)`, per le altre notizie resta 5). Esulta (`.cheers`) a **1,1 s** e a **10,2 s**, sulla tartaruga. Nel «poi» non esulta più da sola; se la tocchi fa quello che fa sempre.
 
 ### Tolto
 La luce dei fuochi su case e Slo: non serve, l'alone nel cielo basta e il codice è uno in meno.
@@ -103,3 +103,8 @@ Oro col retino, stella rossa, contorno d'inchiostro; angolo destro a 381, storta
 
 ### Tolto
 Slo viva nelle vignette: la posa ferma basta, pesa poco e non rallenta il passaggio.
+
+## 4. Che cosa è stato guardato
+Il 29/12, costruendo il ramo dello sviluppatore (f90e505) in una copia fuori dal repo con le quattro correzioni di questa nota: targhetta più in basso, titolo della copertina su SE, fumetti più larghi su SE, frase del cielo che resta. I due video vengono da lì, registrati dal simulatore alle 21:04 del 31: scaletta, tartaruga, i due salti di Slo, strati (dietro monti e case, sotto numeri e segni), Pro Max e SE.
+
+**Non guardato qui:** «Riduci movimento», VoiceOver, un iPhone vero, la mezzanotte.

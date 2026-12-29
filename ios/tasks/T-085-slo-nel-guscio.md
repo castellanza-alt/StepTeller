@@ -66,11 +66,37 @@ quattro scene e con le pose accettate, vale questa.**
    per farlo generare.
 
 ## Parte B: nell'app (sì di William il 29/12: «SI mettila»)
-**Esce con la 2.3 (D-096), si comincia appena T-086 è consegnato.** Slo dorme **fino alle 6:30** (detto a William prima del suo sì). Da completare dal Director prima di partire:
-- La scena 1 si vede alla **prima apertura della sera** in cui lei dorme (dalle 22, o dalle 20:30 a obiettivo raggiunto), oppure dal vivo se l'app è aperta in quel momento. Alle aperture dopo, dorme già.
-- La scena 4 si vede una volta, alla prima apertura del giorno dopo. Oggi dopo mezzanotte Slo è già sveglia (T-040): col guscio, uscire a mezzanotte e un minuto sarebbe strano. Da decidere se dorme fino alle 6:30.
-- Il fumetto segue la testa, che da addormentata sta molto più in basso. «Riduci movimento»: posa ferma nel guscio, senza scene.
-- «Anteprima» deve poterla mostrare a qualunque ora, altrimenti William la vede solo di sera (D-093).
+**Esce con la 2.3 (D-096).** Completata dal Director il 29/12 alle 18:45, con la 2.2 già inviata ad Apple. Prima il Designer (B1), poi il Developer (B2), poi il QA. **Il Developer non comincia finché Apple non ha risposto sulla 2.2:** se la rifiuta serve libero.
+
+### Quando succede (è quello che William ha letto prima del suo sì)
+| Momento | Che cosa si vede |
+|---|---|
+| Dorme | dalle 22:00, o dalle 20:30 a obiettivo raggiunto, **fino alle 6:30**. Dopo mezzanotte oggi è sveglia (T-040): nell'app non più. I widget restano come sono (D-091) |
+| Scena 1, si sdraia | una volta per sera: alla prima apertura in cui dorme, oppure dal vivo se l'app è aperta in quel momento. Dopo una festa, il faccione o una camminata, mai insieme. Alle aperture dopo dorme già |
+| Scena 2, respira | finché dorme |
+| Scena 3, il tocco | apre un occhio, ripete la sua frase, lo richiude. Un tocco durante la scena non la fa ripartire |
+| Scena 4, si alza | una volta, alla prima apertura fra le 6:30 e le 12:00, prima di camminare. Più tardi è già in piedi |
+| Notte di Capodanno | resta sveglia come nella 2.2 (`NewYear.staysUp`) |
+| Senza dati di Salute | sveglia a qualunque ora, come oggi |
+
+- **Frasi:** solo quelle che ci sono già. Dopo mezzanotte il giorno è nuovo e i passi ripartono: vanno bene solo le frasi della notte che non parlano di obiettivo o di passi. Se non ce n'è nessuna, scriverlo al Director: un testo nuovo passa da William.
+- **Fumetto:** segue la testa, che da addormentata sta molto più in basso; le «z» restano sotto il fumetto. Anche su SE e col testo grande.
+- **«Riduci movimento»:** posa ferma nel guscio, nessuna scena, dissolvenza breve.
+- **«Anteprima»** (D-093): una voce che la mostra a qualunque ora, tutte e quattro le scene; solo in TestFlight.
+
+### B1 · Designer, adesso
+Ramo `design/T-085-guscio`, com'è. `slo.riv` è identico nella 2.2 inviata, non serve cambiare base.
+1. **`slo.riv` definitivo** con le quattro scene del video accettato (3b40825). Con `guscio` a 0 dev'essere identico a oggi in tutto il resto: nomi, ingressi, pose, accessori. Non deve pesare molto più di 1,57 MB.
+2. **Quello che nel video non era provato:** la scena 3 dentro Rive; luce della sera e del giorno; mascherina e cappuccio in movimento in tutte e quattro le scene.
+3. **Interruzioni:** dalla scena 1 o dalla 4 si può uscire a metà (app chiusa, festa, tocco) senza salti né pezzi in vista.
+4. **Pose ferme** per «Riduci movimento» e per quando Rive non è ancora pronto: giorno, sera, notte, ognuna senza accessori, con mascherina e con cappuccio. Nomi nuovi, per esempio `guscio_notte`: **`Shared/Mondo/slo/dorme_*` non si tocca.**
+5. **Misure per il Developer:** punto della testa a cui agganciare il fumetto, durata delle scene, nomi e valori degli ingressi, ordine in cui cambiarli.
+6. Note in `docs/design/T-085-guscio.md`; un video di confronto in `/Volumes/SSD/Temp/NEAT/t085/`: quello accettato accanto a quello girato dall'app col file definitivo.
+
+Valgono tutte le regole qui sopra: spesa zero, Rive solo in locale, D-092, niente resta acceso.
+
+### B2 · Developer, dopo la risposta di Apple e la consegna del Designer
+Ramo `task/T-085-guscio` da `task/T-086-capodanno`. Apre la 2.3 nel registro e in `project.yml`. Dentro anche i cinque difetti minori rimandati da T-086 (elenco in `tasks/T-086-capodanno.md`).
 
 ## Esito
 

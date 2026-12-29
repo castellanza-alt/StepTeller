@@ -1,0 +1,70 @@
+# T-086 · Capodanno: fuochi e «Il tuo 2026» (Designer)
+
+29/12/2026 · decisioni D-095 e D-096 · ramo `design/T-086-capodanno`. **Pezzo 1, i fuochi: pronti da costruire.** Il video e le vignette arrivano sotto, stasera.
+
+## 1. I fuochi
+Tutto in `T-086-capodanno/fuochi/` (35 file, 420 KB): da copiare com'è in `App/Strada/fuochi/`.
+- `spettacolo.json`: scaletta, tipi di scoppio, figure, misure dei pezzi. **I numeri stanno lì, qui c'è come si leggono.**
+- `goccia-`, `lunga-`, `tonda-`, `stella-` più colore: le scintille. `alone-` più colore: la luce nel cielo. `scoppio`: il botto. `scia`: il razzo. `fermo-1…4`: i fuochi già aperti, per «Riduci movimento».
+- Le stesse formule, provate, in `fuochi.py` (`scintille` e `pezzi_al`): in caso di dubbio vale quello, perché il video è fatto da lì.
+
+### Dove
+Un `CALayer` solo, fermo sullo schermo come la luna. Unità = 1/393 della larghezza.
+
+| | Livello | x sullo schermo | y sullo schermo | 1 unità |
+|---|---|---|---|---|
+| Schermi normali (`s.moon` vero) | sopra la luna, **sotto `monte`** | `x · u` | `here.feet − 621·z + y · z`, come `hangMoon` | `z` |
+| Cielo basso: SE e testo grandissimo (`s.moon` falso) | **sopra `monte`, sotto `citta`** | `x · u` | `l.top + u · (100 + (y − 110) · 0,63)` | `0,62 · u` |
+
+Su SE il cielo è quasi tutto coperto dai monti: dietro non si vedrebbe niente. Lì scoppiano sopra la valle, sempre dietro paese, case e Slo.
+L'interfaccia sta già sopra il mondo, quindi numeri e fumetto sono sempre davanti.
+
+### Lo spettacolo: 12,65 secondi
+Il secondo 0 è quando la Home si vede: faccia d'apertura finita, nessuna festa, nessuna scheda davanti. A ogni apertura da capo.
+
+| Secondo | Scoppio | x, y | Scala | Colori |
+|---|---|---|---|---|
+| 0,70 | peonia | 150, 142 | 1,05 | rosa, giallo |
+| 1,95 | peonia | 280, 178 | 0,80 | acqua, azzurro |
+| 2,85 | salice | 92, 142 | 0,95 | giallo, rosso |
+| 4,15 | stella | 226, 146 | 1,05 | giallo, rosso |
+| 5,15 | peonia | 338, 200 | 0,72 | viola, acqua |
+| 5,80 | crepitio | 134, 156 | 1,00 | giallo, rosa |
+| 6,90 | salice | 256, 130 | 0,95 | viola, giallo |
+| 8,00 | peonia | 84, 158 | 0,86 | azzurro, rosa |
+| 8,55 | peonia | 310, 166 | 0,86 | rosso, giallo |
+| 9,10 | crepitio | 198, 128 | 1,05 | acqua, giallo |
+| 9,75 | **la tartaruga** | 192, 152 | 1,50 | giallo, rosso |
+
+**Poi**, finché la Home resta aperta: uno scoppio ogni 2-4 secondi a caso (campo `dopo`: tipi, colori, posti, scala), ad almeno 90 unità dal precedente. La tartaruga solo nel finale.
+**Lampi:** mai più di due scoppi in un secondo, e l'alone più grande copre circa il 15% dello schermo. Nel «poi» il minimo è 2 secondi.
+
+### Uno scoppio, dall'inizio
+`q` = secondi dallo scoppio, `s` = scala della riga. Dal fondo in su: aloni, scintille, botto.
+1. **Razzo**, da −0,62 a 0. `u = 1 + q/0,62`, `h = 1 − (1−u)²`, `pende = (x − 196) · 0,10`. Va da `(x − pende, 330)` a `(x, y)`: `x − pende·(1−h)`, `y + (330 − y)·(1−h)`. Girato verso dove sale, scala 0,85, svanisce nell'ultimo decimo di `u`.
+2. **Alone** nel colore `a`: opacità 0 → 1 in 0,12 s, poi `(1 − (q − 0,10)/1,0)^1,5`. Scala da 0,7 a 1 in 0,25 s, per `min(s, 1,1)`.
+3. **Botto** (non nel crepitio): scala da 0,25 a 1 in 0,10 s per `s`; opacità 1, poi a 0 fra 0,10 e 0,28 s. Girato di 0,15 radianti.
+4. **Scintille.** `L` vita, `R` raggio, `g` caduta, `(ux, uy)` direzione:
+   - spinta `e(t) = (1 − exp(−3,4·t)) / (1 − exp(−3,4·L))`
+   - caduta `c(t) = t − (1 − exp(−1,6·t)) / 1,6`
+   - posto dal centro: `(R·ux·e, R·uy·e + g·c)`, per `s`
+   - scala: da 0,4 a 1 in 0,14 s; dal 55% della vita scende fino a 0,3
+   - opacità: 1, poi a 0 fra il 72% e il 100% della vita
+   - giro, solo `goccia` e `lunga`: `atan2(vy + 1,6·g·uy, vx + 1,6·g·ux)`, con `v` la velocità. Il pezzo in più le tiene rivolte in fuori: senza, quelle in alto si ribaltano.
+
+I disegni guardano verso destra (giro 0). Le misure in `pezzi` sono in unità; i file hanno 4 pixel per unità, gli aloni 2.
+
+**Peonia e salice** sono `gruppi`: `[pezzo, colore, quante N, raggio, vita, caduta, giro f, scala]`. Direzione della scintilla `i`: angolo `(i + f)·2π/N − π/2`. Nelle `goccia` le dispari vanno all'80% del raggio.
+**Stella e tartaruga** sono `punti`: `[ux, uy, pezzo, colore]`, coi punti già in frazione del raggio.
+**Crepitio:** 28 stelline ferme che si accendono una dopo l'altra. Per la `i`: distanza `78·√((i+0,5)/28)`, angolo `i·2,39996`; parte a `(7i mod 28)/27 · 1,08` e dura 0,62. Con `u` da 0 a 1: scala `sin(πu)^0,7` per 1,45 (1,0 ogni terza, che ha il colore `b`), giro `±0,5·(u − 0,5)`, scende di `6u`.
+
+In Core Animation: per ogni scintilla una `CAKeyframeAnimation` per posizione, giro, scala e opacità, con 16 punti; insieme se ne vedono al massimo 123. Uno scoppio si butta quando finisce.
+
+### «Riduci movimento»
+Niente razzi, botti, aloni. I quattro `fermo-*` ai posti del campo `fermi`, dissolvenza di 0,8 s uno ogni 0,6 s nell'ordine 4, 1, 2, 3 (prima la tartaruga). Restano finché la Home è aperta.
+
+### Slo
+Sveglia, col fumetto di sempre. Esulta (`.cheers`) a **1,1 s** e a **10,2 s**, sulla tartaruga. Nel «poi» non esulta più da sola; se la tocchi fa quello che fa sempre.
+
+### Tolto
+La luce dei fuochi su case e Slo: non serve, l'alone nel cielo basta e il codice è uno in meno.

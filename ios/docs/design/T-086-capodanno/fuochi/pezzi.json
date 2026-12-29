@@ -1,0 +1,118 @@
+{
+ "alone-acqua": {
+  "h": 230,
+  "w": 230
+ },
+ "alone-azzurro": {
+  "h": 230,
+  "w": 230
+ },
+ "alone-giallo": {
+  "h": 230,
+  "w": 230
+ },
+ "alone-rosa": {
+  "h": 230,
+  "w": 230
+ },
+ "alone-rosso": {
+  "h": 230,
+  "w": 230
+ },
+ "alone-viola": {
+  "h": 230,
+  "w": 230
+ },
+ "goccia-acqua": {
+  "h": 14.0,
+  "w": 35.4
+ },
+ "goccia-azzurro": {
+  "h": 14.0,
+  "w": 35.4
+ },
+ "goccia-giallo": {
+  "h": 14.0,
+  "w": 35.4
+ },
+ "goccia-rosa": {
+  "h": 14.0,
+  "w": 35.4
+ },
+ "goccia-rosso": {
+  "h": 14.0,
+  "w": 35.4
+ },
+ "goccia-viola": {
+  "h": 14.0,
+  "w": 35.4
+ },
+ "lunga-giallo": {
+  "h": 12.4,
+  "w": 57.4
+ },
+ "lunga-rosso": {
+  "h": 12.4,
+  "w": 57.4
+ },
+ "lunga-viola": {
+  "h": 12.4,
+  "w": 57.4
+ },
+ "scia": {
+  "h": 11.7,
+  "w": 51.2
+ },
+ "scoppio": {
+  "h": 61,
+  "w": 61
+ },
+ "stella-acqua": {
+  "h": 23.0,
+  "w": 23.0
+ },
+ "stella-azzurro": {
+  "h": 23.0,
+  "w": 23.0
+ },
+ "stella-giallo": {
+  "h": 23.0,
+  "w": 23.0
+ },
+ "stella-rosa": {
+  "h": 23.0,
+  "w": 23.0
+ },
+ "stella-rosso": {
+  "h": 23.0,
+  "w": 23.0
+ },
+ "stella-viola": {
+  "h": 23.0,
+  "w": 23.0
+ },
+ "tonda-acqua": {
+  "h": 12.6,
+  "w": 12.6
+ },
+ "tonda-azzurro": {
+  "h": 12.6,
+  "w": 12.6
+ },
+ "tonda-giallo": {
+  "h": 12.6,
+  "w": 12.6
+ },
+ "tonda-rosa": {
+  "h": 12.6,
+  "w": 12.6
+ },
+ "tonda-rosso": {
+  "h": 12.6,
+  "w": 12.6
+ },
+ "tonda-viola": {
+  "h": 12.6,
+  "w": 12.6
+ }
+}

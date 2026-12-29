@@ -47,3 +47,9 @@ Appunti del Director, da non costruire adesso:
 - «Anteprima» deve poterla mostrare a qualunque ora, altrimenti William la vede solo di sera (D-093).
 
 ## Esito
+
+**29/12/2026, Designer, primo giro** (`design/T-085-guscio`, 825c749): verifica tecnica e foglio delle pose; nota in `docs/design/T-085-guscio.md` sul ramo. `slo.riv` può avere gli stati nuovi con un ingresso in più, `guscio`; con 0 è identico a oggi.
+Mascherina e cappuccio sulla testa non reggono: quando dorme stanno sul guscio.
+
+**29/12/2026, Director: pose accettate, si passa al video.** Confermati guscio rigido, sciarpa come cuscino, ciglia rinforzate solo in queste scene, accessori sul guscio. Da correggere: spigolo del viso a destra (4 e 5), vuoto sotto il guscio sollevato (5), stiracchiata
+da provare a terra (6). Il punto difficile è il passaggio dallo sbadiglio all'accovacciata, dove il guscio passa da piccolo a grande: si comincia da lì.

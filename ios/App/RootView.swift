@@ -1,7 +1,7 @@
 import StepTellerCore
 import SwiftUI
 
-enum AppPage { case history, settings }
+enum AppPage { case history, settings, recap }
 
 /// Root of the app: the light (day, evening, night), Slo's introduction or the Home with History and Settings over it,
 /// the celebrations. At a cold launch the Home is there from the first frame, under Slo's big face when it comes (`OpeningFace`).
@@ -12,6 +12,8 @@ struct RootView: View {
     @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(ThemeMode.storageKey) private var themeModeRaw = ThemeMode.system.rawValue
     @State private var page: AppPage?
+    /// The year as it was when it was opened (T-086).
+    @State private var recap: YearRecap?
     /// Day (yyyy-MM-dd) of the last «Goal reached» celebration: one per day.
     @AppStorage("stepteller.celebratedDay") private var celebratedDay = ""
     /// The celebration going on, its clock, and the day it is of.
@@ -107,7 +109,7 @@ struct RootView: View {
                 }
                 if introPath == nil || leavingIntro {
                     HomeView(covered: page != nil || party != nil || leavingIntro, launching: !launched, face: face, party: party, show: show, remote: remote, onFlag: takeFlag, flagWaits: flagWaits,
-                             partyDue: partyDue, onHistory: { show(.history) }, onSettings: { show(.settings) })
+                             partyDue: partyDue, onHistory: { show(.history) }, onSettings: { show(.settings) }, onRecap: openRecap)
                         .accessibilityHidden(page != nil || party != nil)
                     if let party {
                         PartyView(item: party, show: show, onClose: closeParty).id(party.id).transition(.opacity).zIndex(1)
@@ -117,6 +119,7 @@ struct RootView: View {
                             switch page {
                             case .history: HistoryView { show(nil) }
                             case .settings: SettingsView(onBack: { show(nil) }, onReplayIntro: replay)
+                            case .recap: if let recap { WrapView(recap: recap, unit: store.unit, startAt: Self.debugPanel ?? 0) { show(nil) } }
                             }
                         }
                         .simultaneousGesture(DragGesture(minimumDistance: 24, coordinateSpace: .global).onEnded { v in
@@ -195,7 +198,10 @@ struct RootView: View {
         }
         .onChange(of: store.plan.isDone) { _, _ in callParty() }
         .onChange(of: store.lastUpdate) { _, _ in callParty() }
-        .onChange(of: store.history.refreshedAt) { _, _ in callParty() }
+        .onChange(of: store.history.refreshedAt) { old, _ in
+            callParty()
+            if old == nil, Self.debugPanel != nil { openRecap() }
+        }
         .onChange(of: store.eventsCheckedAt) { _, _ in callParty() }
         .onChange(of: store.homeRequests) { _, _ in openHome() }      // a notification was tapped
         .onChange(of: page) { _, now in
@@ -214,6 +220,21 @@ struct RootView: View {
     private static var debugLight: SloLight? {
         #if DEBUG
         return UserDefaults.standard.string(forKey: "stepteller.debugLight").flatMap(SloLight.init(rawValue:))
+        #else
+        return nil
+        #endif
+    }
+
+    private func openRecap() {
+        guard let new = store.recap() else { return }
+        recap = new
+        show(.recap)
+    }
+
+    /// Debug only: `-stepteller.debugRecap 0…4`, the year open on that panel.
+    private static var debugPanel: Int? {
+        #if DEBUG
+        return UserDefaults.standard.object(forKey: "stepteller.debugRecap") == nil ? nil : UserDefaults.standard.integer(forKey: "stepteller.debugRecap")
         #else
         return nil
         #endif
@@ -298,10 +319,10 @@ extension RootView {
     }
 
     /// One may still come at this opening: what it depends on is not read yet, or it is taken and waits for Slo.
-    private var partyDue: Bool {
-        if partyComing || onStage != nil || store.popups.first != nil { return true }
-        guard store.origin == .health else { return false }
-        return goalTakenToday || (store.eventsCheckedAt ?? .distantPast) < activeSince
+    private var partyDue: PartyDue {
+        if partyComing || onStage != nil || store.popups.first != nil { return .sure }
+        guard store.origin == .health else { return .no }
+        return goalTakenToday || (store.eventsCheckedAt ?? .distantPast) < activeSince ? .maybe : .no
     }
     private var goalTakenToday: Bool { store.plan.isDone && celebratedDay != Self.dayName(Date()) }
 

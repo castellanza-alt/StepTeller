@@ -179,6 +179,8 @@ extension StepsStore {
         guard let new = recapDays(now), !lacksData else { return nil }
         return YearRecap(history.stats, year: new.ending, goal: goal)
     }
+    /// Of the plate in the Home; nil: there is no year to read.
+    var recapPlate: Phrase? { recap().map { NewYear(ending: $0.year, begun: true).title } }
     private func offers(_ new: NewYear, _ now: Date) -> Bool {
         if comingNewYear(now) != nil, coming.isDue(now, calendar: .current) { return true }
         return NewYear.recap(now, calendar: .current) != nil && NewYear.Memory(defaults.string(forKey: Keys.recap)).offers(new, now, calendar: .current)

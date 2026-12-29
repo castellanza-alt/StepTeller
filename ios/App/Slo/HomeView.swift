@@ -1,6 +1,9 @@
 import StepTellerCore
 import SwiftUI
 
+/// Whether a celebration is about to come: `maybe`, what tells it is still being read.
+enum PartyDue { case no, maybe, sure }
+
 /// Home (T-042): Slo in the illustrated world, what she says, and the comic interface around her.
 struct HomeView: View {
     /// Settings, History or a celebration over it.
@@ -16,10 +19,12 @@ struct HomeView: View {
     let onFlag: () -> Bool
     /// It is about to: her shout waits for the last reading.
     let flagWaits: Bool
-    /// A celebration may still come at this opening: the fireworks wait for it.
-    var partyDue = false
+    /// The fireworks wait for the celebrations of this opening.
+    var partyDue = PartyDue.no
     let onHistory: () -> Void
     let onSettings: () -> Void
+    /// The year just walked (T-086).
+    let onRecap: () -> Void
 
     @Environment(StepsStore.self) private var store
     @Environment(\.slo) private var c
@@ -189,7 +194,7 @@ struct HomeView: View {
         .task(id: lighting) {
             guard let lighting else { return }
             // the celebration first; but if what it waits for does not come, not for ever
-            try? await Task.sleep(for: .seconds(lighting.waits ? 8 : 0.2))
+            try? await Task.sleep(for: .seconds(lighting.party == .sure ? 30 : lighting.party == .maybe ? 8 : 0.2))
             guard !Task.isCancelled else { return }
             shows += 1
             fires = shows
@@ -203,11 +208,11 @@ struct HomeView: View {
         }
     }
     private var isLit: Bool { store.newYearNight() != nil }
-    private struct Lighting: Equatable { let waits: Bool }
+    private struct Lighting: Equatable { let party: PartyDue }
     /// Lit and not begun yet, with the Home in sight.
     private var lighting: Lighting? {
         guard ready, !launching, party == nil, !closing, fires == nil, isLit else { return nil }
-        return Lighting(waits: partyDue || flagWaits || !(store.knowsToday || store.lacksData))
+        return Lighting(party: flagWaits ? .sure : partyDue == .no && !store.knowsToday && !store.lacksData ? .maybe : partyDue)
     }
 
     /// Her words are there: not on her way, nor with the road moved or a celebration.
@@ -440,10 +445,15 @@ struct HomeView: View {
                     .frame(maxWidth: l.size.width - 32, maxHeight: room, alignment: .bottomLeading)
                     .frame(height: room, alignment: .bottomLeading)
                     .offset(x: 16, y: over - (jumping ? 16 * u : 0))
-                    .allowsHitTesting(false)
+                    // her offer is a button, also for VoiceOver
+                    .contentShape(Rectangle())
+                    .onTapGesture { if line.id == SloVoice.offerId { openRecap() } }
+                    .allowsHitTesting(line.id == SloVoice.offerId)
+                    .accessibilityAddTraits(line.id == SloVoice.offerId ? .isButton : [])
                     .accessibilitySortPriority(10)
                     .transition(.opacity)
             }
+            if let recap = store.recapPlate { plate(recap, l).transition(.opacity) }
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
             Color.clear.frame(width: 120 * u, height: 187 * u)
                 .allowsHitTesting(false)
@@ -470,6 +480,21 @@ struct HomeView: View {
                 .padding(.horizontal, 16)
                 .frame(height: l.base + cardFoot * u, alignment: .bottom)
         }
+    }
+
+    /// The way back to the year, for as long as it can be read.
+    private func plate(_ title: Phrase, _ l: HomeLayout) -> some View {
+        let u = l.u, text = L10n.text(title)
+        return Button(action: openRecap) { Color.clear.frame(width: 150 * u, height: 50 * u).contentShape(Rectangle()) }
+            .buttonStyle(PlateStyle(title: text, u: u))
+            .accessibilityLabel(text)
+            .accessibilitySortPriority(7)
+            .offset(x: 237 * u, y: l.head + 8 * u)
+    }
+    private func openRecap() {
+        Haptic.light()
+        if store.sloLine?.id == SloVoice.offerId { store.toldNews() }
+        onRecap()
     }
 
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
@@ -680,6 +705,17 @@ private struct MinutesPaper: View {
         // where today's number leaves it room, also while a shorter one is counting
         let places = NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: scale), note = MinutesNote(text, after: places.end, scale: scale)
         ComicCanvas(area: CGRect(x: 100, y: 660, width: 293, height: 100), u: u) { [red] cg in cg.minutes(note, red: red) }
+    }
+}
+
+private struct PlateStyle: ButtonStyle {
+    let title: String
+    let u: CGFloat
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.background(alignment: .topLeading) {
+            ComicCanvas(area: CGRect(x: -80, y: -14, width: 236, height: 80), u: u) { [title] in $0.yearPlate(title, right: 144, 6) }
+                .offset(y: configuration.isPressed ? 2 * u : 0)
+        }
     }
 }
 

@@ -442,14 +442,14 @@ struct HomeView: View {
                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
                 let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
                 bubble(line, u: u, short: l.short, largest: tiny ? .xLarge : .accessibility1)
-                    .frame(maxWidth: l.size.width - 32, maxHeight: room, alignment: .bottomLeading)
-                    .frame(height: room, alignment: .bottomLeading)
-                    .offset(x: 16, y: over - (jumping ? 16 * u : 0))
-                    // her offer is a button, also for VoiceOver
+                    // her offer is a button, also for VoiceOver; before the frames, or it would be touched where it is not
                     .contentShape(Rectangle())
                     .onTapGesture { if line.id == SloVoice.offerId { openRecap() } }
                     .allowsHitTesting(line.id == SloVoice.offerId)
                     .accessibilityAddTraits(line.id == SloVoice.offerId ? .isButton : [])
+                    .frame(maxWidth: l.size.width - 32, maxHeight: room, alignment: .bottomLeading)
+                    .frame(height: room, alignment: .bottomLeading)
+                    .offset(x: 16, y: over - (jumping ? 16 * u : 0))
                     .accessibilitySortPriority(10)
                     .transition(.opacity)
             }

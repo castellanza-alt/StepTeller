@@ -26,6 +26,7 @@ struct WrapView: View {
             let i = min(at, kinds.count - 1), panel = Self.panel(kinds[i], recap, unit)
             ZStack(alignment: .topLeading) {
                 WrapPanelView(panel: panel, at: i, count: kinds.count, size: size, safeTop: geo.safeAreaInsets.top, counted: counted)
+                    .accessibilityHidden(true)
                     .id(i)
                     .transition(still ? .opacity : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
                 Color.clear.contentShape(Rectangle())

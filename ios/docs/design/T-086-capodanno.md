@@ -1,6 +1,6 @@
 # T-086 · Capodanno: fuochi e «Il tuo 2026» (Designer)
 
-29/12/2026 · decisioni D-095 e D-096 · ramo `design/T-086-capodanno`. **Pezzo 1, i fuochi: pronti da costruire.** Il video e le vignette arrivano sotto, stasera.
+29/12/2026 · decisioni D-095 e D-096 · ramo `design/T-086-capodanno`. **Pezzo 1, i fuochi: pronti da costruire.** Le vignette sono alla sezione 2.
 
 ## 1. I fuochi
 Tutto in `T-086-capodanno/fuochi/` (35 file, 420 KB): da copiare com'è in `App/Strada/fuochi/`.
@@ -68,3 +68,38 @@ Sveglia, col fumetto di sempre. Esulta (`.cheers`) a **1,1 s** e a **10,2 s**, s
 
 ### Tolto
 La luce dei fuochi su case e Slo: non serve, l'alone nel cielo basta e il codice è uno in meno.
+
+## 2. «Il tuo 2026»
+Il codice di riferimento è `App/Slo/WrapPanels.swift` sul ramo dello sviluppatore (f90e505), copiato dal mio disegno di prova. Misure in punti di uno schermo largo 393, tutte per `u = larghezza/393`. «SE» vuol dire iPhone col tasto Home (margine in alto sotto 30).
+
+| | Schermi alti | SE |
+|---|---|---|
+| Riga del numero, dal margine in alto | 186 (copertina 158) | 134 |
+| Carta bianca, dalla riga del numero | +38 | +28 |
+| Piedi di Slo, dal fondo | 74 | 40 |
+| Slo (1 = 280 punti) | 1,48; copertina 1,34; mesi 1,2 | 1; mesi 0,94 |
+| Titolo della copertina: corpo e riga | 104, −8 | **78, 0** |
+| Numero, corpo massimo | 112 | 88 |
+| Fumetto, larghezza massima | 310 | **326** |
+| Testo della carta e del fumetto | 20 | 18 |
+
+- **Copertina:** blu notte, titolo in oro e anno in argento su due righe, tre fuochi fermi. Slo saluta.
+- **Totale:** viola, medaglia. Slo salta di gioia.
+- **Mese:** blu, dodici capsule coi colori della sera; il mese più forte coi colori del giorno e l'anello chiaro.
+- **Giorno:** rosa, foglio di calendario col mese e il numero.
+- **Obiettivo e saluto:** blu notte, bandiera e due fuochi ai lati del numero. Due fumetti. Niente freccia: è l'ultima.
+
+Slo è ferma, dal disegno vero di Rive: `vignette/slo-1…5.webp`, 1120 px, circa 45 KB l'una, in `App/Strada/fuochi/`. Il testo si ferma alla misura «xLarge»: più grande, il fumetto coprirebbe il numero.
+
+### La targhetta nella Home
+Oro col retino, stella rossa, contorno d'inchiostro; angolo destro a 381, storta di −3°. **In altezza: 74u sopra i piedi di Slo** (nel codice `l.feet − 80 * u`, al posto di `l.head + 8 * u`). All'altezza della testa, a obiettivo raggiunto, copriva la bandiera. Qui non tocca bandiera, fumetto, segni in alto, numero e capsule: guardata su Pro Max e SE, in italiano, tedesco e francese, a 5.340 e a 10.400 passi, e col testo molto grande.
+
+## 3. Entrare, passare, uscire
+- **Si entra** toccando la targhetta o il fumetto che lo propone, come nelle altre pagine.
+- **Si va avanti** toccando ovunque. La nuova arriva da destra e spinge via la vecchia, 0,4 s senza rimbalzo. Un secondo tocco entro 0,35 s non conta.
+- **Il totale sale contando** in 1,4 s, veloce e poi piano. Idea dello sviluppatore, resta.
+- **Si esce** con la X, sempre, o toccando sull'ultima.
+- **«Riduci movimento»:** dissolvenza di 0,25 s, numeri già fermi.
+
+### Tolto
+Slo viva nelle vignette: la posa ferma basta, pesa poco e non rallenta il passaggio.

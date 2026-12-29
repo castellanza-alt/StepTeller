@@ -1,0 +1,170 @@
+diff -ruN -x *.riv -x *.webp a/ios/App/RootView.swift b/ios/App/RootView.swift
+--- a/ios/App/RootView.swift	2026-12-29 18:24:25
++++ b/ios/App/RootView.swift	2026-12-29 19:21:09
+@@ -210,7 +210,7 @@
+     }
+ 
+     /// Under the fireworks it is night, whatever theme was chosen (T-086).
+-    private var light: SloLight { Self.debugLight ?? (store.newYearNight() != nil && !showsIntro ? .night : themeLight) }
++    private var light: SloLight { Regia.shared.luce ?? Self.debugLight ?? (store.newYearNight() != nil && !showsIntro ? .night : themeLight) }
+     private var themeLight: SloLight { Self.debugLight ?? themeMode.light(now: AppClock.now(), phoneIsDark: Self.phoneIsDark) }
+ 
+     /// The phone's own appearance: the app's window follows Slo's light instead.
+diff -ruN -x *.riv -x *.webp a/ios/App/Slo/HomeView.swift b/ios/App/Slo/HomeView.swift
+--- a/ios/App/Slo/HomeView.swift	2026-12-29 18:24:25
++++ b/ios/App/Slo/HomeView.swift	2026-12-29 19:21:09
+@@ -134,6 +134,7 @@
+         .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.top < 30 } action: { short = $0 }
+         .onChange(of: party) { old, now in if let old, now == nil { comeBack(from: old) } }
+         .onAppear { startCount(); if ready { opened() } }
++        .onChange(of: ready, initial: true) { _, now in if now { Regia.shared.avvia { remote.gesture(.touched) } } }
+         .onChange(of: ready) { _, now in if now { opened() } else { leave() } }
+     }
+ 
+@@ -250,10 +251,12 @@
+         // she lies down again after the face
+         s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+         s.fires = fires
++        s.guscio = Regia.shared.guscio
++        if Regia.modo != nil { s.asleep = false }
+         s.top = l.top
+         let feast = store.feast()
+         s.falls = feast?.falls ?? .snow
+-        s.wear = feast?.wear ?? .nothing
++        s.wear = Regia.modo != nil ? Regia.acc : feast?.wear ?? .nothing
+         s.backdrop = feast?.backdrop(language: L10n.language)
+         s.hidden = face?.hidesSlo == true
+         s.appears = face?.cut == true && !still ? 0.15 : 0
+@@ -437,17 +440,17 @@
+     @ViewBuilder private func interface(_ l: HomeLayout) -> some View {
+         let u = l.u, asleep = store.isSloAsleep()
+         // what is over the bubble: the signs and the two buttons
+-        let over = l.top + 122 * u, room = max(70, l.head - 20 - over)
++        let over = l.top + 122 * u, room = max(70, l.feet - (Regia.shared.giu ? 95 : 187) * u - 20 - over)
+         if away {
+             backButton(l).transition(.opacity).accessibilitySortPriority(10)
+         } else {
+             if shouting {
+                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
+                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
+-            } else if let line = store.sloLine, speaking {
++            } else if let line = store.sloLine, speaking, Regia.shared.frasi {
+                 // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
+                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
+-                let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
++                let room = asleep ? max(76, room - (Regia.shared.giu ? 28 : Self.zeds) * u + (tiny ? 6 : 0)) : room
+                 bubble(line, u: u, short: l.short, largest: tiny ? .xLarge : .accessibility1)
+                     // her offer is a button, also for VoiceOver; before the frames, or it would be touched where it is not
+                     .contentShape(Rectangle())
+diff -ruN -x *.riv -x *.webp a/ios/App/Slo/Regia.swift b/ios/App/Slo/Regia.swift
+--- a/ios/App/Slo/Regia.swift	1970-01-01 01:00:00
++++ b/ios/App/Slo/Regia.swift	2026-12-29 19:28:14
+@@ -0,0 +1,40 @@
++import Observation
++import StepTellerCore
++import SwiftUI
++
++/// SOLO PROVA (T-085, Designer): muove l'ingresso «guscio» coi tempi del video accettato. Mai nel repo.
++/// `-prova.regia video` le quattro scene in fila; `dorme` gia' a terra col fumetto; `alba` dorme e poi si alza; `ferma` solo la posa ferma.
++@Observable @MainActor final class Regia {
++    static let shared = Regia()
++    static var modo: String? { UserDefaults.standard.string(forKey: "prova.regia") }
++    static var acc: Feast.Wear { Feast.Wear(rawValue: UserDefaults.standard.integer(forKey: "prova.accessorio")) ?? .nothing }
++    var guscio = 0
++    var fumetto = false
++    var giu = false
++    var luce: SloLight?
++    @ObservationIgnored var partita = false
++    var frasi: Bool { Self.modo == nil || fumetto }
++
++    init() {
++        if ["dorme", "alba", "ferma"].contains(Self.modo) { guscio = 2; giu = true; fumetto = Self.modo != "alba" }
++        if let l = UserDefaults.standard.string(forKey: "prova.luce") { luce = SloLight(rawValue: l) }
++    }
++
++    func avvia(tocca: @escaping () -> Void) {
++        guard !partita, let modo = Self.modo else { return }
++        partita = true
++        Task {
++            func fino(_ t: Double, da z: ContinuousClock.Instant) async { try? await Task.sleep(until: z + .seconds(t), tolerance: .milliseconds(1), clock: .continuous) }
++            let zero = ContinuousClock.now + .seconds(max(1, UserDefaults.standard.double(forKey: "prova.attesa")))
++            if modo == "alba" { await fino(0, da: zero); guscio = 3; giu = false }
++            guard modo == "video" else { return }
++            let t1 = 0.9, t2 = t1 + 5.45, t3 = t2 + 6.8, t4 = t3 + 2.7, t5 = t4 + 3.4
++            await fino(t1, da: zero); guscio = 1; giu = true
++            await fino(t3, da: zero); tocca()
++            await fino(t3 + 0.38, da: zero); withAnimation(.spring(duration: 0.35, bounce: 0.25)) { fumetto = true }
++            await fino(t3 + 2.1, da: zero); withAnimation(.easeOut(duration: 0.2)) { fumetto = false }
++            await fino(t4 + 0.3 + 0.8, da: zero); withAnimation(.easeInOut(duration: 0.6)) { luce = .day }
++            await fino(t5, da: zero); guscio = 3; giu = false
++        }
++    }
++}
+diff -ruN -x *.riv -x *.webp a/ios/App/Slo/RoadWorld.swift b/ios/App/Slo/RoadWorld.swift
+--- a/ios/App/Slo/RoadWorld.swift	2026-12-29 18:24:25
++++ b/ios/App/Slo/RoadWorld.swift	2026-12-29 19:21:09
+@@ -8,6 +8,7 @@
+ @MainActor
+ final class RoadWorld: UIView, UIScrollViewDelegate {
+     struct Scene: Equatable {
++        var guscio = 0
+         var light = SloLight.day
+         var stops: [Double] = []
+         /// Line of the feet, from the top.
+@@ -186,6 +187,7 @@
+         slo.light = new.light
+         slo.wear = new.wear
+         slo.asleep = new.asleep && !isWalking && backing == nil && !(old.party && !new.party && forward > 0)
++        slo.guscio = new.guscio
+         slo.calm = new.still
+         build()
+         if old.feet != new.feet || old.focus != new.focus || old.forward != new.forward { arrange(from: old, wasAt) }
+diff -ruN -x *.riv -x *.webp a/ios/App/Slo/SloFigure.swift b/ios/App/Slo/SloFigure.swift
+--- a/ios/App/Slo/SloFigure.swift	2026-12-29 18:24:25
++++ b/ios/App/Slo/SloFigure.swift	2026-12-29 19:21:09
+@@ -38,6 +38,7 @@
+     var walking = false { didSet { if walking != oldValue { apply() } } }
+     /// Counts only while walking: long stretches at the opening.
+     var running = false { didSet { if running != oldValue { apply() } } }
++    var guscio = 0 { didSet { if guscio != oldValue { apply() } } }
+     var asleep = false { didSet { if asleep != oldValue { apply() } } }
+     var talking = false { didSet { if talking != oldValue { apply() } } }
+     /// Off screen or in the background: nothing moves.
+@@ -73,6 +74,7 @@
+         // the road does not wait for ever, whatever the engine does: she goes on as a picture
+         Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
+         defer { if stage == nil { loaded() } }
++        if Regia.modo == "ferma" { return }
+         guard let url = Self.file("slo"), let data = try? Data(contentsOf: url) else { return }
+         do {
+             let worker = try await Worker()
+@@ -167,13 +169,14 @@
+     }
+ 
+     private func apply() {
+-        if !still.isHidden, poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light, worn) }
++        if !still.isHidden, poseTask == nil { still.image = guscio == 2 ? WorldArt.guscio(light, worn) : WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light, worn) }
+         guard let inputs else { return }
+         inputs.setValue(of: NumberProperty(path: "accessorio"), to: Float(worn.rawValue))
+         inputs.setValue(of: NumberProperty(path: "luce"), to: Float(light.number))
+         inputs.setValue(of: BoolProperty(path: "cammina"), to: walking)
+         inputs.setValue(of: BoolProperty(path: "corre"), to: running)
+-        inputs.setValue(of: BoolProperty(path: "dorme"), to: asleep)
++        inputs.setValue(of: BoolProperty(path: "dorme"), to: asleep && guscio == 0 && Regia.modo == nil)
++        inputs.setValue(of: NumberProperty(path: "guscio"), to: Float(guscio))
+         inputs.setValue(of: BoolProperty(path: "parla"), to: talking && !calm)
+     }
+ 
+diff -ruN -x *.webp a/ios/Shared/WorldArt.swift b/ios/Shared/WorldArt.swift
+--- a/ios/Shared/WorldArt.swift	2026-12-29 18:24:25
++++ b/ios/Shared/WorldArt.swift	2026-12-29 19:21:09
+@@ -24,6 +24,9 @@
+         /// For the widgets: larger, only the part that is seen, only by day.
+         case close = "vicino", closeCheering = "vicino-festa"
+     }
++    static func guscio(_ light: SloLight, _ wear: Feast.Wear) -> UIImage? {
++        image("slo/guscio_\(light.rawValue)" + (wear == .mask ? "_mascherina" : wear == .hood ? "_cappuccio" : "") + ".webp", in: "Strada/")
++    }
+     static func slo(_ pose: Pose, _ light: SloLight, _ wear: Feast.Wear = .nothing) -> UIImage? {
+         let name = "slo/\(pose.rawValue)_\(light.rawValue)", worn = switch wear { case .nothing: ""; case .mask: "_mascherina"; case .hood: "_cappuccio" }
+         // the poses of the feasts are only in the app, with the road: the widgets stay as they are. Without its picture, the usual one

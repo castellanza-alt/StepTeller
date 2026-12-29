@@ -1,9 +1,74 @@
-# T-085 · Slo si addormenta nel guscio (parte A)
+# T-085 · Slo si addormenta nel guscio
 
-Designer, 29/12/2026 · decisione D-094 · ramo `design/T-085-guscio`. Stato: **terzo giro, versione A con le proporzioni decise da William (guscio +15%, testa −15% a terra): video della Home consegnato, in attesa del giudizio.** Nell'app e in `slo.riv` non c'è ancora niente.
+Designer, 29/12/2026 · decisioni D-094 e D-096 · ramo `design/T-085-guscio`. Stato: **parte B1 consegnata.** William ha detto sì al video del terzo giro; il file per l'app è `ios/App/Slo/slo.riv` di questo ramo. Manca il codice (B2, Developer).
+
+## Parte B1: per il Developer
+**File, già al loro posto**
+- `App/Slo/slo.riv`: 1,58 MB (era 506 KB). Con `guscio` a 0 è quello di oggi: 85 situazioni su 85 identiche punto per punto (`controlli/identita.py`).
+- `App/Strada/slo/guscio_<giorno|sera|notte>[_mascherina|_cappuccio].webp`: nove pose ferme, 560 × 560, 13-21 KB l'una. Sono un fotogramma del file Rive, mezzo secondo dopo `guscio` = 2. **Stanno tutte in `Strada`, anche quelle senza accessori**, così i widget restano come sono: `WorldArt.slo` oggi cerca quelle senza accessori altrove, serve una riga. `dorme_*` non è toccata.
+
+**L'ingresso nuovo: `guscio`** (numero, nel ViewModel «Slo», di fabbrica 0)
+
+| Valore | Che cosa fa | Durata |
+|---|---|---|
+| 0 | In piedi, com'è oggi. Se era giù si rialza in fretta da dov'è | circa 0,9 s |
+| 1 | Scena 1: sbadiglia, si sdraia, poi dorme da sola | 5,45 s, poi respira |
+| 2 | Dorme già, da subito | un respiro ogni 3,40 s |
+| 3 | Scena 4: si alza con calma, poi è quella di sempre | 4,40 s |
+| 4 | In piedi subito, senza movimento | un fotogramma |
+
+La scena 3 è il `tocco` di sempre, mandato mentre dorme: 2,70 s. Un altro tocco durante la scena non la fa ripartire. Dopo la scena 4 `guscio` può restare a 3.
+
+**In che ordine**
+1. `luce` e `accessorio`, come oggi. Possono cambiare anche a metà scena.
+2. `cammina`, `corre`, **`dorme` e `parla` a falso**. Finché `guscio` non è 0, `dorme` resta falso: è il sonno in piedi di oggi. `parla` non serve, la bocca della scena 3 si muove già.
+3. `guscio`.
+4. La sera: 1 una volta, le aperture dopo 2. La mattina: 2 prima che si veda, poi 3 quando la Home è in vista.
+5. Una festa mentre dorme: `guscio` a 0, **1,2 s**, poi `esulta` o `saluta`; mandati prima si perdono. Con `guscio` a 4 bastano 0,3 s.
+6. `annuisce` mentre è a terra: non mandarlo, sposta tutta la figura.
+
+Se cammina o corre, `guscio` = 1 aspetta che sia ferma.
+
+**Da sdraiata la strada non deve scorrere.** Se la Home fa la camminata mentre `guscio` è 1, 2 o 3, Slo scivola lungo la strada dormendo (visto nell'app di prova). La sera prima cammina e poi si sdraia; se dorme già, è subito al suo posto. La mattina prima la scena 4, poi la camminata.
+
+**Il fumetto** (punti a scala 1 nel riquadro 280 × 280; i piedi sono a 256)
+
+| | In piedi | A terra |
+|---|---|---|
+| Cima della testa | 82 | 174 |
+| Con la mascherina | 75,5 | 168 |
+| Col cappuccio | 70 | 163 |
+| «z» più alta | | 149,5; col cappuccio 134,5 |
+| Centro della testa, orizzontale | 146 | 158 |
+
+In `HomeView`, da addormentata: `head` = `feet − 95u` al posto di `187u`, e `zeds` = **28** al posto di 46. Va bene per tutti e tre i casi. Provato nell'app su Pro Max, SE e SE col testo molto grande: le «z» restano sotto il fumetto.
+Durante le scene 1 e 4 il fumetto non c'è, come nel video: torna a 5,45 s e a 4,40 s. Se servisse seguirla, la cima della testa:
+- scena 1: 82 fino a 3,2 s, poi 3,4 = 90 · 3,6 = 102 · 3,8 = 112 · 4,0 = 122 · 4,2 = 134 · 4,4 = 149 · 4,6 = 169 · 4,8 = 176 · ferma a 175;
+- scena 4: 174 fino a 2,4 s, poi 2,6 = 160 · 2,8 = 142 · 3,0 = 126 · 3,2 = 110 · 3,4 = 94 · 3,6 = 81.
+
+Riquadro per VoiceOver e per il tocco, da addormentata: da 61 a 201 in orizzontale, alto 95 dai piedi.
+
+**«Riduci movimento»:** la posa `guscio_*`, ferma, con la dissolvenza breve; Rive non serve.
+
+**Diverso dal video, apposta**
+- Il lembo della sciarpa è curvo e l'orecchio del cappuccio sta davanti, com'è oggi nell'app; nel video erano dritto e dietro.
+- Col cappuccio le «z» nascono più in alto e a destra: prima stavano sopra l'orecchio.
+- Di sera il corpo ha la tinta della sera (nei pezzi aveva quella del giorno).
+- La luce sfuma in 0,6 s anche a metà scena.
+
+**Come è stato provato**
+- Contro il video: scene 1-4 nelle tre luci, senza accessori, con la mascherina e col cappuccio. Lo scarto medio è fra l'1 e il 4%, tutto sui bordi e nei punti qui sopra.
+- Interruzioni: oltre 40 punti, fotogramma per fotogramma, a metà delle scene 1, 3 e 4 e mentre dorme. Nessun salto e nessun pezzo in vista; cambiano di colpo solo occhi e bocca, come sempre. Se la si sveglia di colpo le «z» spariscono in 0,15 s.
+- Dopo un giro intero torna quella di oggi: 12-14 punti diversi su 313.600 dopo la scena 4, zero negli altri casi.
+- Nell'app, sul simulatore: le quattro scene in fila col cambio di luce, in pari col video al fotogramma (`T-085-confronto-app.mp4`). L'app di prova è la 2.2 con `controlli/prova-b1.diff`, che **non va nel repo dell'app**: serve solo a vedere dove si aggancia `guscio`.
+- Mattina appena aperta l'app, con la mascherina: dorme e poi si alza. Dalla posa ferma all'animata, con Rive in ritardo di 4 secondi: cambia sul posto, senza salto.
+- Costo sul Mac: 0,14 millesimi di secondo a fotogramma, come oggi.
+- **Non provati:** iPhone vero; `annuisce` da sdraiata; una festa vera che la sveglia nell'app (provata solo in Rive).
+
+**Rifare i file:** `slo_guscio.py <Rive di oggi> <cartella nuova>`, poi `rive <cartella> --once`. Pose ferme: due cartelle con fondo `FFFFFF` e `000000` come terzo argomento, poi `pose_ferme.py`. Prima `sdraiata.py pezzi`. Gli script in `controlli/` usano le cartelle di `/Volumes/SSD/Temp/NEAT/t085/`.
 
 ## Terzo giro: il guscio della sua misura
-**Vale questa sezione. Quelle dopo (metodo, pose, quattro scene, video) descrivono il giro bocciato e restano solo come storia,** tranne occhi, ciglia e regole della sciarpa.
+**Per l'app vale la parte B1 qui sopra; questa sezione spiega com'è fatta la figura. Quelle dopo (metodo, pose, quattro scene, video) descrivono il giro bocciato e restano solo come storia,** tranne occhi, ciglia e regole della sciarpa.
 
 **Le proporzioni cambiano mentre si sdraia** (William, 29/12/2026: «il guscio si incrementa di volume del 15% e la testa si riduce del 15%»). Vale solo per queste scene e supera la regola «una misura sola».
 
@@ -123,7 +188,7 @@ Girato fuori dall'app: due schermate vuote della Home vera (`home.sh`, app di pr
 - `video_guscio.py prova|video|striscia|lento`: fotogrammi singoli, video, striscia, rallentato. `home.sh`, `allinea.py`, `prova-app.diff`: le schermate e la misura di Slo.
 - Pezzi, pose, video e prova Rive in `/Volumes/SSD/Temp/NEAT/t085/`. La prova porta `slo.riv` a 681 KB, 165 dei quali sono i pezzi nuovi.
 
-Non toccati: `dorme_*`, widget, icona, codice dell'app.
+Non toccati: `dorme_*`, widget, icona, codice Swift dell'app.
 
 ## Esito
 Vale anche come Esito di `ios/tasks/T-085-slo-nel-guscio.md`, che su questo ramo non c'è: unire `main` qui dà un conflitto in `T-082-anteprima.md`, lasciato al Director.
@@ -139,3 +204,5 @@ Vale anche come Esito di `ios/tasks/T-085-slo-nel-guscio.md`, che su questo ramo
 **29/12/2026, terzo giro, video.** Scelta la A. Prova in Rive: 16 disegni, regge. Consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video della Home (`T-085-si-sdraia.mp4`) e il foglio delle scene 1 e 4 a 10 fotogrammi al secondo (`T-085-foglio-10fps.jpg`, copia qui). Spesa zero, niente simulatore. Non provati: iPhone vero, scena 3 dentro Rive, luce della sera e accessori in movimento.
 
 **29/12/2026, terzo giro, proporzioni.** Decisione di William: a terra guscio 690 e testa 0,85. Consegnati in `/Volumes/SSD/Temp/NEAT/t085/` il video della Home (`T-085-si-sdraia-2.mp4`) e il foglio delle scene 1 e 4 a 10 fotogrammi al secondo (`T-085-foglio-10fps-2.jpg`, copia qui al posto di quella di prima). Prova in Rive rifatta. Spesa zero, niente simulatore. Non provati: iPhone vero, scena 3 dentro Rive, luce della sera e accessori in movimento.
+
+**29/12/2026, parte B1.** Video accettato da William. Consegnati `slo.riv` definitivo, nove pose ferme `guscio_*`, misure e ordine degli ingressi (in cima a questa nota) e il video di confronto `T-085-confronto-app.mp4` in `/Volumes/SSD/Temp/NEAT/t085/`. Spesa zero, Rive solo in locale, simulatore solo coi due dispositivi già approvati e senza pannello. Non provati: vedi «Come è stato provato».

@@ -42,6 +42,14 @@ def _salva(a, cx, cy, k, nome, j, KP=KP):
     j[nome] = dict(cx=cx + ((x0 + x1) / 2 - w / 2) / KP, cy=cy + ((y0 + y1) / 2 - h / 2) / KP, scala=1 / KP, w=int(x1 - x0), h=int(y1 - y0), byte=os.path.getsize(f)); return j[nome]["byte"]
 
 
+def busto(l, j):
+    """Il corpo senza guscio. Di sera il corpo dipinto grande non c'e' (sta solo, piccolo, nello slo.riv dell'app): si illumina quello del giorno con la stessa ricetta."""
+    t = P.Tela(1, 60, 480, 780, 1190, l, "/Volumes/SSD/Temp/NEAT/t085/pezzi", 2)
+    if l == "sera":
+        a = t.img("corpo"); al = a[..., 3:]; q = S.luci(np.concatenate([np.where(al > 1e-3, a[..., :3] / np.maximum(al, 1e-3), 0), al], 2).astype(np.float32), l); t.c["corpo"] = np.concatenate([q[..., :3] * q[..., 3:], q[..., 3:]], 2).astype(np.float32)
+    t.metti("corpo", clip=t.maschera(BUSTO)); return _salva(t.o, 420, 835, 2, "busto" + suf(l), j)
+
+
 def pezzi():
     """guscio_NN e fronte_NN per ogni disegno, busto (il corpo senza guscio), sciarpa a terra; tre luci."""
     import json
@@ -54,7 +62,7 @@ def pezzi():
                 _salva(q * m[..., None], 0, 0, S.K, "fronte_%02d%s" % (i, suf(l)), j, kp)
         print(d, "fronte" if "fronte_%02d" % i in j else "-", flush=True)
     for l in LUCI:
-        t = P.Tela(1, 60, 480, 780, 1190, l, "/Volumes/SSD/Temp/NEAT/t085/pezzi", 2); t.metti("corpo", clip=t.maschera(BUSTO)); _salva(t.o, 420, 835, 2, "busto" + suf(l), j)
+        busto(l, j)
         _salva(pre(G.riduci(G.luci(cuscino(), None)[l], 1.)), (G.X0 + G.X1) / 2, (G.Y0 + G.Y1) / 2, G.K, "sciarpa_terra" + suf(l), j)
         t = P.Tela(1, 200, 250, 960, 700, l, "/Volumes/SSD/Temp/NEAT/t085/pezzi", 2); t.metti("guscio_sbadiglio", M(0, -G.GIU)); _salva(t.o, 580, 475, 2, "guscio_sbadiglio" + suf(l), j)
         c = pre(G.riduci(G.luci(G.ciglia(1.15), None)[l], 1.)); meta = np.arange(c.shape[1]) / G.K + G.X0 < 620                                                                  # le ciglia, una per occhio: piu' grosse, perche' la testa cala

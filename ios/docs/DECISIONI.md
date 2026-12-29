@@ -29,6 +29,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-094 Slo si addormenta nel guscio, col muso fuori (29/12/2026, William).** «a questo punto lo farei addormentare bene, con lei che si accovaccia, rientra nel guscio e dorme» (28/12); fra muso fuori e tutta dentro: «Sì, col muso fuori».
+  Prima un video da giudicare, poi l'app; spesa zero, dai disegni che abbiamo. Il Director: nella 2.2 solo se è perfetta entro l'11 gennaio, altrimenti nella 2.3, così il Carnevale non aspetta. Il widget resta com'è (D-091). → T-085.
 - **D-093 Ad Apple una settimana prima, e «Anteprima» in TestFlight (28/12/2026, William).** «Apple è molto reattiva […] mandarglielo per la pubblicazione una settimana prima e basta, non troppo di più. Nel frattempo la tengo io su TestFlight
   e su TestFlight vedo come funziona.» E: «un'impostazione nei setting in cui io posso vedere in anteprima le cose future […] nella versione di produzione non ci deve essere […] Se ci sono più funzioni avrò un menu che me le farà scegliere.»
   **(1)** La build va su TestFlight appena è pronta e ci resta; il sì si chiede il giovedì della settimana prima dell'accensione, e si invia appena arriva. Per la 2.2: giovedì 14 gennaio (Venezia si accende sabato 23). Per la 2.3: giovedì 11 marzo.

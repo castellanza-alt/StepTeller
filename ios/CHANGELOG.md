@@ -7,7 +7,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 2.2 — su TestFlight, build 1.277.1
+## 2.2 — inviata ad Apple il 29 dicembre 2026, build 1.277.1
 - Feste dell'inverno 2027 (T-078, D-089), accese e spente da sole secondo la data del telefono e la lingua dell'app: Carnevale dal 23 gennaio al 9
   febbraio e San Valentino dal 10 al 24; in cinese e coreano, al loro posto, l'anno della Capra dal 5 al 20.
 - Slo parla della festa alla prima apertura e nei giorni che contano, al massimo una volta al giorno, nelle dieci lingue (T-079); negli altri giorni le

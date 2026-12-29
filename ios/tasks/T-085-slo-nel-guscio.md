@@ -53,3 +53,8 @@ Mascherina e cappuccio sulla testa non reggono: quando dorme stanno sul guscio.
 
 **29/12/2026, Director: pose accettate, si passa al video.** Confermati guscio rigido, sciarpa come cuscino, ciglia rinforzate solo in queste scene, accessori sul guscio. Da correggere: spigolo del viso a destra (4 e 5), vuoto sotto il guscio sollevato (5), stiracchiata
 da provare a terra (6). Il punto difficile è il passaggio dallo sbadiglio all'accovacciata, dove il guscio passa da piccolo a grande: si comincia da lì.
+
+**29/12/2026, Designer, secondo giro** (`design/T-085-guscio`, a8efa06): video della Home, rallentato delle scene 1 e 4, striscia del passaggio 1 → 2, tutto in `/Volumes/SSD/Temp/NEAT/t085/`. Tempi e metodo in `docs/design/T-085-guscio.md` sul ramo.
+Non provati: le scene dentro Rive e nell'app, accessori in movimento, luce della sera, polvere al posto della neve da marzo.
+
+**29/12/2026, Director: video accettato e mostrato a William in chat; si aspetta il suo giudizio.** Riguardato a fotogrammi, non in riproduzione: nel passaggio 1 → 2 il guscio non si vede crescere, la testa non cambia misura, le tre correzioni ci sono.

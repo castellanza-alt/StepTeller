@@ -95,8 +95,45 @@ Ramo `design/T-085-guscio`, com'è. `slo.riv` è identico nella 2.2 inviata, non
 
 Valgono tutte le regole qui sopra: spesa zero, Rive solo in locale, D-092, niente resta acceso.
 
-### B2 · Developer, dopo la risposta di Apple e la consegna del Designer
-Ramo `task/T-085-guscio` da `task/T-086-capodanno`. Apre la 2.3 nel registro e in `project.yml`. Dentro anche i cinque difetti minori rimandati da T-086 (elenco in `tasks/T-086-capodanno.md`).
+### B2 · Developer: comincia solo quando il Director scrive che Apple ha risposto sulla 2.2
+**Base:** ramo `task/T-085-guscio` da `task/T-086-capodanno`. Apre la **2.3** in `CHANGELOG.md` e `project.yml`. Da `origin/design/T-085-guscio` (3053e9d) prende `App/Slo/slo.riv`, le nove `App/Strada/slo/guscio_*.webp` e la nota `docs/design/T-085-guscio.md`:
+la sezione «Parte B1» in cima ha valori, ordine degli ingressi, durate e misure del fumetto, e non si ripete qui. `controlli/prova-b1.diff` serve solo a vedere dove si aggancia `guscio`: **non si copia**.
+
+**La regola dell'orario, in `StepTellerCore`, con le prove**
+- `SloDay.sleeps`: anche dopo mezzanotte, fino alle 6:30 escluse, con o senza obiettivo. I test di T-040 che dicono il contrario si aggiornano. I widget non la usano: restano identici.
+- Che cosa fare lo decide una funzione pura (sveglia, si sdraia, dorme, si alza) da ora, obiettivo, dati, notte di Capodanno e due memorie: l'ultima notte in cui si è sdraiata e l'ultima mattina in cui si è alzata. **La notte porta la data della sera in cui comincia:** l'una di notte
+  del 5 è ancora la notte del 4. Le memorie stanno solo su questo telefono, mai in iCloud né nel Backup.
+- **Frase dopo mezzanotte:** `slo.night` (col nome, se c'è). Mai `slo.newDay` («Io sono pronta», mentre dorme) né `slo.night.missed` (parla di ieri). Nessun testo nuovo.
+
+**Gli incroci, decisi dal Director**
+| Caso | Che cosa succede |
+|---|---|
+| Avvio da zero, prima volta della sera | faccione come oggi, camminata, poi scena 1 |
+| Avvio da zero, **dorme già** | **niente faccione**: l'azzurro si scioglie sulla Home con lei a terra (`guscio` 2 prima che si veda). Sveglia in primo piano e un attimo dopo addormentata non ha senso |
+| Avvio da zero, prima apertura del mattino | niente faccione, solo quella volta: dorme, scena 4, poi cammina. Dopo la scena 4 non saluta con la zampa |
+| Sotto gli occhi di chi guarda | da sveglia a dormire è **sempre** la scena 1, mai `guscio` 2: anche dopo una festa, o se scoccano le 22 con l'app aperta. «Una volta per sera» vale per le aperture |
+| Alle 6:30 con l'app aperta | scena 4 |
+| Festa o carta mentre dorme | `guscio` 0, 1,2 secondi, poi la festa; alla fine scena 1 |
+| Festa o carta ad aspettarla, al mattino | è già in piedi, la scena 4 per quel giorno è saltata |
+| **Passi nuovi mentre dorme** | numero e capsule si aggiornano, lei **non cammina e la strada non scorre**. Il suo posto cambia alla prossima apertura, prima che si veda, oppure con la dissolvenza che c'è già per il giorno nuovo |
+| Mezzanotte con l'app aperta | continua a dormire; strada e numeri passano al giorno nuovo con quella dissolvenza |
+| App chiusa a metà della scena 1 o 4 | vale come vista: alla riapertura dorme già, o è già in piedi |
+| Dito sulla strada, «torna qui» | come oggi: scorre il paesaggio, lei resta al suo posto sulla strada e dorme |
+| Tocco durante le scene 1 e 4 | niente, nemmeno la vibrazione |
+| Tocco mentre dorme | scena 3; il fumetto, che resta visibile come oggi, fa un piccolo rimbalzo. VoiceOver ripete la frase, come oggi |
+| Senza dati di Salute | sveglia, come oggi. Se i dati arrivano mentre guarda e a quell'ora dorme: scena 1 |
+
+**Il resto**
+- `dorme` resta falso quando `guscio` non è 0; nell'app `dorme_*` non serve più, ma i file restano dove sono.
+- Fumetto assente nelle scene 1 e 4, poi torna. Non deve mai coprire le «z»: Pro Max, SE e SE col testo grande.
+- **«Anteprima»:** una voce «Slo si addormenta» («Slo falls asleep»), prima della lista e scelta di partenza. Periodo: «ogni sera dalle 22» («every evening from 10 pm»). A ogni ritorno sulla Home sta in piedi un secondo, si sdraia, dorme 15 secondi e intanto si può
+  toccare, poi si alza e resta sveglia fino al ritorno dopo; a qualunque ora, con la luce che c'è, dicendo `slo.night`. Non tocca le due memorie. Si toglierà nella 2.4: scriverlo accanto al codice.
+- **I cinque difetti minori di T-086:** fuochi quasi invisibili su SE coi testi di Accessibilità; vignette che non seguono il testo molto grande; punto di troppo per VoiceOver senza la distanza; 月 giapponese un po' chiuso (se serve un disegno, dirlo al Director); cielo vuoto circa 15
+  secondi con l'obiettivo già raggiunto e iOS molto lento sulle notifiche.
+
+**Non si tocca:** widget, `Shared/Mondo/slo/dorme_*`, icona, regole di Capodanno (`NewYear.staysUp`: alle 3 del 1° gennaio si sdraia, scena 1).
+**Consegna:** PR in bozza verso `task/T-086-capodanno`, prove, compilazione anche con l'Xcode di GitHub, un video a 60 fotogrammi al secondo della sera e uno del mattino **a orari veri simulati**, non da «Anteprima», in `/Volumes/SSD/Temp/NEAT/t085/`. D-092: solo i dispositivi già approvati.
+Le Novità della 2.3 le scrive il Director e le approva William. Poi il QA.
 
 ## Esito
 
@@ -136,3 +173,8 @@ Il guscio che si vede passa da 65.700 a 120.000 px² di Slo: cresce lui e la tes
 **Mandato a William in chat, si aspetta il suo giudizio.** Non provati: iPhone vero, scena 3 dentro Rive, luce della sera, mascherina e cappuccio in movimento.
 
 **29/12/2026, William, visto il video nuovo: «SI mettila. a che ora succede?»** Accettato. Parte B dopo il Capodanno (T-086), nella 2.3.
+
+**29/12/2026, Designer, parte B1** (`design/T-085-guscio`, 3053e9d): `slo.riv` definitivo (1,58 MB) con le quattro scene, nove pose ferme, misure e ordine degli ingressi nella nota, video di confronto `T-085-confronto-app.mp4`.
+**Accettato dal Director:** guardati il confronto a un fotogramma al secondo, discesa e risalita da vicino a dieci, le nove pose e gli accessori in movimento. Coincide col video di William; nessun pezzo in vista. Sul ramo cambiano solo `slo.riv` e le nove immagini nuove, niente widget.
+Non provati: iPhone vero; una festa che la sveglia dentro l'app; `annuisce` da sdraiata (non si manda).
+**B2 completata dal Director:** aggiunti gli incroci con faccione, passi nuovi, feste e mezzanotte (D-098). Il Developer aspetta la risposta di Apple sulla 2.2.

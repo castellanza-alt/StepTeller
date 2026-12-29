@@ -19,6 +19,12 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - A Carnevale scendono stelle filanti, a San Valentino cuori (T-077), al posto della neve.
 - Impostazioni, solo in TestFlight: «Anteprima» (T-082, D-093), la prima sezione. Un interruttore che resta acceso anche chiudendo l'app e l'elenco delle
   novità in arrivo col loro periodo, preso dalla tabella delle feste; in italiano, in inglese per tutte le altre lingue.
+- Capodanno (T-086): fuochi d'artificio nel cielo della Home dalle 21 del 31 dicembre alle 3 del 1° gennaio, uno spettacolo di 12,65 secondi a ogni
+  apertura e poi uno ogni 2-4 secondi; in quelle ore la Home è di notte con qualunque tema e Slo resta sveglia. Con «Riduci movimento» sono fermi.
+- «Il tuo 2026» (T-086): dalle 21 del 31 dicembre a tutto il 6 gennaio, cinque vignette con passi, distanza, mese e giorno migliori e giorni con
+  l'obiettivo di oggi. Lo propone Slo e resta una targhetta nella Home. Solo dati di Salute, contati al momento; sotto i 30 giorni non compare.
+- «Capodanno» in «Anteprima» dal 1° dicembre al 6 gennaio (T-086); testi nelle dieci lingue, font dei titoli asiatici rigenerati.
+- Slo dice una sola frase di festa al giorno anche con «Anteprima» accesa (T-084).
 
 ## 2.1 — pubblicata il 28 dicembre 2026, build 1.273.1
 - Home (T-068, D-083): al posto della strada in basso i passi di oggi ora per ora, una capsula per ora, letti da Salute e tenuti solo in

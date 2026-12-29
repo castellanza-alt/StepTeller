@@ -105,7 +105,7 @@ public struct YearRecap: Equatable, Sendable {
     /// The goal of today, and the days of the year with at least as many steps.
     public let goal: Int
     public let goalDays: Int
-    /// Some day since the first with steps has fewer.
+    /// At least two days since the first with steps have fewer: «the others» are not one.
     public let hasOthers: Bool
 
     /// Fewer days with steps than this are not a year to tell.
@@ -117,8 +117,9 @@ public struct YearRecap: Equatable, Sendable {
         let calendar = NewYear.gregorian(stats.calendar)
         guard let start = calendar.date(from: DateComponents(year: year, month: 1, day: 1)),
               let next = calendar.date(from: DateComponents(year: year + 1, month: 1, day: 1)) else { return nil }
+        let today = stats.today
         // one record a day, as the total of the year in the History
-        let days = stats.byDay.filter { $0.key >= start && $0.key < next && $0.key <= stats.today }.sorted { $0.key < $1.key }.map { (day: $0.key, record: $0.value) }
+        let days = stats.byDay.filter { $0.key >= start && $0.key < next && $0.key <= today }.sorted { $0.key < $1.key }.map { (day: $0.key, record: $0.value) }
         let walked = days.filter { $0.record.steps > 0 }
         guard walked.count >= Self.leastDays, let first = walked.first, let last = walked.last else { return nil }
         self.year = year
@@ -138,7 +139,7 @@ public struct YearRecap: Equatable, Sendable {
         self.goal = goal
         goalDays = goal > 0 ? walked.filter { $0.record.steps >= goal }.count : 0
         let span = (calendar.dateComponents([.day], from: first.day, to: last.day).day ?? 0) + 1
-        hasOthers = goalDays < span
+        hasOthers = span - goalDays >= 2
     }
 
     /// More or less so many; 0: less than one.

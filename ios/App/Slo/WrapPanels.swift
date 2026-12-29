@@ -5,6 +5,7 @@ import SwiftUI
 
 /// What a panel shows, already in words.
 struct WrapPanel {
+    static let folder = "Strada/"
     typealias Kind = YearRecap.Panel
     let kind: Kind
     /// Behind the number, to count up to it.
@@ -101,7 +102,7 @@ struct WrapPanelView: View {
             ? [("fermo-1", 62, l.number + (l.short ? 128 : 172), 146), ("fermo-2", 314, l.number + (l.short ? 150 : 196), l.short ? 176 : 190), ("fermo-3", 192, l.number + (l.short ? 132 : 178), 80)]
             : [("fermo-1", 336, l.number - (l.short ? 18 : 34), l.short ? 92 : 112), ("fermo-2", 60, l.number - (l.short ? 26 : 44), l.short ? 116 : 138)]
         return ForEach(all, id: \.0) { f in
-            if let image = WorldArt.image("fuochi/\(f.0).webp", in: "Strada/") {
+            if let image = WorldArt.image("fuochi/\(f.0).webp", in: WrapPanel.folder) {
                 Image(uiImage: image).resizable().scaledToFit().frame(width: f.3 * u).position(x: f.1 * u, y: f.2 * u)
             }
         }
@@ -125,7 +126,7 @@ struct WrapPanelView: View {
     private func slo(_ l: WrapLayout) -> some View {
         let w = 280 * l.slo * l.u
         return Group {
-            if let image = WorldArt.image(panel.kind.file, in: "Strada/") ?? WorldArt.slo(panel.kind.pose, .day) {
+            if let image = WorldArt.image(panel.kind.file, in: WrapPanel.folder) ?? WorldArt.slo(panel.kind.pose, .day) {
                 Image(uiImage: image).resizable().frame(width: w, height: w)
                     .offset(x: 112 * l.u - w / 2, y: l.feet * l.u - w * 256 / 280)
             }

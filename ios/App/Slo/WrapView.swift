@@ -11,8 +11,8 @@ struct WrapView: View {
 
     @Environment(\.accessibilityReduceMotion) private var still
     @State private var at = 0
-    /// When the total began to count.
-    @State private var counting = Date.distantPast
+    /// While the total counts: when it began and when it ends.
+    @State private var counted: ClosedRange<Date>?
     @State private var last = Date.distantPast
     @AccessibilityFocusState private var heard: Bool
 
@@ -35,7 +35,8 @@ struct WrapView: View {
                     .accessibilityLabel(panel.spoken)
                     .accessibilityAddTraits(i < kinds.count - 1 ? .isButton : [])
                     .accessibilityHint(i < kinds.count - 1 ? L10n.text("first.next") : "")
-                    .accessibilityAction { next() }
+                    // the last one is closed with its button
+                    .accessibilityAction { if i < kinds.count - 1 { next() } }
                     .accessibilityFocused($heard)
                 closeButton(WrapLayout(panel.kind, size: size, safeTop: geo.safeAreaInsets.top))
             }
@@ -44,6 +45,17 @@ struct WrapView: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityAction(.escape, onClose)
+        .task(id: at) {
+            let after = at + 1
+            if kinds.indices.contains(after) {
+                let file = kinds[after].file
+                Task.detached(priority: .userInitiated) { _ = WorldArt.image(file, in: WrapPanel.folder) }
+            }
+            guard counted != nil else { return }
+            // then nothing is drawn again
+            try? await Task.sleep(for: .seconds(Self.count + 0.1))
+            if !Task.isCancelled { counted = nil }
+        }
         .onAppear { at = min(max(0, startAt), kinds.count - 1); heard = true; begin() }
     }
 
@@ -65,12 +77,9 @@ struct WrapView: View {
         // the new panel is read from the start
         UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
-    private func begin() { if kinds[at] == .total { counting = Date() } }
-
-    /// Of the total, how much is on screen at `now`, 0…1; nil: it does not count.
-    private var counted: ClosedRange<Date>? {
-        guard kinds[min(at, kinds.count - 1)] == .total, !still, !UIAccessibility.isVoiceOverRunning else { return nil }
-        return counting...counting.addingTimeInterval(Self.count)
+    private func begin() {
+        let counts = kinds[at] == .total && !still && !UIAccessibility.isVoiceOverRunning
+        counted = counts ? Date()...Date().addingTimeInterval(Self.count) : nil
     }
 
     // MARK: words
@@ -120,6 +129,7 @@ extension WrapPanel {
     /// The whole panel for VoiceOver.
     var spoken: String {
         let head = kind == .cover ? text.replacingOccurrences(of: "\n", with: " ") : kind == .goal ? text : number + " " + word.lowercased() + ". " + text
-        return ([head] + said).filter { !$0.isEmpty }.joined(separator: " ").replacingOccurrences(of: "  ", with: " ")
+        // a pause where the paper has no full stop
+        return ([head] + said).filter { !$0.isEmpty }.map { $0.last?.isPunctuation == true ? $0 : $0 + "." }.joined(separator: " ")
     }
 }

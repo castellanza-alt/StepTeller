@@ -221,6 +221,8 @@ struct HomeView: View {
     /// What she says by herself is on screen (T-078): which one, so that the time starts again when another takes its place (T-084).
     private var telling: String? {
         guard ready, speaking, let line = store.sloLine, line.isNews else { return nil }
+        // the greeting comes back under the fireworks: it is told already
+        if let night = store.newYearNight(), store.greeted == night, line == SloVoice.greeting(night) { return nil }
         return "\(line.id) \(store.newsTurn)"
     }
 

@@ -76,6 +76,8 @@ final class StepsStore {
     @ObservationIgnored var greeted: NewYear?
     /// Another choice in «Anteprima»: her words count as new, even if they are the same.
     var newsTurn = 0
+    /// The year just walked, and what it was counted from (T-086).
+    @ObservationIgnored var counted: (from: String, recap: YearRecap?)?
     /// Today's steps hour by hour (T-068), only in memory; nil: not read yet.
     private(set) var hours: DayHours.Reading?
     /// Answers in order: one overtaken by a later one is dropped.

@@ -163,9 +163,13 @@ extension StepsStore {
             memory.told(NewYear.recap(now, calendar: .current), now, calendar: .current)
             defaults.set(memory.saved, forKey: Keys.recap)
             if comingNewYear(now) != nil { coming.said(now, calendar: .current) }
-        } else { greeted = newYearNight(now) }
-        // the sky is told for the whole show; a question waits for its answer
-        keepLine(line.id == SloVoice.greetingId ? 11 : line.id == SloVoice.offerId ? 10 : 5)
+        } else {
+            greeted = newYearNight(now)
+            keepLine(11)        // for the whole show
+            return
+        }
+        // a question waits for its answer
+        keepLine(line.id == SloVoice.offerId ? 10 : 5)
     }
 
     // MARK: the new year (T-086)
@@ -178,7 +182,12 @@ extension StepsStore {
     /// The year just walked, on the days in which it can be read; nil also before Health has answered, and with too few days.
     func recap(now: Date = AppClock.now()) -> YearRecap? {
         guard let new = recapDays(now), !lacksData else { return nil }
-        return YearRecap(history.stats, year: new.ending, goal: goal)
+        // the Home asks for it at every body
+        let from = "\(new.ending) \(goal) \(history.stats.now.timeIntervalSinceReferenceDate)"
+        if let counted, counted.from == from { return counted.recap }
+        let recap = YearRecap(history.stats, year: new.ending, goal: goal)
+        counted = (from, recap)
+        return recap
     }
     /// Of the plate in the Home; nil: there is no year to read.
     var recapPlate: Phrase? { recap().map { NewYear(ending: $0.year, begun: true).title } }

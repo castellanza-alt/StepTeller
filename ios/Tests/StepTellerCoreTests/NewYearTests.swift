@@ -191,6 +191,8 @@ final class NewYearTests: XCTestCase {
         }
         XCTAssertEqual(try words(180), ["180 giorni con almeno 7.000 passi.", "Gli altri restano tra noi."])
         XCTAssertEqual(try words(1), ["Un giorno con almeno 7.000 passi.", "Gli altri restano tra noi."])
+        XCTAssertEqual(try words(363), ["363 giorni con almeno 7.000 passi.", "Gli altri restano tra noi."])
+        XCTAssertEqual(try words(364), ["364 giorni con almeno 7.000 passi.", nil])
         XCTAssertEqual(try words(365), ["365 giorni con almeno 7.000 passi.", nil])
         XCTAssertEqual(try words(0), [nil, nil])
         XCTAssertEqual(try words(180, goal: 0), [nil, nil])

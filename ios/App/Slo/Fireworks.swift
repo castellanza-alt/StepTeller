@@ -197,7 +197,9 @@ final class Fireworks {
 
     /// The open ones, one after the other: the tortoise first.
     private func open(_ show: FireworkShow) {
-        let order = show.fixed.indices.suffix(1) + show.fixed.indices.dropLast()
+        // spelled out: Xcode 26 finds «suffix» of a range ambiguous
+        let places: [Int] = Array(show.fixed.indices)
+        let order: [Int] = Array(places.suffix(1)) + Array(places.dropLast())
         let all = order.enumerated().map { n, i in
             let one = show.fixed[i], l = CALayer(), image = pictures[one.file], size = CGFloat(image?.width ?? 0) / 4 * unit * CGFloat(one.scale)
             l.contents = image

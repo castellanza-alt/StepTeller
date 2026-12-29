@@ -26,7 +26,7 @@ Rami, tutti da `origin/task/T-082-anteprima` (027bc5b): `design/T-086-capodanno`
 2. **Il totale:** passi dell'anno che salgono, distanza, maratone (42,195 km).
 3. **Il mese più forte:** nome, passi, dodici capsule come quelle delle ore nella Home.
 4. **Il giorno più lungo:** data e passi.
-5. **I giorni con almeno N passi**, N = obiettivo di oggi (NEAT nel 2026 c'era solo da ottobre: «obiettivo raggiunto» a marzo sarebbe falso), e il saluto per il 2027.
+5. **I giorni con almeno N passi**, N = obiettivo di oggi (NEAT nel 2026 c'era solo da ottobre: «obiettivo raggiunto» a marzo sarebbe falso), e il saluto per il 2027. Con zero giorni la riga dei giorni non c'è, resta il saluto.
 
 Regole dei numeri: solo Salute, solo sul telefono, niente salvato e nessun permesso nuovo (passi e distanza si leggono già). Il totale è **lo stesso dello Storico**. Il 31 comprende i passi fatti fin lì, dal 1° gennaio l'anno è completo. Meno di 30 giorni con passi nell'anno: niente
 riassunto, solo i fuochi. Senza distanza: niente chilometri né maratone. Sotto una maratona: solo la distanza. Meno di due mesi con dati: si salta la vignetta 3. Miglia per chi usa le miglia.
@@ -48,7 +48,7 @@ riassunto, solo i fuochi. Senza distanza: niente chilometri né maratone. Sotto 
 | `wrap.day` | Il giorno più lungo: %1$@ |
 | `wrap.day.slo` | Io ci avrei messo una settimana. |
 | `wrap.goal` (plurale) | %1$lld giorni con almeno %2$@ passi. / Un giorno con almeno %2$@ passi. |
-| `wrap.goal.slo` (solo se non sono tutti i giorni) | Gli altri restano tra noi. |
+| `wrap.goal.slo` (solo se mancano almeno due giorni) | Gli altri restano tra noi. |
 | `wrap.end` | E nel %1$@ si riparte. Un passo alla volta. |
 
 L'anno entra come testo, senza punto delle migliaia. Mai il genere di chi legge.
@@ -80,3 +80,8 @@ genere. Novità in `localizzazione/NEAT_novita.xlsx` e `scripts/store_metadata.p
 Si apre quando il Developer consegna. Solo QA80-ProMax e QA80-SE. Prima di tutto: i casi del punto 7, il totale uguale allo Storico, aggiornamento dalla 2.1, un giorno normale identico alla 2.1, dieci lingue sulle vignette. Poi il resto di 2.2 solo dove il codice è cambiato da 027bc5b.
 
 ## Esito
+
+**29/12/2026, William:** «Sì, mandala»: invio ad Apple appena supera le prove, testi e Novità compresi (D-097).
+
+**29/12/2026, Traduttore** (`lang/T-086-capodanno`, d552388): quindici testi e Novità 2.2 in dieci lingue, seconda lettura indipendente. Non visti nell'app, nessun madrelingua. **Accettato dal Director:** Novità rilette in dieci lingue. Le due regole proposte (zero giorni, un giorno solo mancante)
+sono nella tabella qui sopra. «Chilometri» nelle Novità italiane resta; dove si usano le miglia c'è già «distanza».

@@ -1,0 +1,15 @@
+newyear.day
+newyear.eve
+wrap.cover
+wrap.day
+wrap.day.slo
+wrap.distance
+wrap.end
+wrap.goal
+wrap.goal.slo
+wrap.marathons
+wrap.marathons.slo
+wrap.month
+wrap.month.slo
+wrap.offer
+wrap.title

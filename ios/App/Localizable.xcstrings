@@ -11249,6 +11249,30 @@
         }
       }
     },
+    "newyear.day" : {
+      "comment" : "Home, fumetto di Slo. Dalla mezzanotte alle 3 del 1° gennaio, coi fuochi. L'anno è quello nuovo. Segnaposto: %1$@ = anno.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buon %1$@! Si riparte da zero passi."
+          }
+        }
+      }
+    },
+    "newyear.eve" : {
+      "comment" : "Home, fumetto di Slo. La sera del 31 dicembre dalle 21, coi fuochi d'artificio dietro di lei. Segnaposto: %1$@ = anno.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È l'ultima sera del %1$@. Guarda che cielo!"
+          }
+        }
+      }
+    },
     "page.back.vo" : {
       "comment" : "Storico e Impostazioni. Bottone che torna alla Home.",
       "extractionState" : "manual",
@@ -25057,6 +25081,206 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "wrap.cover" : {
+      "comment" : "Riassunto, copertina. Slo, che è una tartaruga, ha rifatto a piedi tutto l'anno di chi legge.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'ho rifatto tutto a piedi. Con calma, ovvio."
+          }
+        }
+      }
+    },
+    "wrap.day" : {
+      "comment" : "Riassunto, giorno. La data la scrive il telefono («14 giugno»). Segnaposto: %1$@ = data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il giorno più lungo: %1$@"
+          }
+        }
+      }
+    },
+    "wrap.day.slo" : {
+      "comment" : "Riassunto, giorno. Slo, sotto wrap.day: parla dei passi di quel giorno.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Io ci avrei messo una settimana."
+          }
+        }
+      }
+    },
+    "wrap.distance" : {
+      "comment" : "Riassunto, totale. Sotto i passi dell'anno: la distanza, con l'unità («31,4 km»). Meno di una maratona. Segnaposto: %1$@ = distanza.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono %1$@."
+          }
+        }
+      }
+    },
+    "wrap.end" : {
+      "comment" : "Riassunto, saluto. Ultima riga del riassunto. L'anno è quello nuovo. Segnaposto: %1$@ = anno.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E nel %1$@ si riparte. Un passo alla volta."
+          }
+        }
+      }
+    },
+    "wrap.goal" : {
+      "comment" : "Riassunto, giorni. Giorni dell'anno con almeno i passi dell'obiettivo di oggi. Il numero dei giorni non si scrive. Segnaposto: %1$@ = n, %2$@ = passi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Un giorno con almeno %2$@ passi."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$@ giorni con almeno %2$@ passi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "wrap.goal.slo" : {
+      "comment" : "Riassunto, giorni. Slo, sotto wrap.goal, se non sono tutti i giorni.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli altri restano tra noi."
+          }
+        }
+      }
+    },
+    "wrap.marathons" : {
+      "comment" : "Riassunto, totale. Sotto i passi dell'anno: distanza e maratone. Il numero non si scrive. Segnaposto: %1$@ = distanza, %2$@ = n.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@"
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sono %1$@: più o meno una maratona."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Sono %1$@: più o meno %2$@ maratone."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "wrap.marathons.slo" : {
+      "comment" : "Riassunto, totale. Slo, sotto wrap.marathons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno ti ha dato la medaglia? Te la do io."
+          }
+        }
+      }
+    },
+    "wrap.month" : {
+      "comment" : "Riassunto, mese. Il nome del mese lo scrive il telefono («giugno»). Segnaposto: %1$@ = mese.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il mese più forte: %1$@"
+          }
+        }
+      }
+    },
+    "wrap.month.slo" : {
+      "comment" : "Riassunto, mese. Slo, sotto wrap.month.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Che cosa ti era preso?"
+          }
+        }
+      }
+    },
+    "wrap.offer" : {
+      "comment" : "Home, fumetto di Slo. Una volta sola, dal 31 dicembre al 6 gennaio: propone il riassunto dell'anno in passi. Si tocca per aprirlo. Segnaposto: %1$@ = anno.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ho ripercorso tutto il tuo %1$@. Vuoi vedere?"
+          }
+        }
+      }
+    },
+    "wrap.title" : {
+      "comment" : "Home e riassunto. Targhetta nella Home e titolo della copertina. Segnaposto: %1$@ = anno.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo %1$@"
           }
         }
       }

@@ -3,10 +3,11 @@ import Foundation
 /// «Anteprima» in Settings (T-082, D-093): what is coming, before its day. Only in the app from TestFlight: in the store's nothing is listed and what
 /// was saved does not count. On this phone only, never in iCloud's values or in the Backup.
 public struct Coming: Equatable, Sendable {
-    /// One of the feasts of the table, in whatever language it is seen.
+    /// One of the feasts of the table, in whatever language it is seen; or New Year's Eve, which comes back every year (T-086).
     public struct Item: Identifiable, Equatable, Sendable {
         public let id: String
-        public let feast: Feast
+        /// nil: New Year's Eve.
+        public let feast: Feast?
         let days: ClosedRange<String>
         /// Of the languages that stand for all in the table, those that see it.
         let languages: Set<String>
@@ -24,6 +25,13 @@ public struct Coming: Equatable, Sendable {
     }
     .sorted { ($0.days.lowerBound, $0.days.upperBound) < ($1.days.lowerBound, $1.days.upperBound) }
 
+    /// From the first of December to its last day.
+    static func newYear(_ date: Date, calendar: Calendar) -> Item? {
+        let new = NewYear.near(date, calendar: calendar)
+        guard new.begun || DayKey.of(date, calendar: calendar) >= "\(new.ending)-12-01" else { return nil }
+        return Item(id: "newyear.\(new.ending)", feast: nil, days: new.days, languages: Set(readers))
+    }
+
     private let isTestFlight: Bool
     public private(set) var isOn = false
     /// The id of the one chosen; none chosen yet: the next one.
@@ -40,13 +48,22 @@ public struct Coming: Equatable, Sendable {
     public var saved: String { [isOn ? "1" : "0", chosen, told].joined(separator: "|") }
 
     /// What can be chosen today: one that is over leaves the list. Empty: there is no section.
-    public func items(_ date: Date, calendar: Calendar) -> [Item] { isTestFlight ? Self.left(DayKey.of(date, calendar: calendar)) : [] }
+    public func items(_ date: Date, calendar: Calendar) -> [Item] {
+        guard isTestFlight else { return [] }
+        return ([Self.newYear(date, calendar: calendar)].compactMap { $0 } + Self.left(DayKey.of(date, calendar: calendar))).sorted { $0.days.lowerBound < $1.days.lowerBound }
+    }
     static func left(_ today: String) -> [Item] { all.filter { $0.days.upperBound >= today } }
 
     /// The one chosen. If there is none, or it is over, the next one that this app will show by itself; if there are none of those, the next one.
     public func choice(_ date: Date, language: String, calendar: Calendar) -> Item? {
         let left = items(date, calendar: calendar), own = Set(Feast.periods(language: language).map(\.id))
-        return left.first { $0.id == chosen } ?? left.first { own.contains($0.id) } ?? left.first
+        return left.first { $0.id == chosen } ?? left.first { $0.feast == nil || own.contains($0.id) } ?? left.first
+    }
+
+    /// New Year's Eve is the one chosen: its sky and its words at any hour.
+    public func newYear(_ date: Date, language: String, calendar: Calendar) -> NewYear? {
+        guard isOn, let item = choice(date, language: language, calendar: calendar), item.feast == nil else { return nil }
+        return NewYear.near(date, calendar: calendar)
     }
 
     /// What the app shows instead of today's; none: today's.
@@ -65,9 +82,29 @@ public struct Coming: Equatable, Sendable {
 
     /// What Slo still has to say of it: when it is chosen, then once a day.
     public func due(_ date: Date, language: String, calendar: Calendar) -> Feast.Words? {
-        told == DayKey.of(date, calendar: calendar) ? nil : feast(date, language: language, calendar: calendar)?.words
+        isDue(date, calendar: calendar) ? feast(date, language: language, calendar: calendar)?.words : nil
     }
+    public func isDue(_ date: Date, calendar: Calendar) -> Bool { told != DayKey.of(date, calendar: calendar) }
     public mutating func said(_ date: Date, calendar: Calendar) { told = DayKey.of(date, calendar: calendar) }
+}
+
+/// What Slo says by herself of the feasts, whichever memory it comes from: that of «Anteprima» or that of the feast of today (T-084). Once a day at
+/// most; only something just chosen is said at once.
+public struct FeastSayings: Equatable, Sendable {
+    public private(set) var coming: Coming
+    public private(set) var memory: Feast.Memory
+    public init(coming: Coming, memory: Feast.Memory) { self.coming = coming; self.memory = memory }
+
+    public func due(_ date: Date, language: String, calendar: Calendar) -> Feast.Words? {
+        coming.speaks(date, language: language, calendar: calendar) ? coming.due(date, language: language, calendar: calendar)
+            : memory.due(date, language: language, calendar: calendar)
+    }
+    /// She has said it. The feast of today knows it too, also when it was said for «Anteprima»: today it is silent, and its hello is not lost if the
+    /// words were of another.
+    public mutating func told(_ words: Feast.Words, _ date: Date, language: String, calendar: Calendar) {
+        if coming.speaks(date, language: language, calendar: calendar) { coming.said(date, calendar: calendar) }
+        memory.told(words, date, language: language, calendar: calendar)
+    }
 }
 
 /// The words of the section: Italian, or else English. Only who tries the app reads them, so they are not in the catalogs.
@@ -84,6 +121,9 @@ extension Coming.Item {
         case .carnival: return italian ? "Carnevale a Venezia" : "Carnival in Venice"
         case .goat: return italian ? "Anno della Capra" : "Year of the Goat"
         case .hearts: return italian ? "San Valentino a Parigi" : "Valentine's Day in Paris"
+        case nil:
+            let year = days.lowerBound.prefix(4)
+            return italian ? "Capodanno: fuochi e il tuo \(year)" : "New Year: fireworks and your \(year)"
         }
     }
 

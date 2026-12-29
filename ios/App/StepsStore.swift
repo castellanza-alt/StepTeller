@@ -72,6 +72,10 @@ final class StepsStore {
     @ObservationIgnored var touchLineUntil: Date?
     /// «Anteprima», only from TestFlight (T-082): what is coming instead of today's. In the store's app it is always off and never written.
     var coming: Coming { didSet { if coming != oldValue { defaults.set(coming.saved, forKey: Keys.coming) } } }
+    /// The greeting of the new year already said since the app was opened (T-086): midnight has another.
+    @ObservationIgnored var greeted: NewYear?
+    /// Another choice in «Anteprima»: her words count as new, even if they are the same.
+    var newsTurn = 0
     /// Today's steps hour by hour (T-068), only in memory; nil: not read yet.
     private(set) var hours: DayHours.Reading?
     /// Answers in order: one overtaken by a later one is dropped.
@@ -139,6 +143,8 @@ final class StepsStore {
         static let feast = "stepteller.slo.feast"
         /// The choice in «Anteprima» (`Coming`, T-082).
         static let coming = "stepteller.slo.coming"
+        /// Whether Slo has already offered to tell the year (`NewYear.Memory`, T-086).
+        static let recap = "stepteller.slo.recap"
     }
 
 

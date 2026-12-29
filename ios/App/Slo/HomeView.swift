@@ -137,7 +137,7 @@ struct HomeView: View {
         .onChange(of: store.sloLine) { old, new in
             guard let new, old != nil, ready, old?.id != new.id else { return }
             // VoiceOver says it when it is seen, also as the first of the day
-            if new.isFeast { untold = false; if !walking, !flagWaits, !remote.isWalking { speak() }; return }
+            if new.isNews { untold = false; if !walking, !flagWaits, !remote.isWalking { speak() }; return }
             if walking || flagWaits || remote.isWalking { untold = true; return }
             speak()
             UIAccessibility.post(notification: .announcement, argument: L10n.plain(new.phrase))
@@ -150,15 +150,15 @@ struct HomeView: View {
             let s = store.history.streak
             if ready, !still, new == old + 1, s.todayReached, s.jollyEarnedDays.last == s.day, store.walkedSteps >= store.goal { jollyJumps += 1 }
         }
-        .task(id: tellsFeast) {
+        .task(id: telling) {
             // seen, not only there: under the face or a card it does not count
-            guard tellsFeast, let line = store.sloLine else { return }
+            guard telling != nil, let line = store.sloLine else { return }
             // after what VoiceOver says of a screen just opened
             try? await Task.sleep(for: .seconds(0.6))
             guard !Task.isCancelled else { return }
             UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase))
             try? await Task.sleep(for: .seconds(2.4))
-            if !Task.isCancelled { store.toldFeast() }
+            if !Task.isCancelled { store.toldNews() }
         }
         .task(id: c.light) {
             try? await Task.sleep(for: .seconds(1))
@@ -180,8 +180,11 @@ struct HomeView: View {
     /// Her words are there: not on her way, nor with the road moved or a celebration.
     private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
 
-    /// The phrase of the feast is on screen (T-078).
-    private var tellsFeast: Bool { ready && speaking && store.sloLine?.isFeast == true }
+    /// What she says by herself is on screen (T-078): which one, so that the time starts again when another takes its place (T-084).
+    private var telling: String? {
+        guard ready, speaking, let line = store.sloLine, line.isNews else { return nil }
+        return "\(line.id) \(store.newsTurn)"
+    }
 
     /// Until Slo gets to the flag today does not count: it would tell the ending.
     private var streak: Int {

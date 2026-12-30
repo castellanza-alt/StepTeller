@@ -44,3 +44,7 @@ fuso e ora legale; scene interrotte; fluidità, memoria e avvio come la 2.2. Non
 
 **30/12/2026, ore 11:55, QA, secondo giro su 736bce1: «si può mandare su TestFlight» appena corretto il difetto 1**, nessun difetto nuovo (rapporto nella PR 109 in bozza). Fumetto e «z» in 30 casi, feste, Capodanno, difetti di T-086 chiusi, «Anteprima» assente nella Release; Storico, Impostazioni e widget identici al pixel alla 2.2.
 Non provati: iPhone vero, batteria, VoiceOver a orecchio, iPhone di misura media, widget sulla Home vera, attesa dei fuochi di 4 secondi (letta nel codice). **Director:** accettato. Manca la riprova sul commit della correzione; poi la build.
+
+**30/12/2026, ore 12:35, QA, riprova su ee9720c: difetto 1 chiuso, nessun difetto aperto, «si può mandare su TestFlight»** (rapporto nella PR 109, 968da68). Mattina con la Salute vera del simulatore 3 volte su 3 giusta, anche coi passi letti in background; ritorni nello stesso giorno, dopo mezzanotte e dopo le 12 a posto. 291 test.
+**Director:** accettato, T-087 chiuso. Tre inezie accettate e non corrette ora, da riprendere quando si tocca quel codice: di sera, coi passi nuovi non ancora dati dalla Salute, il paesaggio cambia con una dissolvenza di 0,3 s; di giorno il fumetto mostra per 0,3 s la frase dell'arrivo prima che parta; la mattina le barre di ieri restano 0,2 s.
+La build parte da c298b9a (ee9720c più i testi di T-088) appena la verifica di GitHub è verde: il primo tentativo non è mai partito perché GitHub non aveva un Mac libero, rilanciato alle 12:28.

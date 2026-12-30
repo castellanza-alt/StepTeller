@@ -43,6 +43,16 @@ def ripassa(o):
     c = c * (1 - filo) + .06 * filo; return np.dstack([c, np.maximum(al, filo[..., 0])]).astype(np.float32)
 
 
+def neve_tenda(o):
+    """I due cumuli sulla tenda del bistrot, ridipinti netti e col contorno come il resto della neve; via la sbavatura chiara sotto la gronda."""
+    o = o.copy(); o[842:850, 440:726] = o[850:851, 440:726]
+    for p in ([(164, 934), (163, 914), (173, 896), (196, 892), (222, 898), (252, 908), (292, 915), (332, 921), (353, 929), (334, 934), (250, 933), (188, 936)], [(849, 936), (872, 926), (902, 920), (926, 909), (940, 893), (953, 891), (959, 905), (958, 932), (944, 939), (900, 937)]):
+        q = np.vstack([p[-1:], p, p[:2]]).astype(float); t = np.linspace(0, 1, 12, endpoint=False)[:, None]; g = np.concatenate([.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3) for a, b, c, d in zip(q, q[1:], q[2:], q[3:])])
+        g = np.round(g * 16).astype(np.int32); m, f = np.zeros(o.shape[:2], np.uint8), np.zeros(o.shape[:2], np.uint8); cv2.fillPoly(m, [g], 255, cv2.LINE_AA, 4); cv2.polylines(f, [g], True, 255, 6, cv2.LINE_AA, 4); m, f = m[..., None] / 255., f[..., None] / 255.
+        giu = np.clip(cv2.GaussianBlur(1 - np.roll(m[..., 0], -9, 0), (0, 0), 3), 0, 1)[..., None]; bianco = 1 - giu * np.array([.03, .10, .20]); o[..., :3] = o[..., :3] * (1 - m) + bianco * m; o[..., :3] = o[..., :3] * (1 - f) + .06 * f; o[..., 3:] = np.maximum(o[..., 3:], np.maximum(m, f))
+    return o.astype(np.float32)
+
+
 def casa(nome):
     a, b, luci = CASE[nome]; return FOGLIO[TETTO:SUOLO, a:b].copy(), [(x0 - a, y0 - TETTO, x1 - a, y1 - TETTO) for x0, y0, x1, y1 in luci]
 
@@ -75,13 +85,14 @@ def salva(n, o, l, specchio=False):
     json.dump(dict(luci=[[round(v * k) for v in r] for r in l], neve=[], w=r.shape[1], h=r.shape[0]), open(T + "pezzi/pa-%s.json" % n, "w")); return o
 
 
+ORLI, TENDA = (340, 14, .10), (842 - TETTO, 986 - TETTO)      # il filo rosato fra una riga e l'altra della tenda
 VERDE, BLU, ROSSO, LEGNO = (120, 172, .30), (200, 224, .42), (345, 14, .55), (12, 34, .45); G = (NEGOZIO - TETTO - 40, SUOLO - TETTO); SU = (MURO - TETTO, NEGOZIO - TETTO - 14)
 if __name__ == "__main__":
-    im = cv2.imread(T + "grezzi/fila-a.png"); FOGLIO = ripassa(dal_grigio(im, 0, 0, im.shape[1], im.shape[0], 0) / 255); r = []
+    im = cv2.imread(T + "grezzi/fila-a.png"); FOGLIO = neve_tenda(ripassa(dal_grigio(im, 0, 0, im.shape[1], im.shape[0], 0) / 255)); r = []
     b, bl = casa("bistrot"); r.append(salva("bistrot", filo(b), bl)); b, bl = casa("libri"); r.append(salva("libri", filo(b), bl)); b, bl = casa("fiori"); r.append(salva("fiori", filo(b), bl))
-    b, bl = monta("libri", "fiori", "bistrot"); b = tingi(tingi(b, ROSSO, (152, .82, .62), G), BLU, (152, .75, .75), SU); b = muro(tingi(b, LEGNO, (8, 1.05, .62), G), (1.05, 1.0, .98)); r.append(salva("caffe", filo(b), bl, True))
+    b, bl = monta("libri", "fiori", "bistrot"); b = tingi(tingi(tingi(b, ROSSO, (152, .82, .62), G), ORLI, (152, .82, .62), TENDA), BLU, (152, .75, .75), SU); b = muro(tingi(b, LEGNO, (8, 1.05, .62), G), (1.05, 1.0, .98)); r.append(salva("caffe", filo(b), bl, True))
     b, bl = monta("bistrot", "libri", "fiori"); b = tingi(tingi(b, BLU, (345, .60, 1.12), G), VERDE, (212, .22, 1.75), SU); b = muro(b, (1.02, .97, .99)); r.append(salva("rosa", filo(b), bl, True))
     b, bl = monta("fiori", "bistrot", "libri"); b = tingi(b, VERDE, (352, 1.15, 1.35), G); b = muro(b, (1.10, 1.03, .99)); r.append(salva("bordo", filo(b), bl))
     b, bl = monta("bistrot", "fiori", "libri"); b = tingi(tingi(b, VERDE, (37, 1.55, 2.5), G), BLU, (190, .55, 1.0), SU); r.append(salva("senape", filo(b), bl, True))
-    b, bl = monta("libri", "bistrot", "bistrot"); b = tingi(tingi(b, ROSSO, (216, .85, .72), G), LEGNO, (206, .70, .60), G); b = muro(b, (1.08, 1.02, .97)); r.append(salva("blu", filo(b), bl))
+    b, bl = monta("libri", "bistrot", "bistrot"); b = tingi(tingi(tingi(b, ROSSO, (216, .85, .72), G), ORLI, (216, .85, .72), TENDA), LEGNO, (206, .70, .60), G); b = muro(b, (1.08, 1.02, .97)); r.append(salva("blu", filo(b), bl))
     v = np.concatenate([np.pad(x[..., :3] * x[..., 3:] + np.array([.94, .82, .62]) * (1 - x[..., 3:]), ((0, 0), (0, 12), (0, 0))) for x in r], 1); cv2.imwrite(T + "viste/botteghe.png", (cv2.resize(v, None, fx=.3, fy=.3, interpolation=cv2.INTER_AREA) * 255).astype(np.uint8))

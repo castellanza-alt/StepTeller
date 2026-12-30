@@ -45,7 +45,16 @@ def carnevale():
 
 
 def san_valentino():
-    return "".join(cuore(*q) for q in ((118, 196, 104, -18, "#FFF4EC"), (300, 62, 52, 14, "#FFD0DA"), (52, 452, 56, 12, "#FFD0DA"), (176, 404, 36, -14, "#FFF4EC"), (936, 116, 84, 16, "#FFF4EC"), (742, 30, 34, -12, "#FFD0DA"), (990, 300, 38, 10, "#FFD0DA"), (972, 690, 52, -12, "#FFF4EC")))
+    """Pochi e grandi: devono leggersi anche a 60 punti."""
+    return "".join(cuore(*q) for q in ((112, 184, 124, -18, "#FFF4EC"), (318, 44, 66, 14, "#FFD0DA"), (74, 456, 82, 12, "#FFD0DA"), (930, 110, 104, 16, "#FFF4EC"), (978, 660, 72, -12, "#FFF4EC")))
+
+
+def introduzione(nome, figure, colori):
+    """<nome>-icona.webp: la stessa icona chiara, quadrata, 152 px, per `Shared/Mondo/icona.webp` (l'introduzione)."""
+    y = np.linspace(0, 1, 1024)[:, None, None]; g = np.array(colori[0]) * (1 - y) + np.array(colori[1]) * y; i = Image.fromarray(np.repeat(g, 1024, 1).round().astype(np.uint8)).convert("RGBA"); a = cv2.resize(svg_png(figure, nome + "-figure"), (1024, 1024), interpolation=cv2.INTER_AREA)
+    i.alpha_composite(Image.fromarray((np.dstack([a[..., :3] / np.maximum(a[..., 3:], 1e-4), a[..., 3]]).clip(0, 1) * 255).astype(np.uint8)))
+    for n in ("slo", "addosso"): i.alpha_composite(Image.open(os.path.join(QUI, nome + ".icon/Assets", n + ".png")).convert("RGBA"))
+    i.convert("RGB").resize((152, 152), Image.LANCZOS).save(os.path.join(QUI, nome + "-icona.webp"), quality=88, method=6)
 
 
 def pacco(nome, addosso, figure, chiaro_, scuro_):
@@ -54,7 +63,7 @@ def pacco(nome, addosso, figure, chiaro_, scuro_):
     for n, o in (("addosso", addosso), ("addosso-mono", I.chiaro(addosso))): I.salva(o, nome + "-" + n); shutil.copy(T + nome + "-" + n + ".png", A + "Assets/" + n + ".png")
     open(A + "Assets/figure.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">%s</svg>' % figure); l = d["groups"][1]; l["name"] = "Figure"; l["layers"][0].update({"name": "figure", "image-name": "figure.svg"})
     for i, c in ((0, chiaro_), (1, scuro_)): d["fill-specializations"][i]["value"]["linear-gradient"] = ["srgb:%.5f,%.5f,%.5f,1.00000" % tuple(v / 255 for v in q) for q in c]
-    json.dump(d, open(A + "icon.json", "w"), indent=1); print(nome, sum(os.path.getsize(A + "Assets/" + f) for f in os.listdir(A + "Assets")) // 1024, "KB")
+    json.dump(d, open(A + "icon.json", "w"), indent=1); introduzione(nome, figure, chiaro_); print(nome, sum(os.path.getsize(A + "Assets/" + f) for f in os.listdir(A + "Assets")) // 1024, "KB")
 
 
 if __name__ == "__main__":

@@ -51,11 +51,11 @@ def addobba(f, case):
 
 
 def grande(luci=("giorno", "sera", "notte")):
-    """Il quarto cuore che scende: grande, lucido, col bordo d'inchiostro degli altri tre. 126 px, cioe' 42 punti a misura piena."""
+    """Il quarto cuore che scende: grande, lucido, col bordo d'inchiostro degli altri tre. 141 px, cioe' 47 punti a misura piena; attorno resta sempre un orlo vuoto, senno' girando il bordo si seghetta."""
     from PIL import Image
     from fogli import rendi, accendi, T
     from davanti import Foglio
-    f = Foglio(3); cuore(f, 21, 21.4, 19.4, ROSSO, -6, 2.0); f.g.append('<ellipse cx="11.5" cy="12.5" rx="3.6" ry="2" fill="#fff" opacity=".8" transform="rotate(-35 11.5 12.5)"/>'); a = rendi("".join(f.g), "cuore4", 42)[:126, :126]; o = T + "giro/cade/"; os.makedirs(o, exist_ok=True)
+    f = Foglio(3); cuore(f, 24.5, 24.9, 19.4, ROSSO, -6, 2.0); f.g.append('<ellipse cx="15" cy="16" rx="3.6" ry="2" fill="#fff" opacity=".8" transform="rotate(-35 15 16)"/>'); a = rendi("".join(f.g), "cuore4", 47)[:141, :141]; o = T + "giro/cade/"; os.makedirs(o, exist_ok=True)
     for l in luci: q = accendi(a, a * 0, l, .15); m = dict(giorno=0, sera=.25, notte=.55)[l]; q[..., :3] = q[..., :3] * (1 - m) + a[..., :3] * np.array([1., .86, .84]) * m; im = np.dstack([q[..., :3] / np.maximum(q[..., 3:], 1e-3), q[..., 3]]); Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(o + "cuore-4_%s.webp" % l, quality=82, alpha_quality=95, method=6); print(l, os.path.getsize(o + "cuore-4_%s.webp" % l))
 
 

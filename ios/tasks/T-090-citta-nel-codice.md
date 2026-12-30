@@ -28,3 +28,6 @@ Director, 30/12/2026. **Developer.** Si continua su `task/T-085-guscio` (3226eb1
 Simulatori: solo quelli già approvati nella tua chat (D-092). Se il Mac segnala PosterBoard, il rimedio è in `ios/CLAUDE.md`. Niente build TestFlight e niente unioni: le chiede il Director dopo il collaudo del QA. Se il Designer deve rifare un pezzo glielo scrivi tu. A lavoro finito: commit inviato, verifica GitHub verde, Esito in fondo a questo file.
 
 ## Esito
+
+**30/12/2026, ore 17:48, Developer, 9257a22:** icona, tre città e cuori grandi dentro l'app. Monumento letto fuori dal filo principale; festa e luce cambiano tutte insieme; con un pezzo mancante resta la strada di sempre. Almeno 59 fotogrammi al secondo sul simulatore, memoria 82-90 MB contro 100-109. 297 test. Difetto trovato e corretto dalla revisione: il monumento scivolava da sinistra quando la festa si accendeva.
+**Director:** accettato, codice riletto e tre video guardati (`t090/`), mandati a William. Il cerchietto grigio di Parigi è un anello d'ormeggio disegnato, uno ogni 58 punti lungo il muro: resta. Accettati anche: feste sempre in elenco in «Anteprima», cuori e mascherina un attimo prima della città se la festa si accende con l'app aperta. Le misure di fluidità sono di prima delle ultime correzioni: le rifà il QA (T-092). Non provato: iPhone vero.

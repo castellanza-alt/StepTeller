@@ -28,3 +28,6 @@ Il Developer lavora sullo stesso ramo di partenza per T-090: tu tocchi solo fogl
 **Consegna:** commit e push sul ramo, nessuna PR, nessuna unione, nessun commit `[store]`. Messaggio al Director con le nove traduzioni e le scelte. Nessuna domanda a William.
 
 ## Esito
+
+**30/12/2026, Traduttore, 2555729:** nove traduzioni, foglio, `metadata.json` e note per il revisore (3986 caratteri). Seconda lettura fatta, tre ritocchi applicati (giapponese, coreano, cinese semplificato).
+**Director:** accettato. Riletti i dieci testi, ritocchi compresi; foglio e `metadata.json` coincidono e in `metadata.json` cambia solo la voce 2.3. Entra in `task/T-085-guscio` con il Developer. I testi valgono se la 2.3 è pubblica prima del 23 gennaio. Non verificato: nessun madrelingua li ha letti.

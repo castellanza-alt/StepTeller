@@ -31,8 +31,7 @@ def riva(larga=1413, basso=603, seme=21):
         for q in np.arange(x + 11, x + w - 6, 19.0): Q.albero(f, q, Q.TERRA - 3, 19 + 2 * np.sin(q), 6.4)
     for x, w, tipo, k in case:
         z = Foglio(int(x) + 40); (Q.casa if tipo == "c" else Q.rotonda)(z, 0, w / SC, **k); y = Q.TERRA * (1 - SC); f.g.append(dentro(z.g, x, y, SC, 1.25)); f.l.append(dentro(z.l, x, y, SC))
-    Q.acqua(f, 0, larga, basso, ("#6fbcc4", "#378c9e", "#1d5f76"), [(x, w, Q.MURI[k["muro"]][0]) for x, w, _, k in case]); n = len(f.g); Q.lungofiume(f, -4, larga + 4, [])
-    f.g[n:] = [q for q in f.g[n:] if 'r="1.7" fill="none"' not in q]                  # senza gli anelli d'ormeggio: da qui sono un puntino solo, e sembra una macchia
+    Q.acqua(f, 0, larga, basso, ("#6fbcc4", "#378c9e", "#1d5f76"), [(x, w, Q.MURI[k["muro"]][0]) for x, w, _, k in case]); Q.lungofiume(f, -4, larga + 4, [])
     lampioni = np.arange(24, larga, 57.0)
     for q in lampioni: Q.lampione(f, q, Q.TERRA - 3, 19)
     Q.copri(f)

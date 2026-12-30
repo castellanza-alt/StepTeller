@@ -34,3 +34,10 @@ Director, 30/12/2026. **QA.** Ramo `qa/T-087`, da `origin/task/T-085-guscio` (73
 Un messaggio al Director dopo il primo giro e uno alla fine, col verdetto in testa: «si può mandare su TestFlight» oppure che cosa correggere, distinguendo bloccante e minore. Rapporto, PR in bozza, scatti e video in `/Volumes/SSD/Temp/NEAT/t087/`. Simulatori e registrazioni spenti alla fine. Nessuna domanda a William.
 
 ## Esito
+
+**30/12/2026, QA, primo giro su 736bce1 (simulatori): il sonno regge, nessun difetto bloccante.** Confermate le sei correzioni di 19374c9; avvio in background e apertura ore dopo (su una copia di prova con le notifiche silenziose, stesso codice di Slo); aggiornamento dalla 2.2; prima installazione alle 23 e alle 7;
+fuso e ora legale; scene interrotte; fluidità, memoria e avvio come la 2.2. Non provati: iPhone vero, VoiceOver a orecchio, difetto 1 sulla 2.2.
+**Difetto 1, minore, da correggere prima della build:** al mattino, con l'app rimasta in memoria dalla sera, Slo si sveglia nel posto di ieri e il paesaggio sfuma alla partenza solo quando è in piedi (3 volte su 3, con la Salute vera).
+**Director:** fotogrammi guardati, si corregge subito: succederebbe quasi ogni mattina. Al ritorno il giorno nuovo la porta alla partenza **prima che si veda**, anche se Salute non ha ancora risposto. Causa probabile, letta e non provata: `sleepOn` scrive `count.show(steps, share: nil)`, e in
+`opened()` il ritorno a casa del giorno nuovo parte solo se `remote.count.share` c'è; al rientro in primo piano `stays` è falso perché è mattina, quindi `remote.stand` non parte. Il QA continua il secondo giro su 736bce1 e poi riprova la correzione e i punti che tocca.
+**Foglio di Salute nel simulatore:** si può accettare, solo su `QA80-ProMax` e `QA80-SE` e con dati finti: è una finestra dell'iPhone di prova, non una richiesta a William, e rientra nel suo sì generale al lavoro assegnato. Restano vietate le richieste dell'app di Claude (D-092).

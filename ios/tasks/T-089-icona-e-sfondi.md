@@ -7,7 +7,9 @@ Director, 30/12/2026. **Designer.** Ramo `design/T-089-icona-e-sfondi`, da `task
 ## Pezzo 1 · Icona A
 La prova veloce del Director è `t089/icona-prova.png`, la A: la Slo dell'app, occhi grandi con le ciglia, bocca aperta, guscio e sciarpa, sul blu con le linee di velocità. Va rifatta bene.
 1. **Slo è quella dell'app**, dai disegni originali più grandi che abbiamo: la prova ingrandisce un'immagine da 558 punti. Contorno più grosso che nell'app, perché tenga a 40 punti. Guscio ben visibile: si deve capire che è una tartaruga.
-2. **Pensata per cambiare a ogni stagione:** Slo senza niente addosso è un livello, quello che indossa un altro, lo sfondo un altro ancora. Adesso la **sciarpa**. In primavera si cambiano solo gli ultimi due. Niente feste brevi nell'icona (D-101).
+2. **Pensata per cambiare a ogni stagione:** Slo senza niente addosso è un livello, quello che indossa un altro, lo sfondo un altro ancora. Adesso la **sciarpa**. In primavera si cambiano solo gli ultimi due. 
+   **Aggiunta del 30/12, William: «io Comunque la aggiornerei a ogni festa».** Quindi tre versioni, stessa Slo e stessa posa: **sciarpa** (adesso), **Carnevale** (sciarpa e mascherina di T-077, sfondo con poche stelle filanti al posto delle linee), **San Valentino** (sciarpa e cuori sullo sfondo).
+   Devono distinguersi fra loro anche a 60 punti. La Capra no: l'icona è una sola per tutte le lingue. Prima la sciarpa, che esce con la 2.3; le altre due arrivano subito dopo e vanno nella stessa tavola.
 3. `App/AppIcon.icon` completo (livelli PNG 1024 × 1024 o SVG, `scripts/check_icon.py` deve passare) nelle versioni chiara, scura, colorata e trasparente, tutte leggibili; e `Shared/Mondo/icona.webp`, uguale, che si vede nell'introduzione.
 4. Tavola per William: oggi e nuova, grandi e piccole (60, 40 e 29 punti), su sfondo chiaro e scuro.
 

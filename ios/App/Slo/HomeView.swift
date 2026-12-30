@@ -253,13 +253,18 @@ struct HomeView: View {
             // a scene is seen from its beginning
             while remote.isLoading, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.05)) }
             guard !Task.isCancelled else { return }
+            // she has been seen waking up: she does not wave too
+            if turning.call == .rise { greeted = true }
             withAnimation(.easeOut(duration: 0.2)) { store.answerBed(turning.call, still: still) }
+            // without a scene nothing says that it has ended
+            if still { settled() }
         }
         .onChange(of: bed.isMoving) { _, now in if !now { settled() } }
         .onChange(of: ready, initial: true) { _, now in bed.paused = !now }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
             store.dropYesterday()
-            store.openBed()
+            // a celebration was left open: she is still up in it, and goes to bed when it closes
+            if party == nil { store.openBed() } else { bed.set(.upAtOnce) }
             // her place too, before she is seen
             if stays, store.knowsToday { remote.stand(at: store.roadPosition) }
         }
@@ -506,7 +511,7 @@ struct HomeView: View {
     private func speak(after delay: Double = 0) {
         Task {
             try? await Task.sleep(for: .seconds(delay))
-            guard !bed.isDown, !bed.isMoving else { return }
+            guard !bed.isDown, !unsettled else { return }
             remote.talk(true)
             try? await Task.sleep(for: .seconds(min(3, 0.6 + Double(store.sloLine.map { L10n.plain($0.phrase).count } ?? 0) * 0.035)))
             remote.talk(false)

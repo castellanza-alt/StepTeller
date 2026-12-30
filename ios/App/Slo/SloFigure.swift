@@ -159,7 +159,8 @@ final class SloFigure: UIView {
 
     private func change() {
         guard worn != wear else { return }
-        guard shown, let stage, let inputs else { worn = wear; apply(); return }
+        // asleep with «Riduci movimento» what is seen is the picture
+        guard shown, !isPicture, let stage, let inputs else { worn = wear; apply(); return }
         // covered or away: when she is seen again
         guard !stage.isPaused else { return }
         worn = wear

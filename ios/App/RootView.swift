@@ -163,6 +163,8 @@ struct RootView: View {
         }
         .onAppear {
             Self.opened = true
+            // launched by iOS in the background, and seen only hours later
+            if let last = store.bed.opened, abs(last.timeIntervalSinceNow) > 60, onStage == nil { store.openBed() }
             // the notification that launched the app may have been told before this view was there
             if store.homeRequests > 0 { openHome() }
             face?.load(night: light == .night, wear: store.feast()?.wear ?? .nothing)
@@ -362,12 +364,15 @@ extension RootView {
             // the walk starts with the steps, and at launch after the blue
             try? await Task.sleep(for: .seconds(still ? 0.3 : 0.6))
             while !launched { try? await Task.sleep(for: .seconds(0.1)) }
-            await wakeHer()
-            while remote.isWalking {
-                while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
-                // time for what she does when she arrives
-                try? await Task.sleep(for: .seconds(1.2))
-            }
+            repeat {
+                await wakeHer()
+                while remote.isWalking {
+                    while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
+                    // time for what she does when she arrives
+                    try? await Task.sleep(for: .seconds(1.2))
+                }
+                // the app left and came back meanwhile: she may be asleep again
+            } while store.bed.isDown && nextParty() != nil
             partyComing = false
             // meanwhile the app may have left, or a page come up: still due, and what ends them asks again
             guard onStage == nil, !flagWaits, let item = nextParty() else { return }
@@ -377,8 +382,8 @@ extension RootView {
 
     /// Asleep, she gets up first: what she is told before she stands is lost (T-085).
     private func wakeHer() async {
-        guard store.bed.isDown else { return }
-        store.standUp(still: still)
+        guard store.bed.isDown || store.bed.isMoving else { return }
+        store.standUp(still: still)          // nothing, if she is getting up already
         try? await Task.sleep(for: .seconds(still ? 0.3 : 0.1))
         while store.bed.isMoving { try? await Task.sleep(for: .seconds(0.05)) }
         // the walk that waited for her begins now

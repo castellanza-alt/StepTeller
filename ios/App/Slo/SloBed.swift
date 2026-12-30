@@ -26,6 +26,8 @@ final class SloBed {
 
     /// Covered or away: the scene stops with her, and goes on when she is seen again.
     @ObservationIgnored var paused = false
+    /// The last time the Home was opened with her in it (the phone's clock).
+    @ObservationIgnored var opened: Date?
     @ObservationIgnored private var scene: Task<Void, Never>?
 
     /// There at once.
@@ -72,6 +74,7 @@ extension StepsStore {
 
     /// The app comes in sight: before she is seen she is already where she has to be. What there is to watch comes later (`bedCall`).
     func openBed(now: Date = AppClock.now()) {
+        bed.opened = Date()
         guard !naps(now) else { bed.set(.upAtOnce); bed.napDue = true; return }
         let still = UIAccessibility.isReduceMotionEnabled
         // at a launch Health has not answered yet: as it was the last time

@@ -105,3 +105,5 @@ sono nella tabella qui sopra. «Chilometri» nelle Novità italiane resta; dove 
 **29/12/2026, ore 18:24, Director: la 2.2 è inviata ad Apple**, build 1.277.1 dal commit 2770386, su TestFlight dalle 18:20 (gruppo «Personale»). Dopo la build il ramo ha solo due commit sull'intestazione del registro. Il sì di D-097 è consumato. Uscita automatica dopo l'approvazione. **Restano:** esito di Apple; poi intestazione «pubblicata», tag `v2.2` su 2770386, e a William, una volta, l'unione in `main`.
 
 **30/12/2026, ore 8:50, Director: la 2.2 è pubblicata.** Uscita da sola il 29/12 alle 22:14, meno di un minuto dopo l'approvazione, 3 ore e 50 dopo l'invio; vista 2.2 sullo store in dieci Paesi. Intestazione del registro «pubblicata», tag `v2.2` su 2770386. **Resta** l'unione in `main`, chiesta a William il 30/12: la #106 contiene già la #102 e la #104; conflitto solo in `tasks/T-082-anteprima.md`, nessun file fuori da `ios/`.
+
+**30/12/2026, William: «Sì, unisci».** 2.2 in `main` alle 9:25 (PR 106, c956ad4); chiuse con lei la 102 e la 104. Codice uguale a 2770386, cambia solo il registro; pagine del sito controllate e raggiungibili. **Compito chiuso.**

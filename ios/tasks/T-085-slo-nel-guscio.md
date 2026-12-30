@@ -180,3 +180,5 @@ Non provati: iPhone vero; una festa che la sveglia dentro l'app; `annuisce` da s
 **B2 completata dal Director:** aggiunti gli incroci con faccione, passi nuovi, feste e mezzanotte (D-098). Il Developer aspetta la risposta di Apple sulla 2.2.
 
 **30/12/2026, ore 8:50, Director:** Apple ha pubblicato la 2.2 il 29/12 alle 22:14. **B2 avviata**, ramo `task/T-085-guscio` da `task/T-086-capodanno` (ef4221d).
+
+**30/12/2026, ore 9:30, Director:** la 2.2 è in `main` (c956ad4). La PR di B2 va in bozza verso **`main`**, non più verso `task/T-086-capodanno`; il codice di partenza è lo stesso.

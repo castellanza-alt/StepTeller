@@ -5,8 +5,9 @@ import StepTellerCore
 /// for as long as she is there. All in Core Animation, still on the screen like the moon. Reduce Motion: four open ones, and nothing moves.
 @MainActor
 final class Fireworks {
-    /// Where they are on the screen. `top`: where the lowest skies begin; `low`: over the mountain, with little sky.
-    struct Place: Equatable { var width: CGFloat = 0, road: CGFloat = 0, top: CGFloat = 0, z: CGFloat = 1, low = false }
+    /// Where they are on the screen. `top`: where the lowest skies begin; `low`: over the mountain, with little sky; `tight`: with no sky at all
+    /// (a small iPhone with very large text), smaller, over the houses, in the room beside Slo and under her words.
+    struct Place: Equatable { var width: CGFloat = 0, road: CGFloat = 0, top: CGFloat = 0, z: CGFloat = 1, low = false, tight = false }
 
     let layer = CALayer()
     /// Slo cheers at these seconds of the show.
@@ -123,9 +124,10 @@ final class Fireworks {
     // MARK: drawing
 
     /// Points of the drawing on the screen, from `layer`.
-    private var unit: CGFloat { here.low ? here.width / 393 * CGFloat(show?.low.scale ?? 1) : here.z }
+    private var unit: CGFloat { here.tight ? here.width / 393 * 0.5 : here.low ? here.width / 393 * CGFloat(show?.low.scale ?? 1) : here.z }
     private func place(_ x: Double, _ y: Double) -> CGPoint {
         let u = here.width / 393
+        if here.tight { return CGPoint(x: (208 + (CGFloat(x) - 70) * 0.58) * u, y: (250 + (CGFloat(y) - 128) * 0.5) * u) }
         return CGPoint(x: CGFloat(x) * u, y: here.low ? CGFloat(show?.low.y(y) ?? y) * u : CGFloat(y) * here.z)
     }
 

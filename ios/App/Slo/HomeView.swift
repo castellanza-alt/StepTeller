@@ -2,11 +2,12 @@ import StepTellerCore
 import SwiftUI
 
 /// Whether a celebration is about to come: `maybe`, the goal is taken and waits for its reading; `unread`, the cards are still being
-/// checked, and iOS may take long to answer: hardly ever there is one.
+/// checked, and iOS may take long to answer: hardly ever there is one. It usually answers at once: a sky dark for long, with Slo pointing
+/// at it, is worse than fireworks that go out when the celebration comes.
 enum PartyDue {
     case no, unread, maybe, sure
     /// Seconds the fireworks wait for it.
-    var wait: Double { switch self { case .no: 0.2; case .unread: 2; case .maybe: 8; case .sure: 30 } }
+    var wait: Double { switch self { case .no: 0.2; case .unread: 2; case .maybe: 4; case .sure: 30 } }
 }
 
 /// Home (T-042): Slo in the illustrated world, what she says, and the comic interface around her.
@@ -61,6 +62,8 @@ struct HomeView: View {
     /// And the Jolly earned with it.
     @State private var jollyJumps = 0
     @State private var walkedTo: (place: Double, steps: Int)?
+    /// The steps already told by the number while she slept.
+    @State private var numbered: Int?
     @State private var minute = 0
     @State private var jumping = false
     /// Slo is on her way: her words tell where she has arrived, so they wait for the number.
@@ -76,8 +79,13 @@ struct HomeView: View {
 
     private var ready: Bool { phase == .active && !covered && face?.covers != true }
 
-    /// Height of the «z» over her head.
-    private static let zeds: CGFloat = 46
+    private var bed: SloBed { store.bed }
+    /// She is not yet as this hour wants her, or she is in a scene of her sleep: her words come after.
+    private var unsettled: Bool { bed.isMoving || (bed.napDue && !store.lacksData) || bed.isDown != store.isSloAsleep() }
+    /// Touched while she sleeps.
+    @State private var nudges = 0
+    /// How high she is in her shell, and the «z» over it.
+    private static let lying: CGFloat = 95, zeds: CGFloat = 28
 
     private var large: Bool { type.isAccessibilitySize }
     private var halftone: Bool { contrast != .increased && !large }
@@ -97,7 +105,7 @@ struct HomeView: View {
     private var untoldFlag: Bool { flagWaits || (party?.isGoal == true && !open) || (store.plan.isDone && store.walkedSteps < store.goal) }
 
     // in pieces: Xcode 26.3 does not get through it as one expression
-    var body: some View { sky(minutes(numbers(celebrations(scene)))) }
+    var body: some View { sleep(sky(minutes(numbers(celebrations(scene))))) }
 
     private var scene: some View {
         GeometryReader { geo in
@@ -154,7 +162,7 @@ struct HomeView: View {
             guard let new, old != nil, ready, old?.id != new.id else { return }
             // VoiceOver says it when it is seen, also as the first of the day
             if new.isNews { untold = false; if !walking, !flagWaits, !remote.isWalking { speak() }; return }
-            if walking || flagWaits || remote.isWalking { untold = true; return }
+            if walking || flagWaits || remote.isWalking || unsettled { untold = true; return }
             speak()
             UIAccessibility.post(notification: .announcement, argument: L10n.plain(new.phrase))
         }
@@ -220,8 +228,73 @@ struct HomeView: View {
         return Lighting(party: flagWaits ? .sure : partyDue == .no && !store.knowsToday && !store.lacksData ? .maybe : partyDue)
     }
 
+    // MARK: her sleep (T-085)
+
+    private struct Turn: Equatable { let call: SloBed.Call; let wait: Double }
+    /// Something to do, with her in sight and nothing else going on: never in the middle of a walk or of a celebration.
+    private var turning: Turn? {
+        _ = minute          // on the minute she may have to go to bed, or to get up
+        guard ready, !launching, met, !away, !walking, !shouting, !jumping, party == nil, !closing, !backing, !flagWaits, let call = store.bedCall() else { return nil }
+        let naps = store.naps()
+        switch call {
+        case .stand: return Turn(call: call, wait: 0)
+        // a card may be coming, and she would have to get up again
+        case .lie: return Turn(call: call, wait: max(naps ? 1 : 0.6, partyDue.wait))
+        // in the morning the flag comes after, with her walk
+        case .rise: return Turn(call: call, wait: naps ? 15 : min(2, max(0.6, partyDue.wait)))
+        }
+    }
+
+    private func sleep(_ view: some View) -> some View {
+        view
+        .task(id: turning) {
+            guard let turning else { return }
+            try? await Task.sleep(for: .seconds(turning.wait))
+            // a scene is seen from its beginning
+            while remote.isLoading, !Task.isCancelled { try? await Task.sleep(for: .seconds(0.05)) }
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.2)) { store.answerBed(turning.call, still: still) }
+        }
+        .onChange(of: bed.isMoving) { _, now in if !now { settled() } }
+        .onChange(of: ready, initial: true) { _, now in bed.paused = !now }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+            store.dropYesterday()
+            store.openBed()
+            // her place too, before she is seen
+            if stays, store.knowsToday { remote.stand(at: store.roadPosition) }
+        }
+    }
+
+    /// She sleeps where the steps of now want her: this is not the morning, nor has the goal been reached meanwhile.
+    private var stays: Bool { bed.isDown && !reaches && store.isSloAsleep() }
+    /// The steps of now are the first at the flag.
+    private var reaches: Bool { store.knowsToday && store.road.isDone(steps: store.steps) && !store.road.isDone(steps: store.walkedSteps) }
+
+    /// New steps in her sleep: only the numbers know. She changes place at an opening, or with the fade of a new day.
+    private func sleepOn(opening: Bool) {
+        let to = store.roadPosition, steps = store.steps
+        // the last place told, not where she was left: at midnight that is home already
+        let was = walkedTo?.place
+        remote.count.show(steps, share: nil)
+        numbered = steps
+        // the morning, or already getting up: she walks when she stands
+        guard stays, !bed.isMoving || bed.shell == .liesDown else { return }
+        walkedTo = (to, steps)
+        if opening || was.map({ to < $0 }) ?? true { remote.go(from: to, to: to, steps: steps, steps) }
+        store.walkedSteps = steps
+    }
+
+    /// The end of a scene of her sleep.
+    private func settled() {
+        guard ready else { return }
+        store.updateSloLine()
+        walk()
+        if !bed.isDown, !walking { speak(after: 0.2) }
+        tell()
+    }
+
     /// Her words are there: not on her way, nor with the road moved or a celebration.
-    private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
+    private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits && !unsettled }
 
     /// What she says by herself is on screen (T-078): which one, so that the time starts again when another takes its place (T-084).
     private var telling: String? {
@@ -247,8 +320,7 @@ struct HomeView: View {
         s.feet = l.feet
         // where Slo stands higher the mountain goes up with her
         s.moon = l.raised == nil && !l.short && !open
-        // she lies down again after the face
-        s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+        s.shell = bed.shell
         s.fires = fires
         s.top = l.top
         let feast = store.feast()
@@ -277,7 +349,7 @@ struct HomeView: View {
         s.still = still
         let left = store.road.position(steps: store.walkedSteps)
         s.end = store.knowsToday ? store.roadPosition : left
-        s.start = min(left, s.end)
+        s.start = stays ? s.end : min(left, s.end)
         return s
     }
 
@@ -297,10 +369,13 @@ struct HomeView: View {
         store.openedHome(keepingStop: owesCheer)
         store.updateSloLine()
         walkedTo = nil
+        numbered = nil
+        // at each return a nap of its own
+        if store.naps() { bed.set(.upAtOnce); bed.napDue = true } else { bed.napDue = false }
         // a new day not read yet: the road is not yesterday's any more
         let left = store.road.position(steps: store.walkedSteps)
         if !store.knowsToday, let share = remote.count.share, share > left { remote.go(from: left, to: left, steps: store.walkedSteps, store.walkedSteps) }
-        walk()
+        walk(opening: true)
         if !met { withAnimation(.easeOut(duration: 0.2)) { met = true } }
         tell()
         welcomed = false
@@ -314,6 +389,8 @@ struct HomeView: View {
     private func welcome() {
         guard store.knowsToday, !welcomed else { return }
         welcomed = true
+        // she has just been seen waking up, or she sleeps
+        if bed.isDown { greeted = true; return }
         if !greeted, store.roadPosition < 0.01, !store.isSloAsleep() {
             greeted = true
             Task { try? await Task.sleep(for: .seconds(0.5)); remote.gesture(.waves) }
@@ -348,10 +425,17 @@ struct HomeView: View {
     private func leave() { remote.talk(false) }
 
     /// From where she was left (0 on a new day) to now.
-    private func walk() {
+    private func walk(opening: Bool = false) {
         let to = store.roadPosition, steps = store.steps
         guard store.knowsToday, walkedTo?.place != to || walkedTo?.steps != steps else { return }
-        let from = walkedTo?.place ?? store.road.position(steps: store.walkedSteps), before = walkedTo?.steps ?? store.walkedSteps
+        if bed.isDown {
+            // the flag is worth waking up for: she walks as soon as she is up
+            guard reaches, store.isSloAsleep() else { return sleepOn(opening: opening) }
+            store.standUp(still: still)
+        }
+        guard !bed.isMoving else { return }
+        let from = walkedTo?.place ?? store.road.position(steps: store.walkedSteps), before = numbered ?? walkedTo?.steps ?? store.walkedSteps
+        numbered = nil
         walkedTo = (to, steps)
         remote.go(from: min(from, to), to: to, steps: min(before, steps), steps)
         if remote.isWalking { walking = true }          // `arrived` ends it, also when she is there at once
@@ -384,20 +468,21 @@ struct HomeView: View {
             if !still { withAnimation(.spring(duration: 0.3, bounce: 0.4)) { shouting = true } }
             Task { try? await Task.sleep(for: .seconds(2.1)); withAnimation(.easeOut(duration: 0.2)) { shouting = false } }
             cheer()          // the confetti fall with the celebration, right after
-        } else if road.stops.contains(where: { $0.steps > before && $0.steps <= store.steps }) {
+        } else if !bed.isDown, road.stops.contains(where: { $0.steps > before && $0.steps <= store.steps }) {
             cheer()
         }
     }
 
     /// The line VoiceOver has not said yet; interrupted, at the next opening.
     private func tell() {
-        guard untold, ready, !remote.isWalking, let line = store.sloLine else { return }
+        guard untold, ready, !remote.isWalking, !unsettled, let line = store.sloLine else { return }
         untold = false
         UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase))
     }
 
     /// The bubble makes room for the jump.
     private func cheer() {
+        guard !bed.isDown, !bed.isMoving else { return }
         remote.gesture(.cheers)
         withAnimation(.easeOut(duration: 0.2)) { jumping = true }
         Task {
@@ -407,18 +492,21 @@ struct HomeView: View {
     }
 
     private func touch() {
+        guard !unsettled || away else { return }
         Haptic.light()
+        if bed.isDown, !still { nudges += 1 }
         if away { remote.back() }
         remote.gesture(.touched)
         store.touchSlo()
         // asleep her words stay the same: VoiceOver says them again
-        if store.isSloAsleep(), !remote.isWalking, let line = store.sloLine { UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase)) }
+        if bed.isDown, let line = store.sloLine { UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase)) }
     }
 
     /// Her mouth moves for as long as one reads.
     private func speak(after delay: Double = 0) {
         Task {
             try? await Task.sleep(for: .seconds(delay))
+            guard !bed.isDown, !bed.isMoving else { return }
             remote.talk(true)
             try? await Task.sleep(for: .seconds(min(3, 0.6 + Double(store.sloLine.map { L10n.plain($0.phrase).count } ?? 0) * 0.035)))
             remote.talk(false)
@@ -435,9 +523,11 @@ struct HomeView: View {
     }
 
     @ViewBuilder private func interface(_ l: HomeLayout) -> some View {
-        let u = l.u, asleep = store.isSloAsleep()
+        let u = l.u, down = bed.shell.isDown
         // what is over the bubble: the signs and the two buttons
-        let over = l.top + 122 * u, room = max(70, l.head - 20 - over)
+        let over = l.top + 122 * u, head = down ? l.feet - Self.lying * u : l.head
+        // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
+        let room = max(70, head - 20 - over - (down ? Self.zeds * u : 0))
         if away {
             backButton(l).transition(.opacity).accessibilitySortPriority(10)
         } else {
@@ -445,10 +535,8 @@ struct HomeView: View {
                 ComicCanvas(area: CGRect(x: 0, y: 320, width: 270, height: 130), u: u) { [halftone] in $0.shout(L10n.text(SloVoice.flagShout).uppercased(), dots: halftone) }
                     .offset(y: l.base).transition(still ? .opacity : .scale(scale: 0.7, anchor: UnitPoint(x: 0.3, y: 0.5)).combined(with: .opacity))
             } else if let line = store.sloLine, speaking {
-                // asleep, her «z» go up from her head (they are in her drawing): the bubble stays over them
-                let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
-                let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
-                bubble(line, u: u, short: l.short, largest: tiny ? .xLarge : .accessibility1)
+                bubble(line, u: u, short: l.short)
+                    .modifier(Jump(times: nudges, anchor: .bottomLeading, much: 1.05))
                     // her offer is a button, also for VoiceOver; before the frames, or it would be touched where it is not
                     .contentShape(Rectangle())
                     .onTapGesture { if line.id == SloVoice.offerId { openRecap() } }
@@ -462,13 +550,13 @@ struct HomeView: View {
             }
             if let recap = store.recapPlate { plate(recap, l).transition(.opacity) }
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
-            Color.clear.frame(width: 120 * u, height: 187 * u)
+            Color.clear.frame(width: (down ? 140 : 120) * u, height: (down ? Self.lying : 187) * u)
                 .allowsHitTesting(false)
                 .accessibilityElement().accessibilityLabel("Slo").accessibilityHint(L10n.plain("home.touch.vo"))
                 .accessibilityAddTraits(.isButton).accessibilityAction { touch() }
                 .accessibilityAction(named: Text(verbatim: L10n.text(HomeTexts.ahead))) { lookAhead() }
                 .accessibilitySortPriority(8)
-                .offset(x: 52 * u, y: l.head)
+                .offset(x: (down ? 33 : 52) * u, y: head)
         }
         // without Health, or before it is read for the first time, the streak is not known: no «0 days»
         if store.knowsStreak { TopSigns(streak: streak, jumps: streakJumps, jolly: jolly, jollyJumps: jollyJumps, large: large, u: u).offset(y: l.top) }
@@ -518,18 +606,17 @@ struct HomeView: View {
         }
     }
 
-    /// `largest`: how far the words follow «Larger Text»; less where they would not fit whole.
-    private func bubble(_ line: SloLine, u: CGFloat, short: Bool, largest: DynamicTypeSize) -> some View {
+    private func bubble(_ line: SloLine, u: CGFloat, short: Bool) -> some View {
         Group {
             if large {
                 // the largest letters with which the sentence is whole
                 ViewThatFits(in: .vertical) {
-                    ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small].filter { $0 <= largest }, id: \.self) { size in
+                    ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small], id: \.self) { size in
                         said(line, u: u, short: short).fixedSize(horizontal: false, vertical: true).dynamicTypeSize(size)
                     }
                 }
             } else {
-                said(line, u: u, short: short).dynamicTypeSize(...largest)
+                said(line, u: u, short: short).dynamicTypeSize(...DynamicTypeSize.accessibility1)
             }
         }
         .id(line.id)
@@ -648,11 +735,12 @@ private struct TopSigns: View {
 private struct Jump: ViewModifier {
     let times: Int
     let anchor: UnitPoint
+    var much = 1.12
     func body(content: Content) -> some View {
         content.keyframeAnimator(initialValue: 1.0, trigger: times) { view, scale in
             view.scaleEffect(scale, anchor: anchor)
         } keyframes: { _ in
-            CubicKeyframe(1.12, duration: 0.12)
+            CubicKeyframe(much, duration: 0.12)
             SpringKeyframe(1, duration: 0.4, spring: .bouncy)
         }
     }

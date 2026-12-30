@@ -185,14 +185,14 @@ final class PaintedRoad {
 
     /// The fireworks of an opening (`Fireworks`); nil: none. In front of the moon, or, where the mountain takes the sky, of the mountain.
     func fire(_ show: Int?, still: Bool) {
-        let low = !here.moon
-        if fires.layer.superlayer == nil || low != firesLow, groups.count > 1 {
-            firesLow = low
-            if low { layer.insertSublayer(fires.layer, above: groups[1]) } else { layer.insertSublayer(fires.layer, above: moon) }
+        let low = !here.moon, tight = low && here.feet - here.top < 470 * here.size.width / 393
+        if fires.layer.superlayer == nil || low != firesLow.low || tight != firesLow.tight, groups.count > 1 {
+            firesLow = (low, tight)
+            if tight, let houses { layer.insertSublayer(fires.layer, above: groups[houses]) } else if low { layer.insertSublayer(fires.layer, above: groups[1]) } else { layer.insertSublayer(fires.layer, above: moon) }
         }
-        fires.lay(show, still: still, at: Fireworks.Place(width: here.size.width, road: here.feet - map.feet * z, top: here.top, z: z, low: low))
+        fires.lay(show, still: still, at: Fireworks.Place(width: here.size.width, road: here.feet - map.feet * z, top: here.top, z: z, low: low, tight: tight))
     }
-    private var firesLow = false
+    private var firesLow = (low: false, tight: false)
 
     private func clear() {
         generation += 1                                 // what is being read is not wanted any more

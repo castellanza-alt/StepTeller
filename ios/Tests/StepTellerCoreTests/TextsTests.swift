@@ -36,11 +36,12 @@ final class TextsTests: XCTestCase {
         // «Anteprima» is only in the app from TestFlight, in Italian or in English (T-082)
         "Coming.swift": ["Anteprima", "Preview", "Vedi le novità in arrivo", "See what's coming", "Carnevale a Venezia", "Carnival in Venice", "Anno della Capra",
                          "Year of the Goat", "San Valentino a Parigi", "Valentine's Day in Paris", "it", "zh", "ko", "en", "dal", "al", "  to ", "Capodanno: fuochi e il tuo ", "New Year: fireworks and your ", "newyear.",
+                         "guscio", "~", "Slo si addormenta", "Slo falls asleep", "ogni sera dalle 22", "every evening from 10 pm",
                          ", in cinese e coreano", ", in Chinese and Korean"],
         "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
-        "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
+        "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "guscio", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
         "IntroScene.swift": ["Entrata", "accessorio", "intro", "notte", "slo-entrata.riv: "],
         // the log, for who develops
         "EventNotifier.swift": ["events", "events:  marked, not sent (on: , allowed: , app open: )", "events:  sent", " for 08:00", "events:  withdrawn, no longer true"],

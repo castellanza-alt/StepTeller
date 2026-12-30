@@ -3,10 +3,10 @@ import Foundation
 /// «Anteprima» in Settings (T-082, D-093): what is coming, before its day. Only in the app from TestFlight: in the store's nothing is listed and what
 /// was saved does not count. On this phone only, never in iCloud's values or in the Backup.
 public struct Coming: Equatable, Sendable {
-    /// One of the feasts of the table, in whatever language it is seen; or New Year's Eve, which comes back every year (T-086).
+    /// One of the feasts of the table, in whatever language it is seen; or New Year's Eve, which comes back every year (T-086); or Slo going to sleep.
     public struct Item: Identifiable, Equatable, Sendable {
         public let id: String
-        /// nil: New Year's Eve.
+        /// nil: New Year's Eve, or her sleep.
         public let feast: Feast?
         let days: ClosedRange<String>
         /// Of the languages that stand for all in the table, those that see it.
@@ -32,6 +32,9 @@ public struct Coming: Equatable, Sendable {
         return Item(id: "newyear.\(new.ending)", feast: nil, days: new.days, languages: Set(readers))
     }
 
+    /// Slo falls asleep in her shell (T-085), to see it at any hour. Out in 2.3: to be taken away in 2.4, with `isSleep`, `sleeps`, `SloBed.napDue` and `StepsStore.naps`.
+    static let sleep = Item(id: "guscio", feast: nil, days: ""..."~", languages: Set(readers))
+
     private let isTestFlight: Bool
     public private(set) var isOn = false
     /// The id of the one chosen; none chosen yet: the next one.
@@ -50,7 +53,7 @@ public struct Coming: Equatable, Sendable {
     /// What can be chosen today: one that is over leaves the list. Empty: there is no section.
     public func items(_ date: Date, calendar: Calendar) -> [Item] {
         guard isTestFlight else { return [] }
-        return ([Self.newYear(date, calendar: calendar)].compactMap { $0 } + Self.left(DayKey.of(date, calendar: calendar))).sorted { $0.days.lowerBound < $1.days.lowerBound }
+        return [Self.sleep] + ([Self.newYear(date, calendar: calendar)].compactMap { $0 } + Self.left(DayKey.of(date, calendar: calendar))).sorted { $0.days.lowerBound < $1.days.lowerBound }
     }
     static func left(_ today: String) -> [Item] { all.filter { $0.days.upperBound >= today } }
 
@@ -62,8 +65,13 @@ public struct Coming: Equatable, Sendable {
 
     /// New Year's Eve is the one chosen: its sky and its words at any hour.
     public func newYear(_ date: Date, language: String, calendar: Calendar) -> NewYear? {
-        guard isOn, let item = choice(date, language: language, calendar: calendar), item.feast == nil else { return nil }
+        guard isOn, let item = choice(date, language: language, calendar: calendar), item.feast == nil, !item.isSleep else { return nil }
         return NewYear.near(date, calendar: calendar)
+    }
+
+    /// Her sleep is the one chosen: at each return to the Home she lies down, sleeps a little and gets up.
+    public func sleeps(_ date: Date, language: String, calendar: Calendar) -> Bool {
+        isOn && choice(date, language: language, calendar: calendar)?.isSleep == true
     }
 
     /// What the app shows instead of today's; none: today's.
@@ -115,8 +123,11 @@ extension Coming {
 }
 
 extension Coming.Item {
+    var isSleep: Bool { id == Coming.sleep.id }
+
     public func title(_ language: String) -> String {
         let italian = Coming.isItalian(language)
+        if isSleep { return italian ? "Slo si addormenta" : "Slo falls asleep" }
         switch feast {
         case .carnival: return italian ? "Carnevale a Venezia" : "Carnival in Venice"
         case .goat: return italian ? "Anno della Capra" : "Year of the Goat"
@@ -130,6 +141,7 @@ extension Coming.Item {
     /// «dal 10 al 24 febbraio», and who sees it if not everyone does.
     public func when(_ language: String) -> String {
         let italian = Coming.isItalian(language)
+        if isSleep { return italian ? "ogni sera dalle 22" : "every evening from 10 pm" }
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = Locale(identifier: italian ? "it" : "en")
         func parts(_ key: String) -> (month: String, day: Int) {

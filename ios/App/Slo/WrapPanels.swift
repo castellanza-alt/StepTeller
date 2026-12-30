@@ -61,6 +61,7 @@ struct WrapPanelView: View {
     let size: CGSize, safeTop: CGFloat
     /// While the number counts up; nil: it is there at once.
     var counted: ClosedRange<Date>?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let l = WrapLayout(panel.kind, size: size, safeTop: safeTop), u = l.u, kind = panel.kind
@@ -74,9 +75,13 @@ struct WrapPanelView: View {
                 cg.wrapProp(panel, l)
             }
             if kind != .cover { number(l) }
-            if kind != .cover, !panel.text.isEmpty { paper(l) }
             slo(l)
-            bubbles(l)
+            if typeSize <= .xLarge {
+                if hasPaper { paper(l).offset(y: l.paper * u) }
+                bubbles(l).frame(height: (l.head - 14) * u, alignment: .bottomLeading)
+            } else {
+                largeWords(l)
+            }
             ComicCanvas(area: CGRect(x: 0, y: 0, width: 393, height: l.height), u: u) { [at, count] in $0.wrapSigns(at, of: count, l) }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
@@ -108,10 +113,39 @@ struct WrapPanelView: View {
         }
     }
 
-    private func paper(_ l: WrapLayout) -> some View {
+    private var hasPaper: Bool { panel.kind != .cover && !panel.text.isEmpty }
+
+    /// Very large text: the largest letters with which the paper and what Slo says are whole, and cover neither her nor the months.
+    @ViewBuilder private func largeWords(_ l: WrapLayout) -> some View {
+        let end = l.head - 14
+        if panel.kind == .month {
+            fitted(l, l.paper, l.paper + (l.short ? 58 : 64), .top) { paper(l, whole: $0) }
+            fitted(l, l.paper + (l.short ? 198 : 228), end) { _ in bubbles(l) }
+        } else if hasPaper {
+            fitted(l, l.paper, end) { whole in
+                VStack(alignment: .leading, spacing: 0) { paper(l, whole: whole); Spacer(minLength: 12 * l.u); bubbles(l) }
+            }
+        } else {
+            fitted(l, l.number + (panel.kind == .cover ? 20 : 40), end) { _ in bubbles(l) }
+        }
+    }
+
+    /// Between two heights of the panel. `words` gets false for the usual letters, the last resort.
+    private func fitted(_ l: WrapLayout, _ from: CGFloat, _ to: CGFloat, _ side: VerticalAlignment = .bottom, @ViewBuilder _ words: @escaping (Bool) -> some View) -> some View {
+        let sizes = [DynamicTypeSize.accessibility2, .accessibility1, .xxxLarge, .xxLarge].filter { $0 <= typeSize }
+        return ViewThatFits(in: .vertical) {
+            ForEach(sizes, id: \.self) { words(true).dynamicTypeSize($0) }
+            words(false).dynamicTypeSize(.xLarge)
+        }
+        .frame(width: 393 * l.u, height: max(1, to - from) * l.u, alignment: Alignment(horizontal: .leading, vertical: side))
+        .offset(y: from * l.u)
+    }
+
+    private func paper(_ l: WrapLayout, whole: Bool = false) -> some View {
         let u = l.u
         return Text(panel.text).slo(l.short ? 18 : 20, .heavy).foregroundStyle(Comic.ink)
-            .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.75)
+            .multilineTextAlignment(.center).lineLimit(whole ? nil : 2).minimumScaleFactor(0.75)
+            .fixedSize(horizontal: false, vertical: whole)
             .padding(EdgeInsets(top: 9 * u, leading: 15 * u, bottom: 11 * u, trailing: 15 * u))
             .background {
                 let shape = RoundedRectangle(cornerRadius: 4 * u)
@@ -120,7 +154,6 @@ struct WrapPanelView: View {
             .frame(maxWidth: 357 * u)
             .rotationEffect(.degrees(-1.5))
             .frame(width: 393 * u)
-            .offset(y: l.paper * u)
     }
 
     private func slo(_ l: WrapLayout) -> some View {
@@ -143,7 +176,6 @@ struct WrapPanelView: View {
             }
         }
         .frame(maxWidth: (l.short ? 326 : 310) * u, alignment: .bottomLeading)
-        .frame(height: (l.head - 14) * u, alignment: .bottomLeading)
         .offset(x: 16 * u)
     }
 }
@@ -269,7 +301,8 @@ extension CGContext {
         gradient(box(-68, 38), Comic.buttonTop, Comic.buttonLow)
         ink(box(-68, 136), nil, 3.6); ink(box(-68, 38), nil, 3.6)
         let m = month.uppercased(), s = min(24, 24 * 100 / max(1, ComicType.width(m, 24)))
-        letters(m, 0, -40, s, edge: 5, anchor: .middle)
+        // the close strokes of 月 want a thinner edge
+        letters(m, 0, -40, s, edge: m.unicodeScalars.contains { $0.value > 0x2E80 } ? 3 : 5, anchor: .middle)
         letters(day, 0, 52, min(84, 84 * 104 / max(1, ComicType.width(day, 84))), Comic.ink, anchor: .middle)
         for x in [CGFloat(-34), 34] { ink(CGPath(roundedRect: CGRect(x: x - 5, y: -80, width: 10, height: 22), cornerWidth: 5, cornerHeight: 5, transform: nil), Comic.white, 3) }
     }

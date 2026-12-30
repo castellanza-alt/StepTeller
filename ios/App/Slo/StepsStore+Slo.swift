@@ -41,7 +41,7 @@ extension StepsStore {
         return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: minute,
                       streak: streak.streak, willUseJolly: streak.todayWouldUseJolly, willBreak: streak.todayWouldBreak,
                       hasData: !lacksData, stepsBefore: stepsBefore,
-                      standing: usual?.usual.standing(steps: steps, at: now, calendar: .current), staysUp: newYearNight(now) != nil || NewYear.staysUp(now, calendar: .current))
+                      standing: usual?.usual.standing(steps: steps, at: now, calendar: .current), staysUp: newYearNight(now) != nil || Bedtime.staysUp(now, calendar: .current))
     }
 
     /// With made-up steps (Debug) the usual is made up too, and never saved.
@@ -72,14 +72,6 @@ extension StepsStore {
         if sloLine != nil { updateSloLine() }
     }
 
-    func isSloAsleep(now: Date = AppClock.now()) -> Bool {
-        guard !lacksData else { return false }          // she is asking for something: awake at any hour
-        // the last evening of the year only here: in the widgets she goes to bed as always (D-091)
-        guard newYearNight(now) == nil, !NewYear.staysUp(now, calendar: .current) else { return false }
-        let t = Calendar.current.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
-        return SloDay.sleeps(minuteOfDay: m, done: plan.isDone)
-    }
-
     private func dayNumber(_ now: Date) -> Int { Int(Calendar.current.startOfDay(for: now).timeIntervalSinceReferenceDate / 86_400) }
 
     /// Same phrase, with the numbers of now, while the situation is the same today; otherwise another one.
@@ -87,6 +79,12 @@ extension StepsStore {
         if let until = touchLineUntil, Date() < until { return }
         touchLineUntil = nil
         guard knowsToday else { return }
+        if history.refreshedAt != nil, defaults.bool(forKey: Keys.lacking) != lacksData { defaults.set(lacksData, forKey: Keys.lacking) }
+        if naps(now), isSloAsleep(now: now) {
+            let line = SloVoice.asleep(name: userName)
+            if sloLine != line { sloLine = line }
+            return
+        }
         let day = sloDay(now: now)
         if let line = news(now: now) ?? newYearNight(now).flatMap({ SloVoice.greets(day) ? SloVoice.greeting($0) : nil }) {
             if sloLine != line { sloLine = line }

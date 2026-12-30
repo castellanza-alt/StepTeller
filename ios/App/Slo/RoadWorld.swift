@@ -14,7 +14,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         var feet: CGFloat = 640
         /// Whether the moon has room over the mountain.
         var moon = true
-        var asleep = false
+        /// Standing, or in her shell (T-085). Who sets it knows that she is not walking.
+        var shell = SloBed.Shell.up
         /// What comes down from the sky today (`Feast`).
         var falls = Feast.Falls.snow
         var wear = Feast.Wear.nothing
@@ -185,8 +186,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         }
         slo.light = new.light
         slo.wear = new.wear
-        slo.asleep = new.asleep && !isWalking && backing == nil && !(old.party && !new.party && forward > 0)
         slo.calm = new.still
+        slo.shell = new.shell
         build()
         if old.feet != new.feet || old.focus != new.focus || old.forward != new.forward { arrange(from: old, wasAt) }
         if old.size != new.size {
@@ -247,7 +248,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             // a new day, a new goal: she is elsewhere at once, and the landscape changes with a fade
             if abs(end - at) > (scene.still ? 0.5 : 9), window != nil { fadeAway() }
             walk = nil
-            if backing == nil { slo.walking = false; slo.asleep = scene.asleep && forward == scene.forward }
+            if backing == nil { slo.walking = false }
             at = end
             if !loose { camera = home; glide = nil; homing = nil }
             settle(now: true)
@@ -265,7 +266,6 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         if !loose, homing == nil { camera = home }
         walk = Move(from: from, to: end, start: CACurrentMediaTime() + wait,
                     duration: min((end - from) / speed + SloFigure.blend, Self.longest - wait), pace: .steps(SloFigure.blend))
-        slo.asleep = false
         slo.running = runs
         settle(now: !going)          // she may start far from the last picture
         onWalk(0, 0)
@@ -411,7 +411,6 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         settle()
         if arrived {
             slo.walking = false
-            slo.asleep = scene.asleep
             onArrive()
         }
         if !isWalking, glide == nil, homing == nil { link?.invalidate(); link = nil }
@@ -547,7 +546,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         mirrored = false
         forward = scene.forward
         slo.layer.removeAllAnimations()
-        if walk == nil { slo.walking = false; slo.asleep = scene.asleep }
+        if walk == nil { slo.walking = false }
         layoutSlo()
     }
 
@@ -702,7 +701,9 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         let p = tap.location(in: self)
         let z = z * zoom
         let feet = CGPoint(x: slo.center.x, y: scene.feet)
-        if CGRect(x: feet.x - 62 * z, y: feet.y - 180 * z, width: 124 * z, height: 190 * z).contains(p) { onTouchSlo() }
+        // lying she is longer and lower
+        let body = slo.shell.isDown ? CGRect(x: -86, y: -105, width: 154, height: 115) : CGRect(x: -62, y: -180, width: 124, height: 190)
+        if body.applying(CGAffineTransform(scaleX: z, y: z)).offsetBy(dx: feet.x, dy: feet.y).contains(p) { onTouchSlo() }
         else if away { returnLater() }
     }
 
@@ -846,6 +847,8 @@ final class WorldRemote {
     var isWalking: Bool { world?.isWalking ?? false }
     func back() { world?.returnToSlo() }
     var isAway: Bool { world?.isAway ?? false }
+    /// Slo is still a picture, and the animated one is coming.
+    var isLoading: Bool { world?.slo.isLoading ?? false }
     /// The next stop, the flag (1), or with the day done (`nil`) back at home.
     func ahead(to fraction: Double?) { world?.lookAhead(to: fraction) }
 

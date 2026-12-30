@@ -74,6 +74,8 @@ final class StepsStore {
     var coming: Coming { didSet { if coming != oldValue { defaults.set(coming.saved, forKey: Keys.coming) } } }
     /// The greeting of the new year already said since the app was opened (T-086): midnight has another.
     @ObservationIgnored var greeted: NewYear?
+    /// Her sleep in the Home (T-085).
+    let bed = SloBed()
     /// Another choice in «Anteprima»: her words count as new, even if they are the same.
     var newsTurn = 0
     /// The year just walked, and what it was counted from (T-086).
@@ -147,6 +149,10 @@ final class StepsStore {
         static let coming = "stepteller.slo.coming"
         /// Whether Slo has already offered to tell the year (`NewYear.Memory`, T-086).
         static let recap = "stepteller.slo.recap"
+        /// The last night in which Slo has lain down and the last morning in which she has got up (`Bedtime`, T-085).
+        static let bed = "stepteller.slo.bed"
+        /// Health had no steps to give when the app was last open: known before it answers (T-085).
+        static let lacking = "stepteller.slo.lacking"
     }
 
 

@@ -51,7 +51,7 @@ struct RootView: View {
     private let debugPath: Onboarding.Path?
     private let debugScreen: Int?
 
-    init() {
+    init(_ store: StepsStore) {
         var first: AppPage?
         var skip = false, path: Onboarding.Path?, screen: Int?
         #if DEBUG
@@ -77,7 +77,10 @@ struct RootView: View {
         skipIntro = skip
         debugPath = path
         debugScreen = screen
-        if launches, Opening.showsFace(introDone: done, sloMet: met, meetsAgain: meets), Onboarding.showsCloseUp {
+        let meetsHer = path != nil || (!skip && (!done || !met || meets))
+        if !Self.opened, !meetsHer { store.openBed() }
+        // asleep, or about to be seen getting up: her face, awake, would make no sense (D-098)
+        if launches, !store.bed.isDown, Opening.showsFace(introDone: done, sloMet: met, meetsAgain: meets), Onboarding.showsCloseUp {
             _face = State(initialValue: OpeningFace())
             IntroScene.prepare()
         }
@@ -170,7 +173,7 @@ struct RootView: View {
         .onChange(of: show.now) { _, _ in markSeen() }
         .task {
             await FirstFrame.drawn()
-            if let face, await face.isReady() {
+            if let face, !store.bed.isDown, await face.isReady() {
                 withAnimation(.easeOut(duration: OpeningFace.melts)) { launching = false }
                 await face.play()
             } else {
@@ -273,6 +276,7 @@ struct RootView: View {
         }
         // also when she could not come in: the introduction is not shown again for this
         UserDefaults.standard.set(true, forKey: Onboarding.enteredKey)
+        store.metAwake()
         Task {
             // time to draw the Home behind the picture
             try? await Task.sleep(for: .seconds(0.25))
@@ -336,7 +340,12 @@ extension RootView {
     private func callParty() {
         #if DEBUG
         // `-stepteller.debugCelebrate goal|used|last|earned|gift`: that card, at once
-        if let card = UserDefaults.standard.string(forKey: "stepteller.debugCelebrate"), onStage == nil, store.steps > 0, page == nil {
+        if let card = UserDefaults.standard.string(forKey: "stepteller.debugCelebrate"), onStage == nil, !partyComing, store.steps > 0, page == nil {
+            if store.bed.isDown {
+                partyComing = true
+                Task { while !launched { try? await Task.sleep(for: .seconds(0.1)) }; await wakeHer(); partyComing = false; callParty() }
+                return
+            }
             let day = DayKey.of(AppClock.now(), minusDays: card == "used" ? 9 : 1, calendar: .current)
             switch card {
             case "used", "last": raise(.jolly(JollyPopupItem(event: StreakEvent(kind: .jollyUsed, day: day, streak: 22, jolly: card == "used" ? 2 : 0), count: 1)))
@@ -353,6 +362,7 @@ extension RootView {
             // the walk starts with the steps, and at launch after the blue
             try? await Task.sleep(for: .seconds(still ? 0.3 : 0.6))
             while !launched { try? await Task.sleep(for: .seconds(0.1)) }
+            await wakeHer()
             while remote.isWalking {
                 while remote.isWalking { try? await Task.sleep(for: .seconds(0.2)) }
                 // time for what she does when she arrives
@@ -363,6 +373,16 @@ extension RootView {
             guard onStage == nil, !flagWaits, let item = nextParty() else { return }
             raise(item)
         }
+    }
+
+    /// Asleep, she gets up first: what she is told before she stands is lost (T-085).
+    private func wakeHer() async {
+        guard store.bed.isDown else { return }
+        store.standUp(still: still)
+        try? await Task.sleep(for: .seconds(still ? 0.3 : 0.1))
+        while store.bed.isMoving { try? await Task.sleep(for: .seconds(0.05)) }
+        // the walk that waited for her begins now
+        try? await Task.sleep(for: .seconds(0.1))
     }
 
     /// Slo takes the flag now: her shout opens the celebration.

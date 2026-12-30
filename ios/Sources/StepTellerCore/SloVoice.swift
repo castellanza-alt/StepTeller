@@ -78,9 +78,8 @@ public struct SloDay: Sendable, Equatable {
     public static func isNight(minuteOfDay m: Int) -> Bool { m >= 22 * 60 || m < 6 * 60 + 30 }
     public var isNight: Bool { Self.isNight(minuteOfDay: minuteOfDay) }
 
-    /// Slo goes to bed at 22:00, with the flag taken at 20:30. After midnight she is up: the new day has begun and she says
-    /// she is there, whenever one wants.
-    public static func sleeps(minuteOfDay m: Int, done: Bool) -> Bool { m >= (done ? 20 * 60 + 30 : 22 * 60) }
+    /// Slo goes to bed at 22:00, with the flag taken at 20:30, and sleeps until 6:30 (D-094): `Bedtime` has the exceptions.
+    public static func sleeps(minuteOfDay m: Int, done: Bool) -> Bool { m >= (done ? 20 * 60 + 30 : 22 * 60) || m < Bedtime.wakes }
 
     /// First match wins.
     public var situation: SloSituation {
@@ -199,14 +198,19 @@ public enum SloVoice {
         case .riskWithoutJolly: return [push, Phrase("slo.risk", .number(left), .number(d.streak + 1), plural: left)]
         case .riskWithJolly: return [ten, Phrase("slo.risk.jolly")]
         case .night:
-            // after midnight the new day has begun: nothing about tomorrow
-            if d.minuteOfDay < 12 * 60 { return [newDay] }
-            return [named(name, Phrase("slo.night")) { Phrase("slo.night.name", $0) }] + (d.steps < d.goal ? [Phrase("slo.night.missed")] : [])
+            // after midnight the new day has begun: up, she says she is there; asleep, nothing about the day that is over
+            let after = d.minuteOfDay < 12 * 60
+            if after, d.staysUp { return [newDay] }
+            return [goodnight(name)] + (d.steps < d.goal && !after ? [Phrase("slo.night.missed")] : [])
         case .done:
             return [taken(name: name, address: address)]
         case .beyond: return [Phrase("slo.beyond", .number(d.steps - d.goal))]
         }
     }
+
+    /// Her words when she sleeps at any hour, in «Anteprima».
+    public static func asleep(name: String?) -> SloLine { SloLine(id: "\(SloSituation.night.rawValue).0", phrase: goodnight(name)) }
+    private static func goodnight(_ name: String?) -> Phrase { named(name, Phrase("slo.night")) { Phrase("slo.night.name", $0) } }
 
     private static func taken(name: String?, address: Address) -> Phrase {
         switch address {

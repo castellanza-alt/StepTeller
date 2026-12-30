@@ -54,6 +54,7 @@ miglia/km, 10 lingue, introduzione al primo avvio, copia in iCloud e Backup manu
 ## 5. Aperto
 | # | Cosa | Stato | Compito |
 |---|---|---|---|
+| 9 | **Scadenza Apple, aprile 2027:** si caricano solo app compilate con l'SDK di iOS 27, cioè Xcode 27 o successivo (avviso 90725 al caricamento della 1.279.1 e della 1.280.1). Le build su GitHub usano Xcode 26.3 | da fare entro marzo 2027: passare i workflow a un Mac GitHub con Xcode 27 e ricollaudare; in locale il Developer compila già con Xcode 27.3 | da scrivere, dopo la 2.3 |
 | 4 | 1.1: invio ad Apple (Novità in 10 lingue già pronte, `RILASCIO.md`) | fatto: inviata il 17/11, approvata e pubblicata il 18/11 (rilascio automatico, non manuale: impostazione della scheda «dopo l'approvazione»); tag v1.1 su 8d5ccfb | Director |
 | 7 | 1.2 «Natale»: notifica a obiettivo raggiunto, Jolly guadagnato/usato (notifica e pop-up), tema stagionale di Natale con icona, disattivabile (D-036) | notifiche e pop-up approvati da William (18/11), testi italiani da approvare; **Natale bocciato il 18/11 e da rifare** (D-040: stivale, neve, slitta, Jolly regalo, icona, illustrazioni Higgsfield), tutto insieme: invio entro il 1° dicembre a rischio | T-004…T-006, T-014, T-015 |
 | 8 | Versione «NASTY» che insulta l'utente, alla Carrot Weather | impostazione decisa (D-044): NEAT personaggio, 3 livelli, tono da roast; T-008 da riscrivere | T-008 |

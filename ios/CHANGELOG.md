@@ -13,8 +13,8 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - Dopo mezzanotte dorme fino alle 6:30 e dice «Buonanotte» (`slo.night`), non più «Oggi sono 10.000 passi». I widget restano com'erano.
 - Mentre dorme i passi nuovi cambiano solo il numero; al mattino cammina quando è in piedi. Per una festa o una carta si alza. Toccata, si muove nel sonno.
 - Senza i dati di Salute resta sveglia; la notte di Capodanno si sdraia alle 3. Con «Riduci movimento» niente scene: dorme, ferma.
-- `slo.riv` nuovo con l'ingresso `guscio` e nove immagini `guscio_*.webp`. Le due memorie (`stepteller.slo.bed`) restano su questo iPhone, fuori da
-  iCloud e dal Backup.
+- `slo.riv` nuovo con l'ingresso `guscio` e nove immagini `guscio_*.webp`. Le memorie del sonno (`stepteller.slo.bed`, `stepteller.slo.lacking`)
+  restano su questo iPhone, fuori da iCloud e dal Backup.
 - «Anteprima», solo in TestFlight: «Slo si addormenta», la prima voce e quella scelta in partenza, a qualunque ora. Da togliere nella 2.4.
 - Difetti minori di T-086: fuochi visibili anche sui telefoni piccoli col testo molto grande, vignette del riassunto che seguono il testo grande, un punto
   di troppo per VoiceOver, 月 più aperto sul calendario, attesa più breve dei fuochi quando iOS tarda sulle notifiche.

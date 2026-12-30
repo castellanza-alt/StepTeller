@@ -66,7 +66,7 @@ quattro scene e con le pose accettate, vale questa.**
    per farlo generare.
 
 ## Parte B: nell'app (sì di William il 29/12: «SI mettila»)
-**Esce con la 2.3 (D-096).** Completata dal Director il 29/12 alle 18:45, con la 2.2 già inviata ad Apple. Prima il Designer (B1), poi il Developer (B2), poi il QA. **Il Developer non comincia finché Apple non ha risposto sulla 2.2:** se la rifiuta serve libero.
+**Esce con la 2.3 (D-096).** Completata dal Director il 29/12 alle 18:45, con la 2.2 già inviata ad Apple. Prima il Designer (B1), poi il Developer (B2), poi il QA. **La 2.2 è pubblicata dal 29/12 alle 22:14: il Developer comincia (30/12).**
 
 ### Quando succede (è quello che William ha letto prima del suo sì)
 | Momento | Che cosa si vede |
@@ -95,7 +95,7 @@ Ramo `design/T-085-guscio`, com'è. `slo.riv` è identico nella 2.2 inviata, non
 
 Valgono tutte le regole qui sopra: spesa zero, Rive solo in locale, D-092, niente resta acceso.
 
-### B2 · Developer: comincia solo quando il Director scrive che Apple ha risposto sulla 2.2
+### B2 · Developer: via libera dal 30/12/2026
 **Base:** ramo `task/T-085-guscio` da `task/T-086-capodanno`. Apre la **2.3** in `CHANGELOG.md` e `project.yml`. Da `origin/design/T-085-guscio` (3053e9d) prende `App/Slo/slo.riv`, le nove `App/Strada/slo/guscio_*.webp` e la nota `docs/design/T-085-guscio.md`:
 la sezione «Parte B1» in cima ha valori, ordine degli ingressi, durate e misure del fumetto, e non si ripete qui. `controlli/prova-b1.diff` serve solo a vedere dove si aggancia `guscio`: **non si copia**.
 
@@ -178,3 +178,5 @@ Il guscio che si vede passa da 65.700 a 120.000 px² di Slo: cresce lui e la tes
 **Accettato dal Director:** guardati il confronto a un fotogramma al secondo, discesa e risalita da vicino a dieci, le nove pose e gli accessori in movimento. Coincide col video di William; nessun pezzo in vista. Sul ramo cambiano solo `slo.riv` e le nove immagini nuove, niente widget.
 Non provati: iPhone vero; una festa che la sveglia dentro l'app; `annuisce` da sdraiata (non si manda).
 **B2 completata dal Director:** aggiunti gli incroci con faccione, passi nuovi, feste e mezzanotte (D-098). Il Developer aspetta la risposta di Apple sulla 2.2.
+
+**30/12/2026, ore 8:50, Director:** Apple ha pubblicato la 2.2 il 29/12 alle 22:14. **B2 avviata**, ramo `task/T-085-guscio` da `task/T-086-capodanno` (ef4221d).

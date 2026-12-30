@@ -14,27 +14,34 @@ final class TextsTests: XCTestCase {
     private static let allowed: [String: Set<String>] = [
         "*": ["NEAT", "Slo"],
         // the core and the app underneath: names of states, prefixes, files, formats
-        "SloVoice.swift": ["touch"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
+        "SloVoice.swift": ["feast", "newyear", "touch", "wrap"], "Phrase.swift": ["Localizable", "Widget", "notif."], "Reminder.swift": ["stepteller.reminder."],
         "RoastPlan.swift": ["roast.", "stepteller.roast."], "StreakEvents.swift": ["earned", "goal", "used", "stepteller.event."],
         "JollyPopupItem.swift": ["gift"], "BackupFile.swift": ["neat-backup"], "UsualFile.swift": ["solito.json"],
         "SharedStore.swift": ["break", "calibration", "goal", "jolly", "jolly:", "speed", "streak", "units"],
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],
+        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["hans", "ko", "zh"],
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
-        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
-        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "light", "luna"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
-        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Snow.swift": ["fall", "lands", "opacity", "sway"],
+        "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["Strada/", "cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
+        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "citta", "json", "light", "luna", "monte", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
+        "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Fireworks.swift": ["alone-", "change", "fire", "fuochi/", "fuochi/spettacolo.json", "opacity", "position", "scia", "scoppio"],
+        "FireworkShow.swift": ["a", "b", "caduta", "colori", "dopo", "durata", "basso", "fermi", "goccia", "gruppi", "lunga", "ogni", "pezzi", "punti", "quante", "quanto", "raggio", "sale", "scala", "scaletta", "spinta", "stella-", "tipi", "tipo", "una", "vita"],
+        "WrapPanels.swift": ["Strada/"], "Snow.swift": ["Strada/cade", "change", "cuore", "fall", "lands", "opacity", "rock", "stella", "sway"],
         "HourStrip.swift": ["fade"], "HomeView.swift": ["testina"], "ComicPieces.swift": ["testina"], "PageHeader.swift": ["webp"], "PanelCut.swift": ["cut"],
         "SloComponents.swift": ["fall", "tab"], "PartyView.swift": ["goal"], "HistoryView.swift": ["EEE", "storico"],
         "RootView.swift": ["oggi", "stepteller"],
+        // «Anteprima» is only in the app from TestFlight, in Italian or in English (T-082)
+        "Coming.swift": ["Anteprima", "Preview", "Vedi le novità in arrivo", "See what's coming", "Carnevale a Venezia", "Carnival in Venice", "Anno della Capra",
+                         "Year of the Goat", "San Valentino a Parigi", "Valentine's Day in Paris", "it", "zh", "ko", "en", "dal", "al", "  to ", "Capodanno: fuochi e il tuo ", "New Year: fireworks and your ", "newyear.",
+                         ", in cinese e coreano", ", in Chinese and Korean"],
         "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
-        "SloFigure.swift": ["annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
-        "IntroScene.swift": ["Entrata", "intro", "notte", "riv", "slo-entrata.riv: "],
+        "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
+        "IntroScene.swift": ["Entrata", "accessorio", "intro", "notte", "slo-entrata.riv: "],
         // the log, for who develops
         "EventNotifier.swift": ["events", "events:  marked, not sent (on: , allowed: , app open: )", "events:  sent", " for 08:00", "events:  withdrawn, no longer true"],
         "WidgetReminder.swift": ["reminder", "widget: no reminder pending for today", "widget: goal reached with  steps, reminder cancelled",
@@ -208,13 +215,25 @@ final class TextsTests: XCTestCase {
             notices.append(SloVoice.event(StreakEvent(kind: kind, day: "2026-12-21", streak: days, jolly: jolly), steps: 9_000))
         } } }
         say(HomeTexts.spoken(Plan(goal: 10_000, steps: 1, speed: 4)))
+        for new in [NewYear(ending: 2026, begun: false), NewYear(ending: 2026, begun: true)] { [new.greeting, new.offer, new.title].forEach(say) }
+        for long in [0.00005, 0.00075] {
+            let days = (0..<120).map { DayRecord(day: Date(timeIntervalSince1970: 1_768_000_000 + Double($0) * 86_400), steps: $0 % 2 == 0 ? 8_000 : 2_000, km: 5_000 * long) }
+            let recap = try XCTUnwrap(YearRecap(HistoryStats(records: days, goals: GoalHistory(), now: Date(timeIntervalSince1970: 1_798_800_000), calendar: .current), year: 2026, goal: 8_000))
+            for panel in recap.panels {
+                let words = recap.words(panel, distance: "1", monthName: "giugno", dayName: "13 giugno")
+                [words.text, words.slo].compactMap { $0 }.forEach(say)
+            }
+            say(recap.end)
+        }
         SloVoice.lines(SloDay(steps: 9_999, goal: 10_000, stepsPerMinute: 100, minuteOfDay: 20 * 60), name: nil, address: .neutral).forEach(say)
         for n in notices { say(n.title); say(n.body) }
         for back in [1, 2, 9] {
             let now = Date(), day = DayKey.of(now, minusDays: back, calendar: .current)
             say(SloVoice.jollyUsed(day: day, streak: 3, now: now, calendar: .current))
         }
-        (SloVoice.touch + [SloVoice.flagShout, HomeTexts.back, HomeTexts.ahead, HomeTexts.done, SloVoice.historyDay(.text("Sabato"), steps: 1, goal: 10_000, status: .missed, isToday: false)]).forEach(say)
+        Feast.Words.allCases.forEach { say(SloVoice.feast($0).phrase) }
+        for feast in Feast.allCases { SloVoice.touch(feast).forEach(say) }
+        (SloVoice.touch() + [SloVoice.flagShout, HomeTexts.back, HomeTexts.ahead, HomeTexts.done, SloVoice.historyDay(.text("Sabato"), steps: 1, goal: 10_000, status: .missed, isToday: false)]).forEach(say)
 
         let core = try SwiftFile.all(in: ["Sources"]).flatMap(\.literals).map(\.text).filter { app[$0] != nil }
         XCTAssertEqual(Set(core).subtracting(said).sorted(), [], "mai dette in questa prova")
@@ -256,8 +275,10 @@ final class TextsTests: XCTestCase {
                         XCTAssertNotNil(text.forms["other"], at)
                         if !["ja", "ko", "zh-Hans", "zh-Hant"].contains(language) { XCTAssertNotNil(text.forms["one"], at) }
                     }
-                    for form in text.forms.values {
-                        XCTAssertEqual(placeholders(form).sorted(), placeholders(model).sorted(), at)
+                    for (name, form) in text.forms {
+                        // «una maratona»: the one may leave the number out
+                        let missing = Set(placeholders(model)).subtracting(placeholders(form))
+                        if name != "one" || missing.count != 1 { XCTAssertEqual(placeholders(form).sorted(), placeholders(model).sorted(), at) }
                         XCTAssertEqual(form.filter { $0 == "*" }.count, model.filter { $0 == "*" }.count, at)
                         XCTAssertEqual(form.filter { $0 == "*" }.count % 2, 0, at)
                         XCTAssertFalse(form.contains("{") || form.contains("}"), at)

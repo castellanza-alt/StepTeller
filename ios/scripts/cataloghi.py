@@ -16,6 +16,7 @@ Rules:
   - {placeholder} → %1$@, %2$@… in the order of «Segnaposto» (PARAMS for the old sheet), which is the order of `Phrase`;
   - .one/.other rows → one key with plural variants, whole sentences; the number that chooses is one more argument, after the
     others (%lld, never written);
+  - a «one» may leave the number out («una maratona»): the other placeholders keep their place;
   - *…* are the red parts: as many in every language;
   - a language without the text is left out (the app shows Italian); with a translation of the old sheet, that one, to review.
 
@@ -100,7 +101,8 @@ def to_format(where, text, params, one=False, plural=False):
     if one and "{" not in text and params:
         text = re.sub(r"(?<!\d)1(?!\d)", "{" + params[0] + "}", text)
     found = re.findall(r"\{(\w+)\}", text)
-    if sorted(found) != sorted(params):
+    # «Un giorno con almeno {passi} passi»: in «one» the number may be left out
+    if sorted(found) != sorted(params) and not (one and len(params) - len(found) == 1 and set(found) < set(params)):
         sys.exit(f"{where}: segnaposto {found}, attesi {params}")
     # a plural always goes through a format, also without placeholders
     if not params and not plural:

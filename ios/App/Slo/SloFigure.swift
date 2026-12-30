@@ -31,15 +31,19 @@ final class SloFigure: UIView {
     private(set) var isLoading = true
 
     var light = SloLight.day { didSet { if light != oldValue { apply() } } }
+    /// What she has on for a feast (T-078). Her file changes it at once, so it is there before her first frame; later she changes with a fade.
+    var wear = Feast.Wear.nothing { didSet { if wear != oldValue { change() } } }
+    /// The one she is drawn with.
+    private var worn = Feast.Wear.nothing
     var walking = false { didSet { if walking != oldValue { apply() } } }
     /// Counts only while walking: long stretches at the opening.
     var running = false { didSet { if running != oldValue { apply() } } }
     var asleep = false { didSet { if asleep != oldValue { apply() } } }
     var talking = false { didSet { if talking != oldValue { apply() } } }
     /// Off screen or in the background: nothing moves.
-    var paused = true { didSet { rest(); swapIfReady() } }
+    var paused = true { didSet { rest(); swapIfReady(); change() } }
     /// Not seen yet, behind the opening face: once ready she keeps still, since two of her moving together make the other one jerk.
-    var waits = false { didSet { if waits != oldValue { rest() } } }
+    var waits = false { didSet { if waits != oldValue { rest(); change() } } }
     /// Reduce Motion: she only breathes.
     var calm = false
 
@@ -56,12 +60,20 @@ final class SloFigure: UIView {
     }
     required init?(coder: NSCoder) { fatalError() }
 
+    /// Her files. Debug: `-stepteller.debugRive <folder>`, others, from the Mac.
+    nonisolated static func file(_ name: String) -> URL? {
+        #if DEBUG
+        if let folder = UserDefaults.standard.string(forKey: "stepteller.debugRive") { return URL(fileURLWithPath: folder).appending(path: name + ".riv") }
+        #endif
+        return Bundle.main.url(forResource: name, withExtension: "riv")
+    }
+
     private func load() async {
         await FirstFrame.drawn()            // the engine's start keeps the main thread busy: the picture is on screen first
         // the road does not wait for ever, whatever the engine does: she goes on as a picture
         Task { [weak self] in try? await Task.sleep(for: .seconds(4)); self?.loaded() }
         defer { if stage == nil { loaded() } }
-        guard let url = Bundle.main.url(forResource: "slo", withExtension: "riv"), let data = try? Data(contentsOf: url) else { return }
+        guard let url = Self.file("slo"), let data = try? Data(contentsOf: url) else { return }
         do {
             let worker = try await Worker()
             let file = try await File(source: .data(data), worker: worker)
@@ -123,9 +135,41 @@ final class SloFigure: UIView {
         if let gesture = waiting { waiting = nil; perform(gesture) }
     }
 
+    private func change() {
+        guard worn != wear else { return }
+        guard shown, let stage, let inputs else { worn = wear; apply(); return }
+        // covered or away: when she is seen again
+        guard !stage.isPaused else { return }
+        worn = wear
+        var taken = false
+        let before = UIImageView(frame: bounds)
+        before.image = UIGraphicsImageRenderer(bounds: bounds).image { _ in taken = stage.drawHierarchy(in: bounds, afterScreenUpdates: false) }
+        apply()
+        guard taken else { return }
+        addSubview(before)
+        stage.alpha = 0.01
+        var begun = false
+        // first the new one under the old, then the old goes: never see-through
+        let fade = {
+            guard !begun else { return }
+            begun = true
+            UIView.animate(withDuration: 0.2, delay: 0, options: .curveEaseInOut) { stage.alpha = 1 } completion: { _ in
+                UIView.animate(withDuration: 0.25, delay: 0, options: .curveEaseInOut) { before.alpha = 0 } completion: { _ in before.removeFromSuperview() }
+            }
+        }
+        // the engine draws on another thread: once it has answered, a few frames; without an answer, all the same
+        Task {
+            _ = try? await inputs.value(of: NumberProperty(path: "luce"))
+            try? await Task.sleep(for: .milliseconds(80))
+            fade()
+        }
+        Task { try? await Task.sleep(for: .seconds(1)); fade() }
+    }
+
     private func apply() {
-        if !still.isHidden, poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light) }
+        if !still.isHidden, poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light, worn) }
         guard let inputs else { return }
+        inputs.setValue(of: NumberProperty(path: "accessorio"), to: Float(worn.rawValue))
         inputs.setValue(of: NumberProperty(path: "luce"), to: Float(light.number))
         inputs.setValue(of: BoolProperty(path: "cammina"), to: walking)
         inputs.setValue(of: BoolProperty(path: "corre"), to: running)
@@ -138,7 +182,7 @@ final class SloFigure: UIView {
         if isLoading { waiting = gesture; return }
         if shown, let inputs { inputs.fire(trigger: TriggerProperty(path: gesture.rawValue)); return }
         poseTask?.cancel()
-        still.image = WorldArt.slo(gesture == .waves ? .waving : gesture == .cheers ? .cheering : .happy, light)
+        still.image = WorldArt.slo(gesture == .waves ? .waving : gesture == .cheers ? .cheering : .happy, light, worn)
         poseTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1.8))
             guard !Task.isCancelled, let self else { return }

@@ -41,7 +41,10 @@ struct Catalogs: Sendable {
         XCTAssertEqual(text.substitutions == nil, p.plural == nil, "plurale di \(p.key)", file: file, line: line)
         if let n = text.substitutions?["n"] { XCTAssertEqual(n.argNum, p.values.count + 1, "numero del plurale di \(p.key)", file: file, line: line) }
         guard var out = p.plural.map({ text.forms[$0 == 1 ? "one" : "other"] }) ?? text.forms[""] else { XCTFail("manca una forma di \(p.key)", file: file, line: line); return "" }
-        XCTAssertEqual(Set(placeholders(out)), Set(p.values.indices.map { $0 + 1 }), "valori di \(p.key)", file: file, line: line)
+        let missing = Set(p.values.indices.map { $0 + 1 }).subtracting(placeholders(out)), number = p.plural.map { Phrase.Value.number($0) }
+        XCTAssertTrue(Set(placeholders(out)).isSubset(of: Set(p.values.indices.map { $0 + 1 })), "valori di \(p.key)", file: file, line: line)
+        // only the number of a «one» may be left out
+        XCTAssertTrue(missing.isEmpty || (p.plural == 1 && missing.map { p.values[$0 - 1] } == [number]), "valori di \(p.key)", file: file, line: line)
         var starts = false
         for (i, value) in p.values.enumerated() {
             let written: String = switch value {

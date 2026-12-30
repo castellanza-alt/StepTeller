@@ -8,6 +8,11 @@ public struct SloLine: Sendable, Equatable {
     public init(id: String, phrase: Phrase) { self.id = id; self.phrase = phrase }
     /// She says how many minutes are left to the goal: the ribbon under the road does not say it again (D-076).
     public var tellsGoalMinutes: Bool { SloTexts.goalMinutes.contains(phrase.key) }
+    /// What she says of a feast by herself.
+    public var isFeast: Bool { feastWords != nil }
+    /// Something she says by herself and only for a moment, a feast or the new year: it counts as said once it has been seen.
+    public var isNews: Bool { isFeast || id.hasPrefix(SloVoice.greetingId + ".") || id == SloVoice.offerId }
+    public var feastWords: Feast.Words? { id.hasPrefix(SloVoice.feastId + ".") ? Feast.Words(rawValue: phrase.key) : nil }
 }
 
 /// What Slo can talk about in the Home (T-048-testi).
@@ -34,13 +39,15 @@ public struct SloDay: Sendable, Equatable {
     public var stepsBefore: Int?
     /// Compared with the person's usual at this time (`Usual`); nil: not known.
     public var standing: Usual.Standing?
+    /// The one night she does not go to bed (`NewYear.staysUp`).
+    public var staysUp: Bool
 
     public init(steps: Int, goal: Int, stepsPerMinute: Double, minuteOfDay: Int, streak: Int = 0,
                 willUseJolly: Bool = false, willBreak: Bool = false, hasData: Bool = true, stepsBefore: Int? = nil,
-                standing: Usual.Standing? = nil) {
+                standing: Usual.Standing? = nil, staysUp: Bool = false) {
         self.steps = steps; self.goal = goal; self.stepsPerMinute = stepsPerMinute; self.minuteOfDay = minuteOfDay
         self.streak = streak; self.willUseJolly = willUseJolly; self.willBreak = willBreak
-        self.hasData = hasData; self.stepsBefore = stepsBefore; self.standing = standing
+        self.hasData = hasData; self.stepsBefore = stepsBefore; self.standing = standing; self.staysUp = staysUp
     }
 
     public var road: Road { Road(goal: goal) }
@@ -81,7 +88,7 @@ public struct SloDay: Sendable, Equatable {
         guard hasData else { return .noData }
         if steps >= goal {
             // from 20:30 with the flag taken she is in bed: only night words
-            if Self.sleeps(minuteOfDay: minuteOfDay, done: true) { return .night }
+            if !staysUp, Self.sleeps(minuteOfDay: minuteOfDay, done: true) { return .night }
             return steps - goal >= Self.beyondSteps ? .beyond : .done
         }
         if isNight { return .night }
@@ -121,11 +128,28 @@ public enum SloVoice {
         return all.indices.contains(i) ? SloLine(id: id, phrase: all[i]) : nil
     }
 
-    public static func touched(day: Int, avoiding last: String? = nil) -> SloLine {
-        pick("touch", touch, day: day, avoiding: last)
+    public static func touched(day: Int, feast: Feast? = nil, avoiding last: SloLine? = nil) -> SloLine {
+        let id = "touch", all = touch(feast), said = all.firstIndex { $0 == last?.phrase }          // also what she has just said by herself
+        return pick(id, all, day: day, avoiding: said.map { "\(id).\($0)" })
     }
 
-    static let touch = (SloTexts.touch + SeasonTexts.touch).map { Phrase($0) }
+    static func touch(_ feast: Feast? = nil) -> [Phrase] { (SloTexts.touch + SeasonTexts.touch(feast)).map { Phrase($0) } }
+
+    /// The phrase of a feast (T-078). It has no minutes in it: those under the road stay (`tellsGoalMinutes`).
+    public static func feast(_ words: Feast.Words) -> SloLine { SloLine(id: "\(feastId).\(words.rawValue)", phrase: Phrase(words.rawValue)) }
+    static let feastId = "feast"
+
+    // the new year (T-086)
+    public static let greetingId = "newyear", offerId = "wrap"
+    public static func greeting(_ new: NewYear) -> SloLine { SloLine(id: "\(greetingId).\(new.begun ? 1 : 0)", phrase: new.greeting) }
+    public static func offer(_ new: NewYear) -> SloLine { SloLine(id: offerId, phrase: new.offer) }
+    /// Under the fireworks her words stay those of the night, unless until ten there are still steps to push for.
+    public static func greets(_ d: SloDay) -> Bool {
+        switch d.situation {
+        case .push, .pushFar, .riskWithJolly, .riskWithoutJolly, .noData: false
+        default: true
+        }
+    }
 
     private static func pick(_ key: String, _ all: [Phrase], day: Int, avoiding last: String?) -> SloLine {
         var i = ((day % all.count) + all.count) % all.count

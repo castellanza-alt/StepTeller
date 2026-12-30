@@ -37,5 +37,28 @@ Se non la vede: `AppTransaction.shared`, ambiente `.sandbox` e verificato, letto
 - PR in bozza verso `main`, senza unire. File pesanti in `/Volumes/SSD/Temp/NEAT/t082/`, cancellati a fine compito. Niente resta acceso.
 
 ## Esito
-**Director, 28/12/2026: accettata la parte A (027bc5b, PR 104).** L'Esito del Developer è sul suo ramo. **Sì a tutte e due le scelte:** finito il Carnevale, in italiano si passa a Parigi, perché è quello che l'app farà davvero; a festa vera
+Developer, 28/12/2026. Parte A fatta; la parte B non è cominciata. Ramo `task/T-082-anteprima`, da `origin/uscita/2.2` (e6b4452) più i soli documenti di `main` (998c371).
+
+**Che cosa c'è**
+- «Anteprima» è la prima sezione di Impostazioni, con l'interruttore «Vedi le novità in arrivo». «Prova le feste» non c'è più.
+- La regola sta tutta in `Sources/StepTellerCore/Coming.swift`, che legge la tabella di `Feast.swift`: una festa nuova entra nell'elenco da sola, e l'app non si compila finché non le si dà un nome in italiano e in inglese.
+- Ordine per data d'inizio: Venezia, Capra, Parigi. Resta in elenco fino all'ultimo giorno compreso.
+- La scelta si salva in `stepteller.slo.coming`, solo sul telefono: né tra i valori di iCloud né nel file di Backup. Come tutte le preferenze dell'app, rientra però nel backup completo dell'iPhone fatto da iOS.
+- Senza TestFlight il valore salvato non si legge, l'elenco è vuoto, l'interruttore non si può accendere e non si scrive niente.
+- CHANGELOG: 2.2 «in lavorazione», riga riscritta. Note per il revisore: 3686 caratteri.
+
+**Due scelte da confermare (Director)**
+1. *La prossima in ordine di data* è la prossima fra quelle che l'app mostrerà davvero nella sua lingua. In italiano, finito il Carnevale, si passa a Parigi e non alla Capra; in cinese e coreano si parte dalla Capra.
+2. *A festa vera iniziata* parla la festa vera. Lasciando acceso il Carnevale, dal 23 gennaio Slo dice le frasi dello store nei giorni giusti, non «È Carnevale» ogni giorno fino al 9. Chi sceglie la festa in quei giorni la sente comunque una volta.
+
+**Prove**
+- 256 test: elenco prima, durante e dopo ogni festa e quando non ne resta nessuna; tabella nelle dieci lingue; scelta che resta; scelta ignorata senza TestFlight; una frase al giorno. Debug e Release si compilano.
+- Simulatori iPhone 18 Pro, SE e Pro Max, già approvati: accesa col dito e rimasta accesa dopo il riavvio su tutti e tre. Sul 18 Pro anche: scelta di Capra e San Valentino, spegnimento, riapertura come dallo store (sezione assente, Home di oggi), una sola novità, nessuna, 10 febbraio, 23 e 24 gennaio.
+- Italiano e inglese sui tre telefoni, giapponese sul 18 Pro; testo più grande su 18 Pro e SE.
+- Revisione indipendente: nessun difetto grave. Da lì vengono la scelta 2 e due test più severi. Quelle correzioni, fatte dopo, non sono state riviste.
+- **Non provato:** iPhone vero, ricevuta vera di TestFlight, VoiceOver acceso (l'albero di accessibilità è in ordine), passaggio vero da TestFlight allo store.
+
+Da sapere: la sera, quando Slo dorme, la scelta si vede subito ma la frase arriva la mattina dopo.
+
+**Director, 28/12/2026: accettata la parte A (027bc5b, PR 104).** L'Esito del Developer è qui sopra. **Sì a tutte e due le scelte:** finito il Carnevale, in italiano si passa a Parigi, perché è quello che l'app farà davvero; a festa vera
 cominciata Slo dice le frasi vere, altrimenti William proverebbe una cosa diversa dallo store. Scatti visti (Pro Max, SE, Home dopo il riavvio). La ricevuta vera di TestFlight è confermata dall'iPhone di William.

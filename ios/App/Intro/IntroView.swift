@@ -220,6 +220,11 @@ struct IntroView: View {
         s.size = l.k
         s.hidden = !present
         s.appears = appears
+        // as in the Home that comes after
+        let feast = store.feast()
+        s.falls = feast?.falls ?? .snow
+        s.wear = feast?.wear ?? .nothing
+        s.backdrop = feast?.backdrop(language: L10n.language)
         s.start = place
         s.end = place
         s.still = still
@@ -336,6 +341,8 @@ struct IntroView: View {
     /// if two of its lines would not be seen.
     private func bubble(_ l: Layout) -> some View {
         let words = words(short: l.short)
+        // over the far side of her head; with the hood, between the two horns
+        let tip: CGFloat = store.feast()?.wear == .hood ? 13 : 27
         return ZStack(alignment: .bottomLeading) {
             if let words {
                 // its whole height, whatever room there is
@@ -344,7 +351,7 @@ struct IntroView: View {
                         .onGeometryChange(for: Tall.self) { [page] in Tall(page: page, height: $0.size.height) } action: { tall in measured { bubbles[tall.page] = max(bubbles[tall.page] ?? 0, tall.height) } }
                 }
                 .hidden().accessibilityHidden(true).allowsHitTesting(false)
-                Bubble(tail: (Self.x + 27 * l.k) * l.u - 22, tight: l.short) {
+                Bubble(tail: (Self.x + tip * l.k) * l.u - 22, tight: l.short) {
                     ViewThatFits(in: .vertical) {
                         words.reading($reading)
                         ForEach([DynamicTypeSize.accessibility1, .xxxLarge, .xxLarge, .xLarge, .large, .medium, .small, .xSmall].filter { $0 <= min(type, largest(l)) }, id: \.self) { size in
@@ -653,7 +660,7 @@ struct IntroView: View {
                     try? await Task.sleep(for: .milliseconds(100))
                     if Task.isCancelled { return }
                 }
-                scene.load(night: c.isNight)
+                scene.load(night: c.isNight, wear: store.feast()?.wear ?? .nothing)
                 // ten seconds on screen without an answer from the engine: the story starts without it
                 var waited = 0
                 while scene.state == .loading, waited < 200 {

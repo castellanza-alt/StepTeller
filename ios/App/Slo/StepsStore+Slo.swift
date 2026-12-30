@@ -41,7 +41,7 @@ extension StepsStore {
         return SloDay(steps: steps, goal: goal, stepsPerMinute: plan.cadence, minuteOfDay: minute,
                       streak: streak.streak, willUseJolly: streak.todayWouldUseJolly, willBreak: streak.todayWouldBreak,
                       hasData: !lacksData, stepsBefore: stepsBefore,
-                      standing: usual?.usual.standing(steps: steps, at: now, calendar: .current))
+                      standing: usual?.usual.standing(steps: steps, at: now, calendar: .current), staysUp: newYearNight(now) != nil || NewYear.staysUp(now, calendar: .current))
     }
 
     /// With made-up steps (Debug) the usual is made up too, and never saved.
@@ -74,6 +74,8 @@ extension StepsStore {
 
     func isSloAsleep(now: Date = AppClock.now()) -> Bool {
         guard !lacksData else { return false }          // she is asking for something: awake at any hour
+        // the last evening of the year only here: in the widgets she goes to bed as always (D-091)
+        guard newYearNight(now) == nil, !NewYear.staysUp(now, calendar: .current) else { return false }
         let t = Calendar.current.dateComponents([.hour, .minute], from: now), m = (t.hour ?? 0) * 60 + (t.minute ?? 0)
         return SloDay.sleeps(minuteOfDay: m, done: plan.isDone)
     }
@@ -85,7 +87,12 @@ extension StepsStore {
         if let until = touchLineUntil, Date() < until { return }
         touchLineUntil = nil
         guard knowsToday else { return }
-        let today = DayKey.of(now, calendar: .current), day = sloDay(now: now)
+        let day = sloDay(now: now)
+        if let line = news(now: now) ?? newYearNight(now).flatMap({ SloVoice.greets(day) ? SloVoice.greeting($0) : nil }) {
+            if sloLine != line { sloLine = line }
+            return
+        }
+        let today = DayKey.of(now, calendar: .current)
         let saved = (defaults.string(forKey: Keys.line) ?? "").split(separator: "|").map(String.init)
         let last = saved.count == 2 ? saved[1] : nil
         if saved.first == today, let last, let same = SloVoice.refreshed(last, day, name: userName, address: address) {
@@ -100,15 +107,93 @@ extension StepsStore {
     /// A tap on Slo: her line stays 6 s, then the one of the situation comes back. Asleep she keeps to her night words.
     func touchSlo() {
         guard !isSloAsleep() else { return }
-        let until = Date().addingTimeInterval(6)
+        // nor what she is about to say by herself
+        let due = news(now: AppClock.now())
+        sloLine = SloVoice.touched(day: Int.random(in: 0..<600), feast: feast(), avoiding: due ?? sloLine)
+        keepLine(6)
+    }
+
+    /// The line of now stays that long, whatever happens meanwhile.
+    private func keepLine(_ seconds: Double) {
+        let until = Date().addingTimeInterval(seconds)
         touchLineUntil = until
-        sloLine = SloVoice.touched(day: Int.random(in: 0..<600), avoiding: sloLine?.id)
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(6.05))
+            try? await Task.sleep(for: .seconds(seconds + 0.05))
             guard let self, self.touchLineUntil == until else { return }
             self.touchLineUntil = nil
             self.updateSloLine()
         }
+    }
+
+    // MARK: feasts (T-078)
+
+    func feast(now: Date = AppClock.now()) -> Feast? {
+        coming.feast(now, language: L10n.language, calendar: .current) ?? Feast.on(now, language: L10n.language, calendar: .current)
+    }
+
+    /// Something else in «Anteprima»: seen at once, and Slo says her phrase as soon as she is in sight.
+    func changeComing(_ change: (inout Coming) -> Void) {
+        change(&coming)
+        touchLineUntil = nil
+        greeted = nil
+        newsTurn += 1
+        updateSloLine()
+    }
+
+    /// What she still has to say by herself: the greeting of the new year at each opening, the year she has gone through, the feast of today. Not in
+    /// her sleep, nor while she is asking for the steps: it waits for her.
+    private func news(now: Date) -> SloLine? {
+        guard !lacksData, !isSloAsleep(now: now) else { return nil }
+        if let night = newYearNight(now), greeted != night { return SloVoice.greeting(night) }
+        if let new = recapDays(now), offers(new, now), recap(now: now) != nil { return SloVoice.offer(new) }
+        return feastSayings.due(now, language: L10n.language, calendar: .current).map(SloVoice.feast)
+    }
+    private var feastSayings: FeastSayings { FeastSayings(coming: coming, memory: Feast.Memory(defaults.string(forKey: Keys.feast))) }
+
+    /// It has been on screen long enough to be read: said, it stays a little longer and then the next ones, or the usual, come.
+    func toldNews(now: Date = AppClock.now()) {
+        guard let line = sloLine, line.isNews else { return }
+        if let words = line.feastWords {
+            var sayings = feastSayings
+            sayings.told(words, now, language: L10n.language, calendar: .current)
+            defaults.set(sayings.memory.saved, forKey: Keys.feast)
+            coming = sayings.coming
+        } else if line.id == SloVoice.offerId {
+            var memory = NewYear.Memory(defaults.string(forKey: Keys.recap))
+            memory.told(NewYear.recap(now, calendar: .current), now, calendar: .current)
+            defaults.set(memory.saved, forKey: Keys.recap)
+            if comingNewYear(now) != nil { coming.said(now, calendar: .current) }
+        } else {
+            greeted = newYearNight(now)
+            keepLine(11)        // for the whole show
+            return
+        }
+        // a question waits for its answer
+        keepLine(line.id == SloVoice.offerId ? 10 : 5)
+    }
+
+    // MARK: the new year (T-086)
+
+    private func comingNewYear(_ now: Date) -> NewYear? { coming.newYear(now, language: L10n.language, calendar: .current) }
+    /// The sky is lit: that night, or at any hour in «Anteprima».
+    func newYearNight(_ now: Date = AppClock.now()) -> NewYear? { NewYear.night(now, calendar: .current) ?? comingNewYear(now) }
+    private func recapDays(_ now: Date) -> NewYear? { NewYear.recap(now, calendar: .current) ?? comingNewYear(now) }
+
+    /// The year just walked, on the days in which it can be read; nil also before Health has answered, and with too few days.
+    func recap(now: Date = AppClock.now()) -> YearRecap? {
+        guard let new = recapDays(now), !lacksData else { return nil }
+        // the Home asks for it at every body
+        let from = "\(new.ending) \(goal) \(history.stats.now.timeIntervalSinceReferenceDate)"
+        if let counted, counted.from == from { return counted.recap }
+        let recap = YearRecap(history.stats, year: new.ending, goal: goal)
+        counted = (from, recap)
+        return recap
+    }
+    /// Of the plate in the Home; nil: there is no year to read.
+    var recapPlate: Phrase? { recap().map { NewYear(ending: $0.year, begun: true).title } }
+    private func offers(_ new: NewYear, _ now: Date) -> Bool {
+        if comingNewYear(now) != nil, coming.isDue(now, calendar: .current) { return true }
+        return NewYear.recap(now, calendar: .current) != nil && NewYear.Memory(defaults.string(forKey: Keys.recap)).offers(new, now, calendar: .current)
     }
 
     // MARK: how far she had walked

@@ -70,6 +70,14 @@ final class StepsStore {
     /// Today's steps at the previous opening: a stop passed since then is «just taken».
     @ObservationIgnored var stepsBefore: Int?
     @ObservationIgnored var touchLineUntil: Date?
+    /// «Anteprima», only from TestFlight (T-082): what is coming instead of today's. In the store's app it is always off and never written.
+    var coming: Coming { didSet { if coming != oldValue { defaults.set(coming.saved, forKey: Keys.coming) } } }
+    /// The greeting of the new year already said since the app was opened (T-086): midnight has another.
+    @ObservationIgnored var greeted: NewYear?
+    /// Another choice in «Anteprima»: her words count as new, even if they are the same.
+    var newsTurn = 0
+    /// The year just walked, and what it was counted from (T-086).
+    @ObservationIgnored var counted: (from: String, recap: YearRecap?)?
     /// Today's steps hour by hour (T-068), only in memory; nil: not read yet.
     private(set) var hours: DayHours.Reading?
     /// Answers in order: one overtaken by a later one is dropped.
@@ -133,6 +141,12 @@ final class StepsStore {
         static let address = "stepteller.slo.address"
         static let line = "stepteller.slo.line"
         static let walked = "stepteller.slo.walked"
+        /// What Slo has already said of the feasts (`Feast.Memory`, T-078).
+        static let feast = "stepteller.slo.feast"
+        /// The choice in «Anteprima» (`Coming`, T-082).
+        static let coming = "stepteller.slo.coming"
+        /// Whether Slo has already offered to tell the year (`NewYear.Memory`, T-086).
+        static let recap = "stepteller.slo.recap"
     }
 
 
@@ -166,6 +180,7 @@ final class StepsStore {
         eventNotificationsOn = defaults.object(forKey: Keys.eventsOn) != nil ? defaults.bool(forKey: Keys.eventsOn) : true
         userName = SloVoice.cleanName(defaults.string(forKey: Keys.name))
         address = Address.saved(defaults.string(forKey: Keys.address))
+        coming = Coming(defaults.string(forKey: Keys.coming), isTestFlight: Onboarding.isTestFlight)
         #if DEBUG
         // Simulator screenshots: no notification permission prompt over the UI.
         if defaults.object(forKey: "stepteller.debugSteps") != nil { reminderEnabled = false }

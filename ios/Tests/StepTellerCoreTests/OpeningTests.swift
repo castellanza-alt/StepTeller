@@ -29,4 +29,13 @@ final class OpeningTests: XCTestCase {
         // she laughs at her own pace
         XCTAssertEqual(FaceFilm.at(0.6), FaceFilm.starts + 0.6, accuracy: 1e-9)
     }
+
+    /// One more row in Settings, never in the store (T-078).
+    func testTestFlight() {
+        XCTAssertTrue(Opening.isTestFlight(receipt: "sandboxReceipt", hasProfile: false))
+        // the store; from Xcode; no answer, or one never seen: as in the store
+        XCTAssertFalse(Opening.isTestFlight(receipt: "receipt", hasProfile: false))
+        XCTAssertFalse(Opening.isTestFlight(receipt: "sandboxReceipt", hasProfile: true))
+        for name in [nil, "", "SandboxReceipt", "testFlightReceipt"] { XCTAssertFalse(Opening.isTestFlight(receipt: name, hasProfile: false)) }
+    }
 }

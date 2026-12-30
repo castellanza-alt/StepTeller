@@ -27,6 +27,8 @@ struct SettingsView: View {
         SloPage(title: L10n.text("set.title"), art: "impostazioni", picture: 138, plate: 60, start: 128, showing: goalFocused ? "goal" : nil, onBack: leave) { width in
             ComicCanvas(area: CGRect(x: 0, y: 100, width: width, height: 60), u: 1) { [page = c.page] in $0.pageEdge(page, width: width) }
         } content: {
+            comingSection
+
             SectionTitle(L10n.text("set.you"))
             row(L10n.text("set.name")) {
                 TextField("", text: $name, prompt: Text(L10n.text("set.name.field")).foregroundColor(c.muted))
@@ -187,6 +189,38 @@ struct SettingsView: View {
     }
 
     // MARK: pieces
+
+    /// What is coming, before its day (T-082), in Italian or else in English. Nothing is listed in the store's app, nor when nothing is left.
+    @ViewBuilder private var comingSection: some View {
+        let now = AppClock.now(), language = L10n.language, items = store.coming.items(now, calendar: .current)
+        if !items.isEmpty {
+            let choice = store.coming.choice(now, language: language, calendar: .current)
+            SectionTitle(Coming.title(language))
+            VStack(spacing: 0) {
+                toggle(Coming.toggle(language), Binding(get: { store.coming.isOn }, set: { on in
+                    withAnimation(.easeInOut(duration: still ? 0.2 : 0.25)) { store.changeComing { $0.turn(on) } }
+                }))
+                if store.coming.isOn {
+                    if items.count > 1 {
+                        ForEach(items) { item in
+                            DashedLine()
+                            ChoiceRow(title: item.title(language), detail: item.when(language), on: item == choice) { store.changeComing { $0.choose(item) } }
+                        }
+                    } else if let item = items.first {
+                        DashedLine()
+                        VStack(alignment: .leading, spacing: 0) {
+                            WholeText(item.title(language), 17, .semibold).foregroundStyle(c.ink)
+                            WholeText(item.when(language), 14, .medium, relativeTo: .footnote).foregroundStyle(c.muted)
+                        }
+                        .multilineTextAlignment(.leading).accessibilityElement(children: .combine)
+                        .padding(.horizontal, 15).padding(.vertical, 6)
+                        .frame(maxWidth: .infinity, minHeight: 51, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            .paperCard()
+        }
+    }
 
     private func row<Value: View>(_ title: String, @ViewBuilder value: () -> Value) -> some View {
         let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 12))

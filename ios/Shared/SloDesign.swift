@@ -100,6 +100,17 @@ enum Comic {
     /// The pennant of a day not taken.
     static let limp = Color(hex: 0xF4F0E8)
     static let dayPage = Color(hex: 0xFFF6E3), nightPage = Color(hex: 0x1B2C50)
+    /// The panels of «Il tuo 2026» (T-086): the sky from above, its dots and its rays, the ground and its dots.
+    struct Wrap { let high, low, dots, rays, ground, groundDots: Color }
+    static let wrapNight = Wrap(high: Color(hex: 0x0A1238), low: Color(hex: 0x3A4C9A), dots: Color(hex: 0x141C52), rays: Color(hex: 0x7F93E0, opacity: 0.1),
+                                ground: Color(hex: 0x1C2F68), groundDots: Color(hex: 0x101C4A))
+    static let wrapViolet = Wrap(high: Color(hex: 0x6A35D8), low: Color(hex: 0xA590FF), dots: Color(hex: 0x4A1FA8), rays: Color(hex: 0xFFFFFF, opacity: 0.1),
+                                 ground: Color(hex: 0x3A1A8C), groundDots: Color(hex: 0x280E68))
+    static let wrapBlue = Wrap(high: Color(hex: 0x101C50), low: Color(hex: 0x2C4C98), dots: Color(hex: 0x0C1540), rays: Color(hex: 0x91AEFF, opacity: 0.12),
+                               ground: Color(hex: 0x15265A), groundDots: Color(hex: 0x0B1540))
+    static let wrapPink = Wrap(high: Color(hex: 0xD02C86), low: Color(hex: 0xFF7CC4), dots: Color(hex: 0x9C1560), rays: Color(hex: 0xFFFFFF, opacity: 0.12),
+                               ground: Color(hex: 0x8C1258), groundDots: Color(hex: 0x660A3E))
+    static let wrapStar = Color(hex: 0xE7EEFF), wrapRing = Color(hex: 0xFFF8E0)
     /// Behind the clock and the battery.
     static let shade = Color(hex: 0x051233)
 

@@ -15,6 +15,15 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         /// Whether the moon has room over the mountain.
         var moon = true
         var asleep = false
+        /// What comes down from the sky today (`Feast`).
+        var falls = Feast.Falls.snow
+        var wear = Feast.Wear.nothing
+        /// The fireworks of this opening (`Fireworks`); nil: none.
+        var fires: Int?
+        /// Where the signs over the sky begin.
+        var top: CGFloat = 0
+        /// The mountain and the town of a feast; none: the usual ones.
+        var backdrop: Feast.Backdrop?
         /// A celebration is on: the world comes closer around her feet.
         var focus: Focus?
         var party: Bool { focus != nil }
@@ -46,6 +55,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     var onAway: (Bool) -> Void = { _ in }
     var onTouchSlo: () -> Void = {}
     var onArrive: () -> Void = {}
+    /// The sky is worth a cheer.
+    var onCheer: () -> Void = {}
     /// How much of the walk is done, 0…1, and the seconds she has been walking (nil: there at once).
     var onWalk: (Double, CFTimeInterval?) -> Void = { _, _ in }
 
@@ -137,7 +148,10 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         clipsToBounds = true
         art.isUserInteractionEnabled = false
         addSubview(art)
-        if let painted { art.layer.addSublayer(painted.layer) }
+        if let painted {
+            art.layer.addSublayer(painted.layer)
+            painted.onCheer = { [weak self] in self?.onCheer() }
+        }
         rays.opacity = 0
         art.layer.addSublayer(rays)
         art.layer.addSublayer(flag)
@@ -170,6 +184,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
             camera = at
         }
         slo.light = new.light
+        slo.wear = new.wear
         slo.asleep = new.asleep && !isWalking && backing == nil && !(old.party && !new.party && forward > 0)
         slo.calm = new.still
         build()
@@ -197,6 +212,7 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         guard on != active else { return }
         active = on
         painted?.alive = on && !scene.still
+        painted?.seen = on
         slo.paused = !on
         #if DEBUG
         if on { tour() }
@@ -709,7 +725,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
         scroll.contentSize = CGSize(width: bounds.width + (cameras.upperBound - cameras.lowerBound) * z, height: 1)
-        painted?.lay(light: scene.light, still: scene.still, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon), camera: camera)
+        painted?.lay(light: scene.light, falls: scene.falls, backdrop: scene.backdrop, still: scene.still, at: PaintedRoad.Place(size: bounds.size, feet: scene.feet, k: k, moon: scene.moon, top: scene.top), camera: camera)
+        painted?.fire(scene.fires, still: scene.still)
         painted?.alive = active && !scene.still
         raiseFlag()
         laid = true
@@ -893,6 +910,7 @@ struct RoadWorldView: UIViewRepresentable {
     let onAway: (Bool) -> Void
     let onTouch: () -> Void
     let onArrive: () -> Void
+    var onCheer: () -> Void = {}
 
     func makeUIView(context: Context) -> RoadWorld {
         let world = RoadWorld()
@@ -905,6 +923,7 @@ struct RoadWorldView: UIViewRepresentable {
         world.onTouchSlo = onTouch
         world.onWalk = { [remote] share, time in remote.walked(share, time) }
         world.onArrive = { DispatchQueue.main.async { onArrive() } }
+        world.onCheer = onCheer
         world.held = held
         world.slo.waits = behind
         world.show(scene)

@@ -154,7 +154,7 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(line(day(10_000, at: 15), 0), "Obiettivo raggiunto! Brava, Marta.")
         XCTAssertEqual(line(day(10_000, at: 15), 0, .masculine), "Obiettivo raggiunto! Bravo, Marta.")
         XCTAssertEqual(line(day(10_000, at: 15), 0, .neutral), "Obiettivo raggiunto! Ottimo, Marta.")
-        XCTAssertEqual(SloVoice.touch.map { it($0) }, ["Vado piano, ma arrivo sempre.", "Un passo tuo, un passo mio.", "Che freddo! Camminando passa.", "Ti piace la sciarpa?"])
+        XCTAssertEqual(SloVoice.touch().map { it($0) }, ["Vado piano, ma arrivo sempre.", "Un passo tuo, un passo mio.", "Che freddo! Camminando passa.", "Ti piace la sciarpa?"])
         XCTAssertEqual(it(SloVoice.ready(name: "Marta", address: .feminine)), "Pronta, *Marta*?\nSi parte!")
         XCTAssertEqual(it(SloVoice.ready(name: nil, address: .neutral)), "Si parte!")
     }

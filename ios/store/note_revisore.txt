@@ -21,15 +21,15 @@ NEAT is a simple daily step-goal app for anyone who wants to walk more, outdoors
 No servers, analytics, ads, AI services, sign-in or payment providers. The app makes no network requests of its own; Privacy and Support open web pages. No data is sent to the developer.
 
 4. REGIONAL DIFFERENCES
-Same everywhere, except language (10 localizations, English fallback) and default unit (miles in US/UK, km elsewhere). In languages with grammatical gender the introduction also asks how to address the user.
+Same everywhere, except seasonal looks (see NEW IN 2.2), language (10 localizations, English fallback) and default unit (miles in US/UK, km elsewhere). In languages with grammatical gender the introduction also asks how to address the user.
 
 5. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not applicable. Not a medical device; no third-party protected material; fonts under the SIL Open Font License.
 
-NEW IN 2.1
-- Home: today's steps hour by hour, read from Health (read-only) and kept only in memory, never stored or sent. The goal ribbon fills up as the user walks.
-- Introduction: one more screen explains the streak and Jokers.
-- Seasonal look, as in 2.0: snow, and a scarf for Slo. From Dec 25 to Jan 6, the first time the app is opened, the user receives one free Joker as a gift.
+NEW IN 2.2
+- New Year: fireworks over the Home from Dec 31, 9 pm to Jan 1, 3 am, and "Your 2026", five panels with the year's steps, until Jan 6 (tap the gold sign in the Home). Computed on the phone from the same Health data as History; nothing is saved or shared. With fewer than 30 days of steps only the fireworks appear.
+- Three seasonal looks, by the phone's date and app language. All except Chinese and Korean: Venice with a carnival mask, Jan 23 - Feb 9; Paris with hearts, Feb 10 - 24. Chinese and Korean: a goat hood for the Lunar New Year, Feb 5 - 20 (Great Wall in Simplified Chinese only). Drawings and a few phrases only.
+- To see them now: Settings, first section, "Preview": turn on "See what's coming" and choose one. This section appears only when the app is installed outside the App Store (TestFlight, and possibly your review device), never for App Store users.
 - Existing users keep their goal, streak and Jokers.
 
 6. IN-APP PURCHASES

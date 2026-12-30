@@ -1,6 +1,14 @@
 import StepTellerCore
 import SwiftUI
 
+/// Whether a celebration is about to come: `maybe`, the goal is taken and waits for its reading; `unread`, the cards are still being
+/// checked, and iOS may take long to answer: hardly ever there is one.
+enum PartyDue {
+    case no, unread, maybe, sure
+    /// Seconds the fireworks wait for it.
+    var wait: Double { switch self { case .no: 0.2; case .unread: 2; case .maybe: 8; case .sure: 30 } }
+}
+
 /// Home (T-042): Slo in the illustrated world, what she says, and the comic interface around her.
 struct HomeView: View {
     /// Settings, History or a celebration over it.
@@ -16,8 +24,12 @@ struct HomeView: View {
     let onFlag: () -> Bool
     /// It is about to: her shout waits for the last reading.
     let flagWaits: Bool
+    /// The fireworks wait for the celebrations of this opening.
+    var partyDue = PartyDue.no
     let onHistory: () -> Void
     let onSettings: () -> Void
+    /// The year just walked (T-086).
+    let onRecap: () -> Void
 
     @Environment(StepsStore.self) private var store
     @Environment(\.slo) private var c
@@ -58,6 +70,10 @@ struct HomeView: View {
     /// The meadow under the new one, while the light changes.
     @State private var oldLight: SloLight?
 
+    /// The fireworks on screen (T-086): one show for each opening, counted.
+    @State private var fires: Int?
+    @State private var shows = 0
+
     private var ready: Bool { phase == .active && !covered && face?.covers != true }
 
     /// Height of the «z» over her head.
@@ -81,7 +97,7 @@ struct HomeView: View {
     private var untoldFlag: Bool { flagWaits || (party?.isGoal == true && !open) || (store.plan.isDone && store.walkedSteps < store.goal) }
 
     // in pieces: Xcode 26.3 does not get through it as one expression
-    var body: some View { minutes(numbers(celebrations(scene))) }
+    var body: some View { sky(minutes(numbers(celebrations(scene)))) }
 
     private var scene: some View {
         GeometryReader { geo in
@@ -89,7 +105,7 @@ struct HomeView: View {
             ZStack(alignment: .topLeading) {
                 RoadWorldView(scene: world(l), active: phase == .active && (!covered || party != nil), held: launching, behind: face?.hidesSlo == true, remote: remote,
                               onAway: { now in withAnimation(.easeOut(duration: 0.15)) { away = now } },
-                              onTouch: touch, onArrive: arrived)
+                              onTouch: touch, onArrive: arrived, onCheer: { if ready, speaking, !remote.isWalking { cheer() } })
                     .accessibilityHidden(true)
                 SkyShade(safeTop: l.safeTop, u: u)
                 meadow(oldLight ?? c.light, l)
@@ -136,6 +152,8 @@ struct HomeView: View {
         view
         .onChange(of: store.sloLine) { old, new in
             guard let new, old != nil, ready, old?.id != new.id else { return }
+            // VoiceOver says it when it is seen, also as the first of the day
+            if new.isNews { untold = false; if !walking, !flagWaits, !remote.isWalking { speak() }; return }
             if walking || flagWaits || remote.isWalking { untold = true; return }
             speak()
             UIAccessibility.post(notification: .announcement, argument: L10n.plain(new.phrase))
@@ -147,6 +165,16 @@ struct HomeView: View {
         .onChange(of: jolly) { old, new in
             let s = store.history.streak
             if ready, !still, new == old + 1, s.todayReached, s.jollyEarnedDays.last == s.day, store.walkedSteps >= store.goal { jollyJumps += 1 }
+        }
+        .task(id: telling) {
+            // seen, not only there: under the face or a card it does not count
+            guard telling != nil, let line = store.sloLine else { return }
+            // after what VoiceOver says of a screen just opened
+            try? await Task.sleep(for: .seconds(0.6))
+            guard !Task.isCancelled else { return }
+            UIAccessibility.post(notification: .announcement, argument: L10n.plain(line.phrase))
+            try? await Task.sleep(for: .seconds(2.4))
+            if !Task.isCancelled { store.toldNews() }
         }
         .task(id: c.light) {
             try? await Task.sleep(for: .seconds(1))
@@ -165,8 +193,43 @@ struct HomeView: View {
         }
     }
 
+    /// The night of the fireworks (T-086), or «Anteprima».
+    private func sky(_ view: some View) -> some View {
+        view
+        .task(id: lighting) {
+            guard let lighting else { return }
+            // the celebration first; but if what it waits for does not come, not for ever
+            try? await Task.sleep(for: .seconds(lighting.party.wait))
+            guard !Task.isCancelled else { return }
+            shows += 1
+            fires = shows
+        }
+        .onChange(of: party) { _, now in if now != nil { fires = nil } }
+        .onChange(of: isLit) { _, now in if !now { fires = nil } }
+        .onChange(of: store.newsTurn) { _, _ in fires = nil }
+        .onChange(of: phase) { _, now in
+            // the next opening has a show and a greeting of its own
+            if now == .background { fires = nil; store.greeted = nil }
+        }
+    }
+    private var isLit: Bool { store.newYearNight() != nil }
+    private struct Lighting: Equatable { let party: PartyDue }
+    /// Lit and not begun yet, with the Home in sight.
+    private var lighting: Lighting? {
+        guard ready, !launching, party == nil, !closing, fires == nil, isLit else { return nil }
+        return Lighting(party: flagWaits ? .sure : partyDue == .no && !store.knowsToday && !store.lacksData ? .maybe : partyDue)
+    }
+
     /// Her words are there: not on her way, nor with the road moved or a celebration.
     private var speaking: Bool { met && !away && !shouting && !walking && party == nil && !backing && !flagWaits }
+
+    /// What she says by herself is on screen (T-078): which one, so that the time starts again when another takes its place (T-084).
+    private var telling: String? {
+        guard ready, speaking, let line = store.sloLine, line.isNews else { return nil }
+        // the greeting comes back under the fireworks: it is told already
+        if let night = store.newYearNight(), store.greeted == night, line == SloVoice.greeting(night) { return nil }
+        return "\(line.id) \(store.newsTurn)"
+    }
 
     /// Until Slo gets to the flag today does not count: it would tell the ending.
     private var streak: Int {
@@ -186,6 +249,12 @@ struct HomeView: View {
         s.moon = l.raised == nil && !l.short && !open
         // she lies down again after the face
         s.asleep = store.isSloAsleep() && party == nil && !flagWaits && face?.isGone != false
+        s.fires = fires
+        s.top = l.top
+        let feast = store.feast()
+        s.falls = feast?.falls ?? .snow
+        s.wear = feast?.wear ?? .nothing
+        s.backdrop = feast?.backdrop(language: L10n.language)
         s.hidden = face?.hidesSlo == true
         s.appears = face?.cut == true && !still ? 0.15 : 0
         let card = TopSigns.Places(streak: streak, jolly: jolly, large: large).middle
@@ -380,13 +449,18 @@ struct HomeView: View {
                 let tiny = asleep && large && l.short, over = tiny ? over - 6 : over
                 let room = asleep ? max(76, room - Self.zeds * u + (tiny ? 6 : 0)) : room
                 bubble(line, u: u, short: l.short, largest: tiny ? .xLarge : .accessibility1)
+                    // her offer is a button, also for VoiceOver; before the frames, or it would be touched where it is not
+                    .contentShape(Rectangle())
+                    .onTapGesture { if line.id == SloVoice.offerId { openRecap() } }
+                    .allowsHitTesting(line.id == SloVoice.offerId)
+                    .accessibilityAddTraits(line.id == SloVoice.offerId ? .isButton : [])
                     .frame(maxWidth: l.size.width - 32, maxHeight: room, alignment: .bottomLeading)
                     .frame(height: room, alignment: .bottomLeading)
                     .offset(x: 16, y: over - (jumping ? 16 * u : 0))
-                    .allowsHitTesting(false)
                     .accessibilitySortPriority(10)
                     .transition(.opacity)
             }
+            if let recap = store.recapPlate { plate(recap, l).transition(.opacity) }
             // Slo for VoiceOver: a touch on the drawing speaks to the world itself
             Color.clear.frame(width: 120 * u, height: 187 * u)
                 .allowsHitTesting(false)
@@ -413,6 +487,22 @@ struct HomeView: View {
                 .padding(.horizontal, 16)
                 .frame(height: l.base + cardFoot * u, alignment: .bottom)
         }
+    }
+
+    /// The way back to the year, for as long as it can be read.
+    private func plate(_ title: Phrase, _ l: HomeLayout) -> some View {
+        let u = l.u, text = L10n.text(title)
+        return Button(action: openRecap) { Color.clear.frame(width: 150 * u, height: 50 * u).contentShape(Rectangle()) }
+            .buttonStyle(PlateStyle(title: text, u: u))
+            .accessibilityLabel(text)
+            .accessibilitySortPriority(7)
+            // low: beside her head it would cover the flag of a day at the goal
+            .offset(x: 237 * u, y: l.feet - 80 * u)
+    }
+    private func openRecap() {
+        Haptic.light()
+        if store.sloLine?.id == SloVoice.offerId { store.toldNews() }
+        onRecap()
     }
 
     @ViewBuilder private func number(_ l: HomeLayout) -> some View {
@@ -623,6 +713,17 @@ private struct MinutesPaper: View {
         // where today's number leaves it room, also while a shorter one is counting
         let places = NumberPlaces(LocalFormat.integer(truth), goal: goal, ribbonScale: scale), note = MinutesNote(text, after: places.end, scale: scale)
         ComicCanvas(area: CGRect(x: 100, y: 660, width: 293, height: 100), u: u) { [red] cg in cg.minutes(note, red: red) }
+    }
+}
+
+private struct PlateStyle: ButtonStyle {
+    let title: String
+    let u: CGFloat
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.background(alignment: .topLeading) {
+            ComicCanvas(area: CGRect(x: -80, y: -14, width: 236, height: 80), u: u) { [title] in $0.yearPlate(title, right: 144, 6) }
+                .offset(y: configuration.isPressed ? 2 * u : 0)
+        }
     }
 }
 

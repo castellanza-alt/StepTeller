@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **30/12/2026**, icona nuova con la sciarpa e Parigi nuova di giorno (T-089, nessuna build): «Parigi va bene. Icona anche. Per San Valentino mettiamo qualche cuore?» → approvate; cuori nell'icona di San Valentino e nel paesaggio di Parigi
 - **30/12/2026**, icona e sfondi delle feste, visti nella 1.279.1: «1. l'icona non mi convince. 2. gli sfondi tematici sono belli ma il tema è poco evidente, forse lo renderei piu...chiaro. Parigi quais si perde ad esempio. cose così» → proposte del Director mandate in chat (icona con la Slo dell'app; case in primo piano a tema), sceglie la A: «A me poi dobbiamo cambiarla con le stagionalità (e a me va benissimo, anzi prefeerisco). Quindi ora sciarpa e poi le altre cose. che ne dici?» E poi: «io Comunque la aggiornerei a ogni festa» → D-101, T-089
 - **30/12/2026**, build 1.279.1 (2.3, Slo si addormenta): «la app va bene. ma non so se manderei di nuovo ad apple. aspettiamo che magari mandiamo con altre funzioni piu avantri» → D-100
 - **29/12/2026**, idea per Capodanno: «dopo le 21, ogni volta che l'utente entra vede i fuochi d'artificio di fine anno. E magari per l'occasione SLO può dargli un mini wrap del 2026 intero per quanto riguarda i passi. il wrap sarà disponibile fino al 6 gennaio.» → D-095, T-086

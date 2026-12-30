@@ -40,7 +40,7 @@ SERPE = [(170, 78, 1.0), (196, 104, 1.12), (176, 126, 1.25), (134, 142, 1.4), (1
 
 def cresta():
     """La cresta di T-077 col solo muro in cima: le due serpentine, le loro torri e l'aquilone sono passati nei piani piu' vicini."""
-    s = inspect.getsource(Q.cresta); a, b = s.index("    for z in (SERPE_1, SERPE_2):\n        muro"), s.index("    torre(f, 300, 254"); s = s[:a] + '    torre(f, 300, 254, .98); torre(f, 646, 260, .98, capra_su=True); return "".join(f.g), "".join(f.l)\n'; q = dict(vars(Q)); exec(s, q); return q["cresta"]()
+    s = inspect.getsource(Q.cresta); a, b = s.index("    for z in (SERPE_1, SERPE_2):\n        muro"), s.index("    torre(f, 300, 254"); s = s[:a] + '    torre(f, 646, 260, .98, capra_su=True); return "".join(f.g), "".join(f.l)\n'; q = dict(vars(Q)); exec(s, q); return q["cresta"]()
 
 
 def vetta():
@@ -58,6 +58,6 @@ def vetta():
 
 
 if __name__ == "__main__":
-    os.makedirs(T + "muraglia", exist_ok=True); g, l = citta(); A, AL = rendi(g, "mriva", 1413), rendi(l, "mriva-l", 1413); g, l = cresta(); sotto = lambda q: '<g transform="translate(0 34)">%s</g>' % q; F, FL = rendi(sotto(g), "mcresta", 846.333), rendi(sotto(l), "mcresta-l", 846.333); g, l = vetta(); W, WL = [rendi(x, "mvetta%d" % i, LARGA)[:round(ALTA * 3)] for i, x in enumerate((g, l))]
+    os.makedirs(T + "muraglia", exist_ok=True); g, l = citta(); A, AL = rendi(g, "mriva", 1413), rendi(l, "mriva-l", 1413); g, l = cresta(); sotto = lambda q: '<g transform="translate(0 52)">%s</g>' % q; F, FL = rendi(sotto(g), "mcresta", 846.333), rendi(sotto(l), "mcresta-l", 846.333); g, l = vetta(); W, WL = [rendi(x, "mvetta%d" % i, LARGA)[:round(ALTA * 3)] for i, x in enumerate((g, l))]
     for q in sys.argv[1:] or ["giorno"]:
         scrivi(accendi(A, AL, q, .50, .19), "citta-" + q, T + "muraglia/"); z = accendi(F, FL, q, 1, .22, "A9D2F2"); z[1500:] = 0; scrivi(z, "monte-" + q, T + "muraglia/"); scrivi(accendi(W, WL, q, .50, .10, "A9D2F2"), "vetta-" + q, T + "muraglia/"); print(q, flush=True)

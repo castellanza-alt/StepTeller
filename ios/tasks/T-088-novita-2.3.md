@@ -25,3 +25,5 @@ Director, 30/12/2026. **Traduttore.** Ramo `lang/T-088-novita-2.3`, da `origin/t
 **Consegna:** oggi se puoi. Commit e push sul ramo, nessuna PR, nessuna unione, nessun commit `[store]`. Messaggio al Director con le nove traduzioni e le scelte. Nessuna domanda a William.
 
 ## Esito
+**30/12/2026, Traduttore** (`lang/T-088-novita-2.3`, 9e7d72e): nove lingue, seconda lettura indipendente, note per il revisore a 3970 caratteri su 4000. In giapponese, coreano e cinese il guscio la copre come una coperta, perché alla lettera sembrerebbe che ci sparisca dentro. Nessun madrelingua ha letto i testi.
+**Director:** letti tutti, accettati; in `metadata.json` cambia solo la voce 2.3. Entrano nel ramo `task/T-085-guscio` insieme alla correzione del difetto 1. Se l'invio cade dopo il 6 gennaio, dalle note si toglie il Capodanno.

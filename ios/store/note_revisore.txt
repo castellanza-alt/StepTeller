@@ -27,16 +27,17 @@ Same everywhere, except seasonal looks (see below), language (10 localizations, 
 Not applicable. Not a medical device; no third-party protected material; fonts under the SIL Open Font License.
 
 NEW IN 2.3
-- Slo sleeps at night: in the Home, from 10 pm (8:30 pm once the goal is reached) to 6:30 am, in her shell, on the ground. She lies down once an evening and gets up once a morning. With no Health data she stays awake.
-- New app icon: Slo as she is in the app, with her scarf.
-- Redrawn seasonal landscapes: Venice, Paris and, in Simplified Chinese only, the Great Wall.
+- Slo sleeps at night in the Home, from 10 pm (8:30 pm once the goal is reached) to 6:30 am, in her shell. With no Health data she stays awake.
+- New app icon: Slo with her scarf.
+- Redrawn seasonal landscapes (see below).
 - Drawings only, no new data. Existing users keep their goal, streak and Jokers.
 
 SEASONAL LOOKS
-Automatic, by date and app language. All except Chinese and Korean: Venice with a carnival mask, Jan 23 - Feb 9; Paris with hearts, Feb 10 - 24. Chinese and Korean: a goat hood for the Lunar New Year, Feb 5 - 20 (on the Great Wall in Simplified Chinese).
+New Year, already in 2.2: fireworks, Dec 31, 9 pm - Jan 1, 3 am; "Your 2026", the year's steps, until Jan 6 (gold sign in the Home; needs 30 days of data). Same Health data as History, nothing saved or shared.
+By date and app language. All except Chinese and Korean: Venice with a mask, Jan 23 - Feb 9; Paris with hearts, Feb 10 - 24. Chinese and Korean: a goat hood for the Lunar New Year, Feb 5 - 20 (on the Great Wall in Simplified Chinese).
 
 TO SEE THEM NOW
-Settings, first section, "Preview": turn on "See what's coming", choose "Slo falls asleep" or a look, and go back to the Home. This section appears only when the app is installed outside the App Store (TestFlight, and possibly your review device), never for App Store users.
+Settings, first section, "Preview": turn on "See what's coming", choose "Slo falls asleep" or a look, and go back to the Home. This section appears only outside the App Store (TestFlight, possibly your review device), never for App Store users.
 
 6. IN-APP PURCHASES
 None. NEAT is free, with no in-app purchases, subscriptions or ads.

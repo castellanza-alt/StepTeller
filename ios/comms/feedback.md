@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **30/12/2026**, build 1.280.1 presunta (2.3 con icona nuova e tre città), sul suo iPhone: «Funziona tutto. Top!» → accettata; per l'invio ad Apple serve un sì a parte, verso il 14 gennaio (D-101)
 - **30/12/2026**, testo italiano delle Novità 2.3 con icona e città: «Va bene» → T-091
 - **30/12/2026**, icone di Carnevale e San Valentino, Parigi coi cuori, Venezia e Grande Muraglia (T-089, immagini ferme, nessuna build): «Sì, tutto bene» → approvate, vanno nella 2.3 con T-090
 - **30/12/2026**, icona nuova con la sciarpa e Parigi nuova di giorno (T-089, nessuna build): «Parigi va bene. Icona anche. Per San Valentino mettiamo qualche cuore?» → approvate; cuori nell'icona di San Valentino e nel paesaggio di Parigi

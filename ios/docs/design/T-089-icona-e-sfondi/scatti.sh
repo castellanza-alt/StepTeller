@@ -10,4 +10,4 @@ for l in $L; do for p in $@; do
   [[ $l == notte ]] && arg+=(-stepteller.themeMode night) || arg+=(-stepteller.themeMode day)
   xcrun simctl launch --terminate-running-process $U $B $arg >/dev/null; sleep ${ATTESA:-14}; xcrun simctl io $U screenshot $O/$P-$l-$p.png 2>/dev/null
 done; done
-xcrun simctl terminate $U $B; xcrun simctl status_bar $U clear; xcrun simctl shutdown $U
+xcrun simctl terminate $U $B; sleep 3; xcrun simctl io $U screenshot $O/$P-schermata.png 2>/dev/null; xcrun simctl status_bar $U clear; xcrun simctl shutdown $U

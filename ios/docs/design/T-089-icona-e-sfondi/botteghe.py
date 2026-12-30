@@ -8,6 +8,7 @@ S46 = "/Volumes/SSD/Temp/NEAT/t077/sorgenti/ios/docs/design/T-046-citta"; sys.pa
 from pezzi import dal_grigio
 T = "/Volumes/SSD/Temp/NEAT/t089/"; hexa = lambda h: np.array([int(h[i:i + 2], 16) for i in (4, 2, 0)], np.float32) / 255
 # le tre case nel foglio: bordo sinistro e destro del muro, e i vetri (x0, y0, x1, y1), tutto in pixel del foglio
+LARGA = 155.0
 SUOLO, TETTO, MURO, NEGOZIO = 1392, 40, 424, 800
 CASE = dict(bistrot=(157, 966, [(365, 240, 440, 372), (707, 240, 782, 372), (352, 508, 476, 800), (696, 508, 822, 800), (240, 996, 426, 1224), (484, 1010, 676, 1306), (722, 996, 906, 1224)]),
             libri=(966, 1724, [(1290, 240, 1402, 378), (1118, 508, 1240, 800), (1450, 508, 1576, 800), (1022, 932, 1230, 1266), (1270, 932, 1414, 1246), (1456, 932, 1660, 1266)]),
@@ -29,6 +30,17 @@ def tingi(o, da, a, zona=None):
 def muro(o, k):
     """La pietra: `k` moltiplica i tre colori, solo sul crema chiaro del primo piano."""
     q = hsv(o[..., :3]); y = np.arange(o.shape[0])[:, None]; m = np.clip((q[..., 1] - .10) / .05, 0, 1) * np.clip((q[..., 2] - .55) / .15, 0, 1) * ((q[..., 0] > 28) & (q[..., 0] < 52)) * ((y > MURO - TETTO - 50) & (y < NEGOZIO - TETTO)); m = m[..., None]; r = o.copy(); r[..., :3] = np.clip(o[..., :3] * (1 - m) + o[..., :3] * np.array(k, np.float32) * m, 0, 1); return r
+
+
+def ripassa(o):
+    """Il tratto delle case di oggi: inchiostro piu' grosso e la neve col suo contorno nero (nel foglio non ce l'ha)."""
+    e = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); c, al = o[..., :3], o[..., 3]; q = hsv(c); y = np.arange(o.shape[0])[:, None]; x = np.arange(o.shape[1])[None]; L = c.mean(2)
+    ink = np.clip((.34 - L) / .14, 0, 1) * al; ferro = (y > 670) & (y < 806); piu = np.where(ferro, cv2.dilate(ink, e(3)) * .5, cv2.dilate(ink, e(5)) * .85); piu = np.clip(piu - ink, 0, 1)[..., None]; c = c * (1 - piu) + .06 * piu
+    n = ((q[..., 2] > .86) & (q[..., 1] < .16) & (al > .6)).astype(np.uint8); n = cv2.morphologyEx(n, cv2.MORPH_OPEN, e(7)); k, lab, st, _ = cv2.connectedComponentsWithStats(n); buone = np.zeros(k, bool); buone[1:] = st[1:, 4] > 500; tenda = (y > 836) & (y < 990) & (x < 966); n = (buone[lab] & ~tenda).astype(np.uint8)
+    largo = ((q[..., 2] > .62) & (q[..., 1] < .30) & (al > .4) & ~((q[..., 0] > 20) & (q[..., 0] < 60) & (q[..., 1] > .06)) & ~tenda).astype(np.uint8)
+    for _ in range(5): n = cv2.dilate(n, e(3)) & (largo | n)                              # fino all'ombra azzurra dell'orlo
+    n = cv2.morphologyEx(n, cv2.MORPH_CLOSE, e(9)); m = cv2.GaussianBlur(n.astype(np.float32), (0, 0), 1.6); m = np.clip((m - .4) / .2, 0, 1); fuori = cv2.GaussianBlur(cv2.dilate(n, e(11)).astype(np.float32), (0, 0), 1.6); fuori = np.clip((fuori - .4) / .2, 0, 1); filo = (fuori * (1 - m) * ~(tenda & (y > 843) & (y < 990)))[..., None]
+    c = c * (1 - filo) + .06 * filo; return np.dstack([c, np.maximum(al, filo[..., 0])]).astype(np.float32)
 
 
 def casa(nome):
@@ -55,14 +67,17 @@ def filo(o, w=5):
 
 
 def salva(n, o, l, specchio=False):
+    """Alla misura finale (155 punti a 3 pixel), cosi' l'ultimo passo e' la nitidezza e nessuno la sfuma piu'."""
     h, w = o.shape[:2]
     if specchio: o = o[:, ::-1]; l = [(w - x1, y0, w - x0, y1) for x0, y0, x1, y1 in l]
-    cv2.imwrite(T + "pezzi/pa-%s.png" % n, (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)); json.dump(dict(luci=[[round(v) for v in r] for r in l], neve=[], w=w, h=h), open(T + "pezzi/pa-%s.json" % n, "w")); return o
+    k = LARGA * 3 / w; p = np.dstack([o[..., :3] * o[..., 3:], o[..., 3]]); p = cv2.resize(p, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA); al = p[..., 3:]; c = p[..., :3] / np.maximum(al, 1e-3)
+    c = np.clip(c + .9 * (c - cv2.GaussianBlur(c, (0, 0), 1.1)), 0, 1); al = np.clip((al - .5) * 1.5 + .5, 0, 1); r = np.dstack([c, al]); cv2.imwrite(T + "pezzi/pa-%s.png" % n, (r * 255 + .5).astype(np.uint8)); l = sorted(l, key=lambda r: -r[1])      # prima le vetrine: le prime tre si accendono sempre
+    json.dump(dict(luci=[[round(v * k) for v in r] for r in l], neve=[], w=r.shape[1], h=r.shape[0]), open(T + "pezzi/pa-%s.json" % n, "w")); return o
 
 
 VERDE, BLU, ROSSO, LEGNO = (120, 172, .30), (200, 224, .42), (345, 14, .55), (12, 34, .45); G = (NEGOZIO - TETTO - 40, SUOLO - TETTO); SU = (MURO - TETTO, NEGOZIO - TETTO - 14)
 if __name__ == "__main__":
-    im = cv2.imread(T + "grezzi/fila-a.png"); FOGLIO = dal_grigio(im, 0, 0, im.shape[1], im.shape[0], 0) / 255; r = []
+    im = cv2.imread(T + "grezzi/fila-a.png"); FOGLIO = ripassa(dal_grigio(im, 0, 0, im.shape[1], im.shape[0], 0) / 255); r = []
     b, bl = casa("bistrot"); r.append(salva("bistrot", filo(b), bl)); b, bl = casa("libri"); r.append(salva("libri", filo(b), bl)); b, bl = casa("fiori"); r.append(salva("fiori", filo(b), bl))
     b, bl = monta("libri", "fiori", "bistrot"); b = tingi(tingi(b, ROSSO, (152, .82, .62), G), BLU, (152, .75, .75), SU); b = muro(tingi(b, LEGNO, (8, 1.05, .62), G), (1.05, 1.0, .98)); r.append(salva("caffe", filo(b), bl, True))
     b, bl = monta("bistrot", "libri", "fiori"); b = tingi(tingi(b, BLU, (345, .60, 1.12), G), VERDE, (212, .22, 1.75), SU); b = muro(b, (1.02, .97, .99)); r.append(salva("rosa", filo(b), bl, True))

@@ -1,6 +1,6 @@
 """L'icona con la Slo dell'app (T-089): python icona.py
-Tre livelli da 1024: slo.png (Slo senza niente addosso, col guscio), addosso.png (adesso la sciarpa), linee.png (le linee di velocita').
-Lo sfondo blu e' in icon.json. In primavera si cambiano solo addosso.png e lo sfondo: `mento()` dice dove passa la testa.
+Tre livelli da 1024: slo.png (Slo senza niente addosso, col guscio), addosso.png (adesso la sciarpa), linee.svg (le linee di velocita').
+Lo sfondo blu e' in icon.json. A ogni festa si cambiano solo addosso.png e lo sfondo: vedi `icona_feste.py`.
 Slo nasce dai pezzi originali di T-040 (3 volte piu' grandi di quelli dell'app); guscio e sciarpa sono disegnati qui, col contorno piu' grosso."""
 import json, os, sys
 sys.dont_write_bytecode = True

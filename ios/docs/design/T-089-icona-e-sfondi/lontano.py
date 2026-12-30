@@ -1,5 +1,5 @@
 """Lontano, a Parigi (T-089): la torre a parte, la riva di la' della Senna (`citta`), i tetti e la collina (`monte`). python lontano.py [luci]
-La torre non sta piu' in un piano: e' un'immagine sua, lenta, che l'app scala dalla base perche' la punta resti subito sotto i segni in alto.
+La torre non sta piu' in un piano: e' un'immagine sua, lenta, di sera e di notte scura e spenta (D-087), che l'app scala dalla base perche' la punta resti subito sotto i segni in alto.
 La riva e' bassa e aperta: le gambe della torre si vedono. Case, alberi, barche e collina sono i disegni di T-077 (`parigi.py`), rimpiccioliti."""
 import re, sys
 sys.dont_write_bytecode = True
@@ -94,4 +94,4 @@ def torre():
 if __name__ == "__main__":
     luci = sys.argv[1:] or ["giorno"]; g, l = riva(); A, AL = rendi(g, "riva", 1413), rendi(l, "riva-l", 1413); g, l = fondo(); F, FL = rendi(g, "fondo", 846.333), rendi(l, "fondo-l", 846.333); W = rendi(torre(), "torre", MEZZA * 2)[:round((ALTA + 10) * 3)]
     for q in luci:
-        scrivi(accendi(A, AL, q, .45, .10), "citta-" + q); z = accendi(F, FL, q, 1, .26, "A9D2F2"); z[1500:] = 0; scrivi(z, "monte-" + q); scrivi(accendi(W, W * 0, q, .45, .05, "A9D2F2"), "torre-" + q); print(q, flush=True)
+        scrivi(accendi(A, AL, q, .45, .10), "citta-" + q); z = accendi(F, FL, q, 1, .26, "A9D2F2"); z[1500:] = 0; scrivi(z, "monte-" + q); w = accendi(W, W * 0, q, .45, .05, "A9D2F2"); w[..., :3] *= dict(giorno=1, sera=.74, notte=.86)[q]; scrivi(w, "torre-" + q); print(q, flush=True)

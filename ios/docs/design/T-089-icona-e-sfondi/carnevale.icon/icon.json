@@ -1,0 +1,118 @@
+{
+ "fill-specializations": [
+  {
+   "value": {
+    "linear-gradient": [
+     "srgb:0.04706,0.27451,0.83922,1.00000",
+     "srgb:0.01961,0.10980,0.43137,1.00000"
+    ],
+    "orientation": {
+     "start": {
+      "x": 0.5,
+      "y": 0
+     },
+     "stop": {
+      "x": 0.5,
+      "y": 1
+     }
+    }
+   }
+  },
+  {
+   "appearance": "dark",
+   "value": {
+    "linear-gradient": [
+     "srgb:0.03922,0.07059,0.21961,1.00000",
+     "srgb:0.01961,0.03137,0.09412,1.00000"
+    ],
+    "orientation": {
+     "start": {
+      "x": 0.5,
+      "y": 0
+     },
+     "stop": {
+      "x": 0.5,
+      "y": 1
+     }
+    }
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "Slo",
+   "layers": [
+    {
+     "name": "addosso",
+     "glass": false,
+     "image-name-specializations": [
+      {
+       "value": "addosso.png"
+      },
+      {
+       "appearance": "tinted",
+       "value": "addosso-mono.png"
+      }
+     ]
+    },
+    {
+     "name": "slo",
+     "glass": false,
+     "image-name-specializations": [
+      {
+       "value": "slo.png"
+      },
+      {
+       "appearance": "tinted",
+       "value": "slo-mono.png"
+      }
+     ]
+    }
+   ],
+   "specular": false,
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0.3
+   },
+   "translucency": {
+    "enabled": false,
+    "value": 0
+   }
+  },
+  {
+   "name": "Figure",
+   "layers": [
+    {
+     "name": "figure",
+     "image-name": "figure.svg",
+     "glass": false,
+     "opacity-specializations": [
+      {
+       "value": 1
+      },
+      {
+       "appearance": "dark",
+       "value": 0.8
+      },
+      {
+       "appearance": "tinted",
+       "value": 0.45
+      }
+     ]
+    }
+   ],
+   "specular": false,
+   "shadow": {
+    "kind": "neutral",
+    "opacity": 0
+   },
+   "translucency": {
+    "enabled": false,
+    "value": 0
+   }
+  }
+ ],
+ "supported-platforms": {
+  "squares": "shared"
+ }
+}

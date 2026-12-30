@@ -10,6 +10,7 @@ from fogli import rendi, scrivi, accendi, sopra
 T = "/Volumes/SSD/Temp/NEAT/t089/"; C.per_app(); C.T = T; C.Y0, C.Y1, C.X0 = 0, 672, 0; M.S = 3.0; S = 3.0; LARGO = 2206.667; TERRA = 602.0
 LARGA = 155.0
 CASE = [("bistrot", 12), ("libri", 167), ("fiori", 322), ("caffe", 770), ("rosa", 925), ("bordo", 1507.7), ("blu", 1662.7), ("senape", 2070)]
+LEGNO = dict(bistrot=(8, 34, .45), libri=(120, 172, .30), fiori=(200, 226, .40), caffe=(350, 20, .60), rosa=(330, 356, .25), bordo=(338, 6, .45), senape=(34, 48, .62), blu=(196, 230, .40))      # la tinta del legno di ogni bottega: di notte telai e porte restano scuri
 ALBERI = [(690, .140, 1), (1816, .160, 5), (1950, .145, 7)]
 SIEPI = [(-60, 1.0, 1), (1838, .92, 2), (1905, .80, 3), (1968, .95, 4), (2030, .85, 5)]
 LAMPIONI = [(478, .19), (752, .19), (1078, .19), (1484, .19), (1834, .19), (2050, .19)]
@@ -141,8 +142,30 @@ def disegno():
     bici(f, 614, TERRA + 1, .92); ponte(f, 1126, 1462); parapetto(f, 1466, 1512); testata(f, 1120, 26); testata(f, 1448, 26); colonna(f, 1880, TERRA, .98); edicola(f, 1098, TERRA, .92); lanterna(f, 1662.7, 535.3); return "".join(f.g), "".join(f.l)
 
 
+def chioma(n, rgba, x, y, seme, quanto, fin):
+    """La neve sulle chiome di T-046, ripulita: niente puntini, orlo morbido e un filo d'inchiostro come sulle case."""
+    h, w = rgba.shape[:2]; b = 12; z = np.zeros((h + 2 * b, w + 2 * b, 4), np.float32); N.chioma(z, rgba, b, b, S, seme, quanto, fin); e = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    m = (z[..., 3] > .5).astype(np.uint8); m = cv2.morphologyEx(cv2.morphologyEx(cv2.medianBlur(m, 9), cv2.MORPH_CLOSE, e(11)), cv2.MORPH_OPEN, e(9)); k, lab, st, _ = cv2.connectedComponentsWithStats(m); m = ((st[lab, 4] > 260) & (m > 0)).astype(np.float32)
+    v = cv2.GaussianBlur(m, (0, 0), 2.6); d = lambda s: np.clip((v - s) / .22 + .5, 0, 1); su = d(.50); g = cv2.GaussianBlur((su > .5).astype(np.float32), (0, 0), .7); fuori = np.clip(cv2.GaussianBlur(cv2.dilate((su > .5).astype(np.uint8), e(7)).astype(np.float32), (0, 0), .8), 0, 1)
+    o = np.vstack([g[5:], np.zeros((5, w + 2 * b), np.float32)]); c = N.BIANCO * o[..., None] + N.OMBRA * (1 - o[..., None]); r = np.dstack([c * g[..., None] + N.INK * (fuori - g).clip(0, 1)[..., None], np.maximum(g, fuori)]); C.posa(n, r.astype(np.float32), x - b / S, y - b / S)
+
+
 def pianta(luce, t, n, nome, x, k, seme):
-    a = C.leggi(nome)[:1008]; p = C.misura(a, round(a.shape[1] * k * S)); y = TERRA + 1 - p.shape[0] / S; C.posa(t, C.tinge(p, luce), x, y); N.chioma(n, np.dstack([p[..., :3] / np.maximum(p[..., 3:], 1e-3), p[..., 3]]), round(x * S), round(y * S), S, seme, .30, .62)
+    a = C.leggi(nome)[:1008]; p = C.misura(a, round(a.shape[1] * k * S)); y = TERRA + 1 - p.shape[0] / S; C.posa(t, C.tinge(p, luce), x, y); chioma(n, np.dstack([p[..., :3] / np.maximum(p[..., 3:], 1e-3), p[..., 3]]), x, y, seme, .30, .62)
+
+
+def telai(p, m, nome, k, luce):
+    """Di sera e di notte il legno della bottega non si accende col vetro: resta in ombra, un poco scaldato."""
+    if not M.FORZA[luce]: return p
+    a = C.leggi("pa-" + nome); q = C.misura(a, round(a.shape[1] * k * S)); z = C.tinge(q, luce); v = cv2.cvtColor(np.clip(q[..., :3] / np.maximum(q[..., 3:], 1e-3), 0, 1).astype(np.float32), cv2.COLOR_RGB2HSV); h0, h1, s0 = LEGNO[nome]; h = v[..., 0]
+    e = ((h > h0) & (h < h1)) if h0 < h1 else ((h > h0) | (h < h1)); e = e * np.clip((v[..., 1] - s0) / .08, 0, 1) * np.clip((.80 - v[..., 2]) / .08, 0, 1); e[:round(q.shape[0] * .60)] = 0; e = cv2.GaussianBlur(e.astype(np.float32), (0, 0), .7)[..., None] * .78; b = round(m * S); r = p.copy(); w = r[b:b + q.shape[0], b:b + q.shape[1]]; w[..., :3] = w[..., :3] * (1 - e) + z[..., :3] * e; return r
+
+
+def aloni(z, LL, luce):
+    """L'aria intorno ai vetri accesi del disegno (globi del ponte, lanterna, edicola): un velo caldo anche fuori dalle forme."""
+    f = M.FORZA[luce]
+    if not f: return z
+    E = M.CALDO * LL[..., 3:]; g = (cv2.GaussianBlur(E, (0, 0), 4 * S) * .55 + cv2.GaussianBlur(E, (0, 0), 11 * S) * .75) * f * (1 - z[..., 3:]); return np.dstack([np.clip(z[..., :3] + g, 0, 1), np.clip(np.maximum(z[..., 3], g.max(2)), 0, 1)]).astype(np.float32)
 
 
 def fila(luce, L, LL):
@@ -153,15 +176,18 @@ def fila(luce, L, LL):
     for x, k, s in ALBERI: pianta(luce, t, n, "albero", x, k, 200 + s)
     q0 = C.cespuglio()
     for x, k, j in SIEPI:
-        d = (round(q0.shape[1] * k), round(q0.shape[0] * k)); q = cv2.resize(q0, d, interpolation=cv2.INTER_AREA); y = TERRA + 1 - q.shape[0] / S; davanti(C.tinge(q, luce), x, y); N.chioma(n, np.dstack([np.clip(q[..., :3] / np.maximum(q[..., 3:], 1e-3), 0, 1), q[..., 3]]), round(x * S), round(y * S), S, 60 + j, .30, .70)
+        d = (round(q0.shape[1] * k), round(q0.shape[0] * k)); q = cv2.resize(q0, d, interpolation=cv2.INTER_AREA); y = TERRA + 1 - q.shape[0] / S; davanti(C.tinge(q, luce), x, y); chioma(n, np.dstack([np.clip(q[..., :3] / np.maximum(q[..., 3:], 1e-3), 0, 1), q[..., 3]]), x, y, 60 + j, .30, .70)
     for i, x in enumerate((1838, 1994)):                                              # la ringhiera del giardino, di oggi
         p, m, l, w, h = C.edificio("ringhiera", .1, luce); davanti(p, x - m, TERRA - 21 - h - m); C.posa_neve(n, l, x, TERRA - 21 - h, 110 + i)
     p, m, l, w, h = C.edificio("muretto", .1, luce); davanti(p, 1838 - m, TERRA - h - m); C.posa_neve(n, l, 1838, TERRA - h, 113)
     for x in (CASE[i][1] for i in range(1, len(CASE)) if CASE[i][1] - CASE[i - 1][1] < LARGA + 1):      # fra due case attaccate si vede il muro in ombra, non il fiume
-        p = np.ones((round((TERRA - 418) * S), round(22 * S), 4), np.float32); p[..., :3] = np.array([.40, .33, .26], np.float32); davanti(C.tinge(p, luce), x - 11, 418)
+        p = np.ones((round((TERRA - 418) * S), round(22 * S), 4), np.float32); p[..., :3] = np.array([.25, .20, .17], np.float32); davanti(C.tinge(p, luce), x - 11, 418)
     for i, (c, x) in enumerate(CASE):
-        import json; k = LARGA / json.load(open(T + "pezzi/pa-%s.json" % c))["w"]; p, m, l, w, h = C.edificio("pa-" + c, k, luce, .75, 40 + i); davanti(p, x - m, TERRA + 1 - h - m)
-    z = np.zeros_like(t); z[:, :L.shape[1]] = accendi(L, LL, luce, 0)[:, :t.shape[1]]; n *= 1 - z[..., 3:]; t[:] = z + t * (1 - z[..., 3:]); p, m, l, w, h = C.edificio("panchina", .098, luce); davanti(p, 1912 - m, TERRA + 2 - h - m); C.posa_neve(n, l, 1912, TERRA + 2 - h, 121)
+        import json; k = LARGA / json.load(open(T + "pezzi/pa-%s.json" % c))["w"]; p, m, l, w, h = C.edificio("pa-" + c, k, luce, .75, 40 + i); p = telai(p, m, c, k, luce); davanti(p, x - m, TERRA + 1 - h - m)
+    z = np.zeros_like(t); q = accendi(L, LL, luce, 0)
+    if M.FORZA[luce]:                                                                 # dentro l'edicola si accende la carta, non un vetro: le riviste restano
+        x0, x1, y0, y1 = [round(v * S) for v in (1098 - 27.2 * .92, 1098 + 27.2 * .92, TERRA - 76.2 * .92, TERRA - 31.8 * .92)]; f = M.FORZA[luce]; q[y0:y1, x0:x1, :3] = q[y0:y1, x0:x1, :3] * 0 + np.clip(L[y0:y1, x0:x1, :3] * np.array([1.06, .92, .62]) * (.45 + .55 * f) + C.tinge(L[y0:y1, x0:x1], luce)[..., :3] * (.55 - .55 * f), 0, 1)
+    z[:, :L.shape[1]] = aloni(q, LL, luce)[:, :t.shape[1]]; n *= 1 - z[..., 3:]; t[:] = z + t * (1 - z[..., 3:]); p, m, l, w, h = C.edificio("panchina", .098, luce); davanti(p, 1912 - m, TERRA + 2 - h - m); C.posa_neve(n, l, 1912, TERRA + 2 - h, 121)
     for j, (x, k) in enumerate(LAMPIONI):
         lampione(davanti, n, luce, x, k, j)
     if luce != "giorno": n = C.tinge(n, luce)

@@ -263,11 +263,23 @@ struct HomeView: View {
         .onChange(of: ready, initial: true) { _, now in bed.paused = !now }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
             store.dropYesterday()
-            // a celebration was left open: she is still up in it, and goes to bed when it closes
-            if party == nil { store.openBed() } else { bed.set(.upAtOnce) }
-            // her place too, before she is seen
-            if stays, store.knowsToday { remote.stand(at: store.roadPosition) }
+            // a celebration was left open: she is still up in it, and goes to bed when it closes. Yesterday's goal goes away now (`RootView`)
+            let kept = party != nil && !(party?.isGoal == true && store.isNewRoad)
+            if kept { bed.set(.upAtOnce) } else { store.openBed() }
+            // under a card only a new day moves her
+            if !kept || store.isNewRoad { takePlace() }
         }
+    }
+
+    /// Her place and her number too, before she is seen: on a new day the road begins again, even if Health has not answered yet.
+    private func takePlace() {
+        let there = stays || still, place = place(there: there)
+        if abs((remote.place ?? -1) - place) > 1e-6 { remote.stand(at: place) }
+        // what is new since she was left is still to be told
+        remote.count.show(there && store.knowsToday ? store.steps : store.walkedSteps, share: self.place(there: false))
+    }
+    private func place(there: Bool) -> Double {
+        Road.place(now: store.knowsToday ? store.roadPosition : nil, left: store.road.position(steps: store.walkedSteps), there: there)
     }
 
     /// She sleeps where the steps of now want her: this is not the morning, nor has the goal been reached meanwhile.
@@ -352,9 +364,8 @@ struct HomeView: View {
             }
         }
         s.still = still
-        let left = store.road.position(steps: store.walkedSteps)
-        s.end = store.knowsToday ? store.roadPosition : left
-        s.start = stays ? s.end : min(left, s.end)
+        s.end = place(there: true)
+        s.start = place(there: stays)
         return s
     }
 
@@ -409,7 +420,8 @@ struct HomeView: View {
     /// The celebration is over: the Home comes back with today's day in a row, and last her words.
     private func comeBack(from old: PartyItem) {
         closed?.cancel()
-        guard !still else { closing = false; return }
+        // not in sight: it was yesterday's
+        guard !still, phase == .active else { closing = false; return }
         let forward: CGFloat = old.isGoal ? 70 : show.afterGoal ? jollyForward : 0
         backing = forward > 0
         closed = Task {
@@ -604,6 +616,7 @@ struct HomeView: View {
             DayNumber(goal: L10n.text(HomeTexts.goal(store.goal)), aim: store.goal, truth: store.steps, large: large, halftone: halftone, ribbonScale: min(1.2, max(1, textScale)), left: party == nil ? !closing && !untoldFlag : !open && !untoldFlag, told: speaking && store.sloLine?.tellsGoalMinutes == true, u: u, count: remote.count)
                 .offset(y: l.base)
                 .opacity(known ? 1 : 0)          // its place stays empty: never a 0 that is not true
+                .animation(nil, value: known)    // nor for as long as the light of the morning comes in
             Color.clear.frame(width: l.size.width - 32, height: (large ? 230 : 160) * u).allowsHitTesting(false)
                 .accessibilityElement()
                 .accessibilityLabel(L10n.plain(HomeTexts.spoken(store.plan))).accessibilitySortPriority(9).accessibilityHidden(!known)

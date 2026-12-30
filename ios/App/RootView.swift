@@ -186,6 +186,7 @@ struct RootView: View {
             launched = true
             if UIApplication.shared.applicationState == .active { Onboarding.launched() }
         }
+        .onReceive(Self.comingBack) { _ in dropOldGoal() }
         .onChange(of: scenePhase) { _, phase in
             Task {
                 if phase == .active { if !showsIntro { await store.becameActive() } }
@@ -195,8 +196,7 @@ struct RootView: View {
             if phase == .active {
                 activeSince = Date()
                 store.dropYesterday()
-                // a card left open yesterday is not today's
-                if onStage?.isGoal == true, !Calendar.current.isDateInToday(stageDay) { show.stop(); onStage = nil }
+                dropOldGoal()
                 markSeen()
                 callParty()
             } else if phase == .background, onStage != nil { show.finish() }
@@ -220,6 +220,14 @@ struct RootView: View {
 
     /// The phone's own appearance: the app's window follows Slo's light instead.
     private static var phoneIsDark: Bool { UIScreen.main.traitCollection.userInterfaceStyle == .dark }
+
+    private static let comingBack = NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)
+    /// A goal left open yesterday is not today's: it goes away before it is seen.
+    private func dropOldGoal() {
+        guard onStage?.isGoal == true, !Calendar.current.isDateInToday(stageDay) || store.isNewRoad else { return }
+        show.stop()
+        onStage = nil
+    }
 
     /// Debug only: `-stepteller.debugLight giorno|sera|notte`.
     private static var debugLight: SloLight? {

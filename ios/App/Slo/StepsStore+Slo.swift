@@ -196,6 +196,9 @@ extension StepsStore {
 
     // MARK: how far she had walked
 
+    /// She has not walked today yet: what is on screen, if anything, is yesterday's.
+    var isNewRoad: Bool { (defaults.string(forKey: Keys.walked) ?? "").split(separator: ":").first.map(String.init) != DayKey.of(Date(), calendar: .current) }
+
     /// Steps where Slo was left today (0 on a new day).
     var walkedSteps: Int {
         get {

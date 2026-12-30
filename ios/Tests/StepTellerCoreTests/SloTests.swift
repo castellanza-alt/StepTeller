@@ -8,6 +8,22 @@ final class SloTests: XCTestCase {
                willBreak: breaks, hasData: data, stepsBefore: before, standing: usual)
     }
 
+    /// Back in the app (T-085): the QA's morning, with yesterday's 8,225 steps still in the picture and Health's 900 of today known or not.
+    func testPlaceWhenTheAppComesBack() {
+        let road = Road(goal: 10_000), home = 0.0, yesterday = road.position(steps: 8_225), today = road.position(steps: 900)
+        // a new day: at the start, whether today's steps are known or not; asleep on after midnight, where they want her
+        XCTAssertEqual(Road.place(now: nil, left: home, there: false), 0)
+        XCTAssertEqual(Road.place(now: nil, left: home, there: true), 0)
+        XCTAssertEqual(Road.place(now: today, left: home, there: false), 0)
+        XCTAssertEqual(Road.place(now: today, left: home, there: true), today)
+        // the same day: where she was left, and she walks from there; asleep, already at the new steps
+        XCTAssertEqual(Road.place(now: yesterday, left: today, there: false), today)
+        XCTAssertEqual(Road.place(now: yesterday, left: today, there: true), yesterday)
+        XCTAssertEqual(Road.place(now: nil, left: today, there: true), today)
+        // never beyond the steps of now (a higher goal, or fewer steps in Health)
+        XCTAssertEqual(Road.place(now: today, left: yesterday, there: false), today)
+    }
+
     func testStops() {
         XCTAssertEqual(Road(goal: 10_000).stops.map(\.steps), [2_500, 5_000, 7_500])
         // always three, also with a short goal (D-064)

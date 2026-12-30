@@ -84,6 +84,8 @@ final class RoadWorld: UIView, UIScrollViewDelegate {
     private var z: CGFloat { k * PaintedRoad.zoom }
     private var road: CGFloat { painted?.map.road ?? 2107 }
     var length: CGFloat { road }
+    /// Where she stands, 0…1.
+    var place: Double { Double(at / road) }
     private var screenX: CGFloat { Self.sloX }
     /// Where Slo stands on the screen, from the left.
     static var sloX: CGFloat { PaintedRoad.map?.slo ?? 112 }
@@ -852,8 +854,10 @@ final class WorldRemote {
     /// The next stop, the flag (1), or with the day done (`nil`) back at home.
     func ahead(to fraction: Double?) { world?.lookAhead(to: fraction) }
 
-    // the introduction
+    var place: Double? { world?.place }
     func stand(at place: Double) { world?.stand(at: place) }
+
+    // the introduction
     func runOff(in time: Double) { world?.runOff(in: time) }
     func hide() { world?.slo.alpha = 0.01 }
     /// Where she starts from, for that long a walk.

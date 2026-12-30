@@ -13,6 +13,9 @@ Dal 28/12/2026 c'è anche **Marketing** (D-086): si sveglia ogni lunedì, propon
 **Nessuna richiesta di permesso a William (28/12/2026, D-092).** Ogni iPhone simulato nuovo collegato al pannello del simulatore gli fa comparire una domanda e ferma tutto. Si usano solo i dispositivi già approvati nella propria
 chat (QA: `QA80-ProMax` e `QA80-SE`, mai cancellati né ricreati). Se un passo farebbe comparire una richiesta non si fa: avanti col resto, «non provato» nel rapporto, e lo si dice al Director.
 
+**Avviso «Chiusura inattesa di PosterBoard» sul Mac (30/12/2026).** Compare a William quando si accende un simulatore con l'archivio degli sfondi rovinato, e va chiuso a mano ogni volta. Ogni blocco lascia un file `PosterBoard-*.ips` in `~/Library/Logs/DiagnosticReports`: `coalitionName` dice quale simulatore è.
+Rimedio, a simulatore spento: spostare in `/Volumes/SSD/Temp/NEAT/` la cartella `data/Library/Application Support/PRBPosterExtensionDataStore` di quel dispositivo, che si rifà da sola; poi riaccendere e controllare che non nascano file nuovi. App e dati restano. Fatto su T060 (53 blocchi dal 24 dicembre), tre accensioni senza errori.
+
 ## Disco (18/11/2026, William) — vale per tutti
 Si lavora **solo sull'SSD esterno** (`/Volumes/SSD`, sempre collegato), mai sul disco interno. Mappa e regole in
 `/Volumes/SSD/LEGGIMI.md`: progetti e worktree in `/Volumes/SSD/Developer`, build Xcode in `/Volumes/SSD/DerivedData`

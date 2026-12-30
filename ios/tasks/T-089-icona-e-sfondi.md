@@ -35,3 +35,5 @@ Spesa zero (D-035). Canva solo dentro la quota gratuita, se si è rinnovata: se 
 Nessuna domanda a William, nessuna unione, nessuna build. Solo simulatori già approvati (D-092). A fine turno niente resta acceso.
 
 ## Esito
+**30/12/2026, ore 15:20, Designer, prima consegna** (`design/T-089-icona-e-sfondi`, 615ff8a icona, d0d207a sorgenti di Parigi): `T-089-icona.png` e `T-089-parigi-giorno.png` in `t089/`. `check_icon.py` passa; icona non ancora vista dentro l'app. Per Parigi servono modifiche al codice (case della festa, torre come immagine a parte, treno e ruscello spenti), pronte in una copia di prova.
+**Director:** accettata. Pro Max al 25, 40 e 60% e SE ai cinque punti guardati da vicino: Parigi si riconosce sempre. Due ritocchi: case davanti più nitide, bordo della neve sull'albero al 25%. Mandate a William in chat, si aspetta il suo giudizio. Il Designer va avanti con sera e notte.

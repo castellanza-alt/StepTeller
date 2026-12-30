@@ -3,6 +3,7 @@
 Più recente in alto: data, build (presunta quando William non l'ha detta), cosa ha provato, giudizio con le sue
 parole; dove le parole esatte non sono conservate è scritto «in sintesi». Ogni voce finisce con → la versione che l'ha risolta.
 
+- **30/12/2026**, build 1.279.1 (2.3, Slo si addormenta): «la app va bene. ma non so se manderei di nuovo ad apple. aspettiamo che magari mandiamo con altre funzioni piu avantri» → D-100
 - **29/12/2026**, idea per Capodanno: «dopo le 21, ogni volta che l'utente entra vede i fuochi d'artificio di fine anno. E magari per l'occasione SLO può dargli un mini wrap del 2026 intero per quanto riguarda i passi. il wrap sarà disponibile fino al 6 gennaio.» → D-095, T-086
 - **29/12/2026**, video nuovo di Slo che si addormenta (T-085, 3b40825, nessuna build): «SI mettila. a che ora succede?» → accettato, parte B, versione 2.3
 - **29/12/2026**, immagine ferma di Slo che dorme col guscio della sua misura (T-085, nessuna build): «ok, forse nell'animazione farei un piccolo trick: il guscio si incrementa di volume del 15% e la testa si riduce del 15%, così dicenta tutto piu proporzionato» → T-085, nel video nuovo

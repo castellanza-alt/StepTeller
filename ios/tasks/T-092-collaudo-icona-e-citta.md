@@ -38,4 +38,10 @@ Un messaggio al Director dopo il primo giro, col verdetto in testa: «si può ma
 - Strada di sempre: 100 immagini ferme su 100 uguali alla 1.279.1. Lucciole non provate: con la neve non escono in nessuna delle due versioni.
 - Fluidità: 60 fotogrammi al secondo, al massimo 1 perso in 66 s di corsa. Memoria in corsa nelle città 85-93 MB contro 103-109 (Pro Max), 86-87 contro 101-105 (SE); strada normale pari sul Pro Max, circa 5 MB in più sul SE.
 - Icona, tre città in tre luci, giorni di confine, cambi di luce e rientri, sonno (solo Pro Max), fuochi e «Il tuo 2026»: giusti. 297 test. App 46,9 MB contro 41,0.
-- Build 1.280.1 su TestFlight il 30/12 alle 20:37, da b421db9 (verifica GitHub verde). Secondo giro in corso.
+- Build 1.280.1 su TestFlight il 30/12 alle 20:37, da b421db9 (verifica GitHub verde).
+
+**Secondo giro (30/12/2026): superato, nessun difetto. Accettato dal Director, T-092 chiuso.** Rapporto in PR 110 (bozza), `ios/comms/qa/T-092.md` su `qa/T-092`.
+- «Anteprima», introduzione, «Riduci movimento», testi grandi, dieci lingue, pezzo mancante e widget: a posto. Nella Release la sezione «Anteprima» non c'è. Sonno provato anche sul SE.
+- **Inezia, resta così nella 2.3:** nell'introduzione dei giorni di festa, sul telefono grande, la punta del campanile e della Torre Eiffel finisce sotto l'orologio. Non copre testi né pulsanti e la vede solo chi installa l'app durante la festa.
+- **Voluto:** «Anteprima» lasciata accesa, finita la festa, passa a «Slo si addormenta» (solo TestFlight).
+- **Non provato:** iPhone e orologio veri, la build TestFlight, lucciole, widget messi sulla Home, notifica della sera all'ora vera.

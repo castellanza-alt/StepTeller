@@ -3,7 +3,7 @@
 Director, 30/12/2026. **Developer.** Si continua su `task/T-085-guscio` (3226eb1, PR 108): è il ramo della 2.3. Decisioni D-100 e D-101. File pesanti in `/Volumes/SSD/Temp/NEAT/t090/`.
 
 **Da portare dentro:** `design/T-089-icona-e-sfondi` (cb7597d). La nota è `docs/design/T-089-icona-e-sfondi.md`: si parte da «Per il Developer».
-**William, 30/12:** icona e Parigi approvate («Parigi va bene. Icona anche. Per San Valentino mettiamo qualche cuore?»). Parigi coi cuori, Venezia e Grande Muraglia le ha appena ricevute: se cambia qualcosa cambiano solo le immagini, quindi si parte.
+**William, 30/12:** icona e Parigi approvate («Parigi va bene. Icona anche. Per San Valentino mettiamo qualche cuore?»). Lo stesso giorno, viste Parigi coi cuori, Venezia, Grande Muraglia e le icone delle feste: «Sì, tutto bene».
 
 ## Da fare
 1. **Icona con la sciarpa:** `App/AppIcon.icon` e `Shared/Mondo/icona.webp`. Togliere `slo.svg`, che non serve più. Nessun'altra icona nel pacchetto: quelle di Carnevale e San Valentino restano nelle sorgenti, usciranno con un aggiornamento ciascuna.

@@ -14,12 +14,13 @@ LEGNO = dict(bistrot=(8, 34, .45), libri=(120, 172, .30), fiori=(200, 226, .40),
 ALBERI = [(690, .140, 1), (1816, .160, 5), (1950, .145, 7)]
 SIEPI = [(-60, 1.0, 1), (1838, .92, 2), (1905, .80, 3), (1968, .95, 4), (2030, .85, 5)]
 LAMPIONI = [(478, .19), (752, .19), (1078, .19), (1484, .19), (1834, .19), (2050, .19)]
+CUORI = True                                                                          # San Valentino: ghirlande, vetrine e palloncini (cuori.py)
 INK, NEVE, NEVE_S = "#141416", "#fcfeff", "#bcd6f0"
 
 
 class Foglio:
     """Forme in punti; `g` il disegno, `l` i vetri accesi."""
-    def __init__(self, seme): self.g, self.l, self.r = [], [], np.random.default_rng(seme)
+    def __init__(self, seme): self.g, self.l, self.c, self.r = [], [], [], np.random.default_rng(seme)
     def p(self, d, fill="none", w=0, col=INK, **k): self.g.append('<path d="%s" fill="%s"%s %s/>' % (d, fill, ' stroke="%s" stroke-width="%.2f" stroke-linejoin="round" stroke-linecap="round"' % (col, w) if w else "", " ".join('%s="%s"' % (a.replace("_", "-"), b) for a, b in k.items())))
     def r_(self, x, y, w, h, fill, s=1.2, **k): self.p("M%.2f %.2fh%.2fv%.2fh%.2fZ" % (x, y, w, h, -w), fill, s, **k)
     def tondo(self, x, y, r, fill, s=1.0, col=INK, ry=None): self.g.append('<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="%s" stroke="%s" stroke-width="%.2f"/>' % (x, y, r, ry or r, fill, col, s))
@@ -139,7 +140,12 @@ def disegno():
     """Tutto cio' che e' disegnato a forme: dietro le case e davanti alle case."""
     f = Foglio(11); parapetto(f, 470, 778); parapetto(f, 1066, 1132)
     for x in (504, 584, 664): banco(f, x)
-    bici(f, 614, TERRA + 1, .92); ponte(f, 1126, 1462); parapetto(f, 1466, 1512); testata(f, 1120, 26); testata(f, 1448, 26); colonna(f, 1880, TERRA, .98); edicola(f, 1098, TERRA, .92); lanterna(f, 1662.7, 535.3); return "".join(f.g), "".join(f.l)
+    bici(f, 614, TERRA + 1, .92); ponte(f, 1126, 1462); parapetto(f, 1466, 1512); testata(f, 1120, 26); testata(f, 1448, 26); colonna(f, 1880, TERRA, .98); edicola(f, 1098, TERRA, .92); lanterna(f, 1662.7, 535.3)
+    if CUORI:
+        import cuori as Q
+        Q.ghirlanda(f, 495.6, 477, 769.6, 477, 24, 17, 6.4); [Q.ghirlanda(f, x, 476 - e, y, 476 - g, 17, 7, 5.6, i) for i, (x, y, e, g) in enumerate(((1139.4, 1242.7, 0, 9), (1242.7, 1346, 9, 9), (1346, 1449.4, 9, 0)))]; Q.ghirlanda(f, 1853, 478, 2068, 478, 22, 13, 6.4, 1); Q.addobba(f, CASE)
+        Q.palloncini(f, 712, 552, ((-16, 66, 11, Q.ROSA, -10), (17, 70, 11, Q.PANNA, 10), (1, 86, 13.5, Q.ROSSO, 0))); Q.palloncini(f, 1988, 572, ((-18, 98, 12, Q.PANNA, -10), (17, 100, 12, Q.ROSA, 10), (0, 118, 14.5, Q.ROSSO, 0)))
+    return "".join(f.g), "".join(f.l), "".join(f.c)
 
 
 def chioma(n, rgba, x, y, seme, quanto, fin):
@@ -168,7 +174,7 @@ def aloni(z, LL, luce):
     E = M.CALDO * LL[..., 3:]; g = (cv2.GaussianBlur(E, (0, 0), 4 * S) * .55 + cv2.GaussianBlur(E, (0, 0), 11 * S) * .75) * f * (1 - z[..., 3:]); return np.dstack([np.clip(z[..., :3] + g, 0, 1), np.clip(np.maximum(z[..., 3], g.max(2)), 0, 1)]).astype(np.float32)
 
 
-def fila(luce, L, LL):
+def fila(luce, L, LL, LC=None):
     """Il piano intero: RGB premoltiplicato + alfa."""
     t = np.zeros((672 * 3, round(LARGO * 3), 4), np.float32); n = np.zeros_like(t)
     def davanti(p, x, y):                                                             # copre anche la neve di cio' che sta dietro
@@ -187,6 +193,7 @@ def fila(luce, L, LL):
     z = np.zeros_like(t); q = accendi(L, LL, luce, 0)
     if M.FORZA[luce]:                                                                 # dentro l'edicola si accende la carta, non un vetro: le riviste restano
         x0, x1, y0, y1 = [round(v * S) for v in (1098 - 27.2 * .92, 1098 + 27.2 * .92, TERRA - 76.2 * .92, TERRA - 31.8 * .92)]; f = M.FORZA[luce]; q[y0:y1, x0:x1, :3] = q[y0:y1, x0:x1, :3] * 0 + np.clip(L[y0:y1, x0:x1, :3] * np.array([1.06, .92, .62]) * (.45 + .55 * f) + C.tinge(L[y0:y1, x0:x1], luce)[..., :3] * (.55 - .55 * f), 0, 1)
+        if LC is not None: m = LC[..., 3:] * .55 * f; q[..., :3] = q[..., :3] * (1 - m) + L[..., :3] * np.array([1., .86, .84]) * m          # i cuori non si spengono: restano rossi e rosa
     z[:, :L.shape[1]] = aloni(q, LL, luce)[:, :t.shape[1]]; n *= 1 - z[..., 3:]; t[:] = z + t * (1 - z[..., 3:]); p, m, l, w, h = C.edificio("panchina", .098, luce); davanti(p, 1912 - m, TERRA + 2 - h - m); C.posa_neve(n, l, 1912, TERRA + 2 - h, 121)
     for j, (x, k) in enumerate(LAMPIONI):
         lampione(davanti, n, luce, x, k, j)
@@ -204,5 +211,5 @@ def lampione(davanti, n, luce, x, k, j):
 
 
 if __name__ == "__main__":
-    g, l = disegno(); L, LL = rendi(g, "davanti", LARGO), rendi(l, "davanti-l", LARGO)
-    for q in sys.argv[1:] or ["giorno"]: scrivi(fila(q, L, LL), "case-" + q); print(q, flush=True)
+    g, l, c = disegno(); L, LL, LC = rendi(g, "davanti", LARGO), rendi(l, "davanti-l", LARGO), rendi(c, "davanti-c", LARGO) if c else None
+    for q in sys.argv[1:] or ["giorno"]: scrivi(fila(q, L, LL, LC), "case-" + q); print(q, flush=True)

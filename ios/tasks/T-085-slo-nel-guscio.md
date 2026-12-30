@@ -182,3 +182,11 @@ Non provati: iPhone vero; una festa che la sveglia dentro l'app; `annuisce` da s
 **30/12/2026, ore 8:50, Director:** Apple ha pubblicato la 2.2 il 29/12 alle 22:14. **B2 avviata**, ramo `task/T-085-guscio` da `task/T-086-capodanno` (ef4221d).
 
 **30/12/2026, ore 9:30, Director:** la 2.2 è in `main` (c956ad4). La PR di B2 va in bozza verso **`main`**, non più verso `task/T-086-capodanno`; il codice di partenza è lo stesso.
+
+**30/12/2026, Developer, parte B2** (`task/T-085-guscio`, 736bce1, PR 108 in bozza verso `main`): tutto il compito, cinque difetti di T-086 compresi; 290 test, Debug e Release con Xcode 27.3; revisione indipendente con otto punti, tutti corretti, due riprovati.
+Video alle ore simulate vere: `T-085-B2-sera-22-30.mp4` e `T-085-B2-mattina-7-30.mp4` in `/Volumes/SSD/Temp/NEAT/t085/`. Non provati: iPhone vero, VoiceOver a orecchio, app avviata in background e aperta ore dopo.
+**Accettato dal Director:** letto il codice del sonno e della Home, guardati i due video a un fotogramma al secondo e la discesa e la risalita da vicino a cinque: come il video di William, nessun pezzo in vista, il fumetto sta sopra le «z». Widget non toccati. I punti lasciati aperti sono decisi in D-099. **Ora il QA (T-087).**
+
+### Novità 2.3, italiano (da approvare da William, chieste il 30/12)
+«Buonanotte, Slo. / La sera, dalle 22, Slo sbadiglia, si sdraia e dorme nel guscio. Con l'obiettivo raggiunto va a dormire prima, dalle 20:30. / La mattina, dalle 6:30, apri NEAT e la vedi svegliarsi. / Se la tocchi mentre dorme, si muove nel sonno. / Obiettivo, serie e Jolly restano come sono.»
+Dopo il sì: Traduttore in nove lingue, insieme al paragrafo «NEW IN 2.3» di `store/note_revisore.txt`.

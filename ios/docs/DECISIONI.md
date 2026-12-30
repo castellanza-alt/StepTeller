@@ -29,6 +29,8 @@ Le decisioni di prodotto della 1.0 sono nella tabella di `STORE_CHECKLIST.md` e 
   mai durante la notte e mai doppia con il promemoria; Jolly guadagnato e usato: una notifica per evento e un pop-up
   alla prima apertura dopo l'evento, mai ripetuto. Si usano i meccanismi già presenti (consegna in sottofondo di Salute,
   widget, risveglio in sottofondo), Salute sempre in sola lettura, nessuna rete. Si possono spegnere in Impostazioni.
+- **D-099 Il sonno di Slo, quattro casi piccoli (30/12/2026, Director).** Se l'obiettivo si raggiunge mentre dorme, si alza, cammina, festeggia e si sdraia di nuovo: il traguardo vale più del sonno. Se al mattino l'aspetta una carta (Jolly), si alza in fretta e quel giorno la scena del
+  risveglio salta. Sull'iPhone SE coi testi di Accessibilità i fuochi stanno, più piccoli, sopra le case: cielo libero lì non ce n'è. I fuochi aspettano iOS 4 secondi e non 8. → T-085, T-087
 - **D-098 Quando Slo dorme già, all'avvio non c'è il faccione (29/12/2026, Director).** Il faccione è di Slo sveglia: seguito da lei che dorme si contraddirebbe, e la mattina arriverebbe prima di vederla alzarsi. Manca quindi solo di notte, dopo che si è sdraiata, e alla prima
   apertura del mattino, dove al suo posto c'è lei che si alza. A tutte le altre aperture resta («forse lo metterei sempre come splash iniziale», William). Mentre dorme la strada non scorre, anche con passi nuovi. Da dire a William con la 2.3. → T-085
 - **D-097 Sì all'invio della 2.2 ad Apple, senza aspettare la sua prova (29/12/2026, William).** Alla domanda «Posso mandare la 2.2 ad Apple domani, appena supera le prove, senza aspettare la tua?»: «Sì, mandala». Gli era stato scritto che vale anche per le frasi di Capodanno e per le Novità,

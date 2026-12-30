@@ -25,6 +25,8 @@ final class RoadLife {
     private var generation = 0
 
     var alive = false { didSet { if alive != oldValue { restart() } } }
+    /// Not on every road: a feast can do without the train and the stream (T-089).
+    var runs = (train: true, water: true) { didSet { if runs != oldValue { restart() } } }
 
     init(map: PaintedRoad.Map, over: CALayer, read: @escaping (String, @escaping @MainActor (CGImage?) -> Void) -> Void) {
         self.map = map
@@ -82,7 +84,7 @@ final class RoadLife {
         fireflies.emitterPosition = CGPoint(x: (left + right) / 2 * z, y: top + 520 * z)
         fireflies.emitterSize = CGSize(width: span * z, height: 110 * z)
         func isNear(_ from: CGFloat, _ to: CGFloat) -> Bool { to > left - 150 && from < right + 150 }
-        let now = (train: isNear(map.train.from, map.train.to), water: isNear(map.water.box.x, map.water.box.x + map.water.box.w))
+        let now = (train: runs.train && isNear(map.train.from, map.train.to), water: runs.water && isNear(map.water.box.x, map.water.box.x + map.water.box.w))
         if now.water != near.water { now.water ? flow() : { water.removeAllAnimations(); water.contents = nil }() }
         if now.train != near.train { now.train ? depart() : { train.removeAllAnimations(); train.contents = nil }() }
         near = now

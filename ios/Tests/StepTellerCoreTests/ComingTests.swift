@@ -10,7 +10,7 @@ final class ComingTests: XCTestCase {
 
     // MARK: the list
 
-    /// By date; each stays until its last day.
+    /// By date; the feasts of the table at any date, also when they are over (T-090).
     func testTheListByDate() {
         XCTAssertEqual(feasts(11, 30, year: 2026), [.carnival, .goat, .hearts])
         // New Year's Eve is the first, from the first of December to its last day (T-086)
@@ -18,11 +18,11 @@ final class ComingTests: XCTestCase {
             XCTAssertEqual(feasts(month, d, year: year), [nil, .carnival, .goat, .hearts], "\(month)-\(d)")
         }
         XCTAssertEqual(feasts(1, 7), [.carnival, .goat, .hearts])
-        for (month, d) in [(1, 22), (1, 23), (2, 1), (2, 5), (2, 9)] { XCTAssertEqual(feasts(month, d), [.carnival, .goat, .hearts], "\(month)-\(d)") }
-        for d in [10, 14, 20] { XCTAssertEqual(feasts(2, d), [.goat, .hearts], "\(d)") }
-        for d in [21, 24] { XCTAssertEqual(feasts(2, d), [.hearts], "\(d)") }
-        for (month, d) in [(2, 25), (3, 20), (11, 30)] { XCTAssertEqual(feasts(month, d), [], "\(month)-\(d)") }
-        XCTAssertEqual(feasts(12, 31), [nil])
+        for (month, d) in [(1, 22), (1, 23), (2, 5), (2, 9), (2, 10), (2, 20), (2, 21), (2, 24), (2, 25), (3, 20), (11, 30)] {
+            XCTAssertEqual(feasts(month, d), [.carnival, .goat, .hearts], "\(month)-\(d)")
+        }
+        XCTAssertEqual(feasts(6, 1, year: 2028), [.carnival, .goat, .hearts])
+        XCTAssertEqual(feasts(12, 31), [.carnival, .goat, .hearts, nil])
     }
 
     /// Slo falls asleep (T-085): the first, whatever day it is, and the one chosen at the start; nothing else shows with it.
@@ -96,7 +96,23 @@ final class ComingTests: XCTestCase {
         XCTAssertNil(coming.feast(day(1, 12), language: "it", calendar: cal))
     }
 
-    /// The one chosen stays after a new launch, until its last day; then her sleep.
+    /// The three cities on any phone (T-090): the Wall also in Italian, whatever day it is.
+    func testTheThreeCities() {
+        var coming = open()
+        coming.turn(true)
+        for date in [day(12, 30, year: 2026), day(1, 25), day(2, 7), day(2, 14), day(3, 20)] {
+            for language in ["it", "en", "fr", "zh-Hans"] {
+                let cities = coming.items(date, calendar: cal).filter { $0.feast != nil }.map { item in
+                    coming.choose(item)
+                    return coming.feast(date, language: language, calendar: cal)?.backdrop(language: language)
+                }
+                XCTAssertEqual(cities, [.venice, .wall, .paris], language)
+                XCTAssertEqual(open(testFlight: false).items(date, calendar: cal), [])
+            }
+        }
+    }
+
+    /// The one chosen stays after a new launch, until its last day; then her sleep, unless it is chosen again.
     func testTheChoiceStays() {
         for (chosen, last) in [(Feast.carnival, (2, 9)), (.goat, (2, 20)), (.hearts, (2, 24))] {
             var coming = open()
@@ -106,7 +122,16 @@ final class ComingTests: XCTestCase {
             XCTAssertEqual(again, coming)
             XCTAssertEqual(again.feast(day(1, 12), language: "it", calendar: cal), chosen)
             XCTAssertEqual(again.feast(day(last.0, last.1), language: "it", calendar: cal), chosen)
-            XCTAssertTrue(again.sleeps(day(last.0, last.1).addingTimeInterval(86_400), language: "it", calendar: cal))
+            let after = day(last.0, last.1).addingTimeInterval(86_400)
+            for d in [day(1, 12), day(last.0, last.1)] {
+                var left = again
+                left.said(d, calendar: cal)
+                XCTAssertTrue(open(left.saved).sleeps(after, language: "it", calendar: cal))
+                left.choose(Coming.all.first { $0.feast == chosen }!)
+                XCTAssertEqual(left.feast(after, language: "it", calendar: cal), chosen)
+                left.said(after, calendar: cal)
+                XCTAssertEqual(open(left.saved).feast(day(4, 1), language: "it", calendar: cal), chosen)
+            }
             // turned off and on again, the choice is still there
             coming.turn(false)
             coming = open(coming.saved)

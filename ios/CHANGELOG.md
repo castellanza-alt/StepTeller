@@ -7,7 +7,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 2.3 — su TestFlight, build 1.279.1
+## 2.3 — in lavorazione
 - Slo si addormenta nel guscio (T-085, D-094, D-098), solo nella Home: alle 22, o alle 20:30 con l'obiettivo raggiunto, si sdraia, tira dentro zampe e
   coda e dorme con le «z»; dalle 6:30 si sveglia, sbadiglia e si alza. Ogni scena una volta a notte; la notte porta la data della sua sera (`Bedtime`).
 - Dopo mezzanotte dorme fino alle 6:30 e dice «Buonanotte» (`slo.night`), non più «Oggi sono 10.000 passi». I widget restano com'erano.
@@ -18,6 +18,13 @@ numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le se
 - «Anteprima», solo in TestFlight: «Slo si addormenta», la prima voce e quella scelta in partenza, a qualunque ora. Da togliere nella 2.4.
 - Difetti minori di T-086: fuochi visibili anche sui telefoni piccoli col testo molto grande, vignette del riassunto che seguono il testo grande, un punto
   di troppo per VoiceOver, 月 più aperto sul calendario, attesa più breve dei fuochi quando iOS tarda sulle notifiche.
+- Icona nuova: la Slo dell'app, con la sciarpa (T-089, D-101), in chiaro, scuro, colorata e trasparente; la stessa anche dentro l'app.
+- Nei giorni di festa cambiano anche le case davanti e c'è un monumento grande e lento (T-089, T-090): la torre a Parigi, il campanile a Venezia, il
+  monte con la torre alla Muraglia, dove Slo cammina sopra. `piani.json` ha una forma nuova (`Scenery`); la vecchia vale ancora.
+- Il monumento si legge e cambia di luce insieme agli altri piani. Se manca o non si legge anche un solo pezzo resta tutta la strada di sempre.
+- Nelle tre città treno e ruscello sono spenti; tornano a festa finita. A San Valentino, fra i cuori che scendono, due sono grandi.
+- «Anteprima», solo in TestFlight: le tre città si scelgono a qualunque data, anche a festa finita e col telefono in italiano. Una scelta lasciata
+  accesa da prima finisce con la festa.
 
 ## 2.2 — pubblicata il 29 dicembre 2026, build 1.277.1
 - Feste dell'inverno 2027 (T-078, D-089), accese e spente da sole secondo la data del telefono e la lingua dell'app: Carnevale dal 23 gennaio al 9

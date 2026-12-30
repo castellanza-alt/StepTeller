@@ -21,12 +21,12 @@ final class TextsTests: XCTestCase {
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],
-        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["hans", "ko", "zh"],
+        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["hans", "ko", "zh"], "Scenery.swift": ["case", "citta", "monte"],
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
         "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["Strada/", "cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
-        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "citta", "json", "light", "luna", "monte", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
+        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "bounds", "case", "json", "light", "luna", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
         "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Fireworks.swift": ["alone-", "change", "fire", "fuochi/", "fuochi/spettacolo.json", "opacity", "position", "scia", "scoppio"],
         "FireworkShow.swift": ["a", "b", "caduta", "colori", "dopo", "durata", "basso", "fermi", "goccia", "gruppi", "lunga", "ogni", "pezzi", "punti", "quante", "quanto", "raggio", "sale", "scala", "scaletta", "spinta", "stella-", "tipi", "tipo", "una", "vita"],
         "WrapPanels.swift": ["Strada/"], "Snow.swift": ["Strada/cade", "change", "cuore", "fall", "lands", "opacity", "rock", "stella", "sway"],

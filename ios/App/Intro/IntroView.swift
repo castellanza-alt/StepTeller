@@ -215,6 +215,7 @@ struct IntroView: View {
         s.light = light
         s.stops = [0.25, 0.5, 0.75]
         s.feet = l.restFeet
+        s.top = l.safeTop - 59 * l.u
         s.moon = false
         s.forward = Self.x - RoadWorld.sloX
         s.size = l.k

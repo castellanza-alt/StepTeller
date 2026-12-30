@@ -37,7 +37,7 @@ public struct Coming: Equatable, Sendable {
 
     private let isTestFlight: Bool
     public private(set) var isOn = false
-    /// The id of the one chosen; none chosen yet: the next one.
+    /// The id of the one chosen; none chosen yet: the first.
     private(set) var chosen = ""
     /// The last day Slo has said its phrase; none since it was chosen: she says it at once.
     private(set) var told = ""
@@ -50,17 +50,23 @@ public struct Coming: Equatable, Sendable {
     }
     public var saved: String { [isOn ? "1" : "0", chosen, told].joined(separator: "|") }
 
-    /// What can be chosen today: one that is over leaves the list. Empty: there is no section.
+    /// What can be chosen today: the feasts of the table at any date, also when they are over (T-090). Empty: there is no section.
     public func items(_ date: Date, calendar: Calendar) -> [Item] {
         guard isTestFlight else { return [] }
-        return [Self.sleep] + ([Self.newYear(date, calendar: calendar)].compactMap { $0 } + Self.left(DayKey.of(date, calendar: calendar))).sorted { $0.days.lowerBound < $1.days.lowerBound }
+        return [Self.sleep] + ([Self.newYear(date, calendar: calendar)].compactMap { $0 } + Self.all).sorted { $0.days.lowerBound < $1.days.lowerBound }
     }
-    static func left(_ today: String) -> [Item] { all.filter { $0.days.upperBound >= today } }
 
-    /// The one chosen. If there is none, or it is over, the next one that this app will show by itself; if there are none of those, the next one.
+    /// The one chosen. If there is none, or it was left on and its days are over, the first that this app shows by itself; if there are none of
+    /// those, the first.
     public func choice(_ date: Date, language: String, calendar: Calendar) -> Item? {
         let left = items(date, calendar: calendar), own = Set(Feast.periods(language: language).map(\.id))
-        return left.first { $0.id == chosen } ?? left.first { $0.feast == nil || own.contains($0.id) } ?? left.first
+        return left.first { $0.id == chosen && !isLeftOver($0, date, calendar) } ?? left.first { $0.feast == nil || own.contains($0.id) } ?? left.first
+    }
+
+    /// Chosen before its last day, that is gone by: the app is again the one of the store. Chosen again after it, it stays.
+    private func isLeftOver(_ item: Item, _ date: Date, _ calendar: Calendar) -> Bool {
+        let last = item.days.upperBound
+        return !told.isEmpty && told <= last && DayKey.of(date, calendar: calendar) > last
     }
 
     /// New Year's Eve is the one chosen: its sky and its words at any hour.

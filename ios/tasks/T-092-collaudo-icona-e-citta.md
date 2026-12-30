@@ -34,3 +34,8 @@ Sullo stesso ramo entreranno i testi di T-091 (foglio, `metadata.json`, note): n
 Un messaggio al Director dopo il primo giro, col verdetto in testa: «si può mandare su TestFlight» oppure che cosa correggere, distinguendo bloccante e minore. Se è un sì la build parte subito e il secondo giro continua. Un altro messaggio alla fine. Rapporto, PR in bozza, scatti in `/Volumes/SSD/Temp/NEAT/t092/`. Simulatori e registrazioni spenti alla fine. Nessuna domanda a William.
 
 ## Esito
+**Primo giro (30/12/2026, su 9257a22): «si può mandare su TestFlight».** Nessun difetto, né bloccante né minore. Tutto su simulatore.
+- Strada di sempre: 100 immagini ferme su 100 uguali alla 1.279.1. Lucciole non provate: con la neve non escono in nessuna delle due versioni.
+- Fluidità: 60 fotogrammi al secondo, al massimo 1 perso in 66 s di corsa. Memoria in corsa nelle città 85-93 MB contro 103-109 (Pro Max), 86-87 contro 101-105 (SE); strada normale pari sul Pro Max, circa 5 MB in più sul SE.
+- Icona, tre città in tre luci, giorni di confine, cambi di luce e rientri, sonno (solo Pro Max), fuochi e «Il tuo 2026»: giusti. 297 test. App 46,9 MB contro 41,0.
+- Build TestFlight avviata il 30/12 alle 19:58 da b421db9 (corsa 280, verifica GitHub verde). Secondo giro in corso.

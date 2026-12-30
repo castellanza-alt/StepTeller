@@ -142,3 +142,33 @@
          if now.water != near.water { now.water ? flow() : { water.removeAllAnimations(); water.contents = nil }() }
          if now.train != near.train { now.train ? depart() : { train.removeAllAnimations(); train.contents = nil }() }
          near = now
+--- a/ios/App/Slo/Snow.swift
++++ b/ios/App/Slo/Snow.swift
+@@ -37,6 +37,11 @@
+             return image?.preparingForDisplay()?.cgImage
+         }
+     }
++    /// The large heart (T-089): one in the middle, one near.
++    private static func large(_ light: SloLight) -> CGImage? {
++        guard let folder = Bundle.main.resourceURL?.appending(path: "Strada/cade") else { return nil }
++        return UIImage(contentsOfFile: folder.appending(path: "cuore-4_\(light.rawValue).webp").path)?.preparingForDisplay()?.cgImage
++    }
+     private var feet: CGFloat = 0
+ 
+     init() {
+@@ -74,10 +79,13 @@
+         guard new != place else { return }
+         place = new
+         guard let new else { depths.forEach { $0.layer.sublayers = nil }; return }
+-        let shapes = Self.shapes(new.what, new.light)
++        let shapes = Self.shapes(new.what, new.light), large = new.what == .hearts ? Self.large(new.light) : nil
+         for (i, d) in depths.enumerated() {
+             // snow: one flake for all; or the three shapes, from another one at each distance
+-            var pictures: [CGImage] = shapes.indices.map { shapes[($0 + i) % shapes.count] }
++            // (of the hearts, the first of the two nearest distances is a large one)
++            var pictures: [CGImage] = shapes.isEmpty ? [] : (0..<(Self.drift(new.what)?[i].count ?? 0)).map { n in
++                n == 0 && i > 0 ? large ?? shapes[i % shapes.count] : shapes[(n + i) % shapes.count]
++            }
+             if new.what == .snow, let flake = Self.flake(d.size, new.light, new.z) { pictures = [flake] }
+             if let old, old.what != new.what {
+                 // midnight with the app open: one thing goes while the other comes

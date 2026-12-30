@@ -7,7 +7,8 @@ from PIL import Image
 QUALITA = dict(quality=72, alpha_quality=90, method=6); LATO, P, LUCI = 256, 3, ("giorno", "sera", "notte")
 PIANI = [("monte", .20, 1500), ("citta", .45, 1809), ("case", .80, 1818)]
 MONUMENTI = dict(parigi=dict(name="torre", speed=.12, x=309, base=404, w=164, h=302, foot=296),                                 # x: il mezzo a inizio strada; foot: dove poggia, dentro l'immagine
-                 venezia=dict(name="campanile", speed=.12, x=309, base=404, w=236, h=302, foot=296))
+                 venezia=dict(name="campanile", speed=.12, x=309, base=404, w=236, h=302, foot=296),
+                 muraglia=dict(name="vetta", speed=.12, x=285, base=404, w=340, h=302, foot=296))
 
 
 def taglia(da, a, luci=LUCI):

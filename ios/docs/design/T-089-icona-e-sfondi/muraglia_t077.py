@@ -1,8 +1,8 @@
 """La Grande Muraglia per l'anno della Capra (T-077): i due piani lontani, disegnati a mano come forme. Di vero c'e' solo la Muraglia (D-087), sulla cresta di `monte`; davanti
 solo natura: colline innevate, pini a punta, rocce, un lago e un ponte di pietra. Niente case, tetti curvi, padiglioni o alberi in fiore: da lontano sembrerebbero giapponesi. Misure e regole come `venezia.py`."""
 import numpy as np
-from venezia import Foglio, INK, SOTTILE, FINE, NEVE, NEVE_S, arco, neve, acqua
-import venezia as V
+from venezia_t077 import Foglio, INK, SOTTILE, FINE, NEVE, NEVE_S, arco, neve, acqua
+import venezia_t077 as V
 
 RIVA, C = V.ACQUA_Y, "#2f4a74"
 PIETRA_M, PIETRA_O, PIETRA_L = "#d2b88c", "#a98d64", "#ecdcb8"

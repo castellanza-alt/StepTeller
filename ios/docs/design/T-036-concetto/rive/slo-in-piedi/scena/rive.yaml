@@ -1,0 +1,4 @@
+name: slo-in-piedi
+logs:
+  file: build/rive.log
+  problems: build/problems.log

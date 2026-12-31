@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(file:///Volumes/SSD/Developer/neat-design/ios/App/Fonts/Anton-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:393px;height:852px;overflow:hidden}
+body{--paper:#fff;--ink:#141414;--red:#E5231B;--mute:#6d6d6d;--soft:#f3f1ee;--kb:#d3d5db;--key:#fff;--keyd:#acb0ba;
+ background:var(--paper);color:var(--ink);position:relative;
+ font-family:"Arial Rounded MT Bold","Helvetica Neue",Helvetica,Arial,sans-serif}
+body.notte{--paper:#0E1430;--ink:#E2EAFF;--red:#FF3B30;--mute:#93a0c8;--soft:#1a2247;--kb:#2a2f45;--key:#596079;--keyd:#3d4359}
+.st{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:flex-end;
+ padding:0 34px 8px;font:600 16px "Helvetica Neue",Helvetica,Arial,sans-serif;z-index:30}
+.st i{display:inline-block;width:25px;height:12px;border:1.5px solid var(--ink);border-radius:4px;position:relative;opacity:.9}
+.st i:after{content:"";position:absolute;inset:1.5px;background:var(--ink);border-radius:2px}
+.home-ind{position:absolute;bottom:8px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:var(--ink);opacity:.85;z-index:40}
+.salta{position:absolute;top:62px;right:22px;font-size:15px;color:var(--mute);z-index:25}
+.passi{position:absolute;top:70px;left:24px;display:flex;gap:6px;z-index:25}
+.passi i{width:18px;height:5px;border-radius:3px;background:var(--soft);border:1.5px solid var(--mute)}
+.passi i.si{background:var(--red);border-color:var(--red)}
+.dice{position:absolute;left:24px;right:24px;top:96px;z-index:20}
+.dice h1{font-size:27px;line-height:1.18;font-weight:800}
+.dice h1 b{color:var(--red)}
+.dice p{margin-top:10px;font-size:16px;line-height:1.35;color:var(--mute)}
+.dice p b{color:var(--ink)}
+.slo{position:absolute;z-index:12}
+body.notte .slo{filter:brightness(.93) saturate(.95)}
+.btn{position:absolute;left:24px;right:24px;bottom:58px;height:56px;border-radius:28px;background:var(--red);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;z-index:25;box-shadow:0 4px 0 var(--ink)}
+.btn2{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:15px;color:var(--mute);z-index:25}
+.nota{position:absolute;font-family:"Bradley Hand","Chalkboard SE",cursive;font-weight:700;color:var(--red);font-size:19px;line-height:1.05;z-index:22;white-space:nowrap}
+.card{position:absolute;left:24px;right:24px;border:3px solid var(--ink);border-radius:20px;background:var(--paper);z-index:20}
+.opz{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:2px solid var(--soft)}
+.opz:last-child{border-bottom:0}
+.opz .o{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--ink);flex:none;position:relative}
+.opz.si .o{border-color:var(--red)}
+.opz.si .o:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--red)}
+.opz .t{font-size:17px;font-weight:800}
+.opz .e{font-size:14.5px;color:var(--mute);margin-top:2px}
+.campo{position:absolute;left:24px;right:24px;top:212px;height:62px;border-bottom:3px solid var(--ink);display:flex;align-items:center;
+ font-size:30px;font-weight:800;z-index:20}
+.campo .cur{display:inline-block;width:3px;height:32px;background:var(--red);margin-left:3px}
+.campo .vai{margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:336px;background:var(--kb);z-index:28;padding:8px 3px 0}
+.kb .r{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.kb .k{height:42px;width:33px;border-radius:5px;background:var(--key);color:var(--ink);display:grid;place-items:center;
+ font:400 22px "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.kb .k.g{background:var(--keyd);width:45px;font-size:16px}
+.kb .k.sp{width:186px;font-size:16px}
+.kb .k.inv{width:90px;font-size:16px;background:#0a84ff;color:#fff}
+.kb .sug{height:38px;display:flex;justify-content:space-around;align-items:center;color:var(--ink);font:400 16px "Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:6px}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px}
+.stepper .pm{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:30px;font-weight:800}
+.stepper .n{font:400 46px/1 Anton,Impact,sans-serif;letter-spacing:.01em;text-align:center}
+.stepper .n small{display:block;font:800 13px "Arial Rounded MT Bold",Helvetica,sans-serif;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.chips{display:flex;gap:8px;justify-content:center;padding:0 12px 14px}
+.chip{border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.chip.si{background:var(--ink);color:var(--paper)}
+.notif{position:absolute;left:16px;right:16px;border-radius:22px;background:rgba(240,240,244,.92);color:#141414;padding:12px 14px;
+ display:flex;gap:11px;z-index:21;box-shadow:0 6px 18px rgba(0,0,0,.18);font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.notte .notif{background:rgba(60,66,92,.92);color:#fff}
+.notif .ic{width:38px;height:38px;border-radius:9px;background:#E5231B;flex:none;display:grid;place-items:center;color:#fff;font:400 22px Anton}
+.notif .h{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.notif .h span{opacity:.55;font-weight:400}
+.notif .b{font-size:14.5px;line-height:1.3;margin-top:2px}
+</style></head><body class=""><div class="st"><span>9:41</span><i></i></div><div class="passi"><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class=""></i><i class=""></i></div><div class="dice" style="top:96px"><h1>Di solito fai <b>6.200</b> passi.<br>Partiamo da <b>7.000</b>?</h1><p>Un po' più di adesso: la strada si allunga piano piano.</p></div><div class="card" style="top:270px"><div class="stepper"><span class="pm">−</span><div class="n">7.000<small>passi al giorno</small></div><span class="pm">+</span></div><div style="text-align:center;font-size:14.5px;color:var(--mute);padding:0 12px 14px">la tua media degli ultimi 30 giorni: 6.200</div></div><svg viewBox="0 0 393 852" width="393" height="852" style="position:absolute;inset:0;z-index:5"><defs><pattern id="rt" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="var(--ink)"/></pattern></defs><path d="M-20,500 Q60,452 150,492 Q240,530 300,486 Q350,452 420,478" fill="none" stroke="var(--mute)" stroke-width="2.4" opacity=".7"/><path d="M0,612.0 L16,613.1 L32,614.1 L48,615.1 L64,616.1 L80,617.1 L96,618.0 L112,618.8 L128,619.5 L144,620.2 L160,620.8 L176,621.2 L192,621.6 L208,621.8 L224,622.0 L240,622.0 L256,621.9 L272,621.7 L288,621.4 L304,621.0 L320,620.5 L336,619.8 L352,619.1 L368,618.4 L384,617.5 L393,617.0 V852 H0Z" fill="var(--soft)"/><path d="M0,612.0 L16,613.1 L32,614.1 L48,615.1 L64,616.1 L80,617.1 L96,618.0 L112,618.8 L128,619.5 L144,620.2 L160,620.8 L176,621.2 L192,621.6 L208,621.8 L224,622.0 L240,622.0 L256,621.9 L272,621.7 L288,621.4 L304,621.0 L320,620.5 L336,619.8 L352,619.1 L368,618.4 L384,617.5 L393,617.0" fill="none" stroke="var(--ink)" stroke-width="3.2"/><path d="M0,642 L16,643.1 L32,644.1 L48,645.1 L64,646.1 L80,647.1 L96,648.0 L112,648.8 L128,649.5 L144,650.2 L160,650.8 L176,651.2 L192,651.6 L208,651.8 L224,652.0 L240,652.0 L256,651.9 L272,651.7 L288,651.4 L304,651.0 L320,650.5 L336,649.8 L352,649.1 L368,648.4 L384,647.5" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="7 9" opacity=".55"/><g transform="translate(44,596)"><path d="M-34,0 V-40 L0,-72 L34,-40 V0Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-42,-36 L0,-76 L42,-36" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-9" y="-30" width="18" height="30" fill="var(--ink)"/><rect x="14" y="-36" width="12" height="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.4"/></g><g transform="translate(330,601)"><path d="M-30,0 Q-34,-22 -14,-22 Q-8,-40 8,-28 Q30,-32 28,0Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-8" cy="-12" r="3.5" fill="var(--red)"/><circle cx="10" cy="-16" r="3.5" fill="var(--red)"/></g><g transform="translate(368,599)"><path d="M-16,0 V-22" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-10.0" cy="-22.0" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-14.1" cy="-16.3" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-20.9" cy="-18.5" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-20.9" cy="-25.5" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-14.1" cy="-27.7" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-16" cy="-22" r="3" fill="var(--ink)"/><path d="M2,0 V-32" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8.0" cy="-32.0" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="3.9" cy="-26.3" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-2.9" cy="-28.5" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="-2.9" cy="-35.5" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="3.9" cy="-37.7" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="2" cy="-32" r="3" fill="var(--ink)"/><path d="M18,0 V-20" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24.0" cy="-20.0" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="19.9" cy="-14.3" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="13.1" cy="-16.5" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="13.1" cy="-23.5" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="19.9" cy="-25.7" r="4.4" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><circle cx="18" cy="-20" r="3" fill="var(--ink)"/></g></svg><img class="slo" src="../asset/slo-ferma.png" style="left:120px;top:450px;width:139px"><div class="btn">Partiamo da 7.000</div><div class="home-ind"></div></body></html>

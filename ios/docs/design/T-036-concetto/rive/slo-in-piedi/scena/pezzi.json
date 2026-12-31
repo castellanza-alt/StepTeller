@@ -1,0 +1,154 @@
+{
+ "ritaglio": [
+  120,
+  640,
+  1100,
+  2000
+ ],
+ "pezzi": {
+  "ombra": {
+   "file": "ombra.webp",
+   "cx": 456.0,
+   "cy": 1254.0,
+   "larg": 912,
+   "alt": 188,
+   "scala": 4,
+   "perno": [
+    456.0,
+    1254.0
+   ]
+  },
+  "gamba_l": {
+   "file": "gamba_l.webp",
+   "cx": 625.5,
+   "cy": 1134.0,
+   "larg": 221,
+   "alt": 264,
+   "scala": 1,
+   "perno": [
+    625.0,
+    1150.0
+   ]
+  },
+  "coda": {
+   "file": "coda.webp",
+   "cx": 181.5,
+   "cy": 1092.5,
+   "larg": 231,
+   "alt": 135,
+   "scala": 1,
+   "perno": [
+    215.0,
+    1095.0
+   ]
+  },
+  "braccio_l": {
+   "file": "braccio_l.webp",
+   "cx": 711.5,
+   "cy": 827.0,
+   "larg": 215,
+   "alt": 330,
+   "scala": 1,
+   "perno": [
+    666.9,
+    724.4000000000001
+   ]
+  },
+  "corpo": {
+   "file": "corpo.webp",
+   "cx": 408.0,
+   "cy": 860.5,
+   "larg": 670,
+   "alt": 611,
+   "scala": 1,
+   "perno": [
+    420.0,
+    1150.0
+   ]
+  },
+  "braccio_v": {
+   "file": "braccio_v.webp",
+   "cx": 372.0,
+   "cy": 848.5,
+   "larg": 218,
+   "alt": 353,
+   "scala": 1,
+   "perno": [
+    420.0,
+    725.0
+   ]
+  },
+  "testa": {
+   "file": "testa.webp",
+   "cx": 521.5,
+   "cy": 380.0,
+   "larg": 721,
+   "alt": 668,
+   "scala": 1,
+   "perno": [
+    490.0,
+    680.0
+   ]
+  },
+  "occhio_s": {
+   "file": "occhio_s.webp",
+   "cx": 428.5,
+   "cy": 396.0,
+   "larg": 269,
+   "alt": 258,
+   "scala": 1,
+   "perno": [
+    461.0,
+    457.0
+   ]
+  },
+  "occhio_d": {
+   "file": "occhio_d.webp",
+   "cx": 803.0,
+   "cy": 395.0,
+   "larg": 154,
+   "alt": 230,
+   "scala": 1,
+   "perno": [
+    778.0,
+    442.0
+   ]
+  },
+  "gamba_v": {
+   "file": "gamba_v.webp",
+   "cx": 351.5,
+   "cy": 1161.5,
+   "larg": 219,
+   "alt": 273,
+   "scala": 1,
+   "perno": [
+    350.0,
+    1150.0
+   ]
+  },
+  "buio_d": {
+   "file": "buio_d.webp",
+   "cx": 804.0,
+   "cy": 395.0,
+   "larg": 144,
+   "alt": 208,
+   "scala": 1,
+   "perno": [
+    804.0,
+    395.0
+   ]
+  },
+  "buio_s": {
+   "file": "buio_s.webp",
+   "cx": 431.0,
+   "cy": 401.5,
+   "larg": 256,
+   "alt": 241,
+   "scala": 1,
+   "perno": [
+    431.0,
+    401.5
+   ]
+  }
+ }
+}

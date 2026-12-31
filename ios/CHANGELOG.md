@@ -7,7 +7,7 @@ sezione è sempre la versione di `project.yml` e il suo stato dice la verità su
 tocca il codice aggiunge la sua riga alla sezione in cima (lo controlla la CI con `scripts/registro.py`). Regola dei
 numeri, Novità per lo store e procedura in `RILASCIO.md`. Prima della 1.0 le sezioni portano solo la data della build.
 
-## 2.3 — inviata ad Apple il 30 dicembre 2026, build 1.280.1
+## 2.3 — pubblicata il 31 dicembre 2026, build 1.280.1
 - Slo si addormenta nel guscio (T-085, D-094, D-098), solo nella Home: alle 22, o alle 20:30 con l'obiettivo raggiunto, si sdraia, tira dentro zampe e
   coda e dorme con le «z»; dalle 6:30 si sveglia, sbadiglia e si alza. Ogni scena una volta a notte; la notte porta la data della sua sera (`Bedtime`).
 - Dopo mezzanotte dorme fino alle 6:30 e dice «Buonanotte» (`slo.night`), non più «Oggi sono 10.000 passi». I widget restano com'erano.

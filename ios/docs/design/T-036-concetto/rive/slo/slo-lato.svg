@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<clipPath id="clip-0-212"><path d="M-360.0,0A360.0,33.0 0 1 1 360.0,0A360.0,33.0 0 1 1 -360.0,0Z"/></clipPath>
+<filter id="f1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16.0"/></filter>
+<clipPath id="clip-0-184"><path d="M10.0,-30.0C-15.6,-38.8 -92.0,-22.0 -92.0,-22.0C-92.0,-22.0 -43.3,19.3 -18.0,28.0C-4.2,32.7 25.7,28.8 30.0,20.0C34.7,10.3 23.5,-25.4 10.0,-30.0Z"/></clipPath>
+<radialGradient id="g3" gradientUnits="userSpaceOnUse" cx="-20" cy="-10" r="110"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-204"><path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z"/></clipPath>
+<radialGradient id="g5" gradientUnits="userSpaceOnUse" cx="-20" cy="40" r="190"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-203"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-202"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-201"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-194"><path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z"/></clipPath>
+<radialGradient id="g10" gradientUnits="userSpaceOnUse" cx="-20" cy="40" r="190"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-193"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-192"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-191"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-182"><path d="M330.0,850.0C369.0,824.5 425.6,819.7 480.0,805.0C566.0,781.9 633.0,763.6 720.0,745.0C759.0,736.6 799.8,718.3 830.0,730.0C850.9,738.1 866.3,775.8 862.0,800.0C855.5,837.0 834.0,880.0 800.0,900.0C743.3,933.3 679.3,942.2 610.0,948.0C542.5,953.7 486.8,944.3 420.0,932.0C388.9,926.3 358.9,917.1 338.0,898.0C326.5,887.5 317.9,857.9 330.0,850.0Z"/></clipPath>
+<radialGradient id="g15" gradientUnits="userSpaceOnUse" cx="650" cy="780" r="330"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-181"><path d="M-165.0,0A165.0,35.0 0 1 1 165.0,0A165.0,35.0 0 1 1 -165.0,0Z"/></clipPath>
+<clipPath id="clip-0-199"><path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z"/></clipPath>
+<radialGradient id="g18" gradientUnits="userSpaceOnUse" cx="-20" cy="40" r="190"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-198"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-197"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-196"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-189"><path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z"/></clipPath>
+<radialGradient id="g23" gradientUnits="userSpaceOnUse" cx="-20" cy="40" r="190"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-188"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-187"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-186"><path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z"/></clipPath>
+<clipPath id="clip-0-177"><path d="M232.0,800.0C232.0,800.0 240.2,724.5 255.0,690.0C273.5,647.0 296.1,603.3 330.0,572.0C369.2,535.9 419.0,503.8 470.0,492.0C517.6,481.0 574.6,487.2 620.0,505.0C659.6,520.5 696.3,554.2 720.0,590.0C744.6,627.3 760.2,675.6 762.0,720.0C763.6,757.2 755.1,806.4 730.0,830.0C700.0,858.1 645.4,864.2 600.0,872.0C546.8,881.2 494.1,882.6 440.0,880.0C395.5,877.9 350.7,873.7 310.0,858.0C280.0,846.5 232.0,800.0 232.0,800.0Z"/></clipPath>
+<radialGradient id="g28" gradientUnits="userSpaceOnUse" cx="400" cy="610" r="390"><stop offset="0" stop-color="#FF5246"/><stop offset="0.45" stop-color="#E5231B"/><stop offset="1" stop-color="#B3140E"/></radialGradient>
+<clipPath id="clip-0-179"><path d="M-90.0,0A90.0,45.0 0 1 1 90.0,0A90.0,45.0 0 1 1 -90.0,0Z"/></clipPath>
+<filter id="f30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18.0"/></filter>
+<clipPath id="clip-0-178"><path d="M568.0,672.0C568.0,672.0 523.0,744.5 523.0,744.5C523.0,744.5 433.0,744.5 433.0,744.5C433.0,744.5 388.0,672.0 388.0,672.0C388.0,672.0 433.0,599.5 433.0,599.5C433.0,599.5 523.0,599.5 523.0,599.5C523.0,599.5 568.0,672.0 568.0,672.0ZM568.0,672.0C568.0,672.0 766.0,672.0 766.0,672.0M523.0,744.5C523.0,744.5 622.0,904.0 622.0,904.0M433.0,744.5C433.0,744.5 334.0,904.0 334.0,904.0M388.0,672.0C388.0,672.0 190.0,672.0 190.0,672.0M433.0,599.5C433.0,599.5 334.0,440.0 334.0,440.0M523.0,599.5C523.0,599.5 622.0,440.0 622.0,440.0M244.0,765.0C272.9,786.7 287.3,809.1 320.0,822.0C365.5,839.9 400.2,843.2 450.0,846.0C506.6,849.2 544.4,848.6 600.0,838.0C656.5,827.3 689.9,808.2 745.0,790.0"/></clipPath>
+<clipPath id="clip-0-164"><path d="M0.0,-228.0C48.2,-231.9 100.2,-213.0 140.0,-185.0C178.9,-157.7 205.3,-114.3 225.0,-70.0C240.3,-35.6 231.3,2.4 240.0,40.0C244.9,61.2 264.7,78.1 264.0,98.0C263.3,117.3 251.0,137.9 236.0,152.0C211.1,175.4 182.9,193.7 150.0,205.0C103.8,221.0 58.7,231.7 10.0,230.0C-42.8,228.2 -96.2,221.1 -140.0,195.0C-178.4,172.1 -208.1,131.9 -225.0,90.0C-241.3,49.6 -244.4,2.8 -235.0,-40.0C-225.2,-84.7 -205.1,-131.9 -170.0,-160.0C-122.9,-197.7 -60.3,-223.1 0.0,-228.0Z"/></clipPath>
+<radialGradient id="g33" gradientUnits="userSpaceOnUse" cx="-70" cy="-90" r="410"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#D9CDB4"/></radialGradient>
+<clipPath id="clip-0-174"><path d="M-90.0,0A90.0,57.5 0 1 1 90.0,0A90.0,57.5 0 1 1 -90.0,0Z"/></clipPath>
+<filter id="f35" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20.0"/></filter>
+<clipPath id="clip-0-173"><path d="M-52.0,0A52.0,33.0 0 1 1 52.0,0A52.0,33.0 0 1 1 -52.0,0Z"/></clipPath>
+<clipPath id="clip-0-172"><path d="M186.0,128.0C191.6,133.2 193.4,137.9 200.0,141.0C206.2,143.9 211.9,145.8 218.0,143.0C228.7,138.2 232.4,130.4 242.0,122.0"/></clipPath>
+<clipPath id="clip-0-171"><path d="M-2.0,92.0C-10.8,71.2 -21.7,61.6 -24.0,40.0C-26.5,16.0 -23.4,0.3 -14.0,-22.0C-6.6,-39.7 5.2,-44.8 18.0,-60.0"/></clipPath>
+<clipPath id="clip-0-168"><path d="M-78.0,0A78.0,90.0 0 1 1 78.0,0A78.0,90.0 0 1 1 -78.0,0Z"/></clipPath>
+<clipPath id="clip-0-167"><path d="M-50.7,0A50.7,31.499999999999996 0 1 1 50.7,0A50.7,31.499999999999996 0 1 1 -50.7,0Z"/></clipPath>
+<clipPath id="clip-0-166"><path d="M-8.0,0A8.0,8.0 0 1 1 8.0,0A8.0,8.0 0 1 1 -8.0,0Z"/></clipPath>
+<clipPath id="clip-0-165"><path d="M-23.0,0A23.0,23.0 0 1 1 23.0,0A23.0,23.0 0 1 1 -23.0,0Z"/></clipPath>
+<clipPath id="clip-0-170"><path d="M6.0,42.0C20.4,51.6 26.5,59.1 42.0,66.0C55.3,71.9 63.6,74.0 78.0,74.0C92.4,74.0 100.7,71.9 114.0,66.0C129.5,59.1 135.6,51.6 150.0,42.0"/></clipPath>
+</defs>
+  <g id="radice" transform="translate(0.00 0.00) scale(0.5 0.5)">
+    <g id="ombra" transform="translate(570.00 1022.00)">
+      <path d="M-360.0,0A360.0,33.0 0 1 1 360.0,0A360.0,33.0 0 1 1 -360.0,0Z" fill="#000000" fill-opacity="0.16" filter="url(#f1)" transform="translate(0 0)"/>
+    </g>
+    <g id="slo" transform="translate(0.00 0.00)">
+      <g id="busto-coda" transform="translate(520.00 900.00)">
+        <g id="sposta" transform="translate(-520.00 -900.00)">
+          <g id="coda" transform="translate(278.00 838.00)">
+            <g id="coda-forma" transform="translate(0.00 0.00)">
+              <path d="M10.0,-30.0C-15.6,-38.8 -92.0,-22.0 -92.0,-22.0C-92.0,-22.0 -43.3,19.3 -18.0,28.0C-4.2,32.7 25.7,28.8 30.0,20.0C34.7,10.3 23.5,-25.4 10.0,-30.0Z" fill="url(#g3)"/>
+              <path d="M10.0,-30.0C-15.6,-38.8 -92.0,-22.0 -92.0,-22.0C-92.0,-22.0 -43.3,19.3 -18.0,28.0C-4.2,32.7 25.7,28.8 30.0,20.0C34.7,10.3 23.5,-25.4 10.0,-30.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="zampa-dietro-lontana" transform="translate(476.00 858.00) scale(0.78 0.78)">
+        <g id="zampa-dietro-lontana-forma" transform="translate(0.00 0.00)">
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="url(#g5)"/>
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-dietro-lontana-dito-2" transform="translate(40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-dietro-lontana-dito-1" transform="translate(0.00 196.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-dietro-lontana-dito-0" transform="translate(-40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g id="zampa-davanti-lontana" transform="translate(795.00 846.00) scale(0.78 0.78)">
+        <g id="zampa-davanti-lontana-forma" transform="translate(0.00 0.00)">
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="url(#g10)"/>
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-davanti-lontana-dito-2" transform="translate(40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-davanti-lontana-dito-1" transform="translate(0.00 196.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-davanti-lontana-dito-0" transform="translate(-40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g id="busto-corpo" transform="translate(520.00 900.00)">
+        <g id="sposta" transform="translate(-520.00 -900.00)">
+          <g id="corpo" transform="translate(0.00 0.00)">
+            <g id="corpo-forma" transform="translate(0.00 0.00)">
+              <path d="M330.0,850.0C369.0,824.5 425.6,819.7 480.0,805.0C566.0,781.9 633.0,763.6 720.0,745.0C759.0,736.6 799.8,718.3 830.0,730.0C850.9,738.1 866.3,775.8 862.0,800.0C855.5,837.0 834.0,880.0 800.0,900.0C743.3,933.3 679.3,942.2 610.0,948.0C542.5,953.7 486.8,944.3 420.0,932.0C388.9,926.3 358.9,917.1 338.0,898.0C326.5,887.5 317.9,857.9 330.0,850.0Z" fill="url(#g15)"/>
+              <path d="M330.0,850.0C369.0,824.5 425.6,819.7 480.0,805.0C566.0,781.9 633.0,763.6 720.0,745.0C759.0,736.6 799.8,718.3 830.0,730.0C850.9,738.1 866.3,775.8 862.0,800.0C855.5,837.0 834.0,880.0 800.0,900.0C743.3,933.3 679.3,942.2 610.0,948.0C542.5,953.7 486.8,944.3 420.0,932.0C388.9,926.3 358.9,917.1 338.0,898.0C326.5,887.5 317.9,857.9 330.0,850.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g id="pancia" transform="translate(600.00 905.00) rotate(-2.86)">
+              <path d="M-165.0,0A165.0,35.0 0 1 1 165.0,0A165.0,35.0 0 1 1 -165.0,0Z" fill="#F3E7C4" fill-opacity="1.0"/>
+              <path d="M-165.0,0A165.0,35.0 0 1 1 165.0,0A165.0,35.0 0 1 1 -165.0,0Z" fill="none" stroke="#141414" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="zampa-dietro-vicina" transform="translate(388.00 860.00) scale(0.82 0.82)">
+        <g id="zampa-dietro-vicina-forma" transform="translate(0.00 0.00)">
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="url(#g18)"/>
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-dietro-vicina-dito-2" transform="translate(40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-dietro-vicina-dito-1" transform="translate(0.00 196.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-dietro-vicina-dito-0" transform="translate(-40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g id="zampa-davanti-vicina" transform="translate(705.00 850.00) scale(0.82 0.82)">
+        <g id="zampa-davanti-vicina-forma" transform="translate(0.00 0.00)">
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="url(#g23)"/>
+          <path d="M-52.0,-60.0C-31.9,-83.8 31.9,-83.8 52.0,-60.0C79.1,-27.8 59.1,24.2 66.0,80.0C70.3,114.2 82.1,132.3 80.0,165.0C78.9,182.3 73.6,200.5 58.0,205.0C18.4,216.5 -18.4,216.5 -58.0,205.0C-73.6,200.5 -78.9,182.3 -80.0,165.0C-82.1,132.3 -70.3,114.2 -66.0,80.0C-59.1,24.2 -79.1,-27.8 -52.0,-60.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-davanti-vicina-dito-2" transform="translate(40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-davanti-vicina-dito-1" transform="translate(0.00 196.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="zampa-davanti-vicina-dito-0" transform="translate(-40.00 190.00)">
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="#FFFDF6" fill-opacity="1.0"/>
+          <path d="M-18.0,0A18.0,15.0 0 1 1 18.0,0A18.0,15.0 0 1 1 -18.0,0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g id="busto-guscio" transform="translate(520.00 900.00)">
+        <g id="sposta" transform="translate(-520.00 -900.00)">
+          <g id="guscio" transform="translate(0.00 0.00)">
+            <g id="guscio-forma" transform="translate(0.00 0.00)">
+              <path d="M232.0,800.0C232.0,800.0 240.2,724.5 255.0,690.0C273.5,647.0 296.1,603.3 330.0,572.0C369.2,535.9 419.0,503.8 470.0,492.0C517.6,481.0 574.6,487.2 620.0,505.0C659.6,520.5 696.3,554.2 720.0,590.0C744.6,627.3 760.2,675.6 762.0,720.0C763.6,757.2 755.1,806.4 730.0,830.0C700.0,858.1 645.4,864.2 600.0,872.0C546.8,881.2 494.1,882.6 440.0,880.0C395.5,877.9 350.7,873.7 310.0,858.0C280.0,846.5 232.0,800.0 232.0,800.0Z" fill="url(#g28)"/>
+              <path d="M232.0,800.0C232.0,800.0 240.2,724.5 255.0,690.0C273.5,647.0 296.1,603.3 330.0,572.0C369.2,535.9 419.0,503.8 470.0,492.0C517.6,481.0 574.6,487.2 620.0,505.0C659.6,520.5 696.3,554.2 720.0,590.0C744.6,627.3 760.2,675.6 762.0,720.0C763.6,757.2 755.1,806.4 730.0,830.0C700.0,858.1 645.4,864.2 600.0,872.0C546.8,881.2 494.1,882.6 440.0,880.0C395.5,877.9 350.7,873.7 310.0,858.0C280.0,846.5 232.0,800.0 232.0,800.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g id="guscio-lucido" transform="translate(390.00 580.00) rotate(-31.51)" clip-path="url(#clip-0-177)">
+              <path d="M-90.0,0A90.0,45.0 0 1 1 90.0,0A90.0,45.0 0 1 1 -90.0,0Z" fill="#FFFFFF" fill-opacity="0.45" filter="url(#f30)" transform="translate(0 0)"/>
+            </g>
+            <g id="guscio-piastre" transform="translate(0.00 0.00)" clip-path="url(#clip-0-177)">
+              <path d="M568.0,672.0C568.0,672.0 523.0,744.5 523.0,744.5C523.0,744.5 433.0,744.5 433.0,744.5C433.0,744.5 388.0,672.0 388.0,672.0C388.0,672.0 433.0,599.5 433.0,599.5C433.0,599.5 523.0,599.5 523.0,599.5C523.0,599.5 568.0,672.0 568.0,672.0ZM568.0,672.0C568.0,672.0 766.0,672.0 766.0,672.0M523.0,744.5C523.0,744.5 622.0,904.0 622.0,904.0M433.0,744.5C433.0,744.5 334.0,904.0 334.0,904.0M388.0,672.0C388.0,672.0 190.0,672.0 190.0,672.0M433.0,599.5C433.0,599.5 334.0,440.0 334.0,440.0M523.0,599.5C523.0,599.5 622.0,440.0 622.0,440.0M244.0,765.0C272.9,786.7 287.3,809.1 320.0,822.0C365.5,839.9 400.2,843.2 450.0,846.0C506.6,849.2 544.4,848.6 600.0,838.0C656.5,827.3 689.9,808.2 745.0,790.0" fill="none" stroke="#8F0F0A" stroke-opacity="1.0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="testa" transform="translate(830.00 470.00)">
+        <g id="testa-forma" transform="translate(0.00 0.00)">
+          <path d="M0.0,-228.0C48.2,-231.9 100.2,-213.0 140.0,-185.0C178.9,-157.7 205.3,-114.3 225.0,-70.0C240.3,-35.6 231.3,2.4 240.0,40.0C244.9,61.2 264.7,78.1 264.0,98.0C263.3,117.3 251.0,137.9 236.0,152.0C211.1,175.4 182.9,193.7 150.0,205.0C103.8,221.0 58.7,231.7 10.0,230.0C-42.8,228.2 -96.2,221.1 -140.0,195.0C-178.4,172.1 -208.1,131.9 -225.0,90.0C-241.3,49.6 -244.4,2.8 -235.0,-40.0C-225.2,-84.7 -205.1,-131.9 -170.0,-160.0C-122.9,-197.7 -60.3,-223.1 0.0,-228.0Z" fill="url(#g33)"/>
+          <path d="M0.0,-228.0C48.2,-231.9 100.2,-213.0 140.0,-185.0C178.9,-157.7 205.3,-114.3 225.0,-70.0C240.3,-35.6 231.3,2.4 240.0,40.0C244.9,61.2 264.7,78.1 264.0,98.0C263.3,117.3 251.0,137.9 236.0,152.0C211.1,175.4 182.9,193.7 150.0,205.0C103.8,221.0 58.7,231.7 10.0,230.0C-42.8,228.2 -96.2,221.1 -140.0,195.0C-178.4,172.1 -208.1,131.9 -225.0,90.0C-241.3,49.6 -244.4,2.8 -235.0,-40.0C-225.2,-84.7 -205.1,-131.9 -170.0,-160.0C-122.9,-197.7 -60.3,-223.1 0.0,-228.0Z" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="testa-lucido" transform="translate(-95.00 -125.00) rotate(-28.65)" clip-path="url(#clip-0-164)">
+          <path d="M-90.0,0A90.0,57.5 0 1 1 90.0,0A90.0,57.5 0 1 1 -90.0,0Z" fill="#FFFFFF" fill-opacity="0.75" filter="url(#f35)" transform="translate(0 0)"/>
+        </g>
+        <g id="guancia" transform="translate(-42.00 128.00)" clip-path="url(#clip-0-164)">
+          <path d="M-52.0,0A52.0,33.0 0 1 1 52.0,0A52.0,33.0 0 1 1 -52.0,0Z" fill="#F2675C" fill-opacity="1.0"/>
+        </g>
+        <g id="bocca" transform="translate(0.00 0.00)">
+          <path d="M186.0,128.0C191.6,133.2 193.4,137.9 200.0,141.0C206.2,143.9 211.9,145.8 218.0,143.0C228.7,138.2 232.4,130.4 242.0,122.0" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="occhi" transform="translate(0.00 0.00)">
+          <g id="palpebra" transform="translate(0.00 0.00)">
+            <path d="M-2.0,92.0C-10.8,71.2 -21.7,61.6 -24.0,40.0C-26.5,16.0 -23.4,0.3 -14.0,-22.0C-6.6,-39.7 5.2,-44.8 18.0,-60.0" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="occhio" transform="translate(78.00 35.00)">
+            <g id="occhio-pupilla" transform="translate(0.00 0.00)">
+              <path d="M-78.0,0A78.0,90.0 0 1 1 78.0,0A78.0,90.0 0 1 1 -78.0,0Z" fill="#141414" fill-opacity="1.0"/>
+            </g>
+            <g id="occhio-riflesso" transform="translate(0.00 55.80)" clip-path="url(#clip-0-168)">
+              <path d="M-50.7,0A50.7,31.499999999999996 0 1 1 50.7,0A50.7,31.499999999999996 0 1 1 -50.7,0Z" fill="#4A3D3A" fill-opacity="0.5"/>
+            </g>
+            <g id="occhio-lucina" transform="translate(46.00 38.00)">
+              <path d="M-8.0,0A8.0,8.0 0 1 1 8.0,0A8.0,8.0 0 1 1 -8.0,0Z" fill="#FFFFFF" fill-opacity="0.9"/>
+            </g>
+            <g id="occhio-luce" transform="translate(-18.00 -40.00)">
+              <path d="M-23.0,0A23.0,23.0 0 1 1 23.0,0A23.0,23.0 0 1 1 -23.0,0Z" fill="#FFFFFF" fill-opacity="1.0"/>
+            </g>
+          </g>
+          <g id="occhio-chiuso" transform="translate(0.00 0.00)" opacity="0">
+            <path d="M6.0,42.0C20.4,51.6 26.5,59.1 42.0,66.0C55.3,71.9 63.6,74.0 78.0,74.0C92.4,74.0 100.7,71.9 114.0,66.0C129.5,59.1 135.6,51.6 150.0,42.0" fill="none" stroke="#141414" stroke-opacity="1.0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

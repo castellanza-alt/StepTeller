@@ -5,12 +5,22 @@ import StepTellerCore
 /// Fake provider, **Debug builds only** (simulator screenshots: the simulator has no Health data).
 /// Enabled by the launch argument `-stepteller.debugSteps 7200`. Absent from shipped (Release) builds.
 final class DebugStepsProvider: StepsProvider, @unchecked Sendable {
-    let value: Int?
-    init(value: Int?) { self.value = value }
+    private let start: Int?
+    /// `-stepteller.debugLater 20:2500`: twenty seconds after the launch the steps are so many (T-085).
+    private let later: (after: Double, steps: Int)? = {
+        let parts = (UserDefaults.standard.string(forKey: "stepteller.debugLater") ?? "").split(separator: ":").compactMap { Double($0) }
+        return parts.count == 2 ? (parts[0], Int(parts[1])) : nil
+    }()
+    private let launch = Date()
+    private var value: Int? { later.flatMap { Date().timeIntervalSince(launch) >= $0.after ? $0.steps : nil } ?? start }
+    init(value: Int?) { start = value }
     var isAvailable: Bool { true }
     func requestAccess() async {}
     func steps(from startOfDay: Date, to now: Date) async -> Int? { value }
-    func observe(_ onChange: @escaping @Sendable () async -> Void) async {}
+    func observe(_ onChange: @escaping @Sendable () async -> Void) async {
+        guard let later else { return }
+        Task { try? await Task.sleep(for: .seconds(later.after)); await onChange() }
+    }
     func stopObserving() async {}
 }
 
@@ -21,6 +31,7 @@ final class DebugHistoryProvider: HistoryProvider, @unchecked Sendable {
     init(todaySteps: Int) { self.todaySteps = todaySteps }
 
     func dailyRecords(until now: Date) async -> [DayRecord] {
+        if todaySteps < 0 { return [] }          // Health without data
         let cal = Calendar.current
         let today = cal.startOfDay(for: now)
         var out: [DayRecord] = []

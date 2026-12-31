@@ -33,6 +33,12 @@ public struct Road: Sendable, Equatable {
     public func position(steps: Int) -> Double {
         goal > 0 ? min(1, max(0, Double(steps) / Double(goal))) : 1
     }
+    /// Where she is when the app comes in sight, before anyone looks and before she walks. `now`: the place today's steps want, nil if they are not
+    /// known yet. `left`: where she was left today, 0 on a new day, whatever yesterday's place was. `there`: she does not walk (she sleeps on, Reduce Motion).
+    public static func place(now: Double?, left: Double, there: Bool) -> Double {
+        guard let now else { return left }
+        return there ? now : min(left, now)
+    }
     public func isDone(steps: Int) -> Bool { steps >= goal }
     public func reached(steps: Int) -> [RoadStop] { stops.filter { steps >= $0.steps } }
     /// The next stop; nil on the last stretch (then the flag is next) or when done.

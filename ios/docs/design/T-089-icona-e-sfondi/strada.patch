@@ -1,0 +1,174 @@
+--- a/ios/App/Slo/PaintedRoad.swift
++++ b/ios/App/Slo/PaintedRoad.swift
+@@ -24,6 +24,25 @@
+         let falls: RoadLife.Falls?
+         let planes: [Plane]
+     }
++    /// What a feast puts in place of the usual (`piani.json`): the two far planes, the houses if it has its own, and its monument.
++    private struct Scenery: Decodable {
++        let planes: [Map.Plane]
++        var monument: Monument?
++        /// The train and the stream of the usual road: false, not here.
++        var train = true, water = true
++        enum CodingKeys: CodingKey { case planes, monument, train, water }
++        init(from decoder: Decoder) throws {
++            if let list = try? decoder.singleValueContainer().decode([Map.Plane].self) { planes = list; return }
++            let c = try decoder.container(keyedBy: CodingKeys.self)
++            planes = try c.decode([Map.Plane].self, forKey: .planes)
++            monument = try c.decodeIfPresent(Monument.self, forKey: .monument)
++            train = try c.decodeIfPresent(Bool.self, forKey: .train) ?? true
++            water = try c.decodeIfPresent(Bool.self, forKey: .water) ?? true
++        }
++    }
++    /// One picture alone between the sky and the mountain, slow: `x` its middle at the start of the road, `base` the line it stands on,
++    /// `foot` where that line is in the picture. It shrinks from its base so that the tip stays under the signs over the sky.
++    private struct Monument: Decodable { let name: String; let speed, x, base, w, h, foot: CGFloat }
+ 
+     private static let folder: URL? = {
+         #if DEBUG
+@@ -55,6 +74,8 @@
+     private var groups: [CALayer] = []
+     private var tiles: [[Int: Tile]] = []
+     private let moon = CALayer()
++    private let monument = CALayer()
++    private var scenery: Scenery?
+     private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
+     private let reader: TileReader
+     /// Water, train, petals…; `alive` false: all still.
+@@ -99,7 +120,7 @@
+             groups.append(group)
+             tiles.append([:])
+         }
+-        if let sky = groups.first { layer.insertSublayer(moon, above: sky) }
++        if let sky = groups.first { layer.insertSublayer(moon, above: sky); layer.insertSublayer(monument, above: moon) }
+         if let houses {
+             let life = RoadLife(map: map, over: groups[houses]) { [reader] name, then in
+                 reader.queue.addOperation {
+@@ -125,13 +146,15 @@
+     private func stir() { life?.alive = alive && !asleep; snow.moving = alive && !asleep; fires.moving = seen && !asleep }
+ 
+     /// The planes with those of the feast in place of the usual ones. Whole or not at all: with a picture missing, the usual landscape.
+-    private func landscape(_ backdrop: Feast.Backdrop?) -> (planes: [Map.Plane], folders: [String]) {
+-        let usual = (planes: map.planes, folders: map.planes.map { _ in "" })
++    private func landscape(_ backdrop: Feast.Backdrop?) -> (planes: [Map.Plane], folders: [String], scenery: Scenery?) {
++        let usual = (planes: map.planes, folders: map.planes.map { _ in "" }, scenery: Scenery?.none)
+         guard let backdrop else { return usual }
+         let folder = switch backdrop { case .venice: "venezia/"; case .wall: "muraglia/"; case .paris: "parigi/" }
+-        guard let data = try? Data(contentsOf: reader.file(folder + "piani", "json")), let own = try? JSONDecoder().decode([Map.Plane].self, from: data) else { return usual }
++        guard let data = try? Data(contentsOf: reader.file(folder + "piani", "json")), let scenery = try? JSONDecoder().decode(Scenery.self, from: data) else { return usual }
+         var all = usual
+-        guard Set(own.map(\.name)) == ["monte", "citta"] else { return usual }
++        let own = scenery.planes
++        guard Set(own.map(\.name)).subtracting(["case"]) == ["monte", "citta"] else { return usual }
++        if let one = scenery.monument { for light in SloLight.allCases where !FileManager.default.fileExists(atPath: reader.file("\(folder)\(one.name)_\(light.rawValue)").path) { return usual } }
+         for plane in own {
+             // as long and as fast as the one it takes the place of; never the sky, that is stretched to the top
+             guard let p = map.planes.firstIndex(where: { $0.name == plane.name }), p > 0, plane.speed == map.planes[p].speed,
+@@ -142,6 +165,7 @@
+             all.planes[p] = plane
+             all.folders[p] = folder
+         }
++        all.scenery = scenery
+         return all
+     }
+ 
+@@ -153,9 +177,11 @@
+         take(landscape(new))
+         return folders != old
+     }
+-    private func take(_ new: (planes: [Map.Plane], folders: [String])) {
++    private func take(_ new: (planes: [Map.Plane], folders: [String], scenery: Scenery?)) {
+         for p in planes.indices where folders[p] != new.folders[p] { drop(p) }
+-        (planes, folders) = new
++        (planes, folders, scenery) = new
++        monument.contents = nil
++        life?.runs = (train: scenery?.train ?? true, water: scenery?.water ?? true)
+     }
+ 
+     /// `falls`: what comes down today; the snow only if the season has it. `still`: Reduce Motion, nothing falls.
+@@ -176,6 +202,7 @@
+             if relit { ask(p, i, tile) }            // the old light stays until the new one is ready
+         } }
+         if moved || relit { hangMoon() }
++        raise(relit)
+         let falling: Bool = !still && (falls != .snow || map.falls?.what == .snow)
+         snow.lay(falling ? falls : nil, light: light, width: new.size.width, z: z, feet: new.feet)
+         life?.lay(light: light, z: z, top: here.feet - map.feet * z)
+@@ -219,6 +246,7 @@
+         for (p, plane) in planes.enumerated() {
+             let (left, right) = seen(p)
+             groups[p].position = CGPoint(x: map.slo * here.k - (map.slo + camera * plane.speed) * z, y: 0)
++            if p == 0, let one = scenery?.monument { monument.position.x = map.slo * here.k + (one.x - map.slo - camera * one.speed) * z }
+             guard !asleep else { continue }
+             // one tile more on each side; let go only after another half, so that a small sway does not read again
+             let from = max(0, Int(floor((left + start(p)) / map.tile)) - 1), to = min(plane.tiles.count - 1, Int(floor((right + start(p)) / map.tile)) + 1)
+@@ -349,6 +377,19 @@
+         if moon.contents == nil { moon.contents = reader.read("luna") }
+     }
+ 
++    // MARK: monument
++
++    /// The signs over the sky end here, in points of a 393-wide screen from where they begin.
++    private static let signs: CGFloat = 116
++    private func raise(_ relit: Bool) {
++        guard let one = scenery?.monument, let p = planes.firstIndex(where: { $0.name == "monte" }), here.size.width > 0 else { monument.contents = nil; return }
++        let line = here.feet - (map.feet - one.base) * z, tall = line - here.top - Self.signs * here.k, s = min(1, tall / (one.foot * z))
++        monument.anchorPoint = CGPoint(x: 0.5, y: one.foot / one.h)
++        monument.bounds = CGRect(x: 0, y: 0, width: one.w * z * s, height: one.h * z * s)
++        monument.position = CGPoint(x: map.slo * here.k + (one.x - map.slo - camera * one.speed) * z, y: line)
++        if relit || monument.contents == nil { monument.contents = reader.read("\(folders[p])\(one.name)_\(light.rawValue)") }
++    }
++
+     // MARK: memory
+ 
+     /// Only what is on the screen.
+--- a/ios/App/Slo/RoadLife.swift
++++ b/ios/App/Slo/RoadLife.swift
+@@ -25,6 +25,8 @@
+     private var generation = 0
+ 
+     var alive = false { didSet { if alive != oldValue { restart() } } }
++    /// Not in every landscape: a feast can do without the train and the stream.
++    var runs = (train: true, water: true) { didSet { if runs != oldValue { restart() } } }
+ 
+     init(map: PaintedRoad.Map, over: CALayer, read: @escaping (String, @escaping @MainActor (CGImage?) -> Void) -> Void) {
+         self.map = map
+@@ -82,7 +84,7 @@
+         fireflies.emitterPosition = CGPoint(x: (left + right) / 2 * z, y: top + 520 * z)
+         fireflies.emitterSize = CGSize(width: span * z, height: 110 * z)
+         func isNear(_ from: CGFloat, _ to: CGFloat) -> Bool { to > left - 150 && from < right + 150 }
+-        let now = (train: isNear(map.train.from, map.train.to), water: isNear(map.water.box.x, map.water.box.x + map.water.box.w))
++        let now = (train: runs.train && isNear(map.train.from, map.train.to), water: runs.water && isNear(map.water.box.x, map.water.box.x + map.water.box.w))
+         if now.water != near.water { now.water ? flow() : { water.removeAllAnimations(); water.contents = nil }() }
+         if now.train != near.train { now.train ? depart() : { train.removeAllAnimations(); train.contents = nil }() }
+         near = now
+--- a/ios/App/Slo/Snow.swift
++++ b/ios/App/Slo/Snow.swift
+@@ -37,6 +37,11 @@
+             return image?.preparingForDisplay()?.cgImage
+         }
+     }
++    /// The large heart (T-089): one in the middle, one near.
++    private static func large(_ light: SloLight) -> CGImage? {
++        guard let folder = Bundle.main.resourceURL?.appending(path: "Strada/cade") else { return nil }
++        return UIImage(contentsOfFile: folder.appending(path: "cuore-4_\(light.rawValue).webp").path)?.preparingForDisplay()?.cgImage
++    }
+     private var feet: CGFloat = 0
+ 
+     init() {
+@@ -74,10 +79,13 @@
+         guard new != place else { return }
+         place = new
+         guard let new else { depths.forEach { $0.layer.sublayers = nil }; return }
+-        let shapes = Self.shapes(new.what, new.light)
++        let shapes = Self.shapes(new.what, new.light), large = new.what == .hearts ? Self.large(new.light) : nil
+         for (i, d) in depths.enumerated() {
+             // snow: one flake for all; or the three shapes, from another one at each distance
+-            var pictures: [CGImage] = shapes.indices.map { shapes[($0 + i) % shapes.count] }
++            // (of the hearts, the first of the two nearest distances is a large one)
++            var pictures: [CGImage] = shapes.isEmpty ? [] : (0..<(Self.drift(new.what)?[i].count ?? 0)).map { n in
++                n == 0 && i > 0 ? large ?? shapes[i % shapes.count] : shapes[(n + i) % shapes.count]
++            }
+             if new.what == .snow, let flake = Self.flake(d.size, new.light, new.z) { pictures = [flake] }
+             if let old, old.what != new.what {
+                 // midnight with the app open: one thing goes while the other comes

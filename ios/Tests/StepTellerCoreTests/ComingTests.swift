@@ -6,11 +6,11 @@ final class ComingTests: XCTestCase {
     private let cal: Calendar = { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Rome")!; return c }()
     private func day(_ month: Int, _ day: Int, year: Int = 2027) -> Date { cal.date(from: DateComponents(year: year, month: month, day: day, hour: 10))! }
     private func open(_ saved: String? = nil, testFlight: Bool = true) -> Coming { Coming(saved, isTestFlight: testFlight) }
-    private func feasts(_ month: Int, _ d: Int, year: Int = 2027) -> [Feast?] { open().items(day(month, d, year: year), calendar: cal).map(\.feast) }
+    private func feasts(_ month: Int, _ d: Int, year: Int = 2027) -> [Feast?] { open().items(day(month, d, year: year), calendar: cal).filter { !$0.isSleep }.map(\.feast) }
 
     // MARK: the list
 
-    /// By date; each stays until its last day.
+    /// By date; the feasts of the table at any date, also when they are over (T-090).
     func testTheListByDate() {
         XCTAssertEqual(feasts(11, 30, year: 2026), [.carnival, .goat, .hearts])
         // New Year's Eve is the first, from the first of December to its last day (T-086)
@@ -18,11 +18,38 @@ final class ComingTests: XCTestCase {
             XCTAssertEqual(feasts(month, d, year: year), [nil, .carnival, .goat, .hearts], "\(month)-\(d)")
         }
         XCTAssertEqual(feasts(1, 7), [.carnival, .goat, .hearts])
-        for (month, d) in [(1, 22), (1, 23), (2, 1), (2, 5), (2, 9)] { XCTAssertEqual(feasts(month, d), [.carnival, .goat, .hearts], "\(month)-\(d)") }
-        for d in [10, 14, 20] { XCTAssertEqual(feasts(2, d), [.goat, .hearts], "\(d)") }
-        for d in [21, 24] { XCTAssertEqual(feasts(2, d), [.hearts], "\(d)") }
-        for (month, d) in [(2, 25), (3, 20), (11, 30)] { XCTAssertEqual(feasts(month, d), [], "\(month)-\(d)") }
-        XCTAssertEqual(feasts(12, 31), [nil])
+        for (month, d) in [(1, 22), (1, 23), (2, 5), (2, 9), (2, 10), (2, 20), (2, 21), (2, 24), (2, 25), (3, 20), (11, 30)] {
+            XCTAssertEqual(feasts(month, d), [.carnival, .goat, .hearts], "\(month)-\(d)")
+        }
+        XCTAssertEqual(feasts(6, 1, year: 2028), [.carnival, .goat, .hearts])
+        XCTAssertEqual(feasts(12, 31), [.carnival, .goat, .hearts, nil])
+    }
+
+    /// Slo falls asleep (T-085): the first, whatever day it is, and the one chosen at the start; nothing else shows with it.
+    func testHerSleepIsTheFirst() {
+        var coming = open()
+        coming.turn(true)
+        for date in [day(12, 1, year: 2026), day(12, 31, year: 2026), day(1, 7), day(2, 14), day(2, 25), day(8, 1)] {
+            XCTAssertEqual(coming.items(date, calendar: cal).filter(\.isSleep), [Coming.sleep])
+            XCTAssertEqual(coming.items(date, calendar: cal).first, Coming.sleep)
+            for language in ["it", "ko", "ja"] {
+                XCTAssertEqual(coming.choice(date, language: language, calendar: cal), Coming.sleep)
+                XCTAssertTrue(coming.sleeps(date, language: language, calendar: cal))
+                XCTAssertNil(coming.feast(date, language: language, calendar: cal))
+                XCTAssertNil(coming.newYear(date, language: language, calendar: cal))
+                XCTAssertNil(coming.due(date, language: language, calendar: cal))
+                XCTAssertFalse(coming.speaks(date, language: language, calendar: cal))
+                XCTAssertFalse(open(coming.saved, testFlight: false).sleeps(date, language: language, calendar: cal))
+            }
+        }
+        coming.choose(Coming.all[0])
+        XCTAssertFalse(coming.sleeps(day(1, 12), language: "it", calendar: cal))
+        coming.choose(Coming.sleep)
+        XCTAssertTrue(open(coming.saved).sleeps(day(1, 12), language: "it", calendar: cal))
+        coming.turn(false)
+        XCTAssertFalse(coming.sleeps(day(1, 12), language: "it", calendar: cal))
+        XCTAssertEqual(["it", "en", "ja"].map { "\(Coming.sleep.title($0)) · \(Coming.sleep.when($0))" },
+                       ["Slo si addormenta · ogni sera dalle 22", "Slo falls asleep · every evening from 10 pm", "Slo falls asleep · every evening from 10 pm"])
     }
 
     /// The list is the table: every period of every language, once, with its days.
@@ -56,30 +83,38 @@ final class ComingTests: XCTestCase {
 
     // MARK: the choice
 
-    /// Off, the app is the one of the store; on, the next one is already chosen.
+    /// Off, the app is the one of the store.
     func testOnAndOff() {
         var coming = open()
         XCTAssertFalse(coming.isOn)
         XCTAssertNil(coming.feast(day(1, 12), language: "it", calendar: cal))
         XCTAssertNil(coming.due(day(1, 12), language: "it", calendar: cal))
         coming.turn(true)
+        coming.choose(Coming.all.first { $0.feast == .carnival }!)
         XCTAssertEqual(coming.feast(day(1, 12), language: "it", calendar: cal), .carnival)
         coming.turn(false)
         XCTAssertNil(coming.feast(day(1, 12), language: "it", calendar: cal))
     }
 
-    /// The next one is of those this app will show by itself.
-    func testTheNextOne() {
+    /// The three cities on any phone (T-090): the Wall also in Italian, whatever day it is.
+    func testTheThreeCities() {
         var coming = open()
         coming.turn(true)
-        func next(_ month: Int, _ d: Int, _ language: String) -> Feast? { coming.feast(day(month, d), language: language, calendar: cal) }
-        XCTAssertEqual([next(1, 12, "it"), next(2, 9, "it"), next(2, 10, "it"), next(2, 24, "it"), next(2, 25, "it")], [.carnival, .carnival, .hearts, .hearts, nil])
-        XCTAssertEqual([next(1, 12, "ko"), next(2, 20, "ko"), next(2, 21, "ko"), next(2, 25, "ko")], [.goat, .goat, .hearts, nil])
+        for date in [day(12, 30, year: 2026), day(1, 25), day(2, 7), day(2, 14), day(3, 20)] {
+            for language in ["it", "en", "fr", "zh-Hans"] {
+                let cities = coming.items(date, calendar: cal).filter { $0.feast != nil }.map { item in
+                    coming.choose(item)
+                    return coming.feast(date, language: language, calendar: cal)?.backdrop(language: language)
+                }
+                XCTAssertEqual(cities, [.venice, .wall, .paris], language)
+                XCTAssertEqual(open(testFlight: false).items(date, calendar: cal), [])
+            }
+        }
     }
 
-    /// The one chosen stays after a new launch, until its last day; then the next.
+    /// The one chosen stays after a new launch, until its last day; then her sleep, unless it is chosen again.
     func testTheChoiceStays() {
-        for (chosen, last, then) in [(Feast.carnival, (2, 9), Feast.hearts), (.goat, (2, 20), .hearts), (.hearts, (2, 24), nil)] as [(Feast, (Int, Int), Feast?)] {
+        for (chosen, last) in [(Feast.carnival, (2, 9)), (.goat, (2, 20)), (.hearts, (2, 24))] {
             var coming = open()
             coming.turn(true)
             coming.choose(Coming.all.first { $0.feast == chosen }!)
@@ -87,7 +122,16 @@ final class ComingTests: XCTestCase {
             XCTAssertEqual(again, coming)
             XCTAssertEqual(again.feast(day(1, 12), language: "it", calendar: cal), chosen)
             XCTAssertEqual(again.feast(day(last.0, last.1), language: "it", calendar: cal), chosen)
-            XCTAssertEqual(again.feast(day(last.0, last.1).addingTimeInterval(86_400), language: "it", calendar: cal), then)
+            let after = day(last.0, last.1).addingTimeInterval(86_400)
+            for d in [day(1, 12), day(last.0, last.1)] {
+                var left = again
+                left.said(d, calendar: cal)
+                XCTAssertTrue(open(left.saved).sleeps(after, language: "it", calendar: cal))
+                left.choose(Coming.all.first { $0.feast == chosen }!)
+                XCTAssertEqual(left.feast(after, language: "it", calendar: cal), chosen)
+                left.said(after, calendar: cal)
+                XCTAssertEqual(open(left.saved).feast(day(4, 1), language: "it", calendar: cal), chosen)
+            }
             // turned off and on again, the choice is still there
             coming.turn(false)
             coming = open(coming.saved)
@@ -104,6 +148,7 @@ final class ComingTests: XCTestCase {
         var coming = open()
         func due(_ d: Int) -> Feast.Words? { coming.due(day(1, d + 7), language: "it", calendar: cal) }
         coming.turn(true)
+        coming.choose(Coming.all.first { $0.feast == .carnival }!)
         XCTAssertEqual(due(5), .carnival)
         coming.said(day(1, 12), calendar: cal)
         XCTAssertNil(due(5))
@@ -120,16 +165,17 @@ final class ComingTests: XCTestCase {
         var coming = open()
         coming.turn(true)
         func speaks(_ month: Int, _ d: Int, _ language: String = "it") -> Bool { coming.speaks(day(month, d), language: language, calendar: cal) }
+        coming.choose(Coming.all.first { $0.feast == .carnival }!)
         XCTAssertTrue(speaks(1, 22))
         coming.said(day(1, 22), calendar: cal)
         XCTAssertTrue(speaks(1, 22))
         for (month, d) in [(1, 23), (2, 6), (2, 9), (2, 10), (2, 24)] { XCTAssertFalse(speaks(month, d), "\(month)-\(d)") }
-        // in Korean those days are of the Goat, which is next
+        // in Korean those days are of the Goat
         XCTAssertTrue(speaks(1, 23, "ko"))
-        XCTAssertFalse(speaks(2, 5, "ko"))
         // in Italian the Goat never comes by itself
         coming.choose(Coming.all.first { $0.feast == .goat }!)
         coming.said(day(2, 5), calendar: cal)
+        XCTAssertFalse(speaks(2, 5, "ko"))
         XCTAssertTrue(speaks(2, 6))
         // chosen in its days, she says it once all the same
         coming.choose(Coming.all.first { $0.feast == .carnival }!)
@@ -147,20 +193,21 @@ final class ComingTests: XCTestCase {
         let eve = day(12, 29, year: 2026)
         XCTAssertNil(coming.newYear(eve, language: "it", calendar: cal))
         coming.turn(true)
+        coming.choose(coming.items(eve, calendar: cal)[1])
         for language in ["it", "ko", "zh-Hans", "en"] { XCTAssertEqual(coming.newYear(eve, language: language, calendar: cal), NewYear(ending: 2026, begun: false), language) }
         XCTAssertNil(coming.feast(eve, language: "it", calendar: cal))
         XCTAssertEqual(coming.newYear(day(1, 6), language: "it", calendar: cal), NewYear(ending: 2026, begun: true))
-        // over, the next one
+        // over: her sleep again
         XCTAssertNil(coming.newYear(day(1, 7), language: "it", calendar: cal))
-        XCTAssertEqual(coming.feast(day(1, 7), language: "it", calendar: cal), .carnival)
+        XCTAssertTrue(coming.sleeps(day(1, 7), language: "it", calendar: cal))
         // another chosen: nothing of the new year
         coming.choose(Coming.all[0])
         XCTAssertNil(coming.newYear(eve, language: "it", calendar: cal))
         XCTAssertEqual(coming.feast(eve, language: "it", calendar: cal), .carnival)
-        coming.choose(coming.items(eve, calendar: cal)[0])
+        coming.choose(coming.items(eve, calendar: cal)[1])
         XCTAssertNotNil(open(coming.saved).newYear(eve, language: "it", calendar: cal))
         XCTAssertNil(open(coming.saved, testFlight: false).newYear(eve, language: "it", calendar: cal))
-        let item = coming.items(eve, calendar: cal)[0]
+        let item = coming.items(eve, calendar: cal)[1]
         XCTAssertEqual("\(item.title("it")) · \(item.when("it"))", "Capodanno: fuochi e il tuo 2026 · dal 31 dicembre al 6 gennaio")
         XCTAssertEqual("\(item.title("fr")) · \(item.when("fr"))", "New Year: fireworks and your 2026 · December 31 to January 6")
     }

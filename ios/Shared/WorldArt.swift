@@ -29,4 +29,9 @@ enum WorldArt {
         // the poses of the feasts are only in the app, with the road: the widgets stay as they are. Without its picture, the usual one
         return (wear == .nothing ? nil : image(name + worn + ".webp", in: "Strada/")) ?? image(name + ".webp")
     }
+    /// Asleep in her shell (T-085), only in the app.
+    static func shell(_ light: SloLight, _ wear: Feast.Wear) -> UIImage? {
+        let worn = switch wear { case .nothing: ""; case .mask: "_mascherina"; case .hood: "_cappuccio" }
+        return image("slo/guscio_\(light.rawValue)\(worn).webp", in: "Strada/")
+    }
 }

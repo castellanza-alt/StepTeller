@@ -28,15 +28,28 @@ final class Snow {
         case .hearts: [Drift(count: 8, scale: 0.42, fall: 19, sway: 7), Drift(count: 6, scale: 0.6, fall: 27, sway: 10), Drift(count: 4, scale: 0.8, fall: 36, sway: 13)]
         }
     }
-    /// Their pictures, taken in turn: 3 pixels a point.
-    private static func shapes(_ what: Feast.Falls, _ light: SloLight) -> [CGImage] {
-        guard what != .snow, let folder = Bundle.main.resourceURL?.appending(path: "Strada/cade") else { return [] }
-        let name = what == .hearts ? "cuore" : "stella"
-        return (1...3).compactMap { n in
-            let image = UIImage(contentsOfFile: folder.appending(path: "\(name)-\(n)_\(light.rawValue).webp").path)
-            return image?.preparingForDisplay()?.cgImage
+    /// Their pictures, taken in turn: 3 pixels a point. Of the hearts also a large one, the first at the two nearest distances (T-089); without its
+    /// file, a small one in its place.
+    private struct Shapes {
+        let what: Feast.Falls, light: SloLight, small: [CGImage], large: CGImage?
+        init(_ what: Feast.Falls, _ light: SloLight) {
+            func read(_ name: String) -> CGImage? {
+                guard let folder = Bundle.main.resourceURL?.appending(path: "Strada/cade") else { return nil }
+                return UIImage(contentsOfFile: folder.appending(path: "\(name)_\(light.rawValue).webp").path)?.preparingForDisplay()?.cgImage
+            }
+            self.what = what
+            self.light = light
+            small = (1...3).compactMap { read((what == .hearts ? "cuore" : "stella") + "-\($0)") }
+            large = what == .hearts ? read("cuore-4") : nil
+        }
+        /// At a distance, from the farthest: from another one at each.
+        func pictures(_ distance: Int, _ count: Int) -> [CGImage] {
+            guard !small.isEmpty else { return [] }
+            return (0..<count).map { n in n == 0 && distance > 0 ? large ?? small[distance % small.count] : small[(n + distance) % small.count] }
         }
     }
+    /// Read once for each light, not at each laying.
+    private var shapes: Shapes?
     private var feet: CGFloat = 0
 
     init() {
@@ -73,11 +86,12 @@ final class Snow {
         for d in depths { d.layer.isHidden = new == nil; d.layer.position.y = feet }
         guard new != place else { return }
         place = new
-        guard let new else { depths.forEach { $0.layer.sublayers = nil }; return }
-        let shapes = Self.shapes(new.what, new.light)
+        guard let new else { depths.forEach { $0.layer.sublayers = nil }; shapes = nil; return }
+        if new.what == .snow { shapes = nil } else if shapes?.what != new.what || shapes?.light != new.light { shapes = Shapes(new.what, new.light) }
         for (i, d) in depths.enumerated() {
-            // snow: one flake for all; or the three shapes, from another one at each distance
-            var pictures: [CGImage] = shapes.indices.map { shapes[($0 + i) % shapes.count] }
+            // snow: one flake for all
+            let drift = Self.drift(new.what)?[i]
+            var pictures: [CGImage] = shapes?.pictures(i, drift?.count ?? 0) ?? []
             if new.what == .snow, let flake = Self.flake(d.size, new.light, new.z) { pictures = [flake] }
             if let old, old.what != new.what {
                 // midnight with the app open: one thing goes while the other comes
@@ -89,7 +103,7 @@ final class Snow {
                 d.layer.sublayers?.enumerated().forEach { n, l in l.contents = pictures.isEmpty ? nil : pictures[n % pictures.count] }
                 continue
             }
-            scatter(d, seed: UInt64(i + 11), pictures, Self.drift(new.what)?[i], new)
+            scatter(d, seed: UInt64(i + 11), pictures, drift, new)
         }
     }
 

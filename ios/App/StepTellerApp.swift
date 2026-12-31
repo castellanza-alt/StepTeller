@@ -20,7 +20,7 @@ struct StepTellerApp: App {
         }
     }
 
-    private var root: some View { RootView().environment(store) }
+    private var root: some View { RootView(store).environment(store) }
 
     @MainActor
     private static func makeStore() -> StepsStore {
@@ -45,7 +45,7 @@ struct StepTellerApp: App {
             let n = max(0, raw)
             if UserDefaults.standard.object(forKey: "stepteller.debugHistory") != nil {
                 let start = Calendar.current.date(byAdding: .day, value: -23, to: Calendar.current.startOfDay(for: Date()))
-                return StepsStore(provider: DebugStepsProvider(value: n), historyProvider: DebugHistoryProvider(todaySteps: n),
+                return StepsStore(provider: DebugStepsProvider(value: raw < 0 ? nil : n), historyProvider: DebugHistoryProvider(todaySteps: raw),
                                   streakStartOverride: start)
             }
             return StepsStore(provider: DebugStepsProvider(value: raw < 0 ? nil : n))

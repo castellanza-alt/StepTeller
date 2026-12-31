@@ -8,6 +8,22 @@ final class SloTests: XCTestCase {
                willBreak: breaks, hasData: data, stepsBefore: before, standing: usual)
     }
 
+    /// Back in the app (T-085): the QA's morning, with yesterday's 8,225 steps still in the picture and Health's 900 of today known or not.
+    func testPlaceWhenTheAppComesBack() {
+        let road = Road(goal: 10_000), home = 0.0, yesterday = road.position(steps: 8_225), today = road.position(steps: 900)
+        // a new day: at the start, whether today's steps are known or not; asleep on after midnight, where they want her
+        XCTAssertEqual(Road.place(now: nil, left: home, there: false), 0)
+        XCTAssertEqual(Road.place(now: nil, left: home, there: true), 0)
+        XCTAssertEqual(Road.place(now: today, left: home, there: false), 0)
+        XCTAssertEqual(Road.place(now: today, left: home, there: true), today)
+        // the same day: where she was left, and she walks from there; asleep, already at the new steps
+        XCTAssertEqual(Road.place(now: yesterday, left: today, there: false), today)
+        XCTAssertEqual(Road.place(now: yesterday, left: today, there: true), yesterday)
+        XCTAssertEqual(Road.place(now: nil, left: today, there: true), today)
+        // never beyond the steps of now (a higher goal, or fewer steps in Health)
+        XCTAssertEqual(Road.place(now: today, left: yesterday, there: false), today)
+    }
+
     func testStops() {
         XCTAssertEqual(Road(goal: 10_000).stops.map(\.steps), [2_500, 5_000, 7_500])
         // always three, also with a short goal (D-064)
@@ -68,8 +84,8 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(day(8_000, at: 19).situation, .eveningNear)
         XCTAssertEqual(day(3_000, at: 19).situation, .eveningFar)
         XCTAssertEqual(day(3_000, at: 23).situation, .night)
-        // after midnight she is up
-        XCTAssertEqual(day(12_000, at: 3).situation, .beyond)
+        // after midnight she sleeps (T-085)
+        XCTAssertEqual([day(12_000, at: 3), day(10_000, at: 0), day(0, at: 6)].map(\.situation), [.night, .night, .night])
         XCTAssertEqual(day(12_000, at: 21).situation, .night)
         XCTAssertTrue(SloDay.isNight(minuteOfDay: 6 * 60 + 29)); XCTAssertFalse(SloDay.isNight(minuteOfDay: 6 * 60 + 30))
         XCTAssertFalse(SloDay.isNight(minuteOfDay: 22 * 60 - 1)); XCTAssertTrue(SloDay.isNight(minuteOfDay: 22 * 60))
@@ -144,12 +160,17 @@ final class SloTests: XCTestCase {
         XCTAssertEqual(all(day(3_000, at: 19, usual: .level)), ["Ogni passo conta, anche stasera."])
         XCTAssertEqual(all(day(3_000, at: 19, usual: .ahead(500))), ["Ogni passo conta, anche stasera.", "Sei avanti: 500 passi più del solito."])
         XCTAssertEqual(all(day(8_000, at: 18, usual: .behind(500)))[1], "500 passi meno del solito. Cammina 5 minuti e sei in pari.")
-        // night, and after midnight the new day: nothing about tomorrow
+        // night, and after midnight only good night: nothing about the day that is over
         XCTAssertEqual(line(day(3_000, at: 23), 0), "Buonanotte, Marta. A domani.")
         XCTAssertEqual(all(day(3_000, at: 23)), ["Buonanotte. A domani.", "Oggi va così. Domani si riparte."])
         XCTAssertEqual(all(day(10_200, at: 23)), ["Buonanotte. A domani."])
-        XCTAssertEqual(all(day(0, at: 0)), ["Oggi sono 10.000 passi. Io sono pronta."])
-        XCTAssertEqual(all(day(10_000, at: 5)), ["Obiettivo raggiunto! Ottimo."])
+        XCTAssertEqual([day(0, at: 0), day(3_000, at: 3), day(10_000, at: 5), day(12_000, at: 6)].map(all), Array(repeating: ["Buonanotte. A domani."], count: 4))
+        XCTAssertEqual(plain(SloVoice.asleep(name: "Marta").phrase), "Buonanotte, Marta. A domani.")
+        XCTAssertEqual(SloVoice.asleep(name: nil), SloVoice.home(day(3_000, at: 1), name: nil, address: .neutral, day: 1))
+        // up all night, at New Year
+        var up = day(300, at: 1)
+        up.staysUp = true
+        XCTAssertEqual(all(up), ["Oggi sono 10.000 passi. Io sono pronta."])
         XCTAssertNil(SloVoice.refreshed("night.1", day(0, at: 1), name: nil, address: .neutral))
         XCTAssertEqual(line(day(10_000, at: 15), 0), "Obiettivo raggiunto! Brava, Marta.")
         XCTAssertEqual(line(day(10_000, at: 15), 0, .masculine), "Obiettivo raggiunto! Bravo, Marta.")
@@ -302,9 +323,13 @@ final class OldVoiceTests: XCTestCase {
     private var calendar: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Rome")!; return c }
     private func date(_ day: Int, _ hour: Int = 9) -> Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))! }
 
-    func testSheIsUpAfterMidnight() {
-        for m in [0, 10, 3 * 60, 6 * 60 + 29, 12 * 60, 21 * 60 + 59] { XCTAssertFalse(SloDay.sleeps(minuteOfDay: m, done: false), "\(m)") }
-        XCTAssertFalse(SloDay.sleeps(minuteOfDay: 10, done: true))
+    func testBedTime() {
+        // until half past six, with the goal or without (T-085)
+        for done in [false, true] {
+            for m in [0, 10, 3 * 60, 6 * 60 + 29] { XCTAssertTrue(SloDay.sleeps(minuteOfDay: m, done: done), "\(m)") }
+            for m in [6 * 60 + 30, 12 * 60, 20 * 60 + 29] { XCTAssertFalse(SloDay.sleeps(minuteOfDay: m, done: done), "\(m)") }
+        }
+        XCTAssertFalse(SloDay.sleeps(minuteOfDay: 21 * 60 + 59, done: false))
         XCTAssertTrue(SloDay.sleeps(minuteOfDay: 22 * 60, done: false))
         XCTAssertTrue(SloDay.sleeps(minuteOfDay: 23 * 60 + 59, done: true))
         XCTAssertFalse(SloDay.sleeps(minuteOfDay: 20 * 60 + 29, done: true))
@@ -313,13 +338,13 @@ final class OldVoiceTests: XCTestCase {
 
     func testAsleepOnlyNightWords() {
         for steps in [0, 2_600, 5_100, 9_800, 10_000, 10_300, 12_500, 25_000] {
-            for m in stride(from: 12 * 60, to: 24 * 60, by: 5) {
+            for m in stride(from: 0, to: 24 * 60, by: 5) {
                 let d = SloDay(steps: steps, goal: 10_000, stepsPerMinute: 100, minuteOfDay: m, streak: 22, willUseJolly: steps < 10_000, stepsBefore: 0)
                 let asleep = SloDay.sleeps(minuteOfDay: m, done: steps >= 10_000)
                 XCTAssertEqual(d.situation == .night, asleep, "\(steps) \(m)")
                 for i in 0..<4 where asleep {
                     let line = plain(SloVoice.home(d, name: "Marta", address: .neutral, day: i).phrase)
-                    XCTAssertTrue((["Buonanotte, Marta. A domani."] + (steps < 10_000 ? ["Oggi va così. Domani si riparte."] : [])).contains(line), line)
+                    XCTAssertTrue((["Buonanotte, Marta. A domani."] + (steps < 10_000 && m > 12 * 60 ? ["Oggi va così. Domani si riparte."] : [])).contains(line), line)
                 }
             }
         }

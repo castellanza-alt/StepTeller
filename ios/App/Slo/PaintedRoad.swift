@@ -5,13 +5,10 @@ import UIKit
 /// The illustrated world (T-041, T-042): a day's road on painted planes, each at its own speed, cut into tiles. Only the
 /// tiles near the screen are in memory. Everything about it is in the folder `Strada`, made by `scripts/strada.py`:
 /// `mondo.json` and the pictures. New art = new files, no code. The landscapes of the feasts (T-078) are folders in it, each with
-/// its own two far planes and their heights: `piani.json`.
+/// its own two far planes and their heights, its houses and a monument: `piani.json` (`Scenery`).
 @MainActor
 final class PaintedRoad {
     struct Map: Decodable {
-        /// Top and height of each tile's picture, from the plane's first point; no height: nothing painted there.
-        struct Cut: Decodable { let y, h: CGFloat }
-        struct Plane: Decodable { let name: String; let speed, width: CGFloat; let tiles: [Cut] }
         /// File type of the pictures: this is the only place that says it.
         let type: String
         /// Width of a tile; how long a day's road is; where Slo stands on the screen and the line of her feet; what is painted
@@ -22,7 +19,7 @@ final class PaintedRoad {
         /// What moves by itself, on the plane of the houses.
         let train: RoadLife.Train, water: RoadLife.Water, lamps: [[CGFloat]]
         let falls: RoadLife.Falls?
-        let planes: [Plane]
+        let planes: [RoadPlane]
     }
 
     private static let folder: URL? = {
@@ -55,6 +52,9 @@ final class PaintedRoad {
     private var groups: [CALayer] = []
     private var tiles: [[Int: Tile]] = []
     private let moon = CALayer()
+    /// The monument of the feast, in a plane of its own between the moon and the mountain: one picture, read, relit and let go like the tiles.
+    private var statue: Tile?
+    private let monuments = CALayer()
     private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
     private let reader: TileReader
     /// Water, train, petals…; `alive` false: all still.
@@ -68,9 +68,19 @@ final class PaintedRoad {
     var alive = false { didSet { stir(); look() } }
     private var light = SloLight.day
     private var here = Place()
-    /// The planes as they are today, and where the pictures of each are: "", or the folder of the feast.
-    private var planes: [Map.Plane], folders: [String]
+    /// The planes, and where the pictures of each are: "", or the folder of the feast. `own`: what the feast has of its own.
+    private struct Landscape {
+        var planes: [RoadPlane], folders: [String]
+        var own: (folder: String, scenery: Scenery)?
+    }
+    private var land: Landscape
     private var backdrop: Feast.Backdrop?
+    /// Another landscape, while its pictures are being read: the one of now stays until it is whole. `turn`: which reading is waited for.
+    private var next: Landscape?
+    private var turn = 0 { didSet { reading?.cancel(); reading = nil } }
+    private var reading: Operation?
+    /// Pictures of the screen read before they take their place.
+    private var ready: [String: CGImage] = [:]
     private var generation = 0, camera: CGFloat = 0
     /// In the background: nothing is read.
     private var asleep = false
@@ -82,8 +92,7 @@ final class PaintedRoad {
     init?() {
         guard let map = Self.map, let folder = Self.folder else { assertionFailure("Strada/mondo.json"); return nil }
         self.map = map
-        planes = map.planes
-        folders = map.planes.map { _ in "" }
+        land = Landscape(planes: map.planes, folders: map.planes.map { _ in "" })
         reader = TileReader(folder: folder, type: map.type)
         houses = map.planes.firstIndex { $0.name == "case" }
         fires = Fireworks(folder: folder) { [reader] name, then in
@@ -99,7 +108,8 @@ final class PaintedRoad {
             groups.append(group)
             tiles.append([:])
         }
-        if let sky = groups.first { layer.insertSublayer(moon, above: sky) }
+        monuments.anchorPoint = .zero
+        if let sky = groups.first { layer.insertSublayer(moon, above: sky); layer.insertSublayer(monuments, above: moon) }
         if let houses {
             let life = RoadLife(map: map, over: groups[houses]) { [reader] name, then in
                 reader.queue.addOperation {
@@ -125,56 +135,99 @@ final class PaintedRoad {
     private func stir() { life?.alive = alive && !asleep; snow.moving = alive && !asleep; fires.moving = seen && !asleep }
 
     /// The planes with those of the feast in place of the usual ones. Whole or not at all: with a picture missing, the usual landscape.
-    private func landscape(_ backdrop: Feast.Backdrop?) -> (planes: [Map.Plane], folders: [String]) {
-        let usual = (planes: map.planes, folders: map.planes.map { _ in "" })
-        guard let backdrop else { return usual }
+    private func landscape(_ backdrop: Feast.Backdrop?) -> Landscape {
+        var all = Landscape(planes: map.planes, folders: map.planes.map { _ in "" })
+        guard let backdrop else { return all }
         let folder = switch backdrop { case .venice: "venezia/"; case .wall: "muraglia/"; case .paris: "parigi/" }
-        guard let data = try? Data(contentsOf: reader.file(folder + "piani", "json")), let own = try? JSONDecoder().decode([Map.Plane].self, from: data) else { return usual }
-        var all = usual
-        guard Set(own.map(\.name)) == ["monte", "citta"] else { return usual }
-        for plane in own {
-            // as long and as fast as the one it takes the place of; never the sky, that is stretched to the top
-            guard let p = map.planes.firstIndex(where: { $0.name == plane.name }), p > 0, plane.speed == map.planes[p].speed,
-                  plane.width >= map.planes[p].width, plane.tiles.count >= map.planes[p].tiles.count else { return usual }
-            for i in plane.tiles.indices where plane.tiles[i].h > 0 {
-                for light in SloLight.allCases where !FileManager.default.fileExists(atPath: reader.file("\(folder)\(plane.name)_\(light.rawValue)_\(i)").path) { return usual }
-            }
+        guard let data = try? Data(contentsOf: reader.file(folder + "piani", "json")),
+              let scenery = Scenery.read(data, over: map.planes, there: { [reader] in FileManager.default.fileExists(atPath: reader.file(folder + $0).path) }) else { return all }
+        for plane in scenery.planes {
+            guard let p = map.planes.firstIndex(where: { $0.name == plane.name }) else { continue }
             all.planes[p] = plane
             all.folders[p] = folder
         }
+        all.own = (folder, scenery)
         return all
     }
 
-    /// Another landscape: the old one goes. False: it is the same.
-    private func change(to new: Feast.Backdrop?) -> Bool {
+    /// Another landscape, at once: the old one goes. False: it is the same, or it comes when it is read.
+    private func change(to new: Feast.Backdrop?, now: Bool) -> Bool {
         guard new != backdrop else { return false }
         backdrop = new
-        let old = folders
-        take(landscape(new))
-        return folders != old
+        turn += 1
+        want(landscape(new))
+        return now && takeNext()
     }
-    private func take(_ new: (planes: [Map.Plane], folders: [String])) {
-        for p in planes.indices where folders[p] != new.folders[p] { drop(p) }
-        (planes, folders) = new
+    private func want(_ new: Landscape) { next = new.folders == land.folders ? nil : new }
+    private func take(_ new: Landscape) {
+        for p in land.planes.indices where land.folders[p] != new.folders[p] { drop(p) }
+        if land.own?.folder != new.own?.folder { dropStatue() }
+        land = new
+        life?.runs = (train: new.own?.scenery.train ?? true, water: new.own?.scenery.water ?? true)
+    }
+    /// The one that was being read, without waiting any more.
+    @discardableResult private func takeNext() -> Bool {
+        guard let next else { return false }
+        turn += 1
+        self.next = nil
+        take(next)
+        return true
+    }
+
+    /// Reads what of the next landscape is on the screen, away from the main thread; then everything changes together, with a fade: never half of
+    /// one and half of the other.
+    private func prepare() {
+        guard let next else { return }
+        turn += 1
+        var names: [String] = []
+        for (p, plane) in next.planes.enumerated() where relighting || next.folders[p] != land.folders[p] {
+            for i in plane.tiles.indices where plane.tiles[i].h > 0 && onScreen(p, i) { names.append(next.folders[p] + plane.picture(i, light)) }
+        }
+        if let (folder, scenery) = next.own, let one = scenery.monument, onScreen(one) { names.append(folder + one.picture(light)) }
+        let asked = turn, wanted = names
+        let reading = BlockOperation { [weak self, reader] in
+            let images = reader.read(all: wanted)
+            DispatchQueue.main.async { MainActor.assumeIsolated {
+                guard let self, asked == self.turn, !self.asleep else { return }
+                // one cannot be read: the usual landscape, that may be the one of now
+                if zip(wanted, images).contains(where: { $0.contains("/") && $1 == nil }) {
+                    self.want(self.landscape(nil))
+                    self.prepare()
+                    return
+                }
+                for (name, image) in zip(wanted, images) { self.ready[name] = image }
+                CATransaction.begin()
+                CATransaction.setDisableActions(true)       // the monument is born in its place
+                self.fade()
+                if self.relighting { self.clear() }
+                self.takeNext()
+                self.place(self.camera, now: true)
+                CATransaction.commit()
+            } }
+        }
+        reading.queuePriority = .high
+        self.reading = reading
+        reader.queue.addOperation(reading)
     }
 
     /// `falls`: what comes down today; the snow only if the season has it. `still`: Reduce Motion, nothing falls.
     func lay(light: SloLight, falls: Feast.Falls, backdrop: Feast.Backdrop?, still: Bool, at new: Place, camera: CGFloat) {
-        let first = here.size == .zero, relit = light != self.light, moved = new != here
+        let first = here.size == .zero, relit = light != self.light, moved = new != here, wide = new.size.width != here.size.width
         self.light = light
         here = new
         self.camera = camera
-        let changed = change(to: backdrop)
-        if changed, !first, !asleep {
-            // what is on the screen is read at once and fades in whole: never half of one and half of the other
-            fade()
-            if relit || relighting { clear() }
-        }
+        // the first frame has it already
+        let old = turn, changed = change(to: backdrop, now: first || asleep)
         if relit || first { generation += 1; relighting = relit && !first && !changed }
+        if relit || turn != old { prepare() }           // also in the new light, if both change
         for p in tiles.indices { for (i, tile) in tiles[p] {
             tile.layer.frame = frame(p, i)
             if relit { ask(p, i, tile) }            // the old light stays until the new one is ready
         } }
+        if let statue, let one = land.own?.scenery.monument {
+            if moved { stand(statue, one, smoothly: !still && !wide && seen && !asleep) }
+            if relit { ask(statue, name(one), onScreen: onScreen(one)) }
+        }
         if moved || relit { hangMoon() }
         let falling: Bool = !still && (falls != .snow || map.falls?.what == .snow)
         snow.lay(falling ? falls : nil, light: light, width: new.size.width, z: z, feet: new.feet)
@@ -185,19 +238,20 @@ final class PaintedRoad {
 
     /// The fireworks of an opening (`Fireworks`); nil: none. In front of the moon, or, where the mountain takes the sky, of the mountain.
     func fire(_ show: Int?, still: Bool) {
-        let low = !here.moon
-        if fires.layer.superlayer == nil || low != firesLow, groups.count > 1 {
-            firesLow = low
-            if low { layer.insertSublayer(fires.layer, above: groups[1]) } else { layer.insertSublayer(fires.layer, above: moon) }
+        let low = !here.moon, tight = low && here.feet - here.top < 470 * here.size.width / 393
+        if fires.layer.superlayer == nil || low != firesLow.low || tight != firesLow.tight, groups.count > 1 {
+            firesLow = (low, tight)
+            if tight, let houses { layer.insertSublayer(fires.layer, above: groups[houses]) } else if low { layer.insertSublayer(fires.layer, above: groups[1]) } else { layer.insertSublayer(fires.layer, above: moon) }
         }
-        fires.lay(show, still: still, at: Fireworks.Place(width: here.size.width, road: here.feet - map.feet * z, top: here.top, z: z, low: low))
+        fires.lay(show, still: still, at: Fireworks.Place(width: here.size.width, road: here.feet - map.feet * z, top: here.top, z: z, low: low, tight: tight))
     }
-    private var firesLow = false
+    private var firesLow = (low: false, tight: false)
 
     private func clear() {
         generation += 1                                 // what is being read is not wanted any more
         relighting = false
         tiles.indices.forEach(drop)
+        dropStatue()
     }
     private func drop(_ p: Int) {
         tiles[p].values.forEach { $0.layer.removeFromSuperlayer() }
@@ -216,7 +270,7 @@ final class PaintedRoad {
         guard here.size.width > 0 else { return }
         self.camera = camera
         snow.look(camera)
-        for (p, plane) in planes.enumerated() {
+        for (p, plane) in land.planes.enumerated() {
             let (left, right) = seen(p)
             groups[p].position = CGPoint(x: map.slo * here.k - (map.slo + camera * plane.speed) * z, y: 0)
             guard !asleep else { continue }
@@ -240,6 +294,7 @@ final class PaintedRoad {
                 tiles[p][i] = nil
             }
         }
+        raise(now: now)
         relightIfReady()          // the last one waited for may have gone away
         if now { readNow() }
         look()
@@ -249,6 +304,7 @@ final class PaintedRoad {
     func renew(_ camera: CGFloat) {
         layer.removeAnimation(forKey: "light")
         clear()
+        takeNext()
         place(camera, now: true)
     }
 
@@ -273,18 +329,19 @@ final class PaintedRoad {
     }
 
     private func frame(_ p: Int, _ i: Int) -> CGRect {
-        let plane = planes[p], cut = plane.tiles[i], top = here.feet - map.feet * z
+        let plane = land.planes[p], cut = plane.tiles[i], top = here.feet - map.feet * z
         let w = min(map.tile, plane.width - CGFloat(i) * map.tile), y = top + cut.y * z, h = cut.h * z
         // the sky reaches the top of the screen, the others stand on the road
         return p == 0 && y > 0 ? CGRect(x: x(p, i) * z, y: 0, width: w * z, height: h + y) : CGRect(x: x(p, i) * z, y: y, width: w * z, height: h)
     }
 
-    private func name(_ p: Int, _ i: Int) -> String { "\(folders[p])\(planes[p].name)_\(light.rawValue)_\(i)" }
+    private func name(_ p: Int, _ i: Int) -> String { land.folders[p] + land.planes[p].picture(i, light) }
 
-    private func ask(_ p: Int, _ i: Int, _ tile: Tile) {
+    private func ask(_ p: Int, _ i: Int, _ tile: Tile) { ask(tile, name(p, i), onScreen: onScreen(p, i)) }
+    private func ask(_ tile: Tile, _ name: String, onScreen: Bool) {
         tile.asked = true
         tile.tries += 1
-        let asked = generation, name = name(p, i)
+        let asked = generation
         let reading = BlockOperation { [weak self, weak tile, reader] in
             // gone while it waited its turn (a fast throw): not read at all
             guard tile != nil else { return }
@@ -298,15 +355,19 @@ final class PaintedRoad {
                 self.relightIfReady()
             } }
         }
-        reading.queuePriority = onScreen(p, i) ? .high : .normal
+        reading.queuePriority = onScreen ? .high : .normal
         reader.queue.addOperation(reading)
     }
 
     /// The tiles on the screen without a picture, all together.
     private func readNow() {
-        let missing = tiles.indices.flatMap { p in tiles[p].filter { $0.value.layer.contents == nil && onScreen(p, $0.key) }.map { (tile: $0.value, name: name(p, $0.key)) } }
+        var missing: [(tile: Tile, name: String)] = tiles.indices.flatMap { p in tiles[p].filter { $0.value.layer.contents == nil && onScreen(p, $0.key) }.map { (tile: $0.value, name: name(p, $0.key)) } }
+        if let statue, statue.layer.contents == nil, let one = land.own?.scenery.monument, onScreen(one) { missing.append((tile: statue, name: name(one))) }
+        defer { ready = [:] }
         guard !missing.isEmpty else { return }
-        let images = reader.read(all: missing.map(\.name))
+        let fresh = missing.map(\.name).filter { ready[$0] == nil }
+        for (name, image) in zip(fresh, reader.read(all: fresh)) { ready[name] = image }
+        let images: [CGImage?] = missing.map { ready[$0.name] }
         for (one, image) in zip(missing, images) { put(image, on: one.tile) }
         if zip(missing, images).contains(where: { $0.name.contains("/") && $1 == nil }) { giveUp() }
     }
@@ -319,14 +380,16 @@ final class PaintedRoad {
         place(camera, now: true)
     }
 
-    private var isWaiting: Bool { tiles.contains { $0.contains { $0.value.asked } } }
+    /// The tiles of the planes and the monument.
+    private var pieces: [Tile] { tiles.flatMap(\.values) + [statue].compactMap { $0 } }
+    private var isWaiting: Bool { pieces.contains(where: \.asked) }
     private func relightIfReady() {
         guard relighting, !isWaiting else { return }
         relighting = false
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         fade()
-        for plane in tiles { for tile in plane.values where tile.next != nil { tile.layer.contents = tile.next; tile.next = nil } }
+        for piece in pieces where piece.next != nil { piece.layer.contents = piece.next; piece.next = nil }
         CATransaction.commit()
     }
 
@@ -337,6 +400,58 @@ final class PaintedRoad {
         CATransaction.setDisableActions(true)
         tile.layer.contents = image
         CATransaction.commit()
+    }
+
+    // MARK: monument
+
+    /// Under the signs over the sky: from where they begin to their end, points of a 393-wide screen.
+    private static let signs: CGFloat = 116
+
+    private func name(_ one: Scenery.Monument) -> String { (land.own?.folder ?? "") + one.picture(light) }
+    /// Its middle on the screen.
+    private func middle(_ one: Scenery.Monument) -> CGFloat { map.slo * here.k + (one.x - map.slo - camera * one.speed) * z }
+    private func onScreen(_ one: Scenery.Monument, more: CGFloat = 0) -> Bool {
+        let x = middle(one), half = one.w * z / 2 + more
+        return x + half > 0 && x - half < here.size.width
+    }
+
+    /// Goes along with the view, very slowly; asked for and let go of like a tile.
+    private func raise(now: Bool) {
+        guard let one = land.own?.scenery.monument else { return }
+        monuments.position = CGPoint(x: middle(one), y: 0)
+        guard !asleep else { return }
+        let step = map.tile * z
+        guard statue == nil else {
+            if !onScreen(one, more: step * 1.5) { dropStatue() }
+            return
+        }
+        guard onScreen(one, more: step) else { return }
+        let new = Tile()
+        stand(new, one, smoothly: false)
+        monuments.addSublayer(new.layer)
+        statue = new
+        if !now || !onScreen(one) { ask(new, name(one), onScreen: onScreen(one)) }
+    }
+
+    /// On its line. `smoothly`: the signs or her feet have moved, the size it has now changes in the time the world takes to move with them.
+    private func stand(_ tile: Tile, _ one: Scenery.Monument, smoothly: Bool) {
+        let line = here.feet - (map.feet - one.base) * z, share = one.share(room: (line - here.top - Self.signs * here.k) / z)
+        let l = tile.layer, new = CGRect(x: 0, y: 0, width: one.w * z * share, height: one.h * z * share)
+        if smoothly, l.bounds != new {
+            let grow = CABasicAnimation(keyPath: "bounds")
+            grow.fromValue = l.presentation()?.bounds ?? l.bounds
+            grow.duration = 0.4
+            grow.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            l.add(grow, forKey: "bounds")
+        }
+        l.anchorPoint = CGPoint(x: 0.5, y: one.foot / one.h)
+        l.bounds = new
+        l.position = CGPoint(x: 0, y: line)
+    }
+
+    private func dropStatue() {
+        statue?.layer.removeFromSuperlayer()
+        statue = nil
     }
 
     // MARK: moon
@@ -354,11 +469,13 @@ final class PaintedRoad {
     /// Only what is on the screen.
     private func lighten() {
         for p in tiles.indices { for (i, tile) in tiles[p] where !onScreen(p, i) { tile.layer.removeFromSuperlayer(); tiles[p][i] = nil } }
+        if let one = land.own?.scenery.monument, !onScreen(one) { dropStatue() }
         if !asleep { relightIfReady() }
     }
 
     private func sleep() {
         asleep = true
+        turn += 1
         stir()
         generation += 1                                 // what is being read is not wanted any more
         lighten()
@@ -374,20 +491,27 @@ final class PaintedRoad {
         guard asleep else { return }
         asleep = false
         stir()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        takeNext()
         // a light that was changing when the app went away: read again whole
         if relighting || isWaiting { clear() }
         place(camera, now: true)
+        CATransaction.commit()
     }
 
     #if DEBUG
-    /// Tiles on screen still without their picture.
-    func holes(_ camera: CGFloat) -> Int { tiles.indices.reduce(0) { sum, p in sum + tiles[p].filter { $0.value.layer.contents == nil && onScreen(p, $0.key) }.count } }
-    var count: Int { tiles.reduce(0) { $0 + $1.count } }
+    /// Tiles on screen still without their picture, the monument with them.
+    func holes(_ camera: CGFloat) -> Int {
+        tiles.indices.reduce(0) { sum, p in sum + tiles[p].filter { $0.value.layer.contents == nil && onScreen(p, $0.key) }.count }
+            + (land.own?.scenery.monument.map { onScreen($0) && statue?.layer.contents == nil } == true ? 1 : 0)
+    }
+    var count: Int { pieces.count }
     /// Decoded pictures held, in MB, counted by hand: some may be outside what iOS counts against the app.
     var held: Double {
-        tiles.reduce(0) { $0 + $1.values.reduce(0) { sum, tile in
+        pieces.reduce(0) { sum, tile in
             sum + [tile.next, tile.layer.contents.map { $0 as! CGImage }].compactMap { $0 }.reduce(0) { $0 + Double($1.bytesPerRow * $1.height) }
-        } } / 1_048_576
+        } / 1_048_576
     }
     var times: [Double] { reader.times }
     #endif

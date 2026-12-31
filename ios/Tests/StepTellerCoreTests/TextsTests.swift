@@ -21,12 +21,12 @@ final class TextsTests: XCTestCase {
         // the patterns of numbers and words, and the small Japanese words that begin a line
         "LineRule.swift": [#"(\\p{Nd}\\*?)[ \u{202F}]+(?!de )(\\*?\\p{L})"#, "あと この その あの どの もう まだ また ここ そこ いつ いい よく ただ ほぼ すぐ",
                            #"(\\p{Nd}\\*?)(\\*?[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}])"#],
-        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["hans", "ko", "zh"],
+        "Opening.swift": ["sandboxReceipt"], "Onboarding.swift": ["embedded", "mobileprovision"], "Feast.swift": ["hans", "ko", "zh"], "Scenery.swift": ["case", "citta", "monte"],
         "HistoryLabels+System.swift": ["MMMMy", "MMMy"], "Localization.swift": ["EEEEdMMMM", "EEEE", "it", "ja", "zh", "lproj"],
         "ComicPen.swift": ["MLHVQZ", "ja", "ko", "zh"], "StepsWidget.swift": ["StepsWidget", "stepteller://oggi"],
         // drawings and animations, by light, pose and place
         "SloLight.swift": ["giorno", "sera", "notte"], "WorldArt.swift": ["Strada/", "cammina", "dorme", "esulta", "felice", "ferma", "saluta", "vicino", "vicino-festa"],
-        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "case", "citta", "json", "light", "luna", "monte", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
+        "PaintedRoad.swift": ["Strada/mondo.json", "Strada", "bounds", "case", "json", "light", "luna", "muraglia/", "parigi/", "piani", "venezia/"], "RoadWorld.swift": ["contents", "jump", "opacity", "party", "wave"],
         "RoadLife.swift": ["bagliore", "lucciola", "contents", "flow", "glow", "opacity", "trip"], "Fireworks.swift": ["alone-", "change", "fire", "fuochi/", "fuochi/spettacolo.json", "opacity", "position", "scia", "scoppio"],
         "FireworkShow.swift": ["a", "b", "caduta", "colori", "dopo", "durata", "basso", "fermi", "goccia", "gruppi", "lunga", "ogni", "pezzi", "punti", "quante", "quanto", "raggio", "sale", "scala", "scaletta", "spinta", "stella-", "tipi", "tipo", "una", "vita"],
         "WrapPanels.swift": ["Strada/"], "Snow.swift": ["Strada/cade", "change", "cuore", "fall", "lands", "opacity", "rock", "stella", "sway"],
@@ -36,11 +36,12 @@ final class TextsTests: XCTestCase {
         // «Anteprima» is only in the app from TestFlight, in Italian or in English (T-082)
         "Coming.swift": ["Anteprima", "Preview", "Vedi le novità in arrivo", "See what's coming", "Carnevale a Venezia", "Carnival in Venice", "Anno della Capra",
                          "Year of the Goat", "San Valentino a Parigi", "Valentine's Day in Paris", "it", "zh", "ko", "en", "dal", "al", "  to ", "Capodanno: fuochi e il tuo ", "New Year: fireworks and your ", "newyear.",
+                         "guscio", "~", "Slo si addormenta", "Slo falls asleep", "ogni sera dalle 22", "every evening from 10 pm",
                          ", in cinese e coreano", ", in Chinese and Korean"],
         "SettingsView.swift": ["CFBundleShortVersionString", "NEAT-backup-.json", "goal", "impostazioni",
                                "https://castellanza-alt.github.io/StepTeller/neat/privacy/", "https://castellanza-alt.github.io/StepTeller/neat/supporto/"],
         // Rive, and its line in the log
-        "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "dorme", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
+        "SloFigure.swift": ["accessorio", "annuisce", "cammina", "corre", "guscio", "esulta", "luce", "parla", "riv", "saluta", "slo", "tocco", "slo.riv: "],
         "IntroScene.swift": ["Entrata", "accessorio", "intro", "notte", "slo-entrata.riv: "],
         // the log, for who develops
         "EventNotifier.swift": ["events", "events:  marked, not sent (on: , allowed: , app open: )", "events:  sent", " for 08:00", "events:  withdrawn, no longer true"],

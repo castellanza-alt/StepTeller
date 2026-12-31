@@ -231,24 +231,26 @@ final class FeastTests: XCTestCase {
     /// Every picture the app looks for on a feast is there, in the three lights, and none goes to the widgets: one missing and the app shows the usual
     /// landscape or Slo as always, with nobody noticing.
     func testThePicturesAreThere() throws {
-        struct Plane: Decodable { struct Tile: Decodable { let h: Double }; let name: String; let speed, width: Double; let tiles: [Tile] }
-        struct World: Decodable { let planes: [Plane] }
+        struct World: Decodable { let planes: [RoadPlane] }
         let road = Catalogs.ios.appendingPathComponent("App/Strada"), lights = ["giorno", "sera", "notte"]
-        func there(_ path: String) { XCTAssertTrue(FileManager.default.fileExists(atPath: road.appendingPathComponent(path).path), path) }
+        func isThere(_ path: String) -> Bool { FileManager.default.fileExists(atPath: road.appendingPathComponent(path).path) }
+        func there(_ path: String) { XCTAssertTrue(isThere(path), path) }
         let world = try JSONDecoder().decode(World.self, from: Data(contentsOf: road.appendingPathComponent("mondo.json")))
-        for city in ["venezia", "muraglia", "parigi"] {
-            let own = try JSONDecoder().decode([Plane].self, from: Data(contentsOf: road.appendingPathComponent("\(city)/piani.json")))
-            XCTAssertEqual(Set(own.map(\.name)), ["monte", "citta"], city)
-            for plane in own {
-                let usual = try XCTUnwrap(world.planes.first { $0.name == plane.name })
-                XCTAssertEqual(plane.speed, usual.speed, city)
-                XCTAssertGreaterThanOrEqual(plane.width, usual.width, city)
-                XCTAssertGreaterThanOrEqual(plane.tiles.count, usual.tiles.count, city)
-                for (i, tile) in plane.tiles.enumerated() where tile.h > 0 { for light in lights { there("\(city)/\(plane.name)_\(light)_\(i).webp") } }
-            }
+        for (city, monument) in [("venezia", "campanile"), ("muraglia", "vetta"), ("parigi", "torre")] {
+            let data = try Data(contentsOf: road.appendingPathComponent("\(city)/piani.json"))
+            for picture in try JSONDecoder().decode(Scenery.self, from: data).pictures { there("\(city)/\(picture).webp") }
+            // the same reading as the app
+            let own = try XCTUnwrap(Scenery.read(data, over: world.planes) { isThere("\(city)/\($0).webp") }, city)
+            XCTAssertEqual(own.planes.map(\.name), ["monte", "citta", "case"], city)
+            XCTAssertEqual(own.monument?.name, monument)
+            XCTAssertFalse(own.train || own.water, city)
+            // and nothing else in the folder
+            let files = try FileManager.default.contentsOfDirectory(atPath: road.appendingPathComponent(city).path).filter { !$0.hasPrefix(".") }
+            XCTAssertEqual(Set(files), Set(own.pictures.map { "\($0).webp" } + ["piani.json"]), city)
         }
         for light in lights {
-            for n in 1...3 { there("cade/stella-\(n)_\(light).webp"); there("cade/cuore-\(n)_\(light).webp") }
+            for n in 1...3 { there("cade/stella-\(n)_\(light).webp") }
+            for n in 1...4 { there("cade/cuore-\(n)_\(light).webp") }
             for pose in ["ferma", "cammina", "dorme", "felice", "esulta", "saluta"] { for wear in ["mascherina", "cappuccio"] { there("slo/\(pose)_\(light)_\(wear).webp") } }
         }
         let widgets = try FileManager.default.contentsOfDirectory(atPath: Catalogs.ios.appendingPathComponent("Shared/Mondo/slo").path)

@@ -43,7 +43,6 @@ struct WrapView: View {
             .frame(width: size.width, height: size.height)
             .ignoresSafeArea()
         }
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityAction(.escape, onClose)
         .task(id: at) {
             let after = at + 1
@@ -128,7 +127,7 @@ struct WrapView: View {
 extension WrapPanel {
     /// The whole panel for VoiceOver.
     var spoken: String {
-        let head = kind == .cover ? text.replacingOccurrences(of: "\n", with: " ") : kind == .goal ? text : number + " " + word.lowercased() + ". " + text
+        let head = kind == .cover ? text.replacingOccurrences(of: "\n", with: " ") : kind == .goal ? text : number + " " + word.lowercased() + (text.isEmpty ? "" : ". " + text)
         // a pause where the paper has no full stop
         return ([head] + said).filter { !$0.isEmpty }.map { $0.last?.isPunctuation == true ? $0 : $0 + "." }.joined(separator: " ")
     }

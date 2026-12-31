@@ -38,14 +38,18 @@ final class SloFigure: UIView {
     var walking = false { didSet { if walking != oldValue { apply() } } }
     /// Counts only while walking: long stretches at the opening.
     var running = false { didSet { if running != oldValue { apply() } } }
-    var asleep = false { didSet { if asleep != oldValue { apply() } } }
+    /// On the ground, or on her way (T-085). `dorme`, her sleep of before, standing, is not asked for any more.
+    var shell = SloBed.Shell.up { didSet { if shell != oldValue { lie(from: oldValue) } } }
     var talking = false { didSet { if talking != oldValue { apply() } } }
     /// Off screen or in the background: nothing moves.
     var paused = true { didSet { rest(); swapIfReady(); change() } }
     /// Not seen yet, behind the opening face: once ready she keeps still, since two of her moving together make the other one jerk.
     var waits = false { didSet { if waits != oldValue { rest(); change() } } }
-    /// Reduce Motion: she only breathes.
-    var calm = false
+    /// Reduce Motion: she only breathes; asleep she is a picture.
+    var calm = false { didSet { if calm != oldValue, shell.isDown { apply(); present() } } }
+    private var isPicture: Bool { calm && shell.isDown }
+    /// Which change from the picture to the animated one is on.
+    private var turn = 0
 
     enum Gesture: String { case waves = "saluta", cheers = "esulta", nods = "annuisce", touched = "tocco" }
 
@@ -113,21 +117,39 @@ final class SloFigure: UIView {
     private func swapIfReady() {
         guard let stage, let inputs, !swapping, !paused else { return }
         swapping = true
+        let turn = turn
         Task { [weak self] in
             let ready = await stage.firstFrame(asking: { _ = try await inputs.value(of: NumberProperty(path: "luce")) }) { self?.paused == false }
             try? await Task.sleep(for: .seconds(Self.blend + 0.1))
-            guard let self else { return }
+            guard let self, turn == self.turn else { return }
             // covered meanwhile: again, now or at the next time
             if self.paused || !ready { self.swapping = false; self.swapIfReady(); return }
-            stage.alpha = 1                    // together: one frame with both would show double outlines
-            self.still.isHidden = true
             self.shown = true
-            self.rest()
+            self.present()
             self.loaded()
         }
     }
 
-    private func rest() { stage?.isPaused = paused || (waits && shown) }
+    private func rest() { stage?.isPaused = paused || (waits && shown) || (isPicture && shown) }
+
+    /// The one or the other, together: one frame with both would show double outlines.
+    private func present() {
+        let animated = shown && !isPicture
+        stage?.alpha = animated ? 1 : 0.01
+        still.isHidden = animated
+        rest()
+    }
+
+    private func lie(from old: SloBed.Shell) {
+        if calm, window != nil, !paused, shell.isDown != old.isDown {
+            UIView.transition(with: self, duration: 0.3, options: .transitionCrossDissolve) { self.apply(); self.present() }
+            return
+        }
+        // away, and about to come back: the animated one would still show how she was
+        if shown, paused, UIApplication.shared.applicationState != .active { shown = false; swapping = false; turn += 1 }
+        apply()
+        present()
+    }
 
     private func loaded() {
         guard isLoading else { return }
@@ -137,7 +159,8 @@ final class SloFigure: UIView {
 
     private func change() {
         guard worn != wear else { return }
-        guard shown, let stage, let inputs else { worn = wear; apply(); return }
+        // asleep with «Riduci movimento» what is seen is the picture
+        guard shown, !isPicture, let stage, let inputs else { worn = wear; apply(); return }
         // covered or away: when she is seen again
         guard !stage.isPaused else { return }
         worn = wear
@@ -167,18 +190,21 @@ final class SloFigure: UIView {
     }
 
     private func apply() {
-        if !still.isHidden, poseTask == nil { still.image = WorldArt.slo(asleep ? .asleep : walking ? .walking : .still, light, worn) }
+        if shell.isDown { poseTask?.cancel(); poseTask = nil }
+        if poseTask == nil, !still.isHidden || !shown || isPicture { still.image = shell.isDown ? WorldArt.shell(light, worn) : WorldArt.slo(walking ? .walking : .still, light, worn) }
         guard let inputs else { return }
         inputs.setValue(of: NumberProperty(path: "accessorio"), to: Float(worn.rawValue))
         inputs.setValue(of: NumberProperty(path: "luce"), to: Float(light.number))
         inputs.setValue(of: BoolProperty(path: "cammina"), to: walking)
         inputs.setValue(of: BoolProperty(path: "corre"), to: running)
-        inputs.setValue(of: BoolProperty(path: "dorme"), to: asleep)
-        inputs.setValue(of: BoolProperty(path: "parla"), to: talking && !calm)
+        inputs.setValue(of: BoolProperty(path: "parla"), to: talking && !calm && !shell.isDown)
+        // last: from here the scene begins
+        inputs.setValue(of: NumberProperty(path: "guscio"), to: Float(isPicture ? 0 : shell.rawValue))
     }
 
     func perform(_ gesture: Gesture) {
-        if calm { return }
+        // on the ground she only opens an eye
+        if calm || (shell.isDown && (gesture != .touched || !shown)) { return }
         if isLoading { waiting = gesture; return }
         if shown, let inputs { inputs.fire(trigger: TriggerProperty(path: gesture.rawValue)); return }
         poseTask?.cancel()
